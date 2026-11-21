@@ -216,6 +216,23 @@ void main() {
     });
   });
 
+  test('shiftedBy moves every announced day', () {
+    const calendar = RamadanCalendar(
+      firstDay: firstDay,
+      lastDay: LocalDate(2027, 3, 9),
+      eidLastDay: LocalDate(2027, 3, 11),
+    );
+    final later = calendar.shiftedBy(2);
+    expect(later.firstDay, const LocalDate(2027, 2, 10));
+    expect(later.lastDay, const LocalDate(2027, 3, 11));
+    expect(later.eidLastDay, const LocalDate(2027, 3, 13));
+    expect(later.shiftedBy(-2), calendar);
+    expect(
+      const RamadanCalendar(firstDay: firstDay).shiftedBy(1).lastDay,
+      isNull,
+    );
+  });
+
   group('sky', () {
     test('follows the local hour', () {
       RamadanSky at(int hour, [int minute = 0]) =>

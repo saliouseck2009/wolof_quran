@@ -230,10 +230,17 @@ void main() {
       expect(find.bySemanticsLabel(RegExp('8 février 2027')), findsOneWidget);
 
       // Four days are offered, from the earliest start.
-      expect(find.textContaining('11 février 2027'), findsOneWidget);
-      expect(find.textContaining('12 février 2027'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('11 février 2027')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('12 février 2027')), findsNothing);
 
-      await tester.tap(find.textContaining('9 février 2027'));
+      // Picking a day previews today without changing anything yet.
+      await tester.tap(find.bySemanticsLabel(RegExp('9 février 2027')));
+      await tester.pumpAndSettle();
+      expect(find.text('Jour 11 du Ramadan'), findsOneWidget);
+      expect(find.text('Jour 12 du Ramadan'), findsOneWidget);
+      expect(cubit.state.startOffset, 0);
+
+      await tester.tap(find.text('Confirmer'));
       await tester.pumpAndSettle();
 
       expect(cubit.state.startOffset, 1);

@@ -3274,11 +3274,29 @@ abstract class AppLocalizations {
   /// **'Start of your Ramadan'**
   String get ramadanStartTitle;
 
-  /// Explains the choice of the first day of fasting
+  /// Question under the title of the sheet where the user picks their first day of fasting
   ///
   /// In en, this message translates to:
-  /// **'Depending on your community, fasting began on one of these days. The days and nights of the app follow your choice.'**
+  /// **'Which day did your community begin fasting?'**
   String get ramadanStartSubtitle;
+
+  /// Line of the start sheet preview above what today becomes with the start chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String ramadanStartToday(String date);
+
+  /// Start sheet preview when today falls outside the month with the start chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Outside Ramadan'**
+  String get ramadanStartOutside;
+
+  /// Note under the preview of the start sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The days and nights of the app follow this choice. You can change it at any time.'**
+  String get ramadanStartNote;
 
   /// Settings row opening the choice of the first day of fasting
   ///

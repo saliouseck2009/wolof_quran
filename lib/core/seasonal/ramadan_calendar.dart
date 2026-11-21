@@ -129,6 +129,14 @@ class RamadanCalendar extends Equatable {
     );
   }
 
+  /// The same month started [days] later (earlier when negative): what the
+  /// user would see with another start.
+  RamadanCalendar shiftedBy(int days) => RamadanCalendar(
+    firstDay: firstDay.addDays(days),
+    lastDay: lastDay?.addDays(days),
+    eidLastDay: eidLastDay?.addDays(days),
+  );
+
   static const int nightfallHour = 19;
   static const int dawnHour = 5;
   static const int firstLastTenNight = 21;

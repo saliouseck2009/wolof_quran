@@ -1982,8 +1982,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ramadanStartTitle => 'بداية رمضان لديك';
 
   @override
-  String get ramadanStartSubtitle =>
-      'حسب جماعتك، بدأ الصيام في أحد هذه الأيام. تتبع أيام التطبيق ولياليه اختيارك.';
+  String get ramadanStartSubtitle => 'في أي يوم بدأت جماعتك الصيام؟';
+
+  @override
+  String ramadanStartToday(String date) {
+    return 'اليوم، $date';
+  }
+
+  @override
+  String get ramadanStartOutside => 'خارج رمضان';
+
+  @override
+  String get ramadanStartNote =>
+      'تتبع أيام التطبيق ولياليه هذا الاختيار. يمكنك تغييره في أي وقت.';
 
   @override
   String get ramadanStartSetting => 'بداية رمضان';

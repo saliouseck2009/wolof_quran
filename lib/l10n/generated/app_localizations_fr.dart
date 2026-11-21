@@ -1978,7 +1978,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ramadanStartSubtitle =>
-      'Selon votre communauté, le jeûne a commencé l\'un de ces jours. Les jours et les nuits de l\'application suivent votre choix.';
+      'Quel jour votre communauté a-t-elle commencé le jeûne ?';
+
+  @override
+  String ramadanStartToday(String date) {
+    return 'Aujourd\'hui, $date';
+  }
+
+  @override
+  String get ramadanStartOutside => 'Hors du Ramadan';
+
+  @override
+  String get ramadanStartNote =>
+      'Les jours et les nuits de l\'application suivent ce choix. Vous pourrez le changer à tout moment.';
 
   @override
   String get ramadanStartSetting => 'Début du Ramadan';
