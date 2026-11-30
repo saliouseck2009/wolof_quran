@@ -44,6 +44,9 @@ import 'l10n/generated/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+  }
   await setupDependencies();
   await initializeDateFormatting();
   if (kDebugMode) Bloc.observer = SimpleBlocObserver();
@@ -183,29 +186,27 @@ class MyApp extends StatelessWidget {
                           builder: (context, child) {
                             final theme = Theme.of(context);
                             final isDark = theme.brightness == Brightness.dark;
-                            final overlayStyle = isDark
-                                ? SystemUiOverlayStyle.light.copyWith(
-                                    statusBarColor: Colors.transparent,
-                                    systemNavigationBarColor:
-                                        theme.colorScheme.surface,
-                                    systemNavigationBarIconBrightness:
-                                        Brightness.light,
-                                    statusBarIconBrightness: Brightness.light,
-                                    statusBarBrightness: Brightness.dark,
-                                  )
-                                : SystemUiOverlayStyle.dark.copyWith(
-                                    statusBarColor: Colors.transparent,
-                                    systemNavigationBarColor:
-                                        theme.colorScheme.surface,
-                                    systemNavigationBarIconBrightness:
-                                        Brightness.dark,
-                                    statusBarIconBrightness: Brightness.dark,
-                                    statusBarBrightness: Brightness.light,
-                                  );
-
+                            final icons = isDark
+                                ? Brightness.light
+                                : Brightness.dark;
                             return AnnotatedRegion<SystemUiOverlayStyle>(
-                              value: overlayStyle,
-                              child: child ?? const SizedBox.shrink(),
+                              value: SystemUiOverlayStyle(
+                                statusBarIconBrightness: icons,
+                                statusBarBrightness: theme.brightness,
+                                systemNavigationBarIconBrightness: icons,
+                              ),
+                              child: ColoredBox(
+                                color: theme.colorScheme.surface,
+                                child: SafeArea(
+                                  top: false,
+                                  bottom:
+                                      defaultTargetPlatform ==
+                                      TargetPlatform.android,
+                                  left: false,
+                                  right: false,
+                                  child: child ?? const SizedBox.shrink(),
+                                ),
+                              ),
                             );
                           },
                           onGenerateRoute: AppRoutes.onGenerateRoutes,

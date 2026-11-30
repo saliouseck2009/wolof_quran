@@ -714,13 +714,14 @@ class _MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
         final isDarkStatusBar =
             ThemeData.estimateBrightnessForColor(theme.appBarBackground) ==
             Brightness.dark;
-        final overlayStyle = isDarkStatusBar
-            ? SystemUiOverlayStyle.light.copyWith(
-                statusBarColor: theme.appBarBackground,
-              )
-            : SystemUiOverlayStyle.dark.copyWith(
-                statusBarColor: theme.appBarBackground,
-              );
+        final overlayStyle = SystemUiOverlayStyle(
+          statusBarIconBrightness: isDarkStatusBar
+              ? Brightness.light
+              : Brightness.dark,
+          statusBarBrightness: isDarkStatusBar
+              ? Brightness.dark
+              : Brightness.light,
+        );
 
         return AppBar(
           toolbarHeight: 40,
