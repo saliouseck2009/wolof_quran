@@ -1003,6 +1003,7 @@ class AudioPlayerService {
   }
 
   Future<void> _replaceCurrentPlayback() async {
+    await initialize();
     // Do not call `_audioPlayer.stop()` here. On iOS, just_audio's stop()
     // deactivates the AVAudioSession (via `_setPlatformActive(false)`), which
     // makes the system suspend the app between tracks when playing in the

@@ -56,19 +56,7 @@ Future<void> setupDependencies() async {
 
   // Services
   final audioPlayerService = AudioPlayerService();
-  await audioPlayerService.initialize();
   locator.registerSingleton<AudioPlayerService>(audioPlayerService);
-  final audioHandler = await AudioService.init(
-    builder: () => QuranAudioHandler(audioPlayerService),
-    config: const AudioServiceConfig(
-      androidNotificationChannelId: 'com.saliouseck.wolofquran.audio',
-      androidNotificationChannelName: 'Wolof Quran Audio',
-      androidNotificationIcon: 'mipmap/launcher_icon',
-      androidNotificationOngoing: true,
-      preloadArtwork: true,
-    ),
-  );
-  locator.registerSingleton<AudioHandler>(audioHandler);
 
   // Data Sources
   locator.registerLazySingleton<ReciterLocalDataSource>(
@@ -187,4 +175,20 @@ Future<void> setupDependencies() async {
       prefs: prefs,
     ),
   );
+}
+
+Future<void> initializeBackgroundAudio() async {
+  final audioPlayerService = locator<AudioPlayerService>();
+  await audioPlayerService.initialize();
+  final audioHandler = await AudioService.init(
+    builder: () => QuranAudioHandler(audioPlayerService),
+    config: const AudioServiceConfig(
+      androidNotificationChannelId: 'com.saliouseck.wolofquran.audio',
+      androidNotificationChannelName: 'Wolof Quran Audio',
+      androidNotificationIcon: 'mipmap/launcher_icon',
+      androidNotificationOngoing: true,
+      preloadArtwork: true,
+    ),
+  );
+  locator.registerSingleton<AudioHandler>(audioHandler);
 }

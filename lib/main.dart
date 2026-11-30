@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -42,12 +44,12 @@ import 'l10n/generated/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting("fr_FR");
-  await initializeDateFormatting("en_US");
-  await initializeDateFormatting("ar_SA");
   await setupDependencies();
-  Bloc.observer = SimpleBlocObserver();
+  await initializeDateFormatting();
+  if (kDebugMode) Bloc.observer = SimpleBlocObserver();
   runApp(const MyApp());
+  // Media-button launches can have no visible activity or first frame.
+  unawaited(initializeBackgroundAudio());
 }
 
 class MyApp extends StatelessWidget {

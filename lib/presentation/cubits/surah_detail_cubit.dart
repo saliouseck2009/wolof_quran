@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -85,7 +86,10 @@ class AyahData {
 class SurahDetailCubit extends Cubit<SurahDetailState> {
   SurahDetailCubit() : super(SurahDetailInitial());
 
+  int _request = 0;
+
   void loadSurah(int surahNumber) async {
+    final request = ++_request;
     try {
       emit(SurahDetailLoading());
 
@@ -104,58 +108,13 @@ class SurahDetailCubit extends Cubit<SurahDetailState> {
         selectedTranslation = quran.Translation.frHamidullah;
       }
 
-      // Get Surah information
-      final surahNameArabic = quran.getSurahNameArabic(surahNumber);
-      final surahNameEnglish = quran.getSurahNameEnglish(surahNumber);
-      final surahNameTranslated = QuranSettingsCubit.getSurahNameInTranslation(
+      final result = await compute(_readSurah, (
         surahNumber,
         selectedTranslation,
-      );
-      final versesCount = quran.getVerseCount(surahNumber);
-
-      // Load all verses
-      final List<AyahData> ayahs = [];
-
-      for (int i = 1; i <= versesCount; i++) {
-        final arabicText = quran.getVerse(
-          surahNumber,
-          i,
-          verseEndSymbol: false,
-        );
-        final translation = quran.getVerseTranslation(
-          surahNumber,
-          i,
-          translation: selectedTranslation,
-        );
-
-        ayahs.add(
-          AyahData(
-            verseNumber: i,
-            arabicText: arabicText,
-            translation: translation,
-          ),
-        );
-      }
-
-      // Get translation option for display name
-      final translationOption = QuranSettingsCubit.getTranslationOption(
-        selectedTranslation,
-      );
-      final translationSource =
-          translationOption?.displayName ?? 'Unknown Translation';
-
-      emit(
-        SurahDetailLoaded(
-          surahNumber: surahNumber,
-          surahNameArabic: surahNameArabic,
-          surahNameEnglish: surahNameEnglish,
-          surahNameTranslated: surahNameTranslated,
-          versesCount: versesCount,
-          ayahs: ayahs,
-          translationSource: translationSource,
-        ),
-      );
+      ));
+      if (!isClosed && request == _request) emit(result);
     } catch (e) {
+      if (isClosed || request != _request) return;
       emit(SurahDetailError('Failed to load Surah: ${e.toString()}'));
     }
   }
@@ -167,4 +126,53 @@ class SurahDetailCubit extends Cubit<SurahDetailState> {
       emit(currentState.copyWith(displayMode: displayMode));
     }
   }
+}
+
+SurahDetailLoaded _readSurah((int, quran.Translation) input) {
+  final (surahNumber, selectedTranslation) = input;
+  // Get Surah information
+  final surahNameArabic = quran.getSurahNameArabic(surahNumber);
+  final surahNameEnglish = quran.getSurahNameEnglish(surahNumber);
+  final surahNameTranslated = QuranSettingsCubit.getSurahNameInTranslation(
+    surahNumber,
+    selectedTranslation,
+  );
+  final versesCount = quran.getVerseCount(surahNumber);
+
+  // Load all verses
+  final List<AyahData> ayahs = [];
+
+  for (int i = 1; i <= versesCount; i++) {
+    final arabicText = quran.getVerse(surahNumber, i, verseEndSymbol: false);
+    final translation = quran.getVerseTranslation(
+      surahNumber,
+      i,
+      translation: selectedTranslation,
+    );
+
+    ayahs.add(
+      AyahData(
+        verseNumber: i,
+        arabicText: arabicText,
+        translation: translation,
+      ),
+    );
+  }
+
+  // Get translation option for display name
+  final translationOption = QuranSettingsCubit.getTranslationOption(
+    selectedTranslation,
+  );
+  final translationSource =
+      translationOption?.displayName ?? 'Unknown Translation';
+
+  return SurahDetailLoaded(
+    surahNumber: surahNumber,
+    surahNameArabic: surahNameArabic,
+    surahNameEnglish: surahNameEnglish,
+    surahNameTranslated: surahNameTranslated,
+    versesCount: versesCount,
+    ayahs: ayahs,
+    translationSource: translationSource,
+  );
 }
