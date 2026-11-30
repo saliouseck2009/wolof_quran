@@ -119,6 +119,8 @@ class SupportPage extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -289,6 +291,8 @@ class _IosWebSupportView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -619,6 +623,8 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
                   children: [
                     Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       width: 88,
                       height: 88,
                     ),
@@ -846,7 +852,13 @@ class _PaymentMethodCardState extends State<_PaymentMethodCard> {
                       padding: const EdgeInsets.all(6),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.asset(widget.iconAsset, fit: BoxFit.cover),
+                        child: Image.asset(
+                          widget.iconAsset,
+                          cacheWidth:
+                              (40 * MediaQuery.devicePixelRatioOf(context))
+                                  .ceil(),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 14),
