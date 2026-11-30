@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
+import 'package:just_audio/just_audio.dart' show ProcessingState;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
@@ -12,43 +14,55 @@ import '../config/localization/localization_service.dart';
 class QuranAudioHandler extends BaseAudioHandler
     with QueueHandler, SeekHandler {
   static const String _appAlbumLabel = 'Wolof Quran';
-  Uri _appArtworkUri = Uri.parse('asset:///assets/icon/app_icon.png');
-
+  Uri? _appArtworkUri;
   final AudioPlayerService _audioPlayerService;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   String _languageCode = 'fr';
+  bool _disposed = false;
+  Timer? _durationTimer;
+  Object? _lastState;
+  int _mediaCount = 0;
+  int _stateCount = 0;
 
   QuranAudioHandler(this._audioPlayerService) {
-    _subscriptions.add(
-      _audioPlayerService.currentAudio.listen((_) => _broadcastMediaAndQueue()),
-    );
-    _subscriptions.add(
-      _audioPlayerService.playerState.listen((_) => _broadcastPlaybackState()),
-    );
-    _subscriptions.add(
-      _audioPlayerService.position.listen((_) => _broadcastPlaybackState()),
-    );
-    _subscriptions.add(
-      _audioPlayerService.duration.listen((_) => _broadcastPlaybackState()),
-    );
-    _subscriptions.add(
-      _audioPlayerService.surahGlobalPosition.listen(
-        (_) => _broadcastPlaybackState(),
-      ),
-    );
-    _subscriptions.add(
-      _audioPlayerService.surahGlobalDuration.listen(
-        (_) => _broadcastPlaybackState(),
-      ),
-    );
+    unawaited(_connect());
+  }
 
-    unawaited(_prepareArtworkFile());
-    unawaited(_loadLanguagePreference());
-    _broadcastMediaAndQueue();
-    _broadcastPlaybackState();
+  Future<void> _connect() async {
+    _languageCode = await LocalizationService.getSavedLanguageCode() ?? 'fr';
+    await _prepareArtworkFile();
+    if (_disposed) return;
+    _subscriptions.add(
+      _audioPlayerService.currentAudio.listen((_) {
+        _broadcastMedia();
+        _broadcastPlaybackState();
+      }),
+    );
+    _subscriptions.add(
+      _audioPlayerService.playbackEvents.listen(
+        (_) => _broadcastPlaybackState(),
+      ),
+    );
+    _subscriptions.add(
+      _audioPlayerService.playerState.distinct().listen(
+        (_) => _broadcastPlaybackState(),
+      ),
+    );
+    _subscriptions.add(
+      _audioPlayerService.seekEvents.listen(
+        (_) => _broadcastPlaybackState(seek: true),
+      ),
+    );
+    _subscriptions.add(
+      _audioPlayerService.surahGlobalDuration.distinct().listen(
+        (_) => _scheduleDuration(),
+      ),
+    );
   }
 
   Future<void> dispose() async {
+    _disposed = true;
+    _durationTimer?.cancel();
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }
@@ -91,73 +105,107 @@ class QuranAudioHandler extends BaseAudioHandler
     // dedicated audio players.
   }
 
-  Future<void> _loadLanguagePreference() async {
-    final saved = await LocalizationService.getSavedLanguageCode();
-    _languageCode = saved ?? 'fr';
-    _broadcastMediaAndQueue();
-    _broadcastPlaybackState();
-  }
-
   Future<void> _prepareArtworkFile() async {
     try {
-      final byteData = await rootBundle.load('assets/icon/app_icon.png');
-      final supportDir = await getApplicationSupportDirectory();
-      final artworkFile = File('${supportDir.path}/media_app_icon.png');
-      await artworkFile.writeAsBytes(
-        byteData.buffer.asUint8List(),
-        flush: true,
-      );
-      _appArtworkUri = Uri.file(artworkFile.path);
-      _broadcastMediaAndQueue();
-      _broadcastPlaybackState();
-    } catch (_) {
-      // Keep asset URI fallback if file generation fails.
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/quran-notification-v1.png');
+      if (!await file.exists()) {
+        final data = await rootBundle.load('assets/icon/notification.png');
+        final temp = File('${file.path}.tmp');
+        await temp.writeAsBytes(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        );
+        await temp.rename(file.path);
+      }
+      _appArtworkUri = file.uri;
+    } on Exception catch (e) {
+      debugPrint('Notification artwork: $e');
     }
   }
 
-  void _broadcastMediaAndQueue() {
-    final currentAudio = _audioPlayerService.currentPlayingAudio;
-    if (currentAudio == null) {
-      queue.add(const <MediaItem>[]);
-      mediaItem.add(null);
+  void _broadcastMedia() {
+    final audio = _audioPlayerService.currentPlayingAudio;
+    final old = mediaItem.valueOrNull;
+    if (audio == null) {
+      _durationTimer?.cancel();
+      if (old != null) {
+        queue.add(const []);
+        _publishItem(null);
+      }
       return;
     }
-
-    final reciterLabel = _reciterLabel(currentAudio.reciterId);
-    final baseSurahName = _normalizedSurahName(currentAudio);
-    final queueItems = _buildQueueItems(
-      currentAudio: currentAudio,
-      baseSurahName: baseSurahName,
-      reciterLabel: reciterLabel,
+    final item = _buildSingleMediaItem(
+      currentAudio: audio,
+      baseSurahName: _normalizedSurahName(audio),
+      reciterLabel: _reciterLabel(audio.reciterId),
     );
-    queue.add(queueItems);
-
-    if (queueItems.isEmpty) {
-      mediaItem.add(
-        _buildSingleMediaItem(
-          currentAudio: currentAudio,
-          baseSurahName: baseSurahName,
-          reciterLabel: reciterLabel,
-        ),
-      );
+    if (old != null &&
+        old.id == item.id &&
+        old.title == item.title &&
+        old.artist == item.artist &&
+        old.album == item.album &&
+        old.artUri == item.artUri &&
+        mapEquals(old.extras, item.extras)) {
       return;
     }
-
-    final index = currentAudio.isPlaylist
-        ? (currentAudio.ayahNumber ?? 0).clamp(0, queueItems.length - 1)
-        : 0;
-    mediaItem.add(queueItems[index]);
+    _durationTimer?.cancel();
+    _durationTimer = null;
+    queue.add([item]);
+    _publishItem(item);
+    _scheduleDuration();
   }
 
-  void _broadcastPlaybackState() {
-    final currentAudio = _audioPlayerService.currentPlayingAudio;
+  void _scheduleDuration() {
+    final item = mediaItem.valueOrNull;
+    if (item == null ||
+        item.duration != null ||
+        _durationTimer?.isActive == true ||
+        _audioPlayerService.currentSurahGlobalDuration == null) {
+      return;
+    }
+    _durationTimer = Timer(const Duration(milliseconds: 500), () {
+      final duration = _audioPlayerService.currentSurahGlobalDuration;
+      if (identical(item, mediaItem.valueOrNull) &&
+          duration != null &&
+          duration > Duration.zero) {
+        _publishItem(item.copyWith(duration: duration));
+      }
+    });
+  }
+
+  void _publishItem(MediaItem? item) {
+    mediaItem.add(item);
+    if (kDebugMode) {
+      debugPrint(
+        'audio mediaItem #${++_mediaCount} id=${item?.id} duration=${item?.duration}',
+      );
+    }
+  }
+
+  void _broadcastPlaybackState({bool seek = false}) {
     final playerState = _audioPlayerService.currentPlayerState;
-    final isPlaying =
-        playerState == AudioPlayerState.playing ||
-        playerState == AudioPlayerState.loading;
+    final track = mediaItem.valueOrNull?.id;
+    final isPlaying = track != null && _audioPlayerService.nativePlaying;
     final canSkipPrevious = _audioPlayerService.canGoToPreviousChapter;
     final canSkipNext = _audioPlayerService.canGoToNextChapter;
 
+    final stage = track == null
+        ? AudioProcessingState.idle
+        : switch (_audioPlayerService.processingState) {
+            ProcessingState.buffering => AudioProcessingState.buffering,
+            ProcessingState.completed => AudioProcessingState.completed,
+            _ => _mapProcessingState(playerState),
+          };
+    final key = (
+      stage,
+      isPlaying,
+      canSkipPrevious,
+      canSkipNext,
+      track,
+      _audioPlayerService.speed,
+    );
+    if (!seek && _lastState == key) return;
+    _lastState = key;
     final controls = <MediaControl>[
       if (canSkipPrevious) MediaControl.skipToPrevious,
       if (isPlaying) MediaControl.pause else MediaControl.play,
@@ -173,80 +221,25 @@ class QuranAudioHandler extends BaseAudioHandler
       compactActionIndices.add(canSkipPrevious ? 2 : 1);
     }
 
-    final position = _audioPlayerService.isPlayingPlaylist
-        ? _audioPlayerService.currentSurahGlobalPosition
-        : _audioPlayerService.currentPosition;
-    final duration = _audioPlayerService.isPlayingPlaylist
-        ? _audioPlayerService.currentSurahGlobalDuration
-        : _audioPlayerService.currentDuration;
-
+    final position = _audioPlayerService.notificationPosition;
+    if (kDebugMode) {
+      debugPrint(
+        'audio playbackState #${++_stateCount} id=$track state=$stage seek=$seek',
+      );
+    }
     playbackState.add(
       PlaybackState(
         controls: controls,
         androidCompactActionIndices: compactActionIndices,
         systemActions: const <MediaAction>{MediaAction.seek},
-        processingState: _mapProcessingState(playerState),
+        processingState: stage,
         playing: isPlaying,
         updatePosition: position,
         bufferedPosition: position,
-        speed: 1.0,
-        queueIndex: _currentQueueIndex(currentAudio),
+        speed: _audioPlayerService.speed,
+        queueIndex: track == null ? null : 0,
       ),
     );
-
-    if (duration != null) {
-      final currentItem = mediaItem.valueOrNull;
-      if (currentItem != null && currentItem.duration != duration) {
-        mediaItem.add(currentItem.copyWith(duration: duration));
-      }
-    }
-  }
-
-  List<MediaItem> _buildQueueItems({
-    required PlayingAudioInfo currentAudio,
-    required String baseSurahName,
-    required String reciterLabel,
-  }) {
-    if (!currentAudio.isPlaylist) {
-      return <MediaItem>[
-        _buildSingleMediaItem(
-          currentAudio: currentAudio,
-          baseSurahName: baseSurahName,
-          reciterLabel: reciterLabel,
-        ),
-      ];
-    }
-
-    final length = _audioPlayerService.currentPlaylistLength;
-    if (length <= 0) {
-      return <MediaItem>[
-        _buildSingleMediaItem(
-          currentAudio: currentAudio,
-          baseSurahName: baseSurahName,
-          reciterLabel: reciterLabel,
-        ),
-      ];
-    }
-
-    return List<MediaItem>.generate(length, (index) {
-      final ayahNumber = index + currentAudio.firstAyahNumber;
-      return MediaItem(
-        id:
-            'surah_${currentAudio.surahNumber}_ayah_$ayahNumber'
-            '_reciter_${currentAudio.reciterId}',
-        title:
-            '${currentAudio.surahNumber} $baseSurahName • ${_verseLabel()} $ayahNumber',
-        artist: reciterLabel,
-        album: _appAlbumLabel,
-        artUri: _appArtworkUri,
-        extras: <String, dynamic>{
-          'surahNumber': currentAudio.surahNumber,
-          'ayahNumber': ayahNumber,
-          'reciterId': currentAudio.reciterId,
-          'isPlaylist': true,
-        },
-      );
-    });
   }
 
   MediaItem _buildSingleMediaItem({
@@ -254,7 +247,9 @@ class QuranAudioHandler extends BaseAudioHandler
     required String baseSurahName,
     required String reciterLabel,
   }) {
-    final ayahNumber = currentAudio.verseNumber;
+    final ayahNumber = currentAudio.isPlaylist
+        ? null
+        : currentAudio.verseNumber;
     final title = ayahNumber == null
         ? '${currentAudio.surahNumber} $baseSurahName'
         : '${currentAudio.surahNumber} $baseSurahName • ${_verseLabel()} $ayahNumber';
@@ -269,24 +264,13 @@ class QuranAudioHandler extends BaseAudioHandler
       artUri: _appArtworkUri,
       extras: <String, dynamic>{
         'surahNumber': currentAudio.surahNumber,
-        'ayahNumber': ayahNumber,
+        if (ayahNumber != null) 'ayahNumber': ayahNumber,
+        if (currentAudio.isPlaylist) 'firstAyah': currentAudio.firstAyahNumber,
+        if (currentAudio.isPlaylist)
+          'length': _audioPlayerService.currentPlaylistLength,
         'reciterId': currentAudio.reciterId,
         'isPlaylist': currentAudio.isPlaylist,
       },
-    );
-  }
-
-  int _currentQueueIndex(PlayingAudioInfo? currentAudio) {
-    if (currentAudio == null) {
-      return 0;
-    }
-    if (!currentAudio.isPlaylist) {
-      return 0;
-    }
-    final playlistIndex = currentAudio.ayahNumber ?? 0;
-    return playlistIndex.clamp(
-      0,
-      (_audioPlayerService.currentPlaylistLength - 1).clamp(0, 1000000),
     );
   }
 

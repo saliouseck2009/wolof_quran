@@ -171,7 +171,7 @@ class AudioPlayerService {
   factory AudioPlayerService() => _instance;
   AudioPlayerService._internal();
 
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  final AudioPlayer _audioPlayer = AudioPlayer(useLazyPreparation: false);
 
   // Streams for reactive state management
   final BehaviorSubject<AudioPlayerState> _playerStateSubject =
@@ -238,7 +238,23 @@ class AudioPlayerService {
   Stream<QueuedSurahChange> get queuedSurahPlaying =>
       _queuedSurahPlayingSubject.stream;
 
+  Stream<PlaybackEvent> get playbackEvents => _audioPlayer.playbackEventStream;
+  Stream<PositionDiscontinuity> get seekEvents => _audioPlayer
+      .positionDiscontinuityStream
+      .where((event) => event.reason == PositionDiscontinuityReason.seek);
+  bool get nativePlaying => _audioPlayer.playing;
+  ProcessingState get processingState => _audioPlayer.processingState;
+  double get speed => _audioPlayer.speed;
+  Duration get notificationPosition => _isPlayingPlaylist
+      ? computeGlobalPosition(
+          segmentDurations: _playlistCachedDurations,
+          currentIndex: _localIndexForCurrentPosition(),
+          currentPosition: _audioPlayer.position,
+        )
+      : _audioPlayer.position;
+
   // Current values
+
   AudioPlayerState get currentPlayerState => _playerStateSubject.value;
   PlayingAudioInfo? get currentPlayingAudio => _currentAudioSubject.value;
   bool get isPlaying => currentPlayerState == AudioPlayerState.playing;
@@ -403,13 +419,8 @@ class AudioPlayerService {
         ),
       );
 
-      final source = ConcatenatingAudioSource(
-        useLazyPreparation: false,
-        children: filePaths.map((path) => AudioSource.file(path)).toList(),
-      );
-
-      await _audioPlayer.setAudioSource(
-        source,
+      await _audioPlayer.setAudioSources(
+        filePaths.map((path) => AudioSource.file(path)).toList(),
         initialIndex: _currentPlaylistIndex,
         initialPosition: Duration.zero,
       );
@@ -477,16 +488,11 @@ class AudioPlayerService {
         ),
       );
 
-      final source = ConcatenatingAudioSource(
-        useLazyPreparation: false,
-        children: [
+      await _audioPlayer.setAudioSources(
+        [
           for (final segment in _segments)
             ...segment.filePaths.map((path) => AudioSource.file(path)),
         ],
-      );
-
-      await _audioPlayer.setAudioSource(
-        source,
         initialIndex: 0,
         initialPosition: Duration.zero,
       );
@@ -520,10 +526,6 @@ class AudioPlayerService {
         _segments.isEmpty) {
       return false;
     }
-    final source = _audioPlayer.audioSource;
-    if (source is! ConcatenatingAudioSource) {
-      return false;
-    }
     // Skip if the surah is already queued ahead of the currently-playing one
     // (avoids unbounded growth when the cubit re-triggers a top-up).
     final currentIdx = _currentSegmentIdx ?? 0;
@@ -545,7 +547,7 @@ class AudioPlayerService {
     );
 
     try {
-      await source.addAll(
+      await _audioPlayer.addAudioSources(
         filePaths.map((path) => AudioSource.file(path)).toList(),
       );
     } catch (_) {
@@ -993,7 +995,10 @@ class AudioPlayerService {
 
   /// Internal stop method
   Future<void> _stop() async {
-    await _audioPlayer.stop();
+    if (_audioPlayer.processingState != ProcessingState.idle ||
+        _audioPlayer.playing) {
+      await _audioPlayer.stop();
+    }
     _clearPlaybackSession(clearCurrentAudio: true, emitStoppedState: true);
   }
 
@@ -1101,7 +1106,7 @@ class AudioPlayerService {
 
   List<Duration?> _sequenceDurationsNullable() {
     final sequence = _audioPlayer.sequence;
-    if (sequence == null || sequence.isEmpty) {
+    if (sequence.isEmpty) {
       return const [];
     }
     final segmentIdx = _currentSegmentIdx;
