@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppColor.surfaceDark -->
+    <color name="splash_background">#101612</color>
+    <color name="splash_icon_background">#FFFFFF</color>
+</resources>
