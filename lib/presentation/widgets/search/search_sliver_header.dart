@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/layout/breakpoints.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../seasonal/night_sky.dart';
 
@@ -50,7 +51,12 @@ class SearchSliverHeader extends StatelessWidget {
                 ? Padding(
                     key: const ValueKey('search-collapsed'),
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: searchBarBuilder(true),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: ContentWidths.form,
+                      ),
+                      child: searchBarBuilder(true),
+                    ),
                   )
                 : Text(
                     localizations.explorer,
@@ -84,7 +90,12 @@ class SearchSliverHeader extends StatelessWidget {
                     alignment: Alignment.bottomCenter,
                     child: isCollapsed
                         ? const SizedBox.shrink()
-                        : searchBarBuilder(false),
+                        : ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: ContentWidths.form,
+                            ),
+                            child: searchBarBuilder(false),
+                          ),
                   ),
                 ),
               ),
