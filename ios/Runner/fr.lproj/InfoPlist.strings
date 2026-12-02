@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Coran Wolof";
+"NSCameraUsageDescription" = "L’application n’utilise pas la caméra. Une bibliothèque vidéo, intégrée pour partager les versets en vidéo, contient des fonctions caméra qu’iOS demande de déclarer.";
 "NSMicrophoneUsageDescription" = "L’accès au microphone peut être demandé par le système audio iOS utilisé par l’application pour la lecture et le routage audio. L’application n’enregistre pas de son.";
