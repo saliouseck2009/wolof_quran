@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/layout/breakpoints.dart';
@@ -6,6 +7,7 @@ import '../../../core/layout/content_constraint.dart';
 import '../../cubits/audio_management_cubit.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_detail_cubit.dart';
+import '../go_to_verse_dialog.dart';
 import 'surah_ayahs_list.dart';
 import 'surah_basmala_widget.dart';
 import 'surah_detail_app_bar.dart';
@@ -30,8 +32,9 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
   late final ScrollController _scrollController;
   late List<GlobalKey> _ayahKeys;
   bool _hasScrolledToInitialAyah = false;
+  int _scrollRequest = 0;
 
-  static const int _maxScrollAttempts = 6;
+  static const int _maxScrollAttempts = 12;
 
   @override
   void initState() {
@@ -99,21 +102,33 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
     if (_hasScrolledToInitialAyah || widget.initialAyahNumber == null) {
       return;
     }
-
-    final targetIndex = widget.initialAyahNumber! - 1;
-    if (targetIndex < 0 || targetIndex >= _ayahKeys.length) {
-      _hasScrolledToInitialAyah = true;
-      return;
-    }
-
-    _attemptScrollToAyah(targetIndex, 0);
+    _hasScrolledToInitialAyah = true;
+    _scrollToAyah(widget.initialAyahNumber!);
   }
 
-  void _attemptScrollToAyah(int index, int attempt) {
-    if (_hasScrolledToInitialAyah) return;
+  Future<void> _goToVerse() async {
+    final verse = await showGoToVerseDialog(
+      context,
+      surahNumber: widget.surahNumber,
+    );
+    if (verse != null && mounted) _scrollToAyah(verse);
+  }
+
+  /// Brings [verseNumber] to the top of the screen. Verses far down the
+  /// surah are not built yet, so the list is moved towards them first, from
+  /// the positions of the verses that are built, until the verse exists.
+  void _scrollToAyah(int verseNumber) {
+    final index = verseNumber - 1;
+    if (index < 0 || index >= _ayahKeys.length) return;
+    _attemptScrollToAyah(index, 0, ++_scrollRequest);
+  }
+
+  void _attemptScrollToAyah(int index, int attempt, int request) {
+    // A newer jump replaces this one.
+    if (!mounted || request != _scrollRequest) return;
 
     if (!_scrollController.hasClients) {
-      _scheduleRetry(index, attempt + 1);
+      _scheduleRetry(index, attempt + 1, request);
       return;
     }
 
@@ -121,34 +136,64 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
     if (ayahContext != null) {
       Scrollable.ensureVisible(
         ayahContext,
-        duration: const Duration(milliseconds: 450),
+        duration: const Duration(milliseconds: 350),
         alignment: 0.08,
         curve: Curves.easeInOut,
       );
-      _hasScrolledToInitialAyah = true;
       return;
     }
 
     final position = _scrollController.position;
-    final maxScrollExtent = position.maxScrollExtent;
-    if (maxScrollExtent > 0) {
-      final estimatedOffset = (maxScrollExtent * (index / _ayahKeys.length))
-          .clamp(0.0, maxScrollExtent);
-      _scrollController.jumpTo(estimatedOffset);
+    final offset = _estimateOffsetOf(index);
+    if (offset != null) {
+      position.jumpTo(
+        offset.clamp(position.minScrollExtent, position.maxScrollExtent),
+      );
     }
-
-    _scheduleRetry(index, attempt + 1);
+    _scheduleRetry(index, attempt + 1, request);
   }
 
-  void _scheduleRetry(int index, int nextAttempt) {
-    if (nextAttempt >= _maxScrollAttempts) {
-      _hasScrolledToInitialAyah = true;
-      return;
+  /// Where verse [index] should start, extrapolated from the verses built
+  /// around the current position.
+  double? _estimateOffsetOf(int index) {
+    int? first;
+    int? last;
+    double? firstOffset;
+    double? lastOffset;
+    double? lastHeight;
+    for (var i = 0; i < _ayahKeys.length; i++) {
+      final renderObject = _ayahKeys[i].currentContext?.findRenderObject();
+      if (renderObject is! RenderBox || !renderObject.attached) continue;
+      final viewport = RenderAbstractViewport.maybeOf(renderObject);
+      if (viewport == null) continue;
+      final offset = viewport.getOffsetToReveal(renderObject, 0).offset;
+      first ??= i;
+      firstOffset ??= offset;
+      last = i;
+      lastOffset = offset;
+      lastHeight = renderObject.size.height;
     }
 
+    final position = _scrollController.position;
+    if (first == null) {
+      return position.maxScrollExtent * index / _ayahKeys.length;
+    }
+    final averageHeight = last! > first
+        ? (lastOffset! - firstOffset!) / (last - first)
+        : lastHeight!;
+    return index < first
+        ? firstOffset! - (first - index) * averageHeight
+        : lastOffset! + (index - last) * averageHeight;
+  }
+
+  void _scheduleRetry(int index, int nextAttempt, int request) {
+    if (nextAttempt >= _maxScrollAttempts) return;
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _attemptScrollToAyah(index, nextAttempt);
+      _attemptScrollToAyah(index, nextAttempt, request);
     });
+    // A jump far down the list needs a frame to lay out the verses there.
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   @override
@@ -159,7 +204,7 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
       child: CustomScrollView(
         controller: _scrollController,
         slivers: [
-          SurahDetailAppBar(state: widget.state),
+          SurahDetailAppBar(state: widget.state, onGoToVerse: _goToVerse),
           if ((widget.surahNumber != 9 && widget.surahNumber != 1) &&
               (widget.state.displayMode == AyahDisplayMode.both ||
                   widget.state.displayMode == AyahDisplayMode.arabicOnly))

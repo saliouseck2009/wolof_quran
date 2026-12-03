@@ -3321,6 +3321,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ramadan night'**
   String get shareBgRamadan;
+
+  /// Button and dialog title: jump straight to a verse number in the open surah
+  ///
+  /// In en, this message translates to:
+  /// **'Go to verse'**
+  String get goToVerse;
+
+  /// Label of the verse number field in the go-to-verse dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Verse number (1 to {max})'**
+  String goToVerseField(int max);
+
+  /// Error under the verse number field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and {max}'**
+  String goToVerseInvalid(int max);
+
+  /// Confirm button of the go-to-verse dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get goToVerseConfirm;
+
+  /// A single verse, as in a search shortcut to it
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {number}'**
+  String verseLabel(int number);
+
+  /// Hint on the empty search screen explaining verse references
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.'**
+  String get searchReferenceHint;
 }
 
 class _AppLocalizationsDelegate

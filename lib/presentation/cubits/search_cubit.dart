@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quran/quran.dart' as quran;
+import '../../core/helpers/verse_reference.dart';
 import './quran_settings_cubit.dart';
 
 // Search States
@@ -22,11 +23,16 @@ class SearchLoaded extends SearchState {
   final String searchQuery;
   final String translationSource;
 
+  /// The surah, or the verse, the query names ("2:255", "baqara 255"), shown
+  /// above the verses that contain the words.
+  final SearchReference? reference;
+
   const SearchLoaded({
     required this.results,
     required this.totalOccurrences,
     required this.searchQuery,
     required this.translationSource,
+    this.reference,
   });
 
   @override
@@ -35,6 +41,35 @@ class SearchLoaded extends SearchState {
     totalOccurrences,
     searchQuery,
     translationSource,
+    reference,
+  ];
+}
+
+/// A shortcut to the surah or the verse the query names.
+class SearchReference extends Equatable {
+  final int surahNumber;
+  final int? verseNumber;
+  final String surahName;
+  final String surahNameTranslated;
+
+  /// The verse in the reading translation, when a verse was named.
+  final String? translation;
+
+  const SearchReference({
+    required this.surahNumber,
+    required this.verseNumber,
+    required this.surahName,
+    required this.surahNameTranslated,
+    this.translation,
+  });
+
+  @override
+  List<Object?> get props => [
+    surahNumber,
+    verseNumber,
+    surahName,
+    surahNameTranslated,
+    translation,
   ];
 }
 
@@ -121,6 +156,7 @@ SearchLoaded _search((String, quran.Translation, String) input) {
   final (normalizedQuery, currentTranslation, translationSource) = input;
   List<SearchResult> results = [];
   int totalOccurrences = 0;
+  final reference = _reference(normalizedQuery, currentTranslation);
 
   // First, search the full phrase exactly as typed by the user.
   var searchResults = quran.searchWordsInTranslation([
@@ -178,5 +214,39 @@ SearchLoaded _search((String, quran.Translation, String) input) {
     totalOccurrences: totalOccurrences,
     searchQuery: normalizedQuery,
     translationSource: translationSource,
+    reference: reference,
+  );
+}
+
+SearchReference? _reference(String query, quran.Translation translation) {
+  String translatedName(int surah) =>
+      QuranSettingsCubit.getSurahNameInTranslation(surah, translation);
+
+  final reference = VerseReference.parse(
+    query,
+    translationName: translatedName,
+  );
+  if (reference == null) return null;
+
+  final surah = reference.surahNumber;
+  final verse = reference.verseNumber;
+  String? verseTranslation;
+  if (verse != null) {
+    try {
+      verseTranslation = quran.getVerseTranslation(
+        surah,
+        verse,
+        translation: translation,
+      );
+    } catch (_) {
+      verseTranslation = null;
+    }
+  }
+  return SearchReference(
+    surahNumber: surah,
+    verseNumber: verse,
+    surahName: quran.getSurahName(surah),
+    surahNameTranslated: translatedName(surah),
+    translation: verseTranslation,
   );
 }

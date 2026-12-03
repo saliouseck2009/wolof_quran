@@ -13,8 +13,9 @@ import '../seasonal/night_sky.dart';
 
 class SurahDetailAppBar extends StatelessWidget {
   final SurahDetailLoaded state;
+  final VoidCallback? onGoToVerse;
 
-  const SurahDetailAppBar({super.key, required this.state});
+  const SurahDetailAppBar({super.key, required this.state, this.onGoToVerse});
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +50,12 @@ class SurahDetailAppBar extends StatelessWidget {
           ),
         ),
         actions: [
+          if (onGoToVerse != null)
+            IconButton(
+              tooltip: localizations.goToVerse,
+              icon: Icon(Icons.move_down, color: colorScheme.onPrimary),
+              onPressed: onGoToVerse,
+            ),
           SurahPlayButton(
             surahNumber: state.surahNumber,
             surahName: state.surahNameTranslated,

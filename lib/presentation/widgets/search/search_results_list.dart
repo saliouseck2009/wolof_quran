@@ -11,6 +11,7 @@ import '../../cubits/bookmark_cubit.dart' as bookmark_cubit;
 import '../ayah_card.dart';
 import '../ayah_play_button.dart';
 import 'search_no_results_view.dart';
+import 'search_reference_card.dart';
 
 class SearchResultsList extends StatelessWidget {
   const SearchResultsList({super.key, required this.state});
@@ -25,7 +26,8 @@ class SearchResultsList extends StatelessWidget {
     final accentGreen = colorScheme.primary;
     final contentColor = colorScheme.onSurfaceVariant.withValues(alpha: 0.6);
 
-    if (state.results.isEmpty) {
+    final reference = state.reference;
+    if (state.results.isEmpty && reference == null) {
       return const SearchNoResultsView();
     }
 
@@ -33,18 +35,26 @@ class SearchResultsList extends StatelessWidget {
 
     return Column(
       children: [
-        ContentConstraint(
-          maxWidth: ContentWidths.reading,
-          child: _ResultsSummary(
-            contentColor: contentColor,
-            localizations: localizations,
-            state: state,
+        if (state.results.isNotEmpty)
+          ContentConstraint(
+            maxWidth: ContentWidths.reading,
+            child: _ResultsSummary(
+              contentColor: contentColor,
+              localizations: localizations,
+              state: state,
+            ),
           ),
-        ),
         Expanded(
           child: CustomScrollView(
             key: const PageStorageKey<String>('search-results-list'),
             slivers: [
+              if (reference != null)
+                SliverContentConstraint(
+                  maxWidth: ContentWidths.reading,
+                  sliver: SliverToBoxAdapter(
+                    child: SearchReferenceCard(reference: reference),
+                  ),
+                ),
               for (final section in surahSections)
                 // A readable column on tablets; the pinned surah header
                 // stays aligned with its verses.

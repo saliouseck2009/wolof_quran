@@ -2007,4 +2007,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareBgRamadan => 'ليلة رمضان';
+
+  @override
+  String get goToVerse => 'الانتقال إلى آية';
+
+  @override
+  String goToVerseField(int max) {
+    return 'رقم الآية (من 1 إلى $max)';
+  }
+
+  @override
+  String goToVerseInvalid(int max) {
+    return 'أدخل رقمًا بين 1 و$max';
+  }
+
+  @override
+  String get goToVerseConfirm => 'انتقال';
+
+  @override
+  String verseLabel(int number) {
+    return 'الآية $number';
+  }
+
+  @override
+  String get searchReferenceHint =>
+      'نصيحة: اكتب مرجعًا مثل 2:255 أو البقرة 255 لفتح الآية مباشرة.';
 }

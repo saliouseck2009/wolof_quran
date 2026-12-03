@@ -4,6 +4,7 @@ import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/core/helpers/revelation_place_enum.dart';
 import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/content_constraint.dart';
+import '../../core/navigation/surah_detail_arguments.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 import '../cubits/surah_list_cubit.dart';
@@ -167,17 +168,29 @@ class _SurahListViewState extends State<_SurahListView> {
         ? localizations.meccan
         : localizations.medinan;
 
+    final targetVerse = state.targetVerse;
+
     return SurahCard(
       surahNumber: surahNumber,
       translatedName: surahNameTranslated,
       arabicName: surahNameArabic,
-      versesLabel: '$versesCount ${localizations.verses}',
+      versesLabel: targetVerse != null
+          ? localizations.verseLabel(targetVerse)
+          : '$versesCount ${localizations.verses}',
+      isHighlighted: targetVerse != null,
       revelationLabel: revelationLabel,
       revelationPlace: revelationType == RevelationPlaceEnum.meccan
           ? RevelationPlaceEnum.meccan
           : RevelationPlaceEnum.medinan,
       onTap: () {
-        Navigator.pushNamed(context, '/surah-detail', arguments: surahNumber);
+        Navigator.pushNamed(
+          context,
+          '/surah-detail',
+          arguments: SurahDetailArguments(
+            surahNumber: surahNumber,
+            initialAyahNumber: targetVerse,
+          ),
+        );
       },
     );
   }
