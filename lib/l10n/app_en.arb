@@ -2194,5 +2194,7 @@
   "verseLabel": "Verse {number}",
   "@verseLabel": {"description": "A single verse, as in a search shortcut to it", "placeholders": {"number": {"type": "int"}}},
   "searchReferenceHint": "Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.",
-  "@searchReferenceHint": {"description": "Hint on the empty search screen explaining verse references"}
+  "@searchReferenceHint": {"description": "Hint on the empty search screen explaining verse references"},
+  "goToVerseHint": "Go to a verse (1 to {max})",
+  "@goToVerseHint": {"description": "Tappable field in the surah header that opens the go-to-verse dialog", "placeholders": {"max": {"type": "int"}}}
 }

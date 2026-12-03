@@ -2032,4 +2032,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get searchReferenceHint =>
       'نصيحة: اكتب مرجعًا مثل 2:255 أو البقرة 255 لفتح الآية مباشرة.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'الانتقال إلى آية (من 1 إلى $max)';
+  }
 }

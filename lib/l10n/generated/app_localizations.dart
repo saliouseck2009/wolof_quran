@@ -3357,6 +3357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.'**
   String get searchReferenceHint;
+
+  /// Tappable field in the surah header that opens the go-to-verse dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a verse (1 to {max})'**
+  String goToVerseHint(int max);
 }
 
 class _AppLocalizationsDelegate

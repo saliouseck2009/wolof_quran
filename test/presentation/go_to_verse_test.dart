@@ -33,18 +33,23 @@ void main() {
       return state as SearchLoaded;
     }
 
-    test('a verse reference comes with the verse text', () async {
-      final state = await search('baqara 255');
-      expect(state.reference?.surahNumber, 2);
-      expect(state.reference?.verseNumber, 255);
-      expect(state.reference?.surahNameTranslated, 'La Vache');
-      expect(state.reference?.translation, isNotEmpty);
+    test('a verse reference gives that verse as the only result', () async {
+      for (final query in ['114:2', 'nas 2']) {
+        final state = await search(query);
+        expect(state.reference, isNull, reason: query);
+        expect(state.totalOccurrences, 0, reason: query);
+        expect(state.results, hasLength(1), reason: query);
+        final verse = state.results.single;
+        expect((verse.surahNumber, verse.verseNumber), (114, 2));
+        expect(verse.arabicText, isNotEmpty);
+        expect(verse.translation, isNotEmpty);
+      }
     });
 
     test('a surah name alone gives a surah shortcut', () async {
       final state = await search('Al Kahf');
       expect(state.reference?.surahNumber, 18);
-      expect(state.reference?.verseNumber, isNull);
+      expect(state.reference?.surahNameTranslated, 'La caverne');
     });
 
     test('ordinary words give no shortcut', () async {

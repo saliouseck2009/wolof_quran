@@ -552,5 +552,6 @@
   "goToVerseInvalid": "Saisissez un numéro entre 1 et {max}",
   "goToVerseConfirm": "Aller",
   "verseLabel": "Verset {number}",
-  "searchReferenceHint": "Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset."
+  "searchReferenceHint": "Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset.",
+  "goToVerseHint": "Aller à un verset (1 à {max})"
 }

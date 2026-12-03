@@ -2009,4 +2009,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchReferenceHint =>
       'Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'Go to a verse (1 to $max)';
+  }
 }

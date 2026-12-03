@@ -35,7 +35,7 @@ class SearchResultsList extends StatelessWidget {
 
     return Column(
       children: [
-        if (state.results.isNotEmpty)
+        if (state.totalOccurrences > 0)
           ContentConstraint(
             maxWidth: ContentWidths.reading,
             child: _ResultsSummary(

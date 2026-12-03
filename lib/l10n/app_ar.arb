@@ -561,5 +561,6 @@
   "goToVerseInvalid": "أدخل رقمًا بين 1 و{max}",
   "goToVerseConfirm": "انتقال",
   "verseLabel": "الآية {number}",
-  "searchReferenceHint": "نصيحة: اكتب مرجعًا مثل 2:255 أو البقرة 255 لفتح الآية مباشرة."
+  "searchReferenceHint": "نصيحة: اكتب مرجعًا مثل 2:255 أو البقرة 255 لفتح الآية مباشرة.",
+  "goToVerseHint": "الانتقال إلى آية (من 1 إلى {max})"
 }

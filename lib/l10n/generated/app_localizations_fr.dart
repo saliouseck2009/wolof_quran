@@ -2028,4 +2028,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchReferenceHint =>
       'Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'Aller à un verset (1 à $max)';
+  }
 }

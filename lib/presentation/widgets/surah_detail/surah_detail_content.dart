@@ -34,12 +34,17 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
   bool _hasScrolledToInitialAyah = false;
   int _scrollRequest = 0;
 
+  /// True once the header, and the go-to-verse field in it, has scrolled
+  /// away: the bar then shows the go-to-verse icon instead.
+  final ValueNotifier<bool> _headerCollapsed = ValueNotifier(false);
+  static const double _collapsedOffset = 56;
+
   static const int _maxScrollAttempts = 12;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
+    _scrollController = ScrollController()..addListener(_onScroll);
     _buildAyahKeys();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -72,7 +77,12 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _headerCollapsed.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    _headerCollapsed.value = _scrollController.offset > _collapsedOffset;
   }
 
   void _buildAyahKeys() {
@@ -204,7 +214,14 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
       child: CustomScrollView(
         controller: _scrollController,
         slivers: [
-          SurahDetailAppBar(state: widget.state, onGoToVerse: _goToVerse),
+          ValueListenableBuilder<bool>(
+            valueListenable: _headerCollapsed,
+            builder: (context, collapsed, _) => SurahDetailAppBar(
+              state: widget.state,
+              onGoToVerse: _goToVerse,
+              isCollapsed: collapsed,
+            ),
+          ),
           if ((widget.surahNumber != 9 && widget.surahNumber != 1) &&
               (widget.state.displayMode == AyahDisplayMode.both ||
                   widget.state.displayMode == AyahDisplayMode.arabicOnly))

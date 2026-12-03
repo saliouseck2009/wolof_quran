@@ -23,8 +23,9 @@ class SearchLoaded extends SearchState {
   final String searchQuery;
   final String translationSource;
 
-  /// The surah, or the verse, the query names ("2:255", "baqara 255"), shown
-  /// above the verses that contain the words.
+  /// The surah the query names ("kahf"), shown above the verses that
+  /// contain the words. A query naming a verse ("2:255") gives that verse as
+  /// the only result instead.
   final SearchReference? reference;
 
   const SearchLoaded({
@@ -45,32 +46,21 @@ class SearchLoaded extends SearchState {
   ];
 }
 
-/// A shortcut to the surah or the verse the query names.
+/// A shortcut to the surah a query names ("kahf", "18"), with a button to
+/// pick the verse.
 class SearchReference extends Equatable {
   final int surahNumber;
-  final int? verseNumber;
   final String surahName;
   final String surahNameTranslated;
 
-  /// The verse in the reading translation, when a verse was named.
-  final String? translation;
-
   const SearchReference({
     required this.surahNumber,
-    required this.verseNumber,
     required this.surahName,
     required this.surahNameTranslated,
-    this.translation,
   });
 
   @override
-  List<Object?> get props => [
-    surahNumber,
-    verseNumber,
-    surahName,
-    surahNameTranslated,
-    translation,
-  ];
+  List<Object?> get props => [surahNumber, surahName, surahNameTranslated];
 }
 
 class SearchError extends SearchState {
@@ -156,7 +146,32 @@ SearchLoaded _search((String, quran.Translation, String) input) {
   final (normalizedQuery, currentTranslation, translationSource) = input;
   List<SearchResult> results = [];
   int totalOccurrences = 0;
-  final reference = _reference(normalizedQuery, currentTranslation);
+
+  String translatedName(int surah) =>
+      QuranSettingsCubit.getSurahNameInTranslation(surah, currentTranslation);
+  final parsed = VerseReference.parse(
+    normalizedQuery,
+    translationName: translatedName,
+  );
+
+  // "114:2" or "baqara 255": that verse, shown like any search result.
+  if (parsed?.verseNumber != null) {
+    return SearchLoaded(
+      results: [
+        _result(parsed!.surahNumber, parsed.verseNumber!, currentTranslation),
+      ],
+      totalOccurrences: 0,
+      searchQuery: normalizedQuery,
+      translationSource: translationSource,
+    );
+  }
+  final reference = parsed == null
+      ? null
+      : SearchReference(
+          surahNumber: parsed.surahNumber,
+          surahName: quran.getSurahName(parsed.surahNumber),
+          surahNameTranslated: translatedName(parsed.surahNumber),
+        );
 
   // First, search the full phrase exactly as typed by the user.
   var searchResults = quran.searchWordsInTranslation([
@@ -180,30 +195,11 @@ SearchLoaded _search((String, quran.Translation, String) input) {
     totalOccurrences = searchResults['occurences'] as int? ?? 0;
 
     for (var result in resultList) {
-      final surahNumber = result['surah'] as int;
-      final verseNumber = result['verse'] as int;
-      final arabicText = quran.getVerse(surahNumber, verseNumber);
-      final surahName = quran.getSurahName(surahNumber);
-
-      // Get translation for display
-      String translation = '';
-      try {
-        translation = quran.getVerseTranslation(
-          surahNumber,
-          verseNumber,
-          translation: currentTranslation,
-        );
-      } catch (e) {
-        translation = ''; // Fallback to empty if translation fails
-      }
-
       results.add(
-        SearchResult(
-          surahNumber: surahNumber,
-          verseNumber: verseNumber,
-          arabicText: arabicText,
-          translation: translation,
-          surahName: surahName,
+        _result(
+          result['surah'] as int,
+          result['verse'] as int,
+          currentTranslation,
         ),
       );
     }
@@ -218,35 +214,18 @@ SearchLoaded _search((String, quran.Translation, String) input) {
   );
 }
 
-SearchReference? _reference(String query, quran.Translation translation) {
-  String translatedName(int surah) =>
-      QuranSettingsCubit.getSurahNameInTranslation(surah, translation);
-
-  final reference = VerseReference.parse(
-    query,
-    translationName: translatedName,
-  );
-  if (reference == null) return null;
-
-  final surah = reference.surahNumber;
-  final verse = reference.verseNumber;
-  String? verseTranslation;
-  if (verse != null) {
-    try {
-      verseTranslation = quran.getVerseTranslation(
-        surah,
-        verse,
-        translation: translation,
-      );
-    } catch (_) {
-      verseTranslation = null;
-    }
+SearchResult _result(int surah, int verse, quran.Translation translation) {
+  String text = '';
+  try {
+    text = quran.getVerseTranslation(surah, verse, translation: translation);
+  } catch (_) {
+    text = '';
   }
-  return SearchReference(
+  return SearchResult(
     surahNumber: surah,
     verseNumber: verse,
+    arabicText: quran.getVerse(surah, verse),
+    translation: text,
     surahName: quran.getSurahName(surah),
-    surahNameTranslated: translatedName(surah),
-    translation: verseTranslation,
   );
 }
