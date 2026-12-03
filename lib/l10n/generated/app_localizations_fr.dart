@@ -2003,4 +2003,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareBgRamadan => 'Nuit du Ramadan';
+
+  @override
+  String get goToVerse => 'Aller au verset';
+
+  @override
+  String goToVerseField(int max) {
+    return 'Numéro du verset (1 à $max)';
+  }
+
+  @override
+  String goToVerseInvalid(int max) {
+    return 'Saisissez un numéro entre 1 et $max';
+  }
+
+  @override
+  String get goToVerseConfirm => 'Aller';
+
+  @override
+  String verseLabel(int number) {
+    return 'Verset $number';
+  }
+
+  @override
+  String get searchReferenceHint =>
+      'Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'Aller à un verset (1 à $max)';
+  }
 }

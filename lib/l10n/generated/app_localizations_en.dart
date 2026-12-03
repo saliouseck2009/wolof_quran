@@ -1984,4 +1984,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareBgRamadan => 'Ramadan night';
+
+  @override
+  String get goToVerse => 'Go to verse';
+
+  @override
+  String goToVerseField(int max) {
+    return 'Verse number (1 to $max)';
+  }
+
+  @override
+  String goToVerseInvalid(int max) {
+    return 'Enter a number between 1 and $max';
+  }
+
+  @override
+  String get goToVerseConfirm => 'Go';
+
+  @override
+  String verseLabel(int number) {
+    return 'Verse $number';
+  }
+
+  @override
+  String get searchReferenceHint =>
+      'Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'Go to a verse (1 to $max)';
+  }
 }

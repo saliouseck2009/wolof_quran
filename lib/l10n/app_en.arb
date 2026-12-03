@@ -2182,5 +2182,19 @@
   "ramadanKhatmName": "Ramadan Khatm",
   "@ramadanKhatmName": {"description": "Default name of the reading goal created from the Ramadan banner"},
   "shareBgRamadan": "Ramadan night",
-  "@shareBgRamadan": {"description": "Share card background offered first during Ramadan: the night sky of the season"}
+  "@shareBgRamadan": {"description": "Share card background offered first during Ramadan: the night sky of the season"},
+  "goToVerse": "Go to verse",
+  "@goToVerse": {"description": "Button and dialog title: jump straight to a verse number in the open surah"},
+  "goToVerseField": "Verse number (1 to {max})",
+  "@goToVerseField": {"description": "Label of the verse number field in the go-to-verse dialog", "placeholders": {"max": {"type": "int"}}},
+  "goToVerseInvalid": "Enter a number between 1 and {max}",
+  "@goToVerseInvalid": {"description": "Error under the verse number field", "placeholders": {"max": {"type": "int"}}},
+  "goToVerseConfirm": "Go",
+  "@goToVerseConfirm": {"description": "Confirm button of the go-to-verse dialog"},
+  "verseLabel": "Verse {number}",
+  "@verseLabel": {"description": "A single verse, as in a search shortcut to it", "placeholders": {"number": {"type": "int"}}},
+  "searchReferenceHint": "Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.",
+  "@searchReferenceHint": {"description": "Hint on the empty search screen explaining verse references"},
+  "goToVerseHint": "Go to a verse (1 to {max})",
+  "@goToVerseHint": {"description": "Tappable field in the surah header that opens the go-to-verse dialog", "placeholders": {"max": {"type": "int"}}}
 }
