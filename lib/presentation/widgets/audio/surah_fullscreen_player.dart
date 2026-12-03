@@ -3,11 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
-import '../../../core/config/theme/app_color.dart';
+import '../../../core/layout/breakpoints.dart';
 import '../../../core/services/audio_player_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
+import '../seasonal/night_sky.dart';
 
 /// Full-screen audio player page.
 /// Opened via [buildFullscreenRoute] — a slide-up PageRoute.
@@ -59,7 +60,7 @@ class _ThemeTokens {
     return _ThemeTokens(
       isDark: dark,
       // Dark: lighter teal for readability; Light: deep teal primary.
-      accent: dark ? AppColor.tertiary : cs.primary,
+      accent: dark ? cs.tertiary : cs.primary,
       content: dark ? Colors.white : cs.onSurface,
       muted: dark ? Colors.white.withValues(alpha: 0.6) : cs.onSurfaceVariant,
       disabled: dark
@@ -75,6 +76,8 @@ class _FullscreenContent extends StatelessWidget {
   final SurahMiniPlayerState state;
 
   const _FullscreenContent({required this.state});
+
+  static const double _controlsWidth = 560;
 
   @override
   Widget build(BuildContext context) {
@@ -105,73 +108,101 @@ class _FullscreenContent extends StatelessWidget {
         child: Scaffold(
           backgroundColor: colorScheme.surface,
           body: SafeArea(
-            child: Column(
-              children: [
-                // ── Header ────────────────────────────────────────────────
-                _FullscreenHeader(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final header = _FullscreenHeader(
                   tokens: t,
                   reciterName: activeReciterName,
                   onCollapse: () => _dismiss(context),
-                ),
-
-                const SizedBox(height: 8),
-
-                // ── Center content ───────────────────────────────────────
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(
-                      child: _CenterNowPlayingCard(
-                        state: state,
-                        tokens: t,
-                        surahTitle: _surahTitleWithNumber(
-                          context,
-                          state.surahNumber,
-                          fallbackName: state.surahName,
-                        ),
+                );
+                final nowPlaying = Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Center(
+                    child: _CenterNowPlayingCard(
+                      state: state,
+                      tokens: t,
+                      surahTitle: _surahTitleWithNumber(
+                        context,
+                        state.surahNumber,
+                        fallbackName: state.surahName,
                       ),
                     ),
                   ),
-                ),
+                );
+                // Seek bar, transport buttons and repeat mode; they stop
+                // growing on a tablet instead of spanning the window.
+                final controls = ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _controlsWidth),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _SeekBar(state: state, total: total, tokens: t),
+                      const SizedBox(height: 12),
+                      _FullscreenControls(
+                        state: state,
+                        isPlaying: isPlaying,
+                        tokens: t,
+                        colorScheme: colorScheme,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconButton(
+                            onPressed: () => context
+                                .read<SurahMiniPlayerCubit>()
+                                .cyclePlaybackMode(),
+                            icon: Icon(
+                              _playbackModeIcon(state.playbackMode),
+                              color: state.playbackMode == PlaybackMode.off
+                                  ? t.disabled
+                                  : t.accent,
+                            ),
+                            tooltip: _playbackModeTooltip(
+                              AppLocalizations.of(context)!,
+                              state.playbackMode,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
 
-                // ── Seek bar ──────────────────────────────────────────────
-                _SeekBar(state: state, total: total, tokens: t),
-                const SizedBox(height: 12),
-
-                // ── Controls ──────────────────────────────────────────────
-                _FullscreenControls(
-                  state: state,
-                  isPlaying: isPlaying,
-                  tokens: t,
-                  colorScheme: colorScheme,
-                ),
-
-                const SizedBox(height: 8),
-
-                // ── Repeat ────────────────────────────────────────────────
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                // A wide and short window (landscape): the artwork sits
+                // beside the controls instead of being squeezed above.
+                final sideBySide =
+                    constraints.maxWidth >= Breakpoints.medium &&
+                    constraints.maxWidth > constraints.maxHeight * 1.2;
+                if (sideBySide) {
+                  return Column(
+                    children: [
+                      header,
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(child: nowPlaying),
+                            Expanded(
+                              child: Center(
+                                child: SingleChildScrollView(child: controls),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Column(
                   children: [
-                    IconButton(
-                      onPressed: () => context
-                          .read<SurahMiniPlayerCubit>()
-                          .cyclePlaybackMode(),
-                      icon: Icon(
-                        _playbackModeIcon(state.playbackMode),
-                        color: state.playbackMode == PlaybackMode.off
-                            ? t.disabled
-                            : t.accent,
-                      ),
-                      tooltip: _playbackModeTooltip(
-                        AppLocalizations.of(context)!,
-                        state.playbackMode,
-                      ),
-                    ),
+                    header,
+                    const SizedBox(height: 8),
+                    Expanded(child: nowPlaying),
+                    controls,
+                    const SizedBox(height: 8),
                   ],
-                ),
-
-                const SizedBox(height: 8),
-              ],
+                );
+              },
             ),
           ),
         ),
@@ -276,7 +307,9 @@ class _CenterNowPlayingCard extends StatelessWidget {
           final availableHeight = constraints.maxHeight.isFinite
               ? constraints.maxHeight
               : 420.0;
-          final artworkSize = (availableHeight - 124).clamp(140.0, 260.0);
+          // Room for a larger artwork on a tablet; phones keep theirs.
+          final maxArtwork = constraints.maxWidth >= 480 ? 340.0 : 260.0;
+          final artworkSize = (availableHeight - 124).clamp(140.0, maxArtwork);
           final spacingAfterArtwork = artworkSize >= 220 ? 20.0 : 12.0;
           final spacingBeforeArabic = artworkSize >= 220 ? 6.0 : 4.0;
 
@@ -335,16 +368,21 @@ class _SurahArtwork extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF006E62), Color(0xFF00201B)],
+      decoration: seasonalSky(
+        context,
+        BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [colorScheme.primary, colorScheme.onPrimaryContainer],
+          ),
         ),
+        ornaments: true,
       ),
       child: Center(
         child: _AnimatedMusicNote(
@@ -578,7 +616,7 @@ class _PlayPauseButton extends StatelessWidget {
     // Dark: white circle with teal icon (pop on dark bg).
     // Light: teal circle with white icon (standard FilledButton look).
     final circleBg = t.isDark ? Colors.white : t.accent;
-    final iconColor = t.isDark ? AppColor.primary : Colors.white;
+    final iconColor = t.isDark ? colorScheme.primary : Colors.white;
 
     return GestureDetector(
       onTap: onTap,

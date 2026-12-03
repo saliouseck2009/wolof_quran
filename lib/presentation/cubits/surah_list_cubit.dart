@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/helpers/verse_reference.dart';
 import 'quran_settings_cubit.dart';
 
 // State classes
@@ -14,24 +15,32 @@ class SurahListLoaded extends SurahListState {
   final String searchQuery;
   final quran.Translation selectedTranslation;
 
+  /// The verse the search names ("baqara 255"): the only surah listed then
+  /// opens on it.
+  final int? targetVerse;
+
   SurahListLoaded({
     required this.filteredSurahs,
     required this.isSearching,
     required this.searchQuery,
     required this.selectedTranslation,
+    this.targetVerse,
   });
 
+  /// [targetVerse] is not carried over: each search sets it again.
   SurahListLoaded copyWith({
     List<int>? filteredSurahs,
     bool? isSearching,
     String? searchQuery,
     quran.Translation? selectedTranslation,
+    int? targetVerse,
   }) {
     return SurahListLoaded(
       filteredSurahs: filteredSurahs ?? this.filteredSurahs,
       isSearching: isSearching ?? this.isSearching,
       searchQuery: searchQuery ?? this.searchQuery,
       selectedTranslation: selectedTranslation ?? this.selectedTranslation,
+      targetVerse: targetVerse,
     );
   }
 }
@@ -93,6 +102,25 @@ class SurahListCubit extends Cubit<SurahListState> {
           filteredSurahs: allSurahs,
           isSearching: false,
           searchQuery: '',
+        ),
+      );
+      return;
+    }
+
+    final reference = VerseReference.parse(
+      trimmedQuery,
+      translationName: (surah) => QuranSettingsCubit.getSurahNameInTranslation(
+        surah,
+        currentState.selectedTranslation,
+      ),
+    );
+    if (reference?.verseNumber != null) {
+      emit(
+        currentState.copyWith(
+          filteredSurahs: [reference!.surahNumber],
+          isSearching: true,
+          searchQuery: trimmedQuery,
+          targetVerse: reference.verseNumber,
         ),
       );
       return;

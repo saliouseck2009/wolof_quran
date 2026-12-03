@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/layout/adaptive_list.dart';
+import '../../core/layout/breakpoints.dart';
 import '../../domain/entities/reciter.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_availability_cubit.dart';
@@ -9,6 +11,7 @@ import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../utils/download_network_guard.dart';
 import '../widgets/snackbar.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class ReciterAudioUpdatesPage extends StatefulWidget {
   static const String routeName = '/reciter-audio-updates';
@@ -69,6 +72,7 @@ class _ReciterAudioUpdatesPageState extends State<ReciterAudioUpdatesPage> {
           backgroundColor: colorScheme.brightness == Brightness.dark
               ? colorScheme.surface
               : colorScheme.primary,
+          flexibleSpace: const SeasonalSky(),
           iconTheme: IconThemeData(color: colorScheme.onPrimary),
           titleTextStyle: TextStyle(
             fontSize: 18,
@@ -89,6 +93,9 @@ class _ReciterAudioUpdatesPageState extends State<ReciterAudioUpdatesPage> {
                 children: [
                   Container(
                     width: double.infinity,
+                    constraints: const BoxConstraints(
+                      maxWidth: ContentWidths.reading - 32,
+                    ),
                     margin: const EdgeInsets.all(16),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -104,7 +111,8 @@ class _ReciterAudioUpdatesPageState extends State<ReciterAudioUpdatesPage> {
                     ),
                   ),
                   Expanded(
-                    child: ListView.builder(
+                    child: AdaptiveListView(
+                      maxWidth: ContentWidths.reading - 32,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 8,

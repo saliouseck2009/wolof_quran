@@ -171,7 +171,7 @@ class AudioPlayerService {
   factory AudioPlayerService() => _instance;
   AudioPlayerService._internal();
 
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  final AudioPlayer _audioPlayer = AudioPlayer(useLazyPreparation: false);
 
   // Streams for reactive state management
   final BehaviorSubject<AudioPlayerState> _playerStateSubject =
@@ -206,6 +206,8 @@ class AudioPlayerService {
   int? _currentSegmentIdx;
   final PublishSubject<QueuedSurahChange> _queuedSurahPlayingSubject =
       PublishSubject<QueuedSurahChange>();
+  Duration _segmentOffset = Duration.zero;
+  final _playerSubscriptions = <StreamSubscription<dynamic>>[];
   bool _initialized = false;
   Future<void>? _initializationFuture;
   StreamSubscription<AudioInterruptionEvent>? _interruptionSub;
@@ -238,7 +240,23 @@ class AudioPlayerService {
   Stream<QueuedSurahChange> get queuedSurahPlaying =>
       _queuedSurahPlayingSubject.stream;
 
+  Stream<PlaybackEvent> get playbackEvents => _audioPlayer.playbackEventStream;
+  Stream<PositionDiscontinuity> get seekEvents => _audioPlayer
+      .positionDiscontinuityStream
+      .where((event) => event.reason == PositionDiscontinuityReason.seek);
+  bool get nativePlaying => _audioPlayer.playing;
+  ProcessingState get processingState => _audioPlayer.processingState;
+  double get speed => _audioPlayer.speed;
+  Duration get notificationPosition => _isPlayingPlaylist
+      ? computeGlobalPosition(
+          segmentDurations: _playlistCachedDurations,
+          currentIndex: _localIndexForCurrentPosition(),
+          currentPosition: _audioPlayer.position,
+        )
+      : _audioPlayer.position;
+
   // Current values
+
   AudioPlayerState get currentPlayerState => _playerStateSubject.value;
   PlayingAudioInfo? get currentPlayingAudio => _currentAudioSubject.value;
   bool get isPlaying => currentPlayerState == AudioPlayerState.playing;
@@ -277,50 +295,60 @@ class AudioPlayerService {
     await _configureAudioSession();
 
     // Listen to player state changes
-    _audioPlayer.playerStateStream.listen((playerState) {
-      switch (playerState.processingState) {
-        case ProcessingState.idle:
-          _playerStateSubject.add(AudioPlayerState.idle);
-          break;
-        case ProcessingState.loading:
-        case ProcessingState.buffering:
-          _playerStateSubject.add(AudioPlayerState.loading);
-          break;
-        case ProcessingState.ready:
-          if (_audioPlayer.playing) {
-            _playerStateSubject.add(AudioPlayerState.playing);
-          } else {
-            _playerStateSubject.add(AudioPlayerState.paused);
-          }
-          break;
-        case ProcessingState.completed:
-          _handlePlaybackCompleted();
-          break;
-      }
-    });
+    _playerSubscriptions.add(
+      _audioPlayer.playerStateStream.listen((playerState) {
+        switch (playerState.processingState) {
+          case ProcessingState.idle:
+            _playerStateSubject.add(AudioPlayerState.idle);
+            break;
+          case ProcessingState.loading:
+          case ProcessingState.buffering:
+            _playerStateSubject.add(AudioPlayerState.loading);
+            break;
+          case ProcessingState.ready:
+            if (_audioPlayer.playing) {
+              _playerStateSubject.add(AudioPlayerState.playing);
+            } else {
+              _playerStateSubject.add(AudioPlayerState.paused);
+            }
+            break;
+          case ProcessingState.completed:
+            _handlePlaybackCompleted();
+            break;
+        }
+      }),
+    );
 
     // Listen to position changes
-    _audioPlayer.positionStream.listen((position) {
-      _positionSubject.add(position);
-      _emitSurahTimeline();
-    });
+    _playerSubscriptions.add(
+      _audioPlayer.positionStream.listen((position) {
+        _positionSubject.add(position);
+        _emitPosition(position);
+      }),
+    );
 
     // Listen to duration changes
-    _audioPlayer.durationStream.listen((duration) {
-      _durationSubject.add(duration);
-      _emitSurahTimeline();
-    });
+    _playerSubscriptions.add(
+      _audioPlayer.durationStream.listen((duration) {
+        _durationSubject.add(duration);
+        _emitSurahTimeline();
+      }),
+    );
 
-    _audioPlayer.currentIndexStream.listen((globalIndex) {
-      if (!_isPlayingPlaylist || globalIndex == null) {
-        return;
-      }
-      _handleGlobalIndexChange(globalIndex);
-    });
+    _playerSubscriptions.add(
+      _audioPlayer.currentIndexStream.listen((globalIndex) {
+        if (!_isPlayingPlaylist || globalIndex == null) {
+          return;
+        }
+        _handleGlobalIndexChange(globalIndex);
+      }),
+    );
 
-    _audioPlayer.sequenceStateStream.listen((_) {
-      _emitSurahTimeline();
-    });
+    _playerSubscriptions.add(
+      _audioPlayer.sequenceStateStream.listen((_) {
+        _emitSurahTimeline();
+      }),
+    );
   }
 
   /// Play a single ayah
@@ -403,13 +431,8 @@ class AudioPlayerService {
         ),
       );
 
-      final source = ConcatenatingAudioSource(
-        useLazyPreparation: false,
-        children: filePaths.map((path) => AudioSource.file(path)).toList(),
-      );
-
-      await _audioPlayer.setAudioSource(
-        source,
+      await _audioPlayer.setAudioSources(
+        filePaths.map((path) => AudioSource.file(path)).toList(),
         initialIndex: _currentPlaylistIndex,
         initialPosition: Duration.zero,
       );
@@ -477,16 +500,11 @@ class AudioPlayerService {
         ),
       );
 
-      final source = ConcatenatingAudioSource(
-        useLazyPreparation: false,
-        children: [
+      await _audioPlayer.setAudioSources(
+        [
           for (final segment in _segments)
             ...segment.filePaths.map((path) => AudioSource.file(path)),
         ],
-      );
-
-      await _audioPlayer.setAudioSource(
-        source,
         initialIndex: 0,
         initialPosition: Duration.zero,
       );
@@ -520,10 +538,6 @@ class AudioPlayerService {
         _segments.isEmpty) {
       return false;
     }
-    final source = _audioPlayer.audioSource;
-    if (source is! ConcatenatingAudioSource) {
-      return false;
-    }
     // Skip if the surah is already queued ahead of the currently-playing one
     // (avoids unbounded growth when the cubit re-triggers a top-up).
     final currentIdx = _currentSegmentIdx ?? 0;
@@ -545,7 +559,7 @@ class AudioPlayerService {
     );
 
     try {
-      await source.addAll(
+      await _audioPlayer.addAudioSources(
         filePaths.map((path) => AudioSource.file(path)).toList(),
       );
     } catch (_) {
@@ -902,6 +916,9 @@ class AudioPlayerService {
   Future<void> dispose() async {
     await _interruptionSub?.cancel();
     await _becomingNoisySub?.cancel();
+    for (final subscription in _playerSubscriptions) {
+      await subscription.cancel();
+    }
     await _audioPlayer.dispose();
     await _playerStateSubject.close();
     await _currentAudioSubject.close();
@@ -993,11 +1010,15 @@ class AudioPlayerService {
 
   /// Internal stop method
   Future<void> _stop() async {
-    await _audioPlayer.stop();
+    if (_audioPlayer.processingState != ProcessingState.idle ||
+        _audioPlayer.playing) {
+      await _audioPlayer.stop();
+    }
     _clearPlaybackSession(clearCurrentAudio: true, emitStoppedState: true);
   }
 
   Future<void> _replaceCurrentPlayback() async {
+    await initialize();
     // Do not call `_audioPlayer.stop()` here. On iOS, just_audio's stop()
     // deactivates the AVAudioSession (via `_setPlatformActive(false)`), which
     // makes the system suspend the app between tracks when playing in the
@@ -1066,16 +1087,22 @@ class AudioPlayerService {
 
     final total = computeTotalDuration(durations);
     final localIndex = _localIndexForCurrentPosition();
-    final rawPosition = computeGlobalPosition(
+    _segmentOffset = computeGlobalPosition(
       segmentDurations: durations,
       currentIndex: localIndex,
-      currentPosition: _positionSubject.value,
+      currentPosition: Duration.zero,
     );
-
-    final position = total != null && rawPosition > total ? total : rawPosition;
-    _surahGlobalPositionSubject.add(position);
     _surahGlobalDurationSubject.add(total);
+    _emitPosition(_positionSubject.value);
     _surahSeekReadySubject.add(total != null && total.inMilliseconds > 0);
+  }
+
+  void _emitPosition(Duration local) {
+    final position = _isPlayingPlaylist ? _segmentOffset + local : local;
+    final total = currentSurahGlobalDuration;
+    _surahGlobalPositionSubject.add(
+      total != null && position > total ? total : position,
+    );
   }
 
   int _localIndexForCurrentPosition() {
@@ -1094,6 +1121,7 @@ class AudioPlayerService {
   }
 
   void _resetSurahTimeline() {
+    _segmentOffset = Duration.zero;
     _surahGlobalPositionSubject.add(Duration.zero);
     _surahGlobalDurationSubject.add(null);
     _surahSeekReadySubject.add(false);
@@ -1101,7 +1129,7 @@ class AudioPlayerService {
 
   List<Duration?> _sequenceDurationsNullable() {
     final sequence = _audioPlayer.sequence;
-    if (sequence == null || sequence.isEmpty) {
+    if (sequence.isEmpty) {
       return const [];
     }
     final segmentIdx = _currentSegmentIdx;

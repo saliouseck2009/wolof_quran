@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quran/quran.dart' as quran;
+import '../../core/helpers/verse_reference.dart';
 import './quran_settings_cubit.dart';
 
 // Search States
@@ -21,11 +23,17 @@ class SearchLoaded extends SearchState {
   final String searchQuery;
   final String translationSource;
 
+  /// The surah the query names ("kahf"), shown above the verses that
+  /// contain the words. A query naming a verse ("2:255") gives that verse as
+  /// the only result instead.
+  final SearchReference? reference;
+
   const SearchLoaded({
     required this.results,
     required this.totalOccurrences,
     required this.searchQuery,
     required this.translationSource,
+    this.reference,
   });
 
   @override
@@ -34,7 +42,25 @@ class SearchLoaded extends SearchState {
     totalOccurrences,
     searchQuery,
     translationSource,
+    reference,
   ];
+}
+
+/// A shortcut to the surah a query names ("kahf", "18"), with a button to
+/// pick the verse.
+class SearchReference extends Equatable {
+  final int surahNumber;
+  final String surahName;
+  final String surahNameTranslated;
+
+  const SearchReference({
+    required this.surahNumber,
+    required this.surahName,
+    required this.surahNameTranslated,
+  });
+
+  @override
+  List<Object?> get props => [surahNumber, surahName, surahNameTranslated];
 }
 
 class SearchError extends SearchState {
@@ -76,7 +102,10 @@ class SearchResult extends Equatable {
 class SearchCubit extends Cubit<SearchState> {
   SearchCubit() : super(SearchInitial());
 
+  int _request = 0;
+
   void searchWords(String query) async {
+    final request = ++_request;
     final normalizedQuery = query.trim();
     if (normalizedQuery.isEmpty) {
       emit(SearchInitial());
@@ -95,74 +124,108 @@ class SearchCubit extends Cubit<SearchState> {
       final translationSource =
           translationOption?.language.toLowerCase() ?? 'french';
 
-      List<SearchResult> results = [];
-      int totalOccurrences = 0;
-
-      // First, search the full phrase exactly as typed by the user.
-      var searchResults = quran.searchWordsInTranslation([
+      final result = await compute(_search, (
         normalizedQuery,
-      ], translation: currentTranslation);
-
-      // If no phrase match, fallback to word-by-word search.
-      if ((searchResults['occurences'] as int? ?? 0) == 0) {
-        final words = normalizedQuery
-            .split(RegExp(r'\s+'))
-            .where((word) => word.isNotEmpty)
-            .toList();
-        searchResults = quran.searchWordsInTranslation(
-          words,
-          translation: currentTranslation,
-        );
-      }
-
-      if (searchResults.containsKey('result')) {
-        final resultList = searchResults['result'] as List;
-        totalOccurrences = searchResults['occurences'] as int? ?? 0;
-
-        for (var result in resultList) {
-          final surahNumber = result['surah'] as int;
-          final verseNumber = result['verse'] as int;
-          final arabicText = quran.getVerse(surahNumber, verseNumber);
-          final surahName = quran.getSurahName(surahNumber);
-
-          // Get translation for display
-          String translation = '';
-          try {
-            translation = quran.getVerseTranslation(
-              surahNumber,
-              verseNumber,
-              translation: currentTranslation,
-            );
-          } catch (e) {
-            translation = ''; // Fallback to empty if translation fails
-          }
-
-          results.add(
-            SearchResult(
-              surahNumber: surahNumber,
-              verseNumber: verseNumber,
-              arabicText: arabicText,
-              translation: translation,
-              surahName: surahName,
-            ),
-          );
-        }
-      }
-
-      emit(
-        SearchLoaded(
-          results: results,
-          totalOccurrences: totalOccurrences,
-          searchQuery: normalizedQuery,
-          translationSource: translationSource,
-        ),
-      );
+        currentTranslation,
+        translationSource,
+      ));
+      if (!isClosed && request == _request) emit(result);
     } catch (e) {
+      if (isClosed || request != _request) return;
       emit(SearchError(message: 'Failed to search: ${e.toString()}'));
     }
   }
 
   void clearSearch() {
+    _request++;
     emit(SearchInitial());
   }
+}
+
+SearchLoaded _search((String, quran.Translation, String) input) {
+  final (normalizedQuery, currentTranslation, translationSource) = input;
+  List<SearchResult> results = [];
+  int totalOccurrences = 0;
+
+  String translatedName(int surah) =>
+      QuranSettingsCubit.getSurahNameInTranslation(surah, currentTranslation);
+  final parsed = VerseReference.parse(
+    normalizedQuery,
+    translationName: translatedName,
+  );
+
+  // "114:2" or "baqara 255": that verse, shown like any search result.
+  if (parsed?.verseNumber != null) {
+    return SearchLoaded(
+      results: [
+        _result(parsed!.surahNumber, parsed.verseNumber!, currentTranslation),
+      ],
+      totalOccurrences: 0,
+      searchQuery: normalizedQuery,
+      translationSource: translationSource,
+    );
+  }
+  final reference = parsed == null
+      ? null
+      : SearchReference(
+          surahNumber: parsed.surahNumber,
+          surahName: quran.getSurahName(parsed.surahNumber),
+          surahNameTranslated: translatedName(parsed.surahNumber),
+        );
+
+  // First, search the full phrase exactly as typed by the user.
+  var searchResults = quran.searchWordsInTranslation([
+    normalizedQuery,
+  ], translation: currentTranslation);
+
+  // If no phrase match, fallback to word-by-word search.
+  if ((searchResults['occurences'] as int? ?? 0) == 0) {
+    final words = normalizedQuery
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
+    searchResults = quran.searchWordsInTranslation(
+      words,
+      translation: currentTranslation,
+    );
+  }
+
+  if (searchResults.containsKey('result')) {
+    final resultList = searchResults['result'] as List;
+    totalOccurrences = searchResults['occurences'] as int? ?? 0;
+
+    for (var result in resultList) {
+      results.add(
+        _result(
+          result['surah'] as int,
+          result['verse'] as int,
+          currentTranslation,
+        ),
+      );
+    }
+  }
+
+  return SearchLoaded(
+    results: results,
+    totalOccurrences: totalOccurrences,
+    searchQuery: normalizedQuery,
+    translationSource: translationSource,
+    reference: reference,
+  );
+}
+
+SearchResult _result(int surah, int verse, quran.Translation translation) {
+  String text = '';
+  try {
+    text = quran.getVerseTranslation(surah, verse, translation: translation);
+  } catch (_) {
+    text = '';
+  }
+  return SearchResult(
+    surahNumber: surah,
+    verseNumber: verse,
+    arabicText: quran.getVerse(surah, verse),
+    translation: text,
+    surahName: quran.getSurahName(surah),
+  );
 }

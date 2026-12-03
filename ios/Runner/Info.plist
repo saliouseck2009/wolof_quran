@@ -26,6 +26,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>The app does not use the camera. A video library included to share verses as videos contains camera features, which iOS requires to be declared.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Microphone access may be requested by the iOS audio system used by the app for audio playback and audio routing. The app does not record audio.</string>
 	<key>UIApplicationSceneManifest</key>

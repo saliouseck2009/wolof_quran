@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show compute;
 import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
@@ -7,7 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:archive/archive.dart';
 import 'package:path/path.dart' as p;
-import 'package:just_audio/just_audio.dart';
+import '../../core/services/verse_video_builder.dart';
 import '../../core/utils/mp3_duration_parser.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
@@ -64,38 +65,14 @@ class AudioLocalDataSource implements AudioDataSource {
 
       // Extract the ZIP file
       final zipFile = File(zipFilePath);
-      final bytes = await zipFile.readAsBytes();
-      final archive = ZipDecoder().decodeBytes(bytes);
-
-      for (final file in archive) {
-        if (file.isFile) {
-          final filename = file.name;
-          // Process only audio files
-          if (_isAudioFile(filename)) {
-            final data = file.content as List<int>;
-
-            // Validate audio file has minimum size and basic header
-            if (data.length < 1024 || !_hasValidAudioHeader(data)) {
-              log('Skipping invalid audio file: $filename');
-              continue;
-            }
-
-            final outputFile = File(
-              p.join(surahDir.path, p.basename(filename)),
-            );
-            await outputFile.writeAsBytes(data, flush: true);
-          }
-        }
-      }
+      await compute(_extractAudioFiles, (zipFilePath, surahDir.path));
 
       // Pre-compute and cache ayah durations so the player shows them instantly.
       try {
         final sortedFiles = await _getSortedAyahFiles(surahDir);
         if (sortedFiles.isNotEmpty) {
           final paths = sortedFiles.map((f) => f.path).toList();
-          final durations = await Isolate.run(
-            () => parseMp3DurationsInIsolate(paths),
-          );
+          final durations = await compute(parseMp3DurationsInIsolate, paths);
           await _writeDurationsCacheMs(surahDir, sortedFiles, durations);
         }
       } catch (e) {
@@ -260,14 +237,34 @@ class AudioLocalDataSource implements AudioDataSource {
     return audioDir;
   }
 
+  static void _extractAudioFiles((String, String) paths) {
+    final (zipPath, outputPath) = paths;
+    final input = InputFileStream(zipPath);
+    try {
+      final archive = ZipDecoder().decodeStream(input);
+      for (final entry in archive) {
+        if (!entry.isFile || !_isAudioFile(entry.name)) continue;
+        final data = entry.content;
+        if (data.length >= 1024 && _hasValidAudioHeader(data)) {
+          File(
+            p.join(outputPath, p.basename(entry.name)),
+          ).writeAsBytesSync(data, flush: true);
+        }
+        entry.clear();
+      }
+    } finally {
+      input.closeSync();
+    }
+  }
+
   /// Check if a file is an audio file based on its extension
-  bool _isAudioFile(String filename) {
+  static bool _isAudioFile(String filename) {
     final extension = p.extension(filename).toLowerCase();
     return ['.mp3', '.wav', '.m4a', '.aac', '.ogg'].contains(extension);
   }
 
   /// Check if data has a valid audio file header
-  bool _hasValidAudioHeader(List<int> data) {
+  static bool _hasValidAudioHeader(List<int> data) {
     if (data.length < 4) return false;
 
     // Check for MP3 header (ID3 tag or MPEG frame sync)
@@ -413,32 +410,14 @@ class AudioLocalDataSource implements AudioDataSource {
     } catch (e) {
       log(
         'MP3 header parsing failed in ${sw.elapsedMilliseconds}ms, '
-        'falling back to AudioPlayer: $e',
+        'falling back to ffprobe: $e',
       );
     }
 
-    // Fallback: use AudioPlayer for any files the parser could not handle.
-    final stillMissing = uncachedIndices
-        .where((i) => durationsMs[i] == null || durationsMs[i]! <= 0)
-        .toList();
-    if (stillMissing.isNotEmpty) {
-      log('Fallback: ${stillMissing.length} files need AudioPlayer probing');
-      final probePlayer = AudioPlayer();
-      try {
-        for (final index in stillMissing) {
-          try {
-            var duration = await probePlayer.setFilePath(files[index].path);
-            duration ??= probePlayer.duration;
-            if (duration != null && duration.inMilliseconds > 0) {
-              durationsMs[index] = duration.inMilliseconds;
-            }
-          } catch (_) {
-            // Keep null for this ayah; cache remains partial.
-          }
-        }
-      } finally {
-        await probePlayer.dispose();
-      }
+    for (final index in uncachedIndices) {
+      if ((durationsMs[index] ?? 0) > 0) continue;
+      final duration = await VerseVideoBuilder.probeDuration(files[index].path);
+      durationsMs[index] = duration?.inMilliseconds;
     }
 
     await _writeDurationsCacheMs(surahDir, files, durationsMs);

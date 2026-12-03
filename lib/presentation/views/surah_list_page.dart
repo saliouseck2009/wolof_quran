@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/core/helpers/revelation_place_enum.dart';
+import '../../core/layout/adaptive_list.dart';
+import '../../core/layout/content_constraint.dart';
+import '../../core/navigation/surah_detail_arguments.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../core/config/theme/app_color.dart';
 
 import '../cubits/surah_list_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
@@ -11,6 +13,7 @@ import '../widgets/app_search_bar.dart';
 import '../widgets/surah_list/surah_card.dart';
 import '../widgets/surah_list/surah_list_no_results.dart';
 import '../widgets/surah_list/surah_list_sliver_header.dart';
+import '../widgets/app_loader.dart';
 
 class SurahListPage extends StatelessWidget {
   static const String routeName = "/surahs";
@@ -56,9 +59,7 @@ class _SurahListViewState extends State<_SurahListView> {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colorScheme.brightness == Brightness.dark
-          ? AppColor.surfaceDark
-          : colorScheme.surface,
+      backgroundColor: colorScheme.surface,
       body: BlocListener<SurahListCubit, SurahListState>(
         listenWhen: (previous, current) {
           if (current is! SurahListLoaded) return false;
@@ -77,7 +78,7 @@ class _SurahListViewState extends State<_SurahListView> {
         child: BlocBuilder<SurahListCubit, SurahListState>(
           builder: (context, state) {
             if (state is! SurahListLoaded) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: AppLoader());
             }
 
             return CustomScrollView(
@@ -104,21 +105,19 @@ class _SurahListViewState extends State<_SurahListView> {
                 // Surah List
                 state.filteredSurahs.isEmpty && state.isSearching
                     ? const SurahListNoResults()
-                    : SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate((
-                            context,
-                            index,
-                          ) {
-                            final surahNumber = state.filteredSurahs[index];
-                            return _buildSurahCard(
+                    : SliverContentConstraint(
+                        margin: 16,
+                        sliver: SliverPadding(
+                          padding: const EdgeInsets.only(top: 8, bottom: 96),
+                          sliver: SliverAdaptiveList(
+                            itemCount: state.filteredSurahs.length,
+                            itemBuilder: (context, index) => _buildSurahCard(
                               context,
-                              surahNumber,
+                              state.filteredSurahs[index],
                               state,
                               localizations,
-                            );
-                          }, childCount: state.filteredSurahs.length),
+                            ),
+                          ),
                         ),
                       ),
               ],
@@ -169,17 +168,29 @@ class _SurahListViewState extends State<_SurahListView> {
         ? localizations.meccan
         : localizations.medinan;
 
+    final targetVerse = state.targetVerse;
+
     return SurahCard(
       surahNumber: surahNumber,
       translatedName: surahNameTranslated,
       arabicName: surahNameArabic,
-      versesLabel: '$versesCount ${localizations.verses}',
+      versesLabel: targetVerse != null
+          ? localizations.verseLabel(targetVerse)
+          : '$versesCount ${localizations.verses}',
+      isHighlighted: targetVerse != null,
       revelationLabel: revelationLabel,
       revelationPlace: revelationType == RevelationPlaceEnum.meccan
           ? RevelationPlaceEnum.meccan
           : RevelationPlaceEnum.medinan,
       onTap: () {
-        Navigator.pushNamed(context, '/surah-detail', arguments: surahNumber);
+        Navigator.pushNamed(
+          context,
+          '/surah-detail',
+          arguments: SurahDetailArguments(
+            surahNumber: surahNumber,
+            initialAyahNumber: targetVerse,
+          ),
+        );
       },
     );
   }

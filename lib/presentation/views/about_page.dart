@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/layout/breakpoints.dart';
+import '../../core/layout/content_constraint.dart';
 import '../../core/services/app_info_service.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/snackbar.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class AboutPage extends StatefulWidget {
   static const String routeName = '/about';
@@ -48,6 +51,7 @@ class _AboutPageState extends State<AboutPage> {
         backgroundColor: colorScheme.brightness == Brightness.dark
             ? colorScheme.surface
             : colorScheme.primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -58,7 +62,11 @@ class _AboutPageState extends State<AboutPage> {
           final appVersion = snapshot.data ?? '--';
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: centredPadding(
+              context,
+              const EdgeInsets.all(16),
+              maxWidth: ContentWidths.reading,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

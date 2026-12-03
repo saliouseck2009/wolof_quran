@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash colors match the Flutter surface (AppColor.surfaceLight) so the
+         first frame follows without a flash. -->
+    <color name="splash_background">#F5F5F5</color>
+    <color name="splash_icon_background">#FFFFFF</color>
+</resources>

@@ -8,11 +8,15 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/layout/breakpoints.dart';
+import '../../core/layout/content_constraint.dart';
 import '../../core/config/app_links.dart';
 import '../../data/datasources/remote_config_service.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../service_locator.dart';
 import '../widgets/snackbar.dart';
+import '../widgets/app_loader.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class SupportPage extends StatelessWidget {
   static const String routeName = '/support';
@@ -85,6 +89,7 @@ class SupportPage extends StatelessWidget {
           ),
         ),
         backgroundColor: isDark ? colorScheme.surface : primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -100,7 +105,11 @@ class SupportPage extends StatelessWidget {
                     ? colorScheme.surfaceContainerLow
                     : primary.withValues(alpha: 0.04),
               ),
-              padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
+              padding: centredPadding(
+                context,
+                const EdgeInsets.fromLTRB(28, 32, 28, 28),
+                maxWidth: ContentWidths.form,
+              ),
               child: Column(
                 children: [
                   // Support icon
@@ -116,6 +125,8 @@ class SupportPage extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -148,7 +159,11 @@ class SupportPage extends StatelessWidget {
 
             // ── Payment methods ──
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+              padding: centredPadding(
+                context,
+                const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                maxWidth: ContentWidths.form,
+              ),
               child: Column(
                 children: [
                   // Wave card
@@ -256,6 +271,7 @@ class _IosWebSupportView extends StatelessWidget {
           ),
         ),
         backgroundColor: isDark ? colorScheme.surface : primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -270,7 +286,11 @@ class _IosWebSupportView extends StatelessWidget {
                     ? colorScheme.surfaceContainerLow
                     : primary.withValues(alpha: 0.04),
               ),
-              padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
+              padding: centredPadding(
+                context,
+                const EdgeInsets.fromLTRB(28, 32, 28, 28),
+                maxWidth: ContentWidths.form,
+              ),
               child: Column(
                 children: [
                   Container(
@@ -285,6 +305,8 @@ class _IosWebSupportView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -311,7 +333,11 @@ class _IosWebSupportView extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+              padding: centredPadding(
+                context,
+                const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                maxWidth: ContentWidths.form,
+              ),
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -404,12 +430,17 @@ class _SupportUnavailableOnIosView extends StatelessWidget {
           ),
         ),
         backgroundColor: isDark ? colorScheme.surface : primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: centredPadding(
+          context,
+          const EdgeInsets.all(20),
+          maxWidth: ContentWidths.form,
+        ),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
@@ -593,13 +624,18 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
           ),
         ),
         backgroundColor: isDark ? cs.surface : cs.primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: cs.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: centredPadding(
+            context,
+            const EdgeInsets.all(24),
+            maxWidth: ContentWidths.form,
+          ),
           child: _thanked
               ? _ThankYouView(
                   onShare: () => Share.share(
@@ -613,6 +649,8 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
                   children: [
                     Image.asset(
                       'assets/icon/soutien.png',
+                      cacheWidth: (88 * MediaQuery.devicePixelRatioOf(context))
+                          .ceil(),
                       width: 88,
                       height: 88,
                     ),
@@ -632,7 +670,7 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
                     ),
                     const SizedBox(height: 28),
                     if (_loading)
-                      const CircularProgressIndicator()
+                      const AppLoader()
                     else if (_product != null) ...[
                       SizedBox(
                         width: double.infinity,
@@ -840,7 +878,13 @@ class _PaymentMethodCardState extends State<_PaymentMethodCard> {
                       padding: const EdgeInsets.all(6),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.asset(widget.iconAsset, fit: BoxFit.cover),
+                        child: Image.asset(
+                          widget.iconAsset,
+                          cacheWidth:
+                              (40 * MediaQuery.devicePixelRatioOf(context))
+                                  .ceil(),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 14),

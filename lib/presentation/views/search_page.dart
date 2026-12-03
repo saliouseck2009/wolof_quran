@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/layout/breakpoints.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../core/config/theme/app_color.dart';
 import '../cubits/search_cubit.dart';
 import '../cubits/bookmark_cubit.dart' as bookmark_cubit;
 import '../widgets/bookmarks_tab.dart';
@@ -11,6 +12,8 @@ import '../widgets/search/search_initial_state.dart';
 import '../widgets/search/search_results_list.dart';
 import '../../service_locator.dart';
 import '../../domain/repositories/bookmark_repository.dart';
+import '../widgets/app_loader.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class SearchPage extends StatelessWidget {
   static const String routeName = "/search";
@@ -82,66 +85,121 @@ class _SearchViewState extends State<SearchView> {
     final localizations = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Scaffold(
-      backgroundColor: colorScheme.brightness == Brightness.dark
-          ? AppColor.surfaceDark
-          : colorScheme.surface,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: [_buildSearchTab(localizations, colorScheme), BookmarksTab()],
-      ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          color: colorScheme.brightness == Brightness.dark
-              ? colorScheme.surfaceContainer
-              : colorScheme.surfaceContainer,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: NavigationBar(
-            selectedIndex: _currentIndex,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            indicatorColor: colorScheme.primary.withValues(alpha: 0.1),
-            height: 64,
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            onDestinationSelected: (index) {
-              setState(() {
-                _currentIndex = index;
-              });
-              if (index != 0) {
-                _searchFocusNode.unfocus();
-              }
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.search_outlined),
-                selectedIcon: Icon(
-                  Icons.search,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                label: localizations.search,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.bookmark_outline),
-                selectedIcon: Icon(
-                  Icons.bookmark,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                label: localizations.bookmarks,
-              ),
-            ],
-          ),
-        ),
-      ),
+    // A bar at the bottom on phones, a rail on the side once the window
+    // is wide enough for it not to squeeze the content.
+    final useRail = WindowSizeClass.of(context).isWide;
+    final tabs = IndexedStack(
+      index: _currentIndex,
+      children: [_buildSearchTab(localizations, colorScheme), BookmarksTab()],
     );
+
+    return Scaffold(
+      backgroundColor: colorScheme.surface,
+      body: useRail
+          ? Row(
+              children: [
+                // The header colour runs across the status bar, above the
+                // rail too, so the system icons sit on a single colour.
+                DecoratedBox(
+                  decoration: seasonalSky(
+                    context,
+                    BoxDecoration(
+                      color: colorScheme.brightness == Brightness.dark
+                          ? colorScheme.surface
+                          : colorScheme.primary,
+                    ),
+                  ),
+                  child: SafeArea(
+                    right: false,
+                    bottom: false,
+                    child: NavigationRail(
+                      selectedIndex: _currentIndex,
+                      backgroundColor: colorScheme.surfaceContainer,
+                      indicatorColor: colorScheme.primary.withValues(
+                        alpha: 0.1,
+                      ),
+                      labelType: NavigationRailLabelType.all,
+                      groupAlignment: -0.85,
+                      onDestinationSelected: _selectTab,
+                      destinations: [
+                        NavigationRailDestination(
+                          icon: const Icon(Icons.search_outlined),
+                          selectedIcon: Icon(
+                            Icons.search,
+                            color: colorScheme.primary,
+                          ),
+                          label: Text(localizations.search),
+                        ),
+                        NavigationRailDestination(
+                          icon: const Icon(Icons.bookmark_outline),
+                          selectedIcon: Icon(
+                            Icons.bookmark,
+                            color: colorScheme.primary,
+                          ),
+                          label: Text(localizations.bookmarks),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(child: tabs),
+              ],
+            )
+          : tabs,
+      bottomNavigationBar: useRail
+          ? null
+          : Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainer,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
+              ),
+              child: SafeArea(
+                child: NavigationBar(
+                  selectedIndex: _currentIndex,
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  indicatorColor: colorScheme.primary.withValues(alpha: 0.1),
+                  height: 64,
+                  labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                  onDestinationSelected: _selectTab,
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.search_outlined),
+                      selectedIcon: Icon(
+                        Icons.search,
+                        color: colorScheme.primary,
+                      ),
+                      label: localizations.search,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.bookmark_outline),
+                      selectedIcon: Icon(
+                        Icons.bookmark,
+                        color: colorScheme.primary,
+                      ),
+                      label: localizations.bookmarks,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+
+  void _selectTab(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+    if (index != 0) {
+      _searchFocusNode.unfocus();
+    }
   }
 
   Widget _buildSearchTab(
@@ -174,7 +232,7 @@ class _SearchViewState extends State<SearchView> {
                 }
 
                 if (state is SearchLoading) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: AppLoader());
                 }
 
                 if (state is SearchError) {
@@ -224,12 +282,36 @@ class _SearchHeader extends StatelessWidget {
   final AppLocalizations localizations;
   final Widget Function(bool isCollapsed) searchBarBuilder;
 
+  Color get _background => colorScheme.brightness == Brightness.dark
+      ? colorScheme.surface
+      : colorScheme.primary;
+
+  /// This header stands in for an app bar, so it sets the status bar icons
+  /// the way an app bar does: the style of the theme when it forces one,
+  /// otherwise the icons that read on the header color.
   @override
   Widget build(BuildContext context) {
+    final onDarkHeader =
+        ThemeData.estimateBrightnessForColor(_background) == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value:
+          Theme.of(context).appBarTheme.systemOverlayStyle ??
+          SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarBrightness: onDarkHeader
+                ? Brightness.dark
+                : Brightness.light,
+            statusBarIconBrightness: onDarkHeader
+                ? Brightness.light
+                : Brightness.dark,
+          ),
+      child: _buildHeader(context),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
     return Container(
-      color: colorScheme.brightness == Brightness.dark
-          ? AppColor.surfaceDark
-          : colorScheme.primary,
+      decoration: seasonalSky(context, BoxDecoration(color: _background)),
       child: SafeArea(
         bottom: false,
         child: Column(
@@ -255,9 +337,15 @@ class _SearchHeader extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-              child: searchBarBuilder(false),
+            // Centred over the results column on wide windows.
+            Center(
+              child: Container(
+                constraints: const BoxConstraints(
+                  maxWidth: ContentWidths.reading,
+                ),
+                padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+                child: searchBarBuilder(false),
+              ),
             ),
           ],
         ),

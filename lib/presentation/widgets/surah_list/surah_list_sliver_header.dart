@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/config/theme/app_color.dart';
+import '../../../core/layout/breakpoints.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../seasonal/night_sky.dart';
 
 class SurahListSliverHeader extends StatelessWidget {
   const SurahListSliverHeader({
@@ -39,7 +40,7 @@ class SurahListSliverHeader extends StatelessWidget {
           pinned: true,
           elevation: 0,
           backgroundColor: colorScheme.brightness == Brightness.dark
-              ? AppColor.surfaceDark
+              ? colorScheme.surface
               : colorScheme.primary,
           iconTheme: IconThemeData(color: colorScheme.onPrimary),
           surfaceTintColor: Colors.transparent,
@@ -52,7 +53,12 @@ class SurahListSliverHeader extends StatelessWidget {
                 ? Padding(
                     key: const ValueKey('search-collapsed'),
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: searchBarBuilder(true),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: ContentWidths.form,
+                      ),
+                      child: searchBarBuilder(true),
+                    ),
                   )
                 : Text(
                     localizations.surahs,
@@ -73,10 +79,13 @@ class SurahListSliverHeader extends StatelessWidget {
           flexibleSpace: FlexibleSpaceBar(
             titlePadding: EdgeInsets.zero,
             background: Container(
-              decoration: BoxDecoration(
-                color: colorScheme.brightness == Brightness.dark
-                    ? AppColor.surfaceDark
-                    : colorScheme.primary,
+              decoration: seasonalSky(
+                context,
+                BoxDecoration(
+                  color: colorScheme.brightness == Brightness.dark
+                      ? colorScheme.surface
+                      : colorScheme.primary,
+                ),
               ),
               child: SafeArea(
                 child: Padding(
@@ -89,7 +98,12 @@ class SurahListSliverHeader extends StatelessWidget {
                     alignment: Alignment.bottomCenter,
                     child: isCollapsed
                         ? const SizedBox.shrink()
-                        : searchBarBuilder(false),
+                        : ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: ContentWidths.form,
+                            ),
+                            child: searchBarBuilder(false),
+                          ),
                   ),
                 ),
               ),

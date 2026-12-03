@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Wolof Quran";
+"NSCameraUsageDescription" = "The app does not use the camera. A video library included to share verses as videos contains camera features, which iOS requires to be declared.";
 "NSMicrophoneUsageDescription" = "Microphone access may be requested by the iOS audio system used by the app for audio playback and audio routing. The app does not record audio.";

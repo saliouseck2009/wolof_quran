@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
-import '../../core/config/theme/app_color.dart';
+import '../../core/layout/adaptive_list.dart';
+import '../../core/layout/content_constraint.dart';
 import '../../core/services/audio_download_queue_service.dart';
 import '../../core/services/audio_player_service.dart';
 import '../../domain/entities/reciter.dart';
@@ -21,6 +22,7 @@ import '../cubits/surah_mini_player_cubit.dart';
 import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
 import '../widgets/snackbar.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class SurahAudioListPage extends StatelessWidget {
   static const String routeName = '/surah-audio-list';
@@ -276,78 +278,80 @@ class _SurahAudioListBody extends StatelessWidget {
                               playerState: playerState,
                               translation: translation,
                             ),
-                            SliverPadding(
-                              padding: const EdgeInsets.fromLTRB(
-                                16,
-                                8,
-                                16,
-                                120,
-                              ),
-                              sliver: SliverList.builder(
-                                itemCount: 114,
-                                itemBuilder: (context, index) {
-                                  final surahNumber = index + 1;
-                                  final isDownloaded = chaptersState
-                                      .isSurahDownloaded(surahNumber);
-                                  final isAvailableRemotely =
-                                      !hasAvailabilityData ||
-                                      (remoteAvailableSet?.contains(
-                                            surahNumber,
-                                          ) ??
-                                          false);
-                                  final queueTask = queueState.taskFor(
-                                    reciter.id,
-                                    surahNumber,
-                                  );
-                                  final isDownloading =
-                                      queueTask?.status ==
-                                      QueuedAudioDownloadStatus.downloading;
-                                  final isQueued =
-                                      queueTask?.status ==
-                                      QueuedAudioDownloadStatus.queued;
-                                  final isFailed =
-                                      queueTask?.status ==
-                                      QueuedAudioDownloadStatus.failed;
-                                  final downloadProgress =
-                                      queueTask?.progress ?? 0.0;
-                                  final queuePosition = queueState
-                                      .queuedPositionFor(
-                                        reciter.id,
-                                        surahNumber,
-                                      );
-                                  final isNowPlaying =
-                                      playerState.hasActiveSurah &&
-                                      playerState.surahNumber == surahNumber &&
-                                      playerState.reciterId == reciter.id;
-
-                                  final translatedName =
-                                      QuranSettingsCubit.getSurahNameInTranslation(
-                                        surahNumber,
-                                        translation,
-                                      );
-
-                                  return _SurahTrackTile(
-                                    surahNumber: surahNumber,
-                                    surahNameArabic: quran.getSurahNameArabic(
+                            SliverContentConstraint(
+                              margin: 16,
+                              sliver: SliverPadding(
+                                padding: const EdgeInsets.only(
+                                  top: 8,
+                                  bottom: 120,
+                                ),
+                                sliver: SliverAdaptiveList(
+                                  itemCount: 114,
+                                  itemBuilder: (context, index) {
+                                    final surahNumber = index + 1;
+                                    final isDownloaded = chaptersState
+                                        .isSurahDownloaded(surahNumber);
+                                    final isAvailableRemotely =
+                                        !hasAvailabilityData ||
+                                        (remoteAvailableSet?.contains(
+                                              surahNumber,
+                                            ) ??
+                                            false);
+                                    final queueTask = queueState.taskFor(
+                                      reciter.id,
                                       surahNumber,
-                                    ),
-                                    surahNameTranslated: translatedName,
-                                    versesCount: quran.getVerseCount(
-                                      surahNumber,
-                                    ),
-                                    isDownloaded: isDownloaded,
-                                    isDownloading: isDownloading,
-                                    isQueued: isQueued,
-                                    isFailed: isFailed,
-                                    queuePosition: queuePosition,
-                                    downloadProgress: downloadProgress,
-                                    isAvailableRemotely: isAvailableRemotely,
-                                    isNowPlaying: isNowPlaying,
-                                    playerState: playerState,
-                                    reciterId: reciter.id,
-                                    localizations: localizations,
-                                  );
-                                },
+                                    );
+                                    final isDownloading =
+                                        queueTask?.status ==
+                                        QueuedAudioDownloadStatus.downloading;
+                                    final isQueued =
+                                        queueTask?.status ==
+                                        QueuedAudioDownloadStatus.queued;
+                                    final isFailed =
+                                        queueTask?.status ==
+                                        QueuedAudioDownloadStatus.failed;
+                                    final downloadProgress =
+                                        queueTask?.progress ?? 0.0;
+                                    final queuePosition = queueState
+                                        .queuedPositionFor(
+                                          reciter.id,
+                                          surahNumber,
+                                        );
+                                    final isNowPlaying =
+                                        playerState.hasActiveSurah &&
+                                        playerState.surahNumber ==
+                                            surahNumber &&
+                                        playerState.reciterId == reciter.id;
+
+                                    final translatedName =
+                                        QuranSettingsCubit.getSurahNameInTranslation(
+                                          surahNumber,
+                                          translation,
+                                        );
+
+                                    return _SurahTrackTile(
+                                      surahNumber: surahNumber,
+                                      surahNameArabic: quran.getSurahNameArabic(
+                                        surahNumber,
+                                      ),
+                                      surahNameTranslated: translatedName,
+                                      versesCount: quran.getVerseCount(
+                                        surahNumber,
+                                      ),
+                                      isDownloaded: isDownloaded,
+                                      isDownloading: isDownloading,
+                                      isQueued: isQueued,
+                                      isFailed: isFailed,
+                                      queuePosition: queuePosition,
+                                      downloadProgress: downloadProgress,
+                                      isAvailableRemotely: isAvailableRemotely,
+                                      isNowPlaying: isNowPlaying,
+                                      playerState: playerState,
+                                      reciterId: reciter.id,
+                                      localizations: localizations,
+                                    );
+                                  },
+                                ),
                               ),
                             ),
                           ],
@@ -462,14 +466,17 @@ class _ReciterSliverHeader extends StatelessWidget {
       flexibleSpace: FlexibleSpaceBar(
         collapseMode: CollapseMode.pin,
         background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                AppColor.primary,
-                AppColor.primary.withValues(alpha: 0.7),
-              ],
+          decoration: seasonalSky(
+            context,
+            BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colorScheme.primary,
+                  colorScheme.primary.withValues(alpha: 0.7),
+                ],
+              ),
             ),
           ),
           child: SafeArea(

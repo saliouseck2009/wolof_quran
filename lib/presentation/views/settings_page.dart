@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/layout/breakpoints.dart';
+import '../../core/layout/content_constraint.dart';
 import '../../core/config/localization/localization_service.dart';
 import '../../core/services/app_info_service.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -9,9 +11,11 @@ import 'privacy_policy_page.dart';
 import 'support_page.dart';
 import '../cubits/language_cubit.dart';
 import '../cubits/theme_cubit.dart';
+import '../widgets/settings/seasonal_theme_settings_item.dart';
 import '../widgets/settings/settings_choice_menu_item.dart';
 import '../widgets/settings/settings_header.dart';
 import '../widgets/settings/settings_menu_item.dart';
+import '../widgets/seasonal/night_sky.dart';
 
 class SettingsPage extends StatefulWidget {
   static const String routeName = "/settings";
@@ -51,12 +55,17 @@ class _SettingsPageState extends State<SettingsPage> {
         backgroundColor: colorScheme.brightness == Brightness.dark
             ? colorScheme.surface
             : colorScheme.primary,
+        flexibleSpace: const SeasonalSky(),
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: centredPadding(
+          context,
+          const EdgeInsets.all(16),
+          maxWidth: ContentWidths.form,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -158,6 +167,7 @@ class _SettingsMenu extends StatelessWidget {
           ],
           onSelected: themeCubit.changeTheme,
         ),
+        const SeasonalThemeSettingsItem(),
         const SizedBox(height: 16),
         SettingsMenuItem(
           icon: Icons.settings_applications,

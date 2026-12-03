@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
-import '../../../core/config/theme/app_color.dart';
 import '../../../core/helpers/revelation_place_enum.dart';
 import '../../../domain/usecases/get_downloaded_surahs_usecase.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -10,11 +9,22 @@ import '../../../service_locator.dart';
 import '../../blocs/surah_download_status_bloc.dart';
 import '../../cubits/surah_detail_cubit.dart';
 import 'surah_detail_play_button.dart';
+import '../seasonal/night_sky.dart';
 
 class SurahDetailAppBar extends StatelessWidget {
   final SurahDetailLoaded state;
 
-  const SurahDetailAppBar({super.key, required this.state});
+  /// Opens the go-to-verse dialog: a field in the header while it is open,
+  /// an icon in the bar once the header has scrolled away.
+  final VoidCallback? onGoToVerse;
+  final bool isCollapsed;
+
+  const SurahDetailAppBar({
+    super.key,
+    required this.state,
+    this.onGoToVerse,
+    this.isCollapsed = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +38,14 @@ class SurahDetailAppBar extends StatelessWidget {
         getDownloadedSurahsUseCase: locator<GetDownloadedSurahsUseCase>(),
       ),
       child: SliverAppBar(
-        expandedHeight: 150,
+        expandedHeight: onGoToVerse == null ? 150 : 210,
         floating: false,
         pinned: true,
         centerTitle: false,
         titleSpacing: 0,
         elevation: 0,
         backgroundColor: colorScheme.brightness == Brightness.dark
-            ? AppColor.surfaceDark
+            ? colorScheme.surface
             : colorScheme.primary,
         iconTheme: IconThemeData(color: colorScheme.onPrimary),
         title: Text(
@@ -49,6 +59,12 @@ class SurahDetailAppBar extends StatelessWidget {
           ),
         ),
         actions: [
+          if (onGoToVerse != null && isCollapsed)
+            IconButton(
+              tooltip: localizations.goToVerse,
+              icon: Icon(Icons.move_down, color: colorScheme.onPrimary),
+              onPressed: onGoToVerse,
+            ),
           SurahPlayButton(
             surahNumber: state.surahNumber,
             surahName: state.surahNameTranslated,
@@ -105,10 +121,13 @@ class SurahDetailAppBar extends StatelessWidget {
         flexibleSpace: FlexibleSpaceBar(
           titlePadding: EdgeInsets.zero,
           background: Container(
-            decoration: BoxDecoration(
-              color: colorScheme.brightness == Brightness.dark
-                  ? AppColor.surfaceDark
-                  : colorScheme.primary,
+            decoration: seasonalSky(
+              context,
+              BoxDecoration(
+                color: colorScheme.brightness == Brightness.dark
+                    ? colorScheme.surface
+                    : colorScheme.primary,
+              ),
             ),
             child: SafeArea(
               child: Padding(
@@ -117,6 +136,7 @@ class SurahDetailAppBar extends StatelessWidget {
                   state: state,
                   localizations: localizations,
                   revelationType: revelationType,
+                  onGoToVerse: onGoToVerse,
                 ),
               ),
             ),
@@ -191,12 +211,14 @@ class SurahHeaderContent extends StatelessWidget {
   final SurahDetailLoaded state;
   final AppLocalizations localizations;
   final dynamic revelationType;
+  final VoidCallback? onGoToVerse;
 
   const SurahHeaderContent({
     super.key,
     required this.state,
     required this.localizations,
     required this.revelationType,
+    this.onGoToVerse,
   });
 
   @override
@@ -221,6 +243,13 @@ class SurahHeaderContent extends StatelessWidget {
           localizations: localizations,
           revelationType: revelationType,
         ),
+        if (onGoToVerse != null) ...[
+          const SizedBox(height: 14),
+          _GoToVerseField(
+            label: localizations.goToVerseHint(state.versesCount),
+            onTap: onGoToVerse!,
+          ),
+        ],
       ],
     );
   }
@@ -293,6 +322,57 @@ class SurahInfoChip extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Looks like a search field so that it reads as "type a verse number here";
+/// a tap opens the go-to-verse dialog.
+class _GoToVerseField extends StatelessWidget {
+  const _GoToVerseField({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = colorScheme.brightness == Brightness.dark;
+    final foreground = isDark ? colorScheme.onSurface : colorScheme.primary;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Material(
+        color: isDark
+            ? colorScheme.surfaceContainerHigh
+            : colorScheme.onPrimary,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              children: [
+                Icon(Icons.search, size: 20, color: foreground),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                Icon(Icons.move_down, size: 20, color: foreground),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

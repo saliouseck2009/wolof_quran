@@ -398,6 +398,107 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String shareDefaultTextRange(
+    String surahName,
+    int firstVerse,
+    int lastVerse,
+  ) {
+    return 'Daily Inspiration - $surahName - Verses $firstVerse–$lastVerse';
+  }
+
+  @override
+  String get shareVersesTitle => 'Verses';
+
+  @override
+  String get shareFromVerse => 'From verse';
+
+  @override
+  String get shareToVerse => 'to verse';
+
+  @override
+  String shareVideoTooLong(int minutes) {
+    return 'Video too long (maximum $minutes min). Pick fewer verses.';
+  }
+
+  @override
+  String shareVideoLongForStatus(int seconds) {
+    return 'Longer than $seconds s: a WhatsApp status will cut the video.';
+  }
+
+  @override
+  String shareAudioMissingVerses(String verses) {
+    return 'No downloaded audio for verses: $verses.';
+  }
+
+  @override
+  String shareVideoProgress(int current, int total) {
+    return 'Verse $current of $total';
+  }
+
+  @override
+  String get shareToolText => 'Text';
+
+  @override
+  String get shareToolBackground => 'Background';
+
+  @override
+  String shareToolVersesRange(int first, int last) {
+    return 'Verses $first–$last';
+  }
+
+  @override
+  String get shareImageShort => 'Image';
+
+  @override
+  String get shareVideoShort => 'Video';
+
+  @override
+  String shareVerseLabel(int verse) {
+    return 'Verse $verse';
+  }
+
+  @override
+  String shareBackgroundNamed(String name) {
+    return 'Background · $name';
+  }
+
+  @override
+  String get shareModeBoth => 'Arabic + translation';
+
+  @override
+  String get shareModeArabic => 'Arabic';
+
+  @override
+  String get shareModeTranslation => 'Translation';
+
+  @override
+  String get shareBgMushaf => 'My Mushaf';
+
+  @override
+  String get shareBgIvory => 'Ivory';
+
+  @override
+  String get shareBgCream => 'Cream';
+
+  @override
+  String get shareBgSand => 'Sand';
+
+  @override
+  String get shareBgGold => 'Gold';
+
+  @override
+  String get shareBgSage => 'Sage';
+
+  @override
+  String get shareBgDeepGreen => 'Deep green';
+
+  @override
+  String get shareBgNight => 'Night';
+
+  @override
+  String get shareBgBlack => 'Black';
+
+  @override
   String get bookmarkAdded => 'Bookmark added';
 
   @override
@@ -1810,4 +1911,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get anotherVerse => 'Another verse';
+
+  @override
+  String get ramadanGreeting => 'Ramadan Mubarak';
+
+  @override
+  String get ramadanTagline => 'The month of the Quran';
+
+  @override
+  String get ramadanTheme => 'Ramadan theme';
+
+  @override
+  String get ramadanThemeSubtitle => 'Dress the app in the colors of Ramadan';
+
+  @override
+  String ramadanDay(int day) {
+    return 'Day $day of Ramadan';
+  }
+
+  @override
+  String ramadanNight(int night) {
+    return 'Night $night of Ramadan';
+  }
+
+  @override
+  String ramadanTonight(int night) {
+    return 'Tonight: night $night';
+  }
+
+  @override
+  String get ramadanStartsTonight => 'Ramadan begins tonight';
+
+  @override
+  String get ramadanLastTenNights => 'The last ten nights';
+
+  @override
+  String get eidGreeting => 'Eid Mubarak';
+
+  @override
+  String get eidTagline => 'A blessed Eid to you and your loved ones';
+
+  @override
+  String get ramadanAdjustDate => 'Adjust the date';
+
+  @override
+  String get ramadanStartTitle => 'Start of your Ramadan';
+
+  @override
+  String get ramadanStartSubtitle =>
+      'Which day did your community begin fasting?';
+
+  @override
+  String ramadanStartToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get ramadanStartOutside => 'Outside Ramadan';
+
+  @override
+  String get ramadanStartNote =>
+      'The days and nights of the app follow this choice. You can change it at any time.';
+
+  @override
+  String get ramadanStartSetting => 'Start of Ramadan';
+
+  @override
+  String get ramadanStartKhatm => 'Start my Khatm';
+
+  @override
+  String get ramadanKhatmName => 'Ramadan Khatm';
+
+  @override
+  String get shareBgRamadan => 'Ramadan night';
+
+  @override
+  String get goToVerse => 'Go to verse';
+
+  @override
+  String goToVerseField(int max) {
+    return 'Verse number (1 to $max)';
+  }
+
+  @override
+  String goToVerseInvalid(int max) {
+    return 'Enter a number between 1 and $max';
+  }
+
+  @override
+  String get goToVerseConfirm => 'Go';
+
+  @override
+  String verseLabel(int number) {
+    return 'Verse $number';
+  }
+
+  @override
+  String get searchReferenceHint =>
+      'Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.';
+
+  @override
+  String goToVerseHint(int max) {
+    return 'Go to a verse (1 to $max)';
+  }
 }
