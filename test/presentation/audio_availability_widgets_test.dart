@@ -33,6 +33,7 @@ import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/surah_detail_cubit.dart';
 import 'package:wolof_quran/presentation/utils/download_network_guard.dart';
 import 'package:wolof_quran/presentation/widgets/ayah_play_button.dart';
+import 'package:wolof_quran/presentation/widgets/daily_inspiration_share_modal.dart';
 import 'package:wolof_quran/presentation/widgets/quran_settings/quran_settings_menu.dart';
 import 'package:wolof_quran/presentation/widgets/reciter_chapters/chapter_card.dart';
 import 'package:wolof_quran/presentation/widgets/surah_detail/surah_detail_app_bar.dart';
@@ -855,6 +856,103 @@ void main() {
         await quranSettingsCubit.close();
         await availabilityCubit.close();
         await ayahPlaybackCubit.close();
+        await audioManagementCubit.close();
+        if (locator.isRegistered<AudioRepository>()) {
+          locator.unregister<AudioRepository>();
+        }
+      },
+    );
+
+    testWidgets(
+      'sharing a video without the surah audio offers to download it first',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        if (locator.isRegistered<AudioRepository>()) {
+          locator.unregister<AudioRepository>();
+        }
+        locator.registerLazySingleton<AudioRepository>(
+          () => _FakeAudioRepository(),
+        );
+
+        final audioManagementCubit = _SpyAudioManagementCubit();
+        final availabilityRepository = _InMemoryAudioAvailabilityRepository([
+          AudioAvailabilitySnapshot(
+            reciterId: reciter.id,
+            catalogVersion: 2,
+            availableSurahs: const [114],
+            unreadNewSurahs: const [],
+            lastCheckedAt: DateTime.now(),
+          ),
+        ]);
+        final availabilityCubit = AudioAvailabilityCubit(
+          refreshAudioAvailabilityUseCase: RefreshAudioAvailabilityUseCase(
+            availabilityRepository,
+          ),
+          getCachedAudioAvailabilityUseCase: GetCachedAudioAvailabilityUseCase(
+            availabilityRepository,
+          ),
+          markAudioUpdatesSeenUseCase: MarkAudioUpdatesSeenUseCase(
+            availabilityRepository,
+          ),
+        );
+        await availabilityCubit.refreshReciter(reciter.id, force: true);
+        final quranSettingsCubit = _TestQuranSettingsCubit()
+          ..setSelectedReciter(reciter);
+
+        // Above the app, as in main.dart: the download sheet opens on
+        // its own route and reads the same cubits.
+        await tester.pumpWidget(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider<QuranSettingsCubit>.value(value: quranSettingsCubit),
+              BlocProvider<AudioManagementCubit>.value(
+                value: audioManagementCubit,
+              ),
+              BlocProvider<AudioAvailabilityCubit>.value(
+                value: availabilityCubit,
+              ),
+            ],
+            child: _buildLocalizedApp(
+              DailyInspirationShareModal(
+                verseNumber: 2,
+                arabicText: quran.getVerse(114, 2, verseEndSymbol: false),
+                translation: 'The King of mankind,',
+                translationSource: 'Saheeh International',
+                surahName: 'An-Nas',
+                surahNumber: 114,
+                translationId: quran.Translation.enSaheeh,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Video'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.textContaining('The video needs the recitation of this surah'),
+          findsOneWidget,
+        );
+        expect(audioManagementCubit.downloadCallCount, 0);
+
+        await tester.tap(find.text('Download'));
+        // The sheet now shows an endless progress bar: no pumpAndSettle.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(audioManagementCubit.downloadCallCount, 1);
+        expect(audioManagementCubit.lastReciterId, reciter.id);
+        expect(audioManagementCubit.lastSurahNumber, 114);
+
+        // Closing the sheet mid-download does not build the video.
+        await tester.tap(find.text('Close'));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.textContaining('The video needs'), findsNothing);
+
+        await quranSettingsCubit.close();
+        await availabilityCubit.close();
         await audioManagementCubit.close();
         if (locator.isRegistered<AudioRepository>()) {
           locator.unregister<AudioRepository>();

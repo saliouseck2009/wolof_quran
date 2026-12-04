@@ -3363,6 +3363,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to a verse (1 to {max})'**
   String goToVerseHint(int max);
+
+  /// Download prompt shown when sharing a verse video without the surah audio on the device
+  ///
+  /// In en, this message translates to:
+  /// **'The video needs the recitation of this surah, which is not downloaded yet. Download it now to create the video.'**
+  String get shareVideoNeedsAudio;
+
+  /// Button once the surah audio is downloaded: goes on to build the verse video
+  ///
+  /// In en, this message translates to:
+  /// **'Create the video'**
+  String get shareVideoCreate;
 }
 
 class _AppLocalizationsDelegate

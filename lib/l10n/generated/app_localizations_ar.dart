@@ -2037,4 +2037,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String goToVerseHint(int max) {
     return 'الانتقال إلى آية (من 1 إلى $max)';
   }
+
+  @override
+  String get shareVideoNeedsAudio =>
+      'يحتاج الفيديو إلى تلاوة هذه السورة، وهي غير محمّلة بعد. حمّلها الآن لإنشاء الفيديو.';
+
+  @override
+  String get shareVideoCreate => 'إنشاء الفيديو';
 }

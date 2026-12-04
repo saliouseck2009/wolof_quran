@@ -553,5 +553,7 @@
   "goToVerseConfirm": "Aller",
   "verseLabel": "Verset {number}",
   "searchReferenceHint": "Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset.",
-  "goToVerseHint": "Aller à un verset (1 à {max})"
+  "goToVerseHint": "Aller à un verset (1 à {max})",
+  "shareVideoNeedsAudio": "La vidéo a besoin de la récitation de cette sourate, qui n'est pas encore téléchargée. Téléchargez-la maintenant pour créer la vidéo.",
+  "shareVideoCreate": "Créer la vidéo"
 }
