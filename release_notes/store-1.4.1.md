@@ -1,4 +1,4 @@
-# Coran Wolof — notes de version 1.4.1 (build 17)
+# Coran Wolof — notes de version 1.4.1 (build 18)
 
 Ce qui change depuis la 1.4.0 :
 
