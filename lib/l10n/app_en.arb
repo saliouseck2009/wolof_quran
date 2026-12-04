@@ -2196,5 +2196,9 @@
   "searchReferenceHint": "Tip: type a reference such as 2:255 or Baqara 255 to open a verse directly.",
   "@searchReferenceHint": {"description": "Hint on the empty search screen explaining verse references"},
   "goToVerseHint": "Go to a verse (1 to {max})",
-  "@goToVerseHint": {"description": "Tappable field in the surah header that opens the go-to-verse dialog", "placeholders": {"max": {"type": "int"}}}
+  "@goToVerseHint": {"description": "Tappable field in the surah header that opens the go-to-verse dialog", "placeholders": {"max": {"type": "int"}}},
+  "shareVideoNeedsAudio": "The video needs the recitation of this surah, which is not downloaded yet. Download it now to create the video.",
+  "@shareVideoNeedsAudio": {"description": "Download prompt shown when sharing a verse video without the surah audio on the device"},
+  "shareVideoCreate": "Create the video",
+  "@shareVideoCreate": {"description": "Button once the surah audio is downloaded: goes on to build the verse video"}
 }

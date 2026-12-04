@@ -2014,4 +2014,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String goToVerseHint(int max) {
     return 'Go to a verse (1 to $max)';
   }
+
+  @override
+  String get shareVideoNeedsAudio =>
+      'The video needs the recitation of this surah, which is not downloaded yet. Download it now to create the video.';
+
+  @override
+  String get shareVideoCreate => 'Create the video';
 }

@@ -7,12 +7,18 @@ import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
 import 'snackbar.dart';
 
+/// Offers to download the audio of a surah; true once it is downloaded
+/// and the user confirmed. [promptMessage] replaces the default "download
+/// it first" text, and [completedActionLabel] the OK of the last step, for
+/// callers that do something else than play once it is there.
 Future<bool> showAudioDownloadToPlayModal({
   required BuildContext context,
   required String reciterId,
   required int surahNumber,
   required String surahName,
   required bool isAvailableRemotely,
+  String? promptMessage,
+  String? completedActionLabel,
 }) async {
   final result = await showModalBottomSheet<bool>(
     context: context,
@@ -24,6 +30,8 @@ Future<bool> showAudioDownloadToPlayModal({
       surahNumber: surahNumber,
       surahName: surahName,
       isAvailableRemotely: isAvailableRemotely,
+      promptMessage: promptMessage,
+      completedActionLabel: completedActionLabel,
     ),
   );
 
@@ -37,12 +45,16 @@ class _AudioDownloadToPlayModal extends StatefulWidget {
   final int surahNumber;
   final String surahName;
   final bool isAvailableRemotely;
+  final String? promptMessage;
+  final String? completedActionLabel;
 
   const _AudioDownloadToPlayModal({
     required this.reciterId,
     required this.surahNumber,
     required this.surahName,
     required this.isAvailableRemotely,
+    this.promptMessage,
+    this.completedActionLabel,
   });
 
   @override
@@ -281,7 +293,7 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
     switch (_step) {
       case _DownloadModalStep.prompt:
         return widget.isAvailableRemotely
-            ? localizations.audioNotAvailable
+            ? widget.promptMessage ?? localizations.audioNotAvailable
             : localizations.audioNotYetAvailable;
       case _DownloadModalStep.downloading:
         return progressPercent == null
@@ -345,7 +357,10 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             child: FilledButton(
               style: primaryButtonStyle,
               onPressed: () => Navigator.of(context).pop(true),
-              child: Text(MaterialLocalizations.of(context).okButtonLabel),
+              child: Text(
+                widget.completedActionLabel ??
+                    MaterialLocalizations.of(context).okButtonLabel,
+              ),
             ),
           ),
         ];

@@ -18,10 +18,12 @@ import 'package:wolof_quran/core/utils/constants/constants.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/mushaf/mushaf_bloc.dart';
+import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_detail_cubit.dart';
 import '../utils/verse_video_selection.dart';
+import 'audio_download_to_play_modal.dart';
 import 'snackbar.dart';
 
 void showDailyInspirationShareModal(
@@ -104,6 +106,9 @@ class _DailyInspirationShareModalState
 
   VerseVideoBuilder? _videoBuilder;
   bool _videoCancelled = false;
+
+  /// Set while the video button checks the audio, or offers to download it.
+  bool _checkingVideoAudio = false;
 
   /// Verses encoded so far and their total, while a video is built.
   final ValueNotifier<(int, int)?> _videoProgress = ValueNotifier(null);
@@ -1189,6 +1194,16 @@ class _DailyInspirationShareModalState
   }
 
   Future<void> _shareVideo() async {
+    if (_checkingVideoAudio) return;
+    _checkingVideoAudio = true;
+    final bool canBuild;
+    try {
+      canBuild = await _ensureVideoAudio();
+    } finally {
+      _checkingVideoAudio = false;
+    }
+    if (!canBuild || !mounted) return;
+
     final localizations = AppLocalizations.of(context)!;
     _videoCancelled = false;
     _videoProgress.value = null;
@@ -1199,6 +1214,49 @@ class _DailyInspirationShareModalState
       shareText: _buildShareText(localizations, _firstVerse, _lastVerse),
       fallbackMessage: localizations.shareActionCancelled,
     );
+  }
+
+  /// When the audio of the selected verses is not on the device, offers to
+  /// download the surah and waits for it; true when the video can go ahead.
+  /// Without a reciter or a real surah, lets [_prepareVideo] say why not.
+  Future<bool> _ensureVideoAudio() async {
+    final reciter = context.read<QuranSettingsCubit>().state.selectedReciter;
+    final surah = widget.surahNumber;
+    if (reciter == null || surah < 1 || surah > 114) return true;
+
+    VerseAudioSelection? selection;
+    try {
+      // Read the files again: one may have been deleted since.
+      _surahAudios = null;
+      selection = await _resolveAudioSelection(
+        firstVerse: _firstVerse,
+        lastVerse: _lastVerse,
+        silent: true,
+      );
+    } catch (_) {
+      selection = null;
+    }
+    if (!mounted) return false;
+    if (selection != null && selection.isComplete) return true;
+
+    final localizations = AppLocalizations.of(context)!;
+    final downloaded = await showAudioDownloadToPlayModal(
+      context: context,
+      reciterId: reciter.id,
+      surahNumber: surah,
+      surahName: widget.surahName,
+      isAvailableRemotely: context
+          .read<AudioAvailabilityCubit>()
+          .state
+          .isSurahAvailable(reciter.id, surah),
+      promptMessage: localizations.shareVideoNeedsAudio,
+      completedActionLabel: localizations.shareVideoCreate,
+    );
+    if (!mounted || !downloaded) return false;
+
+    _surahAudios = null;
+    await _refreshAudioSelection();
+    return mounted;
   }
 
   /// Builds the video of the selected verses; `null`, after telling the

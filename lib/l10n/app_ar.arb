@@ -562,5 +562,7 @@
   "goToVerseConfirm": "انتقال",
   "verseLabel": "الآية {number}",
   "searchReferenceHint": "نصيحة: اكتب مرجعًا مثل 2:255 أو البقرة 255 لفتح الآية مباشرة.",
-  "goToVerseHint": "الانتقال إلى آية (من 1 إلى {max})"
+  "goToVerseHint": "الانتقال إلى آية (من 1 إلى {max})",
+  "shareVideoNeedsAudio": "يحتاج الفيديو إلى تلاوة هذه السورة، وهي غير محمّلة بعد. حمّلها الآن لإنشاء الفيديو.",
+  "shareVideoCreate": "إنشاء الفيديو"
 }

@@ -2033,4 +2033,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String goToVerseHint(int max) {
     return 'Aller à un verset (1 à $max)';
   }
+
+  @override
+  String get shareVideoNeedsAudio =>
+      'La vidéo a besoin de la récitation de cette sourate, qui n\'est pas encore téléchargée. Téléchargez-la maintenant pour créer la vidéo.';
+
+  @override
+  String get shareVideoCreate => 'Créer la vidéo';
 }
