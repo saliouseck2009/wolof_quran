@@ -13,7 +13,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| P0-1 | Branche `feat/quiz`, contenu suivi, dossiers, `CLAUDE.md` | À faire | | |
+| P0-1 | Branche `feat/quiz`, contenu suivi, dossiers, `CLAUDE.md` | Fait (15/12) | 76745c5 | Build : `OK version 20261215-291898ac`, identique au manifeste en ligne. Dossiers `quiz/` créés avec leur premier fichier (P0-2), pas de `.gitkeep` |
 | P0-2 | Source de contenu (HTTP / fichiers), installation des packs | À faire | | |
 | P0-3 | Poppins 500 et 600, couleurs du quiz | À faire | | |
 | P0-4 | Horloge injectable, tests de dates | À faire | | |
