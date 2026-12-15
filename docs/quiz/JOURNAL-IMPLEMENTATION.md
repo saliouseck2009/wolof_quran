@@ -18,7 +18,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | P0-3 | Poppins 500 et 600, couleurs du quiz | Fait (15/12) | 5b96837 | Poppins Medium, SemiBold et ExtraBold (google/fonts, OFL dans `fonts/Poppins-OFL.txt`). `QuizColors` (`lib/core/quiz/quiz_colors.dart`), 34 couleurs relevées dans les 13 écrans du prototype |
 | P0-4 | Horloge injectable, tests de dates | Fait (15/12) | d49723b | `QuizClock` (`lib/core/quiz/quiz_clock.dart`) sur `package:clock` : `now()`, `nowUtc()`, `today()` en `LocalDate`, jours de debug. 9 tests, verts avec `TZ=` Kiritimati (+14), Pago Pago (−11), New York (heure d'été), Dakar, Lord Howe (décalage de 30 min) |
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
-| P0-6 | Vérifier `quran.dart` du cache pub | Fait (15/12) | (ce commit) | **Aucune différence.** Archive officielle `quran-1.3.3.tar.gz` (SHA-256 `17e250bf…cced77`, identique à `archive_sha256` de pub.dev et à `pubspec.lock`) : `diff -r` avec `~/.pub-cache/hosted/pub.dev/quran-1.3.3/` ne trouve rien. La date du 30/04 sur `lib/quran.dart` n'est qu'une date de fichier ; le contenu est celui publié. Cache non modifié |
+| P0-6 | Vérifier `quran.dart` du cache pub | Fait (15/12) | fb06fc7 | **Aucune différence.** Archive officielle `quran-1.3.3.tar.gz` (SHA-256 `17e250bf…cced77`, identique à `archive_sha256` de pub.dev et à `pubspec.lock`) : `diff -r` avec `~/.pub-cache/hosted/pub.dev/quran-1.3.3/` ne trouve rien. La date du 30/04 sur `lib/quran.dart` n'est qu'une date de fichier ; le contenu est celui publié. Cache non modifié |
 | T1 | Packs en mémoire | À faire | | |
 | T2 | Texte d'un verset | À faire | | |
 | T3 | Base v5 | À faire | | À valider avant de coder |
@@ -45,6 +45,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (15/12, P0-3) Les nouveaux poids sont en version 4.004 (google/fonts actuel) ; Regular et Bold déjà embarqués sont en 3.010. Même dessin ; à surveiller si un écart de chasse se voit.
 - (15/12, P0-3) `QuizColors` n'est pas enregistré dans les thèmes de l'app : `QuizColors.of(context)` renvoie la palette claire si l'extension manque. Aucun changement dans `theme.dart`, et le quiz garde ses couleurs claires en thème sombre (prototype en clair seulement).
 - (15/12, P0-3) Bordure des réponses : `#DDE3E1` (35 usages dans les écrans du prototype). `#E3E7E6` cité par le brief n'apparaît que dans FunColl et FunCollVide ; `#E6E2D6` seulement dans FunRevVide (ombre des cartes crème, gardée sous le nom `warmShadow`).
+- (15/12, fin de phase 0) Le téléchargement du quiz utilise son propre client Dio avec un `connectTimeout` de 10 s (le client partagé de l'app n'en a pas). Vu sur simulateur : un hôte injoignable laissait la page en chargement plusieurs secondes.
 - (15/12, P0-4) Le changement de fuseau ne peut pas se simuler dans un test Dart déjà lancé (le fuseau est lu au démarrage). Les tests de dates passent quel que soit le fuseau, et ont été lancés sous 6 valeurs de `TZ` : `TZ=Pacific/Kiritimati fvm flutter test test/core/quiz/quiz_clock_test.dart`. La règle qui protège d'un changement de fuseau : le jour d'une réponse est enregistré en `YYYY-MM-DD` au moment de la réponse, jamais recalculé depuis l'instant UTC.
 - (15/12, P0-4) « Avancer d'un jour » décale de jours calendaires (même heure murale), pas de 24 h, pour ne jamais sauter ni répéter un jour au passage à l'heure d'été. Le décalage est ignoré en release et n'est pas sauvegardé (perdu au redémarrage) ; on pourra le garder dans les préférences en T8 si le test à la main le demande.
 - (15/12, P0-4) `LocalDate.today()` (objectifs de lecture) reste sur `DateTime.now()` : hors périmètre. Le quiz n'utilise que `QuizClock.today()`.
@@ -66,3 +67,18 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 ## Points d'arrêt
 
 (Résumé à chaque point d'arrêt : fait, reste, décisions, questions.)
+
+### Point d'arrêt 1 · fin de la phase 0 (15/12)
+
+**Fait.** P0-1, P0-2, P0-3, P0-4 et P0-6 (P0-5 était déjà fait), sur la branche `feat/quiz`, un commit par tâche, rien de poussé. `fvm flutter analyze` : aucun problème. `fvm flutter test` : 419 tests verts (dont 34 du quiz) et 1 échec, `AyahPlayButton opens modal and downloads surah when confirmed`, qui échoue aussi sur `main` (problème déjà connu, sans lien avec le quiz).
+
+**Vérifié sur simulateur iOS** (build debug avec `QUIZ_PROTOTYPE=true`, depuis une copie du dépôt pour ne pas toucher aux fichiers iOS) :
+1. Premier lancement en ligne : la tuile « Quiz (prototype) » ouvre la page, qui télécharge depuis GitHub et affiche `20261215-291898ac`, 18 récits, 33 manches, 280 questions (275 utilisables), « downloaded now ». Sur le disque : `Library/Application Support/quiz_content/current.json` et les trois packs, chacun de la taille `octets_json` du manifeste.
+2. Relance sans réseau (le simulateur n'a pas de mode avion : application réinstallée par-dessus, avec ses données, et une URL de contenu qui ne se résout pas) : mêmes chiffres, lus depuis le contenu installé (« installed (offline copy) »), plus l'erreur.
+3. Premier lancement sans réseau : « No content installed. » et l'erreur.
+
+**Reste à faire.** La phase 1 (T1 à T9). T3 (base v5) et T4 (contrat de progression) seront présentés avant d'être codés.
+
+**Questions à Saliou.**
+- Les fichiers modifiés hors quiz (`README.md`, `ios/Podfile.lock`, `ios/Runner.xcodeproj/project.pbxproj`) et les fichiers non suivis (`Claude outputs/`, `docs/assistant-vocal-propositions.md`) sont restés tels quels, hors de tout commit. Faut-il les traiter à part ?
+- Les décisions du 15/12 ci-dessus (P0-2 à P0-4), en particulier Poppins ExtraBold et `QuizColors` non enregistré dans le thème.

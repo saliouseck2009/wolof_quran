@@ -205,7 +205,9 @@ void _registerQuiz() {
     () => QuizContentRepositoryImpl(
       installer: QuizContentInstaller(
         source: HttpQuizContentSource(
-          dio: locator<Dio>(),
+          // Own client: the shared one has no connect timeout, and a stalled
+          // network would leave the quiz waiting.
+          dio: Dio(BaseOptions(connectTimeout: const Duration(seconds: 10))),
           baseUrl: quizContentBaseUrl,
         ),
         store: locator<QuizContentStore>(),
