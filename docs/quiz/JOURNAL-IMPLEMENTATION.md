@@ -20,9 +20,9 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
 | P0-6 | Vérifier `quran.dart` du cache pub | Fait (15/12) | fb06fc7 | **Aucune différence.** Archive officielle `quran-1.3.3.tar.gz` (SHA-256 `17e250bf…cced77`, identique à `archive_sha256` de pub.dev et à `pubspec.lock`) : `diff -r` avec `~/.pub-cache/hosted/pub.dev/quran-1.3.3/` ne trouve rien. La date du 30/04 sur `lib/quran.dart` n'est qu'une date de fichier ; le contenu est celui publié. Cache non modifié |
 | T1 | Packs en mémoire | Fait (15/12) | 760b5a2 | `RecitsRepository` (`RecitsCatalog` : récits, manches, questions utilisables, `roundQuestions`, `variantsOf`, `frenchVerse`), `QuizRulesRepository` (valeurs par défaut identiques au pack), `QuizTextsRepository` + `formatQuizText`. Lecture paresseuse, gardée en mémoire jusqu'à une nouvelle version. 16 tests sur le vrai `dist/` (18 / 33 / 280 → 275, retraits, 184 bonnes réponses en premier) |
-| T2 | Texte d'un verset | Fait (15/12) | (ce commit) | `VerseTextService` (`lib/core/quiz/`) : `arabic` (package `quran`), `french` (`textes_fr` du pack, `null` et journalisé s'il manque), `reference` (« Al Qasas · 28:9 », « Al Qasas · 28:7-9 »), `verses` pour une plage. 3 tests |
-| T3 | Base v5 | À faire | | À valider avant de coder |
-| T4 | Contrat de progression | À faire | | À valider avant de coder |
+| T2 | Texte d'un verset | Fait (15/12) | 672d4f6 | `VerseTextService` (`lib/core/quiz/`) : `arabic` (package `quran`), `french` (`textes_fr` du pack, `null` et journalisé s'il manque), `reference` (« Al Qasas · 28:9 », « Al Qasas · 28:7-9 »), `verses` pour une plage. 3 tests |
+| T3 | Base v5 | Proposition à valider | | `docs/quiz/PROPOSITION-T3-T4.md` (15/12) |
+| T4 | Contrat de progression | Proposition à valider | | `docs/quiz/PROPOSITION-T3-T4.md` (15/12) ; 5 questions à la fin du document |
 | T5 | Kit d'interface | À faire | | |
 | T6 | Moteur de question | À faire | | |
 | T7 | Récit de Musa | À faire | | |
