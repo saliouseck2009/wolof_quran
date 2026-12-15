@@ -1,0 +1,197 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:wolof_quran/data/datasources/database_helper.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
+
+import '../../../support/quiz/test_database.dart';
+
+const _quizTables = {
+  'quiz_sessions',
+  'quiz_answers',
+  'quiz_review_cards',
+  'quiz_manche_results',
+  'daily_activity',
+};
+
+Future<Set<String>> _names(Database db, String type) async => {
+  for (final row in await db.query(
+    'sqlite_master',
+    columns: ['name'],
+    where: 'type = ?',
+    whereArgs: [type],
+  ))
+    row['name'] as String,
+};
+
+Map<String, Object?> _session(String id, {String status = 'in_progress'}) => {
+  'id': id,
+  'kind': 'manche',
+  'ref': 'm-musa-1',
+  'content_version': 'v',
+  'rules_json': '{}',
+  'params_json': '{}',
+  'items_json': '[]',
+  'queue_json': '[]',
+  'status': status,
+  'created_at': 0,
+  'updated_at': 0,
+};
+
+void main() {
+  setUpAll(sqfliteFfiInit);
+
+  test('a new install creates the quiz tables at version 5', () async {
+    final database = await TestDatabase.open();
+    addTearDown(database.dispose);
+
+    expect(await database.db.getVersion(), 5);
+    expect(DatabaseHelper.schemaVersion, 5);
+    final tables = await _names(database.db, 'table');
+    expect(tables, containsAll(_quizTables));
+    expect(tables, containsAll(['reading_goals', 'bookmarks']));
+    expect(
+      await _names(database.db, 'index'),
+      containsAll([
+        'idx_quiz_sessions_in_progress',
+        'idx_quiz_answers_knowledge',
+        'idx_quiz_answers_date',
+        'idx_quiz_review_cards_due',
+      ]),
+    );
+  });
+
+  test('migrating a v4 database keeps the reading goals', () async {
+    final dir = await Directory.systemTemp.createTemp('quiz_migration');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'v4.db');
+
+    // A database as version 4 of the app left it, with a reading goal.
+    final schemaV4 = File('test/support/quiz/schema_v4.sql').readAsStringSync();
+    final v4 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 4,
+        onCreate: (db, _) async {
+          final sql = schemaV4
+              .split('\n')
+              .where((line) => !line.startsWith('--'))
+              .join('\n');
+          for (final statement in sql.split(';')) {
+            if (statement.trim().isNotEmpty) await db.execute(statement);
+          }
+        },
+      ),
+    );
+    final goal = {
+      'id': 'goal-1',
+      'name': 'Khatm',
+      'status': 'active',
+      'start_page': 1,
+      'total_pages': 604,
+      'mushaf_edition': 'hafs',
+      'start_date': '2026-12-01',
+      'end_date': '2026-12-31',
+      'reminder_enabled': 0,
+      'created_at': 1,
+      'updated_at': 2,
+    };
+    await v4.insert('reading_goals', goal);
+    await v4.insert('reading_goal_pages', {
+      'goal_id': 'goal-1',
+      'page': 1,
+      'validated_at': 3,
+      'validation_id': 'val-1',
+    });
+    expect(await _names(v4, 'table'), isNot(contains('quiz_sessions')));
+    await v4.close();
+
+    final v5 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    addTearDown(v5.close);
+
+    expect(await v5.getVersion(), 5);
+    expect(await _names(v5, 'table'), containsAll(_quizTables));
+    final goals = await v5.query('reading_goals');
+    expect(goals, hasLength(1));
+    expect(goals.single, containsPair('name', 'Khatm'));
+    expect(goals.single, containsPair('total_pages', 604));
+    expect(await v5.query('reading_goal_pages'), hasLength(1));
+  });
+
+  group('constraints', () {
+    late TestDatabase database;
+
+    setUp(() async => database = await TestDatabase.open());
+    tearDown(() => database.dispose());
+
+    test('an attempt is stored once', () async {
+      final answer = {
+        'session_id': 's1',
+        'item_index': 0,
+        'attempt': 1,
+        'question_id': 'musa-MS01-v1',
+        'knowledge_key': 'recit:musa-MS01',
+        'game': 'recits',
+        'outcome': 'alone',
+        'help_json': '{}',
+        'chosen_index': 0,
+        'answered_at': 0,
+        'local_date': '2026-12-14',
+      };
+      await database.db.insert(QuizSchema.answers, answer);
+
+      await expectLater(
+        database.db.insert(QuizSchema.answers, answer),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(
+        await database.db.insert(
+          QuizSchema.answers,
+          answer,
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        ),
+        0,
+      );
+      await database.db.insert(QuizSchema.answers, {...answer, 'attempt': 2});
+      expect(await database.db.query(QuizSchema.answers), hasLength(2));
+    });
+
+    test('one game in progress per round', () async {
+      await database.db.insert(QuizSchema.sessions, _session('a'));
+
+      await expectLater(
+        database.db.insert(QuizSchema.sessions, _session('b')),
+        throwsA(isA<DatabaseException>()),
+      );
+      // Finished games of the same round are kept.
+      await database.db.insert(
+        QuizSchema.sessions,
+        _session('c', status: 'completed'),
+      );
+      await database.db.insert(
+        QuizSchema.sessions,
+        _session('d', status: 'completed'),
+      );
+      expect(await database.db.query(QuizSchema.sessions), hasLength(3));
+    });
+
+    test('one review card per knowledge', () async {
+      final card = {
+        'knowledge_key': 'recit:musa-MS13',
+        'game': 'recits',
+        'step_index': 0,
+        'due_date': '2026-12-15',
+        'created_at': 0,
+        'updated_at': 0,
+      };
+      await database.db.insert(QuizSchema.reviewCards, card);
+
+      await expectLater(
+        database.db.insert(QuizSchema.reviewCards, card),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
+  });
+}

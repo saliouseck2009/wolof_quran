@@ -1,0 +1,110 @@
+import 'package:sqflite/sqflite.dart';
+
+/// Tables of the quiz progress, added in database version 5.
+///
+/// Instants are INTEGER milliseconds UTC, like the rest of
+/// `DatabaseHelper`; local days are TEXT `YYYY-MM-DD`. The sqlite of
+/// Android 7 (3.9) has no UPSERT: writers use INSERT OR IGNORE then UPDATE.
+class QuizSchema {
+  const QuizSchema._();
+
+  static const String sessions = 'quiz_sessions';
+  static const String answers = 'quiz_answers';
+  static const String reviewCards = 'quiz_review_cards';
+  static const String mancheResults = 'quiz_manche_results';
+
+  /// Shared with the reading of the Mushaf later on.
+  static const String dailyActivity = 'daily_activity';
+
+  static Future<void> create(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $sessions (
+        id TEXT PRIMARY KEY,
+        kind TEXT NOT NULL,
+        ref TEXT NOT NULL,
+        content_version TEXT NOT NULL,
+        rules_json TEXT NOT NULL,
+        params_json TEXT NOT NULL,
+        items_json TEXT NOT NULL,
+        queue_json TEXT NOT NULL,
+        position INTEGER NOT NULL DEFAULT 0,
+        streak INTEGER NOT NULL DEFAULT 0,
+        pending_help_json TEXT,
+        status TEXT NOT NULL,
+        result_json TEXT,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        completed_at INTEGER
+      )
+    ''');
+    // One game in progress per round (and one revision) at most.
+    await db.execute('''
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_quiz_sessions_in_progress
+      ON $sessions (kind, ref) WHERE status = 'in_progress'
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $answers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id TEXT NOT NULL,
+        item_index INTEGER NOT NULL,
+        attempt INTEGER NOT NULL,
+        question_id TEXT NOT NULL,
+        knowledge_key TEXT NOT NULL,
+        game TEXT NOT NULL,
+        outcome TEXT NOT NULL,
+        help_json TEXT NOT NULL,
+        chosen_index INTEGER NOT NULL,
+        duration_ms INTEGER,
+        answered_at INTEGER NOT NULL,
+        local_date TEXT NOT NULL,
+        UNIQUE (session_id, item_index, attempt)
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_answers_knowledge
+      ON $answers (knowledge_key)
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_answers_date
+      ON $answers (local_date)
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $reviewCards (
+        knowledge_key TEXT PRIMARY KEY,
+        game TEXT NOT NULL,
+        step_index INTEGER NOT NULL,
+        due_date TEXT NOT NULL,
+        mastered INTEGER NOT NULL DEFAULT 0,
+        mastered_date TEXT,
+        last_question_id TEXT,
+        last_wrong_date TEXT,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_review_cards_due
+      ON $reviewCards (mastered, due_date)
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $mancheResults (
+        manche_id TEXT PRIMARY KEY,
+        recit_id TEXT NOT NULL,
+        best_stars INTEGER NOT NULL,
+        last_stars INTEGER NOT NULL,
+        completed_count INTEGER NOT NULL,
+        first_completed_at INTEGER NOT NULL,
+        last_completed_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $dailyActivity (
+        local_date TEXT PRIMARY KEY,
+        quiz_answers INTEGER NOT NULL DEFAULT 0,
+        reading_pages INTEGER NOT NULL DEFAULT 0,
+        grace_used INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+  }
+}

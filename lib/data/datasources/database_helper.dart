@@ -1,9 +1,11 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../models/downloaded_surah.dart';
 import '../../domain/entities/bookmark.dart';
 import '../../domain/entities/queued_audio_download_task.dart';
+import 'quiz/quiz_schema.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
@@ -15,6 +17,9 @@ class DatabaseHelper {
   static const String readingGoalPagesTable = 'reading_goal_pages';
   static const String readingValidationsTable = 'reading_validations';
   static const String readingSessionsTable = 'reading_sessions';
+
+  /// Current schema version: 5 adds the quiz tables.
+  static const int schemaVersion = 5;
 
   DatabaseHelper._internal();
 
@@ -32,7 +37,7 @@ class DatabaseHelper {
 
       return await openDatabase(
         path,
-        version: 4,
+        version: schemaVersion,
         onCreate: _createTables,
         onUpgrade: _onUpgrade,
       );
@@ -47,11 +52,29 @@ class DatabaseHelper {
     }
   }
 
+  /// Opens the database at [path] with [factory] and the app's schema and
+  /// migrations, for tests on a real sqlite (sqflite_common_ffi).
+  @visibleForTesting
+  static Future<Database> openForTesting(
+    DatabaseFactory factory,
+    String path,
+  ) {
+    return factory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: schemaVersion,
+        onCreate: _instance._createTables,
+        onUpgrade: _instance._onUpgrade,
+      ),
+    );
+  }
+
   Future<void> _createTables(Database db, int version) async {
     await _createDownloadedSurahsTable(db);
     await _createBookmarksTable(db);
     await _createDownloadQueueTable(db);
     await _createReadingTables(db);
+    await QuizSchema.create(db);
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
@@ -63,6 +86,9 @@ class DatabaseHelper {
     }
     if (oldVersion < 4) {
       await _createReadingTables(db);
+    }
+    if (oldVersion < 5) {
+      await QuizSchema.create(db);
     }
   }
 
