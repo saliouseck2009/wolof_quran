@@ -14,7 +14,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | P0-1 | Branche `feat/quiz`, contenu suivi, dossiers, `CLAUDE.md` | Fait (15/12) | 76745c5 | Build : `OK version 20261215-291898ac`, identique au manifeste en ligne. Dossiers `quiz/` créés avec leur premier fichier (P0-2), pas de `.gitkeep` |
-| P0-2 | Source de contenu (HTTP / fichiers), installation des packs | À faire | | |
+| P0-2 | Source de contenu (HTTP / fichiers), installation des packs | Fait (15/12) | 2ce15f1, 97ac039 | `QuizContentSource` (HTTP, fichiers), `QuizContentInstaller`, `QuizContentStore` (`<support>/quiz_content/<version>/<id>.json`, `current.json` en dernier), page prototype `/quiz-prototype`. 17 tests de contenu + 4 tests de la page |
 | P0-3 | Poppins 500 et 600, couleurs du quiz | À faire | | |
 | P0-4 | Horloge injectable, tests de dates | À faire | | |
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
@@ -36,6 +36,11 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (15/12, brief) Nouvelle tentative après une erreur : en révision seulement ; en manche, la liste reste fixe et l'erreur part en révision le lendemain.
 - (15/12, brief) FunRev : lignes neutres, sans texte de question ni nom du prophète (la maquette de la ligne 7 les montre et donne la réponse de FunRevQ). Maquette à mettre à jour.
 - (15/12, brief) Ordre des récits et noms arabes ajoutés dans `config/recits.json` (pack `recits`, clé `recits`) : ordre proposé, à confirmer.
+
+- (15/12, P0-2) La page « Quiz (prototype) », la route `/quiz-prototype` et la tuile d'accueil (visible seulement avec `QUIZ_PROTOTYPE=true`) arrivent dès la phase 0 : la fin de phase 0 en a besoin. La tuile du brief (phase 1) est donc déjà là.
+- (15/12, P0-2) Les libellés de la page prototype sont des textes de debug en anglais écrits en dur (ce n'est pas un écran de maquette, et elle doit pouvoir afficher une erreur quand le pack `textes` n'est pas encore installé). Les écrans du quiz liront le pack.
+- (15/12, P0-2) Une version déjà installée n'est pas retéléchargée : seul `manifest.json` est relu. Après une installation réussie, les dossiers des autres versions sont supprimés (une partie en cours lit son instantané, pas les packs).
+- (15/12, P0-2) Un `schema` de manifeste différent de 1 est refusé (l'installé reste). `app_version_min` est lu mais pas encore appliqué (V1).
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
