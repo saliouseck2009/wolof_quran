@@ -110,7 +110,27 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Streak flame outline.
   final Color streakStroke;
 
+  /// Streak pill fill.
+  final Color streakBackground;
+
+  /// Streak pill text.
+  final Color onStreak;
+
+  /// Revision header gradient start.
+  final Color revisionHeader;
+
+  /// Revision header gradient end.
+  final Color revisionHeaderEnd;
+
+  /// « Écouter le tafsir » chip text.
+  final Color referenceInk;
+
   const QuizColors({
+    required this.referenceInk,
+    required this.revisionHeaderEnd,
+    required this.revisionHeader,
+    required this.onStreak,
+    required this.streakBackground,
     required this.background,
     required this.surface,
     required this.ink,
@@ -148,6 +168,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
   });
 
   static const QuizColors light = QuizColors(
+    referenceInk: Color(0xFF3A4A9E),
+    revisionHeaderEnd: Color(0xFF5A4510),
+    revisionHeader: Color(0xFF7A5F12),
+    onStreak: Color(0xFFB5521E),
+    streakBackground: Color(0xFFFFF1DC),
     background: Color(0xFFF7F4EC),
     surface: Color(0xFFFFFFFF),
     ink: Color(0xFF1C2B28),
@@ -189,6 +214,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
 
   @override
   QuizColors copyWith({
+    Color? referenceInk,
+    Color? revisionHeaderEnd,
+    Color? revisionHeader,
+    Color? onStreak,
+    Color? streakBackground,
     Color? background,
     Color? surface,
     Color? ink,
@@ -225,6 +255,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
     Color? streakStroke,
   }) {
     return QuizColors(
+      referenceInk: referenceInk ?? this.referenceInk,
+      revisionHeaderEnd: revisionHeaderEnd ?? this.revisionHeaderEnd,
+      revisionHeader: revisionHeader ?? this.revisionHeader,
+      onStreak: onStreak ?? this.onStreak,
+      streakBackground: streakBackground ?? this.streakBackground,
       background: background ?? this.background,
       surface: surface ?? this.surface,
       ink: ink ?? this.ink,
@@ -266,6 +301,19 @@ class QuizColors extends ThemeExtension<QuizColors> {
   QuizColors lerp(ThemeExtension<QuizColors>? other, double t) {
     if (other is! QuizColors) return this;
     return QuizColors(
+      referenceInk: Color.lerp(referenceInk, other.referenceInk, t)!,
+      revisionHeaderEnd: Color.lerp(
+        revisionHeaderEnd,
+        other.revisionHeaderEnd,
+        t,
+      )!,
+      revisionHeader: Color.lerp(revisionHeader, other.revisionHeader, t)!,
+      onStreak: Color.lerp(onStreak, other.onStreak, t)!,
+      streakBackground: Color.lerp(
+        streakBackground,
+        other.streakBackground,
+        t,
+      )!,
       background: Color.lerp(background, other.background, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       ink: Color.lerp(ink, other.ink, t)!,

@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_text_styles.dart';
+
+/// States of an answer.
+enum QuizAnswerState {
+  /// Can be chosen.
+  normal,
+
+  /// Touched, waiting for the result.
+  selected,
+
+  /// The right answer, after answering.
+  correct,
+
+  /// The answer touched, when it is wrong.
+  wrong,
+
+  /// Taken away by « Retirer une réponse », or another answer after the
+  /// result.
+  removed,
+}
+
+/// An answer in relief with its letter (A, B, C).
+class QuizAnswerButton extends StatelessWidget {
+  final String letter;
+  final String text;
+  final QuizAnswerState state;
+
+  /// Null when the answer cannot be touched (after the first touch, or
+  /// removed).
+  final VoidCallback? onTap;
+
+  const QuizAnswerButton({
+    super.key,
+    required this.letter,
+    required this.text,
+    this.state = QuizAnswerState.normal,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final (border, fill, letterFill, letterInk, textInk) = switch (state) {
+      QuizAnswerState.normal => (
+        c.border,
+        c.surface,
+        c.greenLight,
+        c.green,
+        c.ink,
+      ),
+      QuizAnswerState.selected => (
+        c.green,
+        c.greenLight,
+        c.green,
+        c.surface,
+        c.ink,
+      ),
+      QuizAnswerState.correct => (
+        c.success,
+        c.successBackground,
+        c.success.withValues(alpha: 0.55),
+        c.surface,
+        c.ink.withValues(alpha: 0.6),
+      ),
+      QuizAnswerState.wrong => (
+        c.error,
+        c.errorBackground,
+        c.error.withValues(alpha: 0.55),
+        c.surface,
+        c.ink.withValues(alpha: 0.6),
+      ),
+      QuizAnswerState.removed => (
+        c.border.withValues(alpha: 0.6),
+        c.surface.withValues(alpha: 0.6),
+        c.disabled,
+        c.onDisabled,
+        c.onDisabled,
+      ),
+    };
+    final removed = state == QuizAnswerState.removed;
+
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      selected: state == QuizAnswerState.selected,
+      label: '$letter. $text',
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 60),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: border, width: 2),
+            boxShadow: [BoxShadow(color: border, offset: const Offset(0, 4))],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: letterFill,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  letter,
+                  style: QuizTextStyles.poppins(
+                    weight: FontWeight.w700,
+                    color: letterInk,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  text,
+                  style: QuizTextStyles.poppins(
+                    weight: FontWeight.w600,
+                    color: textInk,
+                    decoration: removed ? TextDecoration.lineThrough : null,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
