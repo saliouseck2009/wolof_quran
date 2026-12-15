@@ -1,0 +1,512 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/verse_text_service.dart';
+import '../../../domain/entities/quiz/progress/answer_outcome.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../cubits/quiz/quiz_game_cubit.dart';
+import '../../widgets/quiz/quiz_answer_button.dart';
+import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_pill.dart';
+import '../../widgets/quiz/quiz_progress_segments.dart';
+import '../../widgets/quiz/quiz_result_panel.dart';
+import '../../widgets/quiz/quiz_sheet.dart';
+import '../../widgets/quiz/quiz_story_card.dart';
+import '../../widgets/quiz/quiz_text_styles.dart';
+
+/// What a game shows around the shared question engine.
+class QuizQuestionChrome {
+  /// « RÉCIT DE MUSA · 2/4 », « RÉVISION ».
+  final String Function(QuizGameState state) cardLabel;
+
+  /// موسى, مراجعة.
+  final String Function(QuizItem item) cardArabic;
+
+  final QuizCardTone tone;
+
+  /// One segment per question (a round), or a bar with « 1 / N » (a
+  /// revision, whose length can grow with retries).
+  final bool segmented;
+
+  const QuizQuestionChrome({
+    required this.cardLabel,
+    required this.cardArabic,
+    this.tone = QuizCardTone.story,
+    this.segmented = true,
+  });
+}
+
+/// FunQuestion, FunQVerset, FunBravo and FunOups for any game.
+class QuizQuestionView extends StatelessWidget {
+  final QuizTexts texts;
+  final VerseTextService verses;
+  final QuizQuestionChrome chrome;
+
+  /// The close button: the game decides (FunQuitManche for a round).
+  final VoidCallback onClose;
+
+  const QuizQuestionView({
+    super.key,
+    required this.texts,
+    required this.verses,
+    required this.chrome,
+    required this.onClose,
+  });
+
+  static const _letters = ['A', 'B', 'C', 'D'];
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return BlocBuilder<QuizGameCubit, QuizGameState>(
+      builder: (context, state) {
+        final item = state.item;
+        if (item == null) return Scaffold(backgroundColor: c.background);
+        final showingResult = state.phase == QuizGamePhase.result;
+        return Scaffold(
+          backgroundColor: c.background,
+          body: SafeArea(
+            bottom: !showingResult,
+            child: Column(
+              children: [
+                _TopBar(
+                  state: state,
+                  chrome: chrome,
+                  texts: texts,
+                  onClose: onClose,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (showingResult)
+                          Text(
+                            item.question,
+                            style: QuizTextStyles.poppins(
+                              size: 19,
+                              weight: FontWeight.w700,
+                              color: c.ink.withValues(alpha: 0.55),
+                            ),
+                          )
+                        else
+                          _QuestionCard(
+                            state: state,
+                            item: item,
+                            chrome: chrome,
+                            texts: texts,
+                          ),
+                        const SizedBox(height: 18),
+                        for (var i = 0; i < item.choices.length; i++) ...[
+                          if (i > 0) const SizedBox(height: 12),
+                          QuizAnswerButton(
+                            key: ValueKey('answer-$i'),
+                            letter: _letters[i],
+                            text: item.choices[i].text,
+                            state: _answerState(state, item, i),
+                            onTap:
+                                state.phase == QuizGamePhase.answering &&
+                                    state.help.removedChoice != i
+                                ? () => context.read<QuizGameCubit>().answer(i)
+                                : null,
+                          ),
+                        ],
+                        if (state.error != null) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            state.error!,
+                            style: QuizTextStyles.poppins(
+                              size: 12,
+                              color: c.error,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                if (showingResult)
+                  _resultPanel(context, state, item)
+                else if (state.session.params.helpsAllowed)
+                  _HelpBar(
+                    state: state,
+                    item: item,
+                    texts: texts,
+                    verses: verses,
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static QuizAnswerState _answerState(
+    QuizGameState state,
+    QuizItem item,
+    int i,
+  ) {
+    switch (state.phase) {
+      case QuizGamePhase.answering:
+        return state.help.removedChoice == i
+            ? QuizAnswerState.removed
+            : QuizAnswerState.normal;
+      case QuizGamePhase.submitting:
+        return state.chosenIndex == i
+            ? QuizAnswerState.selected
+            : state.help.removedChoice == i
+            ? QuizAnswerState.removed
+            : QuizAnswerState.normal;
+      case QuizGamePhase.result:
+      case QuizGamePhase.finished:
+        if (item.choices[i].correct) return QuizAnswerState.correct;
+        if (state.chosenIndex == i) return QuizAnswerState.wrong;
+        return QuizAnswerState.removed;
+    }
+  }
+
+  Widget _resultPanel(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+  ) {
+    final outcome = state.outcome ?? AnswerOutcome.wrong;
+    final streak = state.session.streak;
+    final link = item.link;
+    final reference = verses.reference(link.surah, link.ayah, link.ayahEnd);
+    final String subtitle;
+    if (outcome.isCorrect) {
+      final found = texts.get(
+        'question',
+        outcome == AnswerOutcome.alone ? 'trouve_seul' : 'trouve_avec_indice',
+      );
+      subtitle = streak >= 2
+          ? '$found · ${texts.get('question', 'd_affilee', {'n': streak})}'
+          : found;
+    } else {
+      subtitle = texts.get('question', 'bonne_reponse_etait', {
+        'reponse': item.correctChoice.text,
+      });
+    }
+    return QuizResultPanel(
+      key: const ValueKey('result-panel'),
+      success: outcome.isCorrect,
+      title: texts.get('question', outcome.isCorrect ? 'bravo' : 'presque'),
+      subtitle: subtitle,
+      explanation: item.explanation,
+      reference: reference,
+      note: !outcome.isCorrect && state.session.params.sendsToRevision
+          ? texts.get('question', 'revient_revision')
+          : null,
+      continueLabel: texts.get('question', 'continuer'),
+      onContinue: () => context.read<QuizGameCubit>().next(),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  final QuizGameState state;
+  final QuizQuestionChrome chrome;
+  final QuizTexts texts;
+  final VoidCallback onClose;
+
+  const _TopBar({
+    required this.state,
+    required this.chrome,
+    required this.texts,
+    required this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final session = state.session;
+    final streak = session.streak;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 20, 8),
+      child: Row(
+        children: [
+          IconButton(
+            key: const ValueKey('quiz-close'),
+            onPressed: onClose,
+            icon: Icon(Icons.close_rounded, color: c.inkSecondary),
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          ),
+          const SizedBox(width: 4),
+          Expanded(
+            child: chrome.segmented
+                ? QuizProgressSegments(
+                    outcomes: [
+                      for (final outcome in session.firstOutcomes)
+                        if (outcome != null) outcome,
+                    ],
+                    total: session.items.length,
+                  )
+                : Row(
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(5),
+                          child: LinearProgressIndicator(
+                            value: state.number / session.queue.length,
+                            minHeight: 10,
+                            color: c.gold,
+                            backgroundColor: c.track,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        texts.get('jeux', 'revision_compteur', {
+                          'n': state.number,
+                          'total': session.queue.length,
+                        }),
+                        style: QuizTextStyles.poppins(
+                          size: 14,
+                          weight: FontWeight.w700,
+                          color: c.inkSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+          if (streak >= 2) ...[
+            const SizedBox(width: 10),
+            QuizStreakPill(streak: streak),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _QuestionCard extends StatelessWidget {
+  final QuizGameState state;
+  final QuizItem item;
+  final QuizQuestionChrome chrome;
+  final QuizTexts texts;
+
+  const _QuestionCard({
+    required this.state,
+    required this.item,
+    required this.chrome,
+    required this.texts,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return QuizStoryCard(
+      label: chrome.cardLabel(state),
+      arabic: chrome.cardArabic(item),
+      tone: chrome.tone,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (item.reformulated) ...[
+            QuizPill(
+              key: const ValueKey('reformulated'),
+              text: texts.get('question', 'formulee_autrement').toUpperCase(),
+              background: c.gold.withValues(alpha: 0.6),
+              foreground: c.onGold,
+              icon: Icons.replay_rounded,
+              fontSize: 11,
+            ),
+            const SizedBox(height: 10),
+          ],
+          Text(
+            item.question,
+            style: QuizTextStyles.poppins(
+              size: 21,
+              weight: FontWeight.w700,
+              color: c.ink,
+              height: 1.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HelpBar extends StatelessWidget {
+  final QuizGameState state;
+  final QuizItem item;
+  final QuizTexts texts;
+  final VerseTextService verses;
+
+  const _HelpBar({
+    required this.state,
+    required this.item,
+    required this.texts,
+    required this.verses,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final cubit = context.read<QuizGameCubit>();
+    final answering = state.phase == QuizGamePhase.answering;
+    final hint = item.hint;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.lightbulb_outline_rounded,
+                color: c.goldStroke,
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  texts.get('question', 'coup_de_pouce'),
+                  style: QuizTextStyles.poppins(
+                    size: 14,
+                    weight: FontWeight.w700,
+                    color: c.onHint,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: QuizHintButton(
+                  key: const ValueKey('help-remove'),
+                  label: texts.get('question', 'retirer_reponse'),
+                  onPressed: answering && state.help.removedChoice == null
+                      ? cubit.removeAnswer
+                      : null,
+                ),
+              ),
+              // Hidden when the question has no hint verse.
+              if (hint != null) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: QuizHintButton(
+                    key: const ValueKey('help-verse'),
+                    label: texts.get('question', 'voir_verset'),
+                    onPressed: answering
+                        ? () {
+                            cubit.showVerse();
+                            showQuizSheet<void>(
+                              context: context,
+                              builder: (_) => QuizVerseSheet(
+                                surah: hint.surah,
+                                ayah: hint.ayah,
+                                texts: texts,
+                                verses: verses,
+                              ),
+                            );
+                          }
+                        : null,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// FunQVerset: the hint verse in Arabic and French.
+class QuizVerseSheet extends StatelessWidget {
+  final int surah;
+  final int ayah;
+  final QuizTexts texts;
+  final VerseTextService verses;
+
+  const QuizVerseSheet({
+    super.key,
+    required this.surah,
+    required this.ayah,
+    required this.texts,
+    required this.verses,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final french = verses.french(surah, ayah);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                texts.get('question', 'verset_panneau_titre'),
+                style: QuizTextStyles.poppins(
+                  size: 18,
+                  weight: FontWeight.w700,
+                  color: c.ink,
+                ),
+              ),
+            ),
+            QuizPill(
+              text: verses.reference(surah, ayah),
+              background: c.greenLight,
+              foreground: c.greenDark,
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: c.background,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                verses.arabic(surah, ayah),
+                textAlign: TextAlign.right,
+                textDirection: TextDirection.rtl,
+                style: QuizTextStyles.arabic(size: 24, color: c.ink),
+              ),
+              if (french != null) ...[
+                Divider(color: c.warmBorder, height: 24),
+                Text(
+                  french,
+                  style: QuizTextStyles.poppins(
+                    size: 14.5,
+                    color: c.ink,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        // TODO(A0): « Écouter l'explication en wolof » (audio coordinator,
+        // phase 3).
+        const SizedBox(height: 14),
+        Text(
+          texts.get('question', 'avec_indice_info'),
+          textAlign: TextAlign.center,
+          style: QuizTextStyles.poppins(size: 12.5, color: c.inkSecondary),
+        ),
+        const SizedBox(height: 14),
+        QuizPrimaryButton(
+          label: texts.get('question', 'revenir_question'),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ],
+    );
+  }
+}

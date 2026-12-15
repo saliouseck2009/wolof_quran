@@ -1,0 +1,78 @@
+import 'dart:math';
+
+import 'package:clock/clock.dart';
+import 'package:wolof_quran/core/quiz/quiz_clock.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_progress_local_data_source.dart';
+import 'package:wolof_quran/data/repositories/quiz/quiz_progress_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/quiz_rules_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
+import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
+import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
+
+import 'installed_dist.dart';
+import 'test_database.dart';
+
+/// The real content, a real sqlite and a clock the test moves.
+class QuizGameHarness {
+  final InstalledDist dist;
+  final TestDatabase database;
+  DateTime now;
+
+  late final QuizClock clock = QuizClock(clock: Clock(() => now));
+  late final RecitsRepositoryImpl recits = RecitsRepositoryImpl(dist.store);
+  late final QuizRulesRepositoryImpl rules = QuizRulesRepositoryImpl(
+    dist.store,
+  );
+  late final QuizProgressRepository progress = QuizProgressRepositoryImpl(
+    QuizProgressLocalDataSource(() async => database.db),
+    clock,
+  );
+  late final StartMancheUseCase startManche = StartMancheUseCase(
+    recits,
+    rules,
+    progress,
+    clock,
+    random: Random(7),
+  );
+  late final StartRevisionUseCase startRevision = StartRevisionUseCase(
+    recits,
+    rules,
+    progress,
+    clock,
+    random: Random(11),
+  );
+  late final RecordAnswerUseCase record = RecordAnswerUseCase(progress, clock);
+  late final SaveHelpUseCase saveHelp = SaveHelpUseCase(progress);
+
+  QuizGameHarness._(this.dist, this.database, this.now);
+
+  /// Monday 14 December 2026, 10:00 local time.
+  static Future<QuizGameHarness> create() async => QuizGameHarness._(
+    await InstalledDist.create(),
+    await TestDatabase.open(),
+    DateTime(2026, 12, 14, 10),
+  );
+
+  Future<void> dispose() async {
+    await database.dispose();
+    await dist.dispose();
+  }
+
+  void nextDay([int days = 1]) {
+    now = DateTime(now.year, now.month, now.day + days, 10);
+  }
+
+  /// Answers the current turn right or wrong.
+  Future<RecordAnswerResult> answer(
+    QuizSession session, {
+    required bool correct,
+  }) {
+    final entry = session.current!;
+    final item = session.items[entry.itemIndex];
+    final index = correct
+        ? item.correctIndex
+        : item.choices.indexWhere((choice) => !choice.correct);
+    return record(sessionId: session.id, entry: entry, chosenIndex: index);
+  }
+}

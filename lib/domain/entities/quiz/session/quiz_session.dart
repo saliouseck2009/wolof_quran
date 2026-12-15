@@ -1,0 +1,321 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../../core/reading/local_date.dart';
+import '../progress/answer_outcome.dart';
+import '../progress/knowledge_key.dart';
+import '../progress/progress_rules.dart';
+import '../quiz_verse.dart';
+import '../recits_catalog.dart';
+
+enum QuizSessionKind {
+  manche('manche'),
+  revision('revision');
+
+  final String storageName;
+
+  const QuizSessionKind(this.storageName);
+
+  static QuizSessionKind fromStorage(String name) =>
+      values.firstWhere((kind) => kind.storageName == name);
+}
+
+enum QuizSessionStatus {
+  inProgress('in_progress'),
+  completed('completed'),
+  abandoned('abandoned');
+
+  final String storageName;
+
+  const QuizSessionStatus(this.storageName);
+
+  static QuizSessionStatus fromStorage(String name) =>
+      values.firstWhere((status) => status.storageName == name);
+}
+
+/// What the question engine may do in a game. The engine knows nothing
+/// else about the game.
+class QuizGameParams extends Equatable {
+  /// « Retirer une réponse » and « Voir le verset ».
+  final bool helpsAllowed;
+
+  /// Mistakes create review cards (not in the Duel, later).
+  final bool sendsToRevision;
+
+  /// A mistake is asked again later in the same game, once.
+  final bool retryAfterError;
+
+  /// Answers move the review cards (revision).
+  final bool isRevision;
+
+  const QuizGameParams({
+    required this.helpsAllowed,
+    required this.sendsToRevision,
+    required this.retryAfterError,
+    required this.isRevision,
+  });
+
+  static const QuizGameParams manche = QuizGameParams(
+    helpsAllowed: true,
+    sendsToRevision: true,
+    retryAfterError: false,
+    isRevision: false,
+  );
+
+  static const QuizGameParams revision = QuizGameParams(
+    helpsAllowed: true,
+    sendsToRevision: true,
+    retryAfterError: true,
+    isRevision: true,
+  );
+
+  Map<String, Object?> toJson() => {
+    'helps_allowed': helpsAllowed,
+    'sends_to_revision': sendsToRevision,
+    'retry_after_error': retryAfterError,
+    'is_revision': isRevision,
+  };
+
+  factory QuizGameParams.fromJson(Map<String, dynamic> json) => QuizGameParams(
+    helpsAllowed: json['helps_allowed'] as bool? ?? true,
+    sendsToRevision: json['sends_to_revision'] as bool? ?? true,
+    retryAfterError: json['retry_after_error'] as bool? ?? false,
+    isRevision: json['is_revision'] as bool? ?? false,
+  );
+
+  @override
+  List<Object?> get props => [
+    helpsAllowed,
+    sendsToRevision,
+    retryAfterError,
+    isRevision,
+  ];
+}
+
+/// A question as frozen in a game: its text, choices in the displayed
+/// order, explanation and verses. A resume reads this snapshot, never the
+/// content pack.
+class QuizItem extends Equatable {
+  final String questionId;
+  final KnowledgeKey knowledgeKey;
+
+  /// Game the knowledge comes from (`recits`).
+  final String game;
+
+  /// Variant 2 in a revision: « Formulée autrement ».
+  final bool reformulated;
+
+  final String question;
+
+  /// In the displayed order.
+  final List<QuizChoice> choices;
+
+  final String explanation;
+  final QuizVerseRange link;
+  final QuizVerseHint? hint;
+
+  /// Where the question comes from, for the screens after the answer
+  /// (`recit_id`, `manche_id`).
+  final Map<String, String> context;
+
+  const QuizItem({
+    required this.questionId,
+    required this.knowledgeKey,
+    required this.game,
+    required this.reformulated,
+    required this.question,
+    required this.choices,
+    required this.explanation,
+    required this.link,
+    required this.hint,
+    this.context = const {},
+  });
+
+  int get correctIndex => choices.indexWhere((choice) => choice.correct);
+
+  QuizChoice get correctChoice => choices[correctIndex];
+
+  @override
+  List<Object?> get props => [
+    questionId,
+    knowledgeKey,
+    game,
+    reformulated,
+    question,
+    choices,
+    explanation,
+    link,
+    hint,
+    context,
+  ];
+}
+
+/// One turn of the play order: an item and its attempt (1, or 2 for the
+/// retry after a mistake in a revision).
+class QueueEntry extends Equatable {
+  final int itemIndex;
+  final int attempt;
+
+  const QueueEntry(this.itemIndex, [this.attempt = 1]);
+
+  @override
+  List<Object?> get props => [itemIndex, attempt];
+
+  @override
+  String toString() => '[$itemIndex,$attempt]';
+}
+
+/// An answer as stored.
+class RecordedAnswer extends Equatable {
+  final int itemIndex;
+  final int attempt;
+  final String questionId;
+  final AnswerOutcome outcome;
+  final HelpUsage help;
+  final int chosenIndex;
+  final LocalDate localDate;
+
+  const RecordedAnswer({
+    required this.itemIndex,
+    required this.attempt,
+    required this.questionId,
+    required this.outcome,
+    required this.help,
+    required this.chosenIndex,
+    required this.localDate,
+  });
+
+  @override
+  List<Object?> get props => [
+    itemIndex,
+    attempt,
+    questionId,
+    outcome,
+    help,
+    chosenIndex,
+    localDate,
+  ];
+}
+
+/// Result of a finished game.
+class QuizSessionResult extends Equatable {
+  /// Stars of a round; null for a revision.
+  final int? stars;
+
+  final int alone;
+  final int withHelp;
+  final int wrong;
+
+  const QuizSessionResult({
+    required this.stars,
+    required this.alone,
+    required this.withHelp,
+    required this.wrong,
+  });
+
+  Map<String, Object?> toJson() => {
+    'stars': stars,
+    'alone': alone,
+    'with_help': withHelp,
+    'wrong': wrong,
+  };
+
+  factory QuizSessionResult.fromJson(Map<String, dynamic> json) =>
+      QuizSessionResult(
+        stars: json['stars'] as int?,
+        alone: json['alone'] as int? ?? 0,
+        withHelp: json['with_help'] as int? ?? 0,
+        wrong: json['wrong'] as int? ?? 0,
+      );
+
+  @override
+  List<Object?> get props => [stars, alone, withHelp, wrong];
+}
+
+/// A saved game: everything needed to resume it exactly where it was.
+class QuizSession extends Equatable {
+  final String id;
+  final QuizSessionKind kind;
+
+  /// Round id (`m-musa-2`), or `revision`.
+  final String ref;
+
+  final String contentVersion;
+  final ProgressRules rules;
+  final QuizGameParams params;
+  final List<QuizItem> items;
+  final List<QueueEntry> queue;
+
+  /// Index in [queue] of the next turn to play.
+  final int position;
+
+  final int streak;
+
+  /// Helps already used on the current turn.
+  final HelpUsage pendingHelp;
+
+  final QuizSessionStatus status;
+  final QuizSessionResult? result;
+
+  /// Answers given so far, in order.
+  final List<RecordedAnswer> answers;
+
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  const QuizSession({
+    required this.id,
+    required this.kind,
+    required this.ref,
+    required this.contentVersion,
+    required this.rules,
+    required this.params,
+    required this.items,
+    required this.queue,
+    required this.position,
+    required this.streak,
+    required this.pendingHelp,
+    required this.status,
+    required this.result,
+    required this.answers,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  bool get isCompleted => status == QuizSessionStatus.completed;
+
+  /// The turn to play, or null once every turn is answered.
+  QueueEntry? get current => position < queue.length ? queue[position] : null;
+
+  /// Outcome of the first attempt of each item, null when not answered.
+  List<AnswerOutcome?> get firstOutcomes {
+    final outcomes = List<AnswerOutcome?>.filled(items.length, null);
+    for (final answer in answers) {
+      if (answer.attempt == 1) outcomes[answer.itemIndex] = answer.outcome;
+    }
+    return outcomes;
+  }
+
+  /// Right answers given so far (« 1 bonne réponse gardée »).
+  int get correctAnswers =>
+      answers.where((answer) => answer.outcome.isCorrect).length;
+
+  @override
+  List<Object?> get props => [
+    id,
+    kind,
+    ref,
+    contentVersion,
+    rules,
+    params,
+    items,
+    queue,
+    position,
+    streak,
+    pendingHelp,
+    status,
+    result,
+    answers,
+    createdAt,
+    updatedAt,
+  ];
+}

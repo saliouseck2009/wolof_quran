@@ -1,0 +1,130 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../core/reading/local_date.dart';
+import '../../entities/quiz/progress/answer_outcome.dart';
+import '../../entities/quiz/progress/knowledge_key.dart';
+import '../../entities/quiz/progress/review_card.dart';
+import '../../entities/quiz/session/quiz_session.dart';
+
+/// An answer to record.
+class RecordAnswerCommand extends Equatable {
+  final String sessionId;
+  final QueueEntry entry;
+
+  /// Index of the touched choice, in the displayed order.
+  final int chosenIndex;
+
+  final int? durationMs;
+
+  /// When the answer was given (stored in UTC).
+  final DateTime answeredAt;
+
+  /// The local day the answer counts for.
+  final LocalDate localDate;
+
+  const RecordAnswerCommand({
+    required this.sessionId,
+    required this.entry,
+    required this.chosenIndex,
+    required this.answeredAt,
+    required this.localDate,
+    this.durationMs,
+  });
+
+  @override
+  List<Object?> get props => [
+    sessionId,
+    entry,
+    chosenIndex,
+    durationMs,
+    answeredAt,
+    localDate,
+  ];
+}
+
+class RecordAnswerResult extends Equatable {
+  final AnswerOutcome outcome;
+
+  /// True when this attempt was already stored (double tap, retried call):
+  /// nothing changed.
+  final bool alreadyRecorded;
+
+  /// The game after the answer.
+  final QuizSession session;
+
+  /// The review card of the knowledge after the answer, if any.
+  final ReviewCard? card;
+
+  const RecordAnswerResult({
+    required this.outcome,
+    required this.alreadyRecorded,
+    required this.session,
+    required this.card,
+  });
+
+  @override
+  List<Object?> get props => [outcome, alreadyRecorded, session, card];
+}
+
+/// Best and last marks of a finished round.
+class MancheResult extends Equatable {
+  final String mancheId;
+  final String recitId;
+  final int bestStars;
+  final int lastStars;
+  final int completedCount;
+
+  const MancheResult({
+    required this.mancheId,
+    required this.recitId,
+    required this.bestStars,
+    required this.lastStars,
+    required this.completedCount,
+  });
+
+  @override
+  List<Object?> get props => [
+    mancheId,
+    recitId,
+    bestStars,
+    lastStars,
+    completedCount,
+  ];
+}
+
+/// The player's quiz progress. [recordAnswer] is the only place that
+/// writes the progress of an answer.
+abstract class QuizProgressRepository {
+  Future<QuizSession?> inProgress(QuizSessionKind kind, String ref);
+
+  /// Saves a new game. When another game of the same round is already in
+  /// progress, that game is returned instead.
+  Future<QuizSession> createSession(QuizSession session);
+
+  Future<QuizSession?> session(String id);
+
+  /// Saves the helps used on the current turn as soon as they are used.
+  Future<void> saveHelp(String sessionId, HelpUsage help);
+
+  /// In one transaction: the answer, the review card, the activity of the
+  /// day, the position and streak of the game, and when it is the last
+  /// turn the end of the game with its result. An attempt is counted once.
+  Future<RecordAnswerResult> recordAnswer(RecordAnswerCommand command);
+
+  /// Results of the finished rounds, by round id.
+  Future<Map<String, MancheResult>> mancheResults();
+
+  /// Cards due on [today], the oldest first.
+  Future<List<ReviewCard>> dueCards(LocalDate today, {int? limit});
+
+  Future<ReviewCard?> card(KnowledgeKey key);
+
+  /// Earliest due date of the active cards, or null when there is none.
+  Future<LocalDate?> nextDueDate();
+
+  /// Quiz answers counted on [date].
+  Future<int> answersOn(LocalDate date);
+
+  /// Erases the whole quiz progress (debug).
+  Future<void> clear();
+}

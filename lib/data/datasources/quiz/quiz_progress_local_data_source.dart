@@ -1,0 +1,374 @@
+import 'dart:convert';
+
+import 'package:sqflite/sqflite.dart';
+
+import '../../../core/reading/local_date.dart';
+import '../../../domain/entities/quiz/progress/answer_outcome.dart';
+import '../../../domain/entities/quiz/progress/knowledge_key.dart';
+import '../../../domain/entities/quiz/progress/review_card.dart';
+import '../../../domain/entities/quiz/progress/review_scheduler.dart';
+import '../../../domain/entities/quiz/progress/round_rules.dart';
+import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
+import '../../models/quiz/quiz_session_model.dart';
+import 'quiz_schema.dart';
+
+/// The quiz progress in sqflite. Every answer goes through
+/// [recordAnswer], one transaction.
+class QuizProgressLocalDataSource {
+  final Future<Database> Function() _database;
+
+  QuizProgressLocalDataSource(this._database);
+
+  Future<QuizSession?> inProgress(QuizSessionKind kind, String ref) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.sessions,
+      where: 'kind = ? AND ref = ? AND status = ?',
+      whereArgs: [
+        kind.storageName,
+        ref,
+        QuizSessionStatus.inProgress.storageName,
+      ],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : _load(db, rows.single);
+  }
+
+  Future<QuizSession> createSession(QuizSession session) async {
+    final db = await _database();
+    try {
+      await db.insert(QuizSchema.sessions, QuizSessionModel.toRow(session));
+      return session;
+    } on DatabaseException catch (e) {
+      // Another game of the same round is in progress: resume it.
+      if (!e.isUniqueConstraintError()) rethrow;
+      final existing = await inProgress(session.kind, session.ref);
+      if (existing == null) rethrow;
+      return existing;
+    }
+  }
+
+  Future<QuizSession?> session(String id) async {
+    final db = await _database();
+    return _sessionIn(db, id);
+  }
+
+  Future<void> saveHelp(String sessionId, HelpUsage help, int nowMs) async {
+    final db = await _database();
+    await db.update(
+      QuizSchema.sessions,
+      {
+        'pending_help_json': help.any ? jsonEncode(help.toJson()) : null,
+        'updated_at': nowMs,
+      },
+      where: 'id = ? AND status = ?',
+      whereArgs: [sessionId, QuizSessionStatus.inProgress.storageName],
+    );
+  }
+
+  Future<RecordAnswerResult> recordAnswer(RecordAnswerCommand command) async {
+    final db = await _database();
+    return db.transaction((txn) async {
+      final session = await _sessionIn(txn, command.sessionId);
+      if (session == null) {
+        throw StateError('Unknown quiz session ${command.sessionId}');
+      }
+      final entry = command.entry;
+      final item = session.items[entry.itemIndex];
+      final key = item.knowledgeKey;
+
+      // 1. An attempt is counted once: a second call changes nothing.
+      final existing = session.answers.where(
+        (a) => a.itemIndex == entry.itemIndex && a.attempt == entry.attempt,
+      );
+      if (existing.isNotEmpty) {
+        return RecordAnswerResult(
+          outcome: existing.first.outcome,
+          alreadyRecorded: true,
+          session: session,
+          card: await _cardIn(txn, key),
+        );
+      }
+      if (session.current != entry) {
+        throw StateError(
+          'Turn $entry is not the current turn ${session.current} of '
+          '${session.id}',
+        );
+      }
+
+      final nowMs = command.answeredAt.millisecondsSinceEpoch;
+      final help = session.pendingHelp;
+      final outcome = AnswerOutcome.of(
+        correct: item.choices[command.chosenIndex].correct,
+        help: help,
+      );
+      await txn.insert(QuizSchema.answers, {
+        'session_id': session.id,
+        'item_index': entry.itemIndex,
+        'attempt': entry.attempt,
+        'question_id': item.questionId,
+        'knowledge_key': key.value,
+        'game': session.params.isRevision ? 'revision' : item.game,
+        'outcome': outcome.storageName,
+        'help_json': jsonEncode(help.toJson()),
+        'chosen_index': command.chosenIndex,
+        'duration_ms': command.durationMs,
+        'answered_at': nowMs,
+        'local_date': command.localDate.toIso(),
+      });
+
+      // 2. The review card of the knowledge.
+      var card = await _cardIn(txn, key);
+      if (session.params.sendsToRevision) {
+        final context = !session.params.isRevision
+            ? AnswerContext.play
+            : entry.attempt > 1
+            ? AnswerContext.revisionRetry
+            : AnswerContext.revision;
+        final updated = ReviewScheduler(session.rules).apply(
+          card: card,
+          key: key,
+          questionId: item.questionId,
+          outcome: outcome,
+          context: context,
+          today: command.localDate,
+        );
+        if (updated != null) {
+          await _saveCard(txn, updated, existed: card != null, nowMs: nowMs);
+          card = updated;
+        }
+      }
+
+      // 3. The activity of the day (no UPSERT on Android 7's sqlite).
+      final day = command.localDate.toIso();
+      await txn.rawInsert(
+        'INSERT OR IGNORE INTO ${QuizSchema.dailyActivity} (local_date) VALUES (?)',
+        [day],
+      );
+      await txn.rawUpdate(
+        'UPDATE ${QuizSchema.dailyActivity} SET quiz_answers = quiz_answers + 1 '
+        'WHERE local_date = ?',
+        [day],
+      );
+
+      // 4. The game: position, streak, retry.
+      final queue = [...session.queue];
+      if (outcome == AnswerOutcome.wrong &&
+          session.params.retryAfterError &&
+          entry.attempt == 1) {
+        queue.insert(
+          RoundRules.retryInsertIndex(
+            position: session.position,
+            queueLength: queue.length,
+          ),
+          QueueEntry(entry.itemIndex, 2),
+        );
+      }
+      final position = session.position + 1;
+      final values = <String, Object?>{
+        'queue_json': QuizSessionModel.queueToJson(queue),
+        'position': position,
+        'streak': RoundRules.nextStreak(session.streak, outcome),
+        'pending_help_json': null,
+        'updated_at': nowMs,
+      };
+
+      // 5. The last turn ends the game in the same transaction.
+      if (position >= queue.length) {
+        final firsts = [
+          ...session.answers.where((a) => a.attempt == 1).map((a) => a.outcome),
+          if (entry.attempt == 1) outcome,
+        ];
+        final isManche = session.kind == QuizSessionKind.manche;
+        final stars = isManche ? RoundRules.stars(firsts) : null;
+        values['status'] = QuizSessionStatus.completed.storageName;
+        values['completed_at'] = nowMs;
+        values['result_json'] = jsonEncode(
+          QuizSessionResult(
+            stars: stars,
+            alone: firsts.where((o) => o == AnswerOutcome.alone).length,
+            withHelp: firsts.where((o) => o == AnswerOutcome.withHelp).length,
+            wrong: firsts.where((o) => o == AnswerOutcome.wrong).length,
+          ).toJson(),
+        );
+        if (isManche && stars != null) {
+          await _saveMancheResult(
+            txn,
+            mancheId: session.ref,
+            recitId: item.context['recit_id'] ?? '',
+            stars: stars,
+            nowMs: nowMs,
+          );
+        }
+      }
+      await txn.update(
+        QuizSchema.sessions,
+        values,
+        where: 'id = ?',
+        whereArgs: [session.id],
+      );
+
+      return RecordAnswerResult(
+        outcome: outcome,
+        alreadyRecorded: false,
+        session: (await _sessionIn(txn, session.id))!,
+        card: card,
+      );
+    });
+  }
+
+  Future<Map<String, MancheResult>> mancheResults() async {
+    final db = await _database();
+    return {
+      for (final row in await db.query(QuizSchema.mancheResults))
+        row['manche_id']! as String: MancheResult(
+          mancheId: row['manche_id']! as String,
+          recitId: row['recit_id']! as String,
+          bestStars: row['best_stars']! as int,
+          lastStars: row['last_stars']! as int,
+          completedCount: row['completed_count']! as int,
+        ),
+    };
+  }
+
+  Future<List<ReviewCard>> dueCards(LocalDate today, {int? limit}) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.reviewCards,
+      where: 'mastered = 0 AND due_date <= ?',
+      whereArgs: [today.toIso()],
+      orderBy: 'due_date ASC, created_at ASC',
+      limit: limit,
+    );
+    return rows.map(QuizSessionModel.cardFromRow).toList();
+  }
+
+  Future<ReviewCard?> card(KnowledgeKey key) async =>
+      _cardIn(await _database(), key);
+
+  Future<LocalDate?> nextDueDate() async {
+    final db = await _database();
+    final rows = await db.rawQuery(
+      'SELECT MIN(due_date) AS due FROM ${QuizSchema.reviewCards} WHERE mastered = 0',
+    );
+    return LocalDate.tryParse(rows.single['due'] as String?);
+  }
+
+  Future<int> answersOn(LocalDate date) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.dailyActivity,
+      columns: ['quiz_answers'],
+      where: 'local_date = ?',
+      whereArgs: [date.toIso()],
+    );
+    return rows.isEmpty ? 0 : rows.single['quiz_answers']! as int;
+  }
+
+  /// Erases the quiz progress. The daily activity keeps its reading pages.
+  Future<void> clear() async {
+    final db = await _database();
+    await db.transaction((txn) async {
+      await txn.delete(QuizSchema.sessions);
+      await txn.delete(QuizSchema.answers);
+      await txn.delete(QuizSchema.reviewCards);
+      await txn.delete(QuizSchema.mancheResults);
+      await txn.update(QuizSchema.dailyActivity, {'quiz_answers': 0});
+    });
+  }
+
+  Future<QuizSession?> _sessionIn(DatabaseExecutor db, String id) async {
+    final rows = await db.query(
+      QuizSchema.sessions,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    return rows.isEmpty ? null : _load(db, rows.single);
+  }
+
+  Future<QuizSession> _load(
+    DatabaseExecutor db,
+    Map<String, Object?> row,
+  ) async {
+    final answers = await db.query(
+      QuizSchema.answers,
+      where: 'session_id = ?',
+      whereArgs: [row['id']],
+      orderBy: 'id ASC',
+    );
+    return QuizSessionModel.fromRow(
+      row,
+      answers.map(QuizSessionModel.answerFromRow).toList(),
+    );
+  }
+
+  Future<ReviewCard?> _cardIn(DatabaseExecutor db, KnowledgeKey key) async {
+    final rows = await db.query(
+      QuizSchema.reviewCards,
+      where: 'knowledge_key = ?',
+      whereArgs: [key.value],
+    );
+    return rows.isEmpty ? null : QuizSessionModel.cardFromRow(rows.single);
+  }
+
+  Future<void> _saveCard(
+    DatabaseExecutor db,
+    ReviewCard card, {
+    required bool existed,
+    required int nowMs,
+  }) async {
+    final row = QuizSessionModel.cardToRow(card, nowMs);
+    if (existed) {
+      await db.update(
+        QuizSchema.reviewCards,
+        row,
+        where: 'knowledge_key = ?',
+        whereArgs: [card.key.value],
+      );
+    } else {
+      await db.insert(QuizSchema.reviewCards, {...row, 'created_at': nowMs});
+    }
+  }
+
+  Future<void> _saveMancheResult(
+    DatabaseExecutor db, {
+    required String mancheId,
+    required String recitId,
+    required int stars,
+    required int nowMs,
+  }) async {
+    final rows = await db.query(
+      QuizSchema.mancheResults,
+      where: 'manche_id = ?',
+      whereArgs: [mancheId],
+    );
+    if (rows.isEmpty) {
+      await db.insert(QuizSchema.mancheResults, {
+        'manche_id': mancheId,
+        'recit_id': recitId,
+        'best_stars': stars,
+        'last_stars': stars,
+        'completed_count': 1,
+        'first_completed_at': nowMs,
+        'last_completed_at': nowMs,
+      });
+      return;
+    }
+    final previous = rows.single;
+    await db.update(
+      QuizSchema.mancheResults,
+      {
+        'best_stars': RoundRules.bestStars(
+          previous['best_stars'] as int?,
+          stars,
+        ),
+        'last_stars': stars,
+        'completed_count': (previous['completed_count']! as int) + 1,
+        'last_completed_at': nowMs,
+      },
+      where: 'manche_id = ?',
+      whereArgs: [mancheId],
+    );
+  }
+}

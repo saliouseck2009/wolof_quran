@@ -1,0 +1,248 @@
+import 'dart:developer';
+import 'dart:math' show Random;
+
+import 'package:uuid/uuid.dart';
+
+import '../../../core/quiz/quiz_clock.dart';
+import '../../entities/quiz/progress/answer_outcome.dart';
+import '../../entities/quiz/progress/knowledge_key.dart';
+import '../../entities/quiz/progress/progress_rules.dart';
+import '../../entities/quiz/progress/round_rules.dart';
+import '../../entities/quiz/recits_catalog.dart';
+import '../../entities/quiz/session/quiz_session.dart';
+import '../../repositories/quiz/quiz_progress_repository.dart';
+import '../../repositories/quiz/quiz_rules_repository.dart';
+import '../../repositories/quiz/recits_repository.dart';
+
+/// Builds the frozen snapshot of a story question, choices shuffled.
+QuizItem recitItem(
+  RecitQuestion question, {
+  required Random random,
+  required String recitId,
+  required String mancheId,
+  bool reformulated = false,
+}) {
+  final order = RoundRules.shuffledOrder(question.choices.length, random);
+  return QuizItem(
+    questionId: question.id,
+    knowledgeKey: KnowledgeKey.recit(question.factId),
+    game: 'recits',
+    reformulated: reformulated,
+    question: question.question,
+    choices: [for (final i in order) question.choices[i]],
+    explanation: question.explanation,
+    link: question.link,
+    hint: question.hint,
+    context: {'recit_id': recitId, 'manche_id': mancheId},
+  );
+}
+
+/// The story and round ids of a round id (`m-musa-2` → musa).
+String recitIdOf(RecitsCatalog catalog, String mancheId) {
+  for (final recit in catalog.recits) {
+    if (recit.mancheIds.contains(mancheId)) return recit.id;
+  }
+  return '';
+}
+
+/// Resumes the game in progress of a round, or starts a new one: questions
+/// in file order, choices shuffled once and frozen, rules frozen.
+class StartMancheUseCase {
+  final RecitsRepository _recits;
+  final QuizRulesRepository _rules;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+  final Random _random;
+  final Uuid _uuid;
+
+  StartMancheUseCase(
+    this._recits,
+    this._rules,
+    this._progress,
+    this._clock, {
+    Random? random,
+    Uuid uuid = const Uuid(),
+  }) : _random = random ?? Random(),
+       _uuid = uuid;
+
+  Future<QuizSession> call(String mancheId) async {
+    final existing = await _progress.inProgress(
+      QuizSessionKind.manche,
+      mancheId,
+    );
+    if (existing != null) return existing;
+
+    final catalog = await _recits.catalog();
+    final questions = catalog.roundQuestions(mancheId);
+    if (questions.isEmpty) {
+      throw StateError('Round $mancheId has no question');
+    }
+    final recitId = recitIdOf(catalog, mancheId);
+    final now = _clock.nowUtc();
+    return _progress.createSession(
+      QuizSession(
+        id: _uuid.v4(),
+        kind: QuizSessionKind.manche,
+        ref: mancheId,
+        contentVersion: catalog.contentVersion,
+        rules: ProgressRules.from(await _rules.rules()),
+        params: QuizGameParams.manche,
+        items: [
+          for (final question in questions)
+            recitItem(
+              question,
+              random: _random,
+              recitId: recitId,
+              mancheId: mancheId,
+            ),
+        ],
+        queue: [for (var i = 0; i < questions.length; i++) QueueEntry(i)],
+        position: 0,
+        streak: 0,
+        pendingHelp: HelpUsage.none,
+        status: QuizSessionStatus.inProgress,
+        result: null,
+        answers: const [],
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+  }
+}
+
+/// Resumes the revision in progress, or starts one with every card due
+/// today (at most [maxCards]). Returns null when nothing is due.
+class StartRevisionUseCase {
+  /// Temporary cap of the prototype.
+  static const int maxCards = 20;
+
+  final RecitsRepository _recits;
+  final QuizRulesRepository _rules;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+  final Random _random;
+  final Uuid _uuid;
+
+  StartRevisionUseCase(
+    this._recits,
+    this._rules,
+    this._progress,
+    this._clock, {
+    Random? random,
+    Uuid uuid = const Uuid(),
+  }) : _random = random ?? Random(),
+       _uuid = uuid;
+
+  static const String ref = 'revision';
+
+  Future<QuizSession?> call() async {
+    final existing = await _progress.inProgress(QuizSessionKind.revision, ref);
+    if (existing != null) return existing;
+
+    final cards = await _progress.dueCards(_clock.today(), limit: maxCards);
+    if (cards.isEmpty) return null;
+    final catalog = await _recits.catalog();
+
+    final items = <QuizItem>[];
+    for (final card in cards) {
+      final value = card.key.value;
+      if (!value.startsWith('recit:')) {
+        log('StartRevision: no revision yet for $value');
+        continue;
+      }
+      final variant = RevisionVariant.select(
+        catalog.variantsOf(value.substring('recit:'.length)),
+      );
+      if (variant == null) {
+        // V2 will clean such cards up; skip it meanwhile.
+        log('StartRevision: no usable variant for $value, card skipped');
+        continue;
+      }
+      final question = variant.question;
+      final mancheId = catalog.manches
+          .firstWhere(
+            (m) =>
+                m.character == question.character &&
+                m.number == question.manche,
+            orElse: () => const Manche(
+              id: '',
+              character: '',
+              number: 0,
+              title: '',
+              hook: '',
+              questionCount: 0,
+              verses: '',
+            ),
+          )
+          .id;
+      items.add(
+        recitItem(
+          question,
+          random: _random,
+          recitId: recitIdOf(catalog, mancheId),
+          mancheId: mancheId,
+          reformulated: variant.reformulated,
+        ),
+      );
+    }
+    if (items.isEmpty) return null;
+
+    final now = _clock.nowUtc();
+    return _progress.createSession(
+      QuizSession(
+        id: _uuid.v4(),
+        kind: QuizSessionKind.revision,
+        ref: ref,
+        contentVersion: catalog.contentVersion,
+        rules: ProgressRules.from(await _rules.rules()),
+        params: QuizGameParams.revision,
+        items: items,
+        queue: [for (var i = 0; i < items.length; i++) QueueEntry(i)],
+        position: 0,
+        streak: 0,
+        pendingHelp: HelpUsage.none,
+        status: QuizSessionStatus.inProgress,
+        result: null,
+        answers: const [],
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+  }
+}
+
+/// Records an answer at the time and local day of the quiz clock.
+class RecordAnswerUseCase {
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+
+  RecordAnswerUseCase(this._progress, this._clock);
+
+  Future<RecordAnswerResult> call({
+    required String sessionId,
+    required QueueEntry entry,
+    required int chosenIndex,
+    int? durationMs,
+  }) {
+    final now = _clock.now();
+    return _progress.recordAnswer(
+      RecordAnswerCommand(
+        sessionId: sessionId,
+        entry: entry,
+        chosenIndex: chosenIndex,
+        durationMs: durationMs,
+        answeredAt: now.toUtc(),
+        localDate: _clock.today(),
+      ),
+    );
+  }
+}
+
+class SaveHelpUseCase {
+  final QuizProgressRepository _progress;
+
+  SaveHelpUseCase(this._progress);
+
+  Future<void> call(String sessionId, HelpUsage help) =>
+      _progress.saveHelp(sessionId, help);
+}
