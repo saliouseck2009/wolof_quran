@@ -59,7 +59,13 @@ import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
 import 'data/datasources/quiz/quiz_content_store.dart';
 import 'data/repositories/quiz/quiz_content_repository_impl.dart';
+import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
+import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
+import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
+import 'domain/repositories/quiz/quiz_rules_repository.dart';
+import 'domain/repositories/quiz/quiz_texts_repository.dart';
+import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 
 final locator = GetIt.instance;
@@ -216,6 +222,15 @@ void _registerQuiz() {
       ),
       store: locator<QuizContentStore>(),
     ),
+  );
+  locator.registerLazySingleton<QuizRulesRepository>(
+    () => QuizRulesRepositoryImpl(locator<QuizContentStore>()),
+  );
+  locator.registerLazySingleton<QuizTextsRepository>(
+    () => QuizTextsRepositoryImpl(locator<QuizContentStore>()),
+  );
+  locator.registerLazySingleton<RecitsRepository>(
+    () => RecitsRepositoryImpl(locator<QuizContentStore>()),
   );
   locator.registerLazySingleton<PrepareQuizContentUseCase>(
     () => PrepareQuizContentUseCase(locator<QuizContentRepository>()),

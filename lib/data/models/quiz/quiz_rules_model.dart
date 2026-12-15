@@ -1,0 +1,75 @@
+import 'dart:developer';
+
+import '../../../domain/entities/quiz/quiz_rules.dart';
+
+/// Reads the `regles` pack. Each part falls back to its default when it
+/// is missing or invalid, so a bad remote value cannot break the quiz.
+class QuizRulesModel {
+  const QuizRulesModel._();
+
+  static QuizRules fromJson(Map<String, dynamic> json) {
+    const defaults = QuizRules.defaults;
+    final revision = json['revision'];
+    final revisionMap = revision is Map ? revision : const {};
+
+    final steps = revisionMap['paliers_jours'];
+    final validSteps =
+        steps is List &&
+        steps.isNotEmpty &&
+        steps.every((step) => step is int && step > 0) &&
+        _increasing(steps.cast<int>());
+    if (!validSteps) _warn('revision.paliers_jours', steps);
+
+    final reviewSteps = validSteps
+        ? List<int>.unmodifiable(steps.cast<int>())
+        : defaults.reviewStepsDays;
+    final errorStep = revisionMap['erreur_retour_palier'];
+    final validErrorStep =
+        errorStep is int && errorStep >= 1 && errorStep <= reviewSteps.length;
+    if (!validErrorStep) _warn('revision.erreur_retour_palier', errorStep);
+
+    final hintKeeps = revisionMap['indice_meme_palier'];
+    if (hintKeeps is! bool) _warn('revision.indice_meme_palier', hintKeeps);
+
+    final stars = json['etoiles'];
+    final games = json['jeux'];
+    final waves = json['vagues_actives'];
+
+    return QuizRules(
+      reviewStepsDays: reviewSteps,
+      errorReturnStep: validErrorStep ? errorStep : defaults.errorReturnStep,
+      hintKeepsStep: hintKeeps is bool ? hintKeeps : defaults.hintKeepsStep,
+      stars: stars is Map
+          ? {
+              for (final entry in stars.entries)
+                if (int.tryParse('${entry.key}') != null &&
+                    entry.value is String)
+                  int.parse('${entry.key}'): entry.value as String,
+            }
+          : defaults.stars,
+      games: games is Map
+          ? {
+              for (final entry in games.entries)
+                if (entry.value is Map)
+                  '${entry.key}': QuizGameRule(
+                    active: (entry.value as Map)['active'] == true,
+                    wave: (entry.value as Map)['vague'] as int?,
+                  ),
+            }
+          : defaults.games,
+      activeWaves: waves is List
+          ? waves.whereType<int>().toSet()
+          : defaults.activeWaves,
+    );
+  }
+
+  static bool _increasing(List<int> values) {
+    for (var i = 1; i < values.length; i++) {
+      if (values[i] <= values[i - 1]) return false;
+    }
+    return true;
+  }
+
+  static void _warn(String field, Object? value) =>
+      log('QuizRules: invalid $field ($value), default used');
+}

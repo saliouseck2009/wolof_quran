@@ -19,7 +19,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | P0-4 | Horloge injectable, tests de dates | Fait (15/12) | d49723b | `QuizClock` (`lib/core/quiz/quiz_clock.dart`) sur `package:clock` : `now()`, `nowUtc()`, `today()` en `LocalDate`, jours de debug. 9 tests, verts avec `TZ=` Kiritimati (+14), Pago Pago (−11), New York (heure d'été), Dakar, Lord Howe (décalage de 30 min) |
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
 | P0-6 | Vérifier `quran.dart` du cache pub | Fait (15/12) | fb06fc7 | **Aucune différence.** Archive officielle `quran-1.3.3.tar.gz` (SHA-256 `17e250bf…cced77`, identique à `archive_sha256` de pub.dev et à `pubspec.lock`) : `diff -r` avec `~/.pub-cache/hosted/pub.dev/quran-1.3.3/` ne trouve rien. La date du 30/04 sur `lib/quran.dart` n'est qu'une date de fichier ; le contenu est celui publié. Cache non modifié |
-| T1 | Packs en mémoire | À faire | | |
+| T1 | Packs en mémoire | Fait (15/12) | (ce commit) | `RecitsRepository` (`RecitsCatalog` : récits, manches, questions utilisables, `roundQuestions`, `variantsOf`, `frenchVerse`), `QuizRulesRepository` (valeurs par défaut identiques au pack), `QuizTextsRepository` + `formatQuizText`. Lecture paresseuse, gardée en mémoire jusqu'à une nouvelle version. 16 tests sur le vrai `dist/` (18 / 33 / 280 → 275, retraits, 184 bonnes réponses en premier) |
 | T2 | Texte d'un verset | À faire | | |
 | T3 | Base v5 | À faire | | À valider avant de coder |
 | T4 | Contrat de progression | À faire | | À valider avant de coder |
@@ -49,6 +49,9 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (15/12, P0-4) Le changement de fuseau ne peut pas se simuler dans un test Dart déjà lancé (le fuseau est lu au démarrage). Les tests de dates passent quel que soit le fuseau, et ont été lancés sous 6 valeurs de `TZ` : `TZ=Pacific/Kiritimati fvm flutter test test/core/quiz/quiz_clock_test.dart`. La règle qui protège d'un changement de fuseau : le jour d'une réponse est enregistré en `YYYY-MM-DD` au moment de la réponse, jamais recalculé depuis l'instant UTC.
 - (15/12, P0-4) « Avancer d'un jour » décale de jours calendaires (même heure murale), pas de 24 h, pour ne jamais sauter ni répéter un jour au passage à l'heure d'été. Le décalage est ignoré en release et n'est pas sauvegardé (perdu au redémarrage) ; on pourra le garder dans les préférences en T8 si le test à la main le demande.
 - (15/12, P0-4) `LocalDate.today()` (objectifs de lecture) reste sur `DateTime.now()` : hors périmètre. Le quiz n'utilise que `QuizClock.today()`.
+- (15/12, T1) Texte manquant dans le pack : `QuizTexts.get` affiche `section.clé` (visible à l'écran pour qu'on le remarque) et le journalise en debug. Variable manquante : laissée telle quelle (`{reponse}`), journalisée en debug.
+- (15/12, T1) Règles : chaque valeur invalide du pack `regles` (paliers vides, non croissants, palier de retour hors limites…) retombe sur sa valeur par défaut, le reste du pack est gardé. Pack absent : toutes les valeurs par défaut. Pack `recits` ou `textes` absent : erreur `QuizContentUnavailable` (pas de valeur par défaut possible).
+- (15/12, T1) Une question v1 retirée disparaîtrait aussi de sa manche (la manche aurait une question de moins). Aucun cas aujourd'hui : les 5 retraits sont des v2.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
