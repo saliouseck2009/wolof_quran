@@ -53,6 +53,7 @@ import 'core/services/reading_reminder_service.dart';
 import 'data/datasources/remote_config_service.dart';
 
 // Quiz
+import 'core/quiz/quiz_clock.dart';
 import 'core/quiz/quiz_config.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
@@ -193,6 +194,7 @@ Future<void> setupDependencies() async {
 }
 
 void _registerQuiz() {
+  locator.registerLazySingleton<QuizClock>(() => QuizClock());
   locator.registerLazySingleton<QuizContentStore>(
     () => QuizContentStore(() async {
       final support = await getApplicationSupportDirectory();
@@ -208,6 +210,7 @@ void _registerQuiz() {
         ),
         store: locator<QuizContentStore>(),
         packIds: quizPrototypePackIds,
+        now: locator<QuizClock>().nowUtc,
       ),
       store: locator<QuizContentStore>(),
     ),
