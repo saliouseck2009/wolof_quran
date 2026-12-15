@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/quiz/quiz_config.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../utils/home_card_colors.dart';
 import '../views/mushaf_page.dart';
+import '../views/quiz/quiz_prototype_page.dart';
 import '../views/reading_goals_page.dart';
 import '../views/surah_audio_list_page.dart';
 
@@ -60,6 +62,13 @@ class HomeActionsGrid extends StatelessWidget {
         title: localizations.bookmarks,
         routeName: '/bookmarks',
       ),
+      // Developer entry, only with --dart-define=QUIZ_PROTOTYPE=true.
+      if (quizPrototypeEnabled)
+        const _MenuEntry(
+          icon: Icons.quiz_outlined,
+          title: 'Quiz (prototype)',
+          routeName: QuizPrototypePage.routeName,
+        ),
     ];
 
     // Tiles keep their proportions when the user enlarges the text.

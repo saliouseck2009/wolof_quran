@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:get_it/get_it.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audio_service/audio_service.dart';
@@ -47,6 +51,15 @@ import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
 import 'core/services/reading_reminder_service.dart';
 import 'data/datasources/remote_config_service.dart';
+
+// Quiz
+import 'core/quiz/quiz_config.dart';
+import 'data/datasources/quiz/quiz_content_installer.dart';
+import 'data/datasources/quiz/quiz_content_source.dart';
+import 'data/datasources/quiz/quiz_content_store.dart';
+import 'data/repositories/quiz/quiz_content_repository_impl.dart';
+import 'domain/repositories/quiz/quiz_content_repository.dart';
+import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 
 final locator = GetIt.instance;
 
@@ -174,6 +187,33 @@ Future<void> setupDependencies() async {
       remoteConfig: remoteConfigService,
       prefs: prefs,
     ),
+  );
+
+  _registerQuiz();
+}
+
+void _registerQuiz() {
+  locator.registerLazySingleton<QuizContentStore>(
+    () => QuizContentStore(() async {
+      final support = await getApplicationSupportDirectory();
+      return Directory(p.join(support.path, 'quiz_content'));
+    }),
+  );
+  locator.registerLazySingleton<QuizContentRepository>(
+    () => QuizContentRepositoryImpl(
+      installer: QuizContentInstaller(
+        source: HttpQuizContentSource(
+          dio: locator<Dio>(),
+          baseUrl: quizContentBaseUrl,
+        ),
+        store: locator<QuizContentStore>(),
+        packIds: quizPrototypePackIds,
+      ),
+      store: locator<QuizContentStore>(),
+    ),
+  );
+  locator.registerLazySingleton<PrepareQuizContentUseCase>(
+    () => PrepareQuizContentUseCase(locator<QuizContentRepository>()),
   );
 }
 
