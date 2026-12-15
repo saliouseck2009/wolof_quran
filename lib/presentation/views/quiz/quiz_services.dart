@@ -1,0 +1,60 @@
+import '../../../core/quiz/quiz_clock.dart';
+import '../../../core/quiz/verse_text_service.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/recits_catalog.dart';
+import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
+import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
+import '../../../domain/repositories/quiz/recits_repository.dart';
+import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
+import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../../service_locator.dart';
+
+/// What the quiz screens use, in one place: registered in the service
+/// locator, replaced by fakes in tests.
+class QuizServices {
+  final QuizTextsRepository textsRepository;
+  final RecitsRepository recits;
+  final QuizProgressRepository progress;
+  final QuizClock clock;
+  final StartMancheUseCase startManche;
+  final StartRevisionUseCase startRevision;
+  final RecordAnswerUseCase recordAnswer;
+  final SaveHelpUseCase saveHelp;
+  final LoadRecitOverviewUseCase recitOverview;
+
+  const QuizServices({
+    required this.textsRepository,
+    required this.recits,
+    required this.progress,
+    required this.clock,
+    required this.startManche,
+    required this.startRevision,
+    required this.recordAnswer,
+    required this.saveHelp,
+    required this.recitOverview,
+  });
+
+  static QuizServices get registered => locator<QuizServices>();
+
+  /// Texts and stories of the installed content.
+  Future<QuizResources> resources() async {
+    final catalog = await recits.catalog();
+    return QuizResources(
+      texts: await textsRepository.texts(),
+      catalog: catalog,
+      verses: VerseTextService(frenchVerse: catalog.frenchVerse),
+    );
+  }
+}
+
+class QuizResources {
+  final QuizTexts texts;
+  final RecitsCatalog catalog;
+  final VerseTextService verses;
+
+  const QuizResources({
+    required this.texts,
+    required this.catalog,
+    required this.verses,
+  });
+}

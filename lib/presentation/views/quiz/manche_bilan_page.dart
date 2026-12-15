@@ -1,0 +1,291 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/quiz/quiz_colors.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_text_styles.dart';
+import 'manche_page.dart';
+import 'quiz_loading.dart';
+import 'quiz_services.dart';
+
+/// FunBilan and, after the last round of a story, FunBilanFin (without
+/// « Recevoir ma médaille »: medals come later, V13).
+class MancheBilanPage extends StatelessWidget {
+  static const String routeName = '/quiz-manche-bilan';
+
+  final QuizSession session;
+  final QuizServices? services;
+
+  const MancheBilanPage({super.key, required this.session, this.services});
+
+  @override
+  Widget build(BuildContext context) {
+    final services = this.services ?? QuizServices.registered;
+    final recitId = session.items.first.context['recit_id'] ?? '';
+    return QuizLoading<(RecitOverview, QuizTexts)>(
+      load: () async => (
+        await services.recitOverview(recitId),
+        await services.textsRepository.texts(),
+      ),
+      builder: (context, value, _) =>
+          _BilanView(session: session, overview: value.$1, texts: value.$2),
+    );
+  }
+}
+
+class _BilanView extends StatelessWidget {
+  final QuizSession session;
+  final RecitOverview overview;
+  final QuizTexts texts;
+
+  const _BilanView({
+    required this.session,
+    required this.overview,
+    required this.texts,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final recit = overview.recit;
+    final result = session.result;
+    final stars = result?.stars ?? 0;
+    final round = overview.manches.firstWhere(
+      (m) => m.manche.id == session.ref,
+      orElse: () => overview.manches.first,
+    );
+    final number = round.manche.number;
+    final total = overview.manches.length;
+    final isLast = number == total;
+    final following = overview.manches
+        .where((m) => m.manche.number == number + 1)
+        .firstOrNull;
+
+    return Scaffold(
+      backgroundColor: c.greenDark,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                children: [
+                  Text(
+                    (isLast
+                            ? texts.get('bilans', 'bilan_titre_fin', {
+                                'prophete': recit.character,
+                                'm': number,
+                                'total': total,
+                              })
+                            : texts.get('bilans', 'bilan_titre_manche', {
+                                'prophete': recit.character,
+                                'm': number,
+                              }))
+                        .toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 13,
+                      weight: FontWeight.w700,
+                      color: c.goldSoft,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    key: const ValueKey('bilan-stars'),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (var s = 1; s <= 3; s++)
+                        Padding(
+                          padding: EdgeInsets.only(bottom: s == 2 ? 24 : 0),
+                          child: Icon(
+                            s <= stars
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
+                            size: s == 2 ? 76 : 56,
+                            color: s <= stars
+                                ? c.gold
+                                : c.onGreenSoft.withValues(alpha: 0.5),
+                            semanticLabel: s == 1 ? '$stars / 3' : null,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    texts.get(
+                      'bilans',
+                      isLast ? 'recit_termine' : 'manche_reussie',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 30,
+                      weight: FontWeight.w800,
+                      color: c.surface,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  // No sentence per round in the content: a generic one.
+                  HudhudBubble(
+                    text: texts.get(
+                      'hudhud',
+                      isLast ? 'recit_fini' : 'manche_finie',
+                      {'prophete': recit.character},
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      _Count(
+                        value: result?.alone ?? 0,
+                        label: texts.get('bilans', 'trouvees_seul'),
+                        color: c.successOnDark,
+                      ),
+                      const SizedBox(width: 10),
+                      _Count(
+                        value: result?.withHelp ?? 0,
+                        label: texts.get('bilans', 'avec_indice'),
+                        color: c.goldSoft,
+                      ),
+                      const SizedBox(width: 10),
+                      _Count(
+                        value: result?.wrong ?? 0,
+                        label: texts.get('bilans', 'a_revoir'),
+                        color: const Color(0xFFF2A07B),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: c.surface.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 26,
+                          backgroundColor: c.goldSoft.withValues(alpha: 0.6),
+                          child: Text(
+                            recit.nameAr,
+                            textDirection: TextDirection.rtl,
+                            style: QuizTextStyles.arabic(
+                              size: 16,
+                              color: c.goldInk,
+                            ).copyWith(height: 1.2),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                texts.get('bilans', 'medaille_progression', {
+                                  'prophete': recit.character,
+                                  'm': overview.finishedCount,
+                                  'total': total,
+                                }),
+                                style: QuizTextStyles.poppins(
+                                  size: 15,
+                                  weight: FontWeight.w700,
+                                  color: c.surface,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(4),
+                                child: LinearProgressIndicator(
+                                  value: overview.finishedCount / total,
+                                  minHeight: 7,
+                                  color: c.gold,
+                                  backgroundColor: c.surface.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                children: [
+                  if (!isLast && following != null)
+                    QuizPrimaryButton(
+                      key: const ValueKey('next-manche'),
+                      label: texts.get('bilans', 'manche_suivante', {
+                        'm': following.manche.number,
+                        'titre': following.manche.title,
+                      }),
+                      icon: Icons.play_arrow_rounded,
+                      tone: QuizButtonTone.gold,
+                      onPressed: () =>
+                          Navigator.of(context).pushReplacementNamed(
+                            MancheGamePage.routeName,
+                            arguments: MancheArguments(following.manche.id),
+                          ),
+                    ),
+                  QuizTextButton(
+                    label: texts.get('bilans', 'retour_quiz'),
+                    color: c.surface,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Count extends StatelessWidget {
+  final int value;
+  final String label;
+  final Color color;
+
+  const _Count({required this.value, required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+        decoration: BoxDecoration(
+          color: c.surface.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          children: [
+            Text(
+              '$value',
+              style: QuizTextStyles.poppins(
+                size: 26,
+                weight: FontWeight.w800,
+                color: color,
+              ),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: QuizTextStyles.poppins(size: 12, color: c.onGreenSoft),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

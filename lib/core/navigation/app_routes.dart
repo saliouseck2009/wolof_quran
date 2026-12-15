@@ -19,6 +19,10 @@ import 'package:wolof_quran/presentation/views/create_reading_goal_page.dart';
 import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_prototype_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
+import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/widgets/audio/global_mini_player_shell.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
 import 'package:wolof_quran/core/navigation/surah_detail_arguments.dart';
@@ -109,6 +113,24 @@ class AppRoutes {
       case QuizPrototypePage.routeName:
         return _materialRoute(
           view: const QuizPrototypePage(),
+          settings: settings,
+        );
+      case RecitPage.routeName:
+        if (args is! RecitArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: RecitPage(recitId: args.recitId),
+          settings: settings,
+        );
+      case MancheGamePage.routeName:
+        if (args is! MancheArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MancheGamePage(mancheId: args.mancheId),
+          settings: settings,
+        );
+      case MancheBilanPage.routeName:
+        if (args is! MancheBilanArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MancheBilanPage(session: args.session),
           settings: settings,
         );
       case SupportPage.routeName:

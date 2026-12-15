@@ -56,17 +56,23 @@ import 'data/datasources/remote_config_service.dart';
 import 'core/quiz/quiz_clock.dart';
 import 'core/quiz/quiz_config.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
+import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
 import 'data/datasources/quiz/quiz_content_store.dart';
 import 'data/repositories/quiz/quiz_content_repository_impl.dart';
+import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
 import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
+import 'domain/repositories/quiz/quiz_progress_repository.dart';
 import 'domain/repositories/quiz/quiz_rules_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
+import 'domain/usecases/quiz/quiz_game_usecases.dart';
+import 'domain/usecases/quiz/recit_overview_usecase.dart';
+import 'presentation/views/quiz/quiz_services.dart';
 
 final locator = GetIt.instance;
 
@@ -235,6 +241,29 @@ void _registerQuiz() {
   locator.registerLazySingleton<PrepareQuizContentUseCase>(
     () => PrepareQuizContentUseCase(locator<QuizContentRepository>()),
   );
+  locator.registerLazySingleton<QuizProgressRepository>(
+    () => QuizProgressRepositoryImpl(
+      QuizProgressLocalDataSource(() => locator<DatabaseHelper>().database),
+      locator<QuizClock>(),
+    ),
+  );
+  locator.registerLazySingleton<QuizServices>(() {
+    final clock = locator<QuizClock>();
+    final progress = locator<QuizProgressRepository>();
+    final recits = locator<RecitsRepository>();
+    final rules = locator<QuizRulesRepository>();
+    return QuizServices(
+      textsRepository: locator<QuizTextsRepository>(),
+      recits: recits,
+      progress: progress,
+      clock: clock,
+      startManche: StartMancheUseCase(recits, rules, progress, clock),
+      startRevision: StartRevisionUseCase(recits, rules, progress, clock),
+      recordAnswer: RecordAnswerUseCase(progress, clock),
+      saveHelp: SaveHelpUseCase(progress),
+      recitOverview: LoadRecitOverviewUseCase(recits, progress),
+    );
+  });
 }
 
 Future<void> initializeBackgroundAudio() async {

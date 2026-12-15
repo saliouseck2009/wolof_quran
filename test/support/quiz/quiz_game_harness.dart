@@ -5,10 +5,13 @@ import 'package:wolof_quran/core/quiz/quiz_clock.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_progress_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_rules_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 
 import 'installed_dist.dart';
 import 'test_database.dart';
@@ -75,4 +78,19 @@ class QuizGameHarness {
         : item.choices.indexWhere((choice) => !choice.correct);
     return record(sessionId: session.id, entry: entry, chosenIndex: index);
   }
+}
+
+/// Quiz services over the harness, for page tests.
+extension QuizGameHarnessServices on QuizGameHarness {
+  QuizServices get services => QuizServices(
+    textsRepository: QuizTextsRepositoryImpl(dist.store),
+    recits: recits,
+    progress: progress,
+    clock: this.clock,
+    startManche: startManche,
+    startRevision: startRevision,
+    recordAnswer: record,
+    saveHelp: saveHelp,
+    recitOverview: LoadRecitOverviewUseCase(recits, progress),
+  );
 }

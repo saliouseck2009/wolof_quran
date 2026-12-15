@@ -1,0 +1,20 @@
+import '../../domain/entities/quiz/session/quiz_session.dart';
+
+class RecitArguments {
+  final String recitId;
+
+  const RecitArguments(this.recitId);
+}
+
+class MancheArguments {
+  final String mancheId;
+
+  const MancheArguments(this.mancheId);
+}
+
+class MancheBilanArguments {
+  /// The finished game.
+  final QuizSession session;
+
+  const MancheBilanArguments(this.session);
+}
