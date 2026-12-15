@@ -13,7 +13,8 @@
     "recit_fini": "Tu connais tout le récit de {prophete}. Une nouvelle médaille t'attend !",
     "revision_vide": "Rien à revoir aujourd'hui : tes réponses sont bien ancrées.",
     "encouragement_echec": "Presque ! Réécoute le passage, tu y es presque.",
-    "jour_de_grace": "Hier, tu n'as pas pu pratiquer : ton jour de grâce a gardé ta série."
+    "jour_de_grace": "Hier, tu n'as pas pu pratiquer : ton jour de grâce a gardé ta série.",
+    "manche_finie": "Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}."
   },
   "accueil": {
     "titre": "Quiz",
@@ -43,7 +44,25 @@
     "collection_sous_titre": "Complète ta collection",
     "manche_rapide_titre": "Manche rapide",
     "manche_rapide_sous_titre": "3 questions au hasard",
-    "recitation_info": "Récitation : {recitateur} · sans tafsir"
+    "recitation_info": "Récitation : {recitateur} · sans tafsir",
+    "recit_label": "Récit",
+    "recit_resume": "{m} manche(s) · {n} questions",
+    "recit_progression": "{m} manche(s) sur {total} · {n} étoile(s) sur {max}",
+    "manche_entete": "Manche {m} · {n} questions",
+    "jouer_manche": "Jouer la manche {m}",
+    "commencer_recit": "Commencer le récit",
+    "lire_dans_sourates": "Lire le récit dans les sourates",
+    "revision_titre": "Révision",
+    "revision_a_revoir": "{n} à revoir",
+    "revision_attend_une": "1 question t’attend",
+    "revision_attendent": "{n} questions t’attendent",
+    "revision_manquee_une": "Tu l’avais manquée {jour}. La revoir aujourd’hui t’aide à t’en souvenir pour de bon.",
+    "revision_manquees": "Tu les avais manquées {jour}. Les revoir aujourd’hui t’aide à t’en souvenir pour de bon.",
+    "revision_ligne_manquee": "Manquée {jour}",
+    "revision_paliers": "Chaque réussite espace la prochaine révision",
+    "revision_palier_jours": "{n} j",
+    "commencer_revision": "Commencer la révision",
+    "revision_compteur": "{n} / {total}"
   },
   "question": {
     "coup_de_pouce": "Un coup de pouce ?",
@@ -60,7 +79,13 @@
     "revient_revision": "Cette question reviendra dans ta révision.",
     "formulee_autrement": "Formulée autrement",
     "continuer": "Continuer",
-    "question_suivante": "Question suivante"
+    "question_suivante": "Question suivante",
+    "carte_recit": "Récit de {prophete} · {n}/{total}",
+    "trouve_seul": "Trouvé seul",
+    "trouve_avec_indice": "Trouvé avec un indice",
+    "d_affilee": "{n} d’affilée",
+    "revision_label": "Révision",
+    "revision_arabe": "مراجعة"
   },
   "bilans": {
     "manche_reussie": "Manche réussie !",
@@ -82,7 +107,19 @@
     "epreuve_ratee_texte": "Il en faut {seuil} pour la médaille de {sourate}. Réécoute ces versets, puis repasse l'épreuve.",
     "versets_decouverts": "+{n} versets découverts",
     "sourate_complete_titre": "{sourate} est à toi !",
-    "sourate_complete_texte": "Les {n} savoirs sont trouvés."
+    "sourate_complete_texte": "Les {n} savoirs sont trouvés.",
+    "bilan_titre_manche": "Récit de {prophete} · Manche {m}",
+    "bilan_titre_fin": "Récit de {prophete} · Manche {m} sur {total}",
+    "manche_suivante": "Manche {m} : {titre}",
+    "retour_quiz": "Retour au quiz",
+    "revision_fin_titre": "Tu as retrouvé les {n} réponses !",
+    "revision_fin_titre_une": "Tu as retrouvé la réponse !",
+    "revision_fin_titre_partiel": "Tu as retrouvé {n} réponse(s) sur {total}",
+    "revision_fin_texte": "Elles reviendront plus tard, pour bien s’ancrer.",
+    "revision_prochaine_dans": "Prochaine révision dans {n} jours",
+    "revision_prochaine_demain": "Prochaine révision demain",
+    "revision_maitrisee": "Maîtrisée : elle ne reviendra plus",
+    "terminer": "Terminer"
   },
   "etats_vides": {
     "revision_titre": "Rien à revoir aujourd'hui",
@@ -113,7 +150,8 @@
     "reset_titre": "Tout recommencer ?",
     "reset_texte": "Ta progression du quiz sera effacée. Tes jours de pratique, ta lecture et tes favoris ne changent pas.",
     "reset_garder": "Garder ma progression",
-    "reset_effacer": "Oui, tout effacer"
+    "reset_effacer": "Oui, tout effacer",
+    "quitter_manche_gardees": "{n} bonne(s) réponse(s) gardée(s)"
   },
   "notifications": {
     "_info": "Le titre fait au plus 40 caractères, le texte au plus 90. {teaser} = l'avant-goût de la question du jour, ex. « Un oiseau, un roi, un message… ».",

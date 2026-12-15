@@ -23,7 +23,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | T2 | Texte d'un verset | Fait (15/12) | 672d4f6 | `VerseTextService` (`lib/core/quiz/`) : `arabic` (package `quran`), `french` (`textes_fr` du pack, `null` et journalisé s'il manque), `reference` (« Al Qasas · 28:9 », « Al Qasas · 28:7-9 »), `verses` pour une plage. 3 tests |
 | T3 | Base v5 | Fait (16/12), à valider | 5fd50ed | Schéma de `docs/quiz/PROPOSITION-T3-T4.md`, tables dans `lib/data/datasources/quiz/quiz_schema.dart`, `DatabaseHelper` v5 (`if (oldVersion < 5)`) + `openForTesting`. Schéma v4 figé dans `test/support/quiz/schema_v4.sql`. 5 tests sqflite_common_ffi (création v5, migration v4 avec objectifs conservés, unicités) |
 | T4 | Contrat de progression | Fait (16/12), à valider | ce50d66 | `lib/domain/entities/quiz/progress/` : `KnowledgeKey`, `AnswerOutcome` + `HelpUsage`, `ProgressRules` (figées en JSON), `ReviewCard`, `ReviewScheduler`, `RoundRules` (étoiles, meilleure note, déblocage, série, place de la nouvelle tentative, mélange), `RevisionVariant`. 30 tests, dont l'acceptation lundi → mardi → vendredi et les 140 faits du contenu (135 en v2, 5 en v1) |
-| T5 | Kit d'interface | Fait (16/12) | (ce commit) | `lib/presentation/widgets/quiz/` : `QuizAnswerButton` (5 états), `QuizResultPanel`, `QuizProgressSegments`, `QuizPill` / `QuizStreakPill`, `QuizStoryCard` (vert ou révision brun), `showQuizSheet`, `QuizPrimaryButton` / `QuizHintButton` / `QuizTextButton`, `Hudhud` en `CustomPainter` (pas de `flutter_svg`). 9 tests de widgets (états, 44 pt, 320 de large × police 200 %) |
+| T5 | Kit d'interface | Fait (16/12) | 79d88a8 | `lib/presentation/widgets/quiz/` : `QuizAnswerButton` (5 états), `QuizResultPanel`, `QuizProgressSegments`, `QuizPill` / `QuizStreakPill`, `QuizStoryCard` (vert ou révision brun), `showQuizSheet`, `QuizPrimaryButton` / `QuizHintButton` / `QuizTextButton`, `Hudhud` en `CustomPainter` (pas de `flutter_svg`). 9 tests de widgets (états, 44 pt, 320 de large × police 200 %) |
 | T6 | Moteur de question | À faire | | |
 | T7 | Récit de Musa | À faire | | |
 | T8 | Révision | À faire | | |
@@ -63,12 +63,51 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `question.carte_recit` | Récit de {prophete} · {n}/{total} | FunQuestion, FunBravo |
+| `question.trouve_seul` | Trouvé seul | FunQuestion, FunBravo |
+| `question.trouve_avec_indice` | Trouvé avec un indice | FunQuestion, FunBravo |
+| `question.d_affilee` | {n} d’affilée | FunQuestion, FunBravo |
+| `question.revision_label` | Révision | FunQuestion, FunBravo |
+| `question.revision_arabe` | مراجعة | FunQuestion, FunBravo |
+| `dialogues.quitter_manche_gardees` | {n} bonne(s) réponse(s) gardée(s) | FunQuitManche |
+| `jeux.recit_label` | Récit | FunRecit, FunRecitNew |
+| `jeux.recit_resume` | {m} manche(s) · {n} questions | FunRecit, FunRecitNew |
+| `jeux.recit_progression` | {m} manche(s) sur {total} · {n} étoile(s) sur {max} | FunRecit, FunRecitNew |
+| `jeux.manche_entete` | Manche {m} · {n} questions | FunRecit, FunRecitNew |
+| `jeux.jouer_manche` | Jouer la manche {m} | FunRecit, FunRecitNew |
+| `jeux.commencer_recit` | Commencer le récit | FunRecit, FunRecitNew |
+| `jeux.lire_dans_sourates` | Lire le récit dans les sourates | FunRecit, FunRecitNew |
+| `jeux.revision_titre` | Révision | FunRev, FunRevQ |
+| `jeux.revision_a_revoir` | {n} à revoir | FunRev, FunRevQ |
+| `jeux.revision_attend_une` | 1 question t’attend | FunRev, FunRevQ |
+| `jeux.revision_attendent` | {n} questions t’attendent | FunRev, FunRevQ |
+| `jeux.revision_manquee_une` | Tu l’avais manquée {jour}. La revoir aujourd’hui t’aide à t’en souvenir pour de bon. | FunRev, FunRevQ |
+| `jeux.revision_manquees` | Tu les avais manquées {jour}. Les revoir aujourd’hui t’aide à t’en souvenir pour de bon. | FunRev, FunRevQ |
+| `jeux.revision_ligne_manquee` | Manquée {jour} | FunRev, FunRevQ |
+| `jeux.revision_paliers` | Chaque réussite espace la prochaine révision | FunRev, FunRevQ |
+| `jeux.revision_palier_jours` | {n} j | FunRev, FunRevQ |
+| `jeux.commencer_revision` | Commencer la révision | FunRev, FunRevQ |
+| `jeux.revision_compteur` | {n} / {total} | FunRev, FunRevQ |
+| `bilans.bilan_titre_manche` | Récit de {prophete} · Manche {m} | FunBilan, FunBilanFin |
+| `bilans.bilan_titre_fin` | Récit de {prophete} · Manche {m} sur {total} | FunBilan, FunBilanFin |
+| `bilans.manche_suivante` | Manche {m} : {titre} | FunBilan, FunBilanFin |
+| `bilans.retour_quiz` | Retour au quiz | FunBilan, FunBilanFin |
+| `bilans.revision_fin_titre` | Tu as retrouvé les {n} réponses ! | FunRevFin |
+| `bilans.revision_fin_titre_une` | Tu as retrouvé la réponse ! | FunRevFin |
+| `bilans.revision_fin_titre_partiel` | Tu as retrouvé {n} réponse(s) sur {total} | FunRevFin |
+| `bilans.revision_fin_texte` | Elles reviendront plus tard, pour bien s’ancrer. | FunRevFin |
+| `bilans.revision_prochaine_dans` | Prochaine révision dans {n} jours | FunRevFin |
+| `bilans.revision_prochaine_demain` | Prochaine révision demain | FunRevFin |
+| `bilans.revision_maitrisee` | Maîtrisée : elle ne reviendra plus | FunRevFin |
+| `bilans.terminer` | Terminer | FunRevFin |
+| `hudhud.manche_finie` | Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}. | FunBilan, FunBilanFin |
 
 ## Manques de contenu constatés
 
 | Date | Manque | Contournement |
 | --- | --- | --- |
-| 15/12 | Pas de phrase de bilan par manche (FunBilan montre une phrase propre à la manche) | Phrase générique du pack |
+| 15/12 | Pas de phrase de bilan par manche (FunBilan montre une phrase propre à la manche) | Phrase générique du pack : `hudhud.manche_finie` (ajoutée le 16/12) |
+| 16/12 | 38 textes d'interface manquants pour les écrans du prototype (voir la liste ci-dessus) | Ajoutés à `textes-quiz.json`, `dist/` reconstruit : version `20261215-b5f96e4e`. **À publier** dans `wolof_quran_content` : tant que ce n'est pas fait, l'app téléchargée affiche ces textes sous la forme `section.clé` |
 | 15/12 | Pas de liste de noms de sourates translittérés (« Al-Qasas » dans les maquettes, « Al Qasas » dans le package `quran`) | Noms du package, comme le reste de l'app |
 
 ## Points d'arrêt
