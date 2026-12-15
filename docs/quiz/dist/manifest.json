@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "genere_le": "2026-12-15T23:11:09",
+ "app_version_min": "1.0.0",
+ "retraits": [
+  "nuh-N09-v2",
+  "adam-AD04-v2",
+  "musa-MS13-v2",
+  "luqman-L03-v2",
+  "luqman-L10-v2"
+ ],
+ "packs": [
+  {
+   "id": "regles",
+   "version": "351976314507",
+   "fichier": "packs/regles-351976314507.json.gz",
+   "sha256_json": "3519763145074341f41ffb23da9a8819f5a6ce74f521f4b6a9031e9c5b123480",
+   "octets_gz": 748,
+   "octets_json": 1607,
+   "requis_des_vague": 0
+  },
+  {
+   "id": "textes",
+   "version": "b96351fa8c46",
+   "fichier": "packs/textes-b96351fa8c46.json.gz",
+   "sha256_json": "b96351fa8c46a4dbb1c69f27a31944081c5f7d4df69fcc56c16bac44b462b0d1",
+   "octets_gz": 3546,
+   "octets_json": 8732,
+   "requis_des_vague": 0
+  },
+  {
+   "id": "recits",
+   "version": "bd00045e42f0",
+   "fichier": "packs/recits-bd00045e42f0.json.gz",
+   "sha256_json": "bd00045e42f0366e37c4d50f19bd8c19f538e1dabe9788ddd9fe8819025226dc",
+   "octets_gz": 62630,
+   "octets_json": 275381,
+   "requis_des_vague": 1
+  },
+  {
+   "id": "sourates",
+   "version": "68c3312622e9",
+   "fichier": "packs/sourates-68c3312622e9.json.gz",
+   "sha256_json": "68c3312622e9758dc58e8ff2aeb40e6149dfd107f5f1b180be78c22656a55f86",
+   "octets_gz": 14175,
+   "octets_json": 162141,
+   "requis_des_vague": 1
+  },
+  {
+   "id": "epreuve",
+   "version": "cfd7ddfac906",
+   "fichier": "packs/epreuve-cfd7ddfac906.json.gz",
+   "sha256_json": "cfd7ddfac9065c339513eef82f7f71e23a683c848fe3c37fb50dcc4425b45fd4",
+   "octets_gz": 423284,
+   "octets_json": 1840295,
+   "requis_des_vague": 1
+  },
+  {
+   "id": "devine",
+   "version": "955faec3f32a",
+   "fichier": "packs/devine-955faec3f32a.json.gz",
+   "sha256_json": "955faec3f32a4050d2988997046e00cb5d875fa97b4180d31d43f5e9f604b0b1",
+   "octets_gz": 11717,
+   "octets_json": 52153,
+   "requis_des_vague": 2
+  },
+  {
+   "id": "memorisation",
+   "version": "c00a0fc753b6",
+   "fichier": "packs/memorisation-c00a0fc753b6.json.gz",
+   "sha256_json": "c00a0fc753b6b1cb1f4a0a0312763e5f6cb1f55b7ced3487a7d0978203a22995",
+   "octets_gz": 49412,
+   "octets_json": 1039794,
+   "requis_des_vague": 3
+  },
+  {
+   "id": "rappels",
+   "version": "183fe2a8e542",
+   "fichier": "packs/rappels-183fe2a8e542.json.gz",
+   "sha256_json": "183fe2a8e542bd9a699b551ed82364a3af8446a58435471da42355659c824f13",
+   "octets_gz": 101392,
+   "octets_json": 400437,
+   "requis_des_vague": 0
+  },
+  {
+   "id": "invocations",
+   "version": "7b1fca5bc5bf",
+   "fichier": "packs/invocations-7b1fca5bc5bf.json.gz",
+   "sha256_json": "7b1fca5bc5bf685348f0665b0dc6907dc5e3348e43ae428636ab057802c88c1b",
+   "octets_gz": 18560,
+   "octets_json": 95255,
+   "requis_des_vague": 0
+  },
+  {
+   "id": "audio",
+   "version": "613e046a655d",
+   "fichier": "packs/audio-613e046a655d.json.gz",
+   "sha256_json": "613e046a655d838ffa3a08aaf280b600dc71440b75aa1150d4ff78bf620f3e25",
+   "octets_gz": 46870,
+   "octets_json": 147844,
+   "requis_des_vague": 2
+  }
+ ],
+ "version_contenu": "20261215-291898ac"
+}

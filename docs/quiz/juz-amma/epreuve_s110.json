@@ -1,0 +1,194 @@
+[
+  {
+    "id": "s110-v1-A",
+    "sourate": 110,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "110:1",
+        "ar": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+        "fr": "Lorsque vient le secours d’Allah ainsi que la victoire,",
+        "correct": true
+      },
+      {
+        "ref": "14:15",
+        "ar": "وَٱسْتَفْتَحُوا۟ وَخَابَ كُلُّ جَبَّارٍ عَنِيدٍ",
+        "fr": "Et ils demandèrent [à Allah] la victoire. Et tout tyran insolent fut déçu.",
+        "correct": false
+      },
+      {
+        "ref": "48:3",
+        "ar": "وَيَنصُرَكَ ٱللَّهُ نَصْرًا عَزِيزًا",
+        "fr": "et qu’Allah te donne un puissant secours.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s110-v1-B",
+    "sourate": 110,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Lorsque vient le secours d’Allah ainsi que la victoire,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "110:1",
+        "ar": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+        "fr": "Lorsque vient le secours d’Allah ainsi que la victoire,",
+        "correct": true
+      },
+      {
+        "ref": "14:15",
+        "ar": "وَٱسْتَفْتَحُوا۟ وَخَابَ كُلُّ جَبَّارٍ عَنِيدٍ",
+        "fr": "Et ils demandèrent [à Allah] la victoire. Et tout tyran insolent fut déçu.",
+        "correct": false
+      },
+      {
+        "ref": "70:3",
+        "ar": "مِّنَ ٱللَّهِ ذِى ٱلْمَعَارِجِ",
+        "fr": "et qui vient d’Allah, le Maître des voies d’ascension.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s110-v2-A",
+    "sourate": 110,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "110:2",
+        "ar": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا",
+        "fr": "et que tu vois les gens entrer en foule dans la religion d’Allah,",
+        "correct": true
+      },
+      {
+        "ref": "21:86",
+        "ar": "وَأَدْخَلْنَـٰهُمْ فِى رَحْمَتِنَآ ۖ إِنَّهُم مِّنَ ٱلصَّـٰلِحِينَ",
+        "fr": "que Nous fîmes entrer en Notre miséricorde car ils étaient vraiment du nombre des gens de bien.",
+        "correct": false
+      },
+      {
+        "ref": "21:75",
+        "ar": "وَأَدْخَلْنَـٰهُ فِى رَحْمَتِنَآ ۖ إِنَّهُۥ مِنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Et Nous l’avons fait entrer en Notre miséricorde. Il était vraiment du nombre des gens du bien.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s110-v2-B",
+    "sourate": 110,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "et que tu vois les gens entrer en foule dans la religion d’Allah,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "110:2",
+        "ar": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا",
+        "fr": "et que tu vois les gens entrer en foule dans la religion d’Allah,",
+        "correct": true
+      },
+      {
+        "ref": "21:86",
+        "ar": "وَأَدْخَلْنَـٰهُمْ فِى رَحْمَتِنَآ ۖ إِنَّهُم مِّنَ ٱلصَّـٰلِحِينَ",
+        "fr": "que Nous fîmes entrer en Notre miséricorde car ils étaient vraiment du nombre des gens de bien.",
+        "correct": false
+      },
+      {
+        "ref": "22:59",
+        "ar": "لَيُدْخِلَنَّهُم مُّدْخَلًا يَرْضَوْنَهُۥ ۗ وَإِنَّ ٱللَّهَ لَعَلِيمٌ حَلِيمٌ",
+        "fr": "Il les fera, certes, entrer en un lieu qu’ils agréeront, et Allah est certes Omniscient et Indulgent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s110-v3-A",
+    "sourate": 110,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "110:3",
+        "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+        "fr": "alors, par la louange, célèbre la gloire de ton Seigneur et implore Son pardon. Car c’est Lui le grand Accueillant au repentir.",
+        "correct": true
+      },
+      {
+        "ref": "17:108",
+        "ar": "وَيَقُولُونَ سُبْحَـٰنَ رَبِّنَآ إِن كَانَ وَعْدُ رَبِّنَا لَمَفْعُولًا",
+        "fr": "et disent : \"Gloire à notre Seigneur ! La promesse de notre Seigneur est assurément accomplie.\"",
+        "correct": false
+      },
+      {
+        "ref": "44:57",
+        "ar": "فَضْلًا مِّن رَّبِّكَ ۚ ذَٰلِكَ هُوَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "c’est là une grâce de ton Seigneur. Et c’est là l’énorme succès.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s110-v3-B",
+    "sourate": 110,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "alors, par la louange, célèbre la gloire de ton Seigneur et implore Son pardon. Car c’est Lui le grand Accueillant au repentir."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "110:3",
+        "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+        "fr": "alors, par la louange, célèbre la gloire de ton Seigneur et implore Son pardon. Car c’est Lui le grand Accueillant au repentir.",
+        "correct": true
+      },
+      {
+        "ref": "24:10",
+        "ar": "وَلَوْلَا فَضْلُ ٱللَّهِ عَلَيْكُمْ وَرَحْمَتُهُۥ وَأَنَّ ٱللَّهَ تَوَّابٌ حَكِيمٌ",
+        "fr": "Et, n'étaient la grâce d'Allah sur vous et Sa miséricorde... Allah est Grand accueillant au repentir et Sage !",
+        "correct": false
+      },
+      {
+        "ref": "76:24",
+        "ar": "فَٱصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تُطِعْ مِنْهُمْ ءَاثِمًا أَوْ كَفُورًا",
+        "fr": "Endure donc ce que ton Seigneur a décrété, et n’obéis ni au pécheur, parmi eux, ni au grand mécréant.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

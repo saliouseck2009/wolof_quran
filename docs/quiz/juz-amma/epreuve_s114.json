@@ -1,0 +1,258 @@
+[
+  {
+    "id": "s114-v1-A",
+    "sourate": 114,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "114:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes.",
+        "correct": true
+      },
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": false
+      },
+      {
+        "ref": "51:34",
+        "ar": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ",
+        "fr": "marquées auprès de ton Seigneur à l’intention des outranciers.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v1-B",
+    "sourate": 114,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "114:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes.",
+        "correct": true
+      },
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": false
+      },
+      {
+        "ref": "80:3",
+        "ar": "وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ",
+        "fr": "Qui te dit : peut-être [cherche]-t-il à se purifier.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v4-A",
+    "sourate": 114,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "114:4",
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "fr": "contre le mal du mauvais conseiller, furtif,",
+        "correct": true
+      },
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": false
+      },
+      {
+        "ref": "25:66",
+        "ar": "إِنَّهَا سَآءَتْ مُسْتَقَرًّا وَمُقَامًا",
+        "fr": "Quel mauvais gîte et lieu de séjour !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v4-B",
+    "sourate": 114,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "contre le mal du mauvais conseiller, furtif,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "114:4",
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "fr": "contre le mal du mauvais conseiller, furtif,",
+        "correct": true
+      },
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": false
+      },
+      {
+        "ref": "14:29",
+        "ar": "جَهَنَّمَ يَصْلَوْنَهَا ۖ وَبِئْسَ ٱلْقَرَارُ",
+        "fr": "...l’Enfer, où ils brûleront ? Et quel mauvais gîte !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v5-A",
+    "sourate": 114,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "114:5",
+        "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+        "fr": "qui insuffle des mauvaises pensées dans les poitrines des hommes,",
+        "correct": true
+      },
+      {
+        "ref": "100:10",
+        "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+        "fr": "et que sera dévoilé ce qui est dans les poitrines,",
+        "correct": false
+      },
+      {
+        "ref": "114:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v5-B",
+    "sourate": 114,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "qui insuffle des mauvaises pensées dans les poitrines des hommes,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "114:5",
+        "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+        "fr": "qui insuffle des mauvaises pensées dans les poitrines des hommes,",
+        "correct": true
+      },
+      {
+        "ref": "100:10",
+        "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+        "fr": "et que sera dévoilé ce qui est dans les poitrines,",
+        "correct": false
+      },
+      {
+        "ref": "37:147",
+        "ar": "وَأَرْسَلْنَـٰهُ إِلَىٰ مِا۟ئَةِ أَلْفٍ أَوْ يَزِيدُونَ",
+        "fr": "et l’envoyâmes ensuite (comme prophète) vers cent mille hommes ou plus.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v6-A",
+    "sourate": 114,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "114:6",
+        "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+        "fr": "qu’il (le conseiller) soit un djinn, ou un être humain\".",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s114-v6-B",
+    "sourate": 114,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "qu’il (le conseiller) soit un djinn, ou un être humain\"."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "114:6",
+        "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+        "fr": "qu’il (le conseiller) soit un djinn, ou un être humain\".",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

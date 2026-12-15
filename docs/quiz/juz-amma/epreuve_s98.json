@@ -1,0 +1,514 @@
+[
+  {
+    "id": "s98-v1-A",
+    "sourate": 98,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:1",
+        "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :",
+        "correct": true
+      },
+      {
+        "ref": "4:174",
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَكُم بُرْهَـٰنٌ مِّن رَّبِّكُمْ وَأَنزَلْنَآ إِلَيْكُمْ نُورًا مُّبِينًا",
+        "fr": "Ô gens ! Certes, une preuve évidente vous est venue de la part de votre Seigneur. Et Nous avons fait descendre vers vous une lumière éclatante .",
+        "correct": false
+      },
+      {
+        "ref": "4:159",
+        "ar": "وَإِن مِّنْ أَهْلِ ٱلْكِتَـٰبِ إِلَّا لَيُؤْمِنَنَّ بِهِۦ قَبْلَ مَوْتِهِۦ ۖ وَيَوْمَ ٱلْقِيَـٰمَةِ يَكُونُ عَلَيْهِمْ شَهِيدًا",
+        "fr": "Et il n’y aura personne, parmi les gens du Livre, qui n’aura pas foi en lui avant sa mort. Et au Jour de la Résurrection, il sera témoin contre eux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v1-B",
+    "sourate": 98,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:1",
+        "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :",
+        "correct": true
+      },
+      {
+        "ref": "4:159",
+        "ar": "وَإِن مِّنْ أَهْلِ ٱلْكِتَـٰبِ إِلَّا لَيُؤْمِنَنَّ بِهِۦ قَبْلَ مَوْتِهِۦ ۖ وَيَوْمَ ٱلْقِيَـٰمَةِ يَكُونُ عَلَيْهِمْ شَهِيدًا",
+        "fr": "Et il n’y aura personne, parmi les gens du Livre, qui n’aura pas foi en lui avant sa mort. Et au Jour de la Résurrection, il sera témoin contre eux.",
+        "correct": false
+      },
+      {
+        "ref": "30:31",
+        "ar": "۞ مُنِيبِينَ إِلَيْهِ وَٱتَّقُوهُ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَلَا تَكُونُوا۟ مِنَ ٱلْمُشْرِكِينَ",
+        "fr": "Revenez repentants vers Lui; craignez-Le, accomplissez la prière (As Salât) et ne soyez pas parmi les associateurs,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v2-A",
+    "sourate": 98,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:2",
+        "ar": "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً",
+        "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,",
+        "correct": true
+      },
+      {
+        "ref": "73:4",
+        "ar": "أَوْ زِدْ عَلَيْهِ وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا",
+        "fr": "ou un peu plus. Et récite le Coran, lentement et clairement.",
+        "correct": false
+      },
+      {
+        "ref": "36:44",
+        "ar": "إِلَّا رَحْمَةً مِّنَّا وَمَتَـٰعًا إِلَىٰ حِينٍ",
+        "fr": "sauf par une miséricorde de Notre part, et à titre de jouissance pour un temps.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v2-B",
+    "sourate": 98,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:2",
+        "ar": "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً",
+        "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,",
+        "correct": true
+      },
+      {
+        "ref": "91:13",
+        "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا",
+        "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\"",
+        "correct": false
+      },
+      {
+        "ref": "73:4",
+        "ar": "أَوْ زِدْ عَلَيْهِ وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا",
+        "fr": "ou un peu plus. Et récite le Coran, lentement et clairement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v3-A",
+    "sourate": 98,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v3-B",
+    "sourate": 98,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": true
+      },
+      {
+        "ref": "77:23",
+        "ar": "فَقَدَرْنَا فَنِعْمَ ٱلْقَـٰدِرُونَ",
+        "fr": "Nous l’avons décrété ainsi et Nous décrétons [tout] de façon parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v4-A",
+    "sourate": 98,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:4",
+        "ar": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Et ceux à qui le Livre a été donné ne se sont divisés qu’après que la preuve leur fut venue.",
+        "correct": true
+      },
+      {
+        "ref": "4:174",
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَكُم بُرْهَـٰنٌ مِّن رَّبِّكُمْ وَأَنزَلْنَآ إِلَيْكُمْ نُورًا مُّبِينًا",
+        "fr": "Ô gens ! Certes, une preuve évidente vous est venue de la part de votre Seigneur. Et Nous avons fait descendre vers vous une lumière éclatante .",
+        "correct": false
+      },
+      {
+        "ref": "98:1",
+        "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v4-B",
+    "sourate": 98,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Et ceux à qui le Livre a été donné ne se sont divisés qu’après que la preuve leur fut venue."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:4",
+        "ar": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Et ceux à qui le Livre a été donné ne se sont divisés qu’après que la preuve leur fut venue.",
+        "correct": true
+      },
+      {
+        "ref": "4:174",
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَكُم بُرْهَـٰنٌ مِّن رَّبِّكُمْ وَأَنزَلْنَآ إِلَيْكُمْ نُورًا مُّبِينًا",
+        "fr": "Ô gens ! Certes, une preuve évidente vous est venue de la part de votre Seigneur. Et Nous avons fait descendre vers vous une lumière éclatante .",
+        "correct": false
+      },
+      {
+        "ref": "13:32",
+        "ar": "وَلَقَدِ ٱسْتُهْزِئَ بِرُسُلٍ مِّن قَبْلِكَ فَأَمْلَيْتُ لِلَّذِينَ كَفَرُوا۟ ثُمَّ أَخَذْتُهُمْ ۖ فَكَيْفَ كَانَ عِقَابِ",
+        "fr": "On s’est certes moqué des Messagers avant toi. Alors, J’ai donné un répit aux mécréants. Ensuite, Je les ai saisis. Et quel fut Mon châtiment !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v5-A",
+    "sourate": 98,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:5",
+        "ar": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ",
+        "fr": "Il ne leur a été commandé, cependant, que d’adorer Allah, Lui vouant un culte exclusif, d’accomplir la prière (As-Salât) et d’acquitter l'aumône (Az-Zakât). Et voilà la religion de droiture.",
+        "correct": true
+      },
+      {
+        "ref": "21:73",
+        "ar": "وَجَعَلْنَـٰهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا وَأَوْحَيْنَآ إِلَيْهِمْ فِعْلَ ٱلْخَيْرَٰتِ وَإِقَامَ ٱلصَّلَوٰةِ وَإِيتَآءَ ٱلزَّكَوٰةِ ۖ وَكَانُوا۟ لَنَا عَـٰبِدِينَ",
+        "fr": "Et Nous les fîmes des dirigeants qui guidaient par Notre ordre. Et Nous leur révélâmes de faire le bien, d’accomplir la prière (As-Salât) et d’acquitter l’aumône (Az-Zakât). Et ils étaient Nos adorateurs.",
+        "correct": false
+      },
+      {
+        "ref": "9:11",
+        "ar": "فَإِن تَابُوا۟ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَءَاتَوُا۟ ٱلزَّكَوٰةَ فَإِخْوَٰنُكُمْ فِى ٱلدِّينِ ۗ وَنُفَصِّلُ ٱلْـَٔايَـٰتِ لِقَوْمٍ يَعْلَمُونَ",
+        "fr": "Mais s’ils se repentent, accomplissent la prière (As-Salât) et acquittent l’aumône (Az-Zakât), ils deviendront vos frères en religion. Nous exposons intelligiblement les versets pour des gens qui savent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v5-B",
+    "sourate": 98,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Il ne leur a été commandé, cependant, que d’adorer Allah, Lui vouant un culte exclusif, d’accomplir la prière (As-Salât) et d’acquitter l'aumône (Az-Zakât). Et voilà la religion de droiture."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:5",
+        "ar": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ",
+        "fr": "Il ne leur a été commandé, cependant, que d’adorer Allah, Lui vouant un culte exclusif, d’accomplir la prière (As-Salât) et d’acquitter l'aumône (Az-Zakât). Et voilà la religion de droiture.",
+        "correct": true
+      },
+      {
+        "ref": "21:73",
+        "ar": "وَجَعَلْنَـٰهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا وَأَوْحَيْنَآ إِلَيْهِمْ فِعْلَ ٱلْخَيْرَٰتِ وَإِقَامَ ٱلصَّلَوٰةِ وَإِيتَآءَ ٱلزَّكَوٰةِ ۖ وَكَانُوا۟ لَنَا عَـٰبِدِينَ",
+        "fr": "Et Nous les fîmes des dirigeants qui guidaient par Notre ordre. Et Nous leur révélâmes de faire le bien, d’accomplir la prière (As-Salât) et d’acquitter l’aumône (Az-Zakât). Et ils étaient Nos adorateurs.",
+        "correct": false
+      },
+      {
+        "ref": "22:41",
+        "ar": "ٱلَّذِينَ إِن مَّكَّنَّـٰهُمْ فِى ٱلْأَرْضِ أَقَامُوا۟ ٱلصَّلَوٰةَ وَءَاتَوُا۟ ٱلزَّكَوٰةَ وَأَمَرُوا۟ بِٱلْمَعْرُوفِ وَنَهَوْا۟ عَنِ ٱلْمُنكَرِ ۗ وَلِلَّهِ عَـٰقِبَةُ ٱلْأُمُورِ",
+        "fr": "ceux qui, si Nous leur donnons la puissance sur Terre, accomplissent la prière (As-Salât), acquittent l’aumône (Az-Zakât), ordonnent le convenable et interdisent le blâmable. Et l’issue finale de toute chose appartient à Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v6-A",
+    "sourate": 98,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ ۚ أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:6",
+        "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ ۚ أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs iront au feu de l’Enfer, pour y demeurer éternellement. De toute la création, ce sont eux les pires.",
+        "correct": true
+      },
+      {
+        "ref": "98:1",
+        "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :",
+        "correct": false
+      },
+      {
+        "ref": "9:63",
+        "ar": "أَلَمْ يَعْلَمُوٓا۟ أَنَّهُۥ مَن يُحَادِدِ ٱللَّهَ وَرَسُولَهُۥ فَأَنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدًا فِيهَا ۚ ذَٰلِكَ ٱلْخِزْىُ ٱلْعَظِيمُ",
+        "fr": "Ne savent-ils pas qu’en vérité quiconque s’oppose à Allah et à Son Messager, aura le feu de l’Enfer pour y demeurer éternellement ? Et voilà l’immense opprobre.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v6-B",
+    "sourate": 98,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs iront au feu de l’Enfer, pour y demeurer éternellement. De toute la création, ce sont eux les pires."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:6",
+        "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ ۚ أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs iront au feu de l’Enfer, pour y demeurer éternellement. De toute la création, ce sont eux les pires.",
+        "correct": true
+      },
+      {
+        "ref": "98:1",
+        "ar": "لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ",
+        "fr": "Les infidèles parmi les gens du Livre, ainsi que les Associateurs, ne cesseront pas de mécroire jusqu’à ce que leur vienne la Preuve évidente :",
+        "correct": false
+      },
+      {
+        "ref": "72:23",
+        "ar": "إِلَّا بَلَـٰغًا مِّنَ ٱللَّهِ وَرِسَـٰلَـٰتِهِۦ ۚ وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ فَإِنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ أَبَدًا",
+        "fr": "[Je ne puis que transmettre] une communication et des messages [émanant] d’Allah. Et quiconque désobéit à Allah et à son Messager aura le feu de l’Enfer pour y demeurer éternellement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v7-A",
+    "sourate": 98,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:7",
+        "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ",
+        "fr": "Quant à ceux qui croient et accomplissent les bonnes œuvres, ce sont les meilleurs de toute la création.",
+        "correct": true
+      },
+      {
+        "ref": "41:8",
+        "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+        "fr": "Ceux qui croient et accomplissent de bonnes œuvres auront une énorme récompense jamais interrompue.",
+        "correct": false
+      },
+      {
+        "ref": "84:25",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ",
+        "fr": "Sauf ceux qui croient et accomplissent les bonnes œuvres: à eux une récompense jamais interrompue.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v7-B",
+    "sourate": 98,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Quant à ceux qui croient et accomplissent les bonnes œuvres, ce sont les meilleurs de toute la création."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:7",
+        "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ",
+        "fr": "Quant à ceux qui croient et accomplissent les bonnes œuvres, ce sont les meilleurs de toute la création.",
+        "correct": true
+      },
+      {
+        "ref": "95:6",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres: ceux-là auront une récompense jamais interrompue.",
+        "correct": false
+      },
+      {
+        "ref": "84:25",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ",
+        "fr": "Sauf ceux qui croient et accomplissent les bonnes œuvres: à eux une récompense jamais interrompue.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v8-A",
+    "sourate": 98,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّـٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَآ أَبَدًا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "98:8",
+        "ar": "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّـٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَآ أَبَدًا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ",
+        "fr": "Leur récompense auprès d’Allah sera les Jardins de séjour, sous lesquels coulent les ruisseaux, pour y demeurer éternellement. Allah les agrée et ils L’agréent. Telle sera [la récompense] de celui qui craint son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "3:198",
+        "ar": "لَـٰكِنِ ٱلَّذِينَ ٱتَّقَوْا۟ رَبَّهُمْ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا نُزُلًا مِّنْ عِندِ ٱللَّهِ ۗ وَمَا عِندَ ٱللَّهِ خَيْرٌ لِّلْأَبْرَارِ",
+        "fr": "Mais quant à ceux qui craignent leur Seigneur, ils auront des Jardins sous lesquels coulent les ruisseaux, pour y demeurer éternellement, un lieu d’accueil de la part d’Allah. Et ce qu’il y a auprès d’Allah est meilleur, pour les pieux.",
+        "correct": false
+      },
+      {
+        "ref": "3:15",
+        "ar": "۞ قُلْ أَؤُنَبِّئُكُم بِخَيْرٍ مِّن ذَٰلِكُمْ ۚ لِلَّذِينَ ٱتَّقَوْا۟ عِندَ رَبِّهِمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا وَأَزْوَٰجٌ مُّطَهَّرَةٌ وَرِضْوَٰنٌ مِّنَ ٱللَّهِ ۗ وَٱللَّهُ بَصِيرٌۢ بِٱلْعِبَادِ",
+        "fr": "Dis : \"Puis-je vous apprendre quelque chose de meilleur que tout cela? Pour les pieux, il y a, auprès de leur Seigneur, des jardins sous lesquels coulent les ruisseaux, pour y demeurer éternellement, et aussi, des épouses purifiées, et l’agrément d’Allah .\" Et Allah est Clairvoyant sur [Ses] serviteurs,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s98-v8-B",
+    "sourate": 98,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Leur récompense auprès d’Allah sera les Jardins de séjour, sous lesquels coulent les ruisseaux, pour y demeurer éternellement. Allah les agrée et ils L’agréent. Telle sera [la récompense] de celui qui craint son Seigneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "98:8",
+        "ar": "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّـٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَآ أَبَدًا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ",
+        "fr": "Leur récompense auprès d’Allah sera les Jardins de séjour, sous lesquels coulent les ruisseaux, pour y demeurer éternellement. Allah les agrée et ils L’agréent. Telle sera [la récompense] de celui qui craint son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "3:198",
+        "ar": "لَـٰكِنِ ٱلَّذِينَ ٱتَّقَوْا۟ رَبَّهُمْ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا نُزُلًا مِّنْ عِندِ ٱللَّهِ ۗ وَمَا عِندَ ٱللَّهِ خَيْرٌ لِّلْأَبْرَارِ",
+        "fr": "Mais quant à ceux qui craignent leur Seigneur, ils auront des Jardins sous lesquels coulent les ruisseaux, pour y demeurer éternellement, un lieu d’accueil de la part d’Allah. Et ce qu’il y a auprès d’Allah est meilleur, pour les pieux.",
+        "correct": false
+      },
+      {
+        "ref": "16:31",
+        "ar": "جَنَّـٰتُ عَدْنٍ يَدْخُلُونَهَا تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۖ لَهُمْ فِيهَا مَا يَشَآءُونَ ۚ كَذَٰلِكَ يَجْزِى ٱللَّهُ ٱلْمُتَّقِينَ",
+        "fr": "Les jardins du séjour (éternel), où ils entreront et sous lesquels coulent les ruisseaux. Ils auront là ce qu’ils voudront; c’est ainsi qu’Allah récompense les pieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

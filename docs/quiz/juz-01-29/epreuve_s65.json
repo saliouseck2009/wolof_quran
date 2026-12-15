@@ -1,0 +1,514 @@
+[
+  {
+    "id": "s65-v3-A",
+    "sourate": 65,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَـٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:3",
+        "ar": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَـٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا",
+        "fr": "et lui accordera Ses dons par [des moyens] sur lesquels il ne comptait pas. Et quiconque place sa confiance en Allah, Il [Allah] lui suffit. Allah atteint ce qu’Il Se propose, et Allah a assigné une mesure à chaque chose.",
+        "correct": true
+      },
+      {
+        "ref": "4:73",
+        "ar": "وَلَئِنْ أَصَـٰبَكُمْ فَضْلٌ مِّنَ ٱللَّهِ لَيَقُولَنَّ كَأَن لَّمْ تَكُنۢ بَيْنَكُمْ وَبَيْنَهُۥ مَوَدَّةٌ يَـٰلَيْتَنِى كُنتُ مَعَهُمْ فَأَفُوزَ فَوْزًا عَظِيمًا",
+        "fr": "et si une grâce qui vous atteint de la part d’Allah, il se mettra, certes, à dire, comme s’il n’y avait aucune affection entre vous et lui : \"Quel dommage ! Si j’avais été avec eux, j’aurais alors acquis un immense gain .\"",
+        "correct": false
+      },
+      {
+        "ref": "8:37",
+        "ar": "لِيَمِيزَ ٱللَّهُ ٱلْخَبِيثَ مِنَ ٱلطَّيِّبِ وَيَجْعَلَ ٱلْخَبِيثَ بَعْضَهُۥ عَلَىٰ بَعْضٍ فَيَرْكُمَهُۥ جَمِيعًا فَيَجْعَلَهُۥ فِى جَهَنَّمَ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "afin qu’Allah distingue le mauvais du bon, et qu’Il place les mauvais les uns sur les autres, pour en faire un amoncellement qu’Il jettera dans l’Enfer. Ceux-là sont les perdants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v3-B",
+    "sourate": 65,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et lui accordera Ses dons par [des moyens] sur lesquels il ne comptait pas. Et quiconque place sa confiance en Allah, Il [Allah] lui suffit. Allah atteint ce qu’Il Se propose, et Allah a assigné une mesure à chaque chose."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:3",
+        "ar": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَـٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا",
+        "fr": "et lui accordera Ses dons par [des moyens] sur lesquels il ne comptait pas. Et quiconque place sa confiance en Allah, Il [Allah] lui suffit. Allah atteint ce qu’Il Se propose, et Allah a assigné une mesure à chaque chose.",
+        "correct": true
+      },
+      {
+        "ref": "4:81",
+        "ar": "وَيَقُولُونَ طَاعَةٌ فَإِذَا بَرَزُوا۟ مِنْ عِندِكَ بَيَّتَ طَآئِفَةٌ مِّنْهُمْ غَيْرَ ٱلَّذِى تَقُولُ ۖ وَٱللَّهُ يَكْتُبُ مَا يُبَيِّتُونَ ۖ فَأَعْرِضْ عَنْهُمْ وَتَوَكَّلْ عَلَى ٱللَّهِ ۚ وَكَفَىٰ بِٱللَّهِ وَكِيلًا",
+        "fr": "Ils disent : \"Obéissance !\" Puis sitôt sortis de chez toi, une partie d’entre eux délibère au cours de la nuit de tout autre chose que ce qu’elle t’a dit. [Cependant] Allah enregistre ce qu’ils font la nuit. Pardonne-leur donc et place ta confiance en Allah. Et Allah suffit comme Protecteur.",
+        "correct": false
+      },
+      {
+        "ref": "8:49",
+        "ar": "إِذْ يَقُولُ ٱلْمُنَـٰفِقُونَ وَٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ غَرَّ هَـٰٓؤُلَآءِ دِينُهُمْ ۗ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَإِنَّ ٱللَّهَ عَزِيزٌ حَكِيمٌ",
+        "fr": "(Rappelez-vous) quand les hypocrites et ceux qui ont une maladie au cœur [dont la foi est douteuse] disaient : \"Ces gens-là, leur religion les trompe.\" Mais quiconque place sa confiance en Allah (sera victorieux)... Certes, Allah est Puissant et Sage.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v4-A",
+    "sourate": 65,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّـٰٓـِٔى يَئِسْنَ مِنَ ٱلْمَحِيضِ مِن نِّسَآئِكُمْ إِنِ ٱرْتَبْتُمْ فَعِدَّتُهُنَّ ثَلَـٰثَةُ أَشْهُرٍ وَٱلَّـٰٓـِٔى لَمْ يَحِضْنَ ۚ وَأُو۟لَـٰتُ ٱلْأَحْمَالِ أَجَلُهُنَّ أَن يَضَعْنَ حَمْلَهُنَّ ۚ وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مِنْ أَمْرِهِۦ يُسْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:4",
+        "ar": "وَٱلَّـٰٓـِٔى يَئِسْنَ مِنَ ٱلْمَحِيضِ مِن نِّسَآئِكُمْ إِنِ ٱرْتَبْتُمْ فَعِدَّتُهُنَّ ثَلَـٰثَةُ أَشْهُرٍ وَٱلَّـٰٓـِٔى لَمْ يَحِضْنَ ۚ وَأُو۟لَـٰتُ ٱلْأَحْمَالِ أَجَلُهُنَّ أَن يَضَعْنَ حَمْلَهُنَّ ۚ وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مِنْ أَمْرِهِۦ يُسْرًا",
+        "fr": "Si vous avez des doutes à propos (de la période d’attente) de vos femmes qui n’espèrent plus avoir de règles, leur délai est de trois mois. De même pour celles qui n’ont pas encore de règles. Et quant à celles qui sont enceintes, leur période d’attente se terminera à leur accouchement. Quiconque craint Allah cependant, Il lui facilite les choses .",
+        "correct": true
+      },
+      {
+        "ref": "2:234",
+        "ar": "وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا ۖ فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ بِٱلْمَعْرُوفِ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux des vôtres que la mort frappe et qui laissent des épouses: celles-ci doivent observer une période d’attente de quatre mois et dix jours. Passé ce délai, on ne vous reprochera pas la façon dont elles disposeront d’elles-mêmes d’une manière convenable. Allah est Parfaitement Connaisseur de ce que vous faites .",
+        "correct": false
+      },
+      {
+        "ref": "24:60",
+        "ar": "وَٱلْقَوَٰعِدُ مِنَ ٱلنِّسَآءِ ٱلَّـٰتِى لَا يَرْجُونَ نِكَاحًا فَلَيْسَ عَلَيْهِنَّ جُنَاحٌ أَن يَضَعْنَ ثِيَابَهُنَّ غَيْرَ مُتَبَرِّجَـٰتٍۭ بِزِينَةٍ ۖ وَأَن يَسْتَعْفِفْنَ خَيْرٌ لَّهُنَّ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
+        "fr": "Et quant aux femmes atteintes par la ménopause qui n’espèrent plus le mariage, nul reproche à elles d’enlever leurs vêtements de [sortie], sans cependant exhiber leurs atours et si elles cherchent la chasteté c’est mieux pour elles. Et Allah est Audient et Omniscient.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v4-B",
+    "sourate": 65,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Si vous avez des doutes à propos (de la période d’attente) de vos femmes qui n’espèrent plus avoir de règles, leur délai est de trois mois. De même pour celles qui n’ont pas encore de règles. Et quant à celles qui sont enceintes, leur période d’attente se terminera à leur accouchement. Quiconque craint Allah cependant, Il lui facilite les choses ."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:4",
+        "ar": "وَٱلَّـٰٓـِٔى يَئِسْنَ مِنَ ٱلْمَحِيضِ مِن نِّسَآئِكُمْ إِنِ ٱرْتَبْتُمْ فَعِدَّتُهُنَّ ثَلَـٰثَةُ أَشْهُرٍ وَٱلَّـٰٓـِٔى لَمْ يَحِضْنَ ۚ وَأُو۟لَـٰتُ ٱلْأَحْمَالِ أَجَلُهُنَّ أَن يَضَعْنَ حَمْلَهُنَّ ۚ وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مِنْ أَمْرِهِۦ يُسْرًا",
+        "fr": "Si vous avez des doutes à propos (de la période d’attente) de vos femmes qui n’espèrent plus avoir de règles, leur délai est de trois mois. De même pour celles qui n’ont pas encore de règles. Et quant à celles qui sont enceintes, leur période d’attente se terminera à leur accouchement. Quiconque craint Allah cependant, Il lui facilite les choses .",
+        "correct": true
+      },
+      {
+        "ref": "2:234",
+        "ar": "وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا ۖ فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ بِٱلْمَعْرُوفِ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux des vôtres que la mort frappe et qui laissent des épouses: celles-ci doivent observer une période d’attente de quatre mois et dix jours. Passé ce délai, on ne vous reprochera pas la façon dont elles disposeront d’elles-mêmes d’une manière convenable. Allah est Parfaitement Connaisseur de ce que vous faites .",
+        "correct": false
+      },
+      {
+        "ref": "40:34",
+        "ar": "وَلَقَدْ جَآءَكُمْ يُوسُفُ مِن قَبْلُ بِٱلْبَيِّنَـٰتِ فَمَا زِلْتُمْ فِى شَكٍّ مِّمَّا جَآءَكُم بِهِۦ ۖ حَتَّىٰٓ إِذَا هَلَكَ قُلْتُمْ لَن يَبْعَثَ ٱللَّهُ مِنۢ بَعْدِهِۦ رَسُولًا ۚ كَذَٰلِكَ يُضِلُّ ٱللَّهُ مَنْ هُوَ مُسْرِفٌ مُّرْتَابٌ",
+        "fr": "\"Certes, Joseph vous est venu auparavant avec les preuves évidentes, mais vous n’avez jamais cessé d’avoir des doutes sur ce qu’il vous avait apporté. Mais lorsqu’il mourut, vous dites alors : \"Allah n’enverra plus jamais de Messager après lui.\" Ainsi Allah égare-t-Il celui qui est outrancier et celui qui doute.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v5-A",
+    "sourate": 65,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ذَٰلِكَ أَمْرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيْكُمْ ۚ وَمَن يَتَّقِ ٱللَّهَ يُكَفِّرْ عَنْهُ سَيِّـَٔاتِهِۦ وَيُعْظِمْ لَهُۥٓ أَجْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:5",
+        "ar": "ذَٰلِكَ أَمْرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيْكُمْ ۚ وَمَن يَتَّقِ ٱللَّهَ يُكَفِّرْ عَنْهُ سَيِّـَٔاتِهِۦ وَيُعْظِمْ لَهُۥٓ أَجْرًا",
+        "fr": "Tel est le commandement d’Allah qu’Il a fait descendre vers vous. Quiconque craint Allah cependant, il lui efface ses fautes et lui accorde une grosse récompense.",
+        "correct": true
+      },
+      {
+        "ref": "39:35",
+        "ar": "لِيُكَفِّرَ ٱللَّهُ عَنْهُمْ أَسْوَأَ ٱلَّذِى عَمِلُوا۟ وَيَجْزِيَهُمْ أَجْرَهُم بِأَحْسَنِ ٱلَّذِى كَانُوا۟ يَعْمَلُونَ",
+        "fr": "afin qu’Allah leur efface les pires de leurs actions et les récompense selon ce qu’ils auront fait de meilleur.",
+        "correct": false
+      },
+      {
+        "ref": "4:61",
+        "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ إِلَىٰ مَآ أَنزَلَ ٱللَّهُ وَإِلَى ٱلرَّسُولِ رَأَيْتَ ٱلْمُنَـٰفِقِينَ يَصُدُّونَ عَنكَ صُدُودًا",
+        "fr": "Et lorsqu’on leur dit : \"Venez vers ce qu’Allah a fait descendre et vers le Messager \", tu vois les hypocrites s’écarter loin de toi.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v5-B",
+    "sourate": 65,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Tel est le commandement d’Allah qu’Il a fait descendre vers vous. Quiconque craint Allah cependant, il lui efface ses fautes et lui accorde une grosse récompense."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:5",
+        "ar": "ذَٰلِكَ أَمْرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيْكُمْ ۚ وَمَن يَتَّقِ ٱللَّهَ يُكَفِّرْ عَنْهُ سَيِّـَٔاتِهِۦ وَيُعْظِمْ لَهُۥٓ أَجْرًا",
+        "fr": "Tel est le commandement d’Allah qu’Il a fait descendre vers vous. Quiconque craint Allah cependant, il lui efface ses fautes et lui accorde une grosse récompense.",
+        "correct": true
+      },
+      {
+        "ref": "39:35",
+        "ar": "لِيُكَفِّرَ ٱللَّهُ عَنْهُمْ أَسْوَأَ ٱلَّذِى عَمِلُوا۟ وَيَجْزِيَهُمْ أَجْرَهُم بِأَحْسَنِ ٱلَّذِى كَانُوا۟ يَعْمَلُونَ",
+        "fr": "afin qu’Allah leur efface les pires de leurs actions et les récompense selon ce qu’ils auront fait de meilleur.",
+        "correct": false
+      },
+      {
+        "ref": "4:166",
+        "ar": "لَّـٰكِنِ ٱللَّهُ يَشْهَدُ بِمَآ أَنزَلَ إِلَيْكَ ۖ أَنزَلَهُۥ بِعِلْمِهِۦ ۖ وَٱلْمَلَـٰٓئِكَةُ يَشْهَدُونَ ۚ وَكَفَىٰ بِٱللَّهِ شَهِيدًا",
+        "fr": "Mais Allah témoigne de ce qu’Il a fait descendre vers toi, Il l’a fait descendre en toute connaissance. Et les Anges en témoignent. Et Allah suffit comme témoin.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v7-A",
+    "sourate": 65,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِۦ ۖ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُۥ فَلْيُنفِقْ مِمَّآ ءَاتَىٰهُ ٱللَّهُ ۚ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا مَآ ءَاتَىٰهَا ۚ سَيَجْعَلُ ٱللَّهُ بَعْدَ عُسْرٍ يُسْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:7",
+        "ar": "لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِۦ ۖ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُۥ فَلْيُنفِقْ مِمَّآ ءَاتَىٰهُ ٱللَّهُ ۚ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا مَآ ءَاتَىٰهَا ۚ سَيَجْعَلُ ٱللَّهُ بَعْدَ عُسْرٍ يُسْرًا",
+        "fr": "Que celui qui est aisé dépense de sa fortune ; et que celui dont les biens sont restreints dépense selon ce qu’Allah lui a accordé. Allah n’impose à personne que selon ce qu’Il lui a donné, et Allah fera succéder l’aisance à la gêne.",
+        "correct": true
+      },
+      {
+        "ref": "16:75",
+        "ar": "۞ ضَرَبَ ٱللَّهُ مَثَلًا عَبْدًا مَّمْلُوكًا لَّا يَقْدِرُ عَلَىٰ شَىْءٍ وَمَن رَّزَقْنَـٰهُ مِنَّا رِزْقًا حَسَنًا فَهُوَ يُنفِقُ مِنْهُ سِرًّا وَجَهْرًا ۖ هَلْ يَسْتَوُۥنَ ۚ ٱلْحَمْدُ لِلَّهِ ۚ بَلْ أَكْثَرُهُمْ لَا يَعْلَمُونَ",
+        "fr": "Allah propose en parabole un esclave appartenant [à son maître], dépourvu de tout pouvoir, et un homme à qui Nous avons accordé de Notre part une bonne attribution dont il dépense en secret et en public. [Ces deux hommes] sont-ils égaux ? Louange à Allah! Mais la plupart d’entre eux ne savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "5:52",
+        "ar": "فَتَرَى ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ يُسَـٰرِعُونَ فِيهِمْ يَقُولُونَ نَخْشَىٰٓ أَن تُصِيبَنَا دَآئِرَةٌ ۚ فَعَسَى ٱللَّهُ أَن يَأْتِىَ بِٱلْفَتْحِ أَوْ أَمْرٍ مِّنْ عِندِهِۦ فَيُصْبِحُوا۟ عَلَىٰ مَآ أَسَرُّوا۟ فِىٓ أَنفُسِهِمْ نَـٰدِمِينَ",
+        "fr": "Tu verras, d’ailleurs, que ceux qui ont une maladie au cœur se précipitent vers eux et disent : \"Nous craignons qu’un revers de fortune ne nous frappe.\" Mais peut-être qu’Allah fera venir la victoire ou un ordre émanant de Lui. Alors ceux-là regretteront leurs pensées secrètes.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v7-B",
+    "sourate": 65,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Que celui qui est aisé dépense de sa fortune ; et que celui dont les biens sont restreints dépense selon ce qu’Allah lui a accordé. Allah n’impose à personne que selon ce qu’Il lui a donné, et Allah fera succéder l’aisance à la gêne."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:7",
+        "ar": "لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِۦ ۖ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُۥ فَلْيُنفِقْ مِمَّآ ءَاتَىٰهُ ٱللَّهُ ۚ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا مَآ ءَاتَىٰهَا ۚ سَيَجْعَلُ ٱللَّهُ بَعْدَ عُسْرٍ يُسْرًا",
+        "fr": "Que celui qui est aisé dépense de sa fortune ; et que celui dont les biens sont restreints dépense selon ce qu’Allah lui a accordé. Allah n’impose à personne que selon ce qu’Il lui a donné, et Allah fera succéder l’aisance à la gêne.",
+        "correct": true
+      },
+      {
+        "ref": "16:75",
+        "ar": "۞ ضَرَبَ ٱللَّهُ مَثَلًا عَبْدًا مَّمْلُوكًا لَّا يَقْدِرُ عَلَىٰ شَىْءٍ وَمَن رَّزَقْنَـٰهُ مِنَّا رِزْقًا حَسَنًا فَهُوَ يُنفِقُ مِنْهُ سِرًّا وَجَهْرًا ۖ هَلْ يَسْتَوُۥنَ ۚ ٱلْحَمْدُ لِلَّهِ ۚ بَلْ أَكْثَرُهُمْ لَا يَعْلَمُونَ",
+        "fr": "Allah propose en parabole un esclave appartenant [à son maître], dépourvu de tout pouvoir, et un homme à qui Nous avons accordé de Notre part une bonne attribution dont il dépense en secret et en public. [Ces deux hommes] sont-ils égaux ? Louange à Allah! Mais la plupart d’entre eux ne savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "59:6",
+        "ar": "وَمَآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنْهُمْ فَمَآ أَوْجَفْتُمْ عَلَيْهِ مِنْ خَيْلٍ وَلَا رِكَابٍ وَلَـٰكِنَّ ٱللَّهَ يُسَلِّطُ رُسُلَهُۥ عَلَىٰ مَن يَشَآءُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+        "fr": "Le butin provenant de leurs biens et qu’Allah a accordé sans combat à Son Messager, vous n’y aviez engagé ni chevaux, ni chameaux; mais Allah donne à Ses Messagers la domination sur qui Il veut, et Allah est Omnipotent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v8-A",
+    "sourate": 65,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَكَأَيِّن مِّن قَرْيَةٍ عَتَتْ عَنْ أَمْرِ رَبِّهَا وَرُسُلِهِۦ فَحَاسَبْنَـٰهَا حِسَابًا شَدِيدًا وَعَذَّبْنَـٰهَا عَذَابًا نُّكْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:8",
+        "ar": "وَكَأَيِّن مِّن قَرْيَةٍ عَتَتْ عَنْ أَمْرِ رَبِّهَا وَرُسُلِهِۦ فَحَاسَبْنَـٰهَا حِسَابًا شَدِيدًا وَعَذَّبْنَـٰهَا عَذَابًا نُّكْرًا",
+        "fr": "Que de cités ont refusé avec insolence le commandement de leur Seigneur et de Ses messagers ! Nous leur en demandâmes compte avec sévérité, et les châtiâmes d’un châtiment inouï.",
+        "correct": true
+      },
+      {
+        "ref": "11:102",
+        "ar": "وَكَذَٰلِكَ أَخْذُ رَبِّكَ إِذَآ أَخَذَ ٱلْقُرَىٰ وَهِىَ ظَـٰلِمَةٌ ۚ إِنَّ أَخْذَهُۥٓ أَلِيمٌ شَدِيدٌ",
+        "fr": "Telle est la rigueur de la prise de ton Seigneur quand Il frappe les cités lorsqu’elles sont injustes. Son châtiment est bien douloureux et bien dur.",
+        "correct": false
+      },
+      {
+        "ref": "11:59",
+        "ar": "وَتِلْكَ عَادٌ ۖ جَحَدُوا۟ بِـَٔايَـٰتِ رَبِّهِمْ وَعَصَوْا۟ رُسُلَهُۥ وَٱتَّبَعُوٓا۟ أَمْرَ كُلِّ جَبَّارٍ عَنِيدٍ",
+        "fr": "Voilà les 'Âd. Ils avaient nié les signes (enseignements) de leur Seigneur, désobéi à Ses Messagers et suivi le commandement de tout tyran entêté.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v8-B",
+    "sourate": 65,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Que de cités ont refusé avec insolence le commandement de leur Seigneur et de Ses messagers ! Nous leur en demandâmes compte avec sévérité, et les châtiâmes d’un châtiment inouï."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:8",
+        "ar": "وَكَأَيِّن مِّن قَرْيَةٍ عَتَتْ عَنْ أَمْرِ رَبِّهَا وَرُسُلِهِۦ فَحَاسَبْنَـٰهَا حِسَابًا شَدِيدًا وَعَذَّبْنَـٰهَا عَذَابًا نُّكْرًا",
+        "fr": "Que de cités ont refusé avec insolence le commandement de leur Seigneur et de Ses messagers ! Nous leur en demandâmes compte avec sévérité, et les châtiâmes d’un châtiment inouï.",
+        "correct": true
+      },
+      {
+        "ref": "11:102",
+        "ar": "وَكَذَٰلِكَ أَخْذُ رَبِّكَ إِذَآ أَخَذَ ٱلْقُرَىٰ وَهِىَ ظَـٰلِمَةٌ ۚ إِنَّ أَخْذَهُۥٓ أَلِيمٌ شَدِيدٌ",
+        "fr": "Telle est la rigueur de la prise de ton Seigneur quand Il frappe les cités lorsqu’elles sont injustes. Son châtiment est bien douloureux et bien dur.",
+        "correct": false
+      },
+      {
+        "ref": "46:25",
+        "ar": "تُدَمِّرُ كُلَّ شَىْءٍۭ بِأَمْرِ رَبِّهَا فَأَصْبَحُوا۟ لَا يُرَىٰٓ إِلَّا مَسَـٰكِنُهُمْ ۚ كَذَٰلِكَ نَجْزِى ٱلْقَوْمَ ٱلْمُجْرِمِينَ",
+        "fr": "détruisant tout, par le commandement de son Seigneur.\" Puis, le lendemain on ne voyait plus que leurs demeures. Ainsi rétribuons-Nous les gens criminels.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v9-A",
+    "sourate": 65,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "فَذَاقَتْ وَبَالَ أَمْرِهَا وَكَانَ عَـٰقِبَةُ أَمْرِهَا خُسْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:9",
+        "ar": "فَذَاقَتْ وَبَالَ أَمْرِهَا وَكَانَ عَـٰقِبَةُ أَمْرِهَا خُسْرًا",
+        "fr": "Elles goûtèrent donc la conséquence de leur comportement. Et le résultat final de leurs actions fut [leur] perdition.",
+        "correct": true
+      },
+      {
+        "ref": "24:42",
+        "ar": "وَلِلَّهِ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَإِلَى ٱللَّهِ ٱلْمَصِيرُ",
+        "fr": "C’est à Allah qu’appartient la royauté des cieux et de la Terre. Et vers Allah sera le retour final.",
+        "correct": false
+      },
+      {
+        "ref": "7:84",
+        "ar": "وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا ۖ فَٱنظُرْ كَيْفَ كَانَ عَـٰقِبَةُ ٱلْمُجْرِمِينَ",
+        "fr": "Et Nous avons fait pleuvoir sur eux une pluie . Regarde donc ce que fut la fin des criminels !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v9-B",
+    "sourate": 65,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Elles goûtèrent donc la conséquence de leur comportement. Et le résultat final de leurs actions fut [leur] perdition."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:9",
+        "ar": "فَذَاقَتْ وَبَالَ أَمْرِهَا وَكَانَ عَـٰقِبَةُ أَمْرِهَا خُسْرًا",
+        "fr": "Elles goûtèrent donc la conséquence de leur comportement. Et le résultat final de leurs actions fut [leur] perdition.",
+        "correct": true
+      },
+      {
+        "ref": "7:84",
+        "ar": "وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا ۖ فَٱنظُرْ كَيْفَ كَانَ عَـٰقِبَةُ ٱلْمُجْرِمِينَ",
+        "fr": "Et Nous avons fait pleuvoir sur eux une pluie . Regarde donc ce que fut la fin des criminels !",
+        "correct": false
+      },
+      {
+        "ref": "24:42",
+        "ar": "وَلِلَّهِ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَإِلَى ٱللَّهِ ٱلْمَصِيرُ",
+        "fr": "C’est à Allah qu’appartient la royauté des cieux et de la Terre. Et vers Allah sera le retour final.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v10-A",
+    "sourate": 65,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ ٱلَّذِينَ ءَامَنُوا۟ ۚ قَدْ أَنزَلَ ٱللَّهُ إِلَيْكُمْ ذِكْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:10",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ ٱلَّذِينَ ءَامَنُوا۟ ۚ قَدْ أَنزَلَ ٱللَّهُ إِلَيْكُمْ ذِكْرًا",
+        "fr": "Allah a préparé pour eux un dur châtiment. Craignez Allah donc, ô vous qui êtes doués d’intelligence, vous qui avez la foi. certes, Allah a fait descendre vers vous un rappel,",
+        "correct": true
+      },
+      {
+        "ref": "5:100",
+        "ar": "قُل لَّا يَسْتَوِى ٱلْخَبِيثُ وَٱلطَّيِّبُ وَلَوْ أَعْجَبَكَ كَثْرَةُ ٱلْخَبِيثِ ۚ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ لَعَلَّكُمْ تُفْلِحُونَ",
+        "fr": "Dis : \"Le mauvais et le bon ne sont pas semblables, même si l’abondance du mal te séduit. Craignez Allah, donc, ô gens doués d'intelligence, afin que vous réussissiez !\"",
+        "correct": false
+      },
+      {
+        "ref": "3:4",
+        "ar": "مِن قَبْلُ هُدًى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ ۗ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِ ٱللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ ۗ وَٱللَّهُ عَزِيزٌ ذُو ٱنتِقَامٍ",
+        "fr": "auparavant, en tant que guide pour les gens. Et Il a fait descendre le Discernement. Ceux qui ne croient pas aux signes d’Allah auront, certes, un dur châtiment! Et, Allah est Puissant, Détenteur du pouvoir de punir.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v10-B",
+    "sourate": 65,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah a préparé pour eux un dur châtiment. Craignez Allah donc, ô vous qui êtes doués d’intelligence, vous qui avez la foi. certes, Allah a fait descendre vers vous un rappel,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:10",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ ٱلَّذِينَ ءَامَنُوا۟ ۚ قَدْ أَنزَلَ ٱللَّهُ إِلَيْكُمْ ذِكْرًا",
+        "fr": "Allah a préparé pour eux un dur châtiment. Craignez Allah donc, ô vous qui êtes doués d’intelligence, vous qui avez la foi. certes, Allah a fait descendre vers vous un rappel,",
+        "correct": true
+      },
+      {
+        "ref": "5:100",
+        "ar": "قُل لَّا يَسْتَوِى ٱلْخَبِيثُ وَٱلطَّيِّبُ وَلَوْ أَعْجَبَكَ كَثْرَةُ ٱلْخَبِيثِ ۚ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ لَعَلَّكُمْ تُفْلِحُونَ",
+        "fr": "Dis : \"Le mauvais et le bon ne sont pas semblables, même si l’abondance du mal te séduit. Craignez Allah, donc, ô gens doués d'intelligence, afin que vous réussissiez !\"",
+        "correct": false
+      },
+      {
+        "ref": "63:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v12-A",
+    "sourate": 65,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱللَّهُ ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ وَمِنَ ٱلْأَرْضِ مِثْلَهُنَّ يَتَنَزَّلُ ٱلْأَمْرُ بَيْنَهُنَّ لِتَعْلَمُوٓا۟ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ وَأَنَّ ٱللَّهَ قَدْ أَحَاطَ بِكُلِّ شَىْءٍ عِلْمًۢا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "65:12",
+        "ar": "ٱللَّهُ ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ وَمِنَ ٱلْأَرْضِ مِثْلَهُنَّ يَتَنَزَّلُ ٱلْأَمْرُ بَيْنَهُنَّ لِتَعْلَمُوٓا۟ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ وَأَنَّ ٱللَّهَ قَدْ أَحَاطَ بِكُلِّ شَىْءٍ عِلْمًۢا",
+        "fr": "Allah qui a créé sept cieux et autant de terres. Entre eux [Son] commandement descend, afin que vous sachiez qu’Allah est en vérité Omnipotent et qu’Allah a embrassé toute chose de [Son] savoir.",
+        "correct": true
+      },
+      {
+        "ref": "46:33",
+        "ar": "أَوَلَمْ يَرَوْا۟ أَنَّ ٱللَّهَ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَلَمْ يَعْىَ بِخَلْقِهِنَّ بِقَـٰدِرٍ عَلَىٰٓ أَن يُحْـِۧىَ ٱلْمَوْتَىٰ ۚ بَلَىٰٓ إِنَّهُۥ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+        "fr": "Ne voient-ils pas qu’Allah qui a créé les cieux et la terre, et qui n’a pas été fatigué par leur création, est capable en vérité de redonner la vie aux morts? Mais si. Il est certes Omnipotent.",
+        "correct": false
+      },
+      {
+        "ref": "32:4",
+        "ar": "ٱللَّهُ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَا فِى سِتَّةِ أَيَّامٍ ثُمَّ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ ۖ مَا لَكُم مِّن دُونِهِۦ مِن وَلِىٍّ وَلَا شَفِيعٍ ۚ أَفَلَا تَتَذَكَّرُونَ",
+        "fr": "Allah qui a créé en six jours les cieux et la terre, et ce qui est entre eux. Ensuite Il S’est établi (Istawâ) sur le Trône. Vous n’avez, en dehors de Lui, ni allié ni intercesseur. Ne vous rappelez-vous donc pas ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s65-v12-B",
+    "sourate": 65,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah qui a créé sept cieux et autant de terres. Entre eux [Son] commandement descend, afin que vous sachiez qu’Allah est en vérité Omnipotent et qu’Allah a embrassé toute chose de [Son] savoir."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "65:12",
+        "ar": "ٱللَّهُ ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ وَمِنَ ٱلْأَرْضِ مِثْلَهُنَّ يَتَنَزَّلُ ٱلْأَمْرُ بَيْنَهُنَّ لِتَعْلَمُوٓا۟ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ وَأَنَّ ٱللَّهَ قَدْ أَحَاطَ بِكُلِّ شَىْءٍ عِلْمًۢا",
+        "fr": "Allah qui a créé sept cieux et autant de terres. Entre eux [Son] commandement descend, afin que vous sachiez qu’Allah est en vérité Omnipotent et qu’Allah a embrassé toute chose de [Son] savoir.",
+        "correct": true
+      },
+      {
+        "ref": "46:33",
+        "ar": "أَوَلَمْ يَرَوْا۟ أَنَّ ٱللَّهَ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَلَمْ يَعْىَ بِخَلْقِهِنَّ بِقَـٰدِرٍ عَلَىٰٓ أَن يُحْـِۧىَ ٱلْمَوْتَىٰ ۚ بَلَىٰٓ إِنَّهُۥ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+        "fr": "Ne voient-ils pas qu’Allah qui a créé les cieux et la terre, et qui n’a pas été fatigué par leur création, est capable en vérité de redonner la vie aux morts? Mais si. Il est certes Omnipotent.",
+        "correct": false
+      },
+      {
+        "ref": "30:8",
+        "ar": "أَوَلَمْ يَتَفَكَّرُوا۟ فِىٓ أَنفُسِهِم ۗ مَّا خَلَقَ ٱللَّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَآ إِلَّا بِٱلْحَقِّ وَأَجَلٍ مُّسَمًّى ۗ وَإِنَّ كَثِيرًا مِّنَ ٱلنَّاسِ بِلِقَآئِ رَبِّهِمْ لَكَـٰفِرُونَ",
+        "fr": "N’ont-ils pas médité en eux-mêmes ? Allah n’a créé les cieux et la terre et ce qui est entre eux, qu’à juste raison et pour un terme fixé. Beaucoup de gens cependant ne croient pas en la rencontre de leur Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

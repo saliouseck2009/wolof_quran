@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s111-v1-A",
+    "sourate": 111,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "111:1",
+        "ar": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
+        "fr": "Que périssent les deux mains d’Abû-Lahab et que lui-même périsse.",
+        "correct": true
+      },
+      {
+        "ref": "74:20",
+        "ar": "ثُمَّ قُتِلَ كَيْفَ قَدَّرَ",
+        "fr": "Encore une fois, qu’il périsse; comme il a décidé !",
+        "correct": false
+      },
+      {
+        "ref": "7:21",
+        "ar": "وَقَاسَمَهُمَآ إِنِّى لَكُمَا لَمِنَ ٱلنَّـٰصِحِينَ",
+        "fr": "Et il leur jura : “Vraiment, je suis pour vous deux un conseiller sincère.”",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v1-B",
+    "sourate": 111,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Que périssent les deux mains d’Abû-Lahab et que lui-même périsse."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "111:1",
+        "ar": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
+        "fr": "Que périssent les deux mains d’Abû-Lahab et que lui-même périsse.",
+        "correct": true
+      },
+      {
+        "ref": "74:20",
+        "ar": "ثُمَّ قُتِلَ كَيْفَ قَدَّرَ",
+        "fr": "Encore une fois, qu’il périsse; comme il a décidé !",
+        "correct": false
+      },
+      {
+        "ref": "75:39",
+        "ar": "فَجَعَلَ مِنْهُ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "puis en a fait alors les deux éléments de couple: le mâle et la femelle ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v2-A",
+    "sourate": 111,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "111:2",
+        "ar": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+        "fr": "Sa fortune ne lui sert à rien, ni ce qu’il a acquis.",
+        "correct": true
+      },
+      {
+        "ref": "74:38",
+        "ar": "كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ رَهِينَةٌ",
+        "fr": "Toute âme est l’otage de ce qu’elle a acquis.",
+        "correct": false
+      },
+      {
+        "ref": "15:84",
+        "ar": "فَمَآ أَغْنَىٰ عَنْهُم مَّا كَانُوا۟ يَكْسِبُونَ",
+        "fr": "Ce qu’ils avaient acquis ne leur a donc point profité.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v2-B",
+    "sourate": 111,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Sa fortune ne lui sert à rien, ni ce qu’il a acquis."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "111:2",
+        "ar": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+        "fr": "Sa fortune ne lui sert à rien, ni ce qu’il a acquis.",
+        "correct": true
+      },
+      {
+        "ref": "15:84",
+        "ar": "فَمَآ أَغْنَىٰ عَنْهُم مَّا كَانُوا۟ يَكْسِبُونَ",
+        "fr": "Ce qu’ils avaient acquis ne leur a donc point profité.",
+        "correct": false
+      },
+      {
+        "ref": "92:11",
+        "ar": "وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ",
+        "fr": "et à rien ne lui serviront ses richesses quand il sera jeté (au Feu).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v3-A",
+    "sourate": 111,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "111:3",
+        "ar": "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+        "fr": "Il sera brûlé dans un Feu plein de flammes.",
+        "correct": true
+      },
+      {
+        "ref": "37:163",
+        "ar": "إِلَّا مَنْ هُوَ صَالِ ٱلْجَحِيمِ",
+        "fr": "excepté celui qui sera brûlé dans la Fournaise.",
+        "correct": false
+      },
+      {
+        "ref": "31:2",
+        "ar": "تِلْكَ ءَايَـٰتُ ٱلْكِتَـٰبِ ٱلْحَكِيمِ",
+        "fr": "Voici les versets du Livre plein de sagesse,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v3-B",
+    "sourate": 111,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Il sera brûlé dans un Feu plein de flammes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "111:3",
+        "ar": "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+        "fr": "Il sera brûlé dans un Feu plein de flammes.",
+        "correct": true
+      },
+      {
+        "ref": "37:163",
+        "ar": "إِلَّا مَنْ هُوَ صَالِ ٱلْجَحِيمِ",
+        "fr": "excepté celui qui sera brûlé dans la Fournaise.",
+        "correct": false
+      },
+      {
+        "ref": "85:5",
+        "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+        "fr": "au feu plein de combustible,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v4-A",
+    "sourate": 111,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "111:4",
+        "ar": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+        "fr": "de même sa femme, la porteuse de bois,",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v4-B",
+    "sourate": 111,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "de même sa femme, la porteuse de bois,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "111:4",
+        "ar": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+        "fr": "de même sa femme, la porteuse de bois,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v5-A",
+    "sourate": 111,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "111:5",
+        "ar": "فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ",
+        "fr": "à son cou, une corde de fibres.",
+        "correct": true
+      },
+      {
+        "ref": "100:11",
+        "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ",
+        "fr": "ce jour-là, certes, leur Seigneur sera Parfaitement Connaisseur d’eux ?",
+        "correct": false
+      },
+      {
+        "ref": "107:3",
+        "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "et qui n’encourage point à nourrir le pauvre.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s111-v5-B",
+    "sourate": 111,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "à son cou, une corde de fibres."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "111:5",
+        "ar": "فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ",
+        "fr": "à son cou, une corde de fibres.",
+        "correct": true
+      },
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": false
+      },
+      {
+        "ref": "96:11",
+        "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
+        "fr": "Vois-tu s’il est sur la bonne voie,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

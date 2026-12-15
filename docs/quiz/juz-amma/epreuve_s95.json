@@ -1,0 +1,386 @@
+[
+  {
+    "id": "s95-v3-A",
+    "sourate": 95,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "104:6",
+        "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+        "fr": "Le Feu attisé d’Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v3-B",
+    "sourate": 95,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par cette Cité sûre!"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v4-A",
+    "sourate": 95,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": true
+      },
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": false
+      },
+      {
+        "ref": "23:12",
+        "ar": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ مِن سُلَـٰلَةٍ مِّن طِينٍ",
+        "fr": "Nous avons certes créé l’homme d’un extrait d’argile,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v4-B",
+    "sourate": 95,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": true
+      },
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": false
+      },
+      {
+        "ref": "55:14",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِن صَلْصَـٰلٍ كَٱلْفَخَّارِ",
+        "fr": "Il a créé l’homme d’argile sonnante comme la poterie ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v5-A",
+    "sourate": 95,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ رَدَدْنَـٰهُ أَسْفَلَ سَـٰفِلِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:5",
+        "ar": "ثُمَّ رَدَدْنَـٰهُ أَسْفَلَ سَـٰفِلِينَ",
+        "fr": "Ensuite, Nous l’avons ramené au niveau le plus bas,",
+        "correct": true
+      },
+      {
+        "ref": "53:8",
+        "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+        "fr": "Puis il se rapprocha et descendit encore plus bas,",
+        "correct": false
+      },
+      {
+        "ref": "77:46",
+        "ar": "كُلُوا۟ وَتَمَتَّعُوا۟ قَلِيلًا إِنَّكُم مُّجْرِمُونَ",
+        "fr": "“Mangez et jouissez un peu (ici-bas); vous êtes certes des criminels”.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v5-B",
+    "sourate": 95,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Ensuite, Nous l’avons ramené au niveau le plus bas,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:5",
+        "ar": "ثُمَّ رَدَدْنَـٰهُ أَسْفَلَ سَـٰفِلِينَ",
+        "fr": "Ensuite, Nous l’avons ramené au niveau le plus bas,",
+        "correct": true
+      },
+      {
+        "ref": "77:46",
+        "ar": "كُلُوا۟ وَتَمَتَّعُوا۟ قَلِيلًا إِنَّكُم مُّجْرِمُونَ",
+        "fr": "“Mangez et jouissez un peu (ici-bas); vous êtes certes des criminels”.",
+        "correct": false
+      },
+      {
+        "ref": "53:25",
+        "ar": "فَلِلَّهِ ٱلْـَٔاخِرَةُ وَٱلْأُولَىٰ",
+        "fr": "A Allah appartiennent la vie future et la vie d’ici-bas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v6-A",
+    "sourate": 95,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:6",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres: ceux-là auront une récompense jamais interrompue.",
+        "correct": true
+      },
+      {
+        "ref": "103:3",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres, s’enjoignent mutuellement la vérité et s’enjoignent mutuellement l’endurance.",
+        "correct": false
+      },
+      {
+        "ref": "34:4",
+        "ar": "لِّيَجْزِىَ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ ۚ أُو۟لَـٰٓئِكَ لَهُم مَّغْفِرَةٌ وَرِزْقٌ كَرِيمٌ",
+        "fr": "afin qu’Il récompense ceux qui croient et accomplissent les bonnes œuvres. Pour ceux-ci, il y aura un pardon et un don généreux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v6-B",
+    "sourate": 95,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres: ceux-là auront une récompense jamais interrompue."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:6",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres: ceux-là auront une récompense jamais interrompue.",
+        "correct": true
+      },
+      {
+        "ref": "84:25",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ",
+        "fr": "Sauf ceux qui croient et accomplissent les bonnes œuvres: à eux une récompense jamais interrompue.",
+        "correct": false
+      },
+      {
+        "ref": "103:3",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres, s’enjoignent mutuellement la vérité et s’enjoignent mutuellement l’endurance.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v7-A",
+    "sourate": 95,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:7",
+        "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+        "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?",
+        "correct": true
+      },
+      {
+        "ref": "74:46",
+        "ar": "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ",
+        "fr": "et nous traitions de mensonge le jour de la Rétribution,",
+        "correct": false
+      },
+      {
+        "ref": "82:17",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v7-B",
+    "sourate": 95,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:7",
+        "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+        "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?",
+        "correct": true
+      },
+      {
+        "ref": "74:46",
+        "ar": "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ",
+        "fr": "et nous traitions de mensonge le jour de la Rétribution,",
+        "correct": false
+      },
+      {
+        "ref": "56:56",
+        "ar": "هَـٰذَا نُزُلُهُمْ يَوْمَ ٱلدِّينِ",
+        "fr": "Voilà le repas d’accueil qui leur sera servi, au jour de la Rétribution.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v8-A",
+    "sourate": 95,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَـٰكِمِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "95:8",
+        "ar": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَـٰكِمِينَ",
+        "fr": "Allah n’est-Il pas le plus sage des Juges?",
+        "correct": true
+      },
+      {
+        "ref": "64:18",
+        "ar": "عَـٰلِمُ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+        "fr": "Il est le Connaisseur du monde Invisible et visible, et Il est le Puissant, le Sage.",
+        "correct": false
+      },
+      {
+        "ref": "10:63",
+        "ar": "ٱلَّذِينَ ءَامَنُوا۟ وَكَانُوا۟ يَتَّقُونَ",
+        "fr": "Ceux qui croient et qui craignent [Allah].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s95-v8-B",
+    "sourate": 95,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah n’est-Il pas le plus sage des Juges?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "95:8",
+        "ar": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَـٰكِمِينَ",
+        "fr": "Allah n’est-Il pas le plus sage des Juges?",
+        "correct": true
+      },
+      {
+        "ref": "44:4",
+        "ar": "فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ",
+        "fr": "durant laquelle est décidé tout ordre sage,",
+        "correct": false
+      },
+      {
+        "ref": "88:24",
+        "ar": "فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ",
+        "fr": "alors Allah le châtiera du plus grand châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

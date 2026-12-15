@@ -1,0 +1,514 @@
+[
+  {
+    "id": "s100-v4-A",
+    "sourate": 100,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": true
+      },
+      {
+        "ref": "56:6",
+        "ar": "فَكَانَتْ هَبَآءً مُّنۢبَثًّا",
+        "fr": "et qu’elles deviendront poussière éparpillée.",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v4-B",
+    "sourate": 100,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "et font ainsi voler la poussière,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": true
+      },
+      {
+        "ref": "56:6",
+        "ar": "فَكَانَتْ هَبَآءً مُّنۢبَثًّا",
+        "fr": "et qu’elles deviendront poussière éparpillée.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v5-A",
+    "sourate": 100,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v5-B",
+    "sourate": 100,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "et pénètrent au centre de la troupe ennemie."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v6-A",
+    "sourate": 100,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:6",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ",
+        "fr": "L’homme est, certes, ingrat envers son Seigneur ;",
+        "correct": true
+      },
+      {
+        "ref": "80:17",
+        "ar": "قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ",
+        "fr": "Que périsse l’homme ! Qu’il est ingrat.",
+        "correct": false
+      },
+      {
+        "ref": "103:2",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+        "fr": "L’homme est certes, en perdition,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v6-B",
+    "sourate": 100,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "L’homme est, certes, ingrat envers son Seigneur ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:6",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ",
+        "fr": "L’homme est, certes, ingrat envers son Seigneur ;",
+        "correct": true
+      },
+      {
+        "ref": "80:17",
+        "ar": "قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ",
+        "fr": "Que périsse l’homme ! Qu’il est ingrat.",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v7-A",
+    "sourate": 100,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:7",
+        "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ",
+        "fr": "et pourtant, il est certes, témoin de cela ;",
+        "correct": true
+      },
+      {
+        "ref": "37:169",
+        "ar": "لَكُنَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
+        "fr": "nous aurions été certes les serviteurs élus d’Allah !",
+        "correct": false
+      },
+      {
+        "ref": "82:14",
+        "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ",
+        "fr": "et les libertins seront, certes, dans une fournaise,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v7-B",
+    "sourate": 100,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "et pourtant, il est certes, témoin de cela ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:7",
+        "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ",
+        "fr": "et pourtant, il est certes, témoin de cela ;",
+        "correct": true
+      },
+      {
+        "ref": "53:13",
+        "ar": "وَلَقَدْ رَءَاهُ نَزْلَةً أُخْرَىٰ",
+        "fr": "Il l’a pourtant vu, lors d’une autre descente,",
+        "correct": false
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v8-A",
+    "sourate": 100,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:8",
+        "ar": "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ",
+        "fr": "et pour l’amour des richesses il est certes ardent.",
+        "correct": true
+      },
+      {
+        "ref": "89:20",
+        "ar": "وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا",
+        "fr": "et aimez les richesses d’un amour sans bornes.",
+        "correct": false
+      },
+      {
+        "ref": "68:14",
+        "ar": "أَن كَانَ ذَا مَالٍ وَبَنِينَ",
+        "fr": "Même s’il est doté de richesses et (de nombreux) enfants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v8-B",
+    "sourate": 100,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et pour l’amour des richesses il est certes ardent."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:8",
+        "ar": "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ",
+        "fr": "et pour l’amour des richesses il est certes ardent.",
+        "correct": true
+      },
+      {
+        "ref": "89:20",
+        "ar": "وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا",
+        "fr": "et aimez les richesses d’un amour sans bornes.",
+        "correct": false
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v9-A",
+    "sourate": 100,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:9",
+        "ar": "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ",
+        "fr": "Ne sait-il donc pas que lorsque ce qui est dans les tombes sera bouleversé,",
+        "correct": true
+      },
+      {
+        "ref": "2:50",
+        "ar": "وَإِذْ فَرَقْنَا بِكُمُ ٱلْبَحْرَ فَأَنجَيْنَـٰكُمْ وَأَغْرَقْنَآ ءَالَ فِرْعَوْنَ وَأَنتُمْ تَنظُرُونَ",
+        "fr": "Et [rappelez-vous], lorsque Nous avons fendu la mer pour vous donner passage! Nous vous avons donc délivrés, et noyé les gens de Pharaon, tandis que vous regardiez.",
+        "correct": false
+      },
+      {
+        "ref": "27:67",
+        "ar": "وَقَالَ ٱلَّذِينَ كَفَرُوٓا۟ أَءِذَا كُنَّا تُرَٰبًا وَءَابَآؤُنَآ أَئِنَّا لَمُخْرَجُونَ",
+        "fr": "Et ceux qui ne croient pas disent : \"Est-ce que, quand nous seront poussière, nous et nos pères, est-ce que vraiment on nous fera sortir (de nos tombes) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v9-B",
+    "sourate": 100,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne sait-il donc pas que lorsque ce qui est dans les tombes sera bouleversé,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:9",
+        "ar": "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ",
+        "fr": "Ne sait-il donc pas que lorsque ce qui est dans les tombes sera bouleversé,",
+        "correct": true
+      },
+      {
+        "ref": "54:7",
+        "ar": "خُشَّعًا أَبْصَـٰرُهُمْ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌ مُّنتَشِرٌ",
+        "fr": "les regards baissés, ils sortiront des tombes comme des sauterelles éparpillées,",
+        "correct": false
+      },
+      {
+        "ref": "28:69",
+        "ar": "وَرَبُّكَ يَعْلَمُ مَا تُكِنُّ صُدُورُهُمْ وَمَا يُعْلِنُونَ",
+        "fr": "Ton Seigneur sait ce que cachent leurs poitrines et ce qu’ils divulguent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v10-A",
+    "sourate": 100,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:10",
+        "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+        "fr": "et que sera dévoilé ce qui est dans les poitrines,",
+        "correct": true
+      },
+      {
+        "ref": "114:5",
+        "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+        "fr": "qui insuffle des mauvaises pensées dans les poitrines des hommes,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v10-B",
+    "sourate": 100,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "et que sera dévoilé ce qui est dans les poitrines,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:10",
+        "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+        "fr": "et que sera dévoilé ce qui est dans les poitrines,",
+        "correct": true
+      },
+      {
+        "ref": "114:5",
+        "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+        "fr": "qui insuffle des mauvaises pensées dans les poitrines des hommes,",
+        "correct": false
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v11-A",
+    "sourate": 100,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "100:11",
+        "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ",
+        "fr": "ce jour-là, certes, leur Seigneur sera Parfaitement Connaisseur d’eux ?",
+        "correct": true
+      },
+      {
+        "ref": "83:6",
+        "ar": "يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "le jour où les gens se tiendront debout devant le Seigneur de l’Univers ?",
+        "correct": false
+      },
+      {
+        "ref": "75:30",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+        "fr": "c’est vers ton Seigneur, ce jour-là que tu seras conduit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s100-v11-B",
+    "sourate": 100,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "ce jour-là, certes, leur Seigneur sera Parfaitement Connaisseur d’eux ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "100:11",
+        "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ",
+        "fr": "ce jour-là, certes, leur Seigneur sera Parfaitement Connaisseur d’eux ?",
+        "correct": true
+      },
+      {
+        "ref": "84:15",
+        "ar": "بَلَىٰٓ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرًا",
+        "fr": "Mais si ! Certes, son Seigneur l’observait parfaitement.",
+        "correct": false
+      },
+      {
+        "ref": "75:30",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+        "fr": "c’est vers ton Seigneur, ce jour-là que tu seras conduit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

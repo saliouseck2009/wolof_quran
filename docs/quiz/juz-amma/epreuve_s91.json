@@ -1,0 +1,898 @@
+[
+  {
+    "id": "s91-v2-A",
+    "sourate": 91,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:2",
+        "ar": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا",
+        "fr": "Et par la lune quand elle le suit !",
+        "correct": true
+      },
+      {
+        "ref": "55:5",
+        "ar": "ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍ",
+        "fr": "Le soleil et la lune [évoluent] selon un calcul [minutieux]",
+        "correct": false
+      },
+      {
+        "ref": "56:1",
+        "ar": "إِذَا وَقَعَتِ ٱلْوَاقِعَةُ",
+        "fr": "Quand l’événement (le Jugement) arrivera,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v2-B",
+    "sourate": 91,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par la lune quand elle le suit !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:2",
+        "ar": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا",
+        "fr": "Et par la lune quand elle le suit !",
+        "correct": true
+      },
+      {
+        "ref": "84:18",
+        "ar": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ",
+        "fr": "et par la lune quand elle devient pleine-lune !",
+        "correct": false
+      },
+      {
+        "ref": "55:5",
+        "ar": "ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍ",
+        "fr": "Le soleil et la lune [évoluent] selon un calcul [minutieux]",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v3-A",
+    "sourate": 91,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:3",
+        "ar": "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا",
+        "fr": "Et par le jour quand il l’éclaire !",
+        "correct": true
+      },
+      {
+        "ref": "92:2",
+        "ar": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+        "fr": "Par le jour quand il éclaire !",
+        "correct": false
+      },
+      {
+        "ref": "86:9",
+        "ar": "يَوْمَ تُبْلَى ٱلسَّرَآئِرُ",
+        "fr": "Le jour où les cœurs dévoileront leurs secrets,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v3-B",
+    "sourate": 91,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par le jour quand il l’éclaire !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:3",
+        "ar": "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا",
+        "fr": "Et par le jour quand il l’éclaire !",
+        "correct": true
+      },
+      {
+        "ref": "92:2",
+        "ar": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+        "fr": "Par le jour quand il éclaire !",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v4-A",
+    "sourate": 91,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": true
+      },
+      {
+        "ref": "92:1",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+        "fr": "Par la nuit quand elle enveloppe tous !",
+        "correct": false
+      },
+      {
+        "ref": "84:17",
+        "ar": "وَٱلَّيْلِ وَمَا وَسَقَ",
+        "fr": "et par la nuit et ce qu’elle enveloppe,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v4-B",
+    "sourate": 91,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par la nuit quand elle l’enveloppe!"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": true
+      },
+      {
+        "ref": "92:1",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+        "fr": "Par la nuit quand elle enveloppe tous !",
+        "correct": false
+      },
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v5-A",
+    "sourate": 91,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:5",
+        "ar": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا",
+        "fr": "Et par le ciel et Celui qui l’a construit !",
+        "correct": true
+      },
+      {
+        "ref": "86:11",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ",
+        "fr": "Par le ciel qui fait revenir la pluie !",
+        "correct": false
+      },
+      {
+        "ref": "51:7",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ",
+        "fr": "Par le ciel aux voies parfaitement tracées !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v5-B",
+    "sourate": 91,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par le ciel et Celui qui l’a construit !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:5",
+        "ar": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا",
+        "fr": "Et par le ciel et Celui qui l’a construit !",
+        "correct": true
+      },
+      {
+        "ref": "86:11",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ",
+        "fr": "Par le ciel qui fait revenir la pluie !",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v6-A",
+    "sourate": 91,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:6",
+        "ar": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا",
+        "fr": "Et par la terre et Celui qui l’a étendue !",
+        "correct": true
+      },
+      {
+        "ref": "55:10",
+        "ar": "وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+        "fr": "Quant à la terre, Il l’a étendue pour les êtres vivants :",
+        "correct": false
+      },
+      {
+        "ref": "79:6",
+        "ar": "يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ",
+        "fr": "Le jour où [la terre] tremblera [au premier son du clairon]",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v6-B",
+    "sourate": 91,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par la terre et Celui qui l’a étendue !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:6",
+        "ar": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا",
+        "fr": "Et par la terre et Celui qui l’a étendue !",
+        "correct": true
+      },
+      {
+        "ref": "55:10",
+        "ar": "وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+        "fr": "Quant à la terre, Il l’a étendue pour les êtres vivants :",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v7-A",
+    "sourate": 91,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَنَفْسٍ وَمَا سَوَّىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:7",
+        "ar": "وَنَفْسٍ وَمَا سَوَّىٰهَا",
+        "fr": "Et par l’âme et Celui qui l’a harmonieusement façonnée ;",
+        "correct": true
+      },
+      {
+        "ref": "80:21",
+        "ar": "ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ",
+        "fr": "puis Il lui donne la mort et le met au tombeau,",
+        "correct": false
+      },
+      {
+        "ref": "79:6",
+        "ar": "يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ",
+        "fr": "Le jour où [la terre] tremblera [au premier son du clairon]",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v7-B",
+    "sourate": 91,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par l’âme et Celui qui l’a harmonieusement façonnée ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:7",
+        "ar": "وَنَفْسٍ وَمَا سَوَّىٰهَا",
+        "fr": "Et par l’âme et Celui qui l’a harmonieusement façonnée ;",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v8-A",
+    "sourate": 91,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:8",
+        "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+        "fr": "et lui a alors inspiré son immoralité, de même que sa piété !",
+        "correct": true
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      },
+      {
+        "ref": "87:6",
+        "ar": "سَنُقْرِئُكَ فَلَا تَنسَىٰٓ",
+        "fr": "Nous te ferons réciter (le Coran), de sorte que tu n’oublieras.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v8-B",
+    "sourate": 91,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et lui a alors inspiré son immoralité, de même que sa piété !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:8",
+        "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+        "fr": "et lui a alors inspiré son immoralité, de même que sa piété !",
+        "correct": true
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v9-A",
+    "sourate": 91,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:9",
+        "ar": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+        "fr": "A réussi, certes celui qui la purifie.",
+        "correct": true
+      },
+      {
+        "ref": "87:14",
+        "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+        "fr": "Réussit, certes, celui qui se purifie,",
+        "correct": false
+      },
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v9-B",
+    "sourate": 91,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "A réussi, certes celui qui la purifie."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:9",
+        "ar": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+        "fr": "A réussi, certes celui qui la purifie.",
+        "correct": true
+      },
+      {
+        "ref": "87:14",
+        "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+        "fr": "Réussit, certes, celui qui se purifie,",
+        "correct": false
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v10-A",
+    "sourate": 91,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَقَدْ خَابَ مَن دَسَّىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:10",
+        "ar": "وَقَدْ خَابَ مَن دَسَّىٰهَا",
+        "fr": "Et est perdu, certes, celui qui la corrompt.",
+        "correct": true
+      },
+      {
+        "ref": "12:71",
+        "ar": "قَالُوا۟ وَأَقْبَلُوا۟ عَلَيْهِم مَّاذَا تَفْقِدُونَ",
+        "fr": "Ils se retournèrent en disant : “Qu’avez-vous perdu ? ”",
+        "correct": false
+      },
+      {
+        "ref": "87:18",
+        "ar": "إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ",
+        "fr": "Ceci se trouve, certes, dans les Feuilles anciennes,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v10-B",
+    "sourate": 91,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Et est perdu, certes, celui qui la corrompt."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:10",
+        "ar": "وَقَدْ خَابَ مَن دَسَّىٰهَا",
+        "fr": "Et est perdu, certes, celui qui la corrompt.",
+        "correct": true
+      },
+      {
+        "ref": "12:71",
+        "ar": "قَالُوا۟ وَأَقْبَلُوا۟ عَلَيْهِم مَّاذَا تَفْقِدُونَ",
+        "fr": "Ils se retournèrent en disant : “Qu’avez-vous perdu ? ”",
+        "correct": false
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v11-A",
+    "sourate": 91,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": true
+      },
+      {
+        "ref": "54:23",
+        "ar": "كَذَّبَتْ ثَمُودُ بِٱلنُّذُرِ",
+        "fr": "Les Thamûd ont traité de mensonges les avertissements?",
+        "correct": false
+      },
+      {
+        "ref": "26:141",
+        "ar": "كَذَّبَتْ ثَمُودُ ٱلْمُرْسَلِينَ",
+        "fr": "Les Thamûd traitèrent de menteurs les Envoyés.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v11-B",
+    "sourate": 91,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": true
+      },
+      {
+        "ref": "54:23",
+        "ar": "كَذَّبَتْ ثَمُودُ بِٱلنُّذُرِ",
+        "fr": "Les Thamûd ont traité de mensonges les avertissements?",
+        "correct": false
+      },
+      {
+        "ref": "77:49",
+        "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Malheur, ce jour-là, à ceux qui criaient au mensonge.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v12-A",
+    "sourate": 91,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:12",
+        "ar": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا",
+        "fr": "lorsque le plus misérable d’entre eux se leva (pour tuer la chamelle)",
+        "correct": true
+      },
+      {
+        "ref": "37:172",
+        "ar": "إِنَّهُمْ لَهُمُ ٱلْمَنصُورُونَ",
+        "fr": "que ce sont eux qui seront secourus,",
+        "correct": false
+      },
+      {
+        "ref": "88:22",
+        "ar": "لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ",
+        "fr": "et tu n’es pas un dominateur sur eux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v12-B",
+    "sourate": 91,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "lorsque le plus misérable d’entre eux se leva (pour tuer la chamelle)"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:12",
+        "ar": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا",
+        "fr": "lorsque le plus misérable d’entre eux se leva (pour tuer la chamelle)",
+        "correct": true
+      },
+      {
+        "ref": "68:23",
+        "ar": "فَٱنطَلَقُوا۟ وَهُمْ يَتَخَـٰفَتُونَ",
+        "fr": "Ils allèrent donc, tout en parlant entre eux à voix basse :",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v13-A",
+    "sourate": 91,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:13",
+        "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا",
+        "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\"",
+        "correct": true
+      },
+      {
+        "ref": "39:57",
+        "ar": "أَوْ تَقُولَ لَوْ أَنَّ ٱللَّهَ هَدَىٰنِى لَكُنتُ مِنَ ٱلْمُتَّقِينَ",
+        "fr": "ou qu’elle ne dise : \"Si Allah m’avait guidée, j’aurais été certes, parmi les pieux\" ;",
+        "correct": false
+      },
+      {
+        "ref": "37:143",
+        "ar": "فَلَوْلَآ أَنَّهُۥ كَانَ مِنَ ٱلْمُسَبِّحِينَ",
+        "fr": "S’il n’avait pas été parmi ceux qui glorifient Allah,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v13-B",
+    "sourate": 91,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:13",
+        "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا",
+        "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\"",
+        "correct": true
+      },
+      {
+        "ref": "16:121",
+        "ar": "شَاكِرًا لِّأَنْعُمِهِ ۚ ٱجْتَبَىٰهُ وَهَدَىٰهُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Il était reconnaissant pour Ses bienfaits et Allah l’avait élu et guidé vers un droit chemin.",
+        "correct": false
+      },
+      {
+        "ref": "26:27",
+        "ar": "قَالَ إِنَّ رَسُولَكُمُ ٱلَّذِىٓ أُرْسِلَ إِلَيْكُمْ لَمَجْنُونٌ",
+        "fr": "\"Vraiment, dit [Pharaon], votre Messager qui vous a été envoyé, est un fou.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v14-A",
+    "sourate": 91,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:14",
+        "ar": "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا",
+        "fr": "Mais, ils le traitèrent de menteur, et la tuèrent. Leur Seigneur les détruisit donc, pour leur péché et étendit Son châtiment sur tous.",
+        "correct": true
+      },
+      {
+        "ref": "16:113",
+        "ar": "وَلَقَدْ جَآءَهُمْ رَسُولٌ مِّنْهُمْ فَكَذَّبُوهُ فَأَخَذَهُمُ ٱلْعَذَابُ وَهُمْ ظَـٰلِمُونَ",
+        "fr": "En effet, un Messager des leurs est venu à eux, mais ils l’ont traité de menteur. Le châtiment, donc, les saisit parce qu’ils étaient injustes.",
+        "correct": false
+      },
+      {
+        "ref": "37:31",
+        "ar": "فَحَقَّ عَلَيْنَا قَوْلُ رَبِّنَآ ۖ إِنَّا لَذَآئِقُونَ",
+        "fr": "La parole de notre Seigneur s’est donc réalisée contre nous; certes, nous allons goûter [au châtiment].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v14-B",
+    "sourate": 91,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais, ils le traitèrent de menteur, et la tuèrent. Leur Seigneur les détruisit donc, pour leur péché et étendit Son châtiment sur tous."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:14",
+        "ar": "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا",
+        "fr": "Mais, ils le traitèrent de menteur, et la tuèrent. Leur Seigneur les détruisit donc, pour leur péché et étendit Son châtiment sur tous.",
+        "correct": true
+      },
+      {
+        "ref": "16:113",
+        "ar": "وَلَقَدْ جَآءَهُمْ رَسُولٌ مِّنْهُمْ فَكَذَّبُوهُ فَأَخَذَهُمُ ٱلْعَذَابُ وَهُمْ ظَـٰلِمُونَ",
+        "fr": "En effet, un Messager des leurs est venu à eux, mais ils l’ont traité de menteur. Le châtiment, donc, les saisit parce qu’ils étaient injustes.",
+        "correct": false
+      },
+      {
+        "ref": "29:37",
+        "ar": "فَكَذَّبُوهُ فَأَخَذَتْهُمُ ٱلرَّجْفَةُ فَأَصْبَحُوا۟ فِى دَارِهِمْ جَـٰثِمِينَ",
+        "fr": "Mais ils le traitèrent de menteur. Le cataclysme les saisit, et au matin, ils gisaient sans vie dans leurs demeures.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v15-A",
+    "sourate": 91,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَا يَخَافُ عُقْبَـٰهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "91:15",
+        "ar": "وَلَا يَخَافُ عُقْبَـٰهَا",
+        "fr": "Et Allah n’a aucune crainte des conséquences.",
+        "correct": true
+      },
+      {
+        "ref": "53:62",
+        "ar": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩",
+        "fr": "Prosternez-vous donc à Allah et adorez-Le .",
+        "correct": false
+      },
+      {
+        "ref": "85:22",
+        "ar": "فِى لَوْحٍ مَّحْفُوظٍۭ",
+        "fr": "préservé sur une Tablette (auprès d’Allah).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s91-v15-B",
+    "sourate": 91,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Et Allah n’a aucune crainte des conséquences."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "91:15",
+        "ar": "وَلَا يَخَافُ عُقْبَـٰهَا",
+        "fr": "Et Allah n’a aucune crainte des conséquences.",
+        "correct": true
+      },
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": false
+      },
+      {
+        "ref": "26:179",
+        "ar": "فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ",
+        "fr": "Craignez Allah donc et obéissez-moi !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

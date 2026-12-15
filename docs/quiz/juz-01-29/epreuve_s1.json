@@ -1,0 +1,386 @@
+[
+  {
+    "id": "s1-v1-A",
+    "sourate": 1,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:1",
+        "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "fr": "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+        "correct": true
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      },
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v1-B",
+    "sourate": 1,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:1",
+        "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "fr": "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+        "correct": true
+      },
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": false
+      },
+      {
+        "ref": "56:96",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v2-A",
+    "sourate": 1,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:2",
+        "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Louange à Allah, Seigneur de l’Univers.",
+        "correct": true
+      },
+      {
+        "ref": "37:182",
+        "ar": "وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "et louange à Allah, Seigneur de l’univers !",
+        "correct": false
+      },
+      {
+        "ref": "37:87",
+        "ar": "فَمَا ظَنُّكُم بِرَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Que pensez-vous du Seigneur de l’univers ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v2-B",
+    "sourate": 1,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Louange à Allah, Seigneur de l’Univers."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:2",
+        "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Louange à Allah, Seigneur de l’Univers.",
+        "correct": true
+      },
+      {
+        "ref": "37:182",
+        "ar": "وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "et louange à Allah, Seigneur de l’univers !",
+        "correct": false
+      },
+      {
+        "ref": "7:121",
+        "ar": "قَالُوٓا۟ ءَامَنَّا بِرَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Ils dirent : \"Nous croyons au Seigneur de l’Univers,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v4-A",
+    "sourate": 1,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": true
+      },
+      {
+        "ref": "85:15",
+        "ar": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ",
+        "fr": "Le Maître du Trône, le Tout Glorieux,",
+        "correct": false
+      },
+      {
+        "ref": "51:6",
+        "ar": "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ",
+        "fr": "Et la Rétribution arrivera inévitablement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v4-B",
+    "sourate": 1,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Maître du Jour de la Rétribution."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": true
+      },
+      {
+        "ref": "85:15",
+        "ar": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ",
+        "fr": "Le Maître du Trône, le Tout Glorieux,",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v5-A",
+    "sourate": 1,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:5",
+        "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "fr": "C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours.",
+        "correct": true
+      },
+      {
+        "ref": "23:39",
+        "ar": "قَالَ رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
+        "fr": "Il dit : \"Seigneur ! Apporte-moi secours parce qu’ils me traitent de menteur.\"",
+        "correct": false
+      },
+      {
+        "ref": "19:95",
+        "ar": "وَكُلُّهُمْ ءَاتِيهِ يَوْمَ ٱلْقِيَـٰمَةِ فَرْدًا",
+        "fr": "Et au Jour de la Résurrection, chacun d’eux se rendra seul auprès de Lui.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v5-B",
+    "sourate": 1,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:5",
+        "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "fr": "C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours.",
+        "correct": true
+      },
+      {
+        "ref": "23:39",
+        "ar": "قَالَ رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
+        "fr": "Il dit : \"Seigneur ! Apporte-moi secours parce qu’ils me traitent de menteur.\"",
+        "correct": false
+      },
+      {
+        "ref": "19:80",
+        "ar": "وَنَرِثُهُۥ مَا يَقُولُ وَيَأْتِينَا فَرْدًا",
+        "fr": "Et c’est Nous qui hériterons ce dont il parle, tandis qu’il viendra à Nous, tout seul.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v6-A",
+    "sourate": 1,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:6",
+        "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "fr": "Guide-nous dans le droit chemin,",
+        "correct": true
+      },
+      {
+        "ref": "15:76",
+        "ar": "وَإِنَّهَا لَبِسَبِيلٍ مُّقِيمٍ",
+        "fr": "Elle [cette ville] se trouvait sur un chemin connu de tous .",
+        "correct": false
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v6-B",
+    "sourate": 1,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Guide-nous dans le droit chemin,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:6",
+        "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "fr": "Guide-nous dans le droit chemin,",
+        "correct": true
+      },
+      {
+        "ref": "37:118",
+        "ar": "وَهَدَيْنَـٰهُمَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "fr": "et les guidâmes vers le droit chemin.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v7-A",
+    "sourate": 1,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "1:7",
+        "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "fr": "Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+        "correct": true
+      },
+      {
+        "ref": "25:9",
+        "ar": "ٱنظُرْ كَيْفَ ضَرَبُوا۟ لَكَ ٱلْأَمْثَـٰلَ فَضَلُّوا۟ فَلَا يَسْتَطِيعُونَ سَبِيلًا",
+        "fr": "Vois à quoi ils te comparent! Ils se sont égarés et ils ne peuvent trouver aucun chemin.",
+        "correct": false
+      },
+      {
+        "ref": "25:34",
+        "ar": "ٱلَّذِينَ يُحْشَرُونَ عَلَىٰ وُجُوهِهِمْ إِلَىٰ جَهَنَّمَ أُو۟لَـٰٓئِكَ شَرٌّ مَّكَانًا وَأَضَلُّ سَبِيلًا",
+        "fr": "Ceux qui seront traînés [ensemble] sur leurs visages vers l’Enfer, ceux-là seront dans la pire des situations et les plus égarés hors du chemin droit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s1-v7-B",
+    "sourate": 1,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "1:7",
+        "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "fr": "Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+        "correct": true
+      },
+      {
+        "ref": "25:9",
+        "ar": "ٱنظُرْ كَيْفَ ضَرَبُوا۟ لَكَ ٱلْأَمْثَـٰلَ فَضَلُّوا۟ فَلَا يَسْتَطِيعُونَ سَبِيلًا",
+        "fr": "Vois à quoi ils te comparent! Ils se sont égarés et ils ne peuvent trouver aucun chemin.",
+        "correct": false
+      },
+      {
+        "ref": "26:22",
+        "ar": "وَتِلْكَ نِعْمَةٌ تَمُنُّهَا عَلَىَّ أَنْ عَبَّدتَّ بَنِىٓ إِسْرَٰٓءِيلَ",
+        "fr": "Est-ce là un bienfait de ta part [que tu me rappelles] avec reproche, alors que tu as asservi les Enfants d’Israël ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

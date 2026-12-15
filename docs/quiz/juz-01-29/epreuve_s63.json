@@ -1,0 +1,706 @@
+[
+  {
+    "id": "s63-v1-A",
+    "sourate": 63,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:1",
+        "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ",
+        "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs.",
+        "correct": true
+      },
+      {
+        "ref": "63:8",
+        "ar": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَعْلَمُونَ",
+        "fr": "Ils disent : \"Si nous retournons à Médine, le plus puissant en fera assurément sortir le plus humble .\" Or c’est à Allah qu’est la puissance ainsi qu’à Son Messager et aux croyants. Mais les hypocrites ne le savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "16:86",
+        "ar": "وَإِذَا رَءَا ٱلَّذِينَ أَشْرَكُوا۟ شُرَكَآءَهُمْ قَالُوا۟ رَبَّنَا هَـٰٓؤُلَآءِ شُرَكَآؤُنَا ٱلَّذِينَ كُنَّا نَدْعُوا۟ مِن دُونِكَ ۖ فَأَلْقَوْا۟ إِلَيْهِمُ ٱلْقَوْلَ إِنَّكُمْ لَكَـٰذِبُونَ",
+        "fr": "Et quand les polythéistes verront ceux qu’ils associaient à Allah, ils diront : \"Ô notre Seigneur ! Voilà nos divinités que nous invoquions en dehors de Toi.\" Mais [leur associés] leur adresseront la parole : \"Vous êtes assurément des menteurs !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v1-B",
+    "sourate": 63,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:1",
+        "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ",
+        "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs.",
+        "correct": true
+      },
+      {
+        "ref": "63:8",
+        "ar": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَعْلَمُونَ",
+        "fr": "Ils disent : \"Si nous retournons à Médine, le plus puissant en fera assurément sortir le plus humble .\" Or c’est à Allah qu’est la puissance ainsi qu’à Son Messager et aux croyants. Mais les hypocrites ne le savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "5:61",
+        "ar": "وَإِذَا جَآءُوكُمْ قَالُوٓا۟ ءَامَنَّا وَقَد دَّخَلُوا۟ بِٱلْكُفْرِ وَهُمْ قَدْ خَرَجُوا۟ بِهِۦ ۚ وَٱللَّهُ أَعْلَمُ بِمَا كَانُوا۟ يَكْتُمُونَ",
+        "fr": "Lorsqu’ils viennent chez vous, ils disent : \"Nous croyons.\" Alors qu’ils sont entrés avec la mécréance et qu’ils [en] sont sortis avec. Et Allah sait parfaitement ce qu’ils cachent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v2-A",
+    "sourate": 63,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:2",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils prennent leurs serments pour bouclier et obstruent le chemin d’Allah. Quelles mauvaises choses que ce qu’ils faisaient !",
+        "correct": true
+      },
+      {
+        "ref": "58:16",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "Prenant leurs serments comme boucliers, ils obstruent le chemin d’Allah. Ils auront donc un châtiment avilissant.",
+        "correct": false
+      },
+      {
+        "ref": "9:9",
+        "ar": "ٱشْتَرَوْا۟ بِـَٔايَـٰتِ ٱللَّهِ ثَمَنًا قَلِيلًا فَصَدُّوا۟ عَن سَبِيلِهِۦٓ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils troquent à vil prix les versets d’Allah (le Coran) et obstruent Son chemin. Ce qu’ils font est très mauvais !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v2-B",
+    "sourate": 63,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils prennent leurs serments pour bouclier et obstruent le chemin d’Allah. Quelles mauvaises choses que ce qu’ils faisaient !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:2",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils prennent leurs serments pour bouclier et obstruent le chemin d’Allah. Quelles mauvaises choses que ce qu’ils faisaient !",
+        "correct": true
+      },
+      {
+        "ref": "58:16",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "Prenant leurs serments comme boucliers, ils obstruent le chemin d’Allah. Ils auront donc un châtiment avilissant.",
+        "correct": false
+      },
+      {
+        "ref": "2:270",
+        "ar": "وَمَآ أَنفَقْتُم مِّن نَّفَقَةٍ أَوْ نَذَرْتُم مِّن نَّذْرٍ فَإِنَّ ٱللَّهَ يَعْلَمُهُۥ ۗ وَمَا لِلظَّـٰلِمِينَ مِنْ أَنصَارٍ",
+        "fr": "Quelles que soient les dépenses que vous avez faites, ou le vœu que vous avez voué, Allah le sait. Et pour les injustes, pas de secoureurs !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v3-A",
+    "sourate": 63,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "ذَٰلِكَ بِأَنَّهُمْ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ فَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:3",
+        "ar": "ذَٰلِكَ بِأَنَّهُمْ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ فَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ",
+        "fr": "C’est parce qu’en vérité ils ont cru, puis rejeté la foi. Leur cœurs donc, ont été scellés, de sorte qu’ils ne comprennent rien.",
+        "correct": true
+      },
+      {
+        "ref": "9:87",
+        "ar": "رَضُوا۟ بِأَن يَكُونُوا۟ مَعَ ٱلْخَوَالِفِ وَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ",
+        "fr": "Il leur plaît, (après le départ des combattants) de demeurer avec celles qui sont restées à l’arrière. Leurs cœurs ont été scellés et ils ne comprennent rien .",
+        "correct": false
+      },
+      {
+        "ref": "6:110",
+        "ar": "وَنُقَلِّبُ أَفْـِٔدَتَهُمْ وَأَبْصَـٰرَهُمْ كَمَا لَمْ يُؤْمِنُوا۟ بِهِۦٓ أَوَّلَ مَرَّةٍ وَنَذَرُهُمْ فِى طُغْيَـٰنِهِمْ يَعْمَهُونَ",
+        "fr": "Parce qu’ils n’ont pas cru la première fois, Nous détournerons leurs cœurs et leurs yeux; Nous les laisserons marcher aveuglement dans leur rébellion.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v3-B",
+    "sourate": 63,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est parce qu’en vérité ils ont cru, puis rejeté la foi. Leur cœurs donc, ont été scellés, de sorte qu’ils ne comprennent rien."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:3",
+        "ar": "ذَٰلِكَ بِأَنَّهُمْ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ فَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ",
+        "fr": "C’est parce qu’en vérité ils ont cru, puis rejeté la foi. Leur cœurs donc, ont été scellés, de sorte qu’ils ne comprennent rien.",
+        "correct": true
+      },
+      {
+        "ref": "9:87",
+        "ar": "رَضُوا۟ بِأَن يَكُونُوا۟ مَعَ ٱلْخَوَالِفِ وَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ",
+        "fr": "Il leur plaît, (après le départ des combattants) de demeurer avec celles qui sont restées à l’arrière. Leurs cœurs ont été scellés et ils ne comprennent rien .",
+        "correct": false
+      },
+      {
+        "ref": "2:88",
+        "ar": "وَقَالُوا۟ قُلُوبُنَا غُلْفٌۢ ۚ بَل لَّعَنَهُمُ ٱللَّهُ بِكُفْرِهِمْ فَقَلِيلًا مَّا يُؤْمِنُونَ",
+        "fr": "Et ils dirent: \"Nos cœurs sont enveloppés et impénétrables.\" Non, mais Allah les a maudits à cause de leur infidélité, leur foi est donc médiocre.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v4-A",
+    "sourate": 63,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن يَقُولُوا۟ تَسْمَعْ لِقَوْلِهِمْ ۖ كَأَنَّهُمْ خُشُبٌ مُّسَنَّدَةٌ ۖ يَحْسَبُونَ كُلَّ صَيْحَةٍ عَلَيْهِمْ ۚ هُمُ ٱلْعَدُوُّ فَٱحْذَرْهُمْ ۚ قَـٰتَلَهُمُ ٱللَّهُ ۖ أَنَّىٰ يُؤْفَكُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:4",
+        "ar": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن يَقُولُوا۟ تَسْمَعْ لِقَوْلِهِمْ ۖ كَأَنَّهُمْ خُشُبٌ مُّسَنَّدَةٌ ۖ يَحْسَبُونَ كُلَّ صَيْحَةٍ عَلَيْهِمْ ۚ هُمُ ٱلْعَدُوُّ فَٱحْذَرْهُمْ ۚ قَـٰتَلَهُمُ ٱللَّهُ ۖ أَنَّىٰ يُؤْفَكُونَ",
+        "fr": "Et quand tu les vois, leurs corps t’émerveillent; et s’ils parlent, tu écoutes leur parole. ils sont comme des bûches appuyées (contre des murs) et ils pensent que chaque cri est dirigé contre eux. L’ennemi c’est eux. Prends-y garde. Qu’Allah les extermine ! Comme les voilà détournés (du droit chemin).",
+        "correct": true
+      },
+      {
+        "ref": "2:142",
+        "ar": "۞ سَيَقُولُ ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ مَا وَلَّىٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا ۚ قُل لِّلَّهِ ٱلْمَشْرِقُ وَٱلْمَغْرِبُ ۚ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Les faibles d’esprit parmi les gens vont dire : \"Qui les a détournés de la direction (Qiblah) vers laquelle ils s’orientaient auparavant?\" - Dis : \"C’est à Allah qu’appartiennent le Levant et le Couchant. Il guide qui Il veut vers un droit chemin.\"",
+        "correct": false
+      },
+      {
+        "ref": "23:27",
+        "ar": "فَأَوْحَيْنَآ إِلَيْهِ أَنِ ٱصْنَعِ ٱلْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا فَإِذَا جَآءَ أَمْرُنَا وَفَارَ ٱلتَّنُّورُ ۙ فَٱسْلُكْ فِيهَا مِن كُلٍّ زَوْجَيْنِ ٱثْنَيْنِ وَأَهْلَكَ إِلَّا مَن سَبَقَ عَلَيْهِ ٱلْقَوْلُ مِنْهُمْ ۖ وَلَا تُخَـٰطِبْنِى فِى ٱلَّذِينَ ظَلَمُوٓا۟ ۖ إِنَّهُم مُّغْرَقُونَ",
+        "fr": "Nous lui révélâmes : \"Construis l’arche sous Nos yeux et selon Notre révélation. Et quand Notre commandement viendra et que le four bouillonnera, achemine là-dedans un couple de chaque espèce, ainsi que ta famille, sauf ceux d’entre eux contre qui la parole a déjà été prononcé. Et ne t’adresse pas à Moi au sujet des injustes, car ils seront fatalement noyés !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v4-B",
+    "sourate": 63,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand tu les vois, leurs corps t’émerveillent; et s’ils parlent, tu écoutes leur parole. ils sont comme des bûches appuyées (contre des murs) et ils pensent que chaque cri est dirigé contre eux. L’ennemi c’est eux. Prends-y garde. Qu’Allah les extermine ! Comme les voilà détournés (du droit chemin)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:4",
+        "ar": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن يَقُولُوا۟ تَسْمَعْ لِقَوْلِهِمْ ۖ كَأَنَّهُمْ خُشُبٌ مُّسَنَّدَةٌ ۖ يَحْسَبُونَ كُلَّ صَيْحَةٍ عَلَيْهِمْ ۚ هُمُ ٱلْعَدُوُّ فَٱحْذَرْهُمْ ۚ قَـٰتَلَهُمُ ٱللَّهُ ۖ أَنَّىٰ يُؤْفَكُونَ",
+        "fr": "Et quand tu les vois, leurs corps t’émerveillent; et s’ils parlent, tu écoutes leur parole. ils sont comme des bûches appuyées (contre des murs) et ils pensent que chaque cri est dirigé contre eux. L’ennemi c’est eux. Prends-y garde. Qu’Allah les extermine ! Comme les voilà détournés (du droit chemin).",
+        "correct": true
+      },
+      {
+        "ref": "2:142",
+        "ar": "۞ سَيَقُولُ ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ مَا وَلَّىٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا ۚ قُل لِّلَّهِ ٱلْمَشْرِقُ وَٱلْمَغْرِبُ ۚ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Les faibles d’esprit parmi les gens vont dire : \"Qui les a détournés de la direction (Qiblah) vers laquelle ils s’orientaient auparavant?\" - Dis : \"C’est à Allah qu’appartiennent le Levant et le Couchant. Il guide qui Il veut vers un droit chemin.\"",
+        "correct": false
+      },
+      {
+        "ref": "48:6",
+        "ar": "وَيُعَذِّبَ ٱلْمُنَـٰفِقِينَ وَٱلْمُنَـٰفِقَـٰتِ وَٱلْمُشْرِكِينَ وَٱلْمُشْرِكَـٰتِ ٱلظَّآنِّينَ بِٱللَّهِ ظَنَّ ٱلسَّوْءِ ۚ عَلَيْهِمْ دَآئِرَةُ ٱلسَّوْءِ ۖ وَغَضِبَ ٱللَّهُ عَلَيْهِمْ وَلَعَنَهُمْ وَأَعَدَّ لَهُمْ جَهَنَّمَ ۖ وَسَآءَتْ مَصِيرًا",
+        "fr": "Et afin qu’Il châtie les hypocrites, hommes et femmes, et les associateurs et les associatrices, qui pensent du mal d’Allah. Qu’un mauvais sort tombe sur eux. Allah est courroucé contre eux, les a maudits, et leur a préparé l’Enfer. Quelle mauvaise destination !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v5-A",
+    "sourate": 63,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:5",
+        "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ",
+        "fr": "Et quand on leur dit : \"Venez que le Messager d’Allah implore le pardon pour vous\", ils détournent leurs têtes, et tu les vois se détourner tandis qu’ils s’enflent d’orgueil.",
+        "correct": true
+      },
+      {
+        "ref": "4:61",
+        "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ إِلَىٰ مَآ أَنزَلَ ٱللَّهُ وَإِلَى ٱلرَّسُولِ رَأَيْتَ ٱلْمُنَـٰفِقِينَ يَصُدُّونَ عَنكَ صُدُودًا",
+        "fr": "Et lorsqu’on leur dit : \"Venez vers ce qu’Allah a fait descendre et vers le Messager \", tu vois les hypocrites s’écarter loin de toi.",
+        "correct": false
+      },
+      {
+        "ref": "24:48",
+        "ar": "وَإِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ إِذَا فَرِيقٌ مِّنْهُم مُّعْرِضُونَ",
+        "fr": "Et quand on les appelle vers Allah et Son Messager pour que celui-ci juge parmi eux, voilà que quelques-uns d’entre eux se détournent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v5-B",
+    "sourate": 63,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand on leur dit : \"Venez que le Messager d’Allah implore le pardon pour vous\", ils détournent leurs têtes, et tu les vois se détourner tandis qu’ils s’enflent d’orgueil."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:5",
+        "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ",
+        "fr": "Et quand on leur dit : \"Venez que le Messager d’Allah implore le pardon pour vous\", ils détournent leurs têtes, et tu les vois se détourner tandis qu’ils s’enflent d’orgueil.",
+        "correct": true
+      },
+      {
+        "ref": "4:61",
+        "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ إِلَىٰ مَآ أَنزَلَ ٱللَّهُ وَإِلَى ٱلرَّسُولِ رَأَيْتَ ٱلْمُنَـٰفِقِينَ يَصُدُّونَ عَنكَ صُدُودًا",
+        "fr": "Et lorsqu’on leur dit : \"Venez vers ce qu’Allah a fait descendre et vers le Messager \", tu vois les hypocrites s’écarter loin de toi.",
+        "correct": false
+      },
+      {
+        "ref": "24:48",
+        "ar": "وَإِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ إِذَا فَرِيقٌ مِّنْهُم مُّعْرِضُونَ",
+        "fr": "Et quand on les appelle vers Allah et Son Messager pour que celui-ci juge parmi eux, voilà que quelques-uns d’entre eux se détournent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v6-A",
+    "sourate": 63,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:6",
+        "ar": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ",
+        "fr": "C’est égal, pour eux, que tu implores le pardon pour eux ou que tu ne le fasses pas : Allah ne leur pardonnera jamais, car Allah ne guide pas les gens pervers.",
+        "correct": true
+      },
+      {
+        "ref": "5:47",
+        "ar": "وَلْيَحْكُمْ أَهْلُ ٱلْإِنجِيلِ بِمَآ أَنزَلَ ٱللَّهُ فِيهِ ۚ وَمَن لَّمْ يَحْكُم بِمَآ أَنزَلَ ٱللَّهُ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْفَـٰسِقُونَ",
+        "fr": "Que les gens de l’Évangile jugent d’après ce qu’Allah y a fait descendre. Et ceux qui ne jugent pas d’après ce qu’Allah a fait descendre, ceux-là sont les pervers.",
+        "correct": false
+      },
+      {
+        "ref": "9:96",
+        "ar": "يَحْلِفُونَ لَكُمْ لِتَرْضَوْا۟ عَنْهُمْ ۖ فَإِن تَرْضَوْا۟ عَنْهُمْ فَإِنَّ ٱللَّهَ لَا يَرْضَىٰ عَنِ ٱلْقَوْمِ ٱلْفَـٰسِقِينَ",
+        "fr": "Ils vous font des serments pour se faire agréer de vous, même si vous les agréez, Allah n’agrée pas les gens pervers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v6-B",
+    "sourate": 63,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est égal, pour eux, que tu implores le pardon pour eux ou que tu ne le fasses pas : Allah ne leur pardonnera jamais, car Allah ne guide pas les gens pervers."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:6",
+        "ar": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ",
+        "fr": "C’est égal, pour eux, que tu implores le pardon pour eux ou que tu ne le fasses pas : Allah ne leur pardonnera jamais, car Allah ne guide pas les gens pervers.",
+        "correct": true
+      },
+      {
+        "ref": "5:47",
+        "ar": "وَلْيَحْكُمْ أَهْلُ ٱلْإِنجِيلِ بِمَآ أَنزَلَ ٱللَّهُ فِيهِ ۚ وَمَن لَّمْ يَحْكُم بِمَآ أَنزَلَ ٱللَّهُ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْفَـٰسِقُونَ",
+        "fr": "Que les gens de l’Évangile jugent d’après ce qu’Allah y a fait descendre. Et ceux qui ne jugent pas d’après ce qu’Allah a fait descendre, ceux-là sont les pervers.",
+        "correct": false
+      },
+      {
+        "ref": "5:81",
+        "ar": "وَلَوْ كَانُوا۟ يُؤْمِنُونَ بِٱللَّهِ وَٱلنَّبِىِّ وَمَآ أُنزِلَ إِلَيْهِ مَا ٱتَّخَذُوهُمْ أَوْلِيَآءَ وَلَـٰكِنَّ كَثِيرًا مِّنْهُمْ فَـٰسِقُونَ",
+        "fr": "S’ils croyaient en Allah, au Prophète et à ce qui lui a été descendu, ils ne prendraient pas ces mécréants pour alliés. Mais beaucoup d’entre eux sont pervers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v7-A",
+    "sourate": 63,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "هُمُ ٱلَّذِينَ يَقُولُونَ لَا تُنفِقُوا۟ عَلَىٰ مَنْ عِندَ رَسُولِ ٱللَّهِ حَتَّىٰ يَنفَضُّوا۟ ۗ وَلِلَّهِ خَزَآئِنُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَفْقَهُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:7",
+        "ar": "هُمُ ٱلَّذِينَ يَقُولُونَ لَا تُنفِقُوا۟ عَلَىٰ مَنْ عِندَ رَسُولِ ٱللَّهِ حَتَّىٰ يَنفَضُّوا۟ ۗ وَلِلَّهِ خَزَآئِنُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَفْقَهُونَ",
+        "fr": "Ce sont eux qui disent : \"Ne dépensez point pour ceux qui sont auprès du Messager d’Allah, afin qu’ils se dispersent.\" Et c’est à Allah qu’appartiennent les trésors des cieux et de la terre, mais les hypocrites ne comprennent pas.",
+        "correct": true
+      },
+      {
+        "ref": "48:4",
+        "ar": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَـٰنًا مَّعَ إِيمَـٰنِهِمْ ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
+        "fr": "C’est Lui qui a fait descendre la quiétude dans les cœurs des croyants afin qu’ils ajoutent une foi à leur foi. A Allah appartiennent les armées des cieux et de la terre ; et Allah est Omniscient et Sage.",
+        "correct": false
+      },
+      {
+        "ref": "24:47",
+        "ar": "وَيَقُولُونَ ءَامَنَّا بِٱللَّهِ وَبِٱلرَّسُولِ وَأَطَعْنَا ثُمَّ يَتَوَلَّىٰ فَرِيقٌ مِّنْهُم مِّنۢ بَعْدِ ذَٰلِكَ ۚ وَمَآ أُو۟لَـٰٓئِكَ بِٱلْمُؤْمِنِينَ",
+        "fr": "Et ils disent : \"Nous croyons en Allah et au Messager et nous obéissons.\" Puis, après cela, une partie d’entre eux fait volte-face. Et ce ne sont point ceux-là les croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v7-B",
+    "sourate": 63,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce sont eux qui disent : \"Ne dépensez point pour ceux qui sont auprès du Messager d’Allah, afin qu’ils se dispersent.\" Et c’est à Allah qu’appartiennent les trésors des cieux et de la terre, mais les hypocrites ne comprennent pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:7",
+        "ar": "هُمُ ٱلَّذِينَ يَقُولُونَ لَا تُنفِقُوا۟ عَلَىٰ مَنْ عِندَ رَسُولِ ٱللَّهِ حَتَّىٰ يَنفَضُّوا۟ ۗ وَلِلَّهِ خَزَآئِنُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَفْقَهُونَ",
+        "fr": "Ce sont eux qui disent : \"Ne dépensez point pour ceux qui sont auprès du Messager d’Allah, afin qu’ils se dispersent.\" Et c’est à Allah qu’appartiennent les trésors des cieux et de la terre, mais les hypocrites ne comprennent pas.",
+        "correct": true
+      },
+      {
+        "ref": "48:4",
+        "ar": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَـٰنًا مَّعَ إِيمَـٰنِهِمْ ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
+        "fr": "C’est Lui qui a fait descendre la quiétude dans les cœurs des croyants afin qu’ils ajoutent une foi à leur foi. A Allah appartiennent les armées des cieux et de la terre ; et Allah est Omniscient et Sage.",
+        "correct": false
+      },
+      {
+        "ref": "63:1",
+        "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ",
+        "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v8-A",
+    "sourate": 63,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:8",
+        "ar": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَعْلَمُونَ",
+        "fr": "Ils disent : \"Si nous retournons à Médine, le plus puissant en fera assurément sortir le plus humble .\" Or c’est à Allah qu’est la puissance ainsi qu’à Son Messager et aux croyants. Mais les hypocrites ne le savent pas.",
+        "correct": true
+      },
+      {
+        "ref": "63:1",
+        "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ",
+        "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs.",
+        "correct": false
+      },
+      {
+        "ref": "24:47",
+        "ar": "وَيَقُولُونَ ءَامَنَّا بِٱللَّهِ وَبِٱلرَّسُولِ وَأَطَعْنَا ثُمَّ يَتَوَلَّىٰ فَرِيقٌ مِّنْهُم مِّنۢ بَعْدِ ذَٰلِكَ ۚ وَمَآ أُو۟لَـٰٓئِكَ بِٱلْمُؤْمِنِينَ",
+        "fr": "Et ils disent : \"Nous croyons en Allah et au Messager et nous obéissons.\" Puis, après cela, une partie d’entre eux fait volte-face. Et ce ne sont point ceux-là les croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v8-B",
+    "sourate": 63,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils disent : \"Si nous retournons à Médine, le plus puissant en fera assurément sortir le plus humble .\" Or c’est à Allah qu’est la puissance ainsi qu’à Son Messager et aux croyants. Mais les hypocrites ne le savent pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:8",
+        "ar": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَـٰكِنَّ ٱلْمُنَـٰفِقِينَ لَا يَعْلَمُونَ",
+        "fr": "Ils disent : \"Si nous retournons à Médine, le plus puissant en fera assurément sortir le plus humble .\" Or c’est à Allah qu’est la puissance ainsi qu’à Son Messager et aux croyants. Mais les hypocrites ne le savent pas.",
+        "correct": true
+      },
+      {
+        "ref": "63:1",
+        "ar": "إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ",
+        "fr": "Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d’Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs.",
+        "correct": false
+      },
+      {
+        "ref": "9:64",
+        "ar": "يَحْذَرُ ٱلْمُنَـٰفِقُونَ أَن تُنَزَّلَ عَلَيْهِمْ سُورَةٌ تُنَبِّئُهُم بِمَا فِى قُلُوبِهِمْ ۚ قُلِ ٱسْتَهْزِءُوٓا۟ إِنَّ ٱللَّهَ مُخْرِجٌ مَّا تَحْذَرُونَ",
+        "fr": "Les hypocrites craignent que l’on fasse descendre sur eux une sourate leur dévoilant ce qu’il y a dans leurs cœurs. Dis : \"Moquez-vous ! Allah fera surgir ce que vous prenez la précaution (de cacher).\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v9-A",
+    "sourate": 63,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants.",
+        "correct": true
+      },
+      {
+        "ref": "58:19",
+        "ar": "ٱسْتَحْوَذَ عَلَيْهِمُ ٱلشَّيْطَـٰنُ فَأَنسَىٰهُمْ ذِكْرَ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ حِزْبُ ٱلشَّيْطَـٰنِ ۚ أَلَآ إِنَّ حِزْبَ ٱلشَّيْطَـٰنِ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Le Diable les a dominés et leur a fait oublier le rappel d’Allah. Ceux- là sont le parti du Diable et c’est le parti du Diable qui sont assurément les perdants.",
+        "correct": false
+      },
+      {
+        "ref": "65:10",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ فَٱتَّقُوا۟ ٱللَّهَ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ ٱلَّذِينَ ءَامَنُوا۟ ۚ قَدْ أَنزَلَ ٱللَّهُ إِلَيْكُمْ ذِكْرًا",
+        "fr": "Allah a préparé pour eux un dur châtiment. Craignez Allah donc, ô vous qui êtes doués d’intelligence, vous qui avez la foi. certes, Allah a fait descendre vers vous un rappel,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v9-B",
+    "sourate": 63,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants.",
+        "correct": true
+      },
+      {
+        "ref": "58:19",
+        "ar": "ٱسْتَحْوَذَ عَلَيْهِمُ ٱلشَّيْطَـٰنُ فَأَنسَىٰهُمْ ذِكْرَ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ حِزْبُ ٱلشَّيْطَـٰنِ ۚ أَلَآ إِنَّ حِزْبَ ٱلشَّيْطَـٰنِ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Le Diable les a dominés et leur a fait oublier le rappel d’Allah. Ceux- là sont le parti du Diable et c’est le parti du Diable qui sont assurément les perdants.",
+        "correct": false
+      },
+      {
+        "ref": "22:56",
+        "ar": "ٱلْمُلْكُ يَوْمَئِذٍ لِّلَّهِ يَحْكُمُ بَيْنَهُمْ ۚ فَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فِى جَنَّـٰتِ ٱلنَّعِيمِ",
+        "fr": "La souveraineté ce jour-là appartiendra à Allah qui jugera parmi eux. Alors, ceux qui auront cru et fait de bonnes œuvres seront dans les Jardins de délice,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v10-A",
+    "sourate": 63,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنفِقُوا۟ مِن مَّا رَزَقْنَـٰكُم مِّن قَبْلِ أَن يَأْتِىَ أَحَدَكُمُ ٱلْمَوْتُ فَيَقُولَ رَبِّ لَوْلَآ أَخَّرْتَنِىٓ إِلَىٰٓ أَجَلٍ قَرِيبٍ فَأَصَّدَّقَ وَأَكُن مِّنَ ٱلصَّـٰلِحِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:10",
+        "ar": "وَأَنفِقُوا۟ مِن مَّا رَزَقْنَـٰكُم مِّن قَبْلِ أَن يَأْتِىَ أَحَدَكُمُ ٱلْمَوْتُ فَيَقُولَ رَبِّ لَوْلَآ أَخَّرْتَنِىٓ إِلَىٰٓ أَجَلٍ قَرِيبٍ فَأَصَّدَّقَ وَأَكُن مِّنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Et dépensez de ce que Nous vous avons octroyé avant que la mort ne vienne à l’un de vous et qu’il dise alors : \"Seigneur ! si seulement Tu m’accordais un court délai : je ferais l’aumône et serais parmi les gens de bien.\"",
+        "correct": true
+      },
+      {
+        "ref": "3:193",
+        "ar": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِى لِلْإِيمَـٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
+        "fr": "Seigneur! Nous avons entendu l’appel de celui qui a appelé ainsi à la foi: \"Croyez en votre Seigneur !\" Et dès lors nous avons cru. Seigneur ! Pardonne-nous nos péchés, efface de nous nos méfaits, et place nous, à notre mort, avec les gens de bien.",
+        "correct": false
+      },
+      {
+        "ref": "14:44",
+        "ar": "وَأَنذِرِ ٱلنَّاسَ يَوْمَ يَأْتِيهِمُ ٱلْعَذَابُ فَيَقُولُ ٱلَّذِينَ ظَلَمُوا۟ رَبَّنَآ أَخِّرْنَآ إِلَىٰٓ أَجَلٍ قَرِيبٍ نُّجِبْ دَعْوَتَكَ وَنَتَّبِعِ ٱلرُّسُلَ ۗ أَوَلَمْ تَكُونُوٓا۟ أَقْسَمْتُم مِّن قَبْلُ مَا لَكُم مِّن زَوَالٍ",
+        "fr": "Et avertis les gens du jour où le châtiment les atteindra et ceux qui auront été injustes diront: “Notre Seigneur! Accorde-nous un court délai, nous répondrons à Ton appel et suivront les Messagers.” N’avez-vous pas juré auparavant que vous ne deviez jamais disparaître ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v10-B",
+    "sourate": 63,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Et dépensez de ce que Nous vous avons octroyé avant que la mort ne vienne à l’un de vous et qu’il dise alors : \"Seigneur ! si seulement Tu m’accordais un court délai : je ferais l’aumône et serais parmi les gens de bien.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:10",
+        "ar": "وَأَنفِقُوا۟ مِن مَّا رَزَقْنَـٰكُم مِّن قَبْلِ أَن يَأْتِىَ أَحَدَكُمُ ٱلْمَوْتُ فَيَقُولَ رَبِّ لَوْلَآ أَخَّرْتَنِىٓ إِلَىٰٓ أَجَلٍ قَرِيبٍ فَأَصَّدَّقَ وَأَكُن مِّنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Et dépensez de ce que Nous vous avons octroyé avant que la mort ne vienne à l’un de vous et qu’il dise alors : \"Seigneur ! si seulement Tu m’accordais un court délai : je ferais l’aumône et serais parmi les gens de bien.\"",
+        "correct": true
+      },
+      {
+        "ref": "3:193",
+        "ar": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِى لِلْإِيمَـٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
+        "fr": "Seigneur! Nous avons entendu l’appel de celui qui a appelé ainsi à la foi: \"Croyez en votre Seigneur !\" Et dès lors nous avons cru. Seigneur ! Pardonne-nous nos péchés, efface de nous nos méfaits, et place nous, à notre mort, avec les gens de bien.",
+        "correct": false
+      },
+      {
+        "ref": "2:254",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِمَّا رَزَقْنَـٰكُم مِّن قَبْلِ أَن يَأْتِىَ يَوْمٌ لَّا بَيْعٌ فِيهِ وَلَا خُلَّةٌ وَلَا شَفَـٰعَةٌ ۗ وَٱلْكَـٰفِرُونَ هُمُ ٱلظَّـٰلِمُونَ",
+        "fr": "Ô les croyants ! Dépensez de ce que Nous vous avons attribué, avant que vienne le jour où il n’y aura ni rançon ni amitié ni intercession . Et ce sont les mécréants qui sont les injustes.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v11-A",
+    "sourate": 63,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَن يُؤَخِّرَ ٱللَّهُ نَفْسًا إِذَا جَآءَ أَجَلُهَا ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "63:11",
+        "ar": "وَلَن يُؤَخِّرَ ٱللَّهُ نَفْسًا إِذَا جَآءَ أَجَلُهَا ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Allah cependant n’accorde jamais de délai à une âme dont le terme est arrivé. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "33:2",
+        "ar": "وَٱتَّبِعْ مَا يُوحَىٰٓ إِلَيْكَ مِن رَّبِّكَ ۚ إِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا",
+        "fr": "Et suis ce qui t’est révélé émanant de Ton Seigneur. Car Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      },
+      {
+        "ref": "64:8",
+        "ar": "فَـَٔامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَٱلنُّورِ ٱلَّذِىٓ أَنزَلْنَا ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Croyez en Allah donc et en Son Messager, ainsi qu’en la Lumière [le Coran] que Nous avons fait descendre. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s63-v11-B",
+    "sourate": 63,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah cependant n’accorde jamais de délai à une âme dont le terme est arrivé. Et Allah est Parfaitement Connaisseur de ce que vous faites."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "63:11",
+        "ar": "وَلَن يُؤَخِّرَ ٱللَّهُ نَفْسًا إِذَا جَآءَ أَجَلُهَا ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Allah cependant n’accorde jamais de délai à une âme dont le terme est arrivé. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "64:8",
+        "ar": "فَـَٔامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَٱلنُّورِ ٱلَّذِىٓ أَنزَلْنَا ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Croyez en Allah donc et en Son Messager, ainsi qu’en la Lumière [le Coran] que Nous avons fait descendre. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      },
+      {
+        "ref": "65:5",
+        "ar": "ذَٰلِكَ أَمْرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيْكُمْ ۚ وَمَن يَتَّقِ ٱللَّهَ يُكَفِّرْ عَنْهُ سَيِّـَٔاتِهِۦ وَيُعْظِمْ لَهُۥٓ أَجْرًا",
+        "fr": "Tel est le commandement d’Allah qu’Il a fait descendre vers vous. Quiconque craint Allah cependant, il lui efface ses fautes et lui accorde une grosse récompense.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

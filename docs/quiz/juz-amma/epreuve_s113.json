@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s113-v1-A",
+    "sourate": 113,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": true
+      },
+      {
+        "ref": "114:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes.",
+        "correct": false
+      },
+      {
+        "ref": "23:98",
+        "ar": "وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
+        "fr": "et je cherche Ta protection, Seigneur, contre leur présence auprès de moi.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v1-B",
+    "sourate": 113,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": true
+      },
+      {
+        "ref": "114:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "fr": "Dis : \"Je cherche protection auprès du Seigneur des hommes.",
+        "correct": false
+      },
+      {
+        "ref": "51:34",
+        "ar": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ",
+        "fr": "marquées auprès de ton Seigneur à l’intention des outranciers.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v2-A",
+    "sourate": 113,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "مِن شَرِّ مَا خَلَقَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": true
+      },
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": false
+      },
+      {
+        "ref": "114:4",
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "fr": "contre le mal du mauvais conseiller, furtif,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v2-B",
+    "sourate": 113,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "contre le mal des êtres qu’Il a créés,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": true
+      },
+      {
+        "ref": "114:4",
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "fr": "contre le mal du mauvais conseiller, furtif,",
+        "correct": false
+      },
+      {
+        "ref": "77:20",
+        "ar": "أَلَمْ نَخْلُقكُّم مِّن مَّآءٍ مَّهِينٍ",
+        "fr": "Ne vous avons-Nous pas créés d’une eau vile.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v3-A",
+    "sourate": 113,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": true
+      },
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": false
+      },
+      {
+        "ref": "114:4",
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "fr": "contre le mal du mauvais conseiller, furtif,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v3-B",
+    "sourate": 113,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "contre le mal de l’obscurité quand elle s’approfondit,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": true
+      },
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": false
+      },
+      {
+        "ref": "26:130",
+        "ar": "وَإِذَا بَطَشْتُم بَطَشْتُمْ جَبَّارِينَ",
+        "fr": "Et quand vous sévissez contre quelqu’un, vous le faites impitoyablement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v4-A",
+    "sourate": 113,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "113:4",
+        "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+        "fr": "contre le mal de celles qui soufflent (les sorcières) sur les nœuds,",
+        "correct": true
+      },
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": false
+      },
+      {
+        "ref": "99:8",
+        "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+        "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v4-B",
+    "sourate": 113,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "contre le mal de celles qui soufflent (les sorcières) sur les nœuds,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "113:4",
+        "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+        "fr": "contre le mal de celles qui soufflent (les sorcières) sur les nœuds,",
+        "correct": true
+      },
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": false
+      },
+      {
+        "ref": "53:2",
+        "ar": "مَا ضَلَّ صَاحِبُكُمْ وَمَا غَوَىٰ",
+        "fr": "Votre compagnon n'est ni égaré, ni mal intentionné .",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v5-A",
+    "sourate": 113,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": true
+      },
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": false
+      },
+      {
+        "ref": "113:2",
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "fr": "contre le mal des êtres qu’Il a créés,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s113-v5-B",
+    "sourate": 113,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "et contre le mal de l’envieux quand il envie.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": true
+      },
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": false
+      },
+      {
+        "ref": "26:130",
+        "ar": "وَإِذَا بَطَشْتُم بَطَشْتُمْ جَبَّارِينَ",
+        "fr": "Et quand vous sévissez contre quelqu’un, vous le faites impitoyablement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "s108-v1-A",
+    "sourate": 108,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "108:1",
+        "ar": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+        "fr": "Nous t’avons certes, accordé l’Abondance.",
+        "correct": true
+      },
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": false
+      },
+      {
+        "ref": "37:165",
+        "ar": "وَإِنَّا لَنَحْنُ ٱلصَّآفُّونَ",
+        "fr": "nous sommes certes, les rangés en rangs ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s108-v1-B",
+    "sourate": 108,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous t’avons certes, accordé l’Abondance."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "108:1",
+        "ar": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+        "fr": "Nous t’avons certes, accordé l’Abondance.",
+        "correct": true
+      },
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": false
+      },
+      {
+        "ref": "44:43",
+        "ar": "إِنَّ شَجَرَتَ ٱلزَّقُّومِ",
+        "fr": "Certes l’arbre de Zaqûm.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s108-v2-A",
+    "sourate": 108,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "108:2",
+        "ar": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+        "fr": "Accomplis la Ṣalāt pour ton Seigneur et sacrifie.",
+        "correct": true
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      },
+      {
+        "ref": "79:44",
+        "ar": "إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ",
+        "fr": "Son terme n’est connu que de ton Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s108-v2-B",
+    "sourate": 108,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Accomplis la Ṣalāt pour ton Seigneur et sacrifie."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "108:2",
+        "ar": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+        "fr": "Accomplis la Ṣalāt pour ton Seigneur et sacrifie.",
+        "correct": true
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s108-v3-A",
+    "sourate": 108,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "108:3",
+        "ar": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+        "fr": "Celui qui te hait sera certes, sans postérité.",
+        "correct": true
+      },
+      {
+        "ref": "37:129",
+        "ar": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْـَٔاخِرِينَ",
+        "fr": "Et Nous perpétuâmes son renom dans la postérité:",
+        "correct": false
+      },
+      {
+        "ref": "37:119",
+        "ar": "وَتَرَكْنَا عَلَيْهِمَا فِى ٱلْـَٔاخِرِينَ",
+        "fr": "Et Nous perpétuâmes leur renom dans la postérité:",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s108-v3-B",
+    "sourate": 108,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Celui qui te hait sera certes, sans postérité."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "108:3",
+        "ar": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+        "fr": "Celui qui te hait sera certes, sans postérité.",
+        "correct": true
+      },
+      {
+        "ref": "37:78",
+        "ar": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْـَٔاخِرِينَ",
+        "fr": "et Nous avons perpétué son souvenir dans la postérité,",
+        "correct": false
+      },
+      {
+        "ref": "89:20",
+        "ar": "وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا",
+        "fr": "et aimez les richesses d’un amour sans bornes.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

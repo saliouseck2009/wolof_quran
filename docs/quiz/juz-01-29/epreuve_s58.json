@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "s58-v1-A",
+    "sourate": 58,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّتِى تُجَـٰدِلُكَ فِى زَوْجِهَا وَتَشْتَكِىٓ إِلَى ٱللَّهِ وَٱللَّهُ يَسْمَعُ تَحَاوُرَكُمَآ ۚ إِنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:1",
+        "ar": "قَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّتِى تُجَـٰدِلُكَ فِى زَوْجِهَا وَتَشْتَكِىٓ إِلَى ٱللَّهِ وَٱللَّهُ يَسْمَعُ تَحَاوُرَكُمَآ ۚ إِنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌ",
+        "fr": "Allah a bien entendu la parole de celle qui discutait avec toi à propos de son époux et se plaignait à Allah. Et Allah entendait votre conversation, car Allah est Audient et Clairvoyant.",
+        "correct": true
+      },
+      {
+        "ref": "2:75",
+        "ar": "۞ أَفَتَطْمَعُونَ أَن يُؤْمِنُوا۟ لَكُمْ وَقَدْ كَانَ فَرِيقٌ مِّنْهُمْ يَسْمَعُونَ كَلَـٰمَ ٱللَّهِ ثُمَّ يُحَرِّفُونَهُۥ مِنۢ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ",
+        "fr": "Eh bien, espérez-vous [Musulmans], que des pareils gens (les Juifs) vous partageront la foi? alors qu’un groupe d’entre eux, après avoir entendu et compris la parole d’Allah, la falsifièrent sciemment.",
+        "correct": false
+      },
+      {
+        "ref": "2:181",
+        "ar": "فَمَنۢ بَدَّلَهُۥ بَعْدَ مَا سَمِعَهُۥ فَإِنَّمَآ إِثْمُهُۥ عَلَى ٱلَّذِينَ يُبَدِّلُونَهُۥٓ ۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٌ",
+        "fr": "Quiconque l’altère après l’avoir entendu, alors le péché ne reposera que sur ceux qui l’ont altéré; certes, Allah est Audient et Omniscient.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v1-B",
+    "sourate": 58,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah a bien entendu la parole de celle qui discutait avec toi à propos de son époux et se plaignait à Allah. Et Allah entendait votre conversation, car Allah est Audient et Clairvoyant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:1",
+        "ar": "قَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّتِى تُجَـٰدِلُكَ فِى زَوْجِهَا وَتَشْتَكِىٓ إِلَى ٱللَّهِ وَٱللَّهُ يَسْمَعُ تَحَاوُرَكُمَآ ۚ إِنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌ",
+        "fr": "Allah a bien entendu la parole de celle qui discutait avec toi à propos de son époux et se plaignait à Allah. Et Allah entendait votre conversation, car Allah est Audient et Clairvoyant.",
+        "correct": true
+      },
+      {
+        "ref": "2:75",
+        "ar": "۞ أَفَتَطْمَعُونَ أَن يُؤْمِنُوا۟ لَكُمْ وَقَدْ كَانَ فَرِيقٌ مِّنْهُمْ يَسْمَعُونَ كَلَـٰمَ ٱللَّهِ ثُمَّ يُحَرِّفُونَهُۥ مِنۢ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ",
+        "fr": "Eh bien, espérez-vous [Musulmans], que des pareils gens (les Juifs) vous partageront la foi? alors qu’un groupe d’entre eux, après avoir entendu et compris la parole d’Allah, la falsifièrent sciemment.",
+        "correct": false
+      },
+      {
+        "ref": "24:51",
+        "ar": "إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا ۚ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+        "fr": "La seule parole des croyants, quand on les appelle vers Allah et Son Messager, pour que celui-ci juge parmi eux, est : \"Nous avons entendu et nous avons obéi.\" Et voilà ceux qui réussissent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v2-A",
+    "sourate": 58,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِينَ يُظَـٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَـٰتِهِمْ ۖ إِنْ أُمَّهَـٰتُهُمْ إِلَّا ٱلَّـٰٓـِٔى وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًا مِّنَ ٱلْقَوْلِ وَزُورًا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:2",
+        "ar": "ٱلَّذِينَ يُظَـٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَـٰتِهِمْ ۖ إِنْ أُمَّهَـٰتُهُمْ إِلَّا ٱلَّـٰٓـِٔى وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًا مِّنَ ٱلْقَوْلِ وَزُورًا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌ",
+        "fr": "Ceux d’entre vous qui répudient leurs femme, en déclarant qu’elles sont pour eux comme le dos de leur mères... alors qu’elles ne sont nullement leur mères, car ils n’ont pour mères que celles qui les ont enfantés. Ils prononcent certes une parole blâmable et mensongère. Allah cependant est Indulgent et Pardonneur.",
+        "correct": true
+      },
+      {
+        "ref": "3:155",
+        "ar": "إِنَّ ٱلَّذِينَ تَوَلَّوْا۟ مِنكُمْ يَوْمَ ٱلْتَقَى ٱلْجَمْعَانِ إِنَّمَا ٱسْتَزَلَّهُمُ ٱلشَّيْطَـٰنُ بِبَعْضِ مَا كَسَبُوا۟ ۖ وَلَقَدْ عَفَا ٱللَّهُ عَنْهُمْ ۗ إِنَّ ٱللَّهَ غَفُورٌ حَلِيمٌ",
+        "fr": "Ceux d’entre vous qui ont tourné le dos, le jour où les deux armées se rencontrèrent, c’est seulement le Diable qui les a fait broncher, à cause d’une partie de leurs (mauvaises) actions. Mais, certes, Allah leur a pardonné. Car vraiment Allah est Pardonneur et indulgent !",
+        "correct": false
+      },
+      {
+        "ref": "3:110",
+        "ar": "كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِٱلْمَعْرُوفِ وَتَنْهَوْنَ عَنِ ٱلْمُنكَرِ وَتُؤْمِنُونَ بِٱللَّهِ ۗ وَلَوْ ءَامَنَ أَهْلُ ٱلْكِتَـٰبِ لَكَانَ خَيْرًا لَّهُم ۚ مِّنْهُمُ ٱلْمُؤْمِنُونَ وَأَكْثَرُهُمُ ٱلْفَـٰسِقُونَ",
+        "fr": "Vous êtes la meilleure communauté qu’on ait fait surgir pour les hommes vous ordonnez le convenable, interdisez le blâmable et croyez à Allah. Si les gens du Livre croyaient, ce serait meilleur pour eux, il y en a qui ont la foi, mais la plupart d’entre eux sont des pervers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v2-B",
+    "sourate": 58,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux d’entre vous qui répudient leurs femme, en déclarant qu’elles sont pour eux comme le dos de leur mères... alors qu’elles ne sont nullement leur mères, car ils n’ont pour mères que celles qui les ont enfantés. Ils prononcent certes une parole blâmable et mensongère. Allah cependant est Indulgent et Pardonneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:2",
+        "ar": "ٱلَّذِينَ يُظَـٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَـٰتِهِمْ ۖ إِنْ أُمَّهَـٰتُهُمْ إِلَّا ٱلَّـٰٓـِٔى وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًا مِّنَ ٱلْقَوْلِ وَزُورًا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌ",
+        "fr": "Ceux d’entre vous qui répudient leurs femme, en déclarant qu’elles sont pour eux comme le dos de leur mères... alors qu’elles ne sont nullement leur mères, car ils n’ont pour mères que celles qui les ont enfantés. Ils prononcent certes une parole blâmable et mensongère. Allah cependant est Indulgent et Pardonneur.",
+        "correct": true
+      },
+      {
+        "ref": "3:155",
+        "ar": "إِنَّ ٱلَّذِينَ تَوَلَّوْا۟ مِنكُمْ يَوْمَ ٱلْتَقَى ٱلْجَمْعَانِ إِنَّمَا ٱسْتَزَلَّهُمُ ٱلشَّيْطَـٰنُ بِبَعْضِ مَا كَسَبُوا۟ ۖ وَلَقَدْ عَفَا ٱللَّهُ عَنْهُمْ ۗ إِنَّ ٱللَّهَ غَفُورٌ حَلِيمٌ",
+        "fr": "Ceux d’entre vous qui ont tourné le dos, le jour où les deux armées se rencontrèrent, c’est seulement le Diable qui les a fait broncher, à cause d’une partie de leurs (mauvaises) actions. Mais, certes, Allah leur a pardonné. Car vraiment Allah est Pardonneur et indulgent !",
+        "correct": false
+      },
+      {
+        "ref": "4:129",
+        "ar": "وَلَن تَسْتَطِيعُوٓا۟ أَن تَعْدِلُوا۟ بَيْنَ ٱلنِّسَآءِ وَلَوْ حَرَصْتُمْ ۖ فَلَا تَمِيلُوا۟ كُلَّ ٱلْمَيْلِ فَتَذَرُوهَا كَٱلْمُعَلَّقَةِ ۚ وَإِن تُصْلِحُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ غَفُورًا رَّحِيمًا",
+        "fr": "Vous ne pourrez jamais être équitable entre vos femmes, même si vous en êtes soucieux. Ne vous penchez pas tout à fait vers l’une d’elles, au point de laisser l’autre comme en suspens. Mais si vous vous réconciliez et vous êtes pieux... alors Allah est, certes, Pardonneur et Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v3-A",
+    "sourate": 58,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّذِينَ يُظَـٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:3",
+        "ar": "وَٱلَّذِينَ يُظَـٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux qui comparent leurs femmes au dos de leurs mères, puis reviennent sur ce qu’ils ont dit, doivent affranchir un esclave avant d’avoir aucun contact [conjugal] avec leur femme. C’est ce dont on vous exhorte. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "2:234",
+        "ar": "وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا ۖ فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ بِٱلْمَعْرُوفِ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux des vôtres que la mort frappe et qui laissent des épouses: celles-ci doivent observer une période d’attente de quatre mois et dix jours. Passé ce délai, on ne vous reprochera pas la façon dont elles disposeront d’elles-mêmes d’une manière convenable. Allah est Parfaitement Connaisseur de ce que vous faites .",
+        "correct": false
+      },
+      {
+        "ref": "24:28",
+        "ar": "فَإِن لَّمْ تَجِدُوا۟ فِيهَآ أَحَدًا فَلَا تَدْخُلُوهَا حَتَّىٰ يُؤْذَنَ لَكُمْ ۖ وَإِن قِيلَ لَكُمُ ٱرْجِعُوا۟ فَٱرْجِعُوا۟ ۖ هُوَ أَزْكَىٰ لَكُمْ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ",
+        "fr": "Si vous n’y trouvez personne, alors n’y entrez pas avant que permission vous soit donnée. Et si on vous dit : \"Retournez !\" Eh bien, Retournez. Cela est plus pur pour vous. Et Allah, de ce que vous faites est Omniscient.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v3-B",
+    "sourate": 58,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui comparent leurs femmes au dos de leurs mères, puis reviennent sur ce qu’ils ont dit, doivent affranchir un esclave avant d’avoir aucun contact [conjugal] avec leur femme. C’est ce dont on vous exhorte. Et Allah est Parfaitement Connaisseur de ce que vous faites."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:3",
+        "ar": "وَٱلَّذِينَ يُظَـٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux qui comparent leurs femmes au dos de leurs mères, puis reviennent sur ce qu’ils ont dit, doivent affranchir un esclave avant d’avoir aucun contact [conjugal] avec leur femme. C’est ce dont on vous exhorte. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "2:234",
+        "ar": "وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا ۖ فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِىٓ أَنفُسِهِنَّ بِٱلْمَعْرُوفِ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux des vôtres que la mort frappe et qui laissent des épouses: celles-ci doivent observer une période d’attente de quatre mois et dix jours. Passé ce délai, on ne vous reprochera pas la façon dont elles disposeront d’elles-mêmes d’une manière convenable. Allah est Parfaitement Connaisseur de ce que vous faites .",
+        "correct": false
+      },
+      {
+        "ref": "2:271",
+        "ar": "إِن تُبْدُوا۟ ٱلصَّدَقَـٰتِ فَنِعِمَّا هِىَ ۖ وَإِن تُخْفُوهَا وَتُؤْتُوهَا ٱلْفُقَرَآءَ فَهُوَ خَيْرٌ لَّكُمْ ۚ وَيُكَفِّرُ عَنكُم مِّن سَيِّـَٔاتِكُمْ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Si vous donnez ouvertement vos aumônes, c’est bien; c’est mieux encore, pour vous, si vous êtes discrets avec elles et vous les donniez aux indigents. Allah effacera une partie de vos méfaits. Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v5-A",
+    "sourate": 58,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥ كُبِتُوا۟ كَمَا كُبِتَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ وَقَدْ أَنزَلْنَآ ءَايَـٰتٍۭ بَيِّنَـٰتٍ ۚ وَلِلْكَـٰفِرِينَ عَذَابٌ مُّهِينٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:5",
+        "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥ كُبِتُوا۟ كَمَا كُبِتَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ وَقَدْ أَنزَلْنَآ ءَايَـٰتٍۭ بَيِّنَـٰتٍ ۚ وَلِلْكَـٰفِرِينَ عَذَابٌ مُّهِينٌ",
+        "fr": "Ceux qui s’opposent à Allah et à Son Messager seront culbutés comme furent culbutés leurs devanciers. Nous avons déjà fait descendre des preuves explicites, et les mécréants auront un châtiment avilissant,",
+        "correct": true
+      },
+      {
+        "ref": "4:37",
+        "ar": "ٱلَّذِينَ يَبْخَلُونَ وَيَأْمُرُونَ ٱلنَّاسَ بِٱلْبُخْلِ وَيَكْتُمُونَ مَآ ءَاتَىٰهُمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَأَعْتَدْنَا لِلْكَـٰفِرِينَ عَذَابًا مُّهِينًا",
+        "fr": "Ceux qui sont avares et ordonnent l’avarice aux autres, et cachent ce qu’Allah leur a donné de par Sa grâce. Nous avons préparé un châtiment avilissant pour les mécréants.",
+        "correct": false
+      },
+      {
+        "ref": "2:159",
+        "ar": "إِنَّ ٱلَّذِينَ يَكْتُمُونَ مَآ أَنزَلْنَا مِنَ ٱلْبَيِّنَـٰتِ وَٱلْهُدَىٰ مِنۢ بَعْدِ مَا بَيَّنَّـٰهُ لِلنَّاسِ فِى ٱلْكِتَـٰبِ ۙ أُو۟لَـٰٓئِكَ يَلْعَنُهُمُ ٱللَّهُ وَيَلْعَنُهُمُ ٱللَّـٰعِنُونَ",
+        "fr": "Certes ceux qui cachent ce que Nous avons fait descendre en fait de preuves et de guide après l’exposé que Nous en avons fait aux gens, dans le Livre, voilà ceux qu’Allah maudit et que les maudisseurs maudissent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v5-B",
+    "sourate": 58,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui s’opposent à Allah et à Son Messager seront culbutés comme furent culbutés leurs devanciers. Nous avons déjà fait descendre des preuves explicites, et les mécréants auront un châtiment avilissant,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:5",
+        "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥ كُبِتُوا۟ كَمَا كُبِتَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ وَقَدْ أَنزَلْنَآ ءَايَـٰتٍۭ بَيِّنَـٰتٍ ۚ وَلِلْكَـٰفِرِينَ عَذَابٌ مُّهِينٌ",
+        "fr": "Ceux qui s’opposent à Allah et à Son Messager seront culbutés comme furent culbutés leurs devanciers. Nous avons déjà fait descendre des preuves explicites, et les mécréants auront un châtiment avilissant,",
+        "correct": true
+      },
+      {
+        "ref": "4:37",
+        "ar": "ٱلَّذِينَ يَبْخَلُونَ وَيَأْمُرُونَ ٱلنَّاسَ بِٱلْبُخْلِ وَيَكْتُمُونَ مَآ ءَاتَىٰهُمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَأَعْتَدْنَا لِلْكَـٰفِرِينَ عَذَابًا مُّهِينًا",
+        "fr": "Ceux qui sont avares et ordonnent l’avarice aux autres, et cachent ce qu’Allah leur a donné de par Sa grâce. Nous avons préparé un châtiment avilissant pour les mécréants.",
+        "correct": false
+      },
+      {
+        "ref": "3:4",
+        "ar": "مِن قَبْلُ هُدًى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ ۗ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِ ٱللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ ۗ وَٱللَّهُ عَزِيزٌ ذُو ٱنتِقَامٍ",
+        "fr": "auparavant, en tant que guide pour les gens. Et Il a fait descendre le Discernement. Ceux qui ne croient pas aux signes d’Allah auront, certes, un dur châtiment! Et, Allah est Puissant, Détenteur du pouvoir de punir.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v6-A",
+    "sourate": 58,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ ۚ أَحْصَىٰهُ ٱللَّهُ وَنَسُوهُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:6",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ ۚ أَحْصَىٰهُ ٱللَّهُ وَنَسُوهُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "le jour où Allah les ressuscitera tous, puis les informera de ce qu’ils ont fait. Allah l’a dénombré et ils l’auront oublié. Allah est témoin de toute chose.",
+        "correct": true
+      },
+      {
+        "ref": "3:4",
+        "ar": "مِن قَبْلُ هُدًى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ ۗ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِ ٱللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ ۗ وَٱللَّهُ عَزِيزٌ ذُو ٱنتِقَامٍ",
+        "fr": "auparavant, en tant que guide pour les gens. Et Il a fait descendre le Discernement. Ceux qui ne croient pas aux signes d’Allah auront, certes, un dur châtiment! Et, Allah est Puissant, Détenteur du pouvoir de punir.",
+        "correct": false
+      },
+      {
+        "ref": "39:35",
+        "ar": "لِيُكَفِّرَ ٱللَّهُ عَنْهُمْ أَسْوَأَ ٱلَّذِى عَمِلُوا۟ وَيَجْزِيَهُمْ أَجْرَهُم بِأَحْسَنِ ٱلَّذِى كَانُوا۟ يَعْمَلُونَ",
+        "fr": "afin qu’Allah leur efface les pires de leurs actions et les récompense selon ce qu’ils auront fait de meilleur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v6-B",
+    "sourate": 58,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "le jour où Allah les ressuscitera tous, puis les informera de ce qu’ils ont fait. Allah l’a dénombré et ils l’auront oublié. Allah est témoin de toute chose."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:6",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ ۚ أَحْصَىٰهُ ٱللَّهُ وَنَسُوهُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "le jour où Allah les ressuscitera tous, puis les informera de ce qu’ils ont fait. Allah l’a dénombré et ils l’auront oublié. Allah est témoin de toute chose.",
+        "correct": true
+      },
+      {
+        "ref": "58:18",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيَحْلِفُونَ لَهُۥ كَمَا يَحْلِفُونَ لَكُمْ ۖ وَيَحْسَبُونَ أَنَّهُمْ عَلَىٰ شَىْءٍ ۚ أَلَآ إِنَّهُمْ هُمُ ٱلْكَـٰذِبُونَ",
+        "fr": "Le jour où Allah les ressuscitera tous, ils Lui jureront alors comme ils vous jurent à vous-mêmes, pensant s’appuyer sur quelque chose de solide. Mais ce sont eux les menteurs.",
+        "correct": false
+      },
+      {
+        "ref": "22:56",
+        "ar": "ٱلْمُلْكُ يَوْمَئِذٍ لِّلَّهِ يَحْكُمُ بَيْنَهُمْ ۚ فَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فِى جَنَّـٰتِ ٱلنَّعِيمِ",
+        "fr": "La souveraineté ce jour-là appartiendra à Allah qui jugera parmi eux. Alors, ceux qui auront cru et fait de bonnes œuvres seront dans les Jardins de délice,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v9-A",
+    "sourate": 58,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَنَـٰجَيْتُمْ فَلَا تَتَنَـٰجَوْا۟ بِٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَمَعْصِيَتِ ٱلرَّسُولِ وَتَنَـٰجَوْا۟ بِٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِىٓ إِلَيْهِ تُحْشَرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَنَـٰجَيْتُمْ فَلَا تَتَنَـٰجَوْا۟ بِٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَمَعْصِيَتِ ٱلرَّسُولِ وَتَنَـٰجَوْا۟ بِٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِىٓ إِلَيْهِ تُحْشَرُونَ",
+        "fr": "Ô vous qui avez cru ! Quand vous tenez des conversations secrètes, ne vous concertez pas pour pécher, transgresser et désobéir au Messager, mais concertez-vous dans la bonté et la piété. Et craignez Allah vers qui vous serez rassemblés.",
+        "correct": true
+      },
+      {
+        "ref": "8:24",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَجِيبُوا۟ لِلَّهِ وَلِلرَّسُولِ إِذَا دَعَاكُمْ لِمَا يُحْيِيكُمْ ۖ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ يَحُولُ بَيْنَ ٱلْمَرْءِ وَقَلْبِهِۦ وَأَنَّهُۥٓ إِلَيْهِ تُحْشَرُونَ",
+        "fr": "Ô vous qui croyez! Répondez à Allah et au Messager lorsqu’il vous appelle à ce qui vous donne la (vraie) vie, et sachez qu’Allah s’interpose entre l’homme et son cœur, et que c’est vers Lui que vous serez rassemblés.",
+        "correct": false
+      },
+      {
+        "ref": "57:28",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِۦ وَيَجْعَل لَّكُمْ نُورًا تَمْشُونَ بِهِۦ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô Vous qui avez cru ! Craignez d’Allah et croyez en Son Messager pour qu’Il vous accorde deux parts de Sa miséricorde, et qu’Il vous assigne une lumière à l’aide de laquelle vous marcherez, et qu’Il vous pardonne, car Allah est Pardonneur et Très Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v9-B",
+    "sourate": 58,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru ! Quand vous tenez des conversations secrètes, ne vous concertez pas pour pécher, transgresser et désobéir au Messager, mais concertez-vous dans la bonté et la piété. Et craignez Allah vers qui vous serez rassemblés."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَنَـٰجَيْتُمْ فَلَا تَتَنَـٰجَوْا۟ بِٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَمَعْصِيَتِ ٱلرَّسُولِ وَتَنَـٰجَوْا۟ بِٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِىٓ إِلَيْهِ تُحْشَرُونَ",
+        "fr": "Ô vous qui avez cru ! Quand vous tenez des conversations secrètes, ne vous concertez pas pour pécher, transgresser et désobéir au Messager, mais concertez-vous dans la bonté et la piété. Et craignez Allah vers qui vous serez rassemblés.",
+        "correct": true
+      },
+      {
+        "ref": "8:24",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَجِيبُوا۟ لِلَّهِ وَلِلرَّسُولِ إِذَا دَعَاكُمْ لِمَا يُحْيِيكُمْ ۖ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ يَحُولُ بَيْنَ ٱلْمَرْءِ وَقَلْبِهِۦ وَأَنَّهُۥٓ إِلَيْهِ تُحْشَرُونَ",
+        "fr": "Ô vous qui croyez! Répondez à Allah et au Messager lorsqu’il vous appelle à ce qui vous donne la (vraie) vie, et sachez qu’Allah s’interpose entre l’homme et son cœur, et que c’est vers Lui que vous serez rassemblés.",
+        "correct": false
+      },
+      {
+        "ref": "58:12",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نَـٰجَيْتُمُ ٱلرَّسُولَ فَقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَةً ۚ ذَٰلِكَ خَيْرٌ لَّكُمْ وَأَطْهَرُ ۚ فَإِن لَّمْ تَجِدُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô vous qui avez cru ! Quand vous avez un entretien confidentiel avec le Messager, faites précéder d’une aumône votre entretien: cela est meilleur pour vous et plus pur. Mais si vous n’en trouvez pas les moyens alors Allah est Pardonneur et très Miséricordieux !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v10-A",
+    "sourate": 58,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَـٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا۟ وَلَيْسَ بِضَآرِّهِمْ شَيْـًٔا إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:10",
+        "ar": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَـٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا۟ وَلَيْسَ بِضَآرِّهِمْ شَيْـًٔا إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "La conversation secrète n’est que [l’œuvre] du Diable pour attrister ceux qui ont cru. Mais il ne peut leur nuire en rien sans la permission d’Allah. Et c’est en Allah que les croyants doivent placer leur confiance.",
+        "correct": true
+      },
+      {
+        "ref": "3:122",
+        "ar": "إِذْ هَمَّت طَّآئِفَتَانِ مِنكُمْ أَن تَفْشَلَا وَٱللَّهُ وَلِيُّهُمَا ۗ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "Quand deux de vos groupes songèrent à fléchir, alors qu’Allah était leur allié à tous deux! Et, c’est en Allah que les croyants doivent placer leur confiance.",
+        "correct": false
+      },
+      {
+        "ref": "9:51",
+        "ar": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوْلَىٰنَا ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "Dis : \"Rien ne nous atteindra, en dehors de ce qu’Allah a prescrit pour nous. Il est notre Maître. Et c’est en Allah que les croyants doivent mettre leur confiance.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v10-B",
+    "sourate": 58,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "La conversation secrète n’est que [l’œuvre] du Diable pour attrister ceux qui ont cru. Mais il ne peut leur nuire en rien sans la permission d’Allah. Et c’est en Allah que les croyants doivent placer leur confiance."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:10",
+        "ar": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَـٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا۟ وَلَيْسَ بِضَآرِّهِمْ شَيْـًٔا إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "La conversation secrète n’est que [l’œuvre] du Diable pour attrister ceux qui ont cru. Mais il ne peut leur nuire en rien sans la permission d’Allah. Et c’est en Allah que les croyants doivent placer leur confiance.",
+        "correct": true
+      },
+      {
+        "ref": "3:122",
+        "ar": "إِذْ هَمَّت طَّآئِفَتَانِ مِنكُمْ أَن تَفْشَلَا وَٱللَّهُ وَلِيُّهُمَا ۗ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "Quand deux de vos groupes songèrent à fléchir, alors qu’Allah était leur allié à tous deux! Et, c’est en Allah que les croyants doivent placer leur confiance.",
+        "correct": false
+      },
+      {
+        "ref": "9:51",
+        "ar": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوْلَىٰنَا ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+        "fr": "Dis : \"Rien ne nous atteindra, en dehors de ce qu’Allah a prescrit pour nous. Il est notre Maître. Et c’est en Allah que les croyants doivent mettre leur confiance.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v11-A",
+    "sourate": 58,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قِيلَ لَكُمْ تَفَسَّحُوا۟ فِى ٱلْمَجَـٰلِسِ فَٱفْسَحُوا۟ يَفْسَحِ ٱللَّهُ لَكُمْ ۖ وَإِذَا قِيلَ ٱنشُزُوا۟ فَٱنشُزُوا۟ يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَـٰتٍ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:11",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قِيلَ لَكُمْ تَفَسَّحُوا۟ فِى ٱلْمَجَـٰلِسِ فَٱفْسَحُوا۟ يَفْسَحِ ٱللَّهُ لَكُمْ ۖ وَإِذَا قِيلَ ٱنشُزُوا۟ فَٱنشُزُوا۟ يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَـٰتٍ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ô vous qui avez cru! Quand on vous dit : \"Faites place [aux autres] dans les assemblées\", alors faites place. Allah vous ménagera une place (au Paradis) Et quand on vous dit de vous lever, levez-vous. Allah élèvera en degrés ceux d’entre vous qui auront cru et ceux qui auront reçu le savoir. Allah est parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "58:3",
+        "ar": "وَٱلَّذِينَ يُظَـٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux qui comparent leurs femmes au dos de leurs mères, puis reviennent sur ce qu’ils ont dit, doivent affranchir un esclave avant d’avoir aucun contact [conjugal] avec leur femme. C’est ce dont on vous exhorte. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      },
+      {
+        "ref": "2:126",
+        "ar": "وَإِذْ قَالَ إِبْرَٰهِـۧمُ رَبِّ ٱجْعَلْ هَـٰذَا بَلَدًا ءَامِنًا وَٱرْزُقْ أَهْلَهُۥ مِنَ ٱلثَّمَرَٰتِ مَنْ ءَامَنَ مِنْهُم بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ ۖ قَالَ وَمَن كَفَرَ فَأُمَتِّعُهُۥ قَلِيلًا ثُمَّ أَضْطَرُّهُۥٓ إِلَىٰ عَذَابِ ٱلنَّارِ ۖ وَبِئْسَ ٱلْمَصِيرُ",
+        "fr": "Et quand Abraham supplia: \"Ô mon Seigneur! Fais de cette cité un lieu de sécurité, et fais attribution des fruits à ceux qui parmi ses habitants auront cru en Allah et au Jour Dernier\", le Seigneur dit: \"Et quiconque n’y aura pas cru, alors Je lui concéderai une courte jouissance [ici-bas], puis Je le contraindrai au châtiment du Feu [dans l’au-delà]. Et quelle mauvaise destination!\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v11-B",
+    "sourate": 58,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru! Quand on vous dit : \"Faites place [aux autres] dans les assemblées\", alors faites place. Allah vous ménagera une place (au Paradis) Et quand on vous dit de vous lever, levez-vous. Allah élèvera en degrés ceux d’entre vous qui auront cru et ceux qui auront reçu le savoir. Allah est parfaitement Connaisseur de ce que vous faites."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:11",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قِيلَ لَكُمْ تَفَسَّحُوا۟ فِى ٱلْمَجَـٰلِسِ فَٱفْسَحُوا۟ يَفْسَحِ ٱللَّهُ لَكُمْ ۖ وَإِذَا قِيلَ ٱنشُزُوا۟ فَٱنشُزُوا۟ يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَـٰتٍ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ô vous qui avez cru! Quand on vous dit : \"Faites place [aux autres] dans les assemblées\", alors faites place. Allah vous ménagera une place (au Paradis) Et quand on vous dit de vous lever, levez-vous. Allah élèvera en degrés ceux d’entre vous qui auront cru et ceux qui auront reçu le savoir. Allah est parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "58:3",
+        "ar": "وَٱلَّذِينَ يُظَـٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Ceux qui comparent leurs femmes au dos de leurs mères, puis reviennent sur ce qu’ils ont dit, doivent affranchir un esclave avant d’avoir aucun contact [conjugal] avec leur femme. C’est ce dont on vous exhorte. Et Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      },
+      {
+        "ref": "3:55",
+        "ar": "إِذْ قَالَ ٱللَّهُ يَـٰعِيسَىٰٓ إِنِّى مُتَوَفِّيكَ وَرَافِعُكَ إِلَىَّ وَمُطَهِّرُكَ مِنَ ٱلَّذِينَ كَفَرُوا۟ وَجَاعِلُ ٱلَّذِينَ ٱتَّبَعُوكَ فَوْقَ ٱلَّذِينَ كَفَرُوٓا۟ إِلَىٰ يَوْمِ ٱلْقِيَـٰمَةِ ۖ ثُمَّ إِلَىَّ مَرْجِعُكُمْ فَأَحْكُمُ بَيْنَكُمْ فِيمَا كُنتُمْ فِيهِ تَخْتَلِفُونَ",
+        "fr": "(Rappelle-toi) quand Allah dit : “Ô Jésus ! Certes, Je vais mettre fin à ta vie terrestre, t’élever vers Moi, te débarrasser de ceux qui n’ont pas cru et mettre jusqu’au Jour de la Résurrection, ceux qui te suivent au-dessus de ceux qui ne croient pas. Puis, c’est vers Moi que sera votre retour, et Je jugerai, entre vous, ce sur quoi vous divergiez.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v12-A",
+    "sourate": 58,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نَـٰجَيْتُمُ ٱلرَّسُولَ فَقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَةً ۚ ذَٰلِكَ خَيْرٌ لَّكُمْ وَأَطْهَرُ ۚ فَإِن لَّمْ تَجِدُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:12",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نَـٰجَيْتُمُ ٱلرَّسُولَ فَقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَةً ۚ ذَٰلِكَ خَيْرٌ لَّكُمْ وَأَطْهَرُ ۚ فَإِن لَّمْ تَجِدُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô vous qui avez cru ! Quand vous avez un entretien confidentiel avec le Messager, faites précéder d’une aumône votre entretien: cela est meilleur pour vous et plus pur. Mais si vous n’en trouvez pas les moyens alors Allah est Pardonneur et très Miséricordieux !",
+        "correct": true
+      },
+      {
+        "ref": "57:28",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِۦ وَيَجْعَل لَّكُمْ نُورًا تَمْشُونَ بِهِۦ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô Vous qui avez cru ! Craignez d’Allah et croyez en Son Messager pour qu’Il vous accorde deux parts de Sa miséricorde, et qu’Il vous assigne une lumière à l’aide de laquelle vous marcherez, et qu’Il vous pardonne, car Allah est Pardonneur et Très Miséricordieux.",
+        "correct": false
+      },
+      {
+        "ref": "64:14",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنْ أَزْوَٰجِكُمْ وَأَوْلَـٰدِكُمْ عَدُوًّا لَّكُمْ فَٱحْذَرُوهُمْ ۚ وَإِن تَعْفُوا۟ وَتَصْفَحُوا۟ وَتَغْفِرُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô vous qui avez cru, vous avez de vos épouses et de vos enfants un ennemi [une tentation]. Prenez-y garde donc. Mais si vous [les] excusez passez sur [leurs] fautes et [leur] pardonnez, sachez qu’Allah est Pardonneur, Très Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v12-B",
+    "sourate": 58,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru ! Quand vous avez un entretien confidentiel avec le Messager, faites précéder d’une aumône votre entretien: cela est meilleur pour vous et plus pur. Mais si vous n’en trouvez pas les moyens alors Allah est Pardonneur et très Miséricordieux !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:12",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نَـٰجَيْتُمُ ٱلرَّسُولَ فَقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَةً ۚ ذَٰلِكَ خَيْرٌ لَّكُمْ وَأَطْهَرُ ۚ فَإِن لَّمْ تَجِدُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô vous qui avez cru ! Quand vous avez un entretien confidentiel avec le Messager, faites précéder d’une aumône votre entretien: cela est meilleur pour vous et plus pur. Mais si vous n’en trouvez pas les moyens alors Allah est Pardonneur et très Miséricordieux !",
+        "correct": true
+      },
+      {
+        "ref": "57:28",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِۦ وَيَجْعَل لَّكُمْ نُورًا تَمْشُونَ بِهِۦ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ غَفُورٌ رَّحِيمٌ",
+        "fr": "Ô Vous qui avez cru ! Craignez d’Allah et croyez en Son Messager pour qu’Il vous accorde deux parts de Sa miséricorde, et qu’Il vous assigne une lumière à l’aide de laquelle vous marcherez, et qu’Il vous pardonne, car Allah est Pardonneur et Très Miséricordieux.",
+        "correct": false
+      },
+      {
+        "ref": "39:53",
+        "ar": "۞ قُلْ يَـٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ",
+        "fr": "Dis : \"Ô Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d’Allah. Car Allah pardonne tous les péchés. Oui, c’est Lui le Pardonneur, le Très Miséricordieux.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v13-A",
+    "sourate": 58,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "ءَأَشْفَقْتُمْ أَن تُقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَـٰتٍ ۚ فَإِذْ لَمْ تَفْعَلُوا۟ وَتَابَ ٱللَّهُ عَلَيْكُمْ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:13",
+        "ar": "ءَأَشْفَقْتُمْ أَن تُقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَـٰتٍ ۚ فَإِذْ لَمْ تَفْعَلُوا۟ وَتَابَ ٱللَّهُ عَلَيْكُمْ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Appréhendez-vous de faire précéder d’aumônes votre entretien? Mais, si vous ne l’avez pas fait et qu’Allah a accueilli votre repentir, alors accomplissez la Ṣalāt, acquittez l'aumône (Az-Zakât), et obéissez à Allah et à Son Messager. Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "33:33",
+        "ar": "وَقَرْنَ فِى بُيُوتِكُنَّ وَلَا تَبَرَّجْنَ تَبَرُّجَ ٱلْجَـٰهِلِيَّةِ ٱلْأُولَىٰ ۖ وَأَقِمْنَ ٱلصَّلَوٰةَ وَءَاتِينَ ٱلزَّكَوٰةَ وَأَطِعْنَ ٱللَّهَ وَرَسُولَهُۥٓ ۚ إِنَّمَا يُرِيدُ ٱللَّهُ لِيُذْهِبَ عَنكُمُ ٱلرِّجْسَ أَهْلَ ٱلْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا",
+        "fr": "Restez dans vos foyers; et ne vous exhibez pas à la manière des femmes avant l’Islam (Jâhiliyah). Accomplissez le Ṣalāt, acquittez l'aumône(Az-Zakât) et obéissez à Allah et à Son Messager. Allah ne veut que vous débarrasser de toute souillure, ô gens de la maison [du Prophète], et vous purifier pleinement.",
+        "correct": false
+      },
+      {
+        "ref": "2:110",
+        "ar": "وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ ۚ وَمَا تُقَدِّمُوا۟ لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ ٱللَّهِ ۗ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ",
+        "fr": "Et accomplissez la prière (Aṣ-Ṣalāt) et acquittez l’aumône (Az-Zakāt). Et tout ce que vous avancez de bien pour vous-mêmes, vous le retrouverez auprès d’Allah, car Allah voit parfaitement ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v13-B",
+    "sourate": 58,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Appréhendez-vous de faire précéder d’aumônes votre entretien? Mais, si vous ne l’avez pas fait et qu’Allah a accueilli votre repentir, alors accomplissez la Ṣalāt, acquittez l'aumône (Az-Zakât), et obéissez à Allah et à Son Messager. Allah est Parfaitement Connaisseur de ce que vous faites."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:13",
+        "ar": "ءَأَشْفَقْتُمْ أَن تُقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَـٰتٍ ۚ فَإِذْ لَمْ تَفْعَلُوا۟ وَتَابَ ٱللَّهُ عَلَيْكُمْ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Appréhendez-vous de faire précéder d’aumônes votre entretien? Mais, si vous ne l’avez pas fait et qu’Allah a accueilli votre repentir, alors accomplissez la Ṣalāt, acquittez l'aumône (Az-Zakât), et obéissez à Allah et à Son Messager. Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "33:33",
+        "ar": "وَقَرْنَ فِى بُيُوتِكُنَّ وَلَا تَبَرَّجْنَ تَبَرُّجَ ٱلْجَـٰهِلِيَّةِ ٱلْأُولَىٰ ۖ وَأَقِمْنَ ٱلصَّلَوٰةَ وَءَاتِينَ ٱلزَّكَوٰةَ وَأَطِعْنَ ٱللَّهَ وَرَسُولَهُۥٓ ۚ إِنَّمَا يُرِيدُ ٱللَّهُ لِيُذْهِبَ عَنكُمُ ٱلرِّجْسَ أَهْلَ ٱلْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا",
+        "fr": "Restez dans vos foyers; et ne vous exhibez pas à la manière des femmes avant l’Islam (Jâhiliyah). Accomplissez le Ṣalāt, acquittez l'aumône(Az-Zakât) et obéissez à Allah et à Son Messager. Allah ne veut que vous débarrasser de toute souillure, ô gens de la maison [du Prophète], et vous purifier pleinement.",
+        "correct": false
+      },
+      {
+        "ref": "2:271",
+        "ar": "إِن تُبْدُوا۟ ٱلصَّدَقَـٰتِ فَنِعِمَّا هِىَ ۖ وَإِن تُخْفُوهَا وَتُؤْتُوهَا ٱلْفُقَرَآءَ فَهُوَ خَيْرٌ لَّكُمْ ۚ وَيُكَفِّرُ عَنكُم مِّن سَيِّـَٔاتِكُمْ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+        "fr": "Si vous donnez ouvertement vos aumônes, c’est bien; c’est mieux encore, pour vous, si vous êtes discrets avec elles et vous les donniez aux indigents. Allah effacera une partie de vos méfaits. Allah est Parfaitement Connaisseur de ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v14-A",
+    "sourate": 58,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "۞ أَلَمْ تَرَ إِلَى ٱلَّذِينَ تَوَلَّوْا۟ قَوْمًا غَضِبَ ٱللَّهُ عَلَيْهِم مَّا هُم مِّنكُمْ وَلَا مِنْهُمْ وَيَحْلِفُونَ عَلَى ٱلْكَذِبِ وَهُمْ يَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:14",
+        "ar": "۞ أَلَمْ تَرَ إِلَى ٱلَّذِينَ تَوَلَّوْا۟ قَوْمًا غَضِبَ ٱللَّهُ عَلَيْهِم مَّا هُم مِّنكُمْ وَلَا مِنْهُمْ وَيَحْلِفُونَ عَلَى ٱلْكَذِبِ وَهُمْ يَعْلَمُونَ",
+        "fr": "N’as-tu pas vu ceux qui ont pris pour alliées des gens contre qui Allah S’est courroucé ? Ils ne sont ni des vôtres, ni des leurs; et ils jurent mensongèrement, alors qu’ils savent .",
+        "correct": true
+      },
+      {
+        "ref": "60:13",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَوَلَّوْا۟ قَوْمًا غَضِبَ ٱللَّهُ عَلَيْهِمْ قَدْ يَئِسُوا۟ مِنَ ٱلْـَٔاخِرَةِ كَمَا يَئِسَ ٱلْكُفَّارُ مِنْ أَصْحَـٰبِ ٱلْقُبُورِ",
+        "fr": "Ô vous qui avez cru ! Ne prenez pas pour alliés des gens contre lesquels Allah est courroucé et qui désespèrent de l’au-delà, tout comme les mécréants désespèrent des gens des tombeaux.",
+        "correct": false
+      },
+      {
+        "ref": "16:38",
+        "ar": "وَأَقْسَمُوا۟ بِٱللَّهِ جَهْدَ أَيْمَـٰنِهِمْ ۙ لَا يَبْعَثُ ٱللَّهُ مَن يَمُوتُ ۚ بَلَىٰ وَعْدًا عَلَيْهِ حَقًّا وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ",
+        "fr": "Et ils jurent par Allah en prononçant leurs serments les plus solennels : \"Allah ne ressuscitera pas celui qui meurt.\" Bien au contraire! C’est une promesse véritable [de Sa part], mais la plupart des gens ne le savent pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v14-B",
+    "sourate": 58,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "N’as-tu pas vu ceux qui ont pris pour alliées des gens contre qui Allah S’est courroucé ? Ils ne sont ni des vôtres, ni des leurs; et ils jurent mensongèrement, alors qu’ils savent ."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:14",
+        "ar": "۞ أَلَمْ تَرَ إِلَى ٱلَّذِينَ تَوَلَّوْا۟ قَوْمًا غَضِبَ ٱللَّهُ عَلَيْهِم مَّا هُم مِّنكُمْ وَلَا مِنْهُمْ وَيَحْلِفُونَ عَلَى ٱلْكَذِبِ وَهُمْ يَعْلَمُونَ",
+        "fr": "N’as-tu pas vu ceux qui ont pris pour alliées des gens contre qui Allah S’est courroucé ? Ils ne sont ni des vôtres, ni des leurs; et ils jurent mensongèrement, alors qu’ils savent .",
+        "correct": true
+      },
+      {
+        "ref": "60:13",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَوَلَّوْا۟ قَوْمًا غَضِبَ ٱللَّهُ عَلَيْهِمْ قَدْ يَئِسُوا۟ مِنَ ٱلْـَٔاخِرَةِ كَمَا يَئِسَ ٱلْكُفَّارُ مِنْ أَصْحَـٰبِ ٱلْقُبُورِ",
+        "fr": "Ô vous qui avez cru ! Ne prenez pas pour alliés des gens contre lesquels Allah est courroucé et qui désespèrent de l’au-delà, tout comme les mécréants désespèrent des gens des tombeaux.",
+        "correct": false
+      },
+      {
+        "ref": "4:142",
+        "ar": "إِنَّ ٱلْمُنَـٰفِقِينَ يُخَـٰدِعُونَ ٱللَّهَ وَهُوَ خَـٰدِعُهُمْ وَإِذَا قَامُوٓا۟ إِلَى ٱلصَّلَوٰةِ قَامُوا۟ كُسَالَىٰ يُرَآءُونَ ٱلنَّاسَ وَلَا يَذْكُرُونَ ٱللَّهَ إِلَّا قَلِيلًا",
+        "fr": "Les hypocrites cherchent à tromper Allah, mais Allah retourne leur tromperie (contre eux-mêmes). Et lorsqu’ils se lèvent pour la prière (As-Salât), ils se lèvent avec paresse et par ostentation envers les gens. A peine invoquent-ils Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v15-A",
+    "sourate": 58,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:15",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Allah leur a préparé un dur châtiment. Ce qu’ils faisaient alors était très mauvais.",
+        "correct": true
+      },
+      {
+        "ref": "9:9",
+        "ar": "ٱشْتَرَوْا۟ بِـَٔايَـٰتِ ٱللَّهِ ثَمَنًا قَلِيلًا فَصَدُّوا۟ عَن سَبِيلِهِۦٓ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils troquent à vil prix les versets d’Allah (le Coran) et obstruent Son chemin. Ce qu’ils font est très mauvais !",
+        "correct": false
+      },
+      {
+        "ref": "5:79",
+        "ar": "كَانُوا۟ لَا يَتَنَاهَوْنَ عَن مُّنكَرٍ فَعَلُوهُ ۚ لَبِئْسَ مَا كَانُوا۟ يَفْعَلُونَ",
+        "fr": "Ils ne s’interdisaient pas les uns aux autres ce qu’ils faisaient de blâmable. Comme est mauvais, certes, ce qu’ils faisaient!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v15-B",
+    "sourate": 58,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah leur a préparé un dur châtiment. Ce qu’ils faisaient alors était très mauvais."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:15",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ عَذَابًا شَدِيدًا ۖ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Allah leur a préparé un dur châtiment. Ce qu’ils faisaient alors était très mauvais.",
+        "correct": true
+      },
+      {
+        "ref": "33:8",
+        "ar": "لِّيَسْـَٔلَ ٱلصَّـٰدِقِينَ عَن صِدْقِهِمْ ۚ وَأَعَدَّ لِلْكَـٰفِرِينَ عَذَابًا أَلِيمًا",
+        "fr": "afin [qu’Allah] interroge les véridiques sur leur sincérité. Et Il a préparé aux infidèles un châtiment douloureux.",
+        "correct": false
+      },
+      {
+        "ref": "38:61",
+        "ar": "قَالُوا۟ رَبَّنَا مَن قَدَّمَ لَنَا هَـٰذَا فَزِدْهُ عَذَابًا ضِعْفًا فِى ٱلنَّارِ",
+        "fr": "Ils dirent : \"Seigneur, celui qui nous a préparé cela, ajoute-lui un double châtiment dans le Feu.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v16-A",
+    "sourate": 58,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:16",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "Prenant leurs serments comme boucliers, ils obstruent le chemin d’Allah. Ils auront donc un châtiment avilissant.",
+        "correct": true
+      },
+      {
+        "ref": "63:2",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils prennent leurs serments pour bouclier et obstruent le chemin d’Allah. Quelles mauvaises choses que ce qu’ils faisaient !",
+        "correct": false
+      },
+      {
+        "ref": "45:9",
+        "ar": "وَإِذَا عَلِمَ مِنْ ءَايَـٰتِنَا شَيْـًٔا ٱتَّخَذَهَا هُزُوًا ۚ أُو۟لَـٰٓئِكَ لَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "S’il a connaissance de quelques-uns de Nos versets, il les tourne en dérision. Ceux-là auront un châtiment avilissant :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v16-B",
+    "sourate": 58,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "Prenant leurs serments comme boucliers, ils obstruent le chemin d’Allah. Ils auront donc un châtiment avilissant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:16",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "Prenant leurs serments comme boucliers, ils obstruent le chemin d’Allah. Ils auront donc un châtiment avilissant.",
+        "correct": true
+      },
+      {
+        "ref": "63:2",
+        "ar": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ils prennent leurs serments pour bouclier et obstruent le chemin d’Allah. Quelles mauvaises choses que ce qu’ils faisaient !",
+        "correct": false
+      },
+      {
+        "ref": "45:9",
+        "ar": "وَإِذَا عَلِمَ مِنْ ءَايَـٰتِنَا شَيْـًٔا ٱتَّخَذَهَا هُزُوًا ۚ أُو۟لَـٰٓئِكَ لَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "S’il a connaissance de quelques-uns de Nos versets, il les tourne en dérision. Ceux-là auront un châtiment avilissant :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v17-A",
+    "sourate": 58,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "لَّن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًٔا ۚ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:17",
+        "ar": "لَّن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًٔا ۚ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ",
+        "fr": "Ni leurs bien, ni leurs enfants ne leur seront d’aucune utilité contre la [punition] d’Allah. Ce sont les gens du Feu où ils demeureront éternellement.",
+        "correct": true
+      },
+      {
+        "ref": "3:116",
+        "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ لَن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًٔا ۖ وَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۚ هُمْ فِيهَا خَـٰلِدُونَ",
+        "fr": "Quant à ceux qui ne croient pas, ni leurs biens, ni leurs enfants ne pourront jamais leur servir contre la punition d’Allah. Et ce sont les gens du Feu: ils y demeureront éternellement.",
+        "correct": false
+      },
+      {
+        "ref": "2:81",
+        "ar": "بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَـٰطَتْ بِهِۦ خَطِيٓـَٔتُهُۥ فَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ",
+        "fr": "Bien au contraire! Ceux qui font le mal et qui se font cerner par leurs péchés, ceux-là sont les gens du Feu où ils demeureront éternellement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v17-B",
+    "sourate": 58,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "Ni leurs bien, ni leurs enfants ne leur seront d’aucune utilité contre la [punition] d’Allah. Ce sont les gens du Feu où ils demeureront éternellement."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:17",
+        "ar": "لَّن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًٔا ۚ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ",
+        "fr": "Ni leurs bien, ni leurs enfants ne leur seront d’aucune utilité contre la [punition] d’Allah. Ce sont les gens du Feu où ils demeureront éternellement.",
+        "correct": true
+      },
+      {
+        "ref": "3:116",
+        "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ لَن تُغْنِىَ عَنْهُمْ أَمْوَٰلُهُمْ وَلَآ أَوْلَـٰدُهُم مِّنَ ٱللَّهِ شَيْـًٔا ۖ وَأُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۚ هُمْ فِيهَا خَـٰلِدُونَ",
+        "fr": "Quant à ceux qui ne croient pas, ni leurs biens, ni leurs enfants ne pourront jamais leur servir contre la punition d’Allah. Et ce sont les gens du Feu: ils y demeureront éternellement.",
+        "correct": false
+      },
+      {
+        "ref": "60:3",
+        "ar": "لَن تَنفَعَكُمْ أَرْحَامُكُمْ وَلَآ أَوْلَـٰدُكُمْ ۚ يَوْمَ ٱلْقِيَـٰمَةِ يَفْصِلُ بَيْنَكُمْ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ",
+        "fr": "Ni vos proches parents ni vos enfants ne vous seront d’aucune utilité le Jour de la Résurrection, Il [Allah] décidera entre vous, et Allah est Clairvoyant sur ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v18-A",
+    "sourate": 58,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيَحْلِفُونَ لَهُۥ كَمَا يَحْلِفُونَ لَكُمْ ۖ وَيَحْسَبُونَ أَنَّهُمْ عَلَىٰ شَىْءٍ ۚ أَلَآ إِنَّهُمْ هُمُ ٱلْكَـٰذِبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:18",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيَحْلِفُونَ لَهُۥ كَمَا يَحْلِفُونَ لَكُمْ ۖ وَيَحْسَبُونَ أَنَّهُمْ عَلَىٰ شَىْءٍ ۚ أَلَآ إِنَّهُمْ هُمُ ٱلْكَـٰذِبُونَ",
+        "fr": "Le jour où Allah les ressuscitera tous, ils Lui jureront alors comme ils vous jurent à vous-mêmes, pensant s’appuyer sur quelque chose de solide. Mais ce sont eux les menteurs.",
+        "correct": true
+      },
+      {
+        "ref": "58:6",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ ۚ أَحْصَىٰهُ ٱللَّهُ وَنَسُوهُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "le jour où Allah les ressuscitera tous, puis les informera de ce qu’ils ont fait. Allah l’a dénombré et ils l’auront oublié. Allah est témoin de toute chose.",
+        "correct": false
+      },
+      {
+        "ref": "25:17",
+        "ar": "وَيَوْمَ يَحْشُرُهُمْ وَمَا يَعْبُدُونَ مِن دُونِ ٱللَّهِ فَيَقُولُ ءَأَنتُمْ أَضْلَلْتُمْ عِبَادِى هَـٰٓؤُلَآءِ أَمْ هُمْ ضَلُّوا۟ ٱلسَّبِيلَ",
+        "fr": "Et le jour où Il les rassemblera, eux et ceux qu’ils adoraient en dehors d’Allah, Il dira : \"Est-ce vous qui avez égaré Mes serviteurs que voici, ou ont-ils eux- mêmes perdu le sentier ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v18-B",
+    "sourate": 58,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Le jour où Allah les ressuscitera tous, ils Lui jureront alors comme ils vous jurent à vous-mêmes, pensant s’appuyer sur quelque chose de solide. Mais ce sont eux les menteurs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:18",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيَحْلِفُونَ لَهُۥ كَمَا يَحْلِفُونَ لَكُمْ ۖ وَيَحْسَبُونَ أَنَّهُمْ عَلَىٰ شَىْءٍ ۚ أَلَآ إِنَّهُمْ هُمُ ٱلْكَـٰذِبُونَ",
+        "fr": "Le jour où Allah les ressuscitera tous, ils Lui jureront alors comme ils vous jurent à vous-mêmes, pensant s’appuyer sur quelque chose de solide. Mais ce sont eux les menteurs.",
+        "correct": true
+      },
+      {
+        "ref": "58:6",
+        "ar": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ ۚ أَحْصَىٰهُ ٱللَّهُ وَنَسُوهُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "le jour où Allah les ressuscitera tous, puis les informera de ce qu’ils ont fait. Allah l’a dénombré et ils l’auront oublié. Allah est témoin de toute chose.",
+        "correct": false
+      },
+      {
+        "ref": "16:26",
+        "ar": "قَدْ مَكَرَ ٱلَّذِينَ مِن قَبْلِهِمْ فَأَتَى ٱللَّهُ بُنْيَـٰنَهُم مِّنَ ٱلْقَوَاعِدِ فَخَرَّ عَلَيْهِمُ ٱلسَّقْفُ مِن فَوْقِهِمْ وَأَتَىٰهُمُ ٱلْعَذَابُ مِنْ حَيْثُ لَا يَشْعُرُونَ",
+        "fr": "Ceux qui ont vécu avant eux, certes, ont comploté, mais Allah attaqua les bases mêmes de leur bâtisse. Le toit s’écroula au-dessus d’eux et le châtiment les surprit d’où ils ne l’avaient pas pressenti.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v19-A",
+    "sourate": 58,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱسْتَحْوَذَ عَلَيْهِمُ ٱلشَّيْطَـٰنُ فَأَنسَىٰهُمْ ذِكْرَ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ حِزْبُ ٱلشَّيْطَـٰنِ ۚ أَلَآ إِنَّ حِزْبَ ٱلشَّيْطَـٰنِ هُمُ ٱلْخَـٰسِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:19",
+        "ar": "ٱسْتَحْوَذَ عَلَيْهِمُ ٱلشَّيْطَـٰنُ فَأَنسَىٰهُمْ ذِكْرَ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ حِزْبُ ٱلشَّيْطَـٰنِ ۚ أَلَآ إِنَّ حِزْبَ ٱلشَّيْطَـٰنِ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Le Diable les a dominés et leur a fait oublier le rappel d’Allah. Ceux- là sont le parti du Diable et c’est le parti du Diable qui sont assurément les perdants.",
+        "correct": true
+      },
+      {
+        "ref": "63:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants.",
+        "correct": false
+      },
+      {
+        "ref": "29:51",
+        "ar": "أَوَلَمْ يَكْفِهِمْ أَنَّآ أَنزَلْنَا عَلَيْكَ ٱلْكِتَـٰبَ يُتْلَىٰ عَلَيْهِمْ ۚ إِنَّ فِى ذَٰلِكَ لَرَحْمَةً وَذِكْرَىٰ لِقَوْمٍ يُؤْمِنُونَ",
+        "fr": "Ne leur suffit-il donc point que Nous ayons fait descendre sur toi le Livre et qu’il leur soit récité ? Il y a assurément là une miséricorde et un rappel pour des gens qui croient.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v19-B",
+    "sourate": 58,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Diable les a dominés et leur a fait oublier le rappel d’Allah. Ceux- là sont le parti du Diable et c’est le parti du Diable qui sont assurément les perdants."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:19",
+        "ar": "ٱسْتَحْوَذَ عَلَيْهِمُ ٱلشَّيْطَـٰنُ فَأَنسَىٰهُمْ ذِكْرَ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ حِزْبُ ٱلشَّيْطَـٰنِ ۚ أَلَآ إِنَّ حِزْبَ ٱلشَّيْطَـٰنِ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Le Diable les a dominés et leur a fait oublier le rappel d’Allah. Ceux- là sont le parti du Diable et c’est le parti du Diable qui sont assurément les perdants.",
+        "correct": true
+      },
+      {
+        "ref": "63:9",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+        "fr": "Ô vous qui avez cru ! Que ni vos biens ni vos enfants ne vous distraient du rappel d’Allah. Et quiconque fait cela... alors ceux-là seront les perdants.",
+        "correct": false
+      },
+      {
+        "ref": "57:9",
+        "ar": "هُوَ ٱلَّذِى يُنَزِّلُ عَلَىٰ عَبْدِهِۦٓ ءَايَـٰتٍۭ بَيِّنَـٰتٍ لِّيُخْرِجَكُم مِّنَ ٱلظُّلُمَـٰتِ إِلَى ٱلنُّورِ ۚ وَإِنَّ ٱللَّهَ بِكُمْ لَرَءُوفٌ رَّحِيمٌ",
+        "fr": "C’est Lui qui fait descendre sur Son serviteur des versets claires, afin qu’il vous fasse sortir des ténèbres à la lumière; et assurément Allah est Compatissant envers vous, et Très Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v20-A",
+    "sourate": 58,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥٓ أُو۟لَـٰٓئِكَ فِى ٱلْأَذَلِّينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:20",
+        "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥٓ أُو۟لَـٰٓئِكَ فِى ٱلْأَذَلِّينَ",
+        "fr": "Ceux qui s’opposent à Allah et à Son Messager seront parmi les plus humiliés.",
+        "correct": true
+      },
+      {
+        "ref": "91:13",
+        "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا",
+        "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\"",
+        "correct": false
+      },
+      {
+        "ref": "98:2",
+        "ar": "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً",
+        "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v20-B",
+    "sourate": 58,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui s’opposent à Allah et à Son Messager seront parmi les plus humiliés."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:20",
+        "ar": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥٓ أُو۟لَـٰٓئِكَ فِى ٱلْأَذَلِّينَ",
+        "fr": "Ceux qui s’opposent à Allah et à Son Messager seront parmi les plus humiliés.",
+        "correct": true
+      },
+      {
+        "ref": "91:13",
+        "ar": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا",
+        "fr": "Le Messager d’Allah leur avait dit : \"La chamelle d’Allah ! Laissez-la boire.\"",
+        "correct": false
+      },
+      {
+        "ref": "44:18",
+        "ar": "أَنْ أَدُّوٓا۟ إِلَىَّ عِبَادَ ٱللَّهِ ۖ إِنِّى لَكُمْ رَسُولٌ أَمِينٌ",
+        "fr": "[leur disant] : \"Livrez-moi les serviteurs d’Allah ! Je suis pour vous un Messager digne de confiance.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v21-A",
+    "sourate": 58,
+    "verset": 21,
+    "format": "A",
+    "enonce": {
+      "ar": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "58:21",
+        "ar": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌ",
+        "fr": "Allah a prescrit : \"Assurément, Je triompherai, moi ainsi que Mes Messagers\". En vérité Allah est Fort et Puissant.",
+        "correct": true
+      },
+      {
+        "ref": "22:74",
+        "ar": "مَا قَدَرُوا۟ ٱللَّهَ حَقَّ قَدْرِهِۦٓ ۗ إِنَّ ٱللَّهَ لَقَوِىٌّ عَزِيزٌ",
+        "fr": "Ils n’ont pas estimé Allah à sa juste valeur ; Allah est certes Fort et Puissant.",
+        "correct": false
+      },
+      {
+        "ref": "42:19",
+        "ar": "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ",
+        "fr": "Allah est doux envers Ses serviteurs. Il attribue [Ses biens] à qui Il veut. Et c’est Lui le Fort, le Puissant.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s58-v21-B",
+    "sourate": 58,
+    "verset": 21,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah a prescrit : \"Assurément, Je triompherai, moi ainsi que Mes Messagers\". En vérité Allah est Fort et Puissant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "58:21",
+        "ar": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌ",
+        "fr": "Allah a prescrit : \"Assurément, Je triompherai, moi ainsi que Mes Messagers\". En vérité Allah est Fort et Puissant.",
+        "correct": true
+      },
+      {
+        "ref": "42:19",
+        "ar": "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ",
+        "fr": "Allah est doux envers Ses serviteurs. Il attribue [Ses biens] à qui Il veut. Et c’est Lui le Fort, le Puissant.",
+        "correct": false
+      },
+      {
+        "ref": "14:47",
+        "ar": "فَلَا تَحْسَبَنَّ ٱللَّهَ مُخْلِفَ وَعْدِهِۦ رُسُلَهُۥٓ ۗ إِنَّ ٱللَّهَ عَزِيزٌ ذُو ٱنتِقَامٍ",
+        "fr": "Ne pense point qu’Allah manque à Sa Promesse envers Ses Messagers. Certes, Allah est Tout Puissant et Détenteur du pouvoir de punir,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "s96-v1-A",
+    "sourate": 96,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": true
+      },
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": false
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v1-B",
+    "sourate": 96,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Lis, au nom de ton Seigneur qui a créé,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": true
+      },
+      {
+        "ref": "76:25",
+        "ar": "وَٱذْكُرِ ٱسْمَ رَبِّكَ بُكْرَةً وَأَصِيلًا",
+        "fr": "Et invoque le nom de ton Seigneur, matin et après-midi ;",
+        "correct": false
+      },
+      {
+        "ref": "56:96",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v2-A",
+    "sourate": 96,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:2",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ",
+        "fr": "qui a créé l’homme d’une adhérence.",
+        "correct": true
+      },
+      {
+        "ref": "82:7",
+        "ar": "ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ",
+        "fr": "qui t’a créé, puis modelé et constitué harmonieusement ?",
+        "correct": false
+      },
+      {
+        "ref": "43:27",
+        "ar": "إِلَّا ٱلَّذِى فَطَرَنِى فَإِنَّهُۥ سَيَهْدِينِ",
+        "fr": "à l’exception de Celui qui m’a créé, car c’est Lui en vérité qui me guidera.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v2-B",
+    "sourate": 96,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "qui a créé l’homme d’une adhérence."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:2",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ",
+        "fr": "qui a créé l’homme d’une adhérence.",
+        "correct": true
+      },
+      {
+        "ref": "70:19",
+        "ar": "۞ إِنَّ ٱلْإِنسَـٰنَ خُلِقَ هَلُوعًا",
+        "fr": "Oui, l’homme a été créé instable [très inquiet] ;",
+        "correct": false
+      },
+      {
+        "ref": "92:3",
+        "ar": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "Et par ce qu’Il a créé, mâle et femelle !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v3-A",
+    "sourate": 96,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": true
+      },
+      {
+        "ref": "15:92",
+        "ar": "فَوَرَبِّكَ لَنَسْـَٔلَنَّهُمْ أَجْمَعِينَ",
+        "fr": "Par ton Seigneur! Nous les interrogerons tous.",
+        "correct": false
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v3-B",
+    "sourate": 96,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Lis! Ton Seigneur est le Très Noble,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": true
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      },
+      {
+        "ref": "79:44",
+        "ar": "إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ",
+        "fr": "Son terme n’est connu que de ton Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v4-A",
+    "sourate": 96,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v4-B",
+    "sourate": 96,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "qui a enseigné par la plume [le calame],"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v5-A",
+    "sourate": 96,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:5",
+        "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ",
+        "fr": "a enseigné à l’homme ce qu’il ne savait pas.",
+        "correct": true
+      },
+      {
+        "ref": "75:10",
+        "ar": "يَقُولُ ٱلْإِنسَـٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+        "fr": "l’homme, ce jour-là, dira : \"Où fuir ?\"",
+        "correct": false
+      },
+      {
+        "ref": "79:35",
+        "ar": "يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ",
+        "fr": "le jour où l’homme se rappellera à quoi il s’est efforcé,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v5-B",
+    "sourate": 96,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "a enseigné à l’homme ce qu’il ne savait pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:5",
+        "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ",
+        "fr": "a enseigné à l’homme ce qu’il ne savait pas.",
+        "correct": true
+      },
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": false
+      },
+      {
+        "ref": "80:34",
+        "ar": "يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ",
+        "fr": "Le jour où l’homme s’enfuira de son frère.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v6-A",
+    "sourate": 96,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": true
+      },
+      {
+        "ref": "100:6",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ",
+        "fr": "L’homme est, certes, ingrat envers son Seigneur ;",
+        "correct": false
+      },
+      {
+        "ref": "103:2",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+        "fr": "L’homme est certes, en perdition,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v6-B",
+    "sourate": 96,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": true
+      },
+      {
+        "ref": "84:18",
+        "ar": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ",
+        "fr": "et par la lune quand elle devient pleine-lune !",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v7-A",
+    "sourate": 96,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:7",
+        "ar": "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ",
+        "fr": "dès qu’il estime qu’il peut se suffire à lui-même (à cause de sa richesse).",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v7-B",
+    "sourate": 96,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "dès qu’il estime qu’il peut se suffire à lui-même (à cause de sa richesse)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:7",
+        "ar": "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ",
+        "fr": "dès qu’il estime qu’il peut se suffire à lui-même (à cause de sa richesse).",
+        "correct": true
+      },
+      {
+        "ref": "80:5",
+        "ar": "أَمَّا مَنِ ٱسْتَغْنَىٰ",
+        "fr": "Quant à celui qui se complait dans sa suffisance (pour sa richesse.",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v8-A",
+    "sourate": 96,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": true
+      },
+      {
+        "ref": "75:12",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمُسْتَقَرُّ",
+        "fr": "Vers ton Seigneur sera, ce jour-là, le retour.",
+        "correct": false
+      },
+      {
+        "ref": "53:42",
+        "ar": "وَأَنَّ إِلَىٰ رَبِّكَ ٱلْمُنتَهَىٰ",
+        "fr": "et que tout aboutit, en vérité, vers ton Seigneur,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v8-B",
+    "sourate": 96,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais, c’est vers ton Seigneur qu’est le retour."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": true
+      },
+      {
+        "ref": "75:12",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمُسْتَقَرُّ",
+        "fr": "Vers ton Seigneur sera, ce jour-là, le retour.",
+        "correct": false
+      },
+      {
+        "ref": "79:19",
+        "ar": "وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ",
+        "fr": "et que je te guide vers ton Seigneur afin que tu Le craignes ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v9-A",
+    "sourate": 96,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": true
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      },
+      {
+        "ref": "94:4",
+        "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+        "fr": "Et exalté pour toi ta renommée ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v9-B",
+    "sourate": 96,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "As-tu vu celui qui interdit."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v10-A",
+    "sourate": 96,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "عَبْدًا إِذَا صَلَّىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": true
+      },
+      {
+        "ref": "37:166",
+        "ar": "وَإِنَّا لَنَحْنُ ٱلْمُسَبِّحُونَ",
+        "fr": "et c’est nous certes, qui célébrons la gloire [d’Allah].",
+        "correct": false
+      },
+      {
+        "ref": "51:18",
+        "ar": "وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ",
+        "fr": "et aux dernières heures de la nuit ils imploraient le pardon [d’Allah] ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v10-B",
+    "sourate": 96,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": true
+      },
+      {
+        "ref": "68:35",
+        "ar": "أَفَنَجْعَلُ ٱلْمُسْلِمِينَ كَٱلْمُجْرِمِينَ",
+        "fr": "Traiterons-Nous les soumis [à Allah] à la manière des criminels ?",
+        "correct": false
+      },
+      {
+        "ref": "52:11",
+        "ar": "فَوَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Ce jour-là, malheur à ceux qui traitent (les signes d’Allah) de mensonges,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v11-A",
+    "sourate": 96,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:11",
+        "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
+        "fr": "Vois-tu s’il est sur la bonne voie,",
+        "correct": true
+      },
+      {
+        "ref": "96:13",
+        "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ",
+        "fr": "Vois-tu s’il dément et tourne le dos ?",
+        "correct": false
+      },
+      {
+        "ref": "107:1",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+        "fr": "Vois-tu celui qui traite de mensonge la Rétribution ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v11-B",
+    "sourate": 96,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Vois-tu s’il est sur la bonne voie,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:11",
+        "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
+        "fr": "Vois-tu s’il est sur la bonne voie,",
+        "correct": true
+      },
+      {
+        "ref": "96:13",
+        "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ",
+        "fr": "Vois-tu s’il dément et tourne le dos ?",
+        "correct": false
+      },
+      {
+        "ref": "26:205",
+        "ar": "أَفَرَءَيْتَ إِن مَّتَّعْنَـٰهُمْ سِنِينَ",
+        "fr": "Vois-tu si Nous leur permettions de jouir, des années durant,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v12-A",
+    "sourate": 96,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": true
+      },
+      {
+        "ref": "91:8",
+        "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+        "fr": "et lui a alors inspiré son immoralité, de même que sa piété !",
+        "correct": false
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v12-B",
+    "sourate": 96,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "ou s’il ordonne la piété?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v13-A",
+    "sourate": 96,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:13",
+        "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ",
+        "fr": "Vois-tu s’il dément et tourne le dos ?",
+        "correct": true
+      },
+      {
+        "ref": "88:23",
+        "ar": "إِلَّا مَن تَوَلَّىٰ وَكَفَرَ",
+        "fr": "Sauf celui qui tourne le dos et ne croit pas,",
+        "correct": false
+      },
+      {
+        "ref": "96:11",
+        "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
+        "fr": "Vois-tu s’il est sur la bonne voie,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v13-B",
+    "sourate": 96,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Vois-tu s’il dément et tourne le dos ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:13",
+        "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ",
+        "fr": "Vois-tu s’il dément et tourne le dos ?",
+        "correct": true
+      },
+      {
+        "ref": "88:23",
+        "ar": "إِلَّا مَن تَوَلَّىٰ وَكَفَرَ",
+        "fr": "Sauf celui qui tourne le dos et ne croit pas,",
+        "correct": false
+      },
+      {
+        "ref": "26:205",
+        "ar": "أَفَرَءَيْتَ إِن مَّتَّعْنَـٰهُمْ سِنِينَ",
+        "fr": "Vois-tu si Nous leur permettions de jouir, des années durant,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v14-A",
+    "sourate": 96,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": true
+      },
+      {
+        "ref": "84:23",
+        "ar": "وَٱللَّهُ أَعْلَمُ بِمَا يُوعُونَ",
+        "fr": "Or, Allah sait bien ce qu’ils dissimulent.",
+        "correct": false
+      },
+      {
+        "ref": "53:12",
+        "ar": "أَفَتُمَـٰرُونَهُۥ عَلَىٰ مَا يَرَىٰ",
+        "fr": "Lui contestez-vous donc ce qu’il voit ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v14-B",
+    "sourate": 96,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne sait-il pas que vraiment Allah voit ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": true
+      },
+      {
+        "ref": "84:23",
+        "ar": "وَٱللَّهُ أَعْلَمُ بِمَا يُوعُونَ",
+        "fr": "Or, Allah sait bien ce qu’ils dissimulent.",
+        "correct": false
+      },
+      {
+        "ref": "35:19",
+        "ar": "وَمَا يَسْتَوِى ٱلْأَعْمَىٰ وَٱلْبَصِيرُ",
+        "fr": "L’aveugle et celui qui voit ne sont pas semblables.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v15-A",
+    "sourate": 96,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:15",
+        "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ",
+        "fr": "Mais non ! S’il ne cesse pas, Nous le saisirons certes, par le toupet,",
+        "correct": true
+      },
+      {
+        "ref": "89:17",
+        "ar": "كَلَّا ۖ بَل لَّا تُكْرِمُونَ ٱلْيَتِيمَ",
+        "fr": "Mais non ! C’est vous plutôt, qui n’êtes pas généreux envers les orphelins ;",
+        "correct": false
+      },
+      {
+        "ref": "80:23",
+        "ar": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+        "fr": "Eh bien non! [L’homme] n’accomplit pas ce qu’Il lui commande.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v15-B",
+    "sourate": 96,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais non ! S’il ne cesse pas, Nous le saisirons certes, par le toupet,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:15",
+        "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ",
+        "fr": "Mais non ! S’il ne cesse pas, Nous le saisirons certes, par le toupet,",
+        "correct": true
+      },
+      {
+        "ref": "83:7",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْفُجَّارِ لَفِى سِجِّينٍ",
+        "fr": "Non...! Mais en vérité le livre des libertins sera dans le Sijjîn.",
+        "correct": false
+      },
+      {
+        "ref": "52:33",
+        "ar": "أَمْ يَقُولُونَ تَقَوَّلَهُۥ ۚ بَل لَّا يُؤْمِنُونَ",
+        "fr": "Ou bien ils disent : \"Il l’a inventé lui-même ?\" Non... mais ils ne croient pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v16-A",
+    "sourate": 96,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v16-B",
+    "sourate": 96,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "le toupet d’un menteur, d’un pécheur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v19-A",
+    "sourate": 96,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "96:19",
+        "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+        "fr": "Non ! Ne lui obéis pas; mais prosterne-toi et rapproche-toi.",
+        "correct": true
+      },
+      {
+        "ref": "68:10",
+        "ar": "وَلَا تُطِعْ كُلَّ حَلَّافٍ مَّهِينٍ",
+        "fr": "Et n’obéis à aucun grand jureur, méprisable,",
+        "correct": false
+      },
+      {
+        "ref": "70:39",
+        "ar": "كَلَّآ ۖ إِنَّا خَلَقْنَـٰهُم مِّمَّا يَعْلَمُونَ",
+        "fr": "Mais non ! Nous les avons créés de ce qu’ils savent .",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s96-v19-B",
+    "sourate": 96,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Non ! Ne lui obéis pas; mais prosterne-toi et rapproche-toi."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "96:19",
+        "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+        "fr": "Non ! Ne lui obéis pas; mais prosterne-toi et rapproche-toi.",
+        "correct": true
+      },
+      {
+        "ref": "68:10",
+        "ar": "وَلَا تُطِعْ كُلَّ حَلَّافٍ مَّهِينٍ",
+        "fr": "Et n’obéis à aucun grand jureur, méprisable,",
+        "correct": false
+      },
+      {
+        "ref": "89:17",
+        "ar": "كَلَّا ۖ بَل لَّا تُكْرِمُونَ ٱلْيَتِيمَ",
+        "fr": "Mais non ! C’est vous plutôt, qui n’êtes pas généreux envers les orphelins ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

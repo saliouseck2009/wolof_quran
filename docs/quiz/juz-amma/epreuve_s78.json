@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "s78-v2-A",
+    "sourate": 78,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:2",
+        "ar": "عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ",
+        "fr": "Sur la grande nouvelle,",
+        "correct": true
+      },
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": false
+      },
+      {
+        "ref": "92:4",
+        "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+        "fr": "Vos efforts sont divergents.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v2-B",
+    "sourate": 78,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Sur la grande nouvelle,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:2",
+        "ar": "عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ",
+        "fr": "Sur la grande nouvelle,",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v3-A",
+    "sourate": 78,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:3",
+        "ar": "ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ",
+        "fr": "à propos de laquelle ils divergent.",
+        "correct": true
+      },
+      {
+        "ref": "44:4",
+        "ar": "فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ",
+        "fr": "durant laquelle est décidé tout ordre sage,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v3-B",
+    "sourate": 78,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "à propos de laquelle ils divergent."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:3",
+        "ar": "ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ",
+        "fr": "à propos de laquelle ils divergent.",
+        "correct": true
+      },
+      {
+        "ref": "44:4",
+        "ar": "فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ",
+        "fr": "durant laquelle est décidé tout ordre sage,",
+        "correct": false
+      },
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v5-A",
+    "sourate": 78,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "37:175",
+        "ar": "وَأَبْصِرْهُمْ فَسَوْفَ يُبْصِرُونَ",
+        "fr": "et observe-les: ils verront bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v5-B",
+    "sourate": 78,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Encore une fois, non! Ils sauront bientôt."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "37:179",
+        "ar": "وَأَبْصِرْ فَسَوْفَ يُبْصِرُونَ",
+        "fr": "et observe ; ils verront bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v6-A",
+    "sourate": 78,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَـٰدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:6",
+        "ar": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَـٰدًا",
+        "fr": "N’avons-Nous pas fait de la terre une couche ?",
+        "correct": true
+      },
+      {
+        "ref": "77:25",
+        "ar": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ كِفَاتًا",
+        "fr": "N’avons-Nous pas fait de la terre un endroit les contenant tous,",
+        "correct": false
+      },
+      {
+        "ref": "71:19",
+        "ar": "وَٱللَّهُ جَعَلَ لَكُمُ ٱلْأَرْضَ بِسَاطًا",
+        "fr": "Et c’est Allah qui vous a fait de la terre un tapis,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v6-B",
+    "sourate": 78,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "N’avons-Nous pas fait de la terre une couche ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:6",
+        "ar": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَـٰدًا",
+        "fr": "N’avons-Nous pas fait de la terre une couche ?",
+        "correct": true
+      },
+      {
+        "ref": "77:25",
+        "ar": "أَلَمْ نَجْعَلِ ٱلْأَرْضَ كِفَاتًا",
+        "fr": "N’avons-Nous pas fait de la terre un endroit les contenant tous,",
+        "correct": false
+      },
+      {
+        "ref": "77:17",
+        "ar": "ثُمَّ نُتْبِعُهُمُ ٱلْـَٔاخِرِينَ",
+        "fr": "Puis ne les avons-Nous pas fait suivre par les derniers ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v9-A",
+    "sourate": 78,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:9",
+        "ar": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+        "fr": "et désigné votre sommeil pour votre repos,",
+        "correct": true
+      },
+      {
+        "ref": "81:22",
+        "ar": "وَمَا صَاحِبُكُم بِمَجْنُونٍ",
+        "fr": "Votre compagnon (Mohammed) n’est nullement fou.",
+        "correct": false
+      },
+      {
+        "ref": "80:32",
+        "ar": "مَّتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ",
+        "fr": "pour votre jouissance vous et vos bestiaux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v9-B",
+    "sourate": 78,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "et désigné votre sommeil pour votre repos,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:9",
+        "ar": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+        "fr": "et désigné votre sommeil pour votre repos,",
+        "correct": true
+      },
+      {
+        "ref": "81:22",
+        "ar": "وَمَا صَاحِبُكُم بِمَجْنُونٍ",
+        "fr": "Votre compagnon (Mohammed) n’est nullement fou.",
+        "correct": false
+      },
+      {
+        "ref": "79:33",
+        "ar": "مَتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ",
+        "fr": "pour votre jouissance, vous et vos bestiaux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v10-A",
+    "sourate": 78,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:10",
+        "ar": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا",
+        "fr": "et fait de la nuit un vêtement,",
+        "correct": true
+      },
+      {
+        "ref": "51:18",
+        "ar": "وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ",
+        "fr": "et aux dernières heures de la nuit ils imploraient le pardon [d’Allah] ;",
+        "correct": false
+      },
+      {
+        "ref": "81:17",
+        "ar": "وَٱلَّيْلِ إِذَا عَسْعَسَ",
+        "fr": "par la nuit quand elle survient,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v10-B",
+    "sourate": 78,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "et fait de la nuit un vêtement,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:10",
+        "ar": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا",
+        "fr": "et fait de la nuit un vêtement,",
+        "correct": true
+      },
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": false
+      },
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v11-A",
+    "sourate": 78,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:11",
+        "ar": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا",
+        "fr": "et assigné le jour pour les affaires de la vie,",
+        "correct": true
+      },
+      {
+        "ref": "79:38",
+        "ar": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "et aura préféré la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "33:42",
+        "ar": "وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا",
+        "fr": "et glorifiez-Le à la pointe et au déclin du jour.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v11-B",
+    "sourate": 78,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "et assigné le jour pour les affaires de la vie,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:11",
+        "ar": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا",
+        "fr": "et assigné le jour pour les affaires de la vie,",
+        "correct": true
+      },
+      {
+        "ref": "53:25",
+        "ar": "فَلِلَّهِ ٱلْـَٔاخِرَةُ وَٱلْأُولَىٰ",
+        "fr": "A Allah appartiennent la vie future et la vie d’ici-bas.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v12-A",
+    "sourate": 78,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:12",
+        "ar": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا",
+        "fr": "et construit au-dessus de vous sept (cieux) renforcés,",
+        "correct": true
+      },
+      {
+        "ref": "91:5",
+        "ar": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا",
+        "fr": "Et par le ciel et Celui qui l’a construit !",
+        "correct": false
+      },
+      {
+        "ref": "56:54",
+        "ar": "فَشَـٰرِبُونَ عَلَيْهِ مِنَ ٱلْحَمِيمِ",
+        "fr": "puis vous boirez par-dessus cela de l’eau bouillante,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v12-B",
+    "sourate": 78,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "et construit au-dessus de vous sept (cieux) renforcés,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:12",
+        "ar": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا",
+        "fr": "et construit au-dessus de vous sept (cieux) renforcés,",
+        "correct": true
+      },
+      {
+        "ref": "91:5",
+        "ar": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا",
+        "fr": "Et par le ciel et Celui qui l’a construit !",
+        "correct": false
+      },
+      {
+        "ref": "37:173",
+        "ar": "وَإِنَّ جُندَنَا لَهُمُ ٱلْغَـٰلِبُونَ",
+        "fr": "et que Nos soldats auront le dessus.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v13-A",
+    "sourate": 78,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:13",
+        "ar": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا",
+        "fr": "et [y] avons placé une lampe (le soleil) très ardente,",
+        "correct": true
+      },
+      {
+        "ref": "55:5",
+        "ar": "ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍ",
+        "fr": "Le soleil et la lune [évoluent] selon un calcul [minutieux]",
+        "correct": false
+      },
+      {
+        "ref": "75:9",
+        "ar": "وَجُمِعَ ٱلشَّمْسُ وَٱلْقَمَرُ",
+        "fr": "et que le soleil et la lune seront réunis,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v13-B",
+    "sourate": 78,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "et [y] avons placé une lampe (le soleil) très ardente,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:13",
+        "ar": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا",
+        "fr": "et [y] avons placé une lampe (le soleil) très ardente,",
+        "correct": true
+      },
+      {
+        "ref": "75:9",
+        "ar": "وَجُمِعَ ٱلشَّمْسُ وَٱلْقَمَرُ",
+        "fr": "et que le soleil et la lune seront réunis,",
+        "correct": false
+      },
+      {
+        "ref": "15:73",
+        "ar": "فَأَخَذَتْهُمُ ٱلصَّيْحَةُ مُشْرِقِينَ",
+        "fr": "Alors, au lever du soleil le Cri (la catastrophe) les saisit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v14-A",
+    "sourate": 78,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءً ثَجَّاجًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:14",
+        "ar": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءً ثَجَّاجًا",
+        "fr": "et fait descendre des nuées une eau abondante.",
+        "correct": true
+      },
+      {
+        "ref": "80:25",
+        "ar": "أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّا",
+        "fr": "C’est Nous qui versons l’eau abondante.",
+        "correct": false
+      },
+      {
+        "ref": "71:11",
+        "ar": "يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًا",
+        "fr": "pour qu’Il vous envoie du ciel, des pluies abondante,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v14-B",
+    "sourate": 78,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "et fait descendre des nuées une eau abondante."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:14",
+        "ar": "وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءً ثَجَّاجًا",
+        "fr": "et fait descendre des nuées une eau abondante.",
+        "correct": true
+      },
+      {
+        "ref": "80:25",
+        "ar": "أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّا",
+        "fr": "C’est Nous qui versons l’eau abondante.",
+        "correct": false
+      },
+      {
+        "ref": "77:20",
+        "ar": "أَلَمْ نَخْلُقكُّم مِّن مَّآءٍ مَّهِينٍ",
+        "fr": "Ne vous avons-Nous pas créés d’une eau vile.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v15-A",
+    "sourate": 78,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "لِّنُخْرِجَ بِهِۦ حَبًّا وَنَبَاتًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:15",
+        "ar": "لِّنُخْرِجَ بِهِۦ حَبًّا وَنَبَاتًا",
+        "fr": "pour faire pousser par elle grains et plantes.",
+        "correct": true
+      },
+      {
+        "ref": "87:4",
+        "ar": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ",
+        "fr": "et qui a fait pousser le pâturage,",
+        "correct": false
+      },
+      {
+        "ref": "73:13",
+        "ar": "وَطَعَامًا ذَا غُصَّةٍ وَعَذَابًا أَلِيمًا",
+        "fr": "et nourriture à faire suffoquer, et châtiment douloureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v15-B",
+    "sourate": 78,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "pour faire pousser par elle grains et plantes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:15",
+        "ar": "لِّنُخْرِجَ بِهِۦ حَبًّا وَنَبَاتًا",
+        "fr": "pour faire pousser par elle grains et plantes.",
+        "correct": true
+      },
+      {
+        "ref": "87:4",
+        "ar": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ",
+        "fr": "et qui a fait pousser le pâturage,",
+        "correct": false
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v17-A",
+    "sourate": 78,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَـٰتًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:17",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَـٰتًا",
+        "fr": "Le Jour de la Décision [du Jugement] a son terme fixé.",
+        "correct": true
+      },
+      {
+        "ref": "77:14",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+        "fr": "Et qui te dira ce qu’est le Jour de la Décision ?",
+        "correct": false
+      },
+      {
+        "ref": "44:40",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ مِيقَـٰتُهُمْ أَجْمَعِينَ",
+        "fr": "En vérité, le Jour de la Décision sera leur rendez- vous à tous,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v17-B",
+    "sourate": 78,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Jour de la Décision [du Jugement] a son terme fixé."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:17",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَـٰتًا",
+        "fr": "Le Jour de la Décision [du Jugement] a son terme fixé.",
+        "correct": true
+      },
+      {
+        "ref": "77:14",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+        "fr": "Et qui te dira ce qu’est le Jour de la Décision ?",
+        "correct": false
+      },
+      {
+        "ref": "53:40",
+        "ar": "وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ",
+        "fr": "et que son effort, en vérité, lui sera présenté (le jour du Jugement).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v18-A",
+    "sourate": 78,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:18",
+        "ar": "يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا",
+        "fr": "Le jour où l’on soufflera dans la Trompe, vous viendrez par troupes,",
+        "correct": true
+      },
+      {
+        "ref": "50:20",
+        "ar": "وَنُفِخَ فِى ٱلصُّورِ ۚ ذَٰلِكَ يَوْمُ ٱلْوَعِيدِ",
+        "fr": "Et l’on soufflera dans la Trompe : Voilà le jour de la Menace.",
+        "correct": false
+      },
+      {
+        "ref": "69:13",
+        "ar": "فَإِذَا نُفِخَ فِى ٱلصُّورِ نَفْخَةٌ وَٰحِدَةٌ",
+        "fr": "Puis, quand d’un seul souffle, on soufflera dans la Trompe,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v18-B",
+    "sourate": 78,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Le jour où l’on soufflera dans la Trompe, vous viendrez par troupes,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:18",
+        "ar": "يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا",
+        "fr": "Le jour où l’on soufflera dans la Trompe, vous viendrez par troupes,",
+        "correct": true
+      },
+      {
+        "ref": "50:20",
+        "ar": "وَنُفِخَ فِى ٱلصُّورِ ۚ ذَٰلِكَ يَوْمُ ٱلْوَعِيدِ",
+        "fr": "Et l’on soufflera dans la Trompe : Voilà le jour de la Menace.",
+        "correct": false
+      },
+      {
+        "ref": "37:144",
+        "ar": "لَلَبِثَ فِى بَطْنِهِۦٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "il serait demeuré dans son ventre jusqu’au jour où l’on sera ressuscité.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v19-A",
+    "sourate": 78,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:19",
+        "ar": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا",
+        "fr": "et le ciel sera ouvert et [présentera] des portes,",
+        "correct": true
+      },
+      {
+        "ref": "70:8",
+        "ar": "يَوْمَ تَكُونُ ٱلسَّمَآءُ كَٱلْمُهْلِ",
+        "fr": "le jour où le ciel sera comme du métal en fusion.",
+        "correct": false
+      },
+      {
+        "ref": "71:11",
+        "ar": "يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًا",
+        "fr": "pour qu’Il vous envoie du ciel, des pluies abondante,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v19-B",
+    "sourate": 78,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "et le ciel sera ouvert et [présentera] des portes,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:19",
+        "ar": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا",
+        "fr": "et le ciel sera ouvert et [présentera] des portes,",
+        "correct": true
+      },
+      {
+        "ref": "54:11",
+        "ar": "فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍ مُّنْهَمِرٍ",
+        "fr": "Nous ouvrîmes alors les portes du ciel à une eau torrentielle,",
+        "correct": false
+      },
+      {
+        "ref": "38:50",
+        "ar": "جَنَّـٰتِ عَدْنٍ مُّفَتَّحَةً لَّهُمُ ٱلْأَبْوَٰبُ",
+        "fr": "Les Jardins d’Eden, aux portes ouvertes pour eux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v20-A",
+    "sourate": 78,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:20",
+        "ar": "وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا",
+        "fr": "et les montagnes seront mises en marche et deviendront un mirage.",
+        "correct": true
+      },
+      {
+        "ref": "26:149",
+        "ar": "وَتَنْحِتُونَ مِنَ ٱلْجِبَالِ بُيُوتًا فَـٰرِهِينَ",
+        "fr": "Creusez-vous habilement des maisons dans les montagnes ?",
+        "correct": false
+      },
+      {
+        "ref": "101:5",
+        "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+        "fr": "et les montagnes comme de la laine cardée ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v20-B",
+    "sourate": 78,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "et les montagnes seront mises en marche et deviendront un mirage."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:20",
+        "ar": "وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا",
+        "fr": "et les montagnes seront mises en marche et deviendront un mirage.",
+        "correct": true
+      },
+      {
+        "ref": "101:5",
+        "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+        "fr": "et les montagnes comme de la laine cardée ;",
+        "correct": false
+      },
+      {
+        "ref": "83:22",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront dans [un jardin] de délice,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v21-A",
+    "sourate": 78,
+    "verset": 21,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:21",
+        "ar": "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا",
+        "fr": "L’Enfer demeure aux aguets.",
+        "correct": true
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      },
+      {
+        "ref": "79:39",
+        "ar": "فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ",
+        "fr": "alors, l’Enfer sera son refuge.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v21-B",
+    "sourate": 78,
+    "verset": 21,
+    "format": "B",
+    "enonce": {
+      "fr": "L’Enfer demeure aux aguets."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:21",
+        "ar": "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا",
+        "fr": "L’Enfer demeure aux aguets.",
+        "correct": true
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v23-A",
+    "sourate": 78,
+    "verset": 23,
+    "format": "A",
+    "enonce": {
+      "ar": "لَّـٰبِثِينَ فِيهَآ أَحْقَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:23",
+        "ar": "لَّـٰبِثِينَ فِيهَآ أَحْقَابًا",
+        "fr": "Ils y demeureront pendant des siècles successifs.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v23-B",
+    "sourate": 78,
+    "verset": 23,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils y demeureront pendant des siècles successifs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:23",
+        "ar": "لَّـٰبِثِينَ فِيهَآ أَحْقَابًا",
+        "fr": "Ils y demeureront pendant des siècles successifs.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v24-A",
+    "sourate": 78,
+    "verset": 24,
+    "format": "A",
+    "enonce": {
+      "ar": "لَّا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:24",
+        "ar": "لَّا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا",
+        "fr": "Ils n’y goûteront ni fraîcheur ni breuvage,",
+        "correct": true
+      },
+      {
+        "ref": "21:69",
+        "ar": "قُلْنَا يَـٰنَارُ كُونِى بَرْدًا وَسَلَـٰمًا عَلَىٰٓ إِبْرَٰهِيمَ",
+        "fr": "Nous dîmes : \"Ô feu ! Sois pour Abraham une fraîcheur salutaire.\"",
+        "correct": false
+      },
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v24-B",
+    "sourate": 78,
+    "verset": 24,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils n’y goûteront ni fraîcheur ni breuvage,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:24",
+        "ar": "لَّا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا",
+        "fr": "Ils n’y goûteront ni fraîcheur ni breuvage,",
+        "correct": true
+      },
+      {
+        "ref": "21:69",
+        "ar": "قُلْنَا يَـٰنَارُ كُونِى بَرْدًا وَسَلَـٰمًا عَلَىٰٓ إِبْرَٰهِيمَ",
+        "fr": "Nous dîmes : \"Ô feu ! Sois pour Abraham une fraîcheur salutaire.\"",
+        "correct": false
+      },
+      {
+        "ref": "97:3",
+        "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+        "fr": "La nuit d’Al-Qadr est meilleure que mille mois.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v25-A",
+    "sourate": 78,
+    "verset": 25,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا حَمِيمًا وَغَسَّاقًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:25",
+        "ar": "إِلَّا حَمِيمًا وَغَسَّاقًا",
+        "fr": "Hormis une eau bouillante et un pus.",
+        "correct": true
+      },
+      {
+        "ref": "56:93",
+        "ar": "فَنُزُلٌ مِّنْ حَمِيمٍ",
+        "fr": "alors, il sera installé dans une eau bouillante,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v25-B",
+    "sourate": 78,
+    "verset": 25,
+    "format": "B",
+    "enonce": {
+      "fr": "Hormis une eau bouillante et un pus."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:25",
+        "ar": "إِلَّا حَمِيمًا وَغَسَّاقًا",
+        "fr": "Hormis une eau bouillante et un pus.",
+        "correct": true
+      },
+      {
+        "ref": "56:93",
+        "ar": "فَنُزُلٌ مِّنْ حَمِيمٍ",
+        "fr": "alors, il sera installé dans une eau bouillante,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v27-A",
+    "sourate": 78,
+    "verset": 27,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:27",
+        "ar": "إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًا",
+        "fr": "Car ils ne s’attendaient pas à rendre compte,",
+        "correct": true
+      },
+      {
+        "ref": "88:26",
+        "ar": "ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم",
+        "fr": "Ensuite, c’est à Nous de leur demander compte.",
+        "correct": false
+      },
+      {
+        "ref": "69:20",
+        "ar": "إِنِّى ظَنَنتُ أَنِّى مُلَـٰقٍ حِسَابِيَهْ",
+        "fr": "J’étais sûr d’y trouver mon compte.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v27-B",
+    "sourate": 78,
+    "verset": 27,
+    "format": "B",
+    "enonce": {
+      "fr": "Car ils ne s’attendaient pas à rendre compte,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:27",
+        "ar": "إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًا",
+        "fr": "Car ils ne s’attendaient pas à rendre compte,",
+        "correct": true
+      },
+      {
+        "ref": "69:20",
+        "ar": "إِنِّى ظَنَنتُ أَنِّى مُلَـٰقٍ حِسَابِيَهْ",
+        "fr": "J’étais sûr d’y trouver mon compte.\"",
+        "correct": false
+      },
+      {
+        "ref": "69:26",
+        "ar": "وَلَمْ أَدْرِ مَا حِسَابِيَهْ",
+        "fr": "et ne pas avoir connu mon compte...",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v28-A",
+    "sourate": 78,
+    "verset": 28,
+    "format": "A",
+    "enonce": {
+      "ar": "وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا كِذَّابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:28",
+        "ar": "وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا كِذَّابًا",
+        "fr": "et traitaient de mensonges, continuellement, Nos versets.",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v28-B",
+    "sourate": 78,
+    "verset": 28,
+    "format": "B",
+    "enonce": {
+      "fr": "et traitaient de mensonges, continuellement, Nos versets."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:28",
+        "ar": "وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا كِذَّابًا",
+        "fr": "et traitaient de mensonges, continuellement, Nos versets.",
+        "correct": true
+      },
+      {
+        "ref": "54:23",
+        "ar": "كَذَّبَتْ ثَمُودُ بِٱلنُّذُرِ",
+        "fr": "Les Thamûd ont traité de mensonges les avertissements?",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v29-A",
+    "sourate": 78,
+    "verset": 29,
+    "format": "A",
+    "enonce": {
+      "ar": "وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ كِتَـٰبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:29",
+        "ar": "وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ كِتَـٰبًا",
+        "fr": "alors que Nous avons dénombré toutes choses en écrit.",
+        "correct": true
+      },
+      {
+        "ref": "37:78",
+        "ar": "وَتَرَكْنَا عَلَيْهِ فِى ٱلْـَٔاخِرِينَ",
+        "fr": "et Nous avons perpétué son souvenir dans la postérité,",
+        "correct": false
+      },
+      {
+        "ref": "77:21",
+        "ar": "فَجَعَلْنَـٰهُ فِى قَرَارٍ مَّكِينٍ",
+        "fr": "que Nous avons placée dans un reposoir sûr,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v29-B",
+    "sourate": 78,
+    "verset": 29,
+    "format": "B",
+    "enonce": {
+      "fr": "alors que Nous avons dénombré toutes choses en écrit."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:29",
+        "ar": "وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ كِتَـٰبًا",
+        "fr": "alors que Nous avons dénombré toutes choses en écrit.",
+        "correct": true
+      },
+      {
+        "ref": "52:41",
+        "ar": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+        "fr": "Ou bien détiennent-ils l’Inconnaissable pour le mentionner par écrit ?",
+        "correct": false
+      },
+      {
+        "ref": "95:5",
+        "ar": "ثُمَّ رَدَدْنَـٰهُ أَسْفَلَ سَـٰفِلِينَ",
+        "fr": "Ensuite, Nous l’avons ramené au niveau le plus bas,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v30-A",
+    "sourate": 78,
+    "verset": 30,
+    "format": "A",
+    "enonce": {
+      "ar": "فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:30",
+        "ar": "فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا",
+        "fr": "Goûtez-donc. Nous n’augmenterons pour vous que le châtiment !",
+        "correct": true
+      },
+      {
+        "ref": "89:13",
+        "ar": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+        "fr": "Donc, ton Seigneur déversa sur eux un fouet du châtiment.",
+        "correct": false
+      },
+      {
+        "ref": "37:33",
+        "ar": "فَإِنَّهُمْ يَوْمَئِذٍ فِى ٱلْعَذَابِ مُشْتَرِكُونَ",
+        "fr": "Ce jour-là donc, ils seront tous associés dans le châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v30-B",
+    "sourate": 78,
+    "verset": 30,
+    "format": "B",
+    "enonce": {
+      "fr": "Goûtez-donc. Nous n’augmenterons pour vous que le châtiment !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:30",
+        "ar": "فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا",
+        "fr": "Goûtez-donc. Nous n’augmenterons pour vous que le châtiment !",
+        "correct": true
+      },
+      {
+        "ref": "89:13",
+        "ar": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+        "fr": "Donc, ton Seigneur déversa sur eux un fouet du châtiment.",
+        "correct": false
+      },
+      {
+        "ref": "54:30",
+        "ar": "فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ",
+        "fr": "Comment furent donc Mon châtiment et Mes avertissements ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v31-A",
+    "sourate": 78,
+    "verset": 31,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ لِلْمُتَّقِينَ مَفَازًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:31",
+        "ar": "إِنَّ لِلْمُتَّقِينَ مَفَازًا",
+        "fr": "Pour les pieux ce sera une réussite :",
+        "correct": true
+      },
+      {
+        "ref": "26:90",
+        "ar": "وَأُزْلِفَتِ ٱلْجَنَّةُ لِلْمُتَّقِينَ",
+        "fr": "On rapprochera alors le Paradis pour les pieux.",
+        "correct": false
+      },
+      {
+        "ref": "69:48",
+        "ar": "وَإِنَّهُۥ لَتَذْكِرَةٌ لِّلْمُتَّقِينَ",
+        "fr": "C’est en vérité un rappel pour les pieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v31-B",
+    "sourate": 78,
+    "verset": 31,
+    "format": "B",
+    "enonce": {
+      "fr": "Pour les pieux ce sera une réussite :"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:31",
+        "ar": "إِنَّ لِلْمُتَّقِينَ مَفَازًا",
+        "fr": "Pour les pieux ce sera une réussite :",
+        "correct": true
+      },
+      {
+        "ref": "69:48",
+        "ar": "وَإِنَّهُۥ لَتَذْكِرَةٌ لِّلْمُتَّقِينَ",
+        "fr": "C’est en vérité un rappel pour les pieux.",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v35-A",
+    "sourate": 78,
+    "verset": 35,
+    "format": "A",
+    "enonce": {
+      "ar": "لَّا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّٰبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:35",
+        "ar": "لَّا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّٰبًا",
+        "fr": "Ils n’y entendront ni futilités ni mensonges.",
+        "correct": true
+      },
+      {
+        "ref": "23:3",
+        "ar": "وَٱلَّذِينَ هُمْ عَنِ ٱللَّغْوِ مُعْرِضُونَ",
+        "fr": "(et ceux) qui se détournent des futilités,",
+        "correct": false
+      },
+      {
+        "ref": "56:25",
+        "ar": "لَا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا تَأْثِيمًا",
+        "fr": "Ils n’y entendront ni futilité ni blasphème ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v35-B",
+    "sourate": 78,
+    "verset": 35,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils n’y entendront ni futilités ni mensonges."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:35",
+        "ar": "لَّا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّٰبًا",
+        "fr": "Ils n’y entendront ni futilités ni mensonges.",
+        "correct": true
+      },
+      {
+        "ref": "23:3",
+        "ar": "وَٱلَّذِينَ هُمْ عَنِ ٱللَّغْوِ مُعْرِضُونَ",
+        "fr": "(et ceux) qui se détournent des futilités,",
+        "correct": false
+      },
+      {
+        "ref": "21:100",
+        "ar": "لَهُمْ فِيهَا زَفِيرٌ وَهُمْ فِيهَا لَا يَسْمَعُونَ",
+        "fr": "Ils y pousseront des gémissements, et n’y entendront rien.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v36-A",
+    "sourate": 78,
+    "verset": 36,
+    "format": "A",
+    "enonce": {
+      "ar": "جَزَآءً مِّن رَّبِّكَ عَطَآءً حِسَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:36",
+        "ar": "جَزَآءً مِّن رَّبِّكَ عَطَآءً حِسَابًا",
+        "fr": "A titre de récompense de ton Seigneur et à titre de don abondant.",
+        "correct": true
+      },
+      {
+        "ref": "37:100",
+        "ar": "رَبِّ هَبْ لِى مِنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Seigneur, fais-moi don d’une [progéniture] d’entre les vertueux.\"",
+        "correct": false
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v36-B",
+    "sourate": 78,
+    "verset": 36,
+    "format": "B",
+    "enonce": {
+      "fr": "A titre de récompense de ton Seigneur et à titre de don abondant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:36",
+        "ar": "جَزَآءً مِّن رَّبِّكَ عَطَآءً حِسَابًا",
+        "fr": "A titre de récompense de ton Seigneur et à titre de don abondant.",
+        "correct": true
+      },
+      {
+        "ref": "37:100",
+        "ar": "رَبِّ هَبْ لِى مِنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Seigneur, fais-moi don d’une [progéniture] d’entre les vertueux.\"",
+        "correct": false
+      },
+      {
+        "ref": "89:22",
+        "ar": "وَجَآءَ رَبُّكَ وَٱلْمَلَكُ صَفًّا صَفًّا",
+        "fr": "et que ton Seigneur viendra ainsi que les Anges, rang par rang,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v37-A",
+    "sourate": 78,
+    "verset": 37,
+    "format": "A",
+    "enonce": {
+      "ar": "رَّبِّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَـٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:37",
+        "ar": "رَّبِّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَـٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا",
+        "fr": "du Seigneur des cieux et de la terre et de ce qui existe entre eux, le Tout Miséricordieux; ils n’osent nullement Lui adresser la parole.",
+        "correct": true
+      },
+      {
+        "ref": "47:21",
+        "ar": "طَاعَةٌ وَقَوْلٌ مَّعْرُوفٌ ۚ فَإِذَا عَزَمَ ٱلْأَمْرُ فَلَوْ صَدَقُوا۟ ٱللَّهَ لَكَانَ خَيْرًا لَّهُمْ",
+        "fr": "une obéissance et une parole convenable. Puis, quand l’affaire est décidée , il serait mieux pour eux certes, de se montrer sincères vis-à-vis d’Allah.",
+        "correct": false
+      },
+      {
+        "ref": "14:48",
+        "ar": "يَوْمَ تُبَدَّلُ ٱلْأَرْضُ غَيْرَ ٱلْأَرْضِ وَٱلسَّمَـٰوَٰتُ ۖ وَبَرَزُوا۟ لِلَّهِ ٱلْوَٰحِدِ ٱلْقَهَّارِ",
+        "fr": "au jour où la Terre sera remplacée par une autre, de même que les cieux et où (les hommes) comparaîtront devant Allah, l’Unique, Le Dominateur Suprême.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v37-B",
+    "sourate": 78,
+    "verset": 37,
+    "format": "B",
+    "enonce": {
+      "fr": "du Seigneur des cieux et de la terre et de ce qui existe entre eux, le Tout Miséricordieux; ils n’osent nullement Lui adresser la parole."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:37",
+        "ar": "رَّبِّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَـٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا",
+        "fr": "du Seigneur des cieux et de la terre et de ce qui existe entre eux, le Tout Miséricordieux; ils n’osent nullement Lui adresser la parole.",
+        "correct": true
+      },
+      {
+        "ref": "26:24",
+        "ar": "قَالَ رَبُّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَآ ۖ إِن كُنتُم مُّوقِنِينَ",
+        "fr": "\"Le Seigneur des cieux et de la Terre et de ce qui existe entre eux deux, dit [Moïse], si seulement vous pouviez en être convaincus !\"",
+        "correct": false
+      },
+      {
+        "ref": "38:10",
+        "ar": "أَمْ لَهُم مُّلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ۖ فَلْيَرْتَقُوا۟ فِى ٱلْأَسْبَـٰبِ",
+        "fr": "Ou bien ont-ils le royaume des cieux et de la terre et de ce qui existe entre eux ? Eh bien, qu’ils y montent par n’importe quel moyen!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v38-A",
+    "sourate": 78,
+    "verset": 38,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَـٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَقَالَ صَوَابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:38",
+        "ar": "يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَـٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَقَالَ صَوَابًا",
+        "fr": "Le jour où l’Esprit et les Anges se dresseront en rangs, nul ne saura parler, sauf celui à qui le Tout Miséricordieux aura accordé la permission, et qui dira la vérité.",
+        "correct": true
+      },
+      {
+        "ref": "40:51",
+        "ar": "إِنَّا لَنَنصُرُ رُسُلَنَا وَٱلَّذِينَ ءَامَنُوا۟ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَيَوْمَ يَقُومُ ٱلْأَشْهَـٰدُ",
+        "fr": "Nous secourrons, certes, Nos Messagers, et ceux qui croient, dans la vie présente tout comme au jour où les témoins [les Anges gardiens] se dresseront (le jour du Jugement),",
+        "correct": false
+      },
+      {
+        "ref": "20:109",
+        "ar": "يَوْمَئِذٍ لَّا تَنفَعُ ٱلشَّفَـٰعَةُ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَرَضِىَ لَهُۥ قَوْلًا",
+        "fr": "Ce jour-là, l’intercession ne profitera qu’à celui auquel le Tout Miséricordieux aura donné Sa permission et dont Il agréera la parole.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v38-B",
+    "sourate": 78,
+    "verset": 38,
+    "format": "B",
+    "enonce": {
+      "fr": "Le jour où l’Esprit et les Anges se dresseront en rangs, nul ne saura parler, sauf celui à qui le Tout Miséricordieux aura accordé la permission, et qui dira la vérité."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:38",
+        "ar": "يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَـٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَقَالَ صَوَابًا",
+        "fr": "Le jour où l’Esprit et les Anges se dresseront en rangs, nul ne saura parler, sauf celui à qui le Tout Miséricordieux aura accordé la permission, et qui dira la vérité.",
+        "correct": true
+      },
+      {
+        "ref": "40:51",
+        "ar": "إِنَّا لَنَنصُرُ رُسُلَنَا وَٱلَّذِينَ ءَامَنُوا۟ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَيَوْمَ يَقُومُ ٱلْأَشْهَـٰدُ",
+        "fr": "Nous secourrons, certes, Nos Messagers, et ceux qui croient, dans la vie présente tout comme au jour où les témoins [les Anges gardiens] se dresseront (le jour du Jugement),",
+        "correct": false
+      },
+      {
+        "ref": "11:105",
+        "ar": "يَوْمَ يَأْتِ لَا تَكَلَّمُ نَفْسٌ إِلَّا بِإِذْنِهِۦ ۚ فَمِنْهُمْ شَقِىٌّ وَسَعِيدٌ",
+        "fr": "Le jour où cela arrivera, nulle âme ne parlera qu’avec Sa permission (celle d’Allah). Il y aura des damnés et des heureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v39-A",
+    "sourate": 78,
+    "verset": 39,
+    "format": "A",
+    "enonce": {
+      "ar": "ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:39",
+        "ar": "ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا",
+        "fr": "Ce jour-là est inéluctable. Que celui qui veut prenne donc refuge auprès de son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "76:29",
+        "ar": "إِنَّ هَـٰذِهِۦ تَذْكِرَةٌ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ سَبِيلًا",
+        "fr": "Ceci est un rappel. Que celui qui veut prenne donc le chemin vers son Seigneur !",
+        "correct": false
+      },
+      {
+        "ref": "39:31",
+        "ar": "ثُمَّ إِنَّكُمْ يَوْمَ ٱلْقِيَـٰمَةِ عِندَ رَبِّكُمْ تَخْتَصِمُونَ",
+        "fr": "ensuite, au Jour de la Résurrection, vous vous disputerez auprès de votre Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v39-B",
+    "sourate": 78,
+    "verset": 39,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce jour-là est inéluctable. Que celui qui veut prenne donc refuge auprès de son Seigneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:39",
+        "ar": "ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا",
+        "fr": "Ce jour-là est inéluctable. Que celui qui veut prenne donc refuge auprès de son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "76:29",
+        "ar": "إِنَّ هَـٰذِهِۦ تَذْكِرَةٌ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ سَبِيلًا",
+        "fr": "Ceci est un rappel. Que celui qui veut prenne donc le chemin vers son Seigneur !",
+        "correct": false
+      },
+      {
+        "ref": "26:16",
+        "ar": "فَأْتِيَا فِرْعَوْنَ فَقُولَآ إِنَّا رَسُولُ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Rendez-vous donc tous deux auprès de Pharaon, puis dites : \"Nous sommes les Messagers du Seigneur de l’Univers,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v40-A",
+    "sourate": 78,
+    "verset": 40,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّآ أَنذَرْنَـٰكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "78:40",
+        "ar": "إِنَّآ أَنذَرْنَـٰكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا",
+        "fr": "Nous vous avons avertis d’un châtiment bien proche, le jour où l’homme verra ce que ses deux mains ont préparé ; et l’infidèle dira : \"Hélas pour moi ! Comme j’aurais aimé n’être que poussière.\"",
+        "correct": true
+      },
+      {
+        "ref": "43:38",
+        "ar": "حَتَّىٰٓ إِذَا جَآءَنَا قَالَ يَـٰلَيْتَ بَيْنِى وَبَيْنَكَ بُعْدَ ٱلْمَشْرِقَيْنِ فَبِئْسَ ٱلْقَرِينُ",
+        "fr": "Lorsque cet [homme] vient à Nous, il dira [à son démon] : \"Hélas ! Que n’y a-t-il entre toi et moi la distance entre les deux orients [l’Est et l’Ouest] !\" - Quel mauvais compagnon [que tu es] !",
+        "correct": false
+      },
+      {
+        "ref": "25:27",
+        "ar": "وَيَوْمَ يَعَضُّ ٱلظَّالِمُ عَلَىٰ يَدَيْهِ يَقُولُ يَـٰلَيْتَنِى ٱتَّخَذْتُ مَعَ ٱلرَّسُولِ سَبِيلًا",
+        "fr": "Le jour où l’injuste se mordra les deux mains et dira : \"Hélas pour moi ! Si seulement j’avais suivi chemin avec le Messager !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s78-v40-B",
+    "sourate": 78,
+    "verset": 40,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous vous avons avertis d’un châtiment bien proche, le jour où l’homme verra ce que ses deux mains ont préparé ; et l’infidèle dira : \"Hélas pour moi ! Comme j’aurais aimé n’être que poussière.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "78:40",
+        "ar": "إِنَّآ أَنذَرْنَـٰكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا",
+        "fr": "Nous vous avons avertis d’un châtiment bien proche, le jour où l’homme verra ce que ses deux mains ont préparé ; et l’infidèle dira : \"Hélas pour moi ! Comme j’aurais aimé n’être que poussière.\"",
+        "correct": true
+      },
+      {
+        "ref": "43:38",
+        "ar": "حَتَّىٰٓ إِذَا جَآءَنَا قَالَ يَـٰلَيْتَ بَيْنِى وَبَيْنَكَ بُعْدَ ٱلْمَشْرِقَيْنِ فَبِئْسَ ٱلْقَرِينُ",
+        "fr": "Lorsque cet [homme] vient à Nous, il dira [à son démon] : \"Hélas ! Que n’y a-t-il entre toi et moi la distance entre les deux orients [l’Est et l’Ouest] !\" - Quel mauvais compagnon [que tu es] !",
+        "correct": false
+      },
+      {
+        "ref": "67:5",
+        "ar": "وَلَقَدْ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِمَصَـٰبِيحَ وَجَعَلْنَـٰهَا رُجُومًا لِّلشَّيَـٰطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ ٱلسَّعِيرِ",
+        "fr": "Nous avons effectivement embelli le ciel le plus proche avec des lampes [des étoiles] dont Nous avons fait des projectiles pour lapider des diables et Nous leur avons préparé le châtiment de la Fournaise.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

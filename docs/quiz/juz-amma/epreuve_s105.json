@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s105-v1-A",
+    "sourate": 105,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "105:1",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi envers les gens de l’Eléphant.",
+        "correct": true
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      },
+      {
+        "ref": "19:2",
+        "ar": "ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُۥ زَكَرِيَّآ",
+        "fr": "C’est un récit de la miséricorde de ton Seigneur envers Son serviteur Zacharie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v1-B",
+    "sourate": 105,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "N’as-tu pas vu comment ton Seigneur a agi envers les gens de l’Eléphant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "105:1",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi envers les gens de l’Eléphant.",
+        "correct": true
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      },
+      {
+        "ref": "19:2",
+        "ar": "ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُۥ زَكَرِيَّآ",
+        "fr": "C’est un récit de la miséricorde de ton Seigneur envers Son serviteur Zacharie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v2-A",
+    "sourate": 105,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "105:2",
+        "ar": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ",
+        "fr": "N’a-t-Il pas rendu leur ruse complètement vaine ?",
+        "correct": true
+      },
+      {
+        "ref": "89:21",
+        "ar": "كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا",
+        "fr": "Prenez garde ! Quand la terre sera complètement pulvérisée,",
+        "correct": false
+      },
+      {
+        "ref": "37:26",
+        "ar": "بَلْ هُمُ ٱلْيَوْمَ مُسْتَسْلِمُونَ",
+        "fr": "Mais ce jour-là, ils seront complètement soumis,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v2-B",
+    "sourate": 105,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "N’a-t-Il pas rendu leur ruse complètement vaine ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "105:2",
+        "ar": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ",
+        "fr": "N’a-t-Il pas rendu leur ruse complètement vaine ?",
+        "correct": true
+      },
+      {
+        "ref": "89:21",
+        "ar": "كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا",
+        "fr": "Prenez garde ! Quand la terre sera complètement pulvérisée,",
+        "correct": false
+      },
+      {
+        "ref": "77:39",
+        "ar": "فَإِن كَانَ لَكُمْ كَيْدٌ فَكِيدُونِ",
+        "fr": "Si vous disposez d’une ruse, rusez donc contre Moi.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v3-A",
+    "sourate": 105,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "105:3",
+        "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+        "fr": "et envoyé sur eux des oiseaux par volées.",
+        "correct": true
+      },
+      {
+        "ref": "15:40",
+        "ar": "إِلَّا عِبَادَكَ مِنْهُمُ ٱلْمُخْلَصِينَ",
+        "fr": "à l’exception, parmi eux, de Tes serviteurs élus.\"",
+        "correct": false
+      },
+      {
+        "ref": "37:116",
+        "ar": "وَنَصَرْنَـٰهُمْ فَكَانُوا۟ هُمُ ٱلْغَـٰلِبِينَ",
+        "fr": "et les secourûmes, et ils furent eux les vainqueurs.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v3-B",
+    "sourate": 105,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et envoyé sur eux des oiseaux par volées."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "105:3",
+        "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+        "fr": "et envoyé sur eux des oiseaux par volées.",
+        "correct": true
+      },
+      {
+        "ref": "37:72",
+        "ar": "وَلَقَدْ أَرْسَلْنَا فِيهِم مُّنذِرِينَ",
+        "fr": "Et Nous avions certes envoyé parmi eux des avertisseurs.",
+        "correct": false
+      },
+      {
+        "ref": "85:20",
+        "ar": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ",
+        "fr": "alors qu’Allah, derrière eux, les cerne de toutes parts.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v4-A",
+    "sourate": 105,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "105:4",
+        "ar": "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+        "fr": "qui leur lançaient des pierres d’argile ?",
+        "correct": true
+      },
+      {
+        "ref": "51:33",
+        "ar": "لِنُرْسِلَ عَلَيْهِمْ حِجَارَةً مِّن طِينٍ",
+        "fr": "pour lancer sur eux des pierres de glaise,",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v4-B",
+    "sourate": 105,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "qui leur lançaient des pierres d’argile ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "105:4",
+        "ar": "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+        "fr": "qui leur lançaient des pierres d’argile ?",
+        "correct": true
+      },
+      {
+        "ref": "51:33",
+        "ar": "لِنُرْسِلَ عَلَيْهِمْ حِجَارَةً مِّن طِينٍ",
+        "fr": "pour lancer sur eux des pierres de glaise,",
+        "correct": false
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v5-A",
+    "sourate": 105,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "105:5",
+        "ar": "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ",
+        "fr": "Et Il les a rendus semblables à une paille mâchée.",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "104:6",
+        "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+        "fr": "Le Feu attisé d’Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s105-v5-B",
+    "sourate": 105,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et Il les a rendus semblables à une paille mâchée."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "105:5",
+        "ar": "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ",
+        "fr": "Et Il les a rendus semblables à une paille mâchée.",
+        "correct": true
+      },
+      {
+        "ref": "37:49",
+        "ar": "كَأَنَّهُنَّ بَيْضٌ مَّكْنُونٌ",
+        "fr": "semblables au blanc bien préservé de l’œuf .",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

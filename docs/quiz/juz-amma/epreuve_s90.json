@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "s90-v1-A",
+    "sourate": 90,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:1",
+        "ar": "لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ",
+        "fr": "Non !... Je jure par cette Cité!",
+        "correct": true
+      },
+      {
+        "ref": "84:16",
+        "ar": "فَلَآ أُقْسِمُ بِٱلشَّفَقِ",
+        "fr": "Non !... Je jure par le crépuscule,",
+        "correct": false
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v1-B",
+    "sourate": 90,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Non !... Je jure par cette Cité!"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:1",
+        "ar": "لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ",
+        "fr": "Non !... Je jure par cette Cité!",
+        "correct": true
+      },
+      {
+        "ref": "84:16",
+        "ar": "فَلَآ أُقْسِمُ بِٱلشَّفَقِ",
+        "fr": "Non !... Je jure par le crépuscule,",
+        "correct": false
+      },
+      {
+        "ref": "86:14",
+        "ar": "وَمَا هُوَ بِٱلْهَزْلِ",
+        "fr": "et non point une plaisanterie frivole !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v2-A",
+    "sourate": 90,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنتَ حِلٌّۢ بِهَـٰذَا ٱلْبَلَدِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:2",
+        "ar": "وَأَنتَ حِلٌّۢ بِهَـٰذَا ٱلْبَلَدِ",
+        "fr": "et toi, tu es un résident dans cette cité -",
+        "correct": true
+      },
+      {
+        "ref": "56:91",
+        "ar": "فَسَلَـٰمٌ لَّكَ مِنْ أَصْحَـٰبِ ٱلْيَمِينِ",
+        "fr": "il sera [accueilli par ces mots] : “Paix à toi” de la part des gens de la droite.",
+        "correct": false
+      },
+      {
+        "ref": "89:27",
+        "ar": "يَـٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+        "fr": "\"ô toi, âme apaisée,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v2-B",
+    "sourate": 90,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "et toi, tu es un résident dans cette cité -"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:2",
+        "ar": "وَأَنتَ حِلٌّۢ بِهَـٰذَا ٱلْبَلَدِ",
+        "fr": "et toi, tu es un résident dans cette cité -",
+        "correct": true
+      },
+      {
+        "ref": "20:35",
+        "ar": "إِنَّكَ كُنتَ بِنَا بَصِيرًا",
+        "fr": "Et Toi, certes, Tu es Très Clairvoyant sur nous.\"",
+        "correct": false
+      },
+      {
+        "ref": "88:21",
+        "ar": "فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌ",
+        "fr": "Eh bien, rappelle ! Tu n’es qu’un rappeleur,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v3-A",
+    "sourate": 90,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَوَالِدٍ وَمَا وَلَدَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:3",
+        "ar": "وَوَالِدٍ وَمَا وَلَدَ",
+        "fr": "Et par le père et ce qu’il engendre !",
+        "correct": true
+      },
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": false
+      },
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v3-B",
+    "sourate": 90,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par le père et ce qu’il engendre !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:3",
+        "ar": "وَوَالِدٍ وَمَا وَلَدَ",
+        "fr": "Et par le père et ce qu’il engendre !",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v4-A",
+    "sourate": 90,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": true
+      },
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "86:5",
+        "ar": "فَلْيَنظُرِ ٱلْإِنسَـٰنُ مِمَّ خُلِقَ",
+        "fr": "Que l’homme considère donc de quoi il a été créé.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v4-B",
+    "sourate": 90,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous avons, certes, créé l’homme pour une vie de lutte."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": true
+      },
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "55:14",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِن صَلْصَـٰلٍ كَٱلْفَخَّارِ",
+        "fr": "Il a créé l’homme d’argile sonnante comme la poterie ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v5-A",
+    "sourate": 90,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": true
+      },
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": false
+      },
+      {
+        "ref": "75:3",
+        "ar": "أَيَحْسَبُ ٱلْإِنسَـٰنُ أَلَّن نَّجْمَعَ عِظَامَهُۥ",
+        "fr": "L’homme, pense-t-il que Nous ne réunirons jamais ses os ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v5-B",
+    "sourate": 90,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Pense-t-il que personne ne pourra rien contre lui ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": true
+      },
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": false
+      },
+      {
+        "ref": "75:36",
+        "ar": "أَيَحْسَبُ ٱلْإِنسَـٰنُ أَن يُتْرَكَ سُدًى",
+        "fr": "L’homme pense-t-il qu’on le laissera sans obligation à observer ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v6-A",
+    "sourate": 90,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:6",
+        "ar": "يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا",
+        "fr": "Il dit : \"J’ai gaspillé beaucoup de biens.\"",
+        "correct": true
+      },
+      {
+        "ref": "15:37",
+        "ar": "قَالَ فَإِنَّكَ مِنَ ٱلْمُنظَرِينَ",
+        "fr": "[Allah] dit : \" Tu es de ceux à qui ce délai est accordé,",
+        "correct": false
+      },
+      {
+        "ref": "19:88",
+        "ar": "وَقَالُوا۟ ٱتَّخَذَ ٱلرَّحْمَـٰنُ وَلَدًا",
+        "fr": "Et ils ont dit : \"Le Tout Miséricordieux S’est attribué un enfant !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v6-B",
+    "sourate": 90,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Il dit : \"J’ai gaspillé beaucoup de biens.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:6",
+        "ar": "يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا",
+        "fr": "Il dit : \"J’ai gaspillé beaucoup de biens.\"",
+        "correct": true
+      },
+      {
+        "ref": "74:12",
+        "ar": "وَجَعَلْتُ لَهُۥ مَالًا مَّمْدُودًا",
+        "fr": "et à qui J’ai donné des biens étendus,",
+        "correct": false
+      },
+      {
+        "ref": "20:33",
+        "ar": "كَىْ نُسَبِّحَكَ كَثِيرًا",
+        "fr": "afin que nous Te glorifions beaucoup,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v7-A",
+    "sourate": 90,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": true
+      },
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": false
+      },
+      {
+        "ref": "81:23",
+        "ar": "وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ",
+        "fr": "Il l’a effectivement vu (Gabriel), au clair horizon,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v7-B",
+    "sourate": 90,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Pense-t-il que nul ne l’a vu?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": true
+      },
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": false
+      },
+      {
+        "ref": "53:18",
+        "ar": "لَقَدْ رَأَىٰ مِنْ ءَايَـٰتِ رَبِّهِ ٱلْكُبْرَىٰٓ",
+        "fr": "Il a bien vu certaines des grandes merveilles de son Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v8-A",
+    "sourate": 90,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ نَجْعَل لَّهُۥ عَيْنَيْنِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:8",
+        "ar": "أَلَمْ نَجْعَل لَّهُۥ عَيْنَيْنِ",
+        "fr": "Ne lui avons-Nous pas assigné deux yeux,",
+        "correct": true
+      },
+      {
+        "ref": "37:63",
+        "ar": "إِنَّا جَعَلْنَـٰهَا فِتْنَةً لِّلظَّـٰلِمِينَ",
+        "fr": "Nous l’avons assigné en épreuve aux injustes.",
+        "correct": false
+      },
+      {
+        "ref": "78:11",
+        "ar": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا",
+        "fr": "et assigné le jour pour les affaires de la vie,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v8-B",
+    "sourate": 90,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne lui avons-Nous pas assigné deux yeux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:8",
+        "ar": "أَلَمْ نَجْعَل لَّهُۥ عَيْنَيْنِ",
+        "fr": "Ne lui avons-Nous pas assigné deux yeux,",
+        "correct": true
+      },
+      {
+        "ref": "37:63",
+        "ar": "إِنَّا جَعَلْنَـٰهَا فِتْنَةً لِّلظَّـٰلِمِينَ",
+        "fr": "Nous l’avons assigné en épreuve aux injustes.",
+        "correct": false
+      },
+      {
+        "ref": "55:72",
+        "ar": "حُورٌ مَّقْصُورَٰتٌ فِى ٱلْخِيَامِ",
+        "fr": "Des femmes aux grands yeux noirs cloîtrées dans les tentes,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v11-A",
+    "sourate": 90,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:11",
+        "ar": "فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ",
+        "fr": "Or, il ne s’engage pas dans la voie difficile !",
+        "correct": true
+      },
+      {
+        "ref": "18:89",
+        "ar": "ثُمَّ أَتْبَعَ سَبَبًا",
+        "fr": "Puis, il suivit (une autre) voie.",
+        "correct": false
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v11-B",
+    "sourate": 90,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Or, il ne s’engage pas dans la voie difficile !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:11",
+        "ar": "فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ",
+        "fr": "Or, il ne s’engage pas dans la voie difficile !",
+        "correct": true
+      },
+      {
+        "ref": "56:15",
+        "ar": "عَلَىٰ سُرُرٍ مَّوْضُونَةٍ",
+        "fr": "sur des lits ornés [d’or et de pierreries],",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v12-A",
+    "sourate": 90,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": true
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      },
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v12-B",
+    "sourate": 90,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce qu’est la voie difficile ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": true
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      },
+      {
+        "ref": "83:19",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ",
+        "fr": "et qui te dira ce qu’est 'Illiyûn ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v14-A",
+    "sourate": 90,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:14",
+        "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+        "fr": "ou nourrir, en un jour de famine,",
+        "correct": true
+      },
+      {
+        "ref": "69:34",
+        "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "Et n’incitait pas à nourrir le pauvre.",
+        "correct": false
+      },
+      {
+        "ref": "75:10",
+        "ar": "يَقُولُ ٱلْإِنسَـٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+        "fr": "l’homme, ce jour-là, dira : \"Où fuir ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v14-B",
+    "sourate": 90,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "ou nourrir, en un jour de famine,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:14",
+        "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+        "fr": "ou nourrir, en un jour de famine,",
+        "correct": true
+      },
+      {
+        "ref": "69:34",
+        "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "Et n’incitait pas à nourrir le pauvre.",
+        "correct": false
+      },
+      {
+        "ref": "51:13",
+        "ar": "يَوْمَ هُمْ عَلَى ٱلنَّارِ يُفْتَنُونَ",
+        "fr": "Le jour où ils seront éprouvés au Feu :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v15-A",
+    "sourate": 90,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "يَتِيمًا ذَا مَقْرَبَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:15",
+        "ar": "يَتِيمًا ذَا مَقْرَبَةٍ",
+        "fr": "un orphelin proche parent.",
+        "correct": true
+      },
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": false
+      },
+      {
+        "ref": "92:4",
+        "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+        "fr": "Vos efforts sont divergents.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v15-B",
+    "sourate": 90,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "un orphelin proche parent."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:15",
+        "ar": "يَتِيمًا ذَا مَقْرَبَةٍ",
+        "fr": "un orphelin proche parent.",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v16-A",
+    "sourate": 90,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:16",
+        "ar": "أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ",
+        "fr": "ou un pauvre dans le dénouement.",
+        "correct": true
+      },
+      {
+        "ref": "74:44",
+        "ar": "وَلَمْ نَكُ نُطْعِمُ ٱلْمِسْكِينَ",
+        "fr": "et nous ne nourrissions pas le pauvre,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v16-B",
+    "sourate": 90,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "ou un pauvre dans le dénouement."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:16",
+        "ar": "أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ",
+        "fr": "ou un pauvre dans le dénouement.",
+        "correct": true
+      },
+      {
+        "ref": "74:44",
+        "ar": "وَلَمْ نَكُ نُطْعِمُ ٱلْمِسْكِينَ",
+        "fr": "et nous ne nourrissions pas le pauvre,",
+        "correct": false
+      },
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v17-A",
+    "sourate": 90,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:17",
+        "ar": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
+        "fr": "Et c’est être, en outre, de ceux qui croient et s’enjoignent mutuellement l’endurance, et s’enjoignent mutuellement la miséricorde.",
+        "correct": true
+      },
+      {
+        "ref": "103:3",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres, s’enjoignent mutuellement la vérité et s’enjoignent mutuellement l’endurance.",
+        "correct": false
+      },
+      {
+        "ref": "45:20",
+        "ar": "هَـٰذَا بَصَـٰٓئِرُ لِلنَّاسِ وَهُدًى وَرَحْمَةٌ لِّقَوْمٍ يُوقِنُونَ",
+        "fr": "Ceci [le Coran] constitue pour les hommes une source de clarté, un guide et une miséricorde pour les gens qui croient avec certitude.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v17-B",
+    "sourate": 90,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "Et c’est être, en outre, de ceux qui croient et s’enjoignent mutuellement l’endurance, et s’enjoignent mutuellement la miséricorde."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:17",
+        "ar": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
+        "fr": "Et c’est être, en outre, de ceux qui croient et s’enjoignent mutuellement l’endurance, et s’enjoignent mutuellement la miséricorde.",
+        "correct": true
+      },
+      {
+        "ref": "103:3",
+        "ar": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "fr": "sauf ceux qui croient et accomplissent les bonnes œuvres, s’enjoignent mutuellement la vérité et s’enjoignent mutuellement l’endurance.",
+        "correct": false
+      },
+      {
+        "ref": "7:52",
+        "ar": "وَلَقَدْ جِئْنَـٰهُم بِكِتَـٰبٍ فَصَّلْنَـٰهُ عَلَىٰ عِلْمٍ هُدًى وَرَحْمَةً لِّقَوْمٍ يُؤْمِنُونَ",
+        "fr": "Nous leurs avons, certes, apporté un Livre que Nous avons détaillé, en toute connaissance, à titre de guide et de miséricorde pour les gens qui croient.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v18-A",
+    "sourate": 90,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:18",
+        "ar": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ",
+        "fr": "Ceux-là sont les gens de la droite ;",
+        "correct": true
+      },
+      {
+        "ref": "74:39",
+        "ar": "إِلَّآ أَصْحَـٰبَ ٱلْيَمِينِ",
+        "fr": "Sauf les gens de la droite (les élus) :",
+        "correct": false
+      },
+      {
+        "ref": "69:45",
+        "ar": "لَأَخَذْنَا مِنْهُ بِٱلْيَمِينِ",
+        "fr": "Nous l’aurions saisi de la main droite,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v18-B",
+    "sourate": 90,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux-là sont les gens de la droite ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:18",
+        "ar": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ",
+        "fr": "Ceux-là sont les gens de la droite ;",
+        "correct": true
+      },
+      {
+        "ref": "74:39",
+        "ar": "إِلَّآ أَصْحَـٰبَ ٱلْيَمِينِ",
+        "fr": "Sauf les gens de la droite (les élus) :",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v19-A",
+    "sourate": 90,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِنَا هُمْ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:19",
+        "ar": "وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِنَا هُمْ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ",
+        "fr": "alors que ceux qui ne croient pas en Nos versets sont les gens de la gauche.",
+        "correct": true
+      },
+      {
+        "ref": "56:9",
+        "ar": "وَأَصْحَـٰبُ ٱلْمَشْـَٔمَةِ مَآ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ",
+        "fr": "Et les gens de la gauche - que sont les gens de la gauche ?",
+        "correct": false
+      },
+      {
+        "ref": "83:13",
+        "ar": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ",
+        "fr": "qui, lorsque Nos versets lui sont récités, dit : \"[Ce sont] des contes d’anciens !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v19-B",
+    "sourate": 90,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "alors que ceux qui ne croient pas en Nos versets sont les gens de la gauche."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:19",
+        "ar": "وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِنَا هُمْ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ",
+        "fr": "alors que ceux qui ne croient pas en Nos versets sont les gens de la gauche.",
+        "correct": true
+      },
+      {
+        "ref": "56:9",
+        "ar": "وَأَصْحَـٰبُ ٱلْمَشْـَٔمَةِ مَآ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ",
+        "fr": "Et les gens de la gauche - que sont les gens de la gauche ?",
+        "correct": false
+      },
+      {
+        "ref": "74:16",
+        "ar": "كَلَّآ ۖ إِنَّهُۥ كَانَ لِـَٔايَـٰتِنَا عَنِيدًا",
+        "fr": "Pas du tout ! Car il reniait nos versets (le Coran) avec entêtement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v20-A",
+    "sourate": 90,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": true
+      },
+      {
+        "ref": "104:8",
+        "ar": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ",
+        "fr": "Il se refermera sur eux,",
+        "correct": false
+      },
+      {
+        "ref": "88:4",
+        "ar": "تَصْلَىٰ نَارًا حَامِيَةً",
+        "fr": "Ils brûleront dans un Feu ardent,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s90-v20-B",
+    "sourate": 90,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Feu se refermera sur eux."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": true
+      },
+      {
+        "ref": "104:8",
+        "ar": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ",
+        "fr": "Il se refermera sur eux,",
+        "correct": false
+      },
+      {
+        "ref": "85:5",
+        "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+        "fr": "au feu plein de combustible,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

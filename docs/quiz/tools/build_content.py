@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Construit les packs de contenu du quiz Coran Wolof et le manifeste.
+
+Usage : python3 docs/quiz/tools/build_content.py   (depuis n'importe où)
+Sortie : docs/quiz/dist/manifest.json + docs/quiz/dist/packs/<pack>-<hash>.json.gz
+Puis : mettre en ligne le dossier dist/ (le manifeste en dernier). L'app le lit au lancement.
+"""
+import json, glob, gzip, hashlib, os, re, sys, unicodedata, datetime
+Q = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def L(p): return json.load(open(os.path.join(Q, p), encoding='utf-8'))
+errs, warns = [], []
+def err(m): errs.append(m)
+def warn(m): warns.append(m)
+def norm(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace('‘','').replace("'",'').replace(' ','-')
+
+index = L('devine/index-versets.json')
+REFS = {v['ref'] for v in index}
+NV = {}
+for v in index: NV[v['sourate']] = max(NV.get(v['sourate'], 0), v['verset'])
+def chk_ref(r, ctx):
+    if r not in REFS: err(f'{ctx} : référence inconnue {r}')
+
+DROP = {'sources', 'explication_sources', 'accroche_statut', 'statut', 'verif_ia', 'question_v4', 'choix_v4', 'reformulation', 'relecture', 'revue_finale', 'retrait'}
+def clean(o): return {k: v for k, v in o.items() if k not in DROP}
+def chk_q(q, ctx):
+    ch = q.get('choix', [])
+    if len(ch) != 3: err(f'{ctx} {q.get("id")} : {len(ch)} choix au lieu de 3')
+    if sum(1 for c in ch if c.get('correct')) != 1: err(f'{ctx} {q.get("id")} : il faut exactement 1 bonne réponse')
+
+ids = {}
+def reg(i, ctx):
+    if i in ids: err(f'identifiant en double : {i} ({ctx} et {ids[i]})')
+    ids[i] = ctx
+
+# --- récits
+recits = [clean(q) for q in L('variantes/questions-personnages_v6.json')]
+for q in recits:
+    reg(q['id'], 'recits'); chk_q(q, 'recits')
+    l = q.get('lien') or {}
+    if l.get('surah') and l.get('ayah'):
+        chk_ref(f"{l['surah']}:{l['ayah']}", q['id'])
+        if l.get('ayah_fin'): chk_ref(f"{l['surah']}:{l['ayah_fin']}", q['id'] + ' (fin)')
+    vi = q.get('verset_indice')  # absent ou null = pas de coup de pouce « Voir le verset »
+    if vi: chk_ref(f"{vi['surah']}:{vi['ayah']}", q['id'] + ' (indice)')
+manches = []
+for m in L('verification/manches_v2.json'):
+    m = clean(m); m['id'] = f"m-{norm(m['personnage'])}-{m['manche']}"; reg(m['id'], 'manches'); manches.append(m)
+# --- liste des récits : ordre, nom arabe (config/recits.json) ; manches, questions et sourates calculées
+liste_recits = []
+cfg_recits = L('config/recits.json')['recits']
+persos_q = {q['personnage'] for q in recits}
+for i, r in enumerate(cfg_recits, 1):
+    p = r['personnage']; rid = norm(p)
+    ms = sorted((m for m in manches if m['personnage'] == p), key=lambda m: m['manche'])
+    v1 = [q for q in recits if q['personnage'] == p and q.get('variante') == 1]
+    if not ms or not v1: err(f'config/recits.json : récit sans manche ou sans question : {p}')
+    if [m['manche'] for m in ms] != list(range(1, len(ms) + 1)): err(f'{p} : manches non numérotées de 1 à {len(ms)}')
+    sour_r = sorted({(q.get('lien') or {}).get('surah') for q in v1} - {None})
+    liste_recits.append({'id': rid, 'ordre': i, 'personnage': p, 'nom_ar': r['nom_ar'], 'manches': [m['id'] for m in ms],
+                         'nb_manches': len(ms), 'nb_questions': len(v1), 'etoiles_max': 3 * len(ms), 'sourates': sour_r})
+for p in persos_q - {r['personnage'] for r in cfg_recits}: err(f'config/recits.json : récit manquant : {p}')
+# --- sourates (savoirs)
+sour = [clean(q) for q in L('verification/questions-theme1-sourates_v2.json') + L('verification/questions-sourates-sens-numeros_v2.json')]
+for q in sour: reg(q['id'], 'sourates'); chk_q(q, 'sourates')
+# --- épreuve : références seulement (les textes viennent de la base de l'app)
+epr = []
+for f in sorted(glob.glob(os.path.join(Q, '*/epreuve_s*.json'))):
+    for q in json.load(open(f, encoding='utf-8')):
+        reg(q['id'], 'epreuve'); chk_q(q, 'epreuve')
+        for c in q['choix']: chk_ref(c['ref'], q['id'])
+        epr.append({'id': q['id'], 's': q['sourate'], 'v': q['verset'], 'f': q['format'], 'p': q.get('partie'),
+                    'c': [c['ref'] for c in q['choix']], 'ok': [i for i, c in enumerate(q['choix']) if c['correct']][0]})
+# --- devine : identifiant stable par sourate et niveau
+dev = []
+for e in L('devine/devine-extraits.json'):
+    i = f"dv-{e['sourate']}-{e['niveau']}"; reg(i, 'devine')
+    for a in range(e['verset_debut'], e['verset_fin'] + 1): chk_ref(f"{e['sourate']}:{a}", i)
+    dev.append({'id': i, 'sourate': e['sourate'], 'niveau': e['niveau'], 'debut': e['verset_debut'], 'fin': e['verset_fin'], 'note': e.get('note')})
+# --- rappels et invocations
+rap = [clean(r) for r in L('rappels/rappels_v2.json')]
+dua = [clean(d) for d in L('rappels/duaas_v2.json')]
+for r in rap + dua:
+    reg(r['id'], 'rappels')
+    for a in range(r['verset_debut'], r['verset_fin'] + 1): chk_ref(f"{r['sourate']}:{a}", r['id'])
+# --- cohérence manches / questions
+cnt = {}
+for q in recits:
+    if q.get('variante') == 1: k = ('-'.join(q['id'].split('-')[:-2]), q.get('manche')); cnt[k] = cnt.get(k, 0) + 1
+for m in manches:
+    k = (m['id'][2:].rsplit('-', 1)[0], m['manche'])
+    n = cnt.get(k)
+    if n is not None and n != m.get('nb_questions'): warn(f"{m['id']} : nb_questions={m.get('nb_questions')} mais {n} questions v1")
+# --- retraits
+ret = L('config/retraits.json').get('ids', [])
+for i in ret:
+    if i not in ids: warn(f'retrait inconnu : {i}')
+
+# --- traduction française affichée par le quiz : édition Quran.ai de Hamidullah (validée),
+#     et non celle du package quran de l'app, qui est une autre édition (verification/comparaison-textes-package-quran.md).
+#     L'arabe vient du package quran (différences d'encodage seulement).
+HFR = L('textes/hamidullah-fr-quranai.json')['versets']
+def textes_fr(refs, ctx):
+    out = {}
+    for r in sorted(refs, key=lambda x: tuple(map(int, x.split(':')))):
+        if r in HFR: out[r] = HFR[r]
+        else: err(f'{ctx} : pas de traduction pour {r}')
+    return out
+refs_recits = set()
+for q in recits:
+    l = q.get('lien') or {}
+    if l.get('surah') and l.get('ayah'):
+        for a in range(l['ayah'], (l.get('ayah_fin') or l['ayah']) + 1): refs_recits.add(f"{l['surah']}:{a}")
+    vi = q.get('verset_indice')
+    if vi: refs_recits.add(f"{vi['surah']}:{vi['ayah']}")
+fr_recits = textes_fr(refs_recits, 'recits')
+fr_epreuve = textes_fr({r for q in epr for r in q['c']}, 'epreuve')
+
+packs = {
+    'regles': L('config/regles.json'),
+    'textes': L('textes/textes-quiz.json'),
+    'recits': {'recits': liste_recits, 'questions': recits, 'manches': manches, 'textes_fr': fr_recits},
+    'sourates': {'questions': sour},
+    'epreuve': {'questions': epr, 'textes_fr': fr_epreuve},
+    'devine': {'extraits': dev},
+    'memorisation': {'versets': index},
+    'rappels': {'rappels': rap},
+    'invocations': {'invocations': dua},
+    'audio': {'recitateurs': L('audio/recitateurs.json'), 'lots': L('audio/packs-basfar.json'), 'tailles_basfar_32': L('audio/basfar-32-tailles.json')},
+}
+VAGUE = {'regles': 0, 'textes': 0, 'recits': 1, 'sourates': 1, 'epreuve': 1, 'audio': 2, 'devine': 2, 'memorisation': 3, 'rappels': 0, 'invocations': 0}
+
+if errs:
+    print('ÉCHEC :', len(errs), 'erreur(s)'); [print('  -', e) for e in errs[:50]]; sys.exit(1)
+
+out = os.path.join(Q, 'dist'); os.makedirs(os.path.join(out, 'packs'), exist_ok=True)
+for f in glob.glob(os.path.join(out, 'packs', '*')):
+    try: os.remove(f)  # anciens packs (leur nom contient l'empreinte : un pack inchangé garde le même nom)
+    except OSError: pass
+man = {'schema': 1, 'genere_le': datetime.datetime.now().isoformat(timespec='seconds'), 'app_version_min': '1.0.0', 'retraits': ret, 'packs': []}
+allh = hashlib.sha256()
+for pid, data in packs.items():
+    raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode('utf-8')
+    h = hashlib.sha256(raw).hexdigest(); allh.update(h.encode())
+    gz = gzip.compress(raw, 9, mtime=0); name = f'{pid}-{h[:12]}.json.gz'
+    open(os.path.join(out, 'packs', name), 'wb').write(gz)
+    man['packs'].append({'id': pid, 'version': h[:12], 'fichier': f'packs/{name}', 'sha256_json': h,
+                         'octets_gz': len(gz), 'octets_json': len(raw), 'requis_des_vague': VAGUE[pid]})
+man['version_contenu'] = datetime.date.today().strftime('%Y%m%d') + '-' + allh.hexdigest()[:8]
+json.dump(man, open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('OK version', man['version_contenu'])
+for p in man['packs']: print(f"  {p['id']:13s} {p['octets_gz']/1000:8.1f} Ko gz  ({p['octets_json']/1e6:.2f} Mo json)")
+print('  total', round(sum(p['octets_gz'] for p in man['packs'])/1e6, 2), 'Mo gz')
+if warns: print('Avertissements :', len(warns)); [print('  -', w) for w in warns[:30]]

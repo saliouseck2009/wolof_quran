@@ -1,0 +1,194 @@
+[
+  {
+    "id": "s112-v1-A",
+    "sourate": 112,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "112:1",
+        "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+        "fr": "Dis : \"Il est Allah, Unique.",
+        "correct": true
+      },
+      {
+        "ref": "37:4",
+        "ar": "إِنَّ إِلَـٰهَكُمْ لَوَٰحِدٌ",
+        "fr": "\"Votre Dieu est en vérité unique,",
+        "correct": false
+      },
+      {
+        "ref": "38:84",
+        "ar": "قَالَ فَٱلْحَقُّ وَٱلْحَقَّ أَقُولُ",
+        "fr": "(Allah) dit : \"En vérité, et c’est la vérité que je dis,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s112-v1-B",
+    "sourate": 112,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Il est Allah, Unique."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "112:1",
+        "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+        "fr": "Dis : \"Il est Allah, Unique.",
+        "correct": true
+      },
+      {
+        "ref": "37:4",
+        "ar": "إِنَّ إِلَـٰهَكُمْ لَوَٰحِدٌ",
+        "fr": "\"Votre Dieu est en vérité unique,",
+        "correct": false
+      },
+      {
+        "ref": "37:18",
+        "ar": "قُلْ نَعَمْ وَأَنتُمْ دَٰخِرُونَ",
+        "fr": "Dis : \"Oui ! Et vous vous humilierez.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s112-v3-A",
+    "sourate": 112,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "112:3",
+        "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "fr": "Il n’a jamais engendré, n’a pas été engendré non plus.",
+        "correct": true
+      },
+      {
+        "ref": "37:152",
+        "ar": "وَلَدَ ٱللَّهُ وَإِنَّهُمْ لَكَـٰذِبُونَ",
+        "fr": "\"Allah a engendré\" ; mais ce sont certainement des menteurs !",
+        "correct": false
+      },
+      {
+        "ref": "69:38",
+        "ar": "فَلَآ أُقْسِمُ بِمَا تُبْصِرُونَ",
+        "fr": "Mais non... Je jure par ce que vous voyez,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s112-v3-B",
+    "sourate": 112,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Il n’a jamais engendré, n’a pas été engendré non plus."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "112:3",
+        "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "fr": "Il n’a jamais engendré, n’a pas été engendré non plus.",
+        "correct": true
+      },
+      {
+        "ref": "37:152",
+        "ar": "وَلَدَ ٱللَّهُ وَإِنَّهُمْ لَكَـٰذِبُونَ",
+        "fr": "\"Allah a engendré\" ; mais ce sont certainement des menteurs !",
+        "correct": false
+      },
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s112-v4-A",
+    "sourate": 112,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "112:4",
+        "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+        "fr": "Et nul n’est égal à Lui.\"",
+        "correct": true
+      },
+      {
+        "ref": "89:25",
+        "ar": "فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌ",
+        "fr": "Ce jour-là donc, nul ne saura châtier comme Lui châtie,",
+        "correct": false
+      },
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s112-v4-B",
+    "sourate": 112,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Et nul n’est égal à Lui.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "112:4",
+        "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+        "fr": "Et nul n’est égal à Lui.\"",
+        "correct": true
+      },
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": false
+      },
+      {
+        "ref": "52:8",
+        "ar": "مَّا لَهُۥ مِن دَافِعٍ",
+        "fr": "Nul ne pourra le repousser.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

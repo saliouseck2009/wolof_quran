@@ -1,0 +1,834 @@
+[
+  {
+    "id": "s61-v1-A",
+    "sourate": 61,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:1",
+        "ar": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+        "fr": "Ce qui est dans les cieux et ce qui est sur la terre glorifient Allah, et Il est le Puissant, le Sage.",
+        "correct": true
+      },
+      {
+        "ref": "62:1",
+        "ar": "يُسَبِّحُ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ٱلْمَلِكِ ٱلْقُدُّوسِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
+        "fr": "Ce qui est dans les cieux et ce qui sur la Terre glorifient Allah, le Souverain, le Pur, le Puissant, le Sage.",
+        "correct": false
+      },
+      {
+        "ref": "57:1",
+        "ar": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+        "fr": "Tout ce qui est dans les cieux et la terre glorifie Allah. Et c’est Lui le Puissant, le Sage.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v1-B",
+    "sourate": 61,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce qui est dans les cieux et ce qui est sur la terre glorifient Allah, et Il est le Puissant, le Sage."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:1",
+        "ar": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+        "fr": "Ce qui est dans les cieux et ce qui est sur la terre glorifient Allah, et Il est le Puissant, le Sage.",
+        "correct": true
+      },
+      {
+        "ref": "62:1",
+        "ar": "يُسَبِّحُ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ٱلْمَلِكِ ٱلْقُدُّوسِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
+        "fr": "Ce qui est dans les cieux et ce qui sur la Terre glorifient Allah, le Souverain, le Pur, le Puissant, le Sage.",
+        "correct": false
+      },
+      {
+        "ref": "48:7",
+        "ar": "وَلِلَّهِ جُنُودُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَزِيزًا حَكِيمًا",
+        "fr": "A Allah appartiennent les armées des cieux et de la Terre ; et Allah est Puissant et Sage.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v2-A",
+    "sourate": 61,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:2",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ",
+        "fr": "Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?",
+        "correct": true
+      },
+      {
+        "ref": "7:76",
+        "ar": "قَالَ ٱلَّذِينَ ٱسْتَكْبَرُوٓا۟ إِنَّا بِٱلَّذِىٓ ءَامَنتُم بِهِۦ كَـٰفِرُونَ",
+        "fr": "Ceux qui s’enflaient d’orgueil dirent : \"Nous, nous ne croyons certainement pas en ce que vous avez cru.\"",
+        "correct": false
+      },
+      {
+        "ref": "15:32",
+        "ar": "قَالَ يَـٰٓإِبْلِيسُ مَا لَكَ أَلَّا تَكُونَ مَعَ ٱلسَّـٰجِدِينَ",
+        "fr": "Alors [Allah] dit : \"Ô Iblis ! Pourquoi n’es-tu pas au nombre des prosternés ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v2-B",
+    "sourate": 61,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:2",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ",
+        "fr": "Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?",
+        "correct": true
+      },
+      {
+        "ref": "7:76",
+        "ar": "قَالَ ٱلَّذِينَ ٱسْتَكْبَرُوٓا۟ إِنَّا بِٱلَّذِىٓ ءَامَنتُم بِهِۦ كَـٰفِرُونَ",
+        "fr": "Ceux qui s’enflaient d’orgueil dirent : \"Nous, nous ne croyons certainement pas en ce que vous avez cru.\"",
+        "correct": false
+      },
+      {
+        "ref": "3:71",
+        "ar": "يَـٰٓأَهْلَ ٱلْكِتَـٰبِ لِمَ تَلْبِسُونَ ٱلْحَقَّ بِٱلْبَـٰطِلِ وَتَكْتُمُونَ ٱلْحَقَّ وَأَنتُمْ تَعْلَمُونَ",
+        "fr": "Ô gens du Livre ! Pourquoi mêlez-vous le faux au vrai et cachez- vous sciemment la vérité ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v3-A",
+    "sourate": 61,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "كَبُرَ مَقْتًا عِندَ ٱللَّهِ أَن تَقُولُوا۟ مَا لَا تَفْعَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:3",
+        "ar": "كَبُرَ مَقْتًا عِندَ ٱللَّهِ أَن تَقُولُوا۟ مَا لَا تَفْعَلُونَ",
+        "fr": "C’est une grande abomination auprès d’Allah que de dire ce que vous ne faites pas.",
+        "correct": true
+      },
+      {
+        "ref": "2:169",
+        "ar": "إِنَّمَا يَأْمُرُكُم بِٱلسُّوٓءِ وَٱلْفَحْشَآءِ وَأَن تَقُولُوا۟ عَلَى ٱللَّهِ مَا لَا تَعْلَمُونَ",
+        "fr": "Il ne vous commande que le mal et la turpitude et de dire contre Allah ce que vous ne savez pas.",
+        "correct": false
+      },
+      {
+        "ref": "33:47",
+        "ar": "وَبَشِّرِ ٱلْمُؤْمِنِينَ بِأَنَّ لَهُم مِّنَ ٱللَّهِ فَضْلًا كَبِيرًا",
+        "fr": "Et fait aux croyants la bonne annonce qu’ils recevront d’Allah une grande grâce.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v3-B",
+    "sourate": 61,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est une grande abomination auprès d’Allah que de dire ce que vous ne faites pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:3",
+        "ar": "كَبُرَ مَقْتًا عِندَ ٱللَّهِ أَن تَقُولُوا۟ مَا لَا تَفْعَلُونَ",
+        "fr": "C’est une grande abomination auprès d’Allah que de dire ce que vous ne faites pas.",
+        "correct": true
+      },
+      {
+        "ref": "2:169",
+        "ar": "إِنَّمَا يَأْمُرُكُم بِٱلسُّوٓءِ وَٱلْفَحْشَآءِ وَأَن تَقُولُوا۟ عَلَى ٱللَّهِ مَا لَا تَعْلَمُونَ",
+        "fr": "Il ne vous commande que le mal et la turpitude et de dire contre Allah ce que vous ne savez pas.",
+        "correct": false
+      },
+      {
+        "ref": "47:7",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ",
+        "fr": "Ô vous qui croyez ! si vous faites triompher (la cause d’) Allah, Il vous fera triompher et raffermira vos pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v4-A",
+    "sourate": 61,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَـٰتِلُونَ فِى سَبِيلِهِۦ صَفًّا كَأَنَّهُم بُنْيَـٰنٌ مَّرْصُوصٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:4",
+        "ar": "إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَـٰتِلُونَ فِى سَبِيلِهِۦ صَفًّا كَأَنَّهُم بُنْيَـٰنٌ مَّرْصُوصٌ",
+        "fr": "Allah aime ceux qui combattent dans Son chemin en rang serré pareils à un édifice renforcé.",
+        "correct": true
+      },
+      {
+        "ref": "2:276",
+        "ar": "يَمْحَقُ ٱللَّهُ ٱلرِّبَوٰا۟ وَيُرْبِى ٱلصَّدَقَـٰتِ ۗ وَٱللَّهُ لَا يُحِبُّ كُلَّ كَفَّارٍ أَثِيمٍ",
+        "fr": "Allah anéantit l’intérêt usuraire et fait fructifier les aumônes. Et Allah n’aime pas le mécréant pécheur.",
+        "correct": false
+      },
+      {
+        "ref": "2:190",
+        "ar": "وَقَـٰتِلُوا۟ فِى سَبِيلِ ٱللَّهِ ٱلَّذِينَ يُقَـٰتِلُونَكُمْ وَلَا تَعْتَدُوٓا۟ ۚ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْمُعْتَدِينَ",
+        "fr": "Combattez dans le sentier d’Allah ceux qui vous combattent, et ne transgressez pas. Certes. Allah n’aime pas les transgresseurs !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v4-B",
+    "sourate": 61,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Allah aime ceux qui combattent dans Son chemin en rang serré pareils à un édifice renforcé."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:4",
+        "ar": "إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَـٰتِلُونَ فِى سَبِيلِهِۦ صَفًّا كَأَنَّهُم بُنْيَـٰنٌ مَّرْصُوصٌ",
+        "fr": "Allah aime ceux qui combattent dans Son chemin en rang serré pareils à un édifice renforcé.",
+        "correct": true
+      },
+      {
+        "ref": "3:32",
+        "ar": "قُلْ أَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ ۖ فَإِن تَوَلَّوْا۟ فَإِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْكَـٰفِرِينَ",
+        "fr": "Dis : \"Obéissez à Allah et au Messager. Et si vous tournez le dos... Alors Allah n’aime pas les infidèles !\"",
+        "correct": false
+      },
+      {
+        "ref": "3:76",
+        "ar": "بَلَىٰ مَنْ أَوْفَىٰ بِعَهْدِهِۦ وَٱتَّقَىٰ فَإِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَّقِينَ",
+        "fr": "Au contraire, quiconque remplit sa promesse et craint Allah... Allah aime les pieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v5-A",
+    "sourate": 61,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦ يَـٰقَوْمِ لِمَ تُؤْذُونَنِى وَقَد تَّعْلَمُونَ أَنِّى رَسُولُ ٱللَّهِ إِلَيْكُمْ ۖ فَلَمَّا زَاغُوٓا۟ أَزَاغَ ٱللَّهُ قُلُوبَهُمْ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:5",
+        "ar": "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦ يَـٰقَوْمِ لِمَ تُؤْذُونَنِى وَقَد تَّعْلَمُونَ أَنِّى رَسُولُ ٱللَّهِ إِلَيْكُمْ ۖ فَلَمَّا زَاغُوٓا۟ أَزَاغَ ٱللَّهُ قُلُوبَهُمْ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ",
+        "fr": "Et quand Moïse dit à son peuple : \"Ô mon peuple ! Pourquoi me maltraitez-vous alors que vous savez que je suis vraiment le Messager d’Allah [envoyé] à vous ?\" Puis quand ils dévièrent, Allah fit dévier leurs cœurs, car Allah ne guide pas les gens pervers.",
+        "correct": true
+      },
+      {
+        "ref": "12:23",
+        "ar": "وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ وَغَلَّقَتِ ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ ۚ قَالَ مَعَاذَ ٱللَّهِ ۖ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ ۖ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّـٰلِمُونَ",
+        "fr": "Or celle [Zulîkhah] qui l’avait reçu dans sa maison essaya de le séduire. Et elle ferma bien les portes et dit : \"Viens [je suis prête pour toi] !”- Il dit : \"Qu’Allah me protège ! C’est mon maître qui m’a accordé un bon asile. Vraiment les injustes ne réussissent pas !\"",
+        "correct": false
+      },
+      {
+        "ref": "11:50",
+        "ar": "وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا ۚ قَالَ يَـٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَـٰهٍ غَيْرُهُۥٓ ۖ إِنْ أَنتُمْ إِلَّا مُفْتَرُونَ",
+        "fr": "Et (Nous avons envoyé) au ‘Âd, leur frère Hûd, qui leur dit : “Ô mon peuple ! Adorez Allah ! Vous n’avez point de divinité à part de Lui. Vous n’êtes que des forgeurs (de mensonges).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v5-B",
+    "sourate": 61,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand Moïse dit à son peuple : \"Ô mon peuple ! Pourquoi me maltraitez-vous alors que vous savez que je suis vraiment le Messager d’Allah [envoyé] à vous ?\" Puis quand ils dévièrent, Allah fit dévier leurs cœurs, car Allah ne guide pas les gens pervers."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:5",
+        "ar": "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦ يَـٰقَوْمِ لِمَ تُؤْذُونَنِى وَقَد تَّعْلَمُونَ أَنِّى رَسُولُ ٱللَّهِ إِلَيْكُمْ ۖ فَلَمَّا زَاغُوٓا۟ أَزَاغَ ٱللَّهُ قُلُوبَهُمْ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ",
+        "fr": "Et quand Moïse dit à son peuple : \"Ô mon peuple ! Pourquoi me maltraitez-vous alors que vous savez que je suis vraiment le Messager d’Allah [envoyé] à vous ?\" Puis quand ils dévièrent, Allah fit dévier leurs cœurs, car Allah ne guide pas les gens pervers.",
+        "correct": true
+      },
+      {
+        "ref": "12:23",
+        "ar": "وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ وَغَلَّقَتِ ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ ۚ قَالَ مَعَاذَ ٱللَّهِ ۖ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ ۖ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّـٰلِمُونَ",
+        "fr": "Or celle [Zulîkhah] qui l’avait reçu dans sa maison essaya de le séduire. Et elle ferma bien les portes et dit : \"Viens [je suis prête pour toi] !”- Il dit : \"Qu’Allah me protège ! C’est mon maître qui m’a accordé un bon asile. Vraiment les injustes ne réussissent pas !\"",
+        "correct": false
+      },
+      {
+        "ref": "11:63",
+        "ar": "قَالَ يَـٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَءَاتَىٰنِى مِنْهُ رَحْمَةً فَمَن يَنصُرُنِى مِنَ ٱللَّهِ إِنْ عَصَيْتُهُۥ ۖ فَمَا تَزِيدُونَنِى غَيْرَ تَخْسِيرٍ",
+        "fr": "Il dit : \"Ô mon peuple ! Que vous en semble, si je m’appuie sur une preuve évidente émanant de mon Seigneur et s’Il m’a accordé, de Sa part, une miséricorde, qui donc me protégera contre Allah si je Lui désobéis ? Vous ne ferez qu’accroître ma perte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v6-A",
+    "sourate": 61,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذْ قَالَ عِيسَى ٱبْنُ مَرْيَمَ يَـٰبَنِىٓ إِسْرَٰٓءِيلَ إِنِّى رَسُولُ ٱللَّهِ إِلَيْكُم مُّصَدِّقًا لِّمَا بَيْنَ يَدَىَّ مِنَ ٱلتَّوْرَىٰةِ وَمُبَشِّرًۢا بِرَسُولٍ يَأْتِى مِنۢ بَعْدِى ٱسْمُهُۥٓ أَحْمَدُ ۖ فَلَمَّا جَآءَهُم بِٱلْبَيِّنَـٰتِ قَالُوا۟ هَـٰذَا سِحْرٌ مُّبِينٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:6",
+        "ar": "وَإِذْ قَالَ عِيسَى ٱبْنُ مَرْيَمَ يَـٰبَنِىٓ إِسْرَٰٓءِيلَ إِنِّى رَسُولُ ٱللَّهِ إِلَيْكُم مُّصَدِّقًا لِّمَا بَيْنَ يَدَىَّ مِنَ ٱلتَّوْرَىٰةِ وَمُبَشِّرًۢا بِرَسُولٍ يَأْتِى مِنۢ بَعْدِى ٱسْمُهُۥٓ أَحْمَدُ ۖ فَلَمَّا جَآءَهُم بِٱلْبَيِّنَـٰتِ قَالُوا۟ هَـٰذَا سِحْرٌ مُّبِينٌ",
+        "fr": "Et quand Jésus fils de Marie dit : \"Ô Enfants d’Israël, je suis vraiment le Messager d’Allah [envoyé] à vous, confirmateur de ce qui, dans la Thora, est antérieur à moi, et annonciateur d’un Messager à venir après moi, dont le nom sera \"Aḥmad.\" Puis quand celui-ci vint à eux avec des preuves évidentes, ils dirent: \"C’est là une magie manifeste.\"",
+        "correct": true
+      },
+      {
+        "ref": "61:14",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوٓا۟ أَنصَارَ ٱللَّهِ كَمَا قَالَ عِيسَى ٱبْنُ مَرْيَمَ لِلْحَوَارِيِّـۧنَ مَنْ أَنصَارِىٓ إِلَى ٱللَّهِ ۖ قَالَ ٱلْحَوَارِيُّونَ نَحْنُ أَنصَارُ ٱللَّهِ ۖ فَـَٔامَنَت طَّآئِفَةٌ مِّنۢ بَنِىٓ إِسْرَٰٓءِيلَ وَكَفَرَت طَّآئِفَةٌ ۖ فَأَيَّدْنَا ٱلَّذِينَ ءَامَنُوا۟ عَلَىٰ عَدُوِّهِمْ فَأَصْبَحُوا۟ ظَـٰهِرِينَ",
+        "fr": "Ô vous qui avez cru ! Soyez les alliés d’Allah, à l’instar de ce que Jésus fils de Marie a dit aux apôtres : \"Qui sont mes alliés (pour la cause) d’Allah ?\" - Les apôtres dirent : \"Nous sommes les alliés d’Allah.\" Un groupe des Enfants d’Israël crut, tandis qu’un groupe nia. nous aidâmes donc ceux qui crurent contre leur ennemi, et ils triomphèrent.",
+        "correct": false
+      },
+      {
+        "ref": "3:183",
+        "ar": "ٱلَّذِينَ قَالُوٓا۟ إِنَّ ٱللَّهَ عَهِدَ إِلَيْنَآ أَلَّا نُؤْمِنَ لِرَسُولٍ حَتَّىٰ يَأْتِيَنَا بِقُرْبَانٍ تَأْكُلُهُ ٱلنَّارُ ۗ قُلْ قَدْ جَآءَكُمْ رُسُلٌ مِّن قَبْلِى بِٱلْبَيِّنَـٰتِ وَبِٱلَّذِى قُلْتُمْ فَلِمَ قَتَلْتُمُوهُمْ إِن كُنتُمْ صَـٰدِقِينَ",
+        "fr": "Ceux-là mêmes qui ont dit : \"Vraiment Allah nous a enjoint de ne pas croire en un Messager tant qu’Il ne nous a pas apporté une offrande que le feu consume\". - Dis : \"Des Messagers avant moi vous sont, certes, venus avec des preuves (évidentes), et avec ce que vous avez dit [demandé]. Pourquoi donc les avez-vous tués, si vous êtes véridiques ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v6-B",
+    "sourate": 61,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand Jésus fils de Marie dit : \"Ô Enfants d’Israël, je suis vraiment le Messager d’Allah [envoyé] à vous, confirmateur de ce qui, dans la Thora, est antérieur à moi, et annonciateur d’un Messager à venir après moi, dont le nom sera \"Aḥmad.\" Puis quand celui-ci vint à eux avec des preuves évidentes, ils dirent: \"C’est là une magie manifeste.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:6",
+        "ar": "وَإِذْ قَالَ عِيسَى ٱبْنُ مَرْيَمَ يَـٰبَنِىٓ إِسْرَٰٓءِيلَ إِنِّى رَسُولُ ٱللَّهِ إِلَيْكُم مُّصَدِّقًا لِّمَا بَيْنَ يَدَىَّ مِنَ ٱلتَّوْرَىٰةِ وَمُبَشِّرًۢا بِرَسُولٍ يَأْتِى مِنۢ بَعْدِى ٱسْمُهُۥٓ أَحْمَدُ ۖ فَلَمَّا جَآءَهُم بِٱلْبَيِّنَـٰتِ قَالُوا۟ هَـٰذَا سِحْرٌ مُّبِينٌ",
+        "fr": "Et quand Jésus fils de Marie dit : \"Ô Enfants d’Israël, je suis vraiment le Messager d’Allah [envoyé] à vous, confirmateur de ce qui, dans la Thora, est antérieur à moi, et annonciateur d’un Messager à venir après moi, dont le nom sera \"Aḥmad.\" Puis quand celui-ci vint à eux avec des preuves évidentes, ils dirent: \"C’est là une magie manifeste.\"",
+        "correct": true
+      },
+      {
+        "ref": "61:14",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوٓا۟ أَنصَارَ ٱللَّهِ كَمَا قَالَ عِيسَى ٱبْنُ مَرْيَمَ لِلْحَوَارِيِّـۧنَ مَنْ أَنصَارِىٓ إِلَى ٱللَّهِ ۖ قَالَ ٱلْحَوَارِيُّونَ نَحْنُ أَنصَارُ ٱللَّهِ ۖ فَـَٔامَنَت طَّآئِفَةٌ مِّنۢ بَنِىٓ إِسْرَٰٓءِيلَ وَكَفَرَت طَّآئِفَةٌ ۖ فَأَيَّدْنَا ٱلَّذِينَ ءَامَنُوا۟ عَلَىٰ عَدُوِّهِمْ فَأَصْبَحُوا۟ ظَـٰهِرِينَ",
+        "fr": "Ô vous qui avez cru ! Soyez les alliés d’Allah, à l’instar de ce que Jésus fils de Marie a dit aux apôtres : \"Qui sont mes alliés (pour la cause) d’Allah ?\" - Les apôtres dirent : \"Nous sommes les alliés d’Allah.\" Un groupe des Enfants d’Israël crut, tandis qu’un groupe nia. nous aidâmes donc ceux qui crurent contre leur ennemi, et ils triomphèrent.",
+        "correct": false
+      },
+      {
+        "ref": "5:46",
+        "ar": "وَقَفَّيْنَا عَلَىٰٓ ءَاثَـٰرِهِم بِعِيسَى ٱبْنِ مَرْيَمَ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ ٱلتَّوْرَىٰةِ ۖ وَءَاتَيْنَـٰهُ ٱلْإِنجِيلَ فِيهِ هُدًى وَنُورٌ وَمُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ ٱلتَّوْرَىٰةِ وَهُدًى وَمَوْعِظَةً لِّلْمُتَّقِينَ",
+        "fr": "Et Nous avons envoyé après eux Jésus, fils de Marie, pour confirmer ce qu’il y avait dans la Thora avant lui. Et Nous lui avons donné l’Évangile, où il y a guide et lumière, pour confirmer ce qu’il y avait dans la Thora avant lui, et un guide et une exhortation pour les pieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v7-A",
+    "sourate": 61,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ ٱلْكَذِبَ وَهُوَ يُدْعَىٰٓ إِلَى ٱلْإِسْلَـٰمِ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:7",
+        "ar": "وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ ٱلْكَذِبَ وَهُوَ يُدْعَىٰٓ إِلَى ٱلْإِسْلَـٰمِ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ",
+        "fr": "Et qui est plus injuste que celui qui invente un mensonge contre Allah, alors qu’il est appelé à l’islam ? Et Allah ne guide pas les gens injustes.",
+        "correct": true
+      },
+      {
+        "ref": "6:21",
+        "ar": "وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا أَوْ كَذَّبَ بِـَٔايَـٰتِهِۦٓ ۗ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّـٰلِمُونَ",
+        "fr": "Qui donc est plus injuste que celui qui invente un mensonge contre Allah, ou qui traite de mensonge Ses versets? Les injustes ne réussiront pas.",
+        "correct": false
+      },
+      {
+        "ref": "10:17",
+        "ar": "فَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا أَوْ كَذَّبَ بِـَٔايَـٰتِهِۦٓ ۚ إِنَّهُۥ لَا يُفْلِحُ ٱلْمُجْرِمُونَ",
+        "fr": "Qui est plus injuste que celui qui invente un mensonge contre Allah, ou qui traite de mensonges Ses versets (le Coran) ? Vraiment, les criminels ne réussissent pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v7-B",
+    "sourate": 61,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui est plus injuste que celui qui invente un mensonge contre Allah, alors qu’il est appelé à l’islam ? Et Allah ne guide pas les gens injustes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:7",
+        "ar": "وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ ٱلْكَذِبَ وَهُوَ يُدْعَىٰٓ إِلَى ٱلْإِسْلَـٰمِ ۚ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ",
+        "fr": "Et qui est plus injuste que celui qui invente un mensonge contre Allah, alors qu’il est appelé à l’islam ? Et Allah ne guide pas les gens injustes.",
+        "correct": true
+      },
+      {
+        "ref": "6:21",
+        "ar": "وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا أَوْ كَذَّبَ بِـَٔايَـٰتِهِۦٓ ۗ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّـٰلِمُونَ",
+        "fr": "Qui donc est plus injuste que celui qui invente un mensonge contre Allah, ou qui traite de mensonge Ses versets? Les injustes ne réussiront pas.",
+        "correct": false
+      },
+      {
+        "ref": "18:15",
+        "ar": "هَـٰٓؤُلَآءِ قَوْمُنَا ٱتَّخَذُوا۟ مِن دُونِهِۦٓ ءَالِهَةً ۖ لَّوْلَا يَأْتُونَ عَلَيْهِم بِسُلْطَـٰنٍۭ بَيِّنٍ ۖ فَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا",
+        "fr": "Voilà que nos concitoyens ont adopté en dehors de Lui des divinités. Que n’apportent-ils sur elles une preuve évidente ? Quel pire injuste, donc que celui qui invente un mensonge contre Allah ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v8-A",
+    "sourate": 61,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "يُرِيدُونَ لِيُطْفِـُٔوا۟ نُورَ ٱللَّهِ بِأَفْوَٰهِهِمْ وَٱللَّهُ مُتِمُّ نُورِهِۦ وَلَوْ كَرِهَ ٱلْكَـٰفِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:8",
+        "ar": "يُرِيدُونَ لِيُطْفِـُٔوا۟ نُورَ ٱللَّهِ بِأَفْوَٰهِهِمْ وَٱللَّهُ مُتِمُّ نُورِهِۦ وَلَوْ كَرِهَ ٱلْكَـٰفِرُونَ",
+        "fr": "Ils veulent éteindre de leurs bouches la lumière d’Allah, alors qu’Allah parachèvera Sa lumière en dépit de l’aversion des mécréants.",
+        "correct": true
+      },
+      {
+        "ref": "4:27",
+        "ar": "وَٱللَّهُ يُرِيدُ أَن يَتُوبَ عَلَيْكُمْ وَيُرِيدُ ٱلَّذِينَ يَتَّبِعُونَ ٱلشَّهَوَٰتِ أَن تَمِيلُوا۟ مَيْلًا عَظِيمًا",
+        "fr": "Et Allah veut accueillir votre repentir. Mais ceux qui suivent les passions veulent que vous incliniez grandement (vers l’erreur comme ils le font).",
+        "correct": false
+      },
+      {
+        "ref": "14:39",
+        "ar": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِى وَهَبَ لِى عَلَى ٱلْكِبَرِ إِسْمَـٰعِيلَ وَإِسْحَـٰقَ ۚ إِنَّ رَبِّى لَسَمِيعُ ٱلدُّعَآءِ",
+        "fr": "Louange à Allah, qui en dépit de ma vieillesse, m’a donné Ismaël et Isaac. Certes, mon Seigneur entend bien les prières.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v8-B",
+    "sourate": 61,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Ils veulent éteindre de leurs bouches la lumière d’Allah, alors qu’Allah parachèvera Sa lumière en dépit de l’aversion des mécréants."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:8",
+        "ar": "يُرِيدُونَ لِيُطْفِـُٔوا۟ نُورَ ٱللَّهِ بِأَفْوَٰهِهِمْ وَٱللَّهُ مُتِمُّ نُورِهِۦ وَلَوْ كَرِهَ ٱلْكَـٰفِرُونَ",
+        "fr": "Ils veulent éteindre de leurs bouches la lumière d’Allah, alors qu’Allah parachèvera Sa lumière en dépit de l’aversion des mécréants.",
+        "correct": true
+      },
+      {
+        "ref": "14:39",
+        "ar": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِى وَهَبَ لِى عَلَى ٱلْكِبَرِ إِسْمَـٰعِيلَ وَإِسْحَـٰقَ ۚ إِنَّ رَبِّى لَسَمِيعُ ٱلدُّعَآءِ",
+        "fr": "Louange à Allah, qui en dépit de ma vieillesse, m’a donné Ismaël et Isaac. Certes, mon Seigneur entend bien les prières.",
+        "correct": false
+      },
+      {
+        "ref": "8:62",
+        "ar": "وَإِن يُرِيدُوٓا۟ أَن يَخْدَعُوكَ فَإِنَّ حَسْبَكَ ٱللَّهُ ۚ هُوَ ٱلَّذِىٓ أَيَّدَكَ بِنَصْرِهِۦ وَبِٱلْمُؤْمِنِينَ",
+        "fr": "Et s’ils veulent te tromper, alors Allah te suffira. C’est Lui qui t’a soutenu par Son secours, ainsi que par (l’assistance) des croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v9-A",
+    "sourate": 61,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ وَلَوْ كَرِهَ ٱلْمُشْرِكُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:9",
+        "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ وَلَوْ كَرِهَ ٱلْمُشْرِكُونَ",
+        "fr": "C’est Lui qui a envoyé Son Messager avec la guidée et la Religion de Vérité, pour la placer au-dessus de toute autre religion, en dépit de l’aversion des associateurs.",
+        "correct": true
+      },
+      {
+        "ref": "48:28",
+        "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ ۚ وَكَفَىٰ بِٱللَّهِ شَهِيدًا",
+        "fr": "C’est Lui qui a envoyé Son Messager avec la guidée et la religion de vérité [l’islam] pour la faire triompher sur toute autre religion. Allah suffit comme témoin.",
+        "correct": false
+      },
+      {
+        "ref": "9:48",
+        "ar": "لَقَدِ ٱبْتَغَوُا۟ ٱلْفِتْنَةَ مِن قَبْلُ وَقَلَّبُوا۟ لَكَ ٱلْأُمُورَ حَتَّىٰ جَآءَ ٱلْحَقُّ وَظَهَرَ أَمْرُ ٱللَّهِ وَهُمْ كَـٰرِهُونَ",
+        "fr": "Ils ont, auparavant, cherché à semer la discorde (dans vos rangs) et à embrouiller tes affaires jusqu’à ce que vint la vérité et triomphât le commandement d’Allah, en dépit de leur hostilité.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v9-B",
+    "sourate": 61,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est Lui qui a envoyé Son Messager avec la guidée et la Religion de Vérité, pour la placer au-dessus de toute autre religion, en dépit de l’aversion des associateurs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:9",
+        "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ وَلَوْ كَرِهَ ٱلْمُشْرِكُونَ",
+        "fr": "C’est Lui qui a envoyé Son Messager avec la guidée et la Religion de Vérité, pour la placer au-dessus de toute autre religion, en dépit de l’aversion des associateurs.",
+        "correct": true
+      },
+      {
+        "ref": "48:28",
+        "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ ۚ وَكَفَىٰ بِٱللَّهِ شَهِيدًا",
+        "fr": "C’est Lui qui a envoyé Son Messager avec la guidée et la religion de vérité [l’islam] pour la faire triompher sur toute autre religion. Allah suffit comme témoin.",
+        "correct": false
+      },
+      {
+        "ref": "6:106",
+        "ar": "ٱتَّبِعْ مَآ أُوحِىَ إِلَيْكَ مِن رَّبِّكَ ۖ لَآ إِلَـٰهَ إِلَّا هُوَ ۖ وَأَعْرِضْ عَنِ ٱلْمُشْرِكِينَ",
+        "fr": "Suis ce qui t’est révélé de la part de ton Seigneur. Point de divinité autre que Lui. Et écarte-toi des associateurs.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v10-A",
+    "sourate": 61,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ هَلْ أَدُلُّكُمْ عَلَىٰ تِجَـٰرَةٍ تُنجِيكُم مِّنْ عَذَابٍ أَلِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:10",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ هَلْ أَدُلُّكُمْ عَلَىٰ تِجَـٰرَةٍ تُنجِيكُم مِّنْ عَذَابٍ أَلِيمٍ",
+        "fr": "Ô vous qui avez cru ! Vous indiquerai-je un commerce qui vous sauvera d’un châtiment douloureux ?",
+        "correct": true
+      },
+      {
+        "ref": "47:33",
+        "ar": "۞ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَ وَلَا تُبْطِلُوٓا۟ أَعْمَـٰلَكُمْ",
+        "fr": "Ô vous qui avez cru ! Obéissez à Allah, obéissez au Messager, et ne rendez pas vaines vos œuvres.",
+        "correct": false
+      },
+      {
+        "ref": "61:2",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ",
+        "fr": "Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v10-B",
+    "sourate": 61,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô vous qui avez cru ! Vous indiquerai-je un commerce qui vous sauvera d’un châtiment douloureux ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:10",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ هَلْ أَدُلُّكُمْ عَلَىٰ تِجَـٰرَةٍ تُنجِيكُم مِّنْ عَذَابٍ أَلِيمٍ",
+        "fr": "Ô vous qui avez cru ! Vous indiquerai-je un commerce qui vous sauvera d’un châtiment douloureux ?",
+        "correct": true
+      },
+      {
+        "ref": "61:2",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ",
+        "fr": "Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?",
+        "correct": false
+      },
+      {
+        "ref": "45:11",
+        "ar": "هَـٰذَا هُدًى ۖ وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِ رَبِّهِمْ لَهُمْ عَذَابٌ مِّن رِّجْزٍ أَلِيمٌ",
+        "fr": "Ceci [le Coran] est un guide. Et ceux qui récusent les versets de leur Seigneur auront le supplice d’un châtiment douloureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v11-A",
+    "sourate": 61,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "تُؤْمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ وَتُجَـٰهِدُونَ فِى سَبِيلِ ٱللَّهِ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:11",
+        "ar": "تُؤْمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ وَتُجَـٰهِدُونَ فِى سَبِيلِ ٱللَّهِ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+        "fr": "Vous croyez en Allah et en Son Messager et vous combattez avec vos biens et vos personnes dans le chemin d’Allah, et cela vous est bien meilleur, si vous saviez !",
+        "correct": true
+      },
+      {
+        "ref": "9:41",
+        "ar": "ٱنفِرُوا۟ خِفَافًا وَثِقَالًا وَجَـٰهِدُوا۟ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ فِى سَبِيلِ ٱللَّهِ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+        "fr": "Légers ou lourds, lancez-vous au combat, et luttez avec vos biens et vos personnes dans le sentier d’Allah. Cela est meilleur pour vous, si vous saviez.",
+        "correct": false
+      },
+      {
+        "ref": "49:15",
+        "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ ثُمَّ لَمْ يَرْتَابُوا۟ وَجَـٰهَدُوا۟ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ فِى سَبِيلِ ٱللَّهِ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلصَّـٰدِقُونَ",
+        "fr": "Les vrais croyants sont seulement ceux qui croient en Allah et en Son Messager, qui par la suite ne doutent point et qui luttent avec leurs biens et leurs personnes dans le chemin d’Allah. Ceux-là sont les véridiques.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v11-B",
+    "sourate": 61,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Vous croyez en Allah et en Son Messager et vous combattez avec vos biens et vos personnes dans le chemin d’Allah, et cela vous est bien meilleur, si vous saviez !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:11",
+        "ar": "تُؤْمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ وَتُجَـٰهِدُونَ فِى سَبِيلِ ٱللَّهِ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+        "fr": "Vous croyez en Allah et en Son Messager et vous combattez avec vos biens et vos personnes dans le chemin d’Allah, et cela vous est bien meilleur, si vous saviez !",
+        "correct": true
+      },
+      {
+        "ref": "9:41",
+        "ar": "ٱنفِرُوا۟ خِفَافًا وَثِقَالًا وَجَـٰهِدُوا۟ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ فِى سَبِيلِ ٱللَّهِ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+        "fr": "Légers ou lourds, lancez-vous au combat, et luttez avec vos biens et vos personnes dans le sentier d’Allah. Cela est meilleur pour vous, si vous saviez.",
+        "correct": false
+      },
+      {
+        "ref": "9:44",
+        "ar": "لَا يَسْتَـْٔذِنُكَ ٱلَّذِينَ يُؤْمِنُونَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ أَن يُجَـٰهِدُوا۟ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ ۗ وَٱللَّهُ عَلِيمٌۢ بِٱلْمُتَّقِينَ",
+        "fr": "Ceux qui croient en Allah et au Jour Dernier ne te demandent pas permission quand il s’agit de mener combat avec leurs biens et leurs personnes. Et Allah connaît bien les pieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v12-A",
+    "sourate": 61,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "يَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَيُدْخِلْكُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ وَمَسَـٰكِنَ طَيِّبَةً فِى جَنَّـٰتِ عَدْنٍ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:12",
+        "ar": "يَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَيُدْخِلْكُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ وَمَسَـٰكِنَ طَيِّبَةً فِى جَنَّـٰتِ عَدْنٍ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "Il vous pardonnera vos péchés et vous fera entrer dans des Jardins sous lesquels coulent les ruisseaux, et dans des demeures agréables dans les jardins d’Eden. Voilà l’énorme succès.",
+        "correct": true
+      },
+      {
+        "ref": "48:5",
+        "ar": "لِّيُدْخِلَ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا وَيُكَفِّرَ عَنْهُمْ سَيِّـَٔاتِهِمْ ۚ وَكَانَ ذَٰلِكَ عِندَ ٱللَّهِ فَوْزًا عَظِيمًا",
+        "fr": "Afin qu’Il fasse entrer les croyants et les croyantes dans des Jardins sous lesquels coulent les ruisseaux où ils demeureront éternellement, et afin de leur effacer leurs méfaits. Cela est auprès d’Allah un énorme succès.",
+        "correct": false
+      },
+      {
+        "ref": "9:89",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "Allah a préparé pour eux des Jardins sous lesquels coulent les ruisseaux, pour qu’ils y demeurent éternellement. Voilà l’énorme succès!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v12-B",
+    "sourate": 61,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Il vous pardonnera vos péchés et vous fera entrer dans des Jardins sous lesquels coulent les ruisseaux, et dans des demeures agréables dans les jardins d’Eden. Voilà l’énorme succès."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:12",
+        "ar": "يَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَيُدْخِلْكُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ وَمَسَـٰكِنَ طَيِّبَةً فِى جَنَّـٰتِ عَدْنٍ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "Il vous pardonnera vos péchés et vous fera entrer dans des Jardins sous lesquels coulent les ruisseaux, et dans des demeures agréables dans les jardins d’Eden. Voilà l’énorme succès.",
+        "correct": true
+      },
+      {
+        "ref": "48:5",
+        "ar": "لِّيُدْخِلَ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا وَيُكَفِّرَ عَنْهُمْ سَيِّـَٔاتِهِمْ ۚ وَكَانَ ذَٰلِكَ عِندَ ٱللَّهِ فَوْزًا عَظِيمًا",
+        "fr": "Afin qu’Il fasse entrer les croyants et les croyantes dans des Jardins sous lesquels coulent les ruisseaux où ils demeureront éternellement, et afin de leur effacer leurs méfaits. Cela est auprès d’Allah un énorme succès.",
+        "correct": false
+      },
+      {
+        "ref": "4:13",
+        "ar": "تِلْكَ حُدُودُ ٱللَّهِ ۚ وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ يُدْخِلْهُ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا ۚ وَذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "Tels sont les ordres d’Allah. Et quiconque obéit à Allah et à Son messager, Il le fera entrer dans les Jardins sous lesquels coulent les ruisseaux, pour y demeurer éternellement. Et voilà la grande réussite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v13-A",
+    "sourate": 61,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌ مِّنَ ٱللَّهِ وَفَتْحٌ قَرِيبٌ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "61:13",
+        "ar": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌ مِّنَ ٱللَّهِ وَفَتْحٌ قَرِيبٌ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ",
+        "fr": "et il vous accordera d’autres choses encore que vous aimez bien: un secours [venant] d’Allah et une victoire prochaine. Et annonce la bonne nouvelle aux croyants.",
+        "correct": true
+      },
+      {
+        "ref": "30:5",
+        "ar": "بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ",
+        "fr": "du secours d’Allah. Il secourt qui Il veut et Il est le Tout Puissant, le Tout Miséricordieux.",
+        "correct": false
+      },
+      {
+        "ref": "21:82",
+        "ar": "وَمِنَ ٱلشَّيَـٰطِينِ مَن يَغُوصُونَ لَهُۥ وَيَعْمَلُونَ عَمَلًا دُونَ ذَٰلِكَ ۖ وَكُنَّا لَهُمْ حَـٰفِظِينَ",
+        "fr": "et parmi les diables il en était qui plongeaient pour lui et faisaient d’autres travaux encore, et Nous les surveillions Nous-mêmes.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s61-v13-B",
+    "sourate": 61,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "et il vous accordera d’autres choses encore que vous aimez bien: un secours [venant] d’Allah et une victoire prochaine. Et annonce la bonne nouvelle aux croyants."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "61:13",
+        "ar": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌ مِّنَ ٱللَّهِ وَفَتْحٌ قَرِيبٌ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ",
+        "fr": "et il vous accordera d’autres choses encore que vous aimez bien: un secours [venant] d’Allah et une victoire prochaine. Et annonce la bonne nouvelle aux croyants.",
+        "correct": true
+      },
+      {
+        "ref": "29:44",
+        "ar": "خَلَقَ ٱللَّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَةً لِّلْمُؤْمِنِينَ",
+        "fr": "C’est pour une juste raison qu’Allah a créé les cieux et la Terre. Voilà bien là une preuve pour les croyants.",
+        "correct": false
+      },
+      {
+        "ref": "3:123",
+        "ar": "وَلَقَدْ نَصَرَكُمُ ٱللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ ۖ فَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تَشْكُرُونَ",
+        "fr": "Certes, Allah vous a donné la victoire, à Badr, alors que vous étiez humiliés. Craignez donc Allah ! Afin que vous soyez reconnaissants !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

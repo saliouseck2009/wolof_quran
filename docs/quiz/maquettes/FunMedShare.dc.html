@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Partager ta médaille</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F5D4C}a:hover{color:#174638}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 26px 24px 32px; background: #F5F2EB; font-family: 'Poppins', system-ui, sans-serif; color: #1E2A26; display: flex; flex-direction: column; align-items: center">
+
+  <div style="align-self: stretch; display: flex; align-items: center; gap: 4px">
+    <a href="FunMedaille.dc.html" aria-label="Retour" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; color: #1E2A26">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 17px; font-weight: 600">Partager ta médaille</h1>
+  </div>
+
+  <div style="position: relative; width: 270px; height: 480px; margin-top: 16px; border-radius: 20px; overflow: hidden; flex-shrink: 0; box-shadow: 0 12px 30px rgba(30, 42, 38, 0.22)">
+    <div style="width: 1080px; height: 1920px; transform: scale(0.25); transform-origin: 0 0">
+      <dc-import name="MedShareImage" medal-fr="Nuh" medal-ar="نوح" earned="{{ 3 }}" hint-size="1080px,1920px"></dc-import>
+    </div>
+  </div>
+
+  <p style="margin: 14px 0 0; max-width: 290px; font-size: 13px; line-height: 1.5; color: #5C6460; text-align: center">Format vertical 9:16, prêt pour les statuts et les stories.</p>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="align-self: stretch; display: flex; flex-direction: column; gap: 12px">
+    <button type="button" style="appearance: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 0; border-radius: 26px; background: #1F5D4C; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+      Partager l’image
+    </button>
+    <button type="button" style="appearance: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 26px; background: transparent; border: 1.5px solid #CFC8B6; color: #1E2A26; font-family: inherit; font-size: 16px; font-weight: 600">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      Enregistrer dans la galerie
+    </button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+[
+  {
+    "id": "s99-v1-A",
+    "sourate": 99,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:1",
+        "ar": "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+        "fr": "Quand la terre tremblera d’un violent tremblement,",
+        "correct": true
+      },
+      {
+        "ref": "56:4",
+        "ar": "إِذَا رُجَّتِ ٱلْأَرْضُ رَجًّا",
+        "fr": "Quand la terre sera secouée violemment,",
+        "correct": false
+      },
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v1-B",
+    "sourate": 99,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Quand la terre tremblera d’un violent tremblement,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:1",
+        "ar": "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+        "fr": "Quand la terre tremblera d’un violent tremblement,",
+        "correct": true
+      },
+      {
+        "ref": "56:4",
+        "ar": "إِذَا رُجَّتِ ٱلْأَرْضُ رَجًّا",
+        "fr": "Quand la terre sera secouée violemment,",
+        "correct": false
+      },
+      {
+        "ref": "80:22",
+        "ar": "ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ",
+        "fr": "puis Il le ressuscitera quand Il voudra.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v2-A",
+    "sourate": 99,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": true
+      },
+      {
+        "ref": "86:12",
+        "ar": "وَٱلْأَرْضِ ذَاتِ ٱلصَّدْعِ",
+        "fr": "et par la terre qui se fend!",
+        "correct": false
+      },
+      {
+        "ref": "79:14",
+        "ar": "فَإِذَا هُم بِٱلسَّاهِرَةِ",
+        "fr": "et voilà qu’ils seront sur la terre (ressuscités).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v2-B",
+    "sourate": 99,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "et que la terre fera sortir ses fardeaux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": true
+      },
+      {
+        "ref": "91:6",
+        "ar": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا",
+        "fr": "Et par la terre et Celui qui l’a étendue !",
+        "correct": false
+      },
+      {
+        "ref": "84:3",
+        "ar": "وَإِذَا ٱلْأَرْضُ مُدَّتْ",
+        "fr": "et que la terre sera nivelée,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v3-A",
+    "sourate": 99,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": true
+      },
+      {
+        "ref": "75:10",
+        "ar": "يَقُولُ ٱلْإِنسَـٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+        "fr": "l’homme, ce jour-là, dira : \"Où fuir ?\"",
+        "correct": false
+      },
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v3-B",
+    "sourate": 99,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et que l’homme dira : \"Qu’a-t-elle ?\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": true
+      },
+      {
+        "ref": "75:10",
+        "ar": "يَقُولُ ٱلْإِنسَـٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+        "fr": "l’homme, ce jour-là, dira : \"Où fuir ?\"",
+        "correct": false
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v4-A",
+    "sourate": 99,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": true
+      },
+      {
+        "ref": "83:10",
+        "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Malheur, ce jour-là, aux négateurs,",
+        "correct": false
+      },
+      {
+        "ref": "69:15",
+        "ar": "فَيَوْمَئِذٍ وَقَعَتِ ٱلْوَاقِعَةُ",
+        "fr": "Ce jour-là alors, l’Evénement se produira,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v4-B",
+    "sourate": 99,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce jour-là, elle contera son histoire,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": true
+      },
+      {
+        "ref": "88:8",
+        "ar": "وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ",
+        "fr": "Ce jour-là, il y aura des visages épanouis,",
+        "correct": false
+      },
+      {
+        "ref": "88:2",
+        "ar": "وُجُوهٌ يَوْمَئِذٍ خَـٰشِعَةٌ",
+        "fr": "Ce jour-là, il y aura des visages humiliés,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v5-A",
+    "sourate": 99,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": true
+      },
+      {
+        "ref": "55:46",
+        "ar": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ",
+        "fr": "et pour celui qui aura craint de comparaître devant son Seigneur, il y aura deux jardins ;",
+        "correct": false
+      },
+      {
+        "ref": "51:34",
+        "ar": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ",
+        "fr": "marquées auprès de ton Seigneur à l’intention des outranciers.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v5-B",
+    "sourate": 99,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "selon ce que ton Seigneur lui aura révélé [ordonné]."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": true
+      },
+      {
+        "ref": "52:7",
+        "ar": "إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌ",
+        "fr": "Le châtiment de ton Seigneur aura lieu inévitablement.",
+        "correct": false
+      },
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v6-A",
+    "sourate": 99,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:6",
+        "ar": "يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ",
+        "fr": "Ce jour-là, les gens sortiront séparément pour que leur soient montrées leurs œuvres.",
+        "correct": true
+      },
+      {
+        "ref": "36:55",
+        "ar": "إِنَّ أَصْحَـٰبَ ٱلْجَنَّةِ ٱلْيَوْمَ فِى شُغُلٍ فَـٰكِهُونَ",
+        "fr": "Les gens du Paradis seront, ce jour-là, dans une occupation qui les remplira de bonheur ;",
+        "correct": false
+      },
+      {
+        "ref": "25:24",
+        "ar": "أَصْحَـٰبُ ٱلْجَنَّةِ يَوْمَئِذٍ خَيْرٌ مُّسْتَقَرًّا وَأَحْسَنُ مَقِيلًا",
+        "fr": "Les gens du Paradis auront, ce jour-là, une meilleure demeure et un plus beau lieu de repos.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v6-B",
+    "sourate": 99,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce jour-là, les gens sortiront séparément pour que leur soient montrées leurs œuvres."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:6",
+        "ar": "يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ",
+        "fr": "Ce jour-là, les gens sortiront séparément pour que leur soient montrées leurs œuvres.",
+        "correct": true
+      },
+      {
+        "ref": "36:55",
+        "ar": "إِنَّ أَصْحَـٰبَ ٱلْجَنَّةِ ٱلْيَوْمَ فِى شُغُلٍ فَـٰكِهُونَ",
+        "fr": "Les gens du Paradis seront, ce jour-là, dans une occupation qui les remplira de bonheur ;",
+        "correct": false
+      },
+      {
+        "ref": "67:11",
+        "ar": "فَٱعْتَرَفُوا۟ بِذَنۢبِهِمْ فَسُحْقًا لِّأَصْحَـٰبِ ٱلسَّعِيرِ",
+        "fr": "Ils ont reconnu leur péché. Que les gens de la Fournaise soient anéantis à jamais.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v7-A",
+    "sourate": 99,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:7",
+        "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ",
+        "fr": "Quiconque fait un bien fût-ce du poids d’un atome, le verra,",
+        "correct": true
+      },
+      {
+        "ref": "37:55",
+        "ar": "فَٱطَّلَعَ فَرَءَاهُ فِى سَوَآءِ ٱلْجَحِيمِ",
+        "fr": "Alors il regardera d’en haut et il le verra en plein dans la Fournaise,",
+        "correct": false
+      },
+      {
+        "ref": "7:118",
+        "ar": "فَوَقَعَ ٱلْحَقُّ وَبَطَلَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ainsi la vérité se manifesta et ce qu’ils firent fût vain.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v7-B",
+    "sourate": 99,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Quiconque fait un bien fût-ce du poids d’un atome, le verra,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:7",
+        "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ",
+        "fr": "Quiconque fait un bien fût-ce du poids d’un atome, le verra,",
+        "correct": true
+      },
+      {
+        "ref": "37:55",
+        "ar": "فَٱطَّلَعَ فَرَءَاهُ فِى سَوَآءِ ٱلْجَحِيمِ",
+        "fr": "Alors il regardera d’en haut et il le verra en plein dans la Fournaise,",
+        "correct": false
+      },
+      {
+        "ref": "55:9",
+        "ar": "وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ",
+        "fr": "Donnez [toujours] le poids exact et ne faussez pas la pesée.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v8-A",
+    "sourate": 99,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "99:8",
+        "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+        "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra",
+        "correct": true
+      },
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": false
+      },
+      {
+        "ref": "113:4",
+        "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+        "fr": "contre le mal de celles qui soufflent (les sorcières) sur les nœuds,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s99-v8-B",
+    "sourate": 99,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "99:8",
+        "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+        "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra",
+        "correct": true
+      },
+      {
+        "ref": "7:118",
+        "ar": "فَوَقَعَ ٱلْحَقُّ وَبَطَلَ مَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ainsi la vérité se manifesta et ce qu’ils firent fût vain.",
+        "correct": false
+      },
+      {
+        "ref": "55:9",
+        "ar": "وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ",
+        "fr": "Donnez [toujours] le poids exact et ne faussez pas la pesée.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

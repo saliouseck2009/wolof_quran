@@ -1,0 +1,386 @@
+[
+  {
+    "id": "s102-v2-A",
+    "sourate": 102,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:2",
+        "ar": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+        "fr": "jusqu’à ce que vous visitiez les tombes.",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v2-B",
+    "sourate": 102,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "jusqu’à ce que vous visitiez les tombes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:2",
+        "ar": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+        "fr": "jusqu’à ce que vous visitiez les tombes.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v3-A",
+    "sourate": 102,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا سَوْفَ تَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": true
+      },
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": false
+      },
+      {
+        "ref": "74:54",
+        "ar": "كَلَّآ إِنَّهُۥ تَذْكِرَةٌ",
+        "fr": "Ah ! Non ! Ceci est vraiment un Rappel.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v3-B",
+    "sourate": 102,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais non ! Vous saurez bientôt !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": true
+      },
+      {
+        "ref": "37:179",
+        "ar": "وَأَبْصِرْ فَسَوْفَ يُبْصِرُونَ",
+        "fr": "et observe ; ils verront bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "86:14",
+        "ar": "وَمَا هُوَ بِٱلْهَزْلِ",
+        "fr": "et non point une plaisanterie frivole !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v4-A",
+    "sourate": 102,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:4",
+        "ar": "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "(Encore une fois) ! Vous saurez bientôt !",
+        "correct": true
+      },
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": false
+      },
+      {
+        "ref": "37:175",
+        "ar": "وَأَبْصِرْهُمْ فَسَوْفَ يُبْصِرُونَ",
+        "fr": "et observe-les: ils verront bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v4-B",
+    "sourate": 102,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "(Encore une fois) ! Vous saurez bientôt !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:4",
+        "ar": "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "(Encore une fois) ! Vous saurez bientôt !",
+        "correct": true
+      },
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": false
+      },
+      {
+        "ref": "37:179",
+        "ar": "وَأَبْصِرْ فَسَوْفَ يُبْصِرُونَ",
+        "fr": "et observe ; ils verront bientôt !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v5-A",
+    "sourate": 102,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:5",
+        "ar": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ",
+        "fr": "Sûrement ! Si vous saviez de science certaine.",
+        "correct": true
+      },
+      {
+        "ref": "79:43",
+        "ar": "فِيمَ أَنتَ مِن ذِكْرَىٰهَآ",
+        "fr": "Quelle [science] en as-tu pour le leur dire ?",
+        "correct": false
+      },
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v5-B",
+    "sourate": 102,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Sûrement ! Si vous saviez de science certaine."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:5",
+        "ar": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ",
+        "fr": "Sûrement ! Si vous saviez de science certaine.",
+        "correct": true
+      },
+      {
+        "ref": "79:43",
+        "ar": "فِيمَ أَنتَ مِن ذِكْرَىٰهَآ",
+        "fr": "Quelle [science] en as-tu pour le leur dire ?",
+        "correct": false
+      },
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v7-A",
+    "sourate": 102,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:7",
+        "ar": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ",
+        "fr": "Puis, vous la verrez certes, avec l’œil de certitude.",
+        "correct": true
+      },
+      {
+        "ref": "51:20",
+        "ar": "وَفِى ٱلْأَرْضِ ءَايَـٰتٌ لِّلْمُوقِنِينَ",
+        "fr": "Il y a sur terre des preuves pour ceux qui croient avec certitude ;",
+        "correct": false
+      },
+      {
+        "ref": "54:47",
+        "ar": "إِنَّ ٱلْمُجْرِمِينَ فِى ضَلَـٰلٍ وَسُعُرٍ",
+        "fr": "Les criminels sont certes, dans l’égarement et la folie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v7-B",
+    "sourate": 102,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Puis, vous la verrez certes, avec l’œil de certitude."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:7",
+        "ar": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ",
+        "fr": "Puis, vous la verrez certes, avec l’œil de certitude.",
+        "correct": true
+      },
+      {
+        "ref": "51:20",
+        "ar": "وَفِى ٱلْأَرْضِ ءَايَـٰتٌ لِّلْمُوقِنِينَ",
+        "fr": "Il y a sur terre des preuves pour ceux qui croient avec certitude ;",
+        "correct": false
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v8-A",
+    "sourate": 102,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "102:8",
+        "ar": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+        "fr": "Puis, assurément, vous serez interrogés, ce jour-là, sur les délices.",
+        "correct": true
+      },
+      {
+        "ref": "69:18",
+        "ar": "يَوْمَئِذٍ تُعْرَضُونَ لَا تَخْفَىٰ مِنكُمْ خَافِيَةٌ",
+        "fr": "Ce jour-là vous serez exposés; et rien de vous ne sera caché.",
+        "correct": false
+      },
+      {
+        "ref": "23:16",
+        "ar": "ثُمَّ إِنَّكُمْ يَوْمَ ٱلْقِيَـٰمَةِ تُبْعَثُونَ",
+        "fr": "Puis au Jour de la Résurrection vous serez ressuscités.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s102-v8-B",
+    "sourate": 102,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Puis, assurément, vous serez interrogés, ce jour-là, sur les délices."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "102:8",
+        "ar": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+        "fr": "Puis, assurément, vous serez interrogés, ce jour-là, sur les délices.",
+        "correct": true
+      },
+      {
+        "ref": "69:18",
+        "ar": "يَوْمَئِذٍ تُعْرَضُونَ لَا تَخْفَىٰ مِنكُمْ خَافِيَةٌ",
+        "fr": "Ce jour-là vous serez exposés; et rien de vous ne sera caché.",
+        "correct": false
+      },
+      {
+        "ref": "89:25",
+        "ar": "فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌ",
+        "fr": "Ce jour-là donc, nul ne saura châtier comme Lui châtie,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

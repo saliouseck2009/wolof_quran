@@ -1,0 +1,1313 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Bilan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Bilan de manche",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Collection.dc.html": {
+      "h": 844,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Collection des 114",
+      "w": 390,
+      "x": 470,
+      "y": 1044
+    },
+    "Defi.dc.html": {
+      "h": 844,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Défi 3 vies",
+      "w": 390,
+      "x": 0,
+      "y": 1044
+    },
+    "Devine.dc.html": {
+      "h": 844,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Devine la sourate",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Duel.dc.html": {
+      "h": 844,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Duel à deux",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Ecoute.dc.html": {
+      "h": 844,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Question après l’écoute",
+      "w": 390,
+      "x": 940,
+      "y": 1044
+    },
+    "FunAppHome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Accueil de l’app : entrée Rappels",
+      "w": 390,
+      "x": 0,
+      "y": 19712
+    },
+    "FunAudioErreur.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Le son ne charge pas (sans pénalité)",
+      "w": 390,
+      "x": 940,
+      "y": 21412
+    },
+    "FunAudioJuz.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mémorisation : juz pas encore téléchargé",
+      "w": 390,
+      "x": 1880,
+      "y": 21412
+    },
+    "FunAudioPrep.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Première partie : environ 1 Mo",
+      "w": 390,
+      "x": 0,
+      "y": 21412
+    },
+    "FunAudioSilence.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Pas de connexion : on joue en lisant",
+      "w": 390,
+      "x": 470,
+      "y": 21412
+    },
+    "FunAudioStockage.dc.html": {
+      "h": 1110,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Réglages : hors connexion",
+      "w": 390,
+      "x": 1410,
+      "y": 21412
+    },
+    "FunBilan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan de manche",
+      "w": 390,
+      "x": 2350,
+      "y": 2724
+    },
+    "FunBilanFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan de la dernière manche",
+      "w": 390,
+      "x": 0,
+      "y": 15548
+    },
+    "FunBravo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bonne réponse",
+      "w": 390,
+      "x": 1410,
+      "y": 2724
+    },
+    "FunColl.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "La collection",
+      "w": 390,
+      "x": 0,
+      "y": 12008
+    },
+    "FunCollFiche.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Fiche d’une sourate",
+      "w": 390,
+      "x": 470,
+      "y": 12008
+    },
+    "FunCollFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Sourate complétée",
+      "w": 390,
+      "x": 1410,
+      "y": 12008
+    },
+    "FunCollQ.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Entraînement",
+      "w": 390,
+      "x": 940,
+      "y": 12008
+    },
+    "FunCollVide.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Collection vide",
+      "w": 390,
+      "x": 1880,
+      "y": 12008
+    },
+    "FunContenuHorsLigne.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Première ouverture sans connexion",
+      "w": 390,
+      "x": 10340,
+      "y": 0
+    },
+    "FunContenuPrep.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Première ouverture : préparation des questions",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "FunDefi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Départ",
+      "w": 390,
+      "x": 0,
+      "y": 10764
+    },
+    "FunDefiFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Fin et record",
+      "w": 390,
+      "x": 940,
+      "y": 10764
+    },
+    "FunDefiQ.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "En jeu",
+      "w": 390,
+      "x": 470,
+      "y": 10764
+    },
+    "FunDefiVie.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Une vie perdue",
+      "w": 390,
+      "x": 13630,
+      "y": 10764
+    },
+    "FunDevine.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Devine : écoute",
+      "w": 390,
+      "x": 0,
+      "y": 4544
+    },
+    "FunDevineFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan de la série",
+      "w": 390,
+      "x": 15510,
+      "y": 4544
+    },
+    "FunDevineOk.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Devine : bonne réponse",
+      "w": 390,
+      "x": 470,
+      "y": 4544
+    },
+    "FunDevineOups.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Devine : mauvaise réponse",
+      "w": 390,
+      "x": 15040,
+      "y": 4544
+    },
+    "FunDuaCard.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Une invocation",
+      "w": 390,
+      "x": 3290,
+      "y": 19712
+    },
+    "FunDuaList.dc.html": {
+      "h": 1000,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Invocations : liste par thème",
+      "w": 390,
+      "x": 2820,
+      "y": 19712
+    },
+    "FunDuel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Départ",
+      "w": 390,
+      "x": 0,
+      "y": 5788
+    },
+    "FunDuelFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Fin du duel",
+      "w": 390,
+      "x": 1880,
+      "y": 5788
+    },
+    "FunDuelPause.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Duel en pause",
+      "w": 390,
+      "x": 2350,
+      "y": 5788
+    },
+    "FunDuelPret.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Prêts ?",
+      "w": 390,
+      "x": 470,
+      "y": 5788
+    },
+    "FunDuelVis.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "En jeu",
+      "w": 390,
+      "x": 940,
+      "y": 5788
+    },
+    "FunDuelVisRes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Résultat de la question",
+      "w": 390,
+      "x": 1410,
+      "y": 5788
+    },
+    "FunEcoute.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Question avec réécoute",
+      "w": 390,
+      "x": 470,
+      "y": 7032
+    },
+    "FunEcouteFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan, retour à l’écoute",
+      "w": 390,
+      "x": 940,
+      "y": 7032
+    },
+    "FunEpreuve.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Épreuve : départ",
+      "w": 390,
+      "x": 2350,
+      "y": 12008
+    },
+    "FunEpreuveFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Médaille de sourate",
+      "w": 390,
+      "x": 4700,
+      "y": 12008
+    },
+    "FunEpreuveParts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Longue sourate en parties (60 versets)",
+      "w": 390,
+      "x": 5640,
+      "y": 12008
+    },
+    "FunEpreuveQ1.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Épreuve : arabe → traduction",
+      "w": 390,
+      "x": 2820,
+      "y": 12008
+    },
+    "FunEpreuveQ1Res.dc.html": {
+      "h": 1180,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Réponse + versets à découvrir",
+      "w": 390,
+      "x": 3290,
+      "y": 12008
+    },
+    "FunEpreuveQ2.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Épreuve : traduction → arabe",
+      "w": 390,
+      "x": 3760,
+      "y": 12008
+    },
+    "FunEpreuveQ2Res.dc.html": {
+      "h": 1180,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mauvaise réponse + découverte",
+      "w": 390,
+      "x": 4230,
+      "y": 12008
+    },
+    "FunEpreuveRate.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Épreuve ratée",
+      "w": 390,
+      "x": 5170,
+      "y": 12008
+    },
+    "FunHub.dc.html": {
+      "h": 1190,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Accueil Quiz",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "FunHubFait.dc.html": {
+      "h": 1190,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Accueil : tout est fait aujourd’hui",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "FunHubNew.dc.html": {
+      "h": 1190,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Accueil : première visite",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "FunLecteur.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Lecteur : la carte",
+      "w": 390,
+      "x": 0,
+      "y": 7032
+    },
+    "FunMedShare.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Partager la médaille",
+      "w": 390,
+      "x": 1410,
+      "y": 15548
+    },
+    "FunMedUnlock.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Nouvelle médaille (fin du récit)",
+      "w": 390,
+      "x": 470,
+      "y": 15548
+    },
+    "FunMedaille.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Détail d’une médaille",
+      "w": 390,
+      "x": 940,
+      "y": 15548
+    },
+    "FunMedailles.dc.html": {
+      "h": 1500,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Toutes les médailles",
+      "w": 390,
+      "x": 1880,
+      "y": 13648
+    },
+    "FunMemoBilan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan et confusions",
+      "w": 390,
+      "x": 1410,
+      "y": 18168
+    },
+    "FunMemoSourate.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "De quelle sourate ?",
+      "w": 390,
+      "x": 470,
+      "y": 18168
+    },
+    "FunMemoSuite.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Quel verset vient après ? (pièges)",
+      "w": 390,
+      "x": 940,
+      "y": 18168
+    },
+    "FunMemoZone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Choix de la zone et du niveau",
+      "w": 390,
+      "x": 0,
+      "y": 18168
+    },
+    "FunNotif.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "La notification",
+      "w": 390,
+      "x": 470,
+      "y": 9520
+    },
+    "FunOups.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mauvaise réponse",
+      "w": 390,
+      "x": 1880,
+      "y": 2724
+    },
+    "FunPerf.dc.html": {
+      "h": 1310,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Départ : la semaine",
+      "w": 390,
+      "x": 0,
+      "y": 13648
+    },
+    "FunPerfCal.dc.html": {
+      "h": 1000,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mon calendrier",
+      "w": 390,
+      "x": 470,
+      "y": 13648
+    },
+    "FunPerfChiffres.dc.html": {
+      "h": 1100,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Tous mes chiffres",
+      "w": 390,
+      "x": 1410,
+      "y": 13648
+    },
+    "FunPerfReussites.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mes réussites",
+      "w": 390,
+      "x": 940,
+      "y": 13648
+    },
+    "FunPerfVide.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Performances : première visite",
+      "w": 390,
+      "x": 2350,
+      "y": 13648
+    },
+    "FunQVerset.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Coup de pouce : voir le verset",
+      "w": 390,
+      "x": 2820,
+      "y": 2724
+    },
+    "FunQdj.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Question du jour",
+      "w": 390,
+      "x": 0,
+      "y": 1480
+    },
+    "FunQdjFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bonne réponse, jour validé",
+      "w": 390,
+      "x": 470,
+      "y": 1480
+    },
+    "FunQdjOups.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mauvaise réponse, jour validé",
+      "w": 390,
+      "x": 940,
+      "y": 1480
+    },
+    "FunQuestion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Question",
+      "w": 390,
+      "x": 940,
+      "y": 2724
+    },
+    "FunQuitDefi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Arrêter le défi",
+      "w": 390,
+      "x": 14100,
+      "y": 10764
+    },
+    "FunQuitManche.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Quitter la manche",
+      "w": 390,
+      "x": 13630,
+      "y": 2724
+    },
+    "FunRappel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Choisir le moment du rappel",
+      "w": 390,
+      "x": 0,
+      "y": 9520
+    },
+    "FunRappelFavoris.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Mes rappels gardés",
+      "w": 390,
+      "x": 1880,
+      "y": 19712
+    },
+    "FunRappelFeed.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Fil de rappels immersif",
+      "w": 390,
+      "x": 940,
+      "y": 19712
+    },
+    "FunRappelModal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Rappel du jour à l’ouverture",
+      "w": 390,
+      "x": 470,
+      "y": 19712
+    },
+    "FunRappelShare.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Partager un rappel",
+      "w": 390,
+      "x": 2350,
+      "y": 19712
+    },
+    "FunRappelTafsir.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Tafsir en wolof du verset",
+      "w": 390,
+      "x": 1410,
+      "y": 19712
+    },
+    "FunRecit.dc.html": {
+      "h": 980,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Un récit (modèle)",
+      "w": 390,
+      "x": 470,
+      "y": 2724
+    },
+    "FunRecitNew.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Récit pas encore commencé",
+      "w": 390,
+      "x": 14100,
+      "y": 2724
+    },
+    "FunRecits.dc.html": {
+      "h": 1420,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Liste des récits",
+      "w": 390,
+      "x": 0,
+      "y": 2724
+    },
+    "FunReglages.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Réglages du quiz",
+      "w": 390,
+      "x": 940,
+      "y": 9520
+    },
+    "FunReset.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Recommencer à zéro",
+      "w": 390,
+      "x": 1410,
+      "y": 9520
+    },
+    "FunRev.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Départ",
+      "w": 390,
+      "x": 0,
+      "y": 8276
+    },
+    "FunRevFin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Bilan",
+      "w": 390,
+      "x": 940,
+      "y": 8276
+    },
+    "FunRevQ.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Question reformulée",
+      "w": 390,
+      "x": 470,
+      "y": 8276
+    },
+    "FunRevVide.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "fun",
+      "radius": 32,
+      "title": "Rien à revoir",
+      "w": 390,
+      "x": 1410,
+      "y": 8276
+    },
+    "Jeux.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Explorer les jeux",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Lecteur.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Lecteur : carte Après l’écoute",
+      "w": 390,
+      "x": 470,
+      "y": 1044
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Accueil de l’app",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MedShareImage.dc.html": {
+      "h": 1920,
+      "page": "fun",
+      "title": "Image à partager (9:16)",
+      "w": 1080,
+      "x": 1880,
+      "y": 15548
+    },
+    "Performances.dc.html": {
+      "h": 844,
+      "page": "ensuite",
+      "radius": 32,
+      "title": "Mes performances",
+      "w": 390,
+      "x": 940,
+      "y": 1044
+    },
+    "Personnaliser.dc.html": {
+      "h": 844,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Personnaliser une manche",
+      "w": 390,
+      "x": 0,
+      "y": 1044
+    },
+    "Question.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Question",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "QuizHome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Accueil Quiz",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Rappel.dc.html": {
+      "h": 844,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Choix du rappel",
+      "w": 390,
+      "x": 1880,
+      "y": 1044
+    },
+    "Reponse.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Réponse et explication",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Revision.dc.html": {
+      "h": 844,
+      "page": "lancement",
+      "radius": 32,
+      "title": "Révision",
+      "w": 390,
+      "x": 1410,
+      "y": 1044
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-26T19:53:55Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "fun",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "f0",
+    "f1",
+    "f10",
+    "f11",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "s1",
+    "s2",
+    "t1",
+    "t2",
+    "f12",
+    "f13",
+    "f14"
+  ],
+  "notes": {
+    "f0": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "fun",
+      "text": "1 · Accueil Quiz",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "f1": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "fun",
+      "text": "2 · Question du jour",
+      "w": 240,
+      "x": 0,
+      "y": 1180
+    },
+    "f10": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "fun",
+      "text": "11 · Mes performances",
+      "w": 240,
+      "x": 0,
+      "y": 13348
+    },
+    "f11": {
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "fun",
+      "text": "11 bis · Une médaille : obtention, détail et partage",
+      "w": 240,
+      "x": 0,
+      "y": 15248
+    },
+    "f12": {
+      "kind": "title1",
+      "maxW": 1880,
+      "page": "fun",
+      "text": "12 · Mémorisation (hifz) : zone au choix",
+      "w": 240,
+      "x": 0,
+      "y": 17868
+    },
+    "f13": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "fun",
+      "text": "13 · Rappels et invocations (hors quiz)",
+      "w": 240,
+      "x": 0,
+      "y": 19412
+    },
+    "f14": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "fun",
+      "text": "14 · Audio et hors connexion : aucun jeu bloqué par le son",
+      "w": 240,
+      "x": 0,
+      "y": 21112
+    },
+    "f2": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "fun",
+      "text": "3 · Manche : les récits des prophètes",
+      "w": 240,
+      "x": 0,
+      "y": 2424
+    },
+    "f3": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "fun",
+      "text": "4 · Devine la sourate",
+      "w": 240,
+      "x": 0,
+      "y": 4244
+    },
+    "f4": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "fun",
+      "text": "5 · Duel à deux, face à face",
+      "w": 240,
+      "x": 0,
+      "y": 5488
+    },
+    "f5": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "fun",
+      "text": "6 · Après l’écoute (la signature)",
+      "w": 240,
+      "x": 0,
+      "y": 6732
+    },
+    "f6": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "fun",
+      "text": "7 · Révision",
+      "w": 240,
+      "x": 0,
+      "y": 7976
+    },
+    "f7": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "fun",
+      "text": "8 · Rappel quotidien",
+      "w": 240,
+      "x": 0,
+      "y": 9220
+    },
+    "f8": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "fun",
+      "text": "9 · Défi 3 vies",
+      "w": 240,
+      "x": 0,
+      "y": 10464
+    },
+    "f9": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "fun",
+      "text": "10 · Collection des 114 sourates",
+      "w": 240,
+      "x": 0,
+      "y": 11708
+    },
+    "s1": {
+      "fill": "orange",
+      "page": "fun",
+      "text": "Hudhud, la huppe du récit de Sulayman, sert de guide. Aucun personnage humain n’est dessiné : les récits sont représentés par des objets (arche, bâton, poisson, étoiles…).",
+      "w": 300,
+      "x": 470,
+      "y": 0
+    },
+    "s2": {
+      "fill": "orange",
+      "page": "fun",
+      "text": "Le téléphone est posé à plat entre les deux joueurs. La moitié du haut est retournée pour le joueur d’en face. Chacun répond en même temps ; la bonne réponse la plus rapide gagne +5. Après chaque résultat, la question suivante arrive seule.",
+      "w": 300,
+      "x": 2350,
+      "y": 5788
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "lancement",
+      "text": "Lancement : question du jour, manche, après l’écoute, révision",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "ensuite",
+      "text": "Ensuite : jeux, collection, défi, duel",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "QuizHome.dc.html",
+    "Question.dc.html",
+    "Reponse.dc.html",
+    "Bilan.dc.html",
+    "Personnaliser.dc.html",
+    "Lecteur.dc.html",
+    "Ecoute.dc.html",
+    "Revision.dc.html",
+    "Rappel.dc.html",
+    "Jeux.dc.html",
+    "Devine.dc.html",
+    "Duel.dc.html",
+    "Defi.dc.html",
+    "Collection.dc.html",
+    "Performances.dc.html",
+    "FunHub.dc.html",
+    "FunQuestion.dc.html",
+    "FunBravo.dc.html",
+    "FunOups.dc.html",
+    "FunBilan.dc.html",
+    "FunRecit.dc.html",
+    "FunDevine.dc.html",
+    "FunDuel.dc.html",
+    "FunQdj.dc.html",
+    "FunQdjFin.dc.html",
+    "FunRecits.dc.html",
+    "FunDevineOk.dc.html",
+    "FunDuelVis.dc.html",
+    "FunDuelVisRes.dc.html",
+    "FunDuelPret.dc.html",
+    "FunDuelFin.dc.html",
+    "FunLecteur.dc.html",
+    "FunEcoute.dc.html",
+    "FunEcouteFin.dc.html",
+    "FunRev.dc.html",
+    "FunRevQ.dc.html",
+    "FunRevFin.dc.html",
+    "FunRappel.dc.html",
+    "FunNotif.dc.html",
+    "FunDefi.dc.html",
+    "FunDefiQ.dc.html",
+    "FunDefiFin.dc.html",
+    "FunColl.dc.html",
+    "FunCollFiche.dc.html",
+    "FunCollQ.dc.html",
+    "FunPerf.dc.html",
+    "FunPerfCal.dc.html",
+    "FunPerfReussites.dc.html",
+    "FunPerfChiffres.dc.html",
+    "FunMedailles.dc.html",
+    "FunMedaille.dc.html",
+    "FunMedShare.dc.html",
+    "MedShareImage.dc.html",
+    "FunMedUnlock.dc.html",
+    "FunBilanFin.dc.html",
+    "FunQVerset.dc.html",
+    "FunQdjOups.dc.html",
+    "FunDevineOups.dc.html",
+    "FunDefiVie.dc.html",
+    "FunDevineFin.dc.html",
+    "FunCollFin.dc.html",
+    "FunQuitManche.dc.html",
+    "FunDuelPause.dc.html",
+    "FunQuitDefi.dc.html",
+    "FunHubFait.dc.html",
+    "FunRecitNew.dc.html",
+    "FunRevVide.dc.html",
+    "FunHubNew.dc.html",
+    "FunCollVide.dc.html",
+    "FunPerfVide.dc.html",
+    "FunReglages.dc.html",
+    "FunReset.dc.html",
+    "FunEpreuve.dc.html",
+    "FunEpreuveQ1.dc.html",
+    "FunEpreuveQ2.dc.html",
+    "FunEpreuveFin.dc.html",
+    "FunEpreuveRate.dc.html",
+    "FunEpreuveParts.dc.html",
+    "FunEpreuveQ1Res.dc.html",
+    "FunEpreuveQ2Res.dc.html",
+    "FunMemoZone.dc.html",
+    "FunMemoSourate.dc.html",
+    "FunMemoSuite.dc.html",
+    "FunMemoBilan.dc.html",
+    "FunAppHome.dc.html",
+    "FunRappelModal.dc.html",
+    "FunRappelFeed.dc.html",
+    "FunRappelTafsir.dc.html",
+    "FunRappelFavoris.dc.html",
+    "FunRappelShare.dc.html",
+    "FunDuaList.dc.html",
+    "FunDuaCard.dc.html",
+    "FunAudioPrep.dc.html",
+    "FunAudioSilence.dc.html",
+    "FunAudioErreur.dc.html",
+    "FunAudioStockage.dc.html",
+    "FunAudioJuz.dc.html",
+    "FunContenuPrep.dc.html",
+    "FunContenuHorsLigne.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "fun",
+      "name": "Version fun"
+    },
+    {
+      "id": "lancement",
+      "name": "Lancement"
+    },
+    {
+      "id": "ensuite",
+      "name": "Ensuite"
+    }
+  ],
+  "title": "Quiz Coran Wolof : maquettes"
+}

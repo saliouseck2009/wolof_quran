@@ -1,0 +1,503 @@
+[
+  {
+    "personnage": "Youssouf",
+    "manche": 1,
+    "titre": "Le rêve de Youssouf",
+    "nb_questions": 5,
+    "accroche": "Un rêve ouvre le récit de Youssouf.",
+    "accroche_statut": "validee",
+    "versets": "12:4-6",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 2,
+    "titre": "Du puits à la maison du gouverneur",
+    "nb_questions": 6,
+    "accroche": "Le chemin de Youssouf le mène loin de sa famille.",
+    "accroche_statut": "validee",
+    "versets": "12:8-28",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 3,
+    "titre": "Deux rêves en prison",
+    "nb_questions": 4,
+    "accroche": "Deux compagnons se tournent vers Youssouf en prison.",
+    "accroche_statut": "validee",
+    "versets": "12:35-40",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 4,
+    "titre": "Le rêve du roi et la disette",
+    "nb_questions": 5,
+    "accroche": "Le roi cherche à comprendre les images de son rêve.",
+    "accroche_statut": "validee",
+    "versets": "12:42-48",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 5,
+    "titre": "Les frères face à Youssouf",
+    "nb_questions": 5,
+    "accroche": "Un voyage pour des provisions réunit les frères en Égypte.",
+    "accroche_statut": "validee",
+    "versets": "12:55-69",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 6,
+    "titre": "La peine et l’espérance de Ya‘qoub",
+    "nb_questions": 4,
+    "accroche": "Ya‘qoub garde espoir au milieu de l’épreuve.",
+    "accroche_statut": "validee",
+    "versets": "12:78-88",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Youssouf",
+    "manche": 7,
+    "titre": "Les retrouvailles",
+    "nb_questions": 4,
+    "accroche": "La famille de Youssouf se retrouve après une longue séparation.",
+    "accroche_statut": "validee",
+    "versets": "12:90-100",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Luqman",
+    "manche": 1,
+    "titre": "La sagesse et le premier conseil",
+    "nb_questions": 4,
+    "accroche": "Luqman s’adresse à son fils avec des paroles qui le guident.",
+    "accroche_statut": "validee",
+    "versets": "31:12-13",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Luqman",
+    "manche": 2,
+    "titre": "Les parents et la responsabilité des actes",
+    "nb_questions": 4,
+    "accroche": "Les conseils se poursuivent au cœur de la vie de famille.",
+    "accroche_statut": "validee",
+    "versets": "31:14-16",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Luqman",
+    "manche": 3,
+    "titre": "La prière, la patience et le bon comportement",
+    "nb_questions": 4,
+    "accroche": "Luqman évoque la conduite à tenir dans la vie quotidienne.",
+    "accroche_statut": "validee",
+    "versets": "31:17-19",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Maryam",
+    "manche": 1,
+    "titre": "L’annonce et la naissance",
+    "nb_questions": 4,
+    "accroche": "Dans la solitude, Maryam reçoit une annonce inattendue.",
+    "accroche_statut": "validee",
+    "versets": "19:18-25",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Maryam",
+    "manche": 2,
+    "titre": "Le retour auprès des siens",
+    "nb_questions": 4,
+    "accroche": "Maryam revient parmi les siens avec son enfant.",
+    "accroche_statut": "validee",
+    "versets": "19:26-31",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Ibrahim",
+    "manche": 1,
+    "titre": "Face aux idoles",
+    "nb_questions": 4,
+    "accroche": "Ibrahim interroge les siens sur ce qu’ils adorent.",
+    "accroche_statut": "validee",
+    "versets": "21:52-65",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Ibrahim",
+    "manche": 2,
+    "titre": "Le feu",
+    "nb_questions": 4,
+    "accroche": "Les paroles d’Ibrahim provoquent une réaction de son peuple.",
+    "accroche_statut": "validee",
+    "versets": "21:65-69",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Nuh",
+    "manche": 1,
+    "titre": "L’appel de Nuh à son peuple",
+    "nb_questions": 3,
+    "accroche": "Nuh poursuit son appel malgré le refus de son peuple.",
+    "accroche_statut": "validee",
+    "versets": "29:14, 71:7-12",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Nuh",
+    "manche": 2,
+    "titre": "L’arche et la grande inondation",
+    "nb_questions": 5,
+    "accroche": "L’eau monte, et l’arche emporte ceux qui y prennent place.",
+    "accroche_statut": "validee",
+    "versets": "11:37-44",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Yunus",
+    "manche": 1,
+    "titre": "Yunus et le poisson",
+    "nb_questions": 6,
+    "accroche": "Le voyage de Yunus le mène de la mer à la terre ferme.",
+    "accroche_statut": "validee",
+    "versets": "21:87-88, 37:140-146",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Musa",
+    "manche": 1,
+    "titre": "L’enfance de Musa",
+    "nb_questions": 4,
+    "accroche": "Au cœur de l’épreuve, Allah rassure la mère de Musa.",
+    "accroche_statut": "validee",
+    "versets": "28:7-13",
+    "note": "Accroche de maquette remplacée pour éviter de dévoiler une réponse ou pour mieux suivre le titre actuel.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Musa",
+    "manche": 2,
+    "titre": "Musa face à Pharaon",
+    "nb_questions": 5,
+    "accroche": "Musa reçoit une mission face au pouvoir de Pharaon.",
+    "accroche_statut": "validee",
+    "versets": "20:17-70",
+    "note": "Accroche de maquette remplacée pour éviter de dévoiler une réponse ou pour mieux suivre le titre actuel.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Musa",
+    "manche": 3,
+    "titre": "La sortie d’Égypte",
+    "nb_questions": 4,
+    "accroche": "Les poursuivants de Musa se rapprochent au bord de la mer.",
+    "accroche_statut": "validee",
+    "versets": "26:61-66, 7:142",
+    "note": "Accroche de maquette remplacée pour éviter de dévoiler une réponse ou pour mieux suivre le titre actuel.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Adam",
+    "manche": 1,
+    "titre": "Adam, le premier homme",
+    "nb_questions": 6,
+    "accroche": "Le récit d’Adam s’ouvre sur un échange avec les anges.",
+    "accroche_statut": "validee",
+    "versets": "2:30-35, 7:12-23",
+    "note": "Titre proposé pour décrire les passages de la manche : Adam et les anges.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Musa et Al-Khidr",
+    "manche": 1,
+    "titre": "Musa et le serviteur savant",
+    "nb_questions": 5,
+    "accroche": "Musa entreprend un voyage pour apprendre.",
+    "accroche_statut": "validee",
+    "versets": "18:60-82",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Gens de la caverne",
+    "manche": 1,
+    "titre": "Le refuge dans la caverne",
+    "nb_questions": 3,
+    "accroche": "De jeunes croyants prennent une décision ensemble.",
+    "accroche_statut": "validee",
+    "versets": "18:10-18",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Gens de la caverne",
+    "manche": 2,
+    "titre": "Le long sommeil et ses leçons",
+    "nb_questions": 4,
+    "accroche": "Le réveil des jeunes gens soulève de nouvelles questions.",
+    "accroche_statut": "validee",
+    "versets": "18:19-25",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Sulayman",
+    "manche": 1,
+    "titre": "Sulayman et les créatures",
+    "nb_questions": 3,
+    "accroche": "Le récit de Sulayman passe de son armée au travail des djinns.",
+    "accroche_statut": "validee",
+    "versets": "27:16-19, 34:14",
+    "note": "Accroche de maquette remplacée pour éviter de dévoiler une réponse ou pour mieux suivre le titre actuel.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Sulayman",
+    "manche": 2,
+    "titre": "Sulayman et la reine de Saba",
+    "nb_questions": 4,
+    "accroche": "Une lettre de Sulayman ouvre un échange avec la reine de Saba.",
+    "accroche_statut": "validee",
+    "versets": "27:20-44",
+    "note": "Accroche de maquette remplacée pour éviter de dévoiler une réponse ou pour mieux suivre le titre actuel.",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Ayyub",
+    "manche": 1,
+    "titre": "La patience d’Ayyub",
+    "nb_questions": 4,
+    "accroche": "Ayyub se tourne vers Allah au milieu de son épreuve.",
+    "accroche_statut": "validee",
+    "versets": "21:83-84, 38:42-44",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Zakariya",
+    "manche": 1,
+    "titre": "Zakariya et la naissance de Yahya",
+    "nb_questions": 5,
+    "accroche": "Une annonce répond à la demande de Zakariya.",
+    "accroche_statut": "validee",
+    "versets": "19:3-14",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Hud",
+    "manche": 1,
+    "titre": "Hud et le peuple des ‘Ad",
+    "nb_questions": 3,
+    "accroche": "Hud interpelle son peuple au sujet de sa conduite.",
+    "accroche_statut": "validee",
+    "versets": "7:65, 41:15, 69:6-7",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Salih",
+    "manche": 1,
+    "titre": "Salih et le peuple de Thamoud",
+    "nb_questions": 5,
+    "accroche": "Salih invite les Thamoud à écouter son avertissement.",
+    "accroche_statut": "validee",
+    "versets": "7:73-78, 26:155",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Shu‘ayb",
+    "manche": 1,
+    "titre": "Shu‘ayb et le peuple de Madyan",
+    "nb_questions": 3,
+    "accroche": "Shu‘ayb appelle les siens à agir avec justice.",
+    "accroche_statut": "validee",
+    "versets": "7:85, 11:84-88",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "Dhoul-Qarnayn",
+    "manche": 1,
+    "titre": "Dhoul-Qarnayn et la barrière",
+    "nb_questions": 3,
+    "accroche": "Un peuple demande protection à Dhoul-Qarnayn.",
+    "accroche_statut": "validee",
+    "versets": "18:94-98",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  },
+  {
+    "personnage": "‘Isa",
+    "manche": 1,
+    "titre": "Les miracles et la mission de ‘Isa",
+    "nb_questions": 4,
+    "accroche": "Le Coran raconte des signes accordés à ‘Isa.",
+    "accroche_statut": "validee",
+    "versets": "3:49, 5:112, 4:157-158, 61:6",
+    "verifie": true,
+    "relecture": {
+      "date": "2026-12-01",
+      "par": "Saliou",
+      "decision": "OK"
+    }
+  }
+]

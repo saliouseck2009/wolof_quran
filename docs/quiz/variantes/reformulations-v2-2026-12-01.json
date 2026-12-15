@@ -1,0 +1,682 @@
+{
+ "youssouf-Y02-v2": {
+  "question": "Youssouf raconte à son père un rêve où des étoiles, le soleil et la lune se prosternent devant lui. Combien y a-t-il d’étoiles ?",
+  "choix": null
+ },
+ "youssouf-Y05-v2": {
+  "question": "Ya‘qoub dit à Youssouf qu’Allah complétera Son bienfait sur lui, comme Il l’a fait avant pour deux de leurs ancêtres. Lesquels ?",
+  "choix": null
+ },
+ "youssouf-Y06-v2": {
+  "question": "Les frères de Youssouf trouvent que leur père le préfère à eux. Que pensent-ils gagner en l’éloignant ?",
+  "choix": null
+ },
+ "youssouf-Y08-v2": {
+  "question": "Pour expliquer à leur père la disparition de Youssouf, que racontent ses frères ?",
+  "choix": null
+ },
+ "youssouf-Y12-v2": {
+  "question": "Quand Youssouf devient adulte, Allah le récompense comme Il récompense les bienfaisants. Que lui donne-t-Il ?",
+  "choix": null
+ },
+ "youssouf-Y14-v2": {
+  "question": "Un témoin dit : « Si la tunique de Youssouf est déchirée dans le dos, l’un des deux dit vrai. » Lequel ?",
+  "choix": [
+   {
+    "fr": "Youssouf",
+    "correct": true
+   },
+   {
+    "fr": "La femme du gouverneur",
+    "correct": false
+   },
+   {
+    "fr": "Aucun des deux",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y51-v2": {
+  "question": "Les preuves montrent que Youssouf est innocent. Où se retrouve-t-il pourtant ?",
+  "choix": [
+   {
+    "fr": "En prison",
+    "correct": true
+   },
+   {
+    "fr": "Enfermé dans la maison du gouverneur",
+    "correct": false
+   },
+   {
+    "fr": "Libre, loin de la ville",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y17-v2": {
+  "question": "En prison, deux compagnons de Youssouf voient en lui un homme de bien. Que lui demandent-ils ?",
+  "choix": null
+ },
+ "youssouf-Y19-v2": {
+  "question": "En prison, Youssouf dit à ses compagnons qu’il suit la religion de ses ancêtres. Lesquels nomme-t-il ?",
+  "choix": null
+ },
+ "youssouf-Y20-v2": {
+  "question": "Avant d’expliquer des rêves, Youssouf appelle ceux qui l’écoutent à adorer Allah seul. Qui sont-ils ?",
+  "choix": null
+ },
+ "youssouf-Y21-v2": {
+  "question": "Youssouf pense qu’un de ses compagnons de prison va être libéré. Que lui demande-t-il de faire une fois dehors ?",
+  "choix": null
+ },
+ "youssouf-Y24-v2": {
+  "question": "À quel moment l’ancien compagnon de prison se souvient-il enfin de Youssouf ?",
+  "choix": [
+   {
+    "fr": "Quand le roi cherche le sens de son rêve",
+    "correct": true
+   },
+   {
+    "fr": "Quand un gouverneur cherche un intendant",
+    "correct": false
+   },
+   {
+    "fr": "Quand les habitants cherchent où faire des réserves",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y25-v2": {
+  "question": "L’ancien compagnon de prison revient voir Youssouf pour lui parler du rêve du roi. Comment l’appelle-t-il ?",
+  "choix": [
+   {
+    "fr": "Youssouf, l’homme qui dit vrai",
+    "correct": true
+   },
+   {
+    "fr": "Youssouf, l’homme qui sait juger les conflits",
+    "correct": false
+   },
+   {
+    "fr": "Youssouf, l’homme connu pour sa générosité",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y26-v2": {
+  "question": "Dans le plan de Youssouf, pendant combien d’années faut-il semer pour faire des réserves ?",
+  "choix": null
+ },
+ "youssouf-Y32-v2": {
+  "question": "Les frères de Youssouf viennent pour la première fois acheter des provisions en Égypte. Le reconnaissent-ils ?",
+  "choix": [
+   {
+    "fr": "Non, mais lui les reconnaît",
+    "correct": true
+   },
+   {
+    "fr": "Non, et lui non plus ne les reconnaît pas",
+    "correct": false
+   },
+   {
+    "fr": "Oui, mais ils n’en disent rien",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y35-v2": {
+  "question": "Ya‘qoub fait jurer ses fils avant de laisser partir leur petit frère. Que lui promettent-ils ?",
+  "choix": null
+ },
+ "youssouf-Y37-v2": {
+  "question": "À qui Youssouf dit-il en secret : « Je suis ton frère, ne sois pas triste » ?",
+  "choix": [
+   {
+    "fr": "À son petit frère",
+    "correct": true
+   },
+   {
+    "fr": "Au frère qui parle au nom des autres",
+    "correct": false
+   },
+   {
+    "fr": "Au frère chargé des provisions",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y42-v2": {
+  "question": "Le petit frère de Youssouf est retenu en Égypte. L’aîné rappelle la promesse faite à leur père. Que décide-t-il ?",
+  "choix": [
+   {
+    "fr": "De rester en Égypte",
+    "correct": true
+   },
+   {
+    "fr": "D’aller seul chercher de l’aide",
+    "correct": false
+   },
+   {
+    "fr": "De rentrer par une autre route",
+    "correct": false
+   }
+  ]
+ },
+ "youssouf-Y46-v2": {
+  "question": "Devant ses frères, Youssouf dit qu’Allah récompense celui qui patiente et qui a aussi une autre qualité. Laquelle ?",
+  "choix": null
+ },
+ "youssouf-Y47-v2": {
+  "question": "Que dit Youssouf à ses frères quand ils reconnaissent leur faute ?",
+  "choix": [
+   {
+    "fr": "Qu’il ne leur fait aucun reproche",
+    "correct": true
+   },
+   {
+    "fr": "Qu’ils doivent d’abord s’engager à nouveau",
+    "correct": false
+   },
+   {
+    "fr": "Que leur père décidera",
+    "correct": false
+   }
+  ]
+ },
+ "luqman-L01-v2": {
+  "question": "Dans la sourate 31, à qui Allah donne-t-Il la sagesse en lui demandant d’être reconnaissant ?",
+  "choix": null
+ },
+ "luqman-L02-v2": {
+  "question": "Selon la sourate Luqman, quand une personne remercie Allah, à qui cela profite-t-il ?",
+  "choix": null
+ },
+ "luqman-L05-v2": {
+  "question": "La sourate Luqman parle de la mère qui porte son enfant, puis d’une durée de deux ans. À quoi correspond-elle ?",
+  "choix": null
+ },
+ "luqman-L06-v2": {
+  "question": "Dans la sourate Luqman, que demande Allah à l’homme, envers Lui et envers ses parents ?",
+  "choix": null
+ },
+ "luqman-L07-v2": {
+  "question": "Selon la sourate Luqman, on n’obéit pas à ses parents s’ils poussent à associer d’autres divinités à Allah. Mais comment se conduit-on avec eux ?",
+  "choix": null
+ },
+ "luqman-L11-v2": {
+  "question": "Luqman conseille à son fils de marcher modestement. Que lui dit-il aussi pour sa voix ?",
+  "choix": null
+ },
+ "luqman-L12-v2": {
+  "question": "Pourquoi Luqman parle-t-il de l’âne à son fils ?",
+  "choix": [
+   {
+    "fr": "Pour montrer ce qu’est une voix désagréable",
+    "correct": true
+   },
+   {
+    "fr": "Pour parler d’une démarche trop rapide",
+    "correct": false
+   },
+   {
+    "fr": "Pour rappeler le soin dû aux animaux",
+    "correct": false
+   }
+  ]
+ },
+ "maryam-M01-v2": {
+  "question": "Un homme apparaît devant une femme retirée loin des siens. Elle lui dit : « Je cherche protection contre toi auprès du Tout Miséricordieux. » Qui est-elle ?",
+  "choix": [
+   {
+    "fr": "Maryam",
+    "correct": true
+   },
+   {
+    "fr": "La mère de Musa",
+    "correct": false
+   },
+   {
+    "fr": "La reine de Saba",
+    "correct": false
+   }
+  ]
+ },
+ "maryam-M03-v2": {
+  "question": "Maryam ne comprend pas comment elle pourrait avoir un enfant. Que lui répond l’envoyé ?",
+  "choix": null
+ },
+ "maryam-M04-v2": {
+  "question": "Que se passe-t-il quand Maryam secoue le tronc du palmier ?",
+  "choix": null
+ },
+ "maryam-M05-v2": {
+  "question": "Après la naissance, Maryam doit dire aux gens qu’elle a fait un vœu au Tout Miséricordieux pour ce jour-là. Quel est ce vœu ?",
+  "choix": null
+ },
+ "maryam-M07-v2": {
+  "question": "Dans son berceau, que dit d’abord l’enfant de Maryam sur lui-même ?",
+  "choix": [
+   {
+    "fr": "Qu’il est le serviteur d’Allah",
+    "correct": true
+   },
+   {
+    "fr": "Qu’il est un ange envoyé par Allah",
+    "correct": false
+   },
+   {
+    "fr": "Qu’il est le juge de son peuple",
+    "correct": false
+   }
+  ]
+ },
+ "maryam-M08-v2": {
+  "question": "Qui dit qu’Allah lui a recommandé la prière et l’aumône tant qu’il vivra ?",
+  "choix": [
+   {
+    "fr": "L’enfant de Maryam",
+    "correct": true
+   },
+   {
+    "fr": "Zakariya",
+    "correct": false
+   },
+   {
+    "fr": "Yahya",
+    "correct": false
+   }
+  ]
+ },
+ "ibrahim-I01-v2": {
+  "question": "Ibrahim demande à son peuple pourquoi ils adorent des statues. Qui citent-ils en exemple ?",
+  "choix": [
+   {
+    "fr": "Leurs ancêtres",
+    "correct": true
+   },
+   {
+    "fr": "Leurs chefs",
+    "correct": false
+   },
+   {
+    "fr": "Les gens d’une ville voisine",
+    "correct": false
+   }
+  ]
+ },
+ "ibrahim-I02-v2": {
+  "question": "Ibrahim dit à son peuple que les statues ne sont pas leur Seigneur. Qui est leur vrai Seigneur, selon lui ?",
+  "choix": [
+   {
+    "fr": "Celui qui a créé les cieux et la terre",
+    "correct": true
+   },
+   {
+    "fr": "Le protecteur d’une seule ville",
+    "correct": false
+   },
+   {
+    "fr": "Un roi choisi par les gens",
+    "correct": false
+   }
+  ]
+ },
+ "ibrahim-I04-v2": {
+  "question": "On demande à Ibrahim s’il a brisé les statues. Vers qui renvoie-t-il les gens ?",
+  "choix": null
+ },
+ "ibrahim-I05-v2": {
+  "question": "Que propose Ibrahim à son peuple pour montrer que les statues ne parlent pas ?",
+  "choix": [
+   {
+    "fr": "De les interroger",
+    "correct": true
+   },
+   {
+    "fr": "De les remettre en place",
+    "correct": false
+   },
+   {
+    "fr": "D’attendre un signe dans un rêve",
+    "correct": false
+   }
+  ]
+ },
+ "ibrahim-I06-v2": {
+  "question": "Selon Ibrahim, quel est le défaut des statues que son peuple adore ?",
+  "choix": [
+   {
+    "fr": "Elles ne peuvent ni être utiles ni nuire",
+    "correct": true
+   },
+   {
+    "fr": "Elles n’aident que ceux qui les ont fabriquées",
+    "correct": false
+   },
+   {
+    "fr": "Elles ne nuisent qu’à ceux qui les déplacent",
+    "correct": false
+   }
+  ]
+ },
+ "ibrahim-I07-v2": {
+  "question": "Pour « secourir » leurs divinités, comment le peuple d’Ibrahim veut-il le punir ?",
+  "choix": null
+ },
+ "nuh-N01-v2": {
+  "question": "Dans le récit de Nuh, le Coran parle d’une durée de « mille ans moins cinquante ». À quoi correspond-elle ?",
+  "choix": null
+ },
+ "nuh-N03-v2": {
+  "question": "Que doit faire le peuple de Nuh pour recevoir la pluie, des biens et des enfants ?",
+  "choix": null
+ },
+ "nuh-N05-v2": {
+  "question": "À qui Allah ordonne-t-Il de construire une arche ?",
+  "choix": null
+ },
+ "nuh-N07-v2": {
+  "question": "Combien d’animaux de chaque espèce Nuh doit-il faire monter dans l’arche ?",
+  "choix": null
+ },
+ "nuh-N09-v2": {
+  "question": "Que se passe-t-il sur le mont Al-Joudi quand les eaux baissent ?",
+  "choix": null
+ },
+ "yunus-U01-v2": {
+  "question": "Quel prophète le Coran appelle-t-il Dhoun-Noun, « l’homme au poisson » ?",
+  "choix": null
+ },
+ "yunus-U02-v2": {
+  "question": "Avant le tirage au sort, où Yunus s’est-il enfui ?",
+  "choix": [
+   {
+    "fr": "Sur un bateau chargé",
+    "correct": true
+   },
+   {
+    "fr": "Sur une île proche du rivage",
+    "correct": false
+   },
+   {
+    "fr": "Dans un abri au bord de l’eau",
+    "correct": false
+   }
+  ]
+ },
+ "yunus-U03-v2": {
+  "question": "Sur le bateau, on fait un tirage au sort. Qui est désigné ?",
+  "choix": [
+   {
+    "fr": "Yunus",
+    "correct": true
+   },
+   {
+    "fr": "Le capitaine du bateau",
+    "correct": false
+   },
+   {
+    "fr": "Un autre passager",
+    "correct": false
+   }
+  ]
+ },
+ "yunus-U04-v2": {
+  "question": "Quel prophète dit, dans les ténèbres : « J’ai été du nombre des injustes » ?",
+  "choix": null
+ },
+ "musa-MS01-v2": {
+  "question": "Allah dit à la mère de Musa d’allaiter son bébé. Que doit-elle faire si elle a peur pour lui ?",
+  "choix": null
+ },
+ "musa-MS02-v2": {
+  "question": "Quel bébé, mis dans le fleuve par sa mère, est recueilli par les gens de Pharaon ?",
+  "choix": null
+ },
+ "musa-MS03-v2": {
+  "question": "Que demande la femme de Pharaon au sujet du bébé trouvé dans le fleuve ?",
+  "choix": [
+   {
+    "fr": "Qu’on ne le tue pas",
+    "correct": true
+   },
+   {
+    "fr": "Qu’on le remette sur l’eau",
+    "correct": false
+   },
+   {
+    "fr": "Qu’on le confie à des voyageurs",
+    "correct": false
+   }
+  ]
+ },
+ "musa-MS11-v2": {
+  "question": "Poursuivi par Pharaon, Musa reçoit l’ordre de frapper quelque chose avec son bâton. Quoi ?",
+  "choix": [
+   {
+    "fr": "La mer",
+    "correct": true
+   },
+   {
+    "fr": "Un rocher au bord de l’eau",
+    "correct": false
+   },
+   {
+    "fr": "Le sol derrière lui",
+    "correct": false
+   }
+  ]
+ },
+ "musa-MS12-v2": {
+  "question": "Pendant la traversée de la mer, qui est englouti par les eaux ?",
+  "choix": [
+   {
+    "fr": "Pharaon et son armée",
+    "correct": true
+   },
+   {
+    "fr": "Musa et ses compagnons",
+    "correct": false
+   },
+   {
+    "fr": "Les deux groupes",
+    "correct": false
+   }
+  ]
+ },
+ "musa-MS13-v2": {
+  "question": "Le rendez-vous de Musa avec Allah dure trente nuits, complétées par dix autres. Combien de nuits en tout ?",
+  "choix": null
+ },
+ "adam-AD01-v2": {
+  "question": "Allah annonce qu’Il va établir un successeur sur terre. Qui Lui demande s’Il va y placer quelqu’un qui fera le désordre et versera le sang ?",
+  "choix": null
+ },
+ "adam-AD02-v2": {
+  "question": "À qui Allah a-t-Il appris tous les noms, alors que les anges reconnaissaient que leur savoir était limité ?",
+  "choix": null
+ },
+ "adam-AD03-v2": {
+  "question": "Quel ordre d’Allah Iblis refuse-t-il d’exécuter ?",
+  "choix": null
+ },
+ "adam-AD04-v2": {
+  "question": "Iblis dit : « Je suis meilleur que lui : Tu m’as créé de feu et Tu l’as créé d’argile. » Sur quoi s’appuie-t-il pour refuser ?",
+  "choix": [
+   {
+    "fr": "Sur leur origine différente",
+    "correct": true
+   },
+   {
+    "fr": "Sur une différence de savoir",
+    "correct": false
+   },
+   {
+    "fr": "Sur un ordre reçu avant",
+    "correct": false
+   }
+  ]
+ },
+ "adam-AD06-v2": {
+  "question": "Qui dit : « Seigneur, nous nous sommes fait du tort à nous-mêmes » et demande pardon à Allah ?",
+  "choix": null
+ },
+ "musa-et-al-khidr-KH01-v2": {
+  "question": "Musa dit à son jeune compagnon qu’il marchera longtemps s’il le faut. Où veut-il arriver ?",
+  "choix": null
+ },
+ "gens-de-la-caverne-KF02-v2": {
+  "question": "Qui demande à Allah miséricorde et bonne direction en se réfugiant dans une caverne ?",
+  "choix": null
+ },
+ "gens-de-la-caverne-KF03-v2": {
+  "question": "Où se trouve le chien des jeunes gens, les pattes étendues ?",
+  "choix": null
+ },
+ "gens-de-la-caverne-KF04-v2": {
+  "question": "La sourate Al-Kahf parle d’une durée de trois cents ans et neuf de plus. À quoi correspond-elle ?",
+  "choix": null
+ },
+ "gens-de-la-caverne-KF06-v2": {
+  "question": "Les gens avancent plusieurs chiffres sur le nombre des jeunes de la caverne. Qui connaît le mieux leur nombre ?",
+  "choix": [
+   {
+    "fr": "Allah",
+    "correct": true
+   },
+   {
+    "fr": "Les habitants de la ville",
+    "correct": false
+   },
+   {
+    "fr": "Le jeune envoyé acheter à manger",
+    "correct": false
+   }
+  ]
+ },
+ "sulayman-SL03-v2": {
+  "question": "Sulayman tombe parce que sa canne a été rongée. Que comprennent alors les djinns ?",
+  "choix": null
+ },
+ "sulayman-SL06-v2": {
+  "question": "Que fait Sulayman du cadeau de la reine de Saba, en disant qu’Allah lui a donné mieux ?",
+  "choix": [
+   {
+    "fr": "Il le refuse",
+    "correct": true
+   },
+   {
+    "fr": "Il le garde en attendant",
+    "correct": false
+   },
+   {
+    "fr": "Il en demande un autre",
+    "correct": false
+   }
+  ]
+ },
+ "ayyub-AY01-v2": {
+  "question": "Qui dit à Allah : « Le mal m’a touché, mais Toi, Tu es le plus miséricordieux des miséricordieux » ?",
+  "choix": null
+ },
+ "ayyub-AY02-v2": {
+  "question": "Allah dit à Ayyub de frapper le sol du pied. Que reçoit-il alors ?",
+  "choix": [
+   {
+    "fr": "Une eau fraîche pour se laver et boire",
+    "correct": true
+   },
+   {
+    "fr": "Une eau chaude pour se soigner",
+    "correct": false
+   },
+   {
+    "fr": "De l’huile pour se masser",
+    "correct": false
+   }
+  ]
+ },
+ "ayyub-AY03-v2": {
+  "question": "Quel prophète retrouve sa famille après qu’Allah a ôté le mal qui le touchait ?",
+  "choix": null
+ },
+ "ayyub-AY04-v2": {
+  "question": "De quel prophète Allah dit-Il : « Nous l’avons trouvé vraiment endurant » ?",
+  "choix": null
+ },
+ "zakariya-ZK02-v2": {
+  "question": "Quand on lui annonce un fils, quelles deux raisons Zakariya donne-t-il pour s’en étonner ?",
+  "choix": null
+ },
+ "zakariya-ZK04-v2": {
+  "question": "Zakariya ne pourra pas parler aux gens pendant trois nuits, tout en étant en bonne santé. Pourquoi ?",
+  "choix": [
+   {
+    "fr": "C’est le signe qui confirme l’annonce",
+    "correct": true
+   },
+   {
+    "fr": "C’est le temps d’un voyage",
+    "correct": false
+   },
+   {
+    "fr": "C’est l’attente avant de demander un signe",
+    "correct": false
+   }
+  ]
+ },
+ "zakariya-ZK05-v2": {
+  "question": "Envers qui Yahya est-il décrit comme bon et dévoué ?",
+  "choix": [
+   {
+    "fr": "Envers ses parents",
+    "correct": true
+   },
+   {
+    "fr": "Envers les chefs de son peuple",
+    "correct": false
+   },
+   {
+    "fr": "Envers ses compagnons de voyage",
+    "correct": false
+   }
+  ]
+ },
+ "hud-HD02-v2": {
+  "question": "Les ‘Ad se croient invincibles. Sur quel point le Coran leur rappelle-t-il qu’Allah les dépasse ?",
+  "choix": null
+ },
+ "hud-HD03-v2": {
+  "question": "Quel peuple est détruit par un vent violent qui souffle sept nuits et huit jours ?",
+  "choix": null
+ },
+ "salih-SH02-v2": {
+  "question": "Où les Thamoud, le peuple de Salih, taillent-ils leurs maisons ?",
+  "choix": null
+ },
+ "salih-SH04-v2": {
+  "question": "Comment Salih partage-t-il l’eau entre la chamelle et son peuple ?",
+  "choix": [
+   {
+    "fr": "Chacun a son jour pour boire",
+    "correct": true
+   },
+   {
+    "fr": "Ils boivent ensemble, le même jour",
+    "correct": false
+   },
+   {
+    "fr": "Le peuple choisit chaque jour qui boit",
+    "correct": false
+   }
+  ]
+ },
+ "shuayb-SB03-v2": {
+  "question": "Quel prophète dit à son peuple : « Ma réussite ne dépend que d’Allah » ?",
+  "choix": null
+ },
+ "dhoul-qarnayn-DQ02-v2": {
+  "question": "Pour bâtir sa barrière entre deux montagnes, quels métaux Dhoul-Qarnayn utilise-t-il ?",
+  "choix": null
+ }
+}

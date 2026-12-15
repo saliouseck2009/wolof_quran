@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "s83-v2-A",
+    "sourate": 83,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:2",
+        "ar": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ",
+        "fr": "qui, lorsqu’ils font mesurer pour eux-mêmes exigent la pleine mesure,",
+        "correct": true
+      },
+      {
+        "ref": "26:93",
+        "ar": "مِن دُونِ ٱللَّهِ هَلْ يَنصُرُونَكُمْ أَوْ يَنتَصِرُونَ",
+        "fr": "en dehors d’Allah? vous secourent-ils? ou se secourent-ils eux-mêmes?\"",
+        "correct": false
+      },
+      {
+        "ref": "7:192",
+        "ar": "وَلَا يَسْتَطِيعُونَ لَهُمْ نَصْرًا وَلَآ أَنفُسَهُمْ يَنصُرُونَ",
+        "fr": "et qui ne peuvent ni les secourir ni se secourir eux-mêmes?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v2-B",
+    "sourate": 83,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "qui, lorsqu’ils font mesurer pour eux-mêmes exigent la pleine mesure,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:2",
+        "ar": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ",
+        "fr": "qui, lorsqu’ils font mesurer pour eux-mêmes exigent la pleine mesure,",
+        "correct": true
+      },
+      {
+        "ref": "26:181",
+        "ar": "۞ أَوْفُوا۟ ٱلْكَيْلَ وَلَا تَكُونُوا۟ مِنَ ٱلْمُخْسِرِينَ",
+        "fr": "Donnez la pleine mesure et n’en faites rien perdre [aux gens] !",
+        "correct": false
+      },
+      {
+        "ref": "43:55",
+        "ar": "فَلَمَّآ ءَاسَفُونَا ٱنتَقَمْنَا مِنْهُمْ فَأَغْرَقْنَـٰهُمْ أَجْمَعِينَ",
+        "fr": "Puis lorsqu’ils Nous eurent irrité, Nous Nous vengeâmes d’eux et les noyâmes tous.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v3-A",
+    "sourate": 83,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:3",
+        "ar": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ",
+        "fr": "et qui lorsqu’eux-mêmes mesurent ou pèsent pour les autres, [leur] causent perte.",
+        "correct": true
+      },
+      {
+        "ref": "43:55",
+        "ar": "فَلَمَّآ ءَاسَفُونَا ٱنتَقَمْنَا مِنْهُمْ فَأَغْرَقْنَـٰهُمْ أَجْمَعِينَ",
+        "fr": "Puis lorsqu’ils Nous eurent irrité, Nous Nous vengeâmes d’eux et les noyâmes tous.",
+        "correct": false
+      },
+      {
+        "ref": "37:56",
+        "ar": "قَالَ تَٱللَّهِ إِن كِدتَّ لَتُرْدِينِ",
+        "fr": "et dira: \"Par Allah ! Tu as bien failli causer ma perte !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v3-B",
+    "sourate": 83,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et qui lorsqu’eux-mêmes mesurent ou pèsent pour les autres, [leur] causent perte."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:3",
+        "ar": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ",
+        "fr": "et qui lorsqu’eux-mêmes mesurent ou pèsent pour les autres, [leur] causent perte.",
+        "correct": true
+      },
+      {
+        "ref": "43:55",
+        "ar": "فَلَمَّآ ءَاسَفُونَا ٱنتَقَمْنَا مِنْهُمْ فَأَغْرَقْنَـٰهُمْ أَجْمَعِينَ",
+        "fr": "Puis lorsqu’ils Nous eurent irrité, Nous Nous vengeâmes d’eux et les noyâmes tous.",
+        "correct": false
+      },
+      {
+        "ref": "51:21",
+        "ar": "وَفِىٓ أَنفُسِكُمْ ۚ أَفَلَا تُبْصِرُونَ",
+        "fr": "ainsi qu’en vous-mêmes. N’observez-vous donc pas ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v4-A",
+    "sourate": 83,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:4",
+        "ar": "أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ",
+        "fr": "Ceux-là ne pensent-ils pas qu’ils seront ressuscités,",
+        "correct": true
+      },
+      {
+        "ref": "7:14",
+        "ar": "قَالَ أَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "“Accorde-moi un délai, supplia (Satan), jusqu’au jour où ils seront ressuscités.”",
+        "correct": false
+      },
+      {
+        "ref": "37:33",
+        "ar": "فَإِنَّهُمْ يَوْمَئِذٍ فِى ٱلْعَذَابِ مُشْتَرِكُونَ",
+        "fr": "Ce jour-là donc, ils seront tous associés dans le châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v4-B",
+    "sourate": 83,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux-là ne pensent-ils pas qu’ils seront ressuscités,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:4",
+        "ar": "أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ",
+        "fr": "Ceux-là ne pensent-ils pas qu’ils seront ressuscités,",
+        "correct": true
+      },
+      {
+        "ref": "7:14",
+        "ar": "قَالَ أَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "“Accorde-moi un délai, supplia (Satan), jusqu’au jour où ils seront ressuscités.”",
+        "correct": false
+      },
+      {
+        "ref": "70:35",
+        "ar": "أُو۟لَـٰٓئِكَ فِى جَنَّـٰتٍ مُّكْرَمُونَ",
+        "fr": "Ceux-là seront honorés dans des Jardins.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v6-A",
+    "sourate": 83,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:6",
+        "ar": "يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "le jour où les gens se tiendront debout devant le Seigneur de l’Univers ?",
+        "correct": true
+      },
+      {
+        "ref": "15:36",
+        "ar": "قَالَ رَبِّ فَأَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "Il dit : “Seigneur ! Donne-moi donc un délai jusqu’au jour où ils (les gens) seront ressuscités !”",
+        "correct": false
+      },
+      {
+        "ref": "25:64",
+        "ar": "وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَـٰمًا",
+        "fr": "et ceux qui passent les nuits prosternés et debout devant leur Seigneur;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v6-B",
+    "sourate": 83,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "le jour où les gens se tiendront debout devant le Seigneur de l’Univers ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:6",
+        "ar": "يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "le jour où les gens se tiendront debout devant le Seigneur de l’Univers ?",
+        "correct": true
+      },
+      {
+        "ref": "15:36",
+        "ar": "قَالَ رَبِّ فَأَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "Il dit : “Seigneur ! Donne-moi donc un délai jusqu’au jour où ils (les gens) seront ressuscités !”",
+        "correct": false
+      },
+      {
+        "ref": "101:4",
+        "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+        "fr": "C’est le jour où les gens seront comme des papillons éparpillés,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v7-A",
+    "sourate": 83,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْفُجَّارِ لَفِى سِجِّينٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:7",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْفُجَّارِ لَفِى سِجِّينٍ",
+        "fr": "Non...! Mais en vérité le livre des libertins sera dans le Sijjîn.",
+        "correct": true
+      },
+      {
+        "ref": "96:19",
+        "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+        "fr": "Non ! Ne lui obéis pas; mais prosterne-toi et rapproche-toi.",
+        "correct": false
+      },
+      {
+        "ref": "80:23",
+        "ar": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+        "fr": "Eh bien non! [L’homme] n’accomplit pas ce qu’Il lui commande.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v7-B",
+    "sourate": 83,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Non...! Mais en vérité le livre des libertins sera dans le Sijjîn."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:7",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْفُجَّارِ لَفِى سِجِّينٍ",
+        "fr": "Non...! Mais en vérité le livre des libertins sera dans le Sijjîn.",
+        "correct": true
+      },
+      {
+        "ref": "96:15",
+        "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ",
+        "fr": "Mais non ! S’il ne cesse pas, Nous le saisirons certes, par le toupet,",
+        "correct": false
+      },
+      {
+        "ref": "26:74",
+        "ar": "قَالُوا۟ بَلْ وَجَدْنَآ ءَابَآءَنَا كَذَٰلِكَ يَفْعَلُونَ",
+        "fr": "Ils dirent : \"Non! Mais nous avons trouvé nos ancêtres agissant ainsi.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v8-A",
+    "sourate": 83,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": true
+      },
+      {
+        "ref": "83:19",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ",
+        "fr": "et qui te dira ce qu’est 'Illiyûn ?",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v8-B",
+    "sourate": 83,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et qui te dira ce qu’est le Sijjîn ? -"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": true
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v10-A",
+    "sourate": 83,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:10",
+        "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Malheur, ce jour-là, aux négateurs,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "69:51",
+        "ar": "وَإِنَّهُۥ لَحَقُّ ٱلْيَقِينِ",
+        "fr": "c’est là la véritable certitude.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v10-B",
+    "sourate": 83,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Malheur, ce jour-là, aux négateurs,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:10",
+        "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Malheur, ce jour-là, aux négateurs,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "88:12",
+        "ar": "فِيهَا عَيْنٌ جَارِيَةٌ",
+        "fr": "Là, il y aura une source coulante.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v11-A",
+    "sourate": 83,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:11",
+        "ar": "ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ",
+        "fr": "qui démentent le jour de la Rétribution.",
+        "correct": true
+      },
+      {
+        "ref": "82:15",
+        "ar": "يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ",
+        "fr": "où ils brûleront, le jour de la Rétribution,",
+        "correct": false
+      },
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v11-B",
+    "sourate": 83,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "qui démentent le jour de la Rétribution."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:11",
+        "ar": "ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ",
+        "fr": "qui démentent le jour de la Rétribution.",
+        "correct": true
+      },
+      {
+        "ref": "70:26",
+        "ar": "وَٱلَّذِينَ يُصَدِّقُونَ بِيَوْمِ ٱلدِّينِ",
+        "fr": "et qui déclarent véridique le Jour de la Rétribution,",
+        "correct": false
+      },
+      {
+        "ref": "51:12",
+        "ar": "يَسْـَٔلُونَ أَيَّانَ يَوْمُ ٱلدِّينِ",
+        "fr": "Ils demandent : \"A quand le jour de la Rétribution ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v12-A",
+    "sourate": 83,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:12",
+        "ar": "وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ",
+        "fr": "Or, ne le dément que tout transgresseur, pécheur :",
+        "correct": true
+      },
+      {
+        "ref": "26:222",
+        "ar": "تَنَزَّلُ عَلَىٰ كُلِّ أَفَّاكٍ أَثِيمٍ",
+        "fr": "Ils descendent sur tout calomniateur, pécheur.",
+        "correct": false
+      },
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v12-B",
+    "sourate": 83,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Or, ne le dément que tout transgresseur, pécheur :"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:12",
+        "ar": "وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ",
+        "fr": "Or, ne le dément que tout transgresseur, pécheur :",
+        "correct": true
+      },
+      {
+        "ref": "26:222",
+        "ar": "تَنَزَّلُ عَلَىٰ كُلِّ أَفَّاكٍ أَثِيمٍ",
+        "fr": "Ils descendent sur tout calomniateur, pécheur.",
+        "correct": false
+      },
+      {
+        "ref": "76:10",
+        "ar": "إِنَّا نَخَافُ مِن رَّبِّنَا يَوْمًا عَبُوسًا قَمْطَرِيرًا",
+        "fr": "Nous redoutons, de notre Seigneur, un jour terrible et catastrophique.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v13-A",
+    "sourate": 83,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:13",
+        "ar": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ",
+        "fr": "qui, lorsque Nos versets lui sont récités, dit : \"[Ce sont] des contes d’anciens !\"",
+        "correct": true
+      },
+      {
+        "ref": "22:51",
+        "ar": "وَٱلَّذِينَ سَعَوْا۟ فِىٓ ءَايَـٰتِنَا مُعَـٰجِزِينَ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَحِيمِ",
+        "fr": "tandis que ceux qui, sournoisement, s'efforcent de rendre inaptes Nos versets, ceux-là sont les gens de l'Enfer.",
+        "correct": false
+      },
+      {
+        "ref": "22:57",
+        "ar": "وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا فَأُو۟لَـٰٓئِكَ لَهُمْ عَذَابٌ مُّهِينٌ",
+        "fr": "et quant aux infidèles qui auront traité Nos versets de mensonges, alors ils auront un châtiment avilissant !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v13-B",
+    "sourate": 83,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "qui, lorsque Nos versets lui sont récités, dit : \"[Ce sont] des contes d’anciens !\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:13",
+        "ar": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ",
+        "fr": "qui, lorsque Nos versets lui sont récités, dit : \"[Ce sont] des contes d’anciens !\"",
+        "correct": true
+      },
+      {
+        "ref": "23:105",
+        "ar": "أَلَمْ تَكُنْ ءَايَـٰتِى تُتْلَىٰ عَلَيْكُمْ فَكُنتُم بِهَا تُكَذِّبُونَ",
+        "fr": "\"Mes versets ne vous étaient-ils pas récités et vous les traitiez alors de mensonges ?\"",
+        "correct": false
+      },
+      {
+        "ref": "27:13",
+        "ar": "فَلَمَّا جَآءَتْهُمْ ءَايَـٰتُنَا مُبْصِرَةً قَالُوا۟ هَـٰذَا سِحْرٌ مُّبِينٌ",
+        "fr": "Et lorsque Nos prodiges leur parvinrent, clairs et explicites, ils dirent : \"C’est là une magie évidente !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v14-A",
+    "sourate": 83,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:14",
+        "ar": "كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ",
+        "fr": "Pas du tout, mais ce qu’ils ont accompli couvre leurs cœurs.",
+        "correct": true
+      },
+      {
+        "ref": "30:15",
+        "ar": "فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَهُمْ فِى رَوْضَةٍ يُحْبَرُونَ",
+        "fr": "Ceux qui auront cru et accompli de bonnes œuvres se réjouiront dans un jardin ;",
+        "correct": false
+      },
+      {
+        "ref": "14:43",
+        "ar": "مُهْطِعِينَ مُقْنِعِى رُءُوسِهِمْ لَا يَرْتَدُّ إِلَيْهِمْ طَرْفُهُمْ ۖ وَأَفْـِٔدَتُهُمْ هَوَآءٌ",
+        "fr": "Ils courront [suppliant], levant la tête, les yeux hagards et les cœurs vides.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v14-B",
+    "sourate": 83,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Pas du tout, mais ce qu’ils ont accompli couvre leurs cœurs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:14",
+        "ar": "كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ",
+        "fr": "Pas du tout, mais ce qu’ils ont accompli couvre leurs cœurs.",
+        "correct": true
+      },
+      {
+        "ref": "30:15",
+        "ar": "فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَهُمْ فِى رَوْضَةٍ يُحْبَرُونَ",
+        "fr": "Ceux qui auront cru et accompli de bonnes œuvres se réjouiront dans un jardin ;",
+        "correct": false
+      },
+      {
+        "ref": "30:59",
+        "ar": "كَذَٰلِكَ يَطْبَعُ ٱللَّهُ عَلَىٰ قُلُوبِ ٱلَّذِينَ لَا يَعْلَمُونَ",
+        "fr": "C’est ainsi qu’Allah scelle les cœurs de ceux qui ne savent pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v15-A",
+    "sourate": 83,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:15",
+        "ar": "كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ",
+        "fr": "Qu’ils prennent garde ! En vérité ce jour-là un voile les empêchera de voir leur Seigneur,",
+        "correct": true
+      },
+      {
+        "ref": "83:18",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ",
+        "fr": "Qu’ils prennent garde ! Le livre des bons sera dans 'Illiyûn -",
+        "correct": false
+      },
+      {
+        "ref": "44:40",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ مِيقَـٰتُهُمْ أَجْمَعِينَ",
+        "fr": "En vérité, le Jour de la Décision sera leur rendez- vous à tous,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v15-B",
+    "sourate": 83,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Qu’ils prennent garde ! En vérité ce jour-là un voile les empêchera de voir leur Seigneur,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:15",
+        "ar": "كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ",
+        "fr": "Qu’ils prennent garde ! En vérité ce jour-là un voile les empêchera de voir leur Seigneur,",
+        "correct": true
+      },
+      {
+        "ref": "83:18",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ",
+        "fr": "Qu’ils prennent garde ! Le livre des bons sera dans 'Illiyûn -",
+        "correct": false
+      },
+      {
+        "ref": "44:40",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ مِيقَـٰتُهُمْ أَجْمَعِينَ",
+        "fr": "En vérité, le Jour de la Décision sera leur rendez- vous à tous,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v16-A",
+    "sourate": 83,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:16",
+        "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ",
+        "fr": "ensuite, ils brûleront certes, dans la Fournaise;",
+        "correct": true
+      },
+      {
+        "ref": "69:31",
+        "ar": "ثُمَّ ٱلْجَحِيمَ صَلُّوهُ",
+        "fr": "ensuite, brûlez-le dans la Fournaise ;",
+        "correct": false
+      },
+      {
+        "ref": "82:14",
+        "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ",
+        "fr": "et les libertins seront, certes, dans une fournaise,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v16-B",
+    "sourate": 83,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "ensuite, ils brûleront certes, dans la Fournaise;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:16",
+        "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ",
+        "fr": "ensuite, ils brûleront certes, dans la Fournaise;",
+        "correct": true
+      },
+      {
+        "ref": "69:31",
+        "ar": "ثُمَّ ٱلْجَحِيمَ صَلُّوهُ",
+        "fr": "ensuite, brûlez-le dans la Fournaise ;",
+        "correct": false
+      },
+      {
+        "ref": "38:56",
+        "ar": "جَهَنَّمَ يَصْلَوْنَهَا فَبِئْسَ ٱلْمِهَادُ",
+        "fr": "L’Enfer où ils brûleront. Et quel affreux lit !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v17-A",
+    "sourate": 83,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:17",
+        "ar": "ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ",
+        "fr": "on [leur] dira alors : \"Voilà ce que vous traitiez de mensonge !\"",
+        "correct": true
+      },
+      {
+        "ref": "26:92",
+        "ar": "وَقِيلَ لَهُمْ أَيْنَ مَا كُنتُمْ تَعْبُدُونَ",
+        "fr": "et on leur dira: \"Où sont ceux que vous adoriez,",
+        "correct": false
+      },
+      {
+        "ref": "37:56",
+        "ar": "قَالَ تَٱللَّهِ إِن كِدتَّ لَتُرْدِينِ",
+        "fr": "et dira: \"Par Allah ! Tu as bien failli causer ma perte !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v17-B",
+    "sourate": 83,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "on [leur] dira alors : \"Voilà ce que vous traitiez de mensonge !\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:17",
+        "ar": "ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ",
+        "fr": "on [leur] dira alors : \"Voilà ce que vous traitiez de mensonge !\"",
+        "correct": true
+      },
+      {
+        "ref": "52:14",
+        "ar": "هَـٰذِهِ ٱلنَّارُ ٱلَّتِى كُنتُم بِهَا تُكَذِّبُونَ",
+        "fr": "Voilà le feu que vous traitiez de mensonge.",
+        "correct": false
+      },
+      {
+        "ref": "37:21",
+        "ar": "هَـٰذَا يَوْمُ ٱلْفَصْلِ ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ",
+        "fr": "\"C’est le jour du Jugement que vous traitiez de mensonge.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v18-A",
+    "sourate": 83,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:18",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ",
+        "fr": "Qu’ils prennent garde ! Le livre des bons sera dans 'Illiyûn -",
+        "correct": true
+      },
+      {
+        "ref": "89:21",
+        "ar": "كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا",
+        "fr": "Prenez garde ! Quand la terre sera complètement pulvérisée,",
+        "correct": false
+      },
+      {
+        "ref": "46:2",
+        "ar": "تَنزِيلُ ٱلْكِتَـٰبِ مِنَ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
+        "fr": "La révélation du Livre émane d’Allah, Le Puissant, Le Sage.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v18-B",
+    "sourate": 83,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Qu’ils prennent garde ! Le livre des bons sera dans 'Illiyûn -"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:18",
+        "ar": "كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ",
+        "fr": "Qu’ils prennent garde ! Le livre des bons sera dans 'Illiyûn -",
+        "correct": true
+      },
+      {
+        "ref": "89:21",
+        "ar": "كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا",
+        "fr": "Prenez garde ! Quand la terre sera complètement pulvérisée,",
+        "correct": false
+      },
+      {
+        "ref": "84:10",
+        "ar": "وَأَمَّا مَنْ أُوتِىَ كِتَـٰبَهُۥ وَرَآءَ ظَهْرِهِۦ",
+        "fr": "Quant à celui qui recevra son livre derrière son dos,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v19-A",
+    "sourate": 83,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:19",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ",
+        "fr": "et qui te dira ce qu’est 'Illiyûn ?",
+        "correct": true
+      },
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v19-B",
+    "sourate": 83,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "et qui te dira ce qu’est 'Illiyûn ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:19",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ",
+        "fr": "et qui te dira ce qu’est 'Illiyûn ?",
+        "correct": true
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v22-A",
+    "sourate": 83,
+    "verset": 22,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:22",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront dans [un jardin] de délice,",
+        "correct": true
+      },
+      {
+        "ref": "82:14",
+        "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ",
+        "fr": "et les libertins seront, certes, dans une fournaise,",
+        "correct": false
+      },
+      {
+        "ref": "55:58",
+        "ar": "كَأَنَّهُنَّ ٱلْيَاقُوتُ وَٱلْمَرْجَانُ",
+        "fr": "Elles seront telles le rubis et le corail.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v22-B",
+    "sourate": 83,
+    "verset": 22,
+    "format": "B",
+    "enonce": {
+      "fr": "Les bons seront dans [un jardin] de délice,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:22",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront dans [un jardin] de délice,",
+        "correct": true
+      },
+      {
+        "ref": "88:5",
+        "ar": "تُسْقَىٰ مِنْ عَيْنٍ ءَانِيَةٍ",
+        "fr": "et seront abreuvés d’une source bouillante.",
+        "correct": false
+      },
+      {
+        "ref": "70:35",
+        "ar": "أُو۟لَـٰٓئِكَ فِى جَنَّـٰتٍ مُّكْرَمُونَ",
+        "fr": "Ceux-là seront honorés dans des Jardins.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v23-A",
+    "sourate": 83,
+    "verset": 23,
+    "format": "A",
+    "enonce": {
+      "ar": "عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:23",
+        "ar": "عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ",
+        "fr": "sur les divans, ils regardent.",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v23-B",
+    "sourate": 83,
+    "verset": 23,
+    "format": "B",
+    "enonce": {
+      "fr": "sur les divans, ils regardent."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:23",
+        "ar": "عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ",
+        "fr": "sur les divans, ils regardent.",
+        "correct": true
+      },
+      {
+        "ref": "88:13",
+        "ar": "فِيهَا سُرُرٌ مَّرْفُوعَةٌ",
+        "fr": "Là, des divans élevés.",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v24-A",
+    "sourate": 83,
+    "verset": 24,
+    "format": "A",
+    "enonce": {
+      "ar": "تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:24",
+        "ar": "تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ",
+        "fr": "Tu reconnaîtras sur leurs visages, l’éclat de la félicité.",
+        "correct": true
+      },
+      {
+        "ref": "23:104",
+        "ar": "تَلْفَحُ وُجُوهَهُمُ ٱلنَّارُ وَهُمْ فِيهَا كَـٰلِحُونَ",
+        "fr": "Le Feu brûlera leurs visages et ils auront les lèvres crispées.",
+        "correct": false
+      },
+      {
+        "ref": "14:50",
+        "ar": "سَرَابِيلُهُم مِّن قَطِرَانٍ وَتَغْشَىٰ وُجُوهَهُمُ ٱلنَّارُ",
+        "fr": "leurs tuniques seront de goudron et le Feu couvrira leurs visages.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v24-B",
+    "sourate": 83,
+    "verset": 24,
+    "format": "B",
+    "enonce": {
+      "fr": "Tu reconnaîtras sur leurs visages, l’éclat de la félicité."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:24",
+        "ar": "تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ",
+        "fr": "Tu reconnaîtras sur leurs visages, l’éclat de la félicité.",
+        "correct": true
+      },
+      {
+        "ref": "23:104",
+        "ar": "تَلْفَحُ وُجُوهَهُمُ ٱلنَّارُ وَهُمْ فِيهَا كَـٰلِحُونَ",
+        "fr": "Le Feu brûlera leurs visages et ils auront les lèvres crispées.",
+        "correct": false
+      },
+      {
+        "ref": "97:5",
+        "ar": "سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+        "fr": "Elle est paix et salut jusqu’à l’apparition de l’aube.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v25-A",
+    "sourate": 83,
+    "verset": 25,
+    "format": "A",
+    "enonce": {
+      "ar": "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:25",
+        "ar": "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ",
+        "fr": "On leur sert à boire un nectar pur, cacheté,",
+        "correct": true
+      },
+      {
+        "ref": "100:6",
+        "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ",
+        "fr": "L’homme est, certes, ingrat envers son Seigneur ;",
+        "correct": false
+      },
+      {
+        "ref": "101:10",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+        "fr": "Et qui te dira ce que c’est ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v25-B",
+    "sourate": 83,
+    "verset": 25,
+    "format": "B",
+    "enonce": {
+      "fr": "On leur sert à boire un nectar pur, cacheté,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:25",
+        "ar": "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ",
+        "fr": "On leur sert à boire un nectar pur, cacheté,",
+        "correct": true
+      },
+      {
+        "ref": "23:36",
+        "ar": "۞ هَيْهَاتَ هَيْهَاتَ لِمَا تُوعَدُونَ",
+        "fr": "Chimères, rien que des chimères ce que l'on vous promet!",
+        "correct": false
+      },
+      {
+        "ref": "75:27",
+        "ar": "وَقِيلَ مَنْ ۜ رَاقٍ",
+        "fr": "et qu’on dit : \"Qui est exorciseur ? \"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v26-A",
+    "sourate": 83,
+    "verset": 26,
+    "format": "A",
+    "enonce": {
+      "ar": "خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:26",
+        "ar": "خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ",
+        "fr": "laissant un arrière-goût de musc. Que ceux qui la convoitent entrent en compétition [pour l’acquérir]",
+        "correct": true
+      },
+      {
+        "ref": "106:4",
+        "ar": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+        "fr": "qui les a nourris contre la faim et rassurés de la crainte!",
+        "correct": false
+      },
+      {
+        "ref": "110:2",
+        "ar": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا",
+        "fr": "et que tu vois les gens entrer en foule dans la religion d’Allah,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v26-B",
+    "sourate": 83,
+    "verset": 26,
+    "format": "B",
+    "enonce": {
+      "fr": "laissant un arrière-goût de musc. Que ceux qui la convoitent entrent en compétition [pour l’acquérir]"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:26",
+        "ar": "خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ",
+        "fr": "laissant un arrière-goût de musc. Que ceux qui la convoitent entrent en compétition [pour l’acquérir]",
+        "correct": true
+      },
+      {
+        "ref": "99:8",
+        "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+        "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra",
+        "correct": false
+      },
+      {
+        "ref": "99:7",
+        "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ",
+        "fr": "Quiconque fait un bien fût-ce du poids d’un atome, le verra,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v27-A",
+    "sourate": 83,
+    "verset": 27,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمِزَاجُهُۥ مِن تَسْنِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:27",
+        "ar": "وَمِزَاجُهُۥ مِن تَسْنِيمٍ",
+        "fr": "Il est mélangé à la boisson de Tasnîm,",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "104:6",
+        "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+        "fr": "Le Feu attisé d’Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v27-B",
+    "sourate": 83,
+    "verset": 27,
+    "format": "B",
+    "enonce": {
+      "fr": "Il est mélangé à la boisson de Tasnîm,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:27",
+        "ar": "وَمِزَاجُهُۥ مِن تَسْنِيمٍ",
+        "fr": "Il est mélangé à la boisson de Tasnîm,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v28-A",
+    "sourate": 83,
+    "verset": 28,
+    "format": "A",
+    "enonce": {
+      "ar": "عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:28",
+        "ar": "عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ",
+        "fr": "source dont les rapprochés boivent.",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v28-B",
+    "sourate": 83,
+    "verset": 28,
+    "format": "B",
+    "enonce": {
+      "fr": "source dont les rapprochés boivent."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:28",
+        "ar": "عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ",
+        "fr": "source dont les rapprochés boivent.",
+        "correct": true
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      },
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v29-A",
+    "sourate": 83,
+    "verset": 29,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:29",
+        "ar": "إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ",
+        "fr": "Les criminels riaient de ceux qui croyaient,",
+        "correct": true
+      },
+      {
+        "ref": "55:43",
+        "ar": "هَـٰذِهِۦ جَهَنَّمُ ٱلَّتِى يُكَذِّبُ بِهَا ٱلْمُجْرِمُونَ",
+        "fr": "Voilà l’Enfer que les criminels traitaient de mensonge.",
+        "correct": false
+      },
+      {
+        "ref": "90:14",
+        "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+        "fr": "ou nourrir, en un jour de famine,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v29-B",
+    "sourate": 83,
+    "verset": 29,
+    "format": "B",
+    "enonce": {
+      "fr": "Les criminels riaient de ceux qui croyaient,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:29",
+        "ar": "إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ",
+        "fr": "Les criminels riaient de ceux qui croyaient,",
+        "correct": true
+      },
+      {
+        "ref": "55:43",
+        "ar": "هَـٰذِهِۦ جَهَنَّمُ ٱلَّتِى يُكَذِّبُ بِهَا ٱلْمُجْرِمُونَ",
+        "fr": "Voilà l’Enfer que les criminels traitaient de mensonge.",
+        "correct": false
+      },
+      {
+        "ref": "83:12",
+        "ar": "وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ",
+        "fr": "Or, ne le dément que tout transgresseur, pécheur :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v30-A",
+    "sourate": 83,
+    "verset": 30,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:30",
+        "ar": "وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ",
+        "fr": "et, passant près d’eux, ils se faisaient des œillades,",
+        "correct": true
+      },
+      {
+        "ref": "53:9",
+        "ar": "فَكَانَ قَابَ قَوْسَيْنِ أَوْ أَدْنَىٰ",
+        "fr": "et fut à deux portées d’arc, ou plus près encore.",
+        "correct": false
+      },
+      {
+        "ref": "53:15",
+        "ar": "عِندَهَا جَنَّةُ ٱلْمَأْوَىٰٓ",
+        "fr": "près d’elle se trouve le jardin du refuge (de Maawâ) :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v30-B",
+    "sourate": 83,
+    "verset": 30,
+    "format": "B",
+    "enonce": {
+      "fr": "et, passant près d’eux, ils se faisaient des œillades,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:30",
+        "ar": "وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ",
+        "fr": "et, passant près d’eux, ils se faisaient des œillades,",
+        "correct": true
+      },
+      {
+        "ref": "53:9",
+        "ar": "فَكَانَ قَابَ قَوْسَيْنِ أَوْ أَدْنَىٰ",
+        "fr": "et fut à deux portées d’arc, ou plus près encore.",
+        "correct": false
+      },
+      {
+        "ref": "53:14",
+        "ar": "عِندَ سِدْرَةِ ٱلْمُنتَهَىٰ",
+        "fr": "près près du jujubier de l'extrémité (de la Sidrat-ul-Muntahâ) ,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v31-A",
+    "sourate": 83,
+    "verset": 31,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:31",
+        "ar": "وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ",
+        "fr": "et, retournant dans leurs familles, ils retournaient en plaisantant,",
+        "correct": true
+      },
+      {
+        "ref": "10:8",
+        "ar": "أُو۟لَـٰٓئِكَ مَأْوَىٰهُمُ ٱلنَّارُ بِمَا كَانُوا۟ يَكْسِبُونَ",
+        "fr": "leur refuge sera le Feu, pour ce qu’ils acquéraient.",
+        "correct": false
+      },
+      {
+        "ref": "14:50",
+        "ar": "سَرَابِيلُهُم مِّن قَطِرَانٍ وَتَغْشَىٰ وُجُوهَهُمُ ٱلنَّارُ",
+        "fr": "leurs tuniques seront de goudron et le Feu couvrira leurs visages.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v31-B",
+    "sourate": 83,
+    "verset": 31,
+    "format": "B",
+    "enonce": {
+      "fr": "et, retournant dans leurs familles, ils retournaient en plaisantant,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:31",
+        "ar": "وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ",
+        "fr": "et, retournant dans leurs familles, ils retournaient en plaisantant,",
+        "correct": true
+      },
+      {
+        "ref": "97:3",
+        "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+        "fr": "La nuit d’Al-Qadr est meilleure que mille mois.",
+        "correct": false
+      },
+      {
+        "ref": "92:19",
+        "ar": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ",
+        "fr": "et auprès de qui personne ne profite d’un bienfait intéressé,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v32-A",
+    "sourate": 83,
+    "verset": 32,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا رَأَوْهُمْ قَالُوٓا۟ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:32",
+        "ar": "وَإِذَا رَأَوْهُمْ قَالُوٓا۟ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ",
+        "fr": "et les voyant, ils disaient : \"Ce sont vraiment ceux-là les égarés.\"",
+        "correct": true
+      },
+      {
+        "ref": "37:36",
+        "ar": "وَيَقُولُونَ أَئِنَّا لَتَارِكُوٓا۟ ءَالِهَتِنَا لِشَاعِرٍ مَّجْنُونٍۭ",
+        "fr": "et disaient : \"Allons-nous abandonner nos divinités pour un poète fou ?\"",
+        "correct": false
+      },
+      {
+        "ref": "56:51",
+        "ar": "ثُمَّ إِنَّكُمْ أَيُّهَا ٱلضَّآلُّونَ ٱلْمُكَذِّبُونَ",
+        "fr": "Et puis, vous, les égarés, qui traitiez (la Résurrection) de mensonge,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v32-B",
+    "sourate": 83,
+    "verset": 32,
+    "format": "B",
+    "enonce": {
+      "fr": "et les voyant, ils disaient : \"Ce sont vraiment ceux-là les égarés.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:32",
+        "ar": "وَإِذَا رَأَوْهُمْ قَالُوٓا۟ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ",
+        "fr": "et les voyant, ils disaient : \"Ce sont vraiment ceux-là les égarés.\"",
+        "correct": true
+      },
+      {
+        "ref": "37:36",
+        "ar": "وَيَقُولُونَ أَئِنَّا لَتَارِكُوٓا۟ ءَالِهَتِنَا لِشَاعِرٍ مَّجْنُونٍۭ",
+        "fr": "et disaient : \"Allons-nous abandonner nos divinités pour un poète fou ?\"",
+        "correct": false
+      },
+      {
+        "ref": "26:86",
+        "ar": "وَٱغْفِرْ لِأَبِىٓ إِنَّهُۥ كَانَ مِنَ ٱلضَّآلِّينَ",
+        "fr": "et pardonne à mon père: car il a été du nombre des égarés;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v33-A",
+    "sourate": 83,
+    "verset": 33,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:33",
+        "ar": "وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ",
+        "fr": "Or, ils n’ont pas été envoyés pour être leurs gardiens.",
+        "correct": true
+      },
+      {
+        "ref": "39:12",
+        "ar": "وَأُمِرْتُ لِأَنْ أَكُونَ أَوَّلَ ٱلْمُسْلِمِينَ",
+        "fr": "et il m’a été ordonné d’être le premier des Musulmans.",
+        "correct": false
+      },
+      {
+        "ref": "26:196",
+        "ar": "وَإِنَّهُۥ لَفِى زُبُرِ ٱلْأَوَّلِينَ",
+        "fr": "Et ceci était déjà mentionné dans les écrits des anciens (envoyés).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v33-B",
+    "sourate": 83,
+    "verset": 33,
+    "format": "B",
+    "enonce": {
+      "fr": "Or, ils n’ont pas été envoyés pour être leurs gardiens."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:33",
+        "ar": "وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ",
+        "fr": "Or, ils n’ont pas été envoyés pour être leurs gardiens.",
+        "correct": true
+      },
+      {
+        "ref": "39:12",
+        "ar": "وَأُمِرْتُ لِأَنْ أَكُونَ أَوَّلَ ٱلْمُسْلِمِينَ",
+        "fr": "et il m’a été ordonné d’être le premier des Musulmans.",
+        "correct": false
+      },
+      {
+        "ref": "26:176",
+        "ar": "كَذَّبَ أَصْحَـٰبُ لْـَٔيْكَةِ ٱلْمُرْسَلِينَ",
+        "fr": "Les gens d’Al Aïka traitèrent de menteurs les Envoyés .",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v34-A",
+    "sourate": 83,
+    "verset": 34,
+    "format": "A",
+    "enonce": {
+      "ar": "فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:34",
+        "ar": "فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ",
+        "fr": "Aujourd’hui, donc, ce sont ceux qui ont cru qui rient des infidèles.",
+        "correct": true
+      },
+      {
+        "ref": "17:14",
+        "ar": "ٱقْرَأْ كِتَـٰبَكَ كَفَىٰ بِنَفْسِكَ ٱلْيَوْمَ عَلَيْكَ حَسِيبًا",
+        "fr": "\"Lis ton écrit ! Aujourd’hui, tu te suffis d’être ton propre comptable.\"",
+        "correct": false
+      },
+      {
+        "ref": "69:35",
+        "ar": "فَلَيْسَ لَهُ ٱلْيَوْمَ هَـٰهُنَا حَمِيمٌ",
+        "fr": "Il n’a pour lui ici, aujourd’hui, point d’ami chaleureux [pour le protéger],",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v34-B",
+    "sourate": 83,
+    "verset": 34,
+    "format": "B",
+    "enonce": {
+      "fr": "Aujourd’hui, donc, ce sont ceux qui ont cru qui rient des infidèles."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:34",
+        "ar": "فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ",
+        "fr": "Aujourd’hui, donc, ce sont ceux qui ont cru qui rient des infidèles.",
+        "correct": true
+      },
+      {
+        "ref": "69:35",
+        "ar": "فَلَيْسَ لَهُ ٱلْيَوْمَ هَـٰهُنَا حَمِيمٌ",
+        "fr": "Il n’a pour lui ici, aujourd’hui, point d’ami chaleureux [pour le protéger],",
+        "correct": false
+      },
+      {
+        "ref": "68:24",
+        "ar": "أَن لَّا يَدْخُلَنَّهَا ٱلْيَوْمَ عَلَيْكُم مِّسْكِينٌ",
+        "fr": "\"Ne laissez aucun pauvre y entrer aujourd’hui.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v36-A",
+    "sourate": 83,
+    "verset": 36,
+    "format": "A",
+    "enonce": {
+      "ar": "هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "83:36",
+        "ar": "هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ",
+        "fr": "Est-ce que les infidèles ont eu la récompense de ce qu’ils faisaient ?",
+        "correct": true
+      },
+      {
+        "ref": "26:208",
+        "ar": "وَمَآ أَهْلَكْنَا مِن قَرْيَةٍ إِلَّا لَهَا مُنذِرُونَ",
+        "fr": "Et Nous ne faisons pas périr de cité avant qu’elle n’ait eu des avertisseurs,",
+        "correct": false
+      },
+      {
+        "ref": "74:43",
+        "ar": "قَالُوا۟ لَمْ نَكُ مِنَ ٱلْمُصَلِّينَ",
+        "fr": "Ils diront : \"Nous n’étions pas de ceux qui faisaient la prière (As-Salât),",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s83-v36-B",
+    "sourate": 83,
+    "verset": 36,
+    "format": "B",
+    "enonce": {
+      "fr": "Est-ce que les infidèles ont eu la récompense de ce qu’ils faisaient ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "83:36",
+        "ar": "هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ",
+        "fr": "Est-ce que les infidèles ont eu la récompense de ce qu’ils faisaient ?",
+        "correct": true
+      },
+      {
+        "ref": "26:208",
+        "ar": "وَمَآ أَهْلَكْنَا مِن قَرْيَةٍ إِلَّا لَهَا مُنذِرُونَ",
+        "fr": "Et Nous ne faisons pas périr de cité avant qu’elle n’ait eu des avertisseurs,",
+        "correct": false
+      },
+      {
+        "ref": "85:7",
+        "ar": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌ",
+        "fr": "ils étaient ainsi témoins de ce qu’ils faisaient des croyants,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

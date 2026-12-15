@@ -1,0 +1,23 @@
+{
+ "_info": "Liste des récits pour l'app : ordre d'affichage (ordre des prophètes, puis les récits qui ne sont pas des prophètes) et nom arabe. Le champ personnage doit être identique à celui des questions et des manches. Le nombre de manches, de questions et les sourates du récit sont calculés par build_content.py. Ordre proposé le 15/12/2026, modifiable.",
+ "recits": [
+  {"personnage": "Adam", "nom_ar": "آدم"},
+  {"personnage": "Nuh", "nom_ar": "نوح"},
+  {"personnage": "Hud", "nom_ar": "هود"},
+  {"personnage": "Salih", "nom_ar": "صالح"},
+  {"personnage": "Ibrahim", "nom_ar": "إبراهيم"},
+  {"personnage": "Youssouf", "nom_ar": "يوسف"},
+  {"personnage": "Ayyub", "nom_ar": "أيوب"},
+  {"personnage": "Shu‘ayb", "nom_ar": "شعيب"},
+  {"personnage": "Musa", "nom_ar": "موسى"},
+  {"personnage": "Musa et Al-Khidr", "nom_ar": "موسى والخضر"},
+  {"personnage": "Sulayman", "nom_ar": "سليمان"},
+  {"personnage": "Yunus", "nom_ar": "يونس"},
+  {"personnage": "Zakariya", "nom_ar": "زكريا"},
+  {"personnage": "Maryam", "nom_ar": "مريم"},
+  {"personnage": "‘Isa", "nom_ar": "عيسى"},
+  {"personnage": "Luqman", "nom_ar": "لقمان"},
+  {"personnage": "Gens de la caverne", "nom_ar": "أصحاب الكهف"},
+  {"personnage": "Dhoul-Qarnayn", "nom_ar": "ذو القرنين"}
+ ]
+}

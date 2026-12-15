@@ -1,0 +1,450 @@
+[
+  {
+    "id": "s101-v3-A",
+    "sourate": 101,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:3",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+        "fr": "Et qui te dira ce qu’est le fracas?",
+        "correct": true
+      },
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": false
+      },
+      {
+        "ref": "104:5",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+        "fr": "Et qui te dira ce qu’est la Hutamah ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v3-B",
+    "sourate": 101,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce qu’est le fracas?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:3",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+        "fr": "Et qui te dira ce qu’est le fracas?",
+        "correct": true
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v4-A",
+    "sourate": 101,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:4",
+        "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+        "fr": "C’est le jour où les gens seront comme des papillons éparpillés,",
+        "correct": true
+      },
+      {
+        "ref": "52:13",
+        "ar": "يَوْمَ يُدَعُّونَ إِلَىٰ نَارِ جَهَنَّمَ دَعًّا",
+        "fr": "Le jour où ils seront brutalement poussés au feu de l’Enfer:",
+        "correct": false
+      },
+      {
+        "ref": "7:14",
+        "ar": "قَالَ أَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "“Accorde-moi un délai, supplia (Satan), jusqu’au jour où ils seront ressuscités.”",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v4-B",
+    "sourate": 101,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est le jour où les gens seront comme des papillons éparpillés,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:4",
+        "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+        "fr": "C’est le jour où les gens seront comme des papillons éparpillés,",
+        "correct": true
+      },
+      {
+        "ref": "7:14",
+        "ar": "قَالَ أَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "“Accorde-moi un délai, supplia (Satan), jusqu’au jour où ils seront ressuscités.”",
+        "correct": false
+      },
+      {
+        "ref": "30:12",
+        "ar": "وَيَوْمَ تَقُومُ ٱلسَّاعَةُ يُبْلِسُ ٱلْمُجْرِمُونَ",
+        "fr": "Et le jour où l’Heure arrivera, les criminels seront frappés de désespoir.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v5-A",
+    "sourate": 101,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:5",
+        "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+        "fr": "et les montagnes comme de la laine cardée ;",
+        "correct": true
+      },
+      {
+        "ref": "78:20",
+        "ar": "وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا",
+        "fr": "et les montagnes seront mises en marche et deviendront un mirage.",
+        "correct": false
+      },
+      {
+        "ref": "88:19",
+        "ar": "وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ",
+        "fr": "et les montagnes comment elles sont dressées.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v5-B",
+    "sourate": 101,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "et les montagnes comme de la laine cardée ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:5",
+        "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+        "fr": "et les montagnes comme de la laine cardée ;",
+        "correct": true
+      },
+      {
+        "ref": "70:9",
+        "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ",
+        "fr": "Et les montagnes comme de la laine,",
+        "correct": false
+      },
+      {
+        "ref": "88:19",
+        "ar": "وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ",
+        "fr": "et les montagnes comment elles sont dressées.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v6-A",
+    "sourate": 101,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:6",
+        "ar": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+        "fr": "quant à celui dont la balance sera lourde.",
+        "correct": true
+      },
+      {
+        "ref": "101:8",
+        "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+        "fr": "et quant à celui dont la balance sera légère,",
+        "correct": false
+      },
+      {
+        "ref": "26:182",
+        "ar": "وَزِنُوا۟ بِٱلْقِسْطَاسِ ٱلْمُسْتَقِيمِ",
+        "fr": "Et pesez avec une balance exacte !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v6-B",
+    "sourate": 101,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "quant à celui dont la balance sera lourde."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:6",
+        "ar": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+        "fr": "quant à celui dont la balance sera lourde.",
+        "correct": true
+      },
+      {
+        "ref": "101:8",
+        "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+        "fr": "et quant à celui dont la balance sera légère,",
+        "correct": false
+      },
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v7-A",
+    "sourate": 101,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:7",
+        "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+        "fr": "il sera dans une vie agréable ;",
+        "correct": true
+      },
+      {
+        "ref": "79:38",
+        "ar": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "et aura préféré la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v7-B",
+    "sourate": 101,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "il sera dans une vie agréable ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:7",
+        "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+        "fr": "il sera dans une vie agréable ;",
+        "correct": true
+      },
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "75:20",
+        "ar": "كَلَّا بَلْ تُحِبُّونَ ٱلْعَاجِلَةَ",
+        "fr": "Mais vous aimez plutôt [la vie] éphémère,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v8-A",
+    "sourate": 101,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:8",
+        "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+        "fr": "et quant à celui dont la balance sera légère,",
+        "correct": true
+      },
+      {
+        "ref": "101:6",
+        "ar": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+        "fr": "quant à celui dont la balance sera lourde.",
+        "correct": false
+      },
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v8-B",
+    "sourate": 101,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et quant à celui dont la balance sera légère,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:8",
+        "ar": "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+        "fr": "et quant à celui dont la balance sera légère,",
+        "correct": true
+      },
+      {
+        "ref": "101:6",
+        "ar": "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+        "fr": "quant à celui dont la balance sera lourde.",
+        "correct": false
+      },
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v10-A",
+    "sourate": 101,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "101:10",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+        "fr": "Et qui te dira ce que c’est ?",
+        "correct": true
+      },
+      {
+        "ref": "83:19",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ",
+        "fr": "et qui te dira ce qu’est 'Illiyûn ?",
+        "correct": false
+      },
+      {
+        "ref": "74:27",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سَقَرُ",
+        "fr": "Et qui te dira ce qu’est Saqar ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s101-v10-B",
+    "sourate": 101,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce que c’est ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "101:10",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+        "fr": "Et qui te dira ce que c’est ?",
+        "correct": true
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

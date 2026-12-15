@@ -1,0 +1,194 @@
+[
+  {
+    "id": "s106-v2-A",
+    "sourate": 106,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "106:2",
+        "ar": "إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+        "fr": "De leur habitude [concernant] les voyages d’hiver et d’été.",
+        "correct": true
+      },
+      {
+        "ref": "86:5",
+        "ar": "فَلْيَنظُرِ ٱلْإِنسَـٰنُ مِمَّ خُلِقَ",
+        "fr": "Que l’homme considère donc de quoi il a été créé.",
+        "correct": false
+      },
+      {
+        "ref": "83:33",
+        "ar": "وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ",
+        "fr": "Or, ils n’ont pas été envoyés pour être leurs gardiens.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s106-v2-B",
+    "sourate": 106,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "De leur habitude [concernant] les voyages d’hiver et d’été."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "106:2",
+        "ar": "إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+        "fr": "De leur habitude [concernant] les voyages d’hiver et d’été.",
+        "correct": true
+      },
+      {
+        "ref": "86:6",
+        "ar": "خُلِقَ مِن مَّآءٍ دَافِقٍ",
+        "fr": "Il a été créé d’une giclée d’eau.",
+        "correct": false
+      },
+      {
+        "ref": "70:19",
+        "ar": "۞ إِنَّ ٱلْإِنسَـٰنَ خُلِقَ هَلُوعًا",
+        "fr": "Oui, l’homme a été créé instable [très inquiet] ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s106-v3-A",
+    "sourate": 106,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "106:3",
+        "ar": "فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ",
+        "fr": "Qu’ils adorent donc le Seigneur de cette Maison (la Kaaba).",
+        "correct": true
+      },
+      {
+        "ref": "53:55",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكَ تَتَمَارَىٰ",
+        "fr": "Lequel donc des bienfaits de ton Seigneur mets-tu en doute ?",
+        "correct": false
+      },
+      {
+        "ref": "89:13",
+        "ar": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+        "fr": "Donc, ton Seigneur déversa sur eux un fouet du châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s106-v3-B",
+    "sourate": 106,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Qu’ils adorent donc le Seigneur de cette Maison (la Kaaba)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "106:3",
+        "ar": "فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ",
+        "fr": "Qu’ils adorent donc le Seigneur de cette Maison (la Kaaba).",
+        "correct": true
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      },
+      {
+        "ref": "55:77",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+        "fr": "Lequel donc des bienfaits de votre Seigneur nierez-vous ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s106-v4-A",
+    "sourate": 106,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "106:4",
+        "ar": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+        "fr": "qui les a nourris contre la faim et rassurés de la crainte!",
+        "correct": true
+      },
+      {
+        "ref": "88:7",
+        "ar": "لَّا يُسْمِنُ وَلَا يُغْنِى مِن جُوعٍ",
+        "fr": "qui n’engraisse, ni n’apaise la faim.",
+        "correct": false
+      },
+      {
+        "ref": "11:55",
+        "ar": "مِن دُونِهِۦ ۖ فَكِيدُونِى جَمِيعًا ثُمَّ لَا تُنظِرُونِ",
+        "fr": "en dehors de Lui. Rusez donc tous contre moi et ne me donnez pas de répit !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s106-v4-B",
+    "sourate": 106,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "qui les a nourris contre la faim et rassurés de la crainte!"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "106:4",
+        "ar": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+        "fr": "qui les a nourris contre la faim et rassurés de la crainte!",
+        "correct": true
+      },
+      {
+        "ref": "20:118",
+        "ar": "إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعْرَىٰ",
+        "fr": "Car tu n’y auras pas faim ni ne seras nu,",
+        "correct": false
+      },
+      {
+        "ref": "23:57",
+        "ar": "إِنَّ ٱلَّذِينَ هُم مِّنْ خَشْيَةِ رَبِّهِم مُّشْفِقُونَ",
+        "fr": "Ceux qui, de la crainte de leur Seigneur, sont pénétrés,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

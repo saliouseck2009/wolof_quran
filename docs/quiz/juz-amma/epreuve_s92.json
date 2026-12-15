@@ -1,0 +1,962 @@
+[
+  {
+    "id": "s92-v1-A",
+    "sourate": 92,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:1",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+        "fr": "Par la nuit quand elle enveloppe tous !",
+        "correct": true
+      },
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": false
+      },
+      {
+        "ref": "84:17",
+        "ar": "وَٱلَّيْلِ وَمَا وَسَقَ",
+        "fr": "et par la nuit et ce qu’elle enveloppe,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v1-B",
+    "sourate": 92,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Par la nuit quand elle enveloppe tous !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:1",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+        "fr": "Par la nuit quand elle enveloppe tous !",
+        "correct": true
+      },
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": false
+      },
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v2-A",
+    "sourate": 92,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:2",
+        "ar": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+        "fr": "Par le jour quand il éclaire !",
+        "correct": true
+      },
+      {
+        "ref": "83:10",
+        "ar": "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ",
+        "fr": "Malheur, ce jour-là, aux négateurs,",
+        "correct": false
+      },
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v2-B",
+    "sourate": 92,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Par le jour quand il éclaire !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:2",
+        "ar": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+        "fr": "Par le jour quand il éclaire !",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v3-A",
+    "sourate": 92,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:3",
+        "ar": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "Et par ce qu’Il a créé, mâle et femelle !",
+        "correct": true
+      },
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": false
+      },
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v3-B",
+    "sourate": 92,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par ce qu’Il a créé, mâle et femelle !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:3",
+        "ar": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "Et par ce qu’Il a créé, mâle et femelle !",
+        "correct": true
+      },
+      {
+        "ref": "96:2",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ",
+        "fr": "qui a créé l’homme d’une adhérence.",
+        "correct": false
+      },
+      {
+        "ref": "86:6",
+        "ar": "خُلِقَ مِن مَّآءٍ دَافِقٍ",
+        "fr": "Il a été créé d’une giclée d’eau.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v4-A",
+    "sourate": 92,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:4",
+        "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+        "fr": "Vos efforts sont divergents.",
+        "correct": true
+      },
+      {
+        "ref": "26:76",
+        "ar": "أَنتُمْ وَءَابَآؤُكُمُ ٱلْأَقْدَمُونَ",
+        "fr": "Vous et vos vieux ancêtres ?",
+        "correct": false
+      },
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v4-B",
+    "sourate": 92,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Vos efforts sont divergents."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:4",
+        "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+        "fr": "Vos efforts sont divergents.",
+        "correct": true
+      },
+      {
+        "ref": "26:76",
+        "ar": "أَنتُمْ وَءَابَآؤُكُمُ ٱلْأَقْدَمُونَ",
+        "fr": "Vous et vos vieux ancêtres ?",
+        "correct": false
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v5-A",
+    "sourate": 92,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": true
+      },
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": false
+      },
+      {
+        "ref": "92:18",
+        "ar": "ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ",
+        "fr": "qui donne ses biens pour se purifier.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v5-B",
+    "sourate": 92,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Celui qui donne et craint (Allah)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": true
+      },
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": false
+      },
+      {
+        "ref": "86:8",
+        "ar": "إِنَّهُۥ عَلَىٰ رَجْعِهِۦ لَقَادِرٌ",
+        "fr": "Allah est certes capable de le ressusciter.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v8-A",
+    "sourate": 92,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:8",
+        "ar": "وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ",
+        "fr": "Et quand à celui qui est avare, se dispense (de l’adoration d’Allah),",
+        "correct": true
+      },
+      {
+        "ref": "37:124",
+        "ar": "إِذْ قَالَ لِقَوْمِهِۦٓ أَلَا تَتَّقُونَ",
+        "fr": "Quand il dit à son peuple : \"Ne craignez-vous pas [Allah] ?\"",
+        "correct": false
+      },
+      {
+        "ref": "79:42",
+        "ar": "يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا",
+        "fr": "Ils t’interrogent au sujet de l’Heure : \"Quand va-t-elle jeter l’ancre ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v8-B",
+    "sourate": 92,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand à celui qui est avare, se dispense (de l’adoration d’Allah),"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:8",
+        "ar": "وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ",
+        "fr": "Et quand à celui qui est avare, se dispense (de l’adoration d’Allah),",
+        "correct": true
+      },
+      {
+        "ref": "37:124",
+        "ar": "إِذْ قَالَ لِقَوْمِهِۦٓ أَلَا تَتَّقُونَ",
+        "fr": "Quand il dit à son peuple : \"Ne craignez-vous pas [Allah] ?\"",
+        "correct": false
+      },
+      {
+        "ref": "70:21",
+        "ar": "وَإِذَا مَسَّهُ ٱلْخَيْرُ مَنُوعًا",
+        "fr": "et quand le bonheur le touche, il est grand refuseur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v11-A",
+    "sourate": 92,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:11",
+        "ar": "وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ",
+        "fr": "et à rien ne lui serviront ses richesses quand il sera jeté (au Feu).",
+        "correct": true
+      },
+      {
+        "ref": "26:152",
+        "ar": "ٱلَّذِينَ يُفْسِدُونَ فِى ٱلْأَرْضِ وَلَا يُصْلِحُونَ",
+        "fr": "qui sèment le désordre sur la Terre et n’améliorent rien.\"",
+        "correct": false
+      },
+      {
+        "ref": "26:207",
+        "ar": "مَآ أَغْنَىٰ عَنْهُم مَّا كَانُوا۟ يُمَتَّعُونَ",
+        "fr": "les jouissances qu’on leur a permises ne leur serviraient à rien.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v11-B",
+    "sourate": 92,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "et à rien ne lui serviront ses richesses quand il sera jeté (au Feu)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:11",
+        "ar": "وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ",
+        "fr": "et à rien ne lui serviront ses richesses quand il sera jeté (au Feu).",
+        "correct": true
+      },
+      {
+        "ref": "15:27",
+        "ar": "وَٱلْجَآنَّ خَلَقْنَـٰهُ مِن قَبْلُ مِن نَّارِ ٱلسَّمُومِ",
+        "fr": "Et quand aux djinns , Nous l’avions auparavant créé d’un feu d’une chaleur ardente.",
+        "correct": false
+      },
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v12-A",
+    "sourate": 92,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": true
+      },
+      {
+        "ref": "37:165",
+        "ar": "وَإِنَّا لَنَحْنُ ٱلصَّآفُّونَ",
+        "fr": "nous sommes certes, les rangés en rangs ;",
+        "correct": false
+      },
+      {
+        "ref": "108:1",
+        "ar": "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ",
+        "fr": "Nous t’avons certes, accordé l’Abondance.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v12-B",
+    "sourate": 92,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est à Nous, certes, de guider ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": true
+      },
+      {
+        "ref": "44:43",
+        "ar": "إِنَّ شَجَرَتَ ٱلزَّقُّومِ",
+        "fr": "Certes l’arbre de Zaqûm.",
+        "correct": false
+      },
+      {
+        "ref": "36:3",
+        "ar": "إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ",
+        "fr": "Tu (Mohammed) es certes du nombre des messagers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v13-A",
+    "sourate": 92,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "79:38",
+        "ar": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "et aura préféré la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "101:7",
+        "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+        "fr": "il sera dans une vie agréable ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v13-B",
+    "sourate": 92,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "à Nous appartient, certes, la vie dernière et la vie présente."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "93:4",
+        "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ",
+        "fr": "La vie dernière t’est, certes, meilleure que la vie présente.",
+        "correct": false
+      },
+      {
+        "ref": "26:146",
+        "ar": "أَتُتْرَكُونَ فِى مَا هَـٰهُنَآ ءَامِنِينَ",
+        "fr": "Vous laissera-t-on en sécurité dans votre présente condition ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v14-A",
+    "sourate": 92,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:14",
+        "ar": "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ",
+        "fr": "Je vous ai donc avertis d’un Feu qui flambe.",
+        "correct": true
+      },
+      {
+        "ref": "26:214",
+        "ar": "وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ",
+        "fr": "Et avertis les gens qui te sont les plus proches.",
+        "correct": false
+      },
+      {
+        "ref": "74:14",
+        "ar": "وَمَهَّدتُّ لَهُۥ تَمْهِيدًا",
+        "fr": "pour qui aussi J’ai aplani toutes difficultés.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v14-B",
+    "sourate": 92,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Je vous ai donc avertis d’un Feu qui flambe."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:14",
+        "ar": "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ",
+        "fr": "Je vous ai donc avertis d’un Feu qui flambe.",
+        "correct": true
+      },
+      {
+        "ref": "26:214",
+        "ar": "وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ",
+        "fr": "Et avertis les gens qui te sont les plus proches.",
+        "correct": false
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v15-A",
+    "sourate": 92,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": true
+      },
+      {
+        "ref": "87:12",
+        "ar": "ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ",
+        "fr": "qui brûlera dans le plus grand Feu,",
+        "correct": false
+      },
+      {
+        "ref": "88:11",
+        "ar": "لَّا تَسْمَعُ فِيهَا لَـٰغِيَةً",
+        "fr": "où ils n’entendent aucune futilité.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v15-B",
+    "sourate": 92,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "où ne brûlera que le damné,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": true
+      },
+      {
+        "ref": "87:12",
+        "ar": "ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ",
+        "fr": "qui brûlera dans le plus grand Feu,",
+        "correct": false
+      },
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v16-A",
+    "sourate": 92,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:16",
+        "ar": "ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ",
+        "fr": "qui dément et tourne le dos ;",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v16-B",
+    "sourate": 92,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "qui dément et tourne le dos ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:16",
+        "ar": "ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ",
+        "fr": "qui dément et tourne le dos ;",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v18-A",
+    "sourate": 92,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:18",
+        "ar": "ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ",
+        "fr": "qui donne ses biens pour se purifier.",
+        "correct": true
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      },
+      {
+        "ref": "48:3",
+        "ar": "وَيَنصُرَكَ ٱللَّهُ نَصْرًا عَزِيزًا",
+        "fr": "et qu’Allah te donne un puissant secours.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v18-B",
+    "sourate": 92,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "qui donne ses biens pour se purifier."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:18",
+        "ar": "ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ",
+        "fr": "qui donne ses biens pour se purifier.",
+        "correct": true
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      },
+      {
+        "ref": "90:6",
+        "ar": "يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا",
+        "fr": "Il dit : \"J’ai gaspillé beaucoup de biens.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v19-A",
+    "sourate": 92,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:19",
+        "ar": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ",
+        "fr": "et auprès de qui personne ne profite d’un bienfait intéressé,",
+        "correct": true
+      },
+      {
+        "ref": "51:55",
+        "ar": "وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ",
+        "fr": "Et rappelle ! Car le rappel profite aux croyants.",
+        "correct": false
+      },
+      {
+        "ref": "54:35",
+        "ar": "نِّعْمَةً مِّنْ عِندِنَا ۚ كَذَٰلِكَ نَجْزِى مَن شَكَرَ",
+        "fr": "à titre de bienfait de Notre part : ainsi récompensons-Nous celui qui est reconnaissant.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v19-B",
+    "sourate": 92,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "et auprès de qui personne ne profite d’un bienfait intéressé,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:19",
+        "ar": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ",
+        "fr": "et auprès de qui personne ne profite d’un bienfait intéressé,",
+        "correct": true
+      },
+      {
+        "ref": "51:55",
+        "ar": "وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ",
+        "fr": "Et rappelle ! Car le rappel profite aux croyants.",
+        "correct": false
+      },
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v20-A",
+    "sourate": 92,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "92:20",
+        "ar": "إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ",
+        "fr": "mais seulement pour la recherche de La Face de son seigneur le Très- Haut.",
+        "correct": true
+      },
+      {
+        "ref": "79:24",
+        "ar": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ",
+        "fr": "et dit : \"C’est moi votre Seigneur, le très-Haut.\"",
+        "correct": false
+      },
+      {
+        "ref": "55:27",
+        "ar": "وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَـٰلِ وَٱلْإِكْرَامِ",
+        "fr": "[Seule] subsistera La Face [Wajh] de ton Seigneur, plein de majesté et de noblesse.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s92-v20-B",
+    "sourate": 92,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "mais seulement pour la recherche de La Face de son seigneur le Très- Haut."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "92:20",
+        "ar": "إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ",
+        "fr": "mais seulement pour la recherche de La Face de son seigneur le Très- Haut.",
+        "correct": true
+      },
+      {
+        "ref": "79:24",
+        "ar": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ",
+        "fr": "et dit : \"C’est moi votre Seigneur, le très-Haut.\"",
+        "correct": false
+      },
+      {
+        "ref": "36:58",
+        "ar": "سَلَـٰمٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ",
+        "fr": "\"Paix [Salâm] !\" Parole de la part d’un Seigneur Très Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

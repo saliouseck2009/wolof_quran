@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s109-v1-A",
+    "sourate": 109,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "109:1",
+        "ar": "قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+        "fr": "Dis : \"Ô vous les infidèles !",
+        "correct": true
+      },
+      {
+        "ref": "89:27",
+        "ar": "يَـٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+        "fr": "\"ô toi, âme apaisée,",
+        "correct": false
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v1-B",
+    "sourate": 109,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Ô vous les infidèles !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "109:1",
+        "ar": "قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ",
+        "fr": "Dis : \"Ô vous les infidèles !",
+        "correct": true
+      },
+      {
+        "ref": "89:27",
+        "ar": "يَـٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+        "fr": "\"ô toi, âme apaisée,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v2-A",
+    "sourate": 109,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "109:2",
+        "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+        "fr": "Je n’adore pas ce que vous adorez.",
+        "correct": true
+      },
+      {
+        "ref": "53:62",
+        "ar": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩",
+        "fr": "Prosternez-vous donc à Allah et adorez-Le .",
+        "correct": false
+      },
+      {
+        "ref": "71:3",
+        "ar": "أَنِ ٱعْبُدُوا۟ ٱللَّهَ وَٱتَّقُوهُ وَأَطِيعُونِ",
+        "fr": "Adorez Allah, craignez-Le et obéissez-moi,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v2-B",
+    "sourate": 109,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Je n’adore pas ce que vous adorez."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "109:2",
+        "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+        "fr": "Je n’adore pas ce que vous adorez.",
+        "correct": true
+      },
+      {
+        "ref": "37:95",
+        "ar": "قَالَ أَتَعْبُدُونَ مَا تَنْحِتُونَ",
+        "fr": "Il [leur] dit : \"Adorez-vous ce que vous-mêmes sculptez,",
+        "correct": false
+      },
+      {
+        "ref": "37:161",
+        "ar": "فَإِنَّكُمْ وَمَا تَعْبُدُونَ",
+        "fr": "En vérité, vous et tout ce que vous adorez,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v3-A",
+    "sourate": 109,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "109:3",
+        "ar": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+        "fr": "Et vous n’êtes pas adorateurs de ce que j’adore.",
+        "correct": true
+      },
+      {
+        "ref": "21:106",
+        "ar": "إِنَّ فِى هَـٰذَا لَبَلَـٰغًا لِّقَوْمٍ عَـٰبِدِينَ",
+        "fr": "Il y a en cela [ces enseignements] une communication à un peuple d’adorateurs !",
+        "correct": false
+      },
+      {
+        "ref": "39:66",
+        "ar": "بَلِ ٱللَّهَ فَٱعْبُدْ وَكُن مِّنَ ٱلشَّـٰكِرِينَ",
+        "fr": "Tout au contraire, adore Allah seul et sois du nombre des reconnaissants;”",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v3-B",
+    "sourate": 109,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Et vous n’êtes pas adorateurs de ce que j’adore."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "109:3",
+        "ar": "وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ",
+        "fr": "Et vous n’êtes pas adorateurs de ce que j’adore.",
+        "correct": true
+      },
+      {
+        "ref": "21:106",
+        "ar": "إِنَّ فِى هَـٰذَا لَبَلَـٰغًا لِّقَوْمٍ عَـٰبِدِينَ",
+        "fr": "Il y a en cela [ces enseignements] une communication à un peuple d’adorateurs !",
+        "correct": false
+      },
+      {
+        "ref": "15:99",
+        "ar": "وَٱعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ ٱلْيَقِينُ",
+        "fr": "Et adore ton Seigneur jusqu’à ce que te vienne la certitude (la mort).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v4-A",
+    "sourate": 109,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "109:4",
+        "ar": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+        "fr": "Je ne suis pas adorateur de ce que vous adorez.",
+        "correct": true
+      },
+      {
+        "ref": "37:95",
+        "ar": "قَالَ أَتَعْبُدُونَ مَا تَنْحِتُونَ",
+        "fr": "Il [leur] dit : \"Adorez-vous ce que vous-mêmes sculptez,",
+        "correct": false
+      },
+      {
+        "ref": "109:2",
+        "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+        "fr": "Je n’adore pas ce que vous adorez.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v4-B",
+    "sourate": 109,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Je ne suis pas adorateur de ce que vous adorez."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "109:4",
+        "ar": "وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ",
+        "fr": "Je ne suis pas adorateur de ce que vous adorez.",
+        "correct": true
+      },
+      {
+        "ref": "71:3",
+        "ar": "أَنِ ٱعْبُدُوا۟ ٱللَّهَ وَٱتَّقُوهُ وَأَطِيعُونِ",
+        "fr": "Adorez Allah, craignez-Le et obéissez-moi,",
+        "correct": false
+      },
+      {
+        "ref": "26:70",
+        "ar": "إِذْ قَالَ لِأَبِيهِ وَقَوْمِهِۦ مَا تَعْبُدُونَ",
+        "fr": "Quand il dit à son père et à son peuple: \"Qu’adorez-vous ?\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v6-A",
+    "sourate": 109,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "109:6",
+        "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+        "fr": "A vous votre religion, et à moi ma religion.\"",
+        "correct": true
+      },
+      {
+        "ref": "20:29",
+        "ar": "وَٱجْعَل لِّى وَزِيرًا مِّنْ أَهْلِى",
+        "fr": "et assigne-moi un assistant de ma famille :",
+        "correct": false
+      },
+      {
+        "ref": "20:25",
+        "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى",
+        "fr": "[Moïse] dit : \"Seigneur ! Ouvre-moi ma poitrine ,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s109-v6-B",
+    "sourate": 109,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "A vous votre religion, et à moi ma religion.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "109:6",
+        "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+        "fr": "A vous votre religion, et à moi ma religion.\"",
+        "correct": true
+      },
+      {
+        "ref": "20:29",
+        "ar": "وَٱجْعَل لِّى وَزِيرًا مِّنْ أَهْلِى",
+        "fr": "et assigne-moi un assistant de ma famille :",
+        "correct": false
+      },
+      {
+        "ref": "79:24",
+        "ar": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ",
+        "fr": "et dit : \"C’est moi votre Seigneur, le très-Haut.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

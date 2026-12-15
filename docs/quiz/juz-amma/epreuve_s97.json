@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s97-v1-A",
+    "sourate": 97,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "97:1",
+        "ar": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+        "fr": "Nous l’avons certes, fait descendre (le Coran) pendant la nuit d’Al-Qadr (du Destin).",
+        "correct": true
+      },
+      {
+        "ref": "20:2",
+        "ar": "مَآ أَنزَلْنَا عَلَيْكَ ٱلْقُرْءَانَ لِتَشْقَىٰٓ",
+        "fr": "Nous n’avons point fait descendre sur toi le Coran pour que tu sois malheureux,",
+        "correct": false
+      },
+      {
+        "ref": "76:23",
+        "ar": "إِنَّا نَحْنُ نَزَّلْنَا عَلَيْكَ ٱلْقُرْءَانَ تَنزِيلًا",
+        "fr": "En vérité c’est Nous qui avons fait descendre sur toi le Coran graduellement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v1-B",
+    "sourate": 97,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous l’avons certes, fait descendre (le Coran) pendant la nuit d’Al-Qadr (du Destin)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "97:1",
+        "ar": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+        "fr": "Nous l’avons certes, fait descendre (le Coran) pendant la nuit d’Al-Qadr (du Destin).",
+        "correct": true
+      },
+      {
+        "ref": "20:2",
+        "ar": "مَآ أَنزَلْنَا عَلَيْكَ ٱلْقُرْءَانَ لِتَشْقَىٰٓ",
+        "fr": "Nous n’avons point fait descendre sur toi le Coran pour que tu sois malheureux,",
+        "correct": false
+      },
+      {
+        "ref": "12:2",
+        "ar": "إِنَّآ أَنزَلْنَـٰهُ قُرْءَٰنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ",
+        "fr": "Nous l’avons fait descendre, un Coran en [langue] arabe, afin que vous raisonniez.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v2-A",
+    "sourate": 97,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "97:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+        "fr": "Et qui te dira ce qu’est la nuit d’Al-Qadr ?",
+        "correct": true
+      },
+      {
+        "ref": "82:17",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": false
+      },
+      {
+        "ref": "77:14",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+        "fr": "Et qui te dira ce qu’est le Jour de la Décision ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v2-B",
+    "sourate": 97,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce qu’est la nuit d’Al-Qadr ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "97:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+        "fr": "Et qui te dira ce qu’est la nuit d’Al-Qadr ?",
+        "correct": true
+      },
+      {
+        "ref": "82:17",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": false
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v3-A",
+    "sourate": 97,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "97:3",
+        "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+        "fr": "La nuit d’Al-Qadr est meilleure que mille mois.",
+        "correct": true
+      },
+      {
+        "ref": "37:147",
+        "ar": "وَأَرْسَلْنَـٰهُ إِلَىٰ مِا۟ئَةِ أَلْفٍ أَوْ يَزِيدُونَ",
+        "fr": "et l’envoyâmes ensuite (comme prophète) vers cent mille hommes ou plus.",
+        "correct": false
+      },
+      {
+        "ref": "93:4",
+        "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ",
+        "fr": "La vie dernière t’est, certes, meilleure que la vie présente.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v3-B",
+    "sourate": 97,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "La nuit d’Al-Qadr est meilleure que mille mois."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "97:3",
+        "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+        "fr": "La nuit d’Al-Qadr est meilleure que mille mois.",
+        "correct": true
+      },
+      {
+        "ref": "37:147",
+        "ar": "وَأَرْسَلْنَـٰهُ إِلَىٰ مِا۟ئَةِ أَلْفٍ أَوْ يَزِيدُونَ",
+        "fr": "et l’envoyâmes ensuite (comme prophète) vers cent mille hommes ou plus.",
+        "correct": false
+      },
+      {
+        "ref": "15:80",
+        "ar": "وَلَقَدْ كَذَّبَ أَصْحَـٰبُ ٱلْحِجْرِ ٱلْمُرْسَلِينَ",
+        "fr": "Certes, les gens d’Al-Hijr ont traité de menteurs les Messagers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v4-A",
+    "sourate": 97,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "تَنَزَّلُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "97:4",
+        "ar": "تَنَزَّلُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ",
+        "fr": "Durant celle-ci descendent les Anges ainsi que l’Esprit, par permission de leur Seigneur pour tout ordre.",
+        "correct": true
+      },
+      {
+        "ref": "70:4",
+        "ar": "تَعْرُجُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ إِلَيْهِ فِى يَوْمٍ كَانَ مِقْدَارُهُۥ خَمْسِينَ أَلْفَ سَنَةٍ",
+        "fr": "Les Anges ainsi que l’Esprit montent vers Lui en un jour dont la durée est de cinquante mille ans.",
+        "correct": false
+      },
+      {
+        "ref": "38:71",
+        "ar": "إِذْ قَالَ رَبُّكَ لِلْمَلَـٰٓئِكَةِ إِنِّى خَـٰلِقٌۢ بَشَرًا مِّن طِينٍ",
+        "fr": "Quand ton Seigneur dit aux Anges : \"Je vais créer d’argile un être humain.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v4-B",
+    "sourate": 97,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Durant celle-ci descendent les Anges ainsi que l’Esprit, par permission de leur Seigneur pour tout ordre."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "97:4",
+        "ar": "تَنَزَّلُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ",
+        "fr": "Durant celle-ci descendent les Anges ainsi que l’Esprit, par permission de leur Seigneur pour tout ordre.",
+        "correct": true
+      },
+      {
+        "ref": "70:4",
+        "ar": "تَعْرُجُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ إِلَيْهِ فِى يَوْمٍ كَانَ مِقْدَارُهُۥ خَمْسِينَ أَلْفَ سَنَةٍ",
+        "fr": "Les Anges ainsi que l’Esprit montent vers Lui en un jour dont la durée est de cinquante mille ans.",
+        "correct": false
+      },
+      {
+        "ref": "11:105",
+        "ar": "يَوْمَ يَأْتِ لَا تَكَلَّمُ نَفْسٌ إِلَّا بِإِذْنِهِۦ ۚ فَمِنْهُمْ شَقِىٌّ وَسَعِيدٌ",
+        "fr": "Le jour où cela arrivera, nulle âme ne parlera qu’avec Sa permission (celle d’Allah). Il y aura des damnés et des heureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v5-A",
+    "sourate": 97,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "97:5",
+        "ar": "سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+        "fr": "Elle est paix et salut jusqu’à l’apparition de l’aube.",
+        "correct": true
+      },
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": false
+      },
+      {
+        "ref": "36:58",
+        "ar": "سَلَـٰمٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ",
+        "fr": "\"Paix [Salâm] !\" Parole de la part d’un Seigneur Très Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s97-v5-B",
+    "sourate": 97,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Elle est paix et salut jusqu’à l’apparition de l’aube."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "97:5",
+        "ar": "سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+        "fr": "Elle est paix et salut jusqu’à l’apparition de l’aube.",
+        "correct": true
+      },
+      {
+        "ref": "113:1",
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "fr": "Dis: \"Je cherche protection auprès du Seigneur de l’aube naissante,",
+        "correct": false
+      },
+      {
+        "ref": "7:14",
+        "ar": "قَالَ أَنظِرْنِىٓ إِلَىٰ يَوْمِ يُبْعَثُونَ",
+        "fr": "“Accorde-moi un délai, supplia (Satan), jusqu’au jour où ils seront ressuscités.”",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

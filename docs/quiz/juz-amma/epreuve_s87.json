@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "s87-v1-A",
+    "sourate": 87,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": true
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      },
+      {
+        "ref": "79:24",
+        "ar": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ",
+        "fr": "et dit : \"C’est moi votre Seigneur, le très-Haut.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v1-B",
+    "sourate": 87,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Glorifie le nom de ton Seigneur, le Très Haut,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": true
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      },
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v2-A",
+    "sourate": 87,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى خَلَقَ فَسَوَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:2",
+        "ar": "ٱلَّذِى خَلَقَ فَسَوَّىٰ",
+        "fr": "Celui Qui a créé et agencé harmonieusement,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v2-B",
+    "sourate": 87,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Celui Qui a créé et agencé harmonieusement,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:2",
+        "ar": "ٱلَّذِى خَلَقَ فَسَوَّىٰ",
+        "fr": "Celui Qui a créé et agencé harmonieusement,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v3-A",
+    "sourate": 87,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّذِى قَدَّرَ فَهَدَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:3",
+        "ar": "وَٱلَّذِى قَدَّرَ فَهَدَىٰ",
+        "fr": "qui a décrété et guidé,",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v3-B",
+    "sourate": 87,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "qui a décrété et guidé,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:3",
+        "ar": "وَٱلَّذِى قَدَّرَ فَهَدَىٰ",
+        "fr": "qui a décrété et guidé,",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v4-A",
+    "sourate": 87,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:4",
+        "ar": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ",
+        "fr": "et qui a fait pousser le pâturage,",
+        "correct": true
+      },
+      {
+        "ref": "80:27",
+        "ar": "فَأَنۢبَتْنَا فِيهَا حَبًّا",
+        "fr": "Et y faisons pousser grains,",
+        "correct": false
+      },
+      {
+        "ref": "78:10",
+        "ar": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا",
+        "fr": "et fait de la nuit un vêtement,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v4-B",
+    "sourate": 87,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "et qui a fait pousser le pâturage,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:4",
+        "ar": "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ",
+        "fr": "et qui a fait pousser le pâturage,",
+        "correct": true
+      },
+      {
+        "ref": "80:27",
+        "ar": "فَأَنۢبَتْنَا فِيهَا حَبًّا",
+        "fr": "Et y faisons pousser grains,",
+        "correct": false
+      },
+      {
+        "ref": "86:11",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ",
+        "fr": "Par le ciel qui fait revenir la pluie !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v5-A",
+    "sourate": 87,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:5",
+        "ar": "فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ",
+        "fr": "et en a fait ensuite un foin sombre.",
+        "correct": true
+      },
+      {
+        "ref": "79:22",
+        "ar": "ثُمَّ أَدْبَرَ يَسْعَىٰ",
+        "fr": "ensuite, il tourna le dos, s’en alla précipitamment,",
+        "correct": false
+      },
+      {
+        "ref": "69:31",
+        "ar": "ثُمَّ ٱلْجَحِيمَ صَلُّوهُ",
+        "fr": "ensuite, brûlez-le dans la Fournaise ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v5-B",
+    "sourate": 87,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "et en a fait ensuite un foin sombre."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:5",
+        "ar": "فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ",
+        "fr": "et en a fait ensuite un foin sombre.",
+        "correct": true
+      },
+      {
+        "ref": "79:22",
+        "ar": "ثُمَّ أَدْبَرَ يَسْعَىٰ",
+        "fr": "ensuite, il tourna le dos, s’en alla précipitamment,",
+        "correct": false
+      },
+      {
+        "ref": "86:11",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ",
+        "fr": "Par le ciel qui fait revenir la pluie !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v6-A",
+    "sourate": 87,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "سَنُقْرِئُكَ فَلَا تَنسَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:6",
+        "ar": "سَنُقْرِئُكَ فَلَا تَنسَىٰٓ",
+        "fr": "Nous te ferons réciter (le Coran), de sorte que tu n’oublieras.",
+        "correct": true
+      },
+      {
+        "ref": "26:214",
+        "ar": "وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ",
+        "fr": "Et avertis les gens qui te sont les plus proches.",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v6-B",
+    "sourate": 87,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous te ferons réciter (le Coran), de sorte que tu n’oublieras."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:6",
+        "ar": "سَنُقْرِئُكَ فَلَا تَنسَىٰٓ",
+        "fr": "Nous te ferons réciter (le Coran), de sorte que tu n’oublieras.",
+        "correct": true
+      },
+      {
+        "ref": "26:214",
+        "ar": "وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ",
+        "fr": "Et avertis les gens qui te sont les plus proches.",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v7-A",
+    "sourate": 87,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:7",
+        "ar": "إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ",
+        "fr": "que ce qu’Allah veut. Car, Il connaît ce qui paraît au grand jour ainsi que ce qui est caché.",
+        "correct": true
+      },
+      {
+        "ref": "39:70",
+        "ar": "وَوُفِّيَتْ كُلُّ نَفْسٍ مَّا عَمِلَتْ وَهُوَ أَعْلَمُ بِمَا يَفْعَلُونَ",
+        "fr": "et chaque âme sera pleinement rétribuée pour ce qu’elle aura œuvré. Il [Allah] connaît mieux ce qu’ils font.",
+        "correct": false
+      },
+      {
+        "ref": "9:78",
+        "ar": "أَلَمْ يَعْلَمُوٓا۟ أَنَّ ٱللَّهَ يَعْلَمُ سِرَّهُمْ وَنَجْوَىٰهُمْ وَأَنَّ ٱللَّهَ عَلَّـٰمُ ٱلْغُيُوبِ",
+        "fr": "Ne savent-ils pas qu’Allah connaît leur secret et leurs conversations confidentielles et qu’Allah connaît parfaitement les (choses) inconnaissables.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v7-B",
+    "sourate": 87,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "que ce qu’Allah veut. Car, Il connaît ce qui paraît au grand jour ainsi que ce qui est caché."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:7",
+        "ar": "إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ",
+        "fr": "que ce qu’Allah veut. Car, Il connaît ce qui paraît au grand jour ainsi que ce qui est caché.",
+        "correct": true
+      },
+      {
+        "ref": "62:7",
+        "ar": "وَلَا يَتَمَنَّوْنَهُۥٓ أَبَدًۢا بِمَا قَدَّمَتْ أَيْدِيهِمْ ۚ وَٱللَّهُ عَلِيمٌۢ بِٱلظَّـٰلِمِينَ",
+        "fr": "Or, ils ne la souhaiteront jamais, à cause de ce que leurs mains ont préparé. Allah cependant connaît bien les injustes.",
+        "correct": false
+      },
+      {
+        "ref": "4:45",
+        "ar": "وَٱللَّهُ أَعْلَمُ بِأَعْدَآئِكُمْ ۚ وَكَفَىٰ بِٱللَّهِ وَلِيًّا وَكَفَىٰ بِٱللَّهِ نَصِيرًا",
+        "fr": "Allah connaît mieux vos ennemis. Et Allah suffit comme protecteur. Et Allah suffit comme secoureur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v9-A",
+    "sourate": 87,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:9",
+        "ar": "فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ",
+        "fr": "Rappelle, donc, où le Rappel doit être utile.",
+        "correct": true
+      },
+      {
+        "ref": "51:55",
+        "ar": "وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ",
+        "fr": "Et rappelle ! Car le rappel profite aux croyants.",
+        "correct": false
+      },
+      {
+        "ref": "80:12",
+        "ar": "فَمَن شَآءَ ذَكَرَهُۥ",
+        "fr": "quiconque veut, donc, s’en rappelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v9-B",
+    "sourate": 87,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Rappelle, donc, où le Rappel doit être utile."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:9",
+        "ar": "فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ",
+        "fr": "Rappelle, donc, où le Rappel doit être utile.",
+        "correct": true
+      },
+      {
+        "ref": "51:55",
+        "ar": "وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ",
+        "fr": "Et rappelle ! Car le rappel profite aux croyants.",
+        "correct": false
+      },
+      {
+        "ref": "55:26",
+        "ar": "كُلُّ مَنْ عَلَيْهَا فَانٍ",
+        "fr": "Tout ce qui est sur elle [la terre] doit disparaître,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v10-A",
+    "sourate": 87,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": true
+      },
+      {
+        "ref": "80:12",
+        "ar": "فَمَن شَآءَ ذَكَرَهُۥ",
+        "fr": "quiconque veut, donc, s’en rappelle,",
+        "correct": false
+      },
+      {
+        "ref": "26:179",
+        "ar": "فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ",
+        "fr": "Craignez Allah donc et obéissez-moi !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v10-B",
+    "sourate": 87,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Quiconque craint (Allah) s’[en] rappellera,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": true
+      },
+      {
+        "ref": "80:12",
+        "ar": "فَمَن شَآءَ ذَكَرَهُۥ",
+        "fr": "quiconque veut, donc, s’en rappelle,",
+        "correct": false
+      },
+      {
+        "ref": "85:22",
+        "ar": "فِى لَوْحٍ مَّحْفُوظٍۭ",
+        "fr": "préservé sur une Tablette (auprès d’Allah).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v12-A",
+    "sourate": 87,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:12",
+        "ar": "ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ",
+        "fr": "qui brûlera dans le plus grand Feu,",
+        "correct": true
+      },
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": false
+      },
+      {
+        "ref": "68:12",
+        "ar": "مَّنَّاعٍ لِّلْخَيْرِ مُعْتَدٍ أَثِيمٍ",
+        "fr": "grand empêcheur du bien, transgresseur, grand pécheur,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v12-B",
+    "sourate": 87,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "qui brûlera dans le plus grand Feu,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:12",
+        "ar": "ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ",
+        "fr": "qui brûlera dans le plus grand Feu,",
+        "correct": true
+      },
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": false
+      },
+      {
+        "ref": "88:24",
+        "ar": "فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ",
+        "fr": "alors Allah le châtiera du plus grand châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v13-A",
+    "sourate": 87,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:13",
+        "ar": "ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ",
+        "fr": "où il ne mourra ni ne vivra.",
+        "correct": true
+      },
+      {
+        "ref": "75:10",
+        "ar": "يَقُولُ ٱلْإِنسَـٰنُ يَوْمَئِذٍ أَيْنَ ٱلْمَفَرُّ",
+        "fr": "l’homme, ce jour-là, dira : \"Où fuir ?\"",
+        "correct": false
+      },
+      {
+        "ref": "51:13",
+        "ar": "يَوْمَ هُمْ عَلَى ٱلنَّارِ يُفْتَنُونَ",
+        "fr": "Le jour où ils seront éprouvés au Feu :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v13-B",
+    "sourate": 87,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "où il ne mourra ni ne vivra."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:13",
+        "ar": "ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ",
+        "fr": "où il ne mourra ni ne vivra.",
+        "correct": true
+      },
+      {
+        "ref": "18:108",
+        "ar": "خَـٰلِدِينَ فِيهَا لَا يَبْغُونَ عَنْهَا حِوَلًا",
+        "fr": "où ils demeureront éternellement, sans désirer aucun changement.",
+        "correct": false
+      },
+      {
+        "ref": "90:14",
+        "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+        "fr": "ou nourrir, en un jour de famine,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v14-A",
+    "sourate": 87,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:14",
+        "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+        "fr": "Réussit, certes, celui qui se purifie,",
+        "correct": true
+      },
+      {
+        "ref": "91:9",
+        "ar": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+        "fr": "A réussi, certes celui qui la purifie.",
+        "correct": false
+      },
+      {
+        "ref": "37:151",
+        "ar": "أَلَآ إِنَّهُم مِّنْ إِفْكِهِمْ لَيَقُولُونَ",
+        "fr": "Certes, ils disent dans leur mensonge:",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v14-B",
+    "sourate": 87,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Réussit, certes, celui qui se purifie,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:14",
+        "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+        "fr": "Réussit, certes, celui qui se purifie,",
+        "correct": true
+      },
+      {
+        "ref": "91:9",
+        "ar": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+        "fr": "A réussi, certes celui qui la purifie.",
+        "correct": false
+      },
+      {
+        "ref": "86:8",
+        "ar": "إِنَّهُۥ عَلَىٰ رَجْعِهِۦ لَقَادِرٌ",
+        "fr": "Allah est certes capable de le ressusciter.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v15-A",
+    "sourate": 87,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:15",
+        "ar": "وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ",
+        "fr": "et se rappelle le nom de son Seigneur, puis célèbre la prière (As-Salât).",
+        "correct": true
+      },
+      {
+        "ref": "74:43",
+        "ar": "قَالُوا۟ لَمْ نَكُ مِنَ ٱلْمُصَلِّينَ",
+        "fr": "Ils diront : \"Nous n’étions pas de ceux qui faisaient la prière (As-Salât),",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v15-B",
+    "sourate": 87,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "et se rappelle le nom de son Seigneur, puis célèbre la prière (As-Salât)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:15",
+        "ar": "وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ",
+        "fr": "et se rappelle le nom de son Seigneur, puis célèbre la prière (As-Salât).",
+        "correct": true
+      },
+      {
+        "ref": "75:31",
+        "ar": "فَلَا صَدَّقَ وَلَا صَلَّىٰ",
+        "fr": "Mais il n’a ni cru, ni fait la prière (As-Salât),",
+        "correct": false
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v16-A",
+    "sourate": 87,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": true
+      },
+      {
+        "ref": "79:38",
+        "ar": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "et aura préféré la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "75:20",
+        "ar": "كَلَّا بَلْ تُحِبُّونَ ٱلْعَاجِلَةَ",
+        "fr": "Mais vous aimez plutôt [la vie] éphémère,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v16-B",
+    "sourate": 87,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais, vous préférez plutôt la vie présente,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": true
+      },
+      {
+        "ref": "79:38",
+        "ar": "وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "et aura préféré la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "85:21",
+        "ar": "بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ",
+        "fr": "Mais c’est plutôt un Coran glorifié.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v17-A",
+    "sourate": 87,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:17",
+        "ar": "وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ",
+        "fr": "alors que l’au-delà est meilleur et plus durable.",
+        "correct": true
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "92:14",
+        "ar": "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ",
+        "fr": "Je vous ai donc avertis d’un Feu qui flambe.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v17-B",
+    "sourate": 87,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "alors que l’au-delà est meilleur et plus durable."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:17",
+        "ar": "وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ",
+        "fr": "alors que l’au-delà est meilleur et plus durable.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v18-A",
+    "sourate": 87,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:18",
+        "ar": "إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ",
+        "fr": "Ceci se trouve, certes, dans les Feuilles anciennes,",
+        "correct": true
+      },
+      {
+        "ref": "20:51",
+        "ar": "قَالَ فَمَا بَالُ ٱلْقُرُونِ ٱلْأُولَىٰ",
+        "fr": "\"Qu’en est-il donc des générations anciennes ?\" dit Pharaon.",
+        "correct": false
+      },
+      {
+        "ref": "38:67",
+        "ar": "قُلْ هُوَ نَبَؤٌا۟ عَظِيمٌ",
+        "fr": "Dis : \"Ceci (le Coran) est une grande nouvelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v18-B",
+    "sourate": 87,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceci se trouve, certes, dans les Feuilles anciennes,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:18",
+        "ar": "إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ",
+        "fr": "Ceci se trouve, certes, dans les Feuilles anciennes,",
+        "correct": true
+      },
+      {
+        "ref": "20:51",
+        "ar": "قَالَ فَمَا بَالُ ٱلْقُرُونِ ٱلْأُولَىٰ",
+        "fr": "\"Qu’en est-il donc des générations anciennes ?\" dit Pharaon.",
+        "correct": false
+      },
+      {
+        "ref": "81:27",
+        "ar": "إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ",
+        "fr": "Ceci n’est qu’un rappel pour l’univers,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v19-A",
+    "sourate": 87,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "87:19",
+        "ar": "صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ",
+        "fr": "les Feuilles d’Abraham et de Moïse.",
+        "correct": true
+      },
+      {
+        "ref": "81:10",
+        "ar": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+        "fr": "Et quand les feuilles seront déployées,",
+        "correct": false
+      },
+      {
+        "ref": "80:13",
+        "ar": "فِى صُحُفٍ مُّكَرَّمَةٍ",
+        "fr": "consigné dans des feuilles honorées,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s87-v19-B",
+    "sourate": 87,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "les Feuilles d’Abraham et de Moïse."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "87:19",
+        "ar": "صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ",
+        "fr": "les Feuilles d’Abraham et de Moïse.",
+        "correct": true
+      },
+      {
+        "ref": "81:10",
+        "ar": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+        "fr": "Et quand les feuilles seront déployées,",
+        "correct": false
+      },
+      {
+        "ref": "37:104",
+        "ar": "وَنَـٰدَيْنَـٰهُ أَن يَـٰٓإِبْرَٰهِيمُ",
+        "fr": "voilà que Nous l’appelâmes \"Abraham !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

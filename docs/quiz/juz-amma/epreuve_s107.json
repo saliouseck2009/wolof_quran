@@ -1,0 +1,322 @@
+[
+  {
+    "id": "s107-v1-A",
+    "sourate": 107,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "107:1",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+        "fr": "Vois-tu celui qui traite de mensonge la Rétribution ?",
+        "correct": true
+      },
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": false
+      },
+      {
+        "ref": "74:46",
+        "ar": "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ",
+        "fr": "et nous traitions de mensonge le jour de la Rétribution,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v1-B",
+    "sourate": 107,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Vois-tu celui qui traite de mensonge la Rétribution ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "107:1",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+        "fr": "Vois-tu celui qui traite de mensonge la Rétribution ?",
+        "correct": true
+      },
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": false
+      },
+      {
+        "ref": "26:117",
+        "ar": "قَالَ رَبِّ إِنَّ قَوْمِى كَذَّبُونِ",
+        "fr": "Il dit : \"Seigneur ! Mon peuple me traite de menteur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v2-A",
+    "sourate": 107,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "107:2",
+        "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+        "fr": "C’est bien lui qui repousse l’orphelin,",
+        "correct": true
+      },
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": false
+      },
+      {
+        "ref": "93:10",
+        "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+        "fr": "Quant au demandeur, ne le repousse pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v2-B",
+    "sourate": 107,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est bien lui qui repousse l’orphelin,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "107:2",
+        "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+        "fr": "C’est bien lui qui repousse l’orphelin,",
+        "correct": true
+      },
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": false
+      },
+      {
+        "ref": "26:114",
+        "ar": "وَمَآ أَنَا۠ بِطَارِدِ ٱلْمُؤْمِنِينَ",
+        "fr": "Je ne suis pas celui qui repousse les croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v3-A",
+    "sourate": 107,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "107:3",
+        "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "et qui n’encourage point à nourrir le pauvre.",
+        "correct": true
+      },
+      {
+        "ref": "89:18",
+        "ar": "وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "qui ne vous incitez pas mutuellement à nourrir le pauvre,",
+        "correct": false
+      },
+      {
+        "ref": "90:14",
+        "ar": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+        "fr": "ou nourrir, en un jour de famine,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v3-B",
+    "sourate": 107,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et qui n’encourage point à nourrir le pauvre."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "107:3",
+        "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "et qui n’encourage point à nourrir le pauvre.",
+        "correct": true
+      },
+      {
+        "ref": "89:18",
+        "ar": "وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+        "fr": "qui ne vous incitez pas mutuellement à nourrir le pauvre,",
+        "correct": false
+      },
+      {
+        "ref": "74:44",
+        "ar": "وَلَمْ نَكُ نُطْعِمُ ٱلْمِسْكِينَ",
+        "fr": "et nous ne nourrissions pas le pauvre,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v5-A",
+    "sourate": 107,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "107:5",
+        "ar": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+        "fr": "tout en négligeant (et retardant) leur prière (As-Salât),",
+        "correct": true
+      },
+      {
+        "ref": "70:34",
+        "ar": "وَٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ يُحَافِظُونَ",
+        "fr": "et qui sont régulier dans leur prière (As-Salât).",
+        "correct": false
+      },
+      {
+        "ref": "23:2",
+        "ar": "ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَـٰشِعُونَ",
+        "fr": "ceux qui sont humbles dans leur prière (As-Salât),",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v5-B",
+    "sourate": 107,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "tout en négligeant (et retardant) leur prière (As-Salât),"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "107:5",
+        "ar": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+        "fr": "tout en négligeant (et retardant) leur prière (As-Salât),",
+        "correct": true
+      },
+      {
+        "ref": "70:34",
+        "ar": "وَٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ يُحَافِظُونَ",
+        "fr": "et qui sont régulier dans leur prière (As-Salât).",
+        "correct": false
+      },
+      {
+        "ref": "23:9",
+        "ar": "وَٱلَّذِينَ هُمْ عَلَىٰ صَلَوَٰتِهِمْ يُحَافِظُونَ",
+        "fr": "et (ceux) qui observent strictement leur prière (Aṣ-Ṣalāt).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v6-A",
+    "sourate": 107,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِينَ هُمْ يُرَآءُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "107:6",
+        "ar": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+        "fr": "qui sont pleins d’ostentation,",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s107-v6-B",
+    "sourate": 107,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "qui sont pleins d’ostentation,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "107:6",
+        "ar": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+        "fr": "qui sont pleins d’ostentation,",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

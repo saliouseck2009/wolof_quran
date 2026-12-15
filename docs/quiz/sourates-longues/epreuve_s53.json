@@ -1,0 +1,3714 @@
+[
+  {
+    "id": "s53-v1-A",
+    "sourate": 53,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلنَّجْمِ إِذَا هَوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:1",
+        "ar": "وَٱلنَّجْمِ إِذَا هَوَىٰ",
+        "fr": "Par l’étoile à son déclin !",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v1-B",
+    "sourate": 53,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Par l’étoile à son déclin !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:1",
+        "ar": "وَٱلنَّجْمِ إِذَا هَوَىٰ",
+        "fr": "Par l’étoile à son déclin !",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v2-A",
+    "sourate": 53,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "مَا ضَلَّ صَاحِبُكُمْ وَمَا غَوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:2",
+        "ar": "مَا ضَلَّ صَاحِبُكُمْ وَمَا غَوَىٰ",
+        "fr": "Votre compagnon n'est ni égaré, ni mal intentionné .",
+        "correct": true
+      },
+      {
+        "ref": "50:23",
+        "ar": "وَقَالَ قَرِينُهُۥ هَـٰذَا مَا لَدَىَّ عَتِيدٌ",
+        "fr": "Et son compagnon dira: \"Voilà ce qui est avec moi, tout prêt.\"",
+        "correct": false
+      },
+      {
+        "ref": "26:146",
+        "ar": "أَتُتْرَكُونَ فِى مَا هَـٰهُنَآ ءَامِنِينَ",
+        "fr": "Vous laissera-t-on en sécurité dans votre présente condition ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v2-B",
+    "sourate": 53,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Votre compagnon n'est ni égaré, ni mal intentionné ."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:2",
+        "ar": "مَا ضَلَّ صَاحِبُكُمْ وَمَا غَوَىٰ",
+        "fr": "Votre compagnon n'est ni égaré, ni mal intentionné .",
+        "correct": true
+      },
+      {
+        "ref": "113:5",
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "fr": "et contre le mal de l’envieux quand il envie.\"",
+        "correct": false
+      },
+      {
+        "ref": "113:3",
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "fr": "contre le mal de l’obscurité quand elle s’approfondit,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v3-A",
+    "sourate": 53,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا يَنطِقُ عَنِ ٱلْهَوَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:3",
+        "ar": "وَمَا يَنطِقُ عَنِ ٱلْهَوَىٰٓ",
+        "fr": "et il ne prononce rien sous l’effet de la passion ;",
+        "correct": true
+      },
+      {
+        "ref": "53:6",
+        "ar": "ذُو مِرَّةٍ فَٱسْتَوَىٰ",
+        "fr": "doué de sagacité ; c’est alors qu’il se montra sous sa forme réelle [angélique],",
+        "correct": false
+      },
+      {
+        "ref": "23:59",
+        "ar": "وَٱلَّذِينَ هُم بِرَبِّهِمْ لَا يُشْرِكُونَ",
+        "fr": "(et ceux) qui n’associent rien à leur Seigneur,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v3-B",
+    "sourate": 53,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et il ne prononce rien sous l’effet de la passion ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:3",
+        "ar": "وَمَا يَنطِقُ عَنِ ٱلْهَوَىٰٓ",
+        "fr": "et il ne prononce rien sous l’effet de la passion ;",
+        "correct": true
+      },
+      {
+        "ref": "54:38",
+        "ar": "وَلَقَدْ صَبَّحَهُم بُكْرَةً عَذَابٌ مُّسْتَقِرٌّ",
+        "fr": "En effet, au petit matin, un châtiment persistant les surprit.",
+        "correct": false
+      },
+      {
+        "ref": "37:171",
+        "ar": "وَلَقَدْ سَبَقَتْ كَلِمَتُنَا لِعِبَادِنَا ٱلْمُرْسَلِينَ",
+        "fr": "En effet, Notre Parole a déjà été donnée à Nos serviteurs, les Messagers,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v4-A",
+    "sourate": 53,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:4",
+        "ar": "إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ",
+        "fr": "ce n’est rien d’autre qu’une révélation qui lui est faite.",
+        "correct": true
+      },
+      {
+        "ref": "20:4",
+        "ar": "تَنزِيلًا مِّمَّنْ خَلَقَ ٱلْأَرْضَ وَٱلسَّمَـٰوَٰتِ ٱلْعُلَى",
+        "fr": "(et comme) une révélation émanant de Celui qui a créé la Terre et les hauts cieux.",
+        "correct": false
+      },
+      {
+        "ref": "23:59",
+        "ar": "وَٱلَّذِينَ هُم بِرَبِّهِمْ لَا يُشْرِكُونَ",
+        "fr": "(et ceux) qui n’associent rien à leur Seigneur,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v4-B",
+    "sourate": 53,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "ce n’est rien d’autre qu’une révélation qui lui est faite."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:4",
+        "ar": "إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ",
+        "fr": "ce n’est rien d’autre qu’une révélation qui lui est faite.",
+        "correct": true
+      },
+      {
+        "ref": "53:58",
+        "ar": "لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ",
+        "fr": "Rien d’autre en dehors d’Allah ne peut la dévoiler.",
+        "correct": false
+      },
+      {
+        "ref": "46:2",
+        "ar": "تَنزِيلُ ٱلْكِتَـٰبِ مِنَ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
+        "fr": "La révélation du Livre émane d’Allah, Le Puissant, Le Sage.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v5-A",
+    "sourate": 53,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "عَلَّمَهُۥ شَدِيدُ ٱلْقُوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:5",
+        "ar": "عَلَّمَهُۥ شَدِيدُ ٱلْقُوَىٰ",
+        "fr": "que lui a enseigné [L’Ange Gabriel] : à la force prodigieuse,",
+        "correct": true
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      },
+      {
+        "ref": "91:7",
+        "ar": "وَنَفْسٍ وَمَا سَوَّىٰهَا",
+        "fr": "Et par l’âme et Celui qui l’a harmonieusement façonnée ;",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v5-B",
+    "sourate": 53,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "que lui a enseigné [L’Ange Gabriel] : à la force prodigieuse,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:5",
+        "ar": "عَلَّمَهُۥ شَدِيدُ ٱلْقُوَىٰ",
+        "fr": "que lui a enseigné [L’Ange Gabriel] : à la force prodigieuse,",
+        "correct": true
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v6-A",
+    "sourate": 53,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "ذُو مِرَّةٍ فَٱسْتَوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:6",
+        "ar": "ذُو مِرَّةٍ فَٱسْتَوَىٰ",
+        "fr": "doué de sagacité ; c’est alors qu’il se montra sous sa forme réelle [angélique],",
+        "correct": true
+      },
+      {
+        "ref": "86:13",
+        "ar": "إِنَّهُۥ لَقَوْلٌ فَصْلٌ",
+        "fr": "Ceci [le Coran] est certes, une parole décisive [qui tranche entre le vrai et le faux],",
+        "correct": false
+      },
+      {
+        "ref": "84:5",
+        "ar": "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ",
+        "fr": "et qu’elle obéira à son Seigneur - et fera ce qu’elle doit faire -",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v6-B",
+    "sourate": 53,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "doué de sagacité ; c’est alors qu’il se montra sous sa forme réelle [angélique],"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:6",
+        "ar": "ذُو مِرَّةٍ فَٱسْتَوَىٰ",
+        "fr": "doué de sagacité ; c’est alors qu’il se montra sous sa forme réelle [angélique],",
+        "correct": true
+      },
+      {
+        "ref": "96:7",
+        "ar": "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ",
+        "fr": "dès qu’il estime qu’il peut se suffire à lui-même (à cause de sa richesse).",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v7-A",
+    "sourate": 53,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَهُوَ بِٱلْأُفُقِ ٱلْأَعْلَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:7",
+        "ar": "وَهُوَ بِٱلْأُفُقِ ٱلْأَعْلَىٰ",
+        "fr": "alors qu’ils se trouvait à l’horizon supérieur.",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v7-B",
+    "sourate": 53,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "alors qu’ils se trouvait à l’horizon supérieur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:7",
+        "ar": "وَهُوَ بِٱلْأُفُقِ ٱلْأَعْلَىٰ",
+        "fr": "alors qu’ils se trouvait à l’horizon supérieur.",
+        "correct": true
+      },
+      {
+        "ref": "15:76",
+        "ar": "وَإِنَّهَا لَبِسَبِيلٍ مُّقِيمٍ",
+        "fr": "Elle [cette ville] se trouvait sur un chemin connu de tous .",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v8-A",
+    "sourate": 53,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:8",
+        "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+        "fr": "Puis il se rapprocha et descendit encore plus bas,",
+        "correct": true
+      },
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": false
+      },
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v8-B",
+    "sourate": 53,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Puis il se rapprocha et descendit encore plus bas,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:8",
+        "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+        "fr": "Puis il se rapprocha et descendit encore plus bas,",
+        "correct": true
+      },
+      {
+        "ref": "78:5",
+        "ar": "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+        "fr": "Encore une fois, non! Ils sauront bientôt.",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v9-A",
+    "sourate": 53,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "فَكَانَ قَابَ قَوْسَيْنِ أَوْ أَدْنَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:9",
+        "ar": "فَكَانَ قَابَ قَوْسَيْنِ أَوْ أَدْنَىٰ",
+        "fr": "et fut à deux portées d’arc, ou plus près encore.",
+        "correct": true
+      },
+      {
+        "ref": "83:30",
+        "ar": "وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ",
+        "fr": "et, passant près d’eux, ils se faisaient des œillades,",
+        "correct": false
+      },
+      {
+        "ref": "18:100",
+        "ar": "وَعَرَضْنَا جَهَنَّمَ يَوْمَئِذٍ لِّلْكَـٰفِرِينَ عَرْضًا",
+        "fr": "Et ce jour-là Nous présenterons de près l’Enfer aux mécréants,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v9-B",
+    "sourate": 53,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "et fut à deux portées d’arc, ou plus près encore."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:9",
+        "ar": "فَكَانَ قَابَ قَوْسَيْنِ أَوْ أَدْنَىٰ",
+        "fr": "et fut à deux portées d’arc, ou plus près encore.",
+        "correct": true
+      },
+      {
+        "ref": "18:100",
+        "ar": "وَعَرَضْنَا جَهَنَّمَ يَوْمَئِذٍ لِّلْكَـٰفِرِينَ عَرْضًا",
+        "fr": "Et ce jour-là Nous présenterons de près l’Enfer aux mécréants,",
+        "correct": false
+      },
+      {
+        "ref": "82:18",
+        "ar": "ثُمَّ مَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Encore une fois, qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v10-A",
+    "sourate": 53,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:10",
+        "ar": "فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ",
+        "fr": "Il révéla à Son serviteur ce qu’Il révéla.",
+        "correct": true
+      },
+      {
+        "ref": "19:2",
+        "ar": "ذِكْرُ رَحْمَتِ رَبِّكَ عَبْدَهُۥ زَكَرِيَّآ",
+        "fr": "C’est un récit de la miséricorde de ton Seigneur envers Son serviteur Zacharie.",
+        "correct": false
+      },
+      {
+        "ref": "101:4",
+        "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+        "fr": "C’est le jour où les gens seront comme des papillons éparpillés,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v10-B",
+    "sourate": 53,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Il révéla à Son serviteur ce qu’Il révéla."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:10",
+        "ar": "فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ",
+        "fr": "Il révéla à Son serviteur ce qu’Il révéla.",
+        "correct": true
+      },
+      {
+        "ref": "96:5",
+        "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ",
+        "fr": "a enseigné à l’homme ce qu’il ne savait pas.",
+        "correct": false
+      },
+      {
+        "ref": "96:19",
+        "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+        "fr": "Non ! Ne lui obéis pas; mais prosterne-toi et rapproche-toi.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v11-A",
+    "sourate": 53,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "مَا كَذَبَ ٱلْفُؤَادُ مَا رَأَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:11",
+        "ar": "مَا كَذَبَ ٱلْفُؤَادُ مَا رَأَىٰٓ",
+        "fr": "Le cœur n’a pas menti en ce qu’il a vu.",
+        "correct": true
+      },
+      {
+        "ref": "26:194",
+        "ar": "عَلَىٰ قَلْبِكَ لِتَكُونَ مِنَ ٱلْمُنذِرِينَ",
+        "fr": "sur ton cœur, pour que tu sois du nombre des avertisseurs,",
+        "correct": false
+      },
+      {
+        "ref": "37:84",
+        "ar": "إِذْ جَآءَ رَبَّهُۥ بِقَلْبٍ سَلِيمٍ",
+        "fr": "Quand il vint à son Seigneur avec un cœur sain.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v11-B",
+    "sourate": 53,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Le cœur n’a pas menti en ce qu’il a vu."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:11",
+        "ar": "مَا كَذَبَ ٱلْفُؤَادُ مَا رَأَىٰٓ",
+        "fr": "Le cœur n’a pas menti en ce qu’il a vu.",
+        "correct": true
+      },
+      {
+        "ref": "37:84",
+        "ar": "إِذْ جَآءَ رَبَّهُۥ بِقَلْبٍ سَلِيمٍ",
+        "fr": "Quand il vint à son Seigneur avec un cœur sain.",
+        "correct": false
+      },
+      {
+        "ref": "68:13",
+        "ar": "عُتُلٍّۭ بَعْدَ ذَٰلِكَ زَنِيمٍ",
+        "fr": "au cœur dur, et en plus de cela bâtard .",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v12-A",
+    "sourate": 53,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "أَفَتُمَـٰرُونَهُۥ عَلَىٰ مَا يَرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:12",
+        "ar": "أَفَتُمَـٰرُونَهُۥ عَلَىٰ مَا يَرَىٰ",
+        "fr": "Lui contestez-vous donc ce qu’il voit ?",
+        "correct": true
+      },
+      {
+        "ref": "96:14",
+        "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+        "fr": "Ne sait-il pas que vraiment Allah voit ?",
+        "correct": false
+      },
+      {
+        "ref": "26:218",
+        "ar": "ٱلَّذِى يَرَىٰكَ حِينَ تَقُومُ",
+        "fr": "Celui qui te voit quand tu te lèves ,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v12-B",
+    "sourate": 53,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Lui contestez-vous donc ce qu’il voit ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:12",
+        "ar": "أَفَتُمَـٰرُونَهُۥ عَلَىٰ مَا يَرَىٰ",
+        "fr": "Lui contestez-vous donc ce qu’il voit ?",
+        "correct": true
+      },
+      {
+        "ref": "35:19",
+        "ar": "وَمَا يَسْتَوِى ٱلْأَعْمَىٰ وَٱلْبَصِيرُ",
+        "fr": "L’aveugle et celui qui voit ne sont pas semblables.",
+        "correct": false
+      },
+      {
+        "ref": "26:219",
+        "ar": "وَتَقَلُّبَكَ فِى ٱلسَّـٰجِدِينَ",
+        "fr": "et (voit) tes gestes parmi ceux qui se prosternent.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v13-A",
+    "sourate": 53,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَقَدْ رَءَاهُ نَزْلَةً أُخْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:13",
+        "ar": "وَلَقَدْ رَءَاهُ نَزْلَةً أُخْرَىٰ",
+        "fr": "Il l’a pourtant vu, lors d’une autre descente,",
+        "correct": true
+      },
+      {
+        "ref": "100:7",
+        "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ",
+        "fr": "et pourtant, il est certes, témoin de cela ;",
+        "correct": false
+      },
+      {
+        "ref": "90:7",
+        "ar": "أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ",
+        "fr": "Pense-t-il que nul ne l’a vu?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v13-B",
+    "sourate": 53,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Il l’a pourtant vu, lors d’une autre descente,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:13",
+        "ar": "وَلَقَدْ رَءَاهُ نَزْلَةً أُخْرَىٰ",
+        "fr": "Il l’a pourtant vu, lors d’une autre descente,",
+        "correct": true
+      },
+      {
+        "ref": "100:7",
+        "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ",
+        "fr": "et pourtant, il est certes, témoin de cela ;",
+        "correct": false
+      },
+      {
+        "ref": "81:23",
+        "ar": "وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ",
+        "fr": "Il l’a effectivement vu (Gabriel), au clair horizon,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v14-A",
+    "sourate": 53,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "عِندَ سِدْرَةِ ٱلْمُنتَهَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:14",
+        "ar": "عِندَ سِدْرَةِ ٱلْمُنتَهَىٰ",
+        "fr": "près près du jujubier de l'extrémité (de la Sidrat-ul-Muntahâ) ,",
+        "correct": true
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      },
+      {
+        "ref": "91:8",
+        "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+        "fr": "et lui a alors inspiré son immoralité, de même que sa piété !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v14-B",
+    "sourate": 53,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "près près du jujubier de l'extrémité (de la Sidrat-ul-Muntahâ) ,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:14",
+        "ar": "عِندَ سِدْرَةِ ٱلْمُنتَهَىٰ",
+        "fr": "près près du jujubier de l'extrémité (de la Sidrat-ul-Muntahâ) ,",
+        "correct": true
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v15-A",
+    "sourate": 53,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "عِندَهَا جَنَّةُ ٱلْمَأْوَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:15",
+        "ar": "عِندَهَا جَنَّةُ ٱلْمَأْوَىٰٓ",
+        "fr": "près d’elle se trouve le jardin du refuge (de Maawâ) :",
+        "correct": true
+      },
+      {
+        "ref": "91:7",
+        "ar": "وَنَفْسٍ وَمَا سَوَّىٰهَا",
+        "fr": "Et par l’âme et Celui qui l’a harmonieusement façonnée ;",
+        "correct": false
+      },
+      {
+        "ref": "80:21",
+        "ar": "ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ",
+        "fr": "puis Il lui donne la mort et le met au tombeau,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v15-B",
+    "sourate": 53,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "près d’elle se trouve le jardin du refuge (de Maawâ) :"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:15",
+        "ar": "عِندَهَا جَنَّةُ ٱلْمَأْوَىٰٓ",
+        "fr": "près d’elle se trouve le jardin du refuge (de Maawâ) :",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:4",
+        "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+        "fr": "qui a enseigné par la plume [le calame],",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v16-A",
+    "sourate": 53,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذْ يَغْشَى ٱلسِّدْرَةَ مَا يَغْشَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:16",
+        "ar": "إِذْ يَغْشَى ٱلسِّدْرَةَ مَا يَغْشَىٰ",
+        "fr": "au moment où le lotus était couvert de ce qui le couvrait.",
+        "correct": true
+      },
+      {
+        "ref": "37:111",
+        "ar": "إِنَّهُۥ مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+        "fr": "car il était de Nos serviteurs croyants.",
+        "correct": false
+      },
+      {
+        "ref": "100:11",
+        "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ",
+        "fr": "ce jour-là, certes, leur Seigneur sera Parfaitement Connaisseur d’eux ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v16-B",
+    "sourate": 53,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "au moment où le lotus était couvert de ce qui le couvrait."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:16",
+        "ar": "إِذْ يَغْشَى ٱلسِّدْرَةَ مَا يَغْشَىٰ",
+        "fr": "au moment où le lotus était couvert de ce qui le couvrait.",
+        "correct": true
+      },
+      {
+        "ref": "7:107",
+        "ar": "فَأَلْقَىٰ عَصَاهُ فَإِذَا هِىَ ثُعْبَانٌ مُّبِينٌ",
+        "fr": "Il jeta son bâton et voilà que c’était un serpent évident.",
+        "correct": false
+      },
+      {
+        "ref": "75:37",
+        "ar": "أَلَمْ يَكُ نُطْفَةً مِّن مَّنِىٍّ يُمْنَىٰ",
+        "fr": "N’était-il pas une goutte de sperme éjaculé ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v17-A",
+    "sourate": 53,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "مَا زَاغَ ٱلْبَصَرُ وَمَا طَغَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:17",
+        "ar": "مَا زَاغَ ٱلْبَصَرُ وَمَا طَغَىٰ",
+        "fr": "La vue n’a nullement dévié ni outrepassé la mesure.",
+        "correct": true
+      },
+      {
+        "ref": "20:24",
+        "ar": "ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ",
+        "fr": "Rends-toi auprès de Pharaon car il a outrepassé toute limite.",
+        "correct": false
+      },
+      {
+        "ref": "83:2",
+        "ar": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ",
+        "fr": "qui, lorsqu’ils font mesurer pour eux-mêmes exigent la pleine mesure,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v17-B",
+    "sourate": 53,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "La vue n’a nullement dévié ni outrepassé la mesure."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:17",
+        "ar": "مَا زَاغَ ٱلْبَصَرُ وَمَا طَغَىٰ",
+        "fr": "La vue n’a nullement dévié ni outrepassé la mesure.",
+        "correct": true
+      },
+      {
+        "ref": "20:24",
+        "ar": "ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ",
+        "fr": "Rends-toi auprès de Pharaon car il a outrepassé toute limite.",
+        "correct": false
+      },
+      {
+        "ref": "54:49",
+        "ar": "إِنَّا كُلَّ شَىْءٍ خَلَقْنَـٰهُ بِقَدَرٍ",
+        "fr": "Nous avons créé toute chose avec mesure,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v18-A",
+    "sourate": 53,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "لَقَدْ رَأَىٰ مِنْ ءَايَـٰتِ رَبِّهِ ٱلْكُبْرَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:18",
+        "ar": "لَقَدْ رَأَىٰ مِنْ ءَايَـٰتِ رَبِّهِ ٱلْكُبْرَىٰٓ",
+        "fr": "Il a bien vu certaines des grandes merveilles de son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      },
+      {
+        "ref": "68:50",
+        "ar": "فَٱجْتَبَـٰهُ رَبُّهُۥ فَجَعَلَهُۥ مِنَ ٱلصَّـٰلِحِينَ",
+        "fr": "Puis son Seigneur l’élut et le désigna au nombre des gens de bien.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v18-B",
+    "sourate": 53,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Il a bien vu certaines des grandes merveilles de son Seigneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:18",
+        "ar": "لَقَدْ رَأَىٰ مِنْ ءَايَـٰتِ رَبِّهِ ٱلْكُبْرَىٰٓ",
+        "fr": "Il a bien vu certaines des grandes merveilles de son Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      },
+      {
+        "ref": "26:83",
+        "ar": "رَبِّ هَبْ لِى حُكْمًا وَأَلْحِقْنِى بِٱلصَّـٰلِحِينَ",
+        "fr": "Seigneur ! Accorde-moi sagesse (et savoir) et fais-moi rejoindre les gens de bien !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v19-A",
+    "sourate": 53,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "أَفَرَءَيْتُمُ ٱللَّـٰتَ وَٱلْعُزَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:19",
+        "ar": "أَفَرَءَيْتُمُ ٱللَّـٰتَ وَٱلْعُزَّىٰ",
+        "fr": "Que vous en semble [des divinités] Lât et Al 'Uzzâ,",
+        "correct": true
+      },
+      {
+        "ref": "85:4",
+        "ar": "قُتِلَ أَصْحَـٰبُ ٱلْأُخْدُودِ",
+        "fr": "Périssent les gens ceux [qui creusèrent ] des fossés (Al Ukhdûd),",
+        "correct": false
+      },
+      {
+        "ref": "92:14",
+        "ar": "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ",
+        "fr": "Je vous ai donc avertis d’un Feu qui flambe.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v19-B",
+    "sourate": 53,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Que vous en semble [des divinités] Lât et Al 'Uzzâ,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:19",
+        "ar": "أَفَرَءَيْتُمُ ٱللَّـٰتَ وَٱلْعُزَّىٰ",
+        "fr": "Que vous en semble [des divinités] Lât et Al 'Uzzâ,",
+        "correct": true
+      },
+      {
+        "ref": "85:4",
+        "ar": "قُتِلَ أَصْحَـٰبُ ٱلْأُخْدُودِ",
+        "fr": "Périssent les gens ceux [qui creusèrent ] des fossés (Al Ukhdûd),",
+        "correct": false
+      },
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v20-A",
+    "sourate": 53,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَنَوٰةَ ٱلثَّالِثَةَ ٱلْأُخْرَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:20",
+        "ar": "وَمَنَوٰةَ ٱلثَّالِثَةَ ٱلْأُخْرَىٰٓ",
+        "fr": "ainsi que Manât, cette troisième autre ?",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v20-B",
+    "sourate": 53,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "ainsi que Manât, cette troisième autre ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:20",
+        "ar": "وَمَنَوٰةَ ٱلثَّالِثَةَ ٱلْأُخْرَىٰٓ",
+        "fr": "ainsi que Manât, cette troisième autre ?",
+        "correct": true
+      },
+      {
+        "ref": "18:92",
+        "ar": "ثُمَّ أَتْبَعَ سَبَبًا",
+        "fr": "Puis, il suivit (une autre) voie.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v21-A",
+    "sourate": 53,
+    "verset": 21,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَكُمُ ٱلذَّكَرُ وَلَهُ ٱلْأُنثَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:21",
+        "ar": "أَلَكُمُ ٱلذَّكَرُ وَلَهُ ٱلْأُنثَىٰ",
+        "fr": "Sera-ce à vous le garçon et à Lui la fille ?",
+        "correct": true
+      },
+      {
+        "ref": "37:101",
+        "ar": "فَبَشَّرْنَـٰهُ بِغُلَـٰمٍ حَلِيمٍ",
+        "fr": "Nous lui fîmes donc la bonne annonce d’un garçon (Ismaïl) longanime.",
+        "correct": false
+      },
+      {
+        "ref": "96:5",
+        "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ",
+        "fr": "a enseigné à l’homme ce qu’il ne savait pas.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v21-B",
+    "sourate": 53,
+    "verset": 21,
+    "format": "B",
+    "enonce": {
+      "fr": "Sera-ce à vous le garçon et à Lui la fille ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:21",
+        "ar": "أَلَكُمُ ٱلذَّكَرُ وَلَهُ ٱلْأُنثَىٰ",
+        "fr": "Sera-ce à vous le garçon et à Lui la fille ?",
+        "correct": true
+      },
+      {
+        "ref": "37:101",
+        "ar": "فَبَشَّرْنَـٰهُ بِغُلَـٰمٍ حَلِيمٍ",
+        "fr": "Nous lui fîmes donc la bonne annonce d’un garçon (Ismaïl) longanime.",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v22-A",
+    "sourate": 53,
+    "verset": 22,
+    "format": "A",
+    "enonce": {
+      "ar": "تِلْكَ إِذًا قِسْمَةٌ ضِيزَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:22",
+        "ar": "تِلْكَ إِذًا قِسْمَةٌ ضِيزَىٰٓ",
+        "fr": "Que voilà donc un partage injuste !",
+        "correct": true
+      },
+      {
+        "ref": "37:104",
+        "ar": "وَنَـٰدَيْنَـٰهُ أَن يَـٰٓإِبْرَٰهِيمُ",
+        "fr": "voilà que Nous l’appelâmes \"Abraham !",
+        "correct": false
+      },
+      {
+        "ref": "80:42",
+        "ar": "أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ",
+        "fr": "Voilà les infidèles, les libertins.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v22-B",
+    "sourate": 53,
+    "verset": 22,
+    "format": "B",
+    "enonce": {
+      "fr": "Que voilà donc un partage injuste !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:22",
+        "ar": "تِلْكَ إِذًا قِسْمَةٌ ضِيزَىٰٓ",
+        "fr": "Que voilà donc un partage injuste !",
+        "correct": true
+      },
+      {
+        "ref": "80:42",
+        "ar": "أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ",
+        "fr": "Voilà les infidèles, les libertins.",
+        "correct": false
+      },
+      {
+        "ref": "37:70",
+        "ar": "فَهُمْ عَلَىٰٓ ءَاثَـٰرِهِمْ يُهْرَعُونَ",
+        "fr": "et les voilà courant sur leurs traces.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v23-A",
+    "sourate": 53,
+    "verset": 23,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنْ هِىَ إِلَّآ أَسْمَآءٌ سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ وَمَا تَهْوَى ٱلْأَنفُسُ ۖ وَلَقَدْ جَآءَهُم مِّن رَّبِّهِمُ ٱلْهُدَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:23",
+        "ar": "إِنْ هِىَ إِلَّآ أَسْمَآءٌ سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ وَمَا تَهْوَى ٱلْأَنفُسُ ۖ وَلَقَدْ جَآءَهُم مِّن رَّبِّهِمُ ٱلْهُدَىٰٓ",
+        "fr": "Ce ne sont que des noms que vous avez inventés, vous et vos ancêtres. Allah n’a fait descendre aucune preuve à leur sujet. Ils ne suivent que la conjecture et les passions de [leurs] âmes, alors que la guidée leur est venue de leur Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "12:40",
+        "ar": "مَا تَعْبُدُونَ مِن دُونِهِۦٓ إِلَّآ أَسْمَآءً سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ إِنِ ٱلْحُكْمُ إِلَّا لِلَّهِ ۚ أَمَرَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ",
+        "fr": "Vous n’adorez, en dehors de Lui, que des noms que vous avez inventés, vous et vos ancêtres, et à l’appui desquels Allah n’a fait descendre aucune preuve. Le pouvoir n’appartient qu’Allah. Il vous a commandé de n’adorer que Lui. Telle est la religion droite; mais la plupart des gens ne savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "7:71",
+        "ar": "قَالَ قَدْ وَقَعَ عَلَيْكُم مِّن رَّبِّكُمْ رِجْسٌ وَغَضَبٌ ۖ أَتُجَـٰدِلُونَنِى فِىٓ أَسْمَآءٍ سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّا نَزَّلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ فَٱنتَظِرُوٓا۟ إِنِّى مَعَكُم مِّنَ ٱلْمُنتَظِرِينَ",
+        "fr": "Il dit : \"Vous voilà, frappés de la part de votre Seigneur d’un supplice et d’une colère. Allez-vous vous disputer avec moi au sujet de noms que vous et vos ancêtres avez donnés, sans qu’Allah n’y fasse descendre la moindre preuve ? Attendez donc ! Moi aussi j’attends avec vous.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v23-B",
+    "sourate": 53,
+    "verset": 23,
+    "format": "B",
+    "enonce": {
+      "fr": "Ce ne sont que des noms que vous avez inventés, vous et vos ancêtres. Allah n’a fait descendre aucune preuve à leur sujet. Ils ne suivent que la conjecture et les passions de [leurs] âmes, alors que la guidée leur est venue de leur Seigneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:23",
+        "ar": "إِنْ هِىَ إِلَّآ أَسْمَآءٌ سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ وَمَا تَهْوَى ٱلْأَنفُسُ ۖ وَلَقَدْ جَآءَهُم مِّن رَّبِّهِمُ ٱلْهُدَىٰٓ",
+        "fr": "Ce ne sont que des noms que vous avez inventés, vous et vos ancêtres. Allah n’a fait descendre aucune preuve à leur sujet. Ils ne suivent que la conjecture et les passions de [leurs] âmes, alors que la guidée leur est venue de leur Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "12:40",
+        "ar": "مَا تَعْبُدُونَ مِن دُونِهِۦٓ إِلَّآ أَسْمَآءً سَمَّيْتُمُوهَآ أَنتُمْ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلْطَـٰنٍ ۚ إِنِ ٱلْحُكْمُ إِلَّا لِلَّهِ ۚ أَمَرَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ",
+        "fr": "Vous n’adorez, en dehors de Lui, que des noms que vous avez inventés, vous et vos ancêtres, et à l’appui desquels Allah n’a fait descendre aucune preuve. Le pouvoir n’appartient qu’Allah. Il vous a commandé de n’adorer que Lui. Telle est la religion droite; mais la plupart des gens ne savent pas.",
+        "correct": false
+      },
+      {
+        "ref": "6:81",
+        "ar": "وَكَيْفَ أَخَافُ مَآ أَشْرَكْتُمْ وَلَا تَخَافُونَ أَنَّكُمْ أَشْرَكْتُم بِٱللَّهِ مَا لَمْ يُنَزِّلْ بِهِۦ عَلَيْكُمْ سُلْطَـٰنًا ۚ فَأَىُّ ٱلْفَرِيقَيْنِ أَحَقُّ بِٱلْأَمْنِ ۖ إِن كُنتُمْ تَعْلَمُونَ",
+        "fr": "Et comment aurais-je peur des associés que vous Lui donnez, alors que vous n’avez pas peur d’associer à Allah des choses pour lesquelles Il ne vous a fait descendre aucune preuve? Lequel donc des deux partis a le plus droit à la sécurité ? (Dites-le) si vous [le] savez !\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v24-A",
+    "sourate": 53,
+    "verset": 24,
+    "format": "A",
+    "enonce": {
+      "ar": "أَمْ لِلْإِنسَـٰنِ مَا تَمَنَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:24",
+        "ar": "أَمْ لِلْإِنسَـٰنِ مَا تَمَنَّىٰ",
+        "fr": "Ou bien l’homme aura-t-il tout ce qu’il désire ?",
+        "correct": true
+      },
+      {
+        "ref": "80:23",
+        "ar": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+        "fr": "Eh bien non! [L’homme] n’accomplit pas ce qu’Il lui commande.",
+        "correct": false
+      },
+      {
+        "ref": "55:62",
+        "ar": "وَمِن دُونِهِمَا جَنَّتَانِ",
+        "fr": "En deçà de ces deux jardins il y aura deux autres jardins.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v24-B",
+    "sourate": 53,
+    "verset": 24,
+    "format": "B",
+    "enonce": {
+      "fr": "Ou bien l’homme aura-t-il tout ce qu’il désire ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:24",
+        "ar": "أَمْ لِلْإِنسَـٰنِ مَا تَمَنَّىٰ",
+        "fr": "Ou bien l’homme aura-t-il tout ce qu’il désire ?",
+        "correct": true
+      },
+      {
+        "ref": "80:23",
+        "ar": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+        "fr": "Eh bien non! [L’homme] n’accomplit pas ce qu’Il lui commande.",
+        "correct": false
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v25-A",
+    "sourate": 53,
+    "verset": 25,
+    "format": "A",
+    "enonce": {
+      "ar": "فَلِلَّهِ ٱلْـَٔاخِرَةُ وَٱلْأُولَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:25",
+        "ar": "فَلِلَّهِ ٱلْـَٔاخِرَةُ وَٱلْأُولَىٰ",
+        "fr": "A Allah appartiennent la vie future et la vie d’ici-bas.",
+        "correct": true
+      },
+      {
+        "ref": "53:8",
+        "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+        "fr": "Puis il se rapprocha et descendit encore plus bas,",
+        "correct": false
+      },
+      {
+        "ref": "78:11",
+        "ar": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا",
+        "fr": "et assigné le jour pour les affaires de la vie,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v25-B",
+    "sourate": 53,
+    "verset": 25,
+    "format": "B",
+    "enonce": {
+      "fr": "A Allah appartiennent la vie future et la vie d’ici-bas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:25",
+        "ar": "فَلِلَّهِ ٱلْـَٔاخِرَةُ وَٱلْأُولَىٰ",
+        "fr": "A Allah appartiennent la vie future et la vie d’ici-bas.",
+        "correct": true
+      },
+      {
+        "ref": "53:8",
+        "ar": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+        "fr": "Puis il se rapprocha et descendit encore plus bas,",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v26-A",
+    "sourate": 53,
+    "verset": 26,
+    "format": "A",
+    "enonce": {
+      "ar": "۞ وَكَم مِّن مَّلَكٍ فِى ٱلسَّمَـٰوَٰتِ لَا تُغْنِى شَفَـٰعَتُهُمْ شَيْـًٔا إِلَّا مِنۢ بَعْدِ أَن يَأْذَنَ ٱللَّهُ لِمَن يَشَآءُ وَيَرْضَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:26",
+        "ar": "۞ وَكَم مِّن مَّلَكٍ فِى ٱلسَّمَـٰوَٰتِ لَا تُغْنِى شَفَـٰعَتُهُمْ شَيْـًٔا إِلَّا مِنۢ بَعْدِ أَن يَأْذَنَ ٱللَّهُ لِمَن يَشَآءُ وَيَرْضَىٰٓ",
+        "fr": "Et que d’Anges dans les cieux dont l’intercession ne sert à rien, sinon qu’après qu’Allah l’aura permis, en faveur de qui Il veut et qu’Il agrée.",
+        "correct": true
+      },
+      {
+        "ref": "10:36",
+        "ar": "وَمَا يَتَّبِعُ أَكْثَرُهُمْ إِلَّا ظَنًّا ۚ إِنَّ ٱلظَّنَّ لَا يُغْنِى مِنَ ٱلْحَقِّ شَيْـًٔا ۚ إِنَّ ٱللَّهَ عَلِيمٌۢ بِمَا يَفْعَلُونَ",
+        "fr": "Et la plupart d’entre eux ne suivent que conjecture. Mais, la conjecture ne sert à rien contre la vérité ! Allah sait parfaitement ce qu’ils font.",
+        "correct": false
+      },
+      {
+        "ref": "36:23",
+        "ar": "ءَأَتَّخِذُ مِن دُونِهِۦٓ ءَالِهَةً إِن يُرِدْنِ ٱلرَّحْمَـٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّى شَفَـٰعَتُهُمْ شَيْـًٔا وَلَا يُنقِذُونِ",
+        "fr": "Prendrais-je en dehors de Lui des divinités ? Si le Tout Miséricordieux me veut du mal, leur intercession ne me servira à rien et ils ne me sauveront pas.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v26-B",
+    "sourate": 53,
+    "verset": 26,
+    "format": "B",
+    "enonce": {
+      "fr": "Et que d’Anges dans les cieux dont l’intercession ne sert à rien, sinon qu’après qu’Allah l’aura permis, en faveur de qui Il veut et qu’Il agrée."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:26",
+        "ar": "۞ وَكَم مِّن مَّلَكٍ فِى ٱلسَّمَـٰوَٰتِ لَا تُغْنِى شَفَـٰعَتُهُمْ شَيْـًٔا إِلَّا مِنۢ بَعْدِ أَن يَأْذَنَ ٱللَّهُ لِمَن يَشَآءُ وَيَرْضَىٰٓ",
+        "fr": "Et que d’Anges dans les cieux dont l’intercession ne sert à rien, sinon qu’après qu’Allah l’aura permis, en faveur de qui Il veut et qu’Il agrée.",
+        "correct": true
+      },
+      {
+        "ref": "36:23",
+        "ar": "ءَأَتَّخِذُ مِن دُونِهِۦٓ ءَالِهَةً إِن يُرِدْنِ ٱلرَّحْمَـٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّى شَفَـٰعَتُهُمْ شَيْـًٔا وَلَا يُنقِذُونِ",
+        "fr": "Prendrais-je en dehors de Lui des divinités ? Si le Tout Miséricordieux me veut du mal, leur intercession ne me servira à rien et ils ne me sauveront pas.",
+        "correct": false
+      },
+      {
+        "ref": "4:85",
+        "ar": "مَّن يَشْفَعْ شَفَـٰعَةً حَسَنَةً يَكُن لَّهُۥ نَصِيبٌ مِّنْهَا ۖ وَمَن يَشْفَعْ شَفَـٰعَةً سَيِّئَةً يَكُن لَّهُۥ كِفْلٌ مِّنْهَا ۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ مُّقِيتًا",
+        "fr": "Quiconque intercède d’une bonne intercession, en aura une part; et quiconque intercède d’une mauvaise intercession portera une part de responsabilité. Et Allah veille sur toute chose.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v27-A",
+    "sourate": 53,
+    "verset": 27,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ لَيُسَمُّونَ ٱلْمَلَـٰٓئِكَةَ تَسْمِيَةَ ٱلْأُنثَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:27",
+        "ar": "إِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ لَيُسَمُّونَ ٱلْمَلَـٰٓئِكَةَ تَسْمِيَةَ ٱلْأُنثَىٰ",
+        "fr": "Ceux qui ne croient pas en l’au-delà donnent aux Anges des noms de femmes,",
+        "correct": true
+      },
+      {
+        "ref": "41:7",
+        "ar": "ٱلَّذِينَ لَا يُؤْتُونَ ٱلزَّكَوٰةَ وَهُم بِٱلْـَٔاخِرَةِ هُمْ كَـٰفِرُونَ",
+        "fr": "qui n’acquittent pas l'aumône (Az-Zakât) et ne croient pas en l’au-delà !",
+        "correct": false
+      },
+      {
+        "ref": "23:74",
+        "ar": "وَإِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ عَنِ ٱلصِّرَٰطِ لَنَـٰكِبُونَ",
+        "fr": "Or, ceux qui ne croient pas à l’au-delà sont bien écartés de ce chemin.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v27-B",
+    "sourate": 53,
+    "verset": 27,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui ne croient pas en l’au-delà donnent aux Anges des noms de femmes,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:27",
+        "ar": "إِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ لَيُسَمُّونَ ٱلْمَلَـٰٓئِكَةَ تَسْمِيَةَ ٱلْأُنثَىٰ",
+        "fr": "Ceux qui ne croient pas en l’au-delà donnent aux Anges des noms de femmes,",
+        "correct": true
+      },
+      {
+        "ref": "31:4",
+        "ar": "ٱلَّذِينَ يُقِيمُونَ ٱلصَّلَوٰةَ وَيُؤْتُونَ ٱلزَّكَوٰةَ وَهُم بِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ",
+        "fr": "qui accomplissent la Ṣalāt, acquittent l'aumône (Az-Zakât) et qui croient avec certitude en l’au-delà.",
+        "correct": false
+      },
+      {
+        "ref": "17:10",
+        "ar": "وَأَنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ أَعْتَدْنَا لَهُمْ عَذَابًا أَلِيمًا",
+        "fr": "et à ceux qui ne croient pas en l’au-delà, que Nous leur avons préparé un châtiment douloureux.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v28-A",
+    "sourate": 53,
+    "verset": 28,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا لَهُم بِهِۦ مِنْ عِلْمٍ ۖ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ ۖ وَإِنَّ ٱلظَّنَّ لَا يُغْنِى مِنَ ٱلْحَقِّ شَيْـًٔا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:28",
+        "ar": "وَمَا لَهُم بِهِۦ مِنْ عِلْمٍ ۖ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ ۖ وَإِنَّ ٱلظَّنَّ لَا يُغْنِى مِنَ ٱلْحَقِّ شَيْـًٔا",
+        "fr": "alors qu’ils n’en n’ont aucune science : ils ne suivent que la conjecture, alors que la conjecture ne sert à rien contre la vérité.",
+        "correct": true
+      },
+      {
+        "ref": "39:18",
+        "ar": "ٱلَّذِينَ يَسْتَمِعُونَ ٱلْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُۥٓ ۚ أُو۟لَـٰٓئِكَ ٱلَّذِينَ هَدَىٰهُمُ ٱللَّهُ ۖ وَأُو۟لَـٰٓئِكَ هُمْ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ",
+        "fr": "qui prêtent l’oreille à la Parole, puis suivent ce qu’elle contient de meilleur. Ce sont ceux-là qu’Allah a guidés et ce sont eux les doués d’intelligence !",
+        "correct": false
+      },
+      {
+        "ref": "4:73",
+        "ar": "وَلَئِنْ أَصَـٰبَكُمْ فَضْلٌ مِّنَ ٱللَّهِ لَيَقُولَنَّ كَأَن لَّمْ تَكُنۢ بَيْنَكُمْ وَبَيْنَهُۥ مَوَدَّةٌ يَـٰلَيْتَنِى كُنتُ مَعَهُمْ فَأَفُوزَ فَوْزًا عَظِيمًا",
+        "fr": "et si une grâce qui vous atteint de la part d’Allah, il se mettra, certes, à dire, comme s’il n’y avait aucune affection entre vous et lui : \"Quel dommage ! Si j’avais été avec eux, j’aurais alors acquis un immense gain .\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v28-B",
+    "sourate": 53,
+    "verset": 28,
+    "format": "B",
+    "enonce": {
+      "fr": "alors qu’ils n’en n’ont aucune science : ils ne suivent que la conjecture, alors que la conjecture ne sert à rien contre la vérité."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:28",
+        "ar": "وَمَا لَهُم بِهِۦ مِنْ عِلْمٍ ۖ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ ۖ وَإِنَّ ٱلظَّنَّ لَا يُغْنِى مِنَ ٱلْحَقِّ شَيْـًٔا",
+        "fr": "alors qu’ils n’en n’ont aucune science : ils ne suivent que la conjecture, alors que la conjecture ne sert à rien contre la vérité.",
+        "correct": true
+      },
+      {
+        "ref": "10:36",
+        "ar": "وَمَا يَتَّبِعُ أَكْثَرُهُمْ إِلَّا ظَنًّا ۚ إِنَّ ٱلظَّنَّ لَا يُغْنِى مِنَ ٱلْحَقِّ شَيْـًٔا ۚ إِنَّ ٱللَّهَ عَلِيمٌۢ بِمَا يَفْعَلُونَ",
+        "fr": "Et la plupart d’entre eux ne suivent que conjecture. Mais, la conjecture ne sert à rien contre la vérité ! Allah sait parfaitement ce qu’ils font.",
+        "correct": false
+      },
+      {
+        "ref": "53:26",
+        "ar": "۞ وَكَم مِّن مَّلَكٍ فِى ٱلسَّمَـٰوَٰتِ لَا تُغْنِى شَفَـٰعَتُهُمْ شَيْـًٔا إِلَّا مِنۢ بَعْدِ أَن يَأْذَنَ ٱللَّهُ لِمَن يَشَآءُ وَيَرْضَىٰٓ",
+        "fr": "Et que d’Anges dans les cieux dont l’intercession ne sert à rien, sinon qu’après qu’Allah l’aura permis, en faveur de qui Il veut et qu’Il agrée.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v29-A",
+    "sourate": 53,
+    "verset": 29,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَعْرِضْ عَن مَّن تَوَلَّىٰ عَن ذِكْرِنَا وَلَمْ يُرِدْ إِلَّا ٱلْحَيَوٰةَ ٱلدُّنْيَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:29",
+        "ar": "فَأَعْرِضْ عَن مَّن تَوَلَّىٰ عَن ذِكْرِنَا وَلَمْ يُرِدْ إِلَّا ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Ecarte-toi donc, de celui qui tourne le dos à Notre rappel et qui ne désire que la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "23:37",
+        "ar": "إِنْ هِىَ إِلَّا حَيَاتُنَا ٱلدُّنْيَا نَمُوتُ وَنَحْيَا وَمَا نَحْنُ بِمَبْعُوثِينَ",
+        "fr": "Ce n’est là que notre vie présente: nous mourons et nous vivons ; et nous ne serons jamais ressuscités.",
+        "correct": false
+      },
+      {
+        "ref": "20:48",
+        "ar": "إِنَّا قَدْ أُوحِىَ إِلَيْنَآ أَنَّ ٱلْعَذَابَ عَلَىٰ مَن كَذَّبَ وَتَوَلَّىٰ",
+        "fr": "Il nous a été révélé que le châtiment est pour celui qui refuse d’avoir foi et qui tourne le dos.\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v29-B",
+    "sourate": 53,
+    "verset": 29,
+    "format": "B",
+    "enonce": {
+      "fr": "Ecarte-toi donc, de celui qui tourne le dos à Notre rappel et qui ne désire que la vie présente."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:29",
+        "ar": "فَأَعْرِضْ عَن مَّن تَوَلَّىٰ عَن ذِكْرِنَا وَلَمْ يُرِدْ إِلَّا ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Ecarte-toi donc, de celui qui tourne le dos à Notre rappel et qui ne désire que la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "23:37",
+        "ar": "إِنْ هِىَ إِلَّا حَيَاتُنَا ٱلدُّنْيَا نَمُوتُ وَنَحْيَا وَمَا نَحْنُ بِمَبْعُوثِينَ",
+        "fr": "Ce n’est là que notre vie présente: nous mourons et nous vivons ; et nous ne serons jamais ressuscités.",
+        "correct": false
+      },
+      {
+        "ref": "4:80",
+        "ar": "مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ ۖ وَمَن تَوَلَّىٰ فَمَآ أَرْسَلْنَـٰكَ عَلَيْهِمْ حَفِيظًا",
+        "fr": "Quiconque obéit au Messager obéit certainement à Allah. Et quiconque tourne le dos... Nous ne t’avons pas envoyé à eux comme gardien.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v30-A",
+    "sourate": 53,
+    "verset": 30,
+    "format": "A",
+    "enonce": {
+      "ar": "ذَٰلِكَ مَبْلَغُهُم مِّنَ ٱلْعِلْمِ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِمَنِ ٱهْتَدَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:30",
+        "ar": "ذَٰلِكَ مَبْلَغُهُم مِّنَ ٱلْعِلْمِ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِمَنِ ٱهْتَدَىٰ",
+        "fr": "Voilà toute la portée de leur savoir. Certes ton Seigneur connaît parfaitement celui qui s’égare de Son chemin et Il connaît parfaitement qui est bien guidé.",
+        "correct": true
+      },
+      {
+        "ref": "47:30",
+        "ar": "وَلَوْ نَشَآءُ لَأَرَيْنَـٰكَهُمْ فَلَعَرَفْتَهُم بِسِيمَـٰهُمْ ۚ وَلَتَعْرِفَنَّهُمْ فِى لَحْنِ ٱلْقَوْلِ ۚ وَٱللَّهُ يَعْلَمُ أَعْمَـٰلَكُمْ",
+        "fr": "Or, si Nous voulions Nous te les montrerions. Tu les reconnaîtrais certes à leurs traits ; et tu les reconnaîtrais très certainement au ton de leur parler. Et Allah connaît bien vos actions.",
+        "correct": false
+      },
+      {
+        "ref": "2:149",
+        "ar": "وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۖ وَإِنَّهُۥ لَلْحَقُّ مِن رَّبِّكَ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ",
+        "fr": "Et d’où que tu sortes, tourne ton visage vers la Mosquée Sacrée. Oui voilà bien la vérité venant de ton Seigneur. Et Allah n’est pas inattentif à ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v30-B",
+    "sourate": 53,
+    "verset": 30,
+    "format": "B",
+    "enonce": {
+      "fr": "Voilà toute la portée de leur savoir. Certes ton Seigneur connaît parfaitement celui qui s’égare de Son chemin et Il connaît parfaitement qui est bien guidé."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:30",
+        "ar": "ذَٰلِكَ مَبْلَغُهُم مِّنَ ٱلْعِلْمِ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِمَنِ ٱهْتَدَىٰ",
+        "fr": "Voilà toute la portée de leur savoir. Certes ton Seigneur connaît parfaitement celui qui s’égare de Son chemin et Il connaît parfaitement qui est bien guidé.",
+        "correct": true
+      },
+      {
+        "ref": "47:30",
+        "ar": "وَلَوْ نَشَآءُ لَأَرَيْنَـٰكَهُمْ فَلَعَرَفْتَهُم بِسِيمَـٰهُمْ ۚ وَلَتَعْرِفَنَّهُمْ فِى لَحْنِ ٱلْقَوْلِ ۚ وَٱللَّهُ يَعْلَمُ أَعْمَـٰلَكُمْ",
+        "fr": "Or, si Nous voulions Nous te les montrerions. Tu les reconnaîtrais certes à leurs traits ; et tu les reconnaîtrais très certainement au ton de leur parler. Et Allah connaît bien vos actions.",
+        "correct": false
+      },
+      {
+        "ref": "6:161",
+        "ar": "قُلْ إِنَّنِى هَدَىٰنِى رَبِّىٓ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ دِينًا قِيَمًا مِّلَّةَ إِبْرَٰهِيمَ حَنِيفًا ۚ وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ",
+        "fr": "Dis : “Moi, mon Seigneur m’a guidé vers un droit chemin, une religion droite : la religion d’Abraham, le soumis exclusivement à Allah et qui n’était point parmi les polythéistes. ”",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v31-A",
+    "sourate": 53,
+    "verset": 31,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ لِيَجْزِىَ ٱلَّذِينَ أَسَـٰٓـُٔوا۟ بِمَا عَمِلُوا۟ وَيَجْزِىَ ٱلَّذِينَ أَحْسَنُوا۟ بِٱلْحُسْنَى"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:31",
+        "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ لِيَجْزِىَ ٱلَّذِينَ أَسَـٰٓـُٔوا۟ بِمَا عَمِلُوا۟ وَيَجْزِىَ ٱلَّذِينَ أَحْسَنُوا۟ بِٱلْحُسْنَى",
+        "fr": "A Allah appartient ce qui est dans les cieux et sur la terre afin qu’Il rétribue ceux qui font le mal selon ce qu’ils œuvrent, et récompense ceux qui font le bien par la meilleure [récompense],",
+        "correct": true
+      },
+      {
+        "ref": "24:38",
+        "ar": "لِيَجْزِيَهُمُ ٱللَّهُ أَحْسَنَ مَا عَمِلُوا۟ وَيَزِيدَهُم مِّن فَضْلِهِۦ ۗ وَٱللَّهُ يَرْزُقُ مَن يَشَآءُ بِغَيْرِ حِسَابٍ",
+        "fr": "Afin qu’Allah les récompense de la meilleure façon pour ce qu’ils ont fait [de bien]. Et Il leur ajoutera de Sa grâce. Et Allah attribue à qui Il veut sans compter.",
+        "correct": false
+      },
+      {
+        "ref": "45:22",
+        "ar": "وَخَلَقَ ٱللَّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ وَلِتُجْزَىٰ كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ",
+        "fr": "Et Allah a créé les cieux et la terre en toute vérité et afin que chaque âme soit rétribuée selon ce qu’elle a acquis. Ils ne seront cependant pas lésés.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v31-B",
+    "sourate": 53,
+    "verset": 31,
+    "format": "B",
+    "enonce": {
+      "fr": "A Allah appartient ce qui est dans les cieux et sur la terre afin qu’Il rétribue ceux qui font le mal selon ce qu’ils œuvrent, et récompense ceux qui font le bien par la meilleure [récompense],"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:31",
+        "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ لِيَجْزِىَ ٱلَّذِينَ أَسَـٰٓـُٔوا۟ بِمَا عَمِلُوا۟ وَيَجْزِىَ ٱلَّذِينَ أَحْسَنُوا۟ بِٱلْحُسْنَى",
+        "fr": "A Allah appartient ce qui est dans les cieux et sur la terre afin qu’Il rétribue ceux qui font le mal selon ce qu’ils œuvrent, et récompense ceux qui font le bien par la meilleure [récompense],",
+        "correct": true
+      },
+      {
+        "ref": "24:38",
+        "ar": "لِيَجْزِيَهُمُ ٱللَّهُ أَحْسَنَ مَا عَمِلُوا۟ وَيَزِيدَهُم مِّن فَضْلِهِۦ ۗ وَٱللَّهُ يَرْزُقُ مَن يَشَآءُ بِغَيْرِ حِسَابٍ",
+        "fr": "Afin qu’Allah les récompense de la meilleure façon pour ce qu’ils ont fait [de bien]. Et Il leur ajoutera de Sa grâce. Et Allah attribue à qui Il veut sans compter.",
+        "correct": false
+      },
+      {
+        "ref": "39:74",
+        "ar": "وَقَالُوا۟ ٱلْحَمْدُ لِلَّهِ ٱلَّذِى صَدَقَنَا وَعْدَهُۥ وَأَوْرَثَنَا ٱلْأَرْضَ نَتَبَوَّأُ مِنَ ٱلْجَنَّةِ حَيْثُ نَشَآءُ ۖ فَنِعْمَ أَجْرُ ٱلْعَـٰمِلِينَ",
+        "fr": "Et ils diront : “Louange à Allah qui nous a tenu Sa promesse et nous a fait hérité la terre ! Nous allons nous installer dans le Paradis là où nous voulons.” Que la récompense de ceux qui font le bien est excellente !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v33-A",
+    "sourate": 53,
+    "verset": 33,
+    "format": "A",
+    "enonce": {
+      "ar": "أَفَرَءَيْتَ ٱلَّذِى تَوَلَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:33",
+        "ar": "أَفَرَءَيْتَ ٱلَّذِى تَوَلَّىٰ",
+        "fr": "Vois-tu celui qui s’est détourné,",
+        "correct": true
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      },
+      {
+        "ref": "92:12",
+        "ar": "إِنَّ عَلَيْنَا لَلْهُدَىٰ",
+        "fr": "C’est à Nous, certes, de guider ;",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v33-B",
+    "sourate": 53,
+    "verset": 33,
+    "format": "B",
+    "enonce": {
+      "fr": "Vois-tu celui qui s’est détourné,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:33",
+        "ar": "أَفَرَءَيْتَ ٱلَّذِى تَوَلَّىٰ",
+        "fr": "Vois-tu celui qui s’est détourné,",
+        "correct": true
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v34-A",
+    "sourate": 53,
+    "verset": 34,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَعْطَىٰ قَلِيلًا وَأَكْدَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:34",
+        "ar": "وَأَعْطَىٰ قَلِيلًا وَأَكْدَىٰٓ",
+        "fr": "donné peu et a [finalement] cessé de donner ?",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v34-B",
+    "sourate": 53,
+    "verset": 34,
+    "format": "B",
+    "enonce": {
+      "fr": "donné peu et a [finalement] cessé de donner ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:34",
+        "ar": "وَأَعْطَىٰ قَلِيلًا وَأَكْدَىٰٓ",
+        "fr": "donné peu et a [finalement] cessé de donner ?",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v35-A",
+    "sourate": 53,
+    "verset": 35,
+    "format": "A",
+    "enonce": {
+      "ar": "أَعِندَهُۥ عِلْمُ ٱلْغَيْبِ فَهُوَ يَرَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:35",
+        "ar": "أَعِندَهُۥ عِلْمُ ٱلْغَيْبِ فَهُوَ يَرَىٰٓ",
+        "fr": "Détient-il la science de l’Inconnaissable en sorte qu’il voit ?",
+        "correct": true
+      },
+      {
+        "ref": "52:41",
+        "ar": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+        "fr": "Ou bien détiennent-ils l’Inconnaissable pour le mentionner par écrit ?",
+        "correct": false
+      },
+      {
+        "ref": "80:4",
+        "ar": "أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ",
+        "fr": "Ou à se rappeler en sorte que le rappel lui profite.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v35-B",
+    "sourate": 53,
+    "verset": 35,
+    "format": "B",
+    "enonce": {
+      "fr": "Détient-il la science de l’Inconnaissable en sorte qu’il voit ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:35",
+        "ar": "أَعِندَهُۥ عِلْمُ ٱلْغَيْبِ فَهُوَ يَرَىٰٓ",
+        "fr": "Détient-il la science de l’Inconnaissable en sorte qu’il voit ?",
+        "correct": true
+      },
+      {
+        "ref": "68:47",
+        "ar": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+        "fr": "Ou savent-ils l’Inconnaissable et c’est de là qu’ils écrivent [leurs mensonges] ?",
+        "correct": false
+      },
+      {
+        "ref": "35:19",
+        "ar": "وَمَا يَسْتَوِى ٱلْأَعْمَىٰ وَٱلْبَصِيرُ",
+        "fr": "L’aveugle et celui qui voit ne sont pas semblables.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v36-A",
+    "sourate": 53,
+    "verset": 36,
+    "format": "A",
+    "enonce": {
+      "ar": "أَمْ لَمْ يُنَبَّأْ بِمَا فِى صُحُفِ مُوسَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:36",
+        "ar": "أَمْ لَمْ يُنَبَّأْ بِمَا فِى صُحُفِ مُوسَىٰ",
+        "fr": "Ne lui a-t-on pas annoncé ce qu’il y avait dans les feuilles de Moïse.",
+        "correct": true
+      },
+      {
+        "ref": "74:52",
+        "ar": "بَلْ يُرِيدُ كُلُّ ٱمْرِئٍ مِّنْهُمْ أَن يُؤْتَىٰ صُحُفًا مُّنَشَّرَةً",
+        "fr": "Chacun d’eux voudrait plutôt qu’on lui apporte des feuilles tout étalées.",
+        "correct": false
+      },
+      {
+        "ref": "54:14",
+        "ar": "تَجْرِى بِأَعْيُنِنَا جَزَآءً لِّمَن كَانَ كُفِرَ",
+        "fr": "voguant sous Nos yeux : récompense pour celui qu’on avait renié [Noé].",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v36-B",
+    "sourate": 53,
+    "verset": 36,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne lui a-t-on pas annoncé ce qu’il y avait dans les feuilles de Moïse."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:36",
+        "ar": "أَمْ لَمْ يُنَبَّأْ بِمَا فِى صُحُفِ مُوسَىٰ",
+        "fr": "Ne lui a-t-on pas annoncé ce qu’il y avait dans les feuilles de Moïse.",
+        "correct": true
+      },
+      {
+        "ref": "74:52",
+        "ar": "بَلْ يُرِيدُ كُلُّ ٱمْرِئٍ مِّنْهُمْ أَن يُؤْتَىٰ صُحُفًا مُّنَشَّرَةً",
+        "fr": "Chacun d’eux voudrait plutôt qu’on lui apporte des feuilles tout étalées.",
+        "correct": false
+      },
+      {
+        "ref": "98:2",
+        "ar": "رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً",
+        "fr": "un Messager, de la part d’Allah, qui leur récite des feuilles purifiées,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v37-A",
+    "sourate": 53,
+    "verset": 37,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِبْرَٰهِيمَ ٱلَّذِى وَفَّىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:37",
+        "ar": "وَإِبْرَٰهِيمَ ٱلَّذِى وَفَّىٰٓ",
+        "fr": "et celles d’Abraham qui a tenu parfaitement [sa promesse de transmettre]",
+        "correct": true
+      },
+      {
+        "ref": "79:28",
+        "ar": "رَفَعَ سَمْكَهَا فَسَوَّىٰهَا",
+        "fr": "Il a élevé bien haut sa voûte, puis l’a parfaitement ordonné ;",
+        "correct": false
+      },
+      {
+        "ref": "91:8",
+        "ar": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا",
+        "fr": "et lui a alors inspiré son immoralité, de même que sa piété !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v37-B",
+    "sourate": 53,
+    "verset": 37,
+    "format": "B",
+    "enonce": {
+      "fr": "et celles d’Abraham qui a tenu parfaitement [sa promesse de transmettre]"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:37",
+        "ar": "وَإِبْرَٰهِيمَ ٱلَّذِى وَفَّىٰٓ",
+        "fr": "et celles d’Abraham qui a tenu parfaitement [sa promesse de transmettre]",
+        "correct": true
+      },
+      {
+        "ref": "79:28",
+        "ar": "رَفَعَ سَمْكَهَا فَسَوَّىٰهَا",
+        "fr": "Il a élevé bien haut sa voûte, puis l’a parfaitement ordonné ;",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v38-A",
+    "sourate": 53,
+    "verset": 38,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَّا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:38",
+        "ar": "أَلَّا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ",
+        "fr": "qu’aucune [âme] : ne portera le fardeau (le péché) d’autrui,",
+        "correct": true
+      },
+      {
+        "ref": "82:5",
+        "ar": "عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ",
+        "fr": "toute âme saura alors ce qu’elle a accompli et ce qu’elle a remis de faire à plus tard.",
+        "correct": false
+      },
+      {
+        "ref": "56:87",
+        "ar": "تَرْجِعُونَهَآ إِن كُنتُمْ صَـٰدِقِينَ",
+        "fr": "ne la faites-vous pas revenir [cette âme], si vous êtes véridiques ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v38-B",
+    "sourate": 53,
+    "verset": 38,
+    "format": "B",
+    "enonce": {
+      "fr": "qu’aucune [âme] : ne portera le fardeau (le péché) d’autrui,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:38",
+        "ar": "أَلَّا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ",
+        "fr": "qu’aucune [âme] : ne portera le fardeau (le péché) d’autrui,",
+        "correct": true
+      },
+      {
+        "ref": "56:46",
+        "ar": "وَكَانُوا۟ يُصِرُّونَ عَلَى ٱلْحِنثِ ٱلْعَظِيمِ",
+        "fr": "Ils persistaient dans le grand péché [le polythéisme]",
+        "correct": false
+      },
+      {
+        "ref": "86:4",
+        "ar": "إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ",
+        "fr": "Il n’est pas d’âme qui n’ait sur elle un gardien.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v39-A",
+    "sourate": 53,
+    "verset": 39,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:39",
+        "ar": "وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ",
+        "fr": "et qu’en vérité, l’homme n’obtient que [le fruit] : de ses efforts ;",
+        "correct": true
+      },
+      {
+        "ref": "80:23",
+        "ar": "كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ",
+        "fr": "Eh bien non! [L’homme] n’accomplit pas ce qu’Il lui commande.",
+        "correct": false
+      },
+      {
+        "ref": "79:35",
+        "ar": "يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ",
+        "fr": "le jour où l’homme se rappellera à quoi il s’est efforcé,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v39-B",
+    "sourate": 53,
+    "verset": 39,
+    "format": "B",
+    "enonce": {
+      "fr": "et qu’en vérité, l’homme n’obtient que [le fruit] : de ses efforts ;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:39",
+        "ar": "وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ",
+        "fr": "et qu’en vérité, l’homme n’obtient que [le fruit] : de ses efforts ;",
+        "correct": true
+      },
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "82:6",
+        "ar": "يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ",
+        "fr": "Ô homme ! Qu’est-ce qui t’a trompé au sujet de ton Seigneur, le Noble,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v40-A",
+    "sourate": 53,
+    "verset": 40,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:40",
+        "ar": "وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ",
+        "fr": "et que son effort, en vérité, lui sera présenté (le jour du Jugement).",
+        "correct": true
+      },
+      {
+        "ref": "81:14",
+        "ar": "عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ",
+        "fr": "chaque âme saura ce qu’elle a présenté.",
+        "correct": false
+      },
+      {
+        "ref": "84:8",
+        "ar": "فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا",
+        "fr": "sera soumis à un jugement facile,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v40-B",
+    "sourate": 53,
+    "verset": 40,
+    "format": "B",
+    "enonce": {
+      "fr": "et que son effort, en vérité, lui sera présenté (le jour du Jugement)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:40",
+        "ar": "وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ",
+        "fr": "et que son effort, en vérité, lui sera présenté (le jour du Jugement).",
+        "correct": true
+      },
+      {
+        "ref": "78:17",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَـٰتًا",
+        "fr": "Le Jour de la Décision [du Jugement] a son terme fixé.",
+        "correct": false
+      },
+      {
+        "ref": "44:40",
+        "ar": "إِنَّ يَوْمَ ٱلْفَصْلِ مِيقَـٰتُهُمْ أَجْمَعِينَ",
+        "fr": "En vérité, le Jour de la Décision sera leur rendez- vous à tous,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v41-A",
+    "sourate": 53,
+    "verset": 41,
+    "format": "A",
+    "enonce": {
+      "ar": "ثُمَّ يُجْزَىٰهُ ٱلْجَزَآءَ ٱلْأَوْفَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:41",
+        "ar": "ثُمَّ يُجْزَىٰهُ ٱلْجَزَآءَ ٱلْأَوْفَىٰ",
+        "fr": "Ensuite il en sera récompensé pleinement,",
+        "correct": true
+      },
+      {
+        "ref": "75:19",
+        "ar": "ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُۥ",
+        "fr": "A Nous, ensuite incombera son explication.",
+        "correct": false
+      },
+      {
+        "ref": "71:8",
+        "ar": "ثُمَّ إِنِّى دَعَوْتُهُمْ جِهَارًا",
+        "fr": "Ensuite, je les ai appelés ouvertement.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v41-B",
+    "sourate": 53,
+    "verset": 41,
+    "format": "B",
+    "enonce": {
+      "fr": "Ensuite il en sera récompensé pleinement,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:41",
+        "ar": "ثُمَّ يُجْزَىٰهُ ٱلْجَزَآءَ ٱلْأَوْفَىٰ",
+        "fr": "Ensuite il en sera récompensé pleinement,",
+        "correct": true
+      },
+      {
+        "ref": "83:16",
+        "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ",
+        "fr": "ensuite, ils brûleront certes, dans la Fournaise;",
+        "correct": false
+      },
+      {
+        "ref": "69:46",
+        "ar": "ثُمَّ لَقَطَعْنَا مِنْهُ ٱلْوَتِينَ",
+        "fr": "ensuite, Nous lui aurions tranché l’aorte.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v42-A",
+    "sourate": 53,
+    "verset": 42,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّ إِلَىٰ رَبِّكَ ٱلْمُنتَهَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:42",
+        "ar": "وَأَنَّ إِلَىٰ رَبِّكَ ٱلْمُنتَهَىٰ",
+        "fr": "et que tout aboutit, en vérité, vers ton Seigneur,",
+        "correct": true
+      },
+      {
+        "ref": "51:34",
+        "ar": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ",
+        "fr": "marquées auprès de ton Seigneur à l’intention des outranciers.\"",
+        "correct": false
+      },
+      {
+        "ref": "75:30",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+        "fr": "c’est vers ton Seigneur, ce jour-là que tu seras conduit.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v42-B",
+    "sourate": 53,
+    "verset": 42,
+    "format": "B",
+    "enonce": {
+      "fr": "et que tout aboutit, en vérité, vers ton Seigneur,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:42",
+        "ar": "وَأَنَّ إِلَىٰ رَبِّكَ ٱلْمُنتَهَىٰ",
+        "fr": "et que tout aboutit, en vérité, vers ton Seigneur,",
+        "correct": true
+      },
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": false
+      },
+      {
+        "ref": "89:28",
+        "ar": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً",
+        "fr": "retourne vers ton Seigneur, satisfaite et agréée ;",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v43-A",
+    "sourate": 53,
+    "verset": 43,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ هُوَ أَضْحَكَ وَأَبْكَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:43",
+        "ar": "وَأَنَّهُۥ هُوَ أَضْحَكَ وَأَبْكَىٰ",
+        "fr": "et que c’est Lui qui a fait rire et qui a fait pleurer,",
+        "correct": true
+      },
+      {
+        "ref": "15:91",
+        "ar": "ٱلَّذِينَ جَعَلُوا۟ ٱلْقُرْءَانَ عِضِينَ",
+        "fr": "ceux qui ont fait du Coran des fractions diverses, (pour créer des doutes).",
+        "correct": false
+      },
+      {
+        "ref": "19:91",
+        "ar": "أَن دَعَوْا۟ لِلرَّحْمَـٰنِ وَلَدًا",
+        "fr": "du fait qu’ils ont attribué un enfant au Tout Miséricordieux,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v43-B",
+    "sourate": 53,
+    "verset": 43,
+    "format": "B",
+    "enonce": {
+      "fr": "et que c’est Lui qui a fait rire et qui a fait pleurer,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:43",
+        "ar": "وَأَنَّهُۥ هُوَ أَضْحَكَ وَأَبْكَىٰ",
+        "fr": "et que c’est Lui qui a fait rire et qui a fait pleurer,",
+        "correct": true
+      },
+      {
+        "ref": "95:7",
+        "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+        "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?",
+        "correct": false
+      },
+      {
+        "ref": "79:31",
+        "ar": "أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا",
+        "fr": "Il a fait sortir d’elle son eau et son pâturage,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v44-A",
+    "sourate": 53,
+    "verset": 44,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ هُوَ أَمَاتَ وَأَحْيَا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:44",
+        "ar": "وَأَنَّهُۥ هُوَ أَمَاتَ وَأَحْيَا",
+        "fr": "et que c’est Lui qui a fait mourir et qui a ramené à la vie,",
+        "correct": true
+      },
+      {
+        "ref": "26:81",
+        "ar": "وَٱلَّذِى يُمِيتُنِى ثُمَّ يُحْيِينِ",
+        "fr": "et qui me fera mourir, puis me redonnera la vie,",
+        "correct": false
+      },
+      {
+        "ref": "101:7",
+        "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+        "fr": "il sera dans une vie agréable ;",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v44-B",
+    "sourate": 53,
+    "verset": 44,
+    "format": "B",
+    "enonce": {
+      "fr": "et que c’est Lui qui a fait mourir et qui a ramené à la vie,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:44",
+        "ar": "وَأَنَّهُۥ هُوَ أَمَاتَ وَأَحْيَا",
+        "fr": "et que c’est Lui qui a fait mourir et qui a ramené à la vie,",
+        "correct": true
+      },
+      {
+        "ref": "89:24",
+        "ar": "يَقُولُ يَـٰلَيْتَنِى قَدَّمْتُ لِحَيَاتِى",
+        "fr": "Il dira : \"Hélas ! Que n’ai-je fais du bien pour ma vie future !",
+        "correct": false
+      },
+      {
+        "ref": "37:148",
+        "ar": "فَـَٔامَنُوا۟ فَمَتَّعْنَـٰهُمْ إِلَىٰ حِينٍ",
+        "fr": "Ils crurent, et Nous leur donnâmes jouissance de la vie pour un temps.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v45-A",
+    "sourate": 53,
+    "verset": 45,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ خَلَقَ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:45",
+        "ar": "وَأَنَّهُۥ خَلَقَ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰ",
+        "fr": "et que c’est Lui qui a créé les deux éléments de couple, le mâle et la femelle,",
+        "correct": true
+      },
+      {
+        "ref": "75:39",
+        "ar": "فَجَعَلَ مِنْهُ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "puis en a fait alors les deux éléments de couple: le mâle et la femelle ?",
+        "correct": false
+      },
+      {
+        "ref": "43:27",
+        "ar": "إِلَّا ٱلَّذِى فَطَرَنِى فَإِنَّهُۥ سَيَهْدِينِ",
+        "fr": "à l’exception de Celui qui m’a créé, car c’est Lui en vérité qui me guidera.\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v45-B",
+    "sourate": 53,
+    "verset": 45,
+    "format": "B",
+    "enonce": {
+      "fr": "et que c’est Lui qui a créé les deux éléments de couple, le mâle et la femelle,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:45",
+        "ar": "وَأَنَّهُۥ خَلَقَ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰ",
+        "fr": "et que c’est Lui qui a créé les deux éléments de couple, le mâle et la femelle,",
+        "correct": true
+      },
+      {
+        "ref": "75:39",
+        "ar": "فَجَعَلَ مِنْهُ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ",
+        "fr": "puis en a fait alors les deux éléments de couple: le mâle et la femelle ?",
+        "correct": false
+      },
+      {
+        "ref": "56:72",
+        "ar": "ءَأَنتُمْ أَنشَأْتُمْ شَجَرَتَهَآ أَمْ نَحْنُ ٱلْمُنشِـُٔونَ",
+        "fr": "Est-ce vous qui avez créé son arbre ou [en] sommes Nous le Créateur ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v46-A",
+    "sourate": 53,
+    "verset": 46,
+    "format": "A",
+    "enonce": {
+      "ar": "مِن نُّطْفَةٍ إِذَا تُمْنَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:46",
+        "ar": "مِن نُّطْفَةٍ إِذَا تُمْنَىٰ",
+        "fr": "d’une goutte de sperme quand elle est éjaculée.",
+        "correct": true
+      },
+      {
+        "ref": "84:18",
+        "ar": "وَٱلْقَمَرِ إِذَا ٱتَّسَقَ",
+        "fr": "et par la lune quand elle devient pleine-lune !",
+        "correct": false
+      },
+      {
+        "ref": "81:18",
+        "ar": "وَٱلصُّبْحِ إِذَا تَنَفَّسَ",
+        "fr": "et par l’aube quand elle exhale son souffle.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v46-B",
+    "sourate": 53,
+    "verset": 46,
+    "format": "B",
+    "enonce": {
+      "fr": "d’une goutte de sperme quand elle est éjaculée."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:46",
+        "ar": "مِن نُّطْفَةٍ إِذَا تُمْنَىٰ",
+        "fr": "d’une goutte de sperme quand elle est éjaculée.",
+        "correct": true
+      },
+      {
+        "ref": "99:1",
+        "ar": "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+        "fr": "Quand la terre tremblera d’un violent tremblement,",
+        "correct": false
+      },
+      {
+        "ref": "80:22",
+        "ar": "ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ",
+        "fr": "puis Il le ressuscitera quand Il voudra.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v47-A",
+    "sourate": 53,
+    "verset": 47,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّ عَلَيْهِ ٱلنَّشْأَةَ ٱلْأُخْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:47",
+        "ar": "وَأَنَّ عَلَيْهِ ٱلنَّشْأَةَ ٱلْأُخْرَىٰ",
+        "fr": "et que la seconde création Lui incombe,",
+        "correct": true
+      },
+      {
+        "ref": "36:17",
+        "ar": "وَمَا عَلَيْنَآ إِلَّا ٱلْبَلَـٰغُ ٱلْمُبِينُ",
+        "fr": "et il ne nous incombe que de transmettre clairement (notre message).\"",
+        "correct": false
+      },
+      {
+        "ref": "100:10",
+        "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+        "fr": "et que sera dévoilé ce qui est dans les poitrines,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v47-B",
+    "sourate": 53,
+    "verset": 47,
+    "format": "B",
+    "enonce": {
+      "fr": "et que la seconde création Lui incombe,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:47",
+        "ar": "وَأَنَّ عَلَيْهِ ٱلنَّشْأَةَ ٱلْأُخْرَىٰ",
+        "fr": "et que la seconde création Lui incombe,",
+        "correct": true
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      },
+      {
+        "ref": "99:3",
+        "ar": "وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا",
+        "fr": "et que l’homme dira : \"Qu’a-t-elle ?\"",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v48-A",
+    "sourate": 53,
+    "verset": 48,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ هُوَ أَغْنَىٰ وَأَقْنَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:48",
+        "ar": "وَأَنَّهُۥ هُوَ أَغْنَىٰ وَأَقْنَىٰ",
+        "fr": "et c’est Lui qui a enrichi et qui a fait acquérir.",
+        "correct": true
+      },
+      {
+        "ref": "15:91",
+        "ar": "ٱلَّذِينَ جَعَلُوا۟ ٱلْقُرْءَانَ عِضِينَ",
+        "fr": "ceux qui ont fait du Coran des fractions diverses, (pour créer des doutes).",
+        "correct": false
+      },
+      {
+        "ref": "19:91",
+        "ar": "أَن دَعَوْا۟ لِلرَّحْمَـٰنِ وَلَدًا",
+        "fr": "du fait qu’ils ont attribué un enfant au Tout Miséricordieux,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v48-B",
+    "sourate": 53,
+    "verset": 48,
+    "format": "B",
+    "enonce": {
+      "fr": "et c’est Lui qui a enrichi et qui a fait acquérir."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:48",
+        "ar": "وَأَنَّهُۥ هُوَ أَغْنَىٰ وَأَقْنَىٰ",
+        "fr": "et c’est Lui qui a enrichi et qui a fait acquérir.",
+        "correct": true
+      },
+      {
+        "ref": "93:8",
+        "ar": "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé pauvre ? Alors Il t’a enrichi.",
+        "correct": false
+      },
+      {
+        "ref": "95:7",
+        "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+        "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v49-A",
+    "sourate": 53,
+    "verset": 49,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ هُوَ رَبُّ ٱلشِّعْرَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:49",
+        "ar": "وَأَنَّهُۥ هُوَ رَبُّ ٱلشِّعْرَىٰ",
+        "fr": "Et c’est Lui qui est le Seigneur de Sirius ,",
+        "correct": true
+      },
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": false
+      },
+      {
+        "ref": "89:13",
+        "ar": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+        "fr": "Donc, ton Seigneur déversa sur eux un fouet du châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v49-B",
+    "sourate": 53,
+    "verset": 49,
+    "format": "B",
+    "enonce": {
+      "fr": "Et c’est Lui qui est le Seigneur de Sirius ,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:49",
+        "ar": "وَأَنَّهُۥ هُوَ رَبُّ ٱلشِّعْرَىٰ",
+        "fr": "Et c’est Lui qui est le Seigneur de Sirius ,",
+        "correct": true
+      },
+      {
+        "ref": "93:5",
+        "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "fr": "Ton Seigneur t’accordera certes [Ses faveurs], et alors tu seras satisfait.",
+        "correct": false
+      },
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v50-A",
+    "sourate": 53,
+    "verset": 50,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥٓ أَهْلَكَ عَادًا ٱلْأُولَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:50",
+        "ar": "وَأَنَّهُۥٓ أَهْلَكَ عَادًا ٱلْأُولَىٰ",
+        "fr": "et c’est Lui qui a fait périr les anciens 'Âd,",
+        "correct": true
+      },
+      {
+        "ref": "15:91",
+        "ar": "ٱلَّذِينَ جَعَلُوا۟ ٱلْقُرْءَانَ عِضِينَ",
+        "fr": "ceux qui ont fait du Coran des fractions diverses, (pour créer des doutes).",
+        "correct": false
+      },
+      {
+        "ref": "19:91",
+        "ar": "أَن دَعَوْا۟ لِلرَّحْمَـٰنِ وَلَدًا",
+        "fr": "du fait qu’ils ont attribué un enfant au Tout Miséricordieux,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v50-B",
+    "sourate": 53,
+    "verset": 50,
+    "format": "B",
+    "enonce": {
+      "fr": "et c’est Lui qui a fait périr les anciens 'Âd,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:50",
+        "ar": "وَأَنَّهُۥٓ أَهْلَكَ عَادًا ٱلْأُولَىٰ",
+        "fr": "et c’est Lui qui a fait périr les anciens 'Âd,",
+        "correct": true
+      },
+      {
+        "ref": "77:16",
+        "ar": "أَلَمْ نُهْلِكِ ٱلْأَوَّلِينَ",
+        "fr": "N’avons-Nous pas fait périr les premières [générations] ?",
+        "correct": false
+      },
+      {
+        "ref": "26:196",
+        "ar": "وَإِنَّهُۥ لَفِى زُبُرِ ٱلْأَوَّلِينَ",
+        "fr": "Et ceci était déjà mentionné dans les écrits des anciens (envoyés).",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v51-A",
+    "sourate": 53,
+    "verset": 51,
+    "format": "A",
+    "enonce": {
+      "ar": "وَثَمُودَا۟ فَمَآ أَبْقَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:51",
+        "ar": "وَثَمُودَا۟ فَمَآ أَبْقَىٰ",
+        "fr": "ainsi que les Thamûd, et Il fit que rien n’en subsistât,",
+        "correct": true
+      },
+      {
+        "ref": "102:2",
+        "ar": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+        "fr": "jusqu’à ce que vous visitiez les tombes.",
+        "correct": false
+      },
+      {
+        "ref": "104:9",
+        "ar": "فِى عَمَدٍ مُّمَدَّدَةٍۭ",
+        "fr": "en colonnes (de flammes) étendues.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v51-B",
+    "sourate": 53,
+    "verset": 51,
+    "format": "B",
+    "enonce": {
+      "fr": "ainsi que les Thamûd, et Il fit que rien n’en subsistât,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:51",
+        "ar": "وَثَمُودَا۟ فَمَآ أَبْقَىٰ",
+        "fr": "ainsi que les Thamûd, et Il fit que rien n’en subsistât,",
+        "correct": true
+      },
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": false
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v52-A",
+    "sourate": 53,
+    "verset": 52,
+    "format": "A",
+    "enonce": {
+      "ar": "وَقَوْمَ نُوحٍ مِّن قَبْلُ ۖ إِنَّهُمْ كَانُوا۟ هُمْ أَظْلَمَ وَأَطْغَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:52",
+        "ar": "وَقَوْمَ نُوحٍ مِّن قَبْلُ ۖ إِنَّهُمْ كَانُوا۟ هُمْ أَظْلَمَ وَأَطْغَىٰ",
+        "fr": "ainsi que le peuple de Noé antérieurement, car ils étaient encore plus injustes et plus violents,",
+        "correct": true
+      },
+      {
+        "ref": "26:106",
+        "ar": "إِذْ قَالَ لَهُمْ أَخُوهُمْ نُوحٌ أَلَا تَتَّقُونَ",
+        "fr": "lorsque Noé, leur frère, (contribule) leur dit: \"Ne craindrez-vous pas [Allah]?",
+        "correct": false
+      },
+      {
+        "ref": "61:13",
+        "ar": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌ مِّنَ ٱللَّهِ وَفَتْحٌ قَرِيبٌ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ",
+        "fr": "et il vous accordera d’autres choses encore que vous aimez bien: un secours [venant] d’Allah et une victoire prochaine. Et annonce la bonne nouvelle aux croyants.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v52-B",
+    "sourate": 53,
+    "verset": 52,
+    "format": "B",
+    "enonce": {
+      "fr": "ainsi que le peuple de Noé antérieurement, car ils étaient encore plus injustes et plus violents,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:52",
+        "ar": "وَقَوْمَ نُوحٍ مِّن قَبْلُ ۖ إِنَّهُمْ كَانُوا۟ هُمْ أَظْلَمَ وَأَطْغَىٰ",
+        "fr": "ainsi que le peuple de Noé antérieurement, car ils étaient encore plus injustes et plus violents,",
+        "correct": true
+      },
+      {
+        "ref": "51:46",
+        "ar": "وَقَوْمَ نُوحٍ مِّن قَبْلُ ۖ إِنَّهُمْ كَانُوا۟ قَوْمًا فَـٰسِقِينَ",
+        "fr": "De même, pour le peuple de Noé auparavant. Ils étaient des gens pervers.",
+        "correct": false
+      },
+      {
+        "ref": "11:25",
+        "ar": "وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِۦٓ إِنِّى لَكُمْ نَذِيرٌ مُّبِينٌ",
+        "fr": "Nous avons déjà envoyé Noé à son peuple : \"Je suis pour vous un avertisseur explicite",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v54-A",
+    "sourate": 53,
+    "verset": 54,
+    "format": "A",
+    "enonce": {
+      "ar": "فَغَشَّىٰهَا مَا غَشَّىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:54",
+        "ar": "فَغَشَّىٰهَا مَا غَشَّىٰ",
+        "fr": "Et les recouvrit de ce dont Il les recouvrit.",
+        "correct": true
+      },
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": false
+      },
+      {
+        "ref": "90:3",
+        "ar": "وَوَالِدٍ وَمَا وَلَدَ",
+        "fr": "Et par le père et ce qu’il engendre !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v54-B",
+    "sourate": 53,
+    "verset": 54,
+    "format": "B",
+    "enonce": {
+      "fr": "Et les recouvrit de ce dont Il les recouvrit."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:54",
+        "ar": "فَغَشَّىٰهَا مَا غَشَّىٰ",
+        "fr": "Et les recouvrit de ce dont Il les recouvrit.",
+        "correct": true
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      },
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v55-A",
+    "sourate": 53,
+    "verset": 55,
+    "format": "A",
+    "enonce": {
+      "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكَ تَتَمَارَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:55",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكَ تَتَمَارَىٰ",
+        "fr": "Lequel donc des bienfaits de ton Seigneur mets-tu en doute ?",
+        "correct": true
+      },
+      {
+        "ref": "55:77",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+        "fr": "Lequel donc des bienfaits de votre Seigneur nierez-vous ?",
+        "correct": false
+      },
+      {
+        "ref": "89:13",
+        "ar": "فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ",
+        "fr": "Donc, ton Seigneur déversa sur eux un fouet du châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v55-B",
+    "sourate": 53,
+    "verset": 55,
+    "format": "B",
+    "enonce": {
+      "fr": "Lequel donc des bienfaits de ton Seigneur mets-tu en doute ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:55",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكَ تَتَمَارَىٰ",
+        "fr": "Lequel donc des bienfaits de ton Seigneur mets-tu en doute ?",
+        "correct": true
+      },
+      {
+        "ref": "55:77",
+        "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+        "fr": "Lequel donc des bienfaits de votre Seigneur nierez-vous ?",
+        "correct": false
+      },
+      {
+        "ref": "69:52",
+        "ar": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+        "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v56-A",
+    "sourate": 53,
+    "verset": 56,
+    "format": "A",
+    "enonce": {
+      "ar": "هَـٰذَا نَذِيرٌ مِّنَ ٱلنُّذُرِ ٱلْأُولَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:56",
+        "ar": "هَـٰذَا نَذِيرٌ مِّنَ ٱلنُّذُرِ ٱلْأُولَىٰٓ",
+        "fr": "Voici un avertisseur analogue aux avertisseurs anciens :",
+        "correct": true
+      },
+      {
+        "ref": "37:72",
+        "ar": "وَلَقَدْ أَرْسَلْنَا فِيهِم مُّنذِرِينَ",
+        "fr": "Et Nous avions certes envoyé parmi eux des avertisseurs.",
+        "correct": false
+      },
+      {
+        "ref": "43:6",
+        "ar": "وَكَمْ أَرْسَلْنَا مِن نَّبِىٍّ فِى ٱلْأَوَّلِينَ",
+        "fr": "Que de Prophètes avons-Nous envoyés aux Anciens !",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v56-B",
+    "sourate": 53,
+    "verset": 56,
+    "format": "B",
+    "enonce": {
+      "fr": "Voici un avertisseur analogue aux avertisseurs anciens :"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:56",
+        "ar": "هَـٰذَا نَذِيرٌ مِّنَ ٱلنُّذُرِ ٱلْأُولَىٰٓ",
+        "fr": "Voici un avertisseur analogue aux avertisseurs anciens :",
+        "correct": true
+      },
+      {
+        "ref": "37:72",
+        "ar": "وَلَقَدْ أَرْسَلْنَا فِيهِم مُّنذِرِينَ",
+        "fr": "Et Nous avions certes envoyé parmi eux des avertisseurs.",
+        "correct": false
+      },
+      {
+        "ref": "26:137",
+        "ar": "إِنْ هَـٰذَآ إِلَّا خُلُقُ ٱلْأَوَّلِينَ",
+        "fr": "Ce ne sont là que des mœurs des anciens:",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v58-A",
+    "sourate": 53,
+    "verset": 58,
+    "format": "A",
+    "enonce": {
+      "ar": "لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:58",
+        "ar": "لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ",
+        "fr": "Rien d’autre en dehors d’Allah ne peut la dévoiler.",
+        "correct": true
+      },
+      {
+        "ref": "53:4",
+        "ar": "إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ",
+        "fr": "ce n’est rien d’autre qu’une révélation qui lui est faite.",
+        "correct": false
+      },
+      {
+        "ref": "37:86",
+        "ar": "أَئِفْكًا ءَالِهَةً دُونَ ٱللَّهِ تُرِيدُونَ",
+        "fr": "Cherchez-vous, dans votre égarement, des divinités en dehors d’Allah ?",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v58-B",
+    "sourate": 53,
+    "verset": 58,
+    "format": "B",
+    "enonce": {
+      "fr": "Rien d’autre en dehors d’Allah ne peut la dévoiler."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:58",
+        "ar": "لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ",
+        "fr": "Rien d’autre en dehors d’Allah ne peut la dévoiler.",
+        "correct": true
+      },
+      {
+        "ref": "53:4",
+        "ar": "إِنْ هُوَ إِلَّا وَحْىٌ يُوحَىٰ",
+        "fr": "ce n’est rien d’autre qu’une révélation qui lui est faite.",
+        "correct": false
+      },
+      {
+        "ref": "37:23",
+        "ar": "مِن دُونِ ٱللَّهِ فَٱهْدُوهُمْ إِلَىٰ صِرَٰطِ ٱلْجَحِيمِ",
+        "fr": "en dehors d’Allah. Puis conduisez-les au chemin de la Fournaise.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v59-A",
+    "sourate": 53,
+    "verset": 59,
+    "format": "A",
+    "enonce": {
+      "ar": "أَفَمِنْ هَـٰذَا ٱلْحَدِيثِ تَعْجَبُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:59",
+        "ar": "أَفَمِنْ هَـٰذَا ٱلْحَدِيثِ تَعْجَبُونَ",
+        "fr": "Quoi! Vous étonnez-vous de ce discours (le Coran) ?",
+        "correct": true
+      },
+      {
+        "ref": "56:81",
+        "ar": "أَفَبِهَـٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ",
+        "fr": "Est-ce ce discours-là que vous traitez de mensonge ?",
+        "correct": false
+      },
+      {
+        "ref": "52:12",
+        "ar": "ٱلَّذِينَ هُمْ فِى خَوْضٍ يَلْعَبُونَ",
+        "fr": "ceux qui s’ébattent dans des discours frivoles.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v59-B",
+    "sourate": 53,
+    "verset": 59,
+    "format": "B",
+    "enonce": {
+      "fr": "Quoi! Vous étonnez-vous de ce discours (le Coran) ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:59",
+        "ar": "أَفَمِنْ هَـٰذَا ٱلْحَدِيثِ تَعْجَبُونَ",
+        "fr": "Quoi! Vous étonnez-vous de ce discours (le Coran) ?",
+        "correct": true
+      },
+      {
+        "ref": "56:81",
+        "ar": "أَفَبِهَـٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ",
+        "fr": "Est-ce ce discours-là que vous traitez de mensonge ?",
+        "correct": false
+      },
+      {
+        "ref": "85:21",
+        "ar": "بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ",
+        "fr": "Mais c’est plutôt un Coran glorifié.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v60-A",
+    "sourate": 53,
+    "verset": 60,
+    "format": "A",
+    "enonce": {
+      "ar": "وَتَضْحَكُونَ وَلَا تَبْكُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:60",
+        "ar": "وَتَضْحَكُونَ وَلَا تَبْكُونَ",
+        "fr": "Et vous [en] : riez et n’[en] : pleurez point ?",
+        "correct": true
+      },
+      {
+        "ref": "90:3",
+        "ar": "وَوَالِدٍ وَمَا وَلَدَ",
+        "fr": "Et par le père et ce qu’il engendre !",
+        "correct": false
+      },
+      {
+        "ref": "88:8",
+        "ar": "وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ",
+        "fr": "Ce jour-là, il y aura des visages épanouis,",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v60-B",
+    "sourate": 53,
+    "verset": 60,
+    "format": "B",
+    "enonce": {
+      "fr": "Et vous [en] : riez et n’[en] : pleurez point ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:60",
+        "ar": "وَتَضْحَكُونَ وَلَا تَبْكُونَ",
+        "fr": "Et vous [en] : riez et n’[en] : pleurez point ?",
+        "correct": true
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      },
+      {
+        "ref": "96:16",
+        "ar": "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ",
+        "fr": "le toupet d’un menteur, d’un pécheur.",
+        "correct": false
+      }
+    ],
+    "partie": 1,
+    "verifie": false
+  },
+  {
+    "id": "s53-v62-A",
+    "sourate": 53,
+    "verset": 62,
+    "format": "A",
+    "enonce": {
+      "ar": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "53:62",
+        "ar": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩",
+        "fr": "Prosternez-vous donc à Allah et adorez-Le .",
+        "correct": true
+      },
+      {
+        "ref": "26:179",
+        "ar": "فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ",
+        "fr": "Craignez Allah donc et obéissez-moi !",
+        "correct": false
+      },
+      {
+        "ref": "37:161",
+        "ar": "فَإِنَّكُمْ وَمَا تَعْبُدُونَ",
+        "fr": "En vérité, vous et tout ce que vous adorez,",
+        "correct": false
+      }
+    ],
+    "partie": 2,
+    "verifie": false
+  },
+  {
+    "id": "s53-v62-B",
+    "sourate": 53,
+    "verset": 62,
+    "format": "B",
+    "enonce": {
+      "fr": "Prosternez-vous donc à Allah et adorez-Le ."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "53:62",
+        "ar": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩",
+        "fr": "Prosternez-vous donc à Allah et adorez-Le .",
+        "correct": true
+      },
+      {
+        "ref": "26:179",
+        "ar": "فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ",
+        "fr": "Craignez Allah donc et obéissez-moi !",
+        "correct": false
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      }
+    ],
+    "partie": 2,
+    "verifie": false
+  }
+]

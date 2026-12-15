@@ -1,0 +1,642 @@
+[
+  {
+    "id": "s93-v2-A",
+    "sourate": 93,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": true
+      },
+      {
+        "ref": "91:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا",
+        "fr": "Et par la nuit quand elle l’enveloppe!",
+        "correct": false
+      },
+      {
+        "ref": "89:4",
+        "ar": "وَٱلَّيْلِ إِذَا يَسْرِ",
+        "fr": "Et par la nuit quand elle s’écoule !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v2-B",
+    "sourate": 93,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Et par la nuit quand elle couvre tout !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:2",
+        "ar": "وَٱلَّيْلِ إِذَا سَجَىٰ",
+        "fr": "Et par la nuit quand elle couvre tout !",
+        "correct": true
+      },
+      {
+        "ref": "92:1",
+        "ar": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
+        "fr": "Par la nuit quand elle enveloppe tous !",
+        "correct": false
+      },
+      {
+        "ref": "81:17",
+        "ar": "وَٱلَّيْلِ إِذَا عَسْعَسَ",
+        "fr": "par la nuit quand elle survient,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v3-A",
+    "sourate": 93,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:3",
+        "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+        "fr": "Ton Seigneur ne t’a ni abandonné, ni détesté.",
+        "correct": true
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      },
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v3-B",
+    "sourate": 93,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "Ton Seigneur ne t’a ni abandonné, ni détesté."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:3",
+        "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+        "fr": "Ton Seigneur ne t’a ni abandonné, ni détesté.",
+        "correct": true
+      },
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": false
+      },
+      {
+        "ref": "89:28",
+        "ar": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً",
+        "fr": "retourne vers ton Seigneur, satisfaite et agréée ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v4-A",
+    "sourate": 93,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:4",
+        "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ",
+        "fr": "La vie dernière t’est, certes, meilleure que la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": false
+      },
+      {
+        "ref": "90:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+        "fr": "Nous avons, certes, créé l’homme pour une vie de lutte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v4-B",
+    "sourate": 93,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "La vie dernière t’est, certes, meilleure que la vie présente."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:4",
+        "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ",
+        "fr": "La vie dernière t’est, certes, meilleure que la vie présente.",
+        "correct": true
+      },
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": false
+      },
+      {
+        "ref": "97:3",
+        "ar": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+        "fr": "La nuit d’Al-Qadr est meilleure que mille mois.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v5-A",
+    "sourate": 93,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:5",
+        "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "fr": "Ton Seigneur t’accordera certes [Ses faveurs], et alors tu seras satisfait.",
+        "correct": true
+      },
+      {
+        "ref": "75:30",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+        "fr": "c’est vers ton Seigneur, ce jour-là que tu seras conduit.",
+        "correct": false
+      },
+      {
+        "ref": "37:114",
+        "ar": "وَلَقَدْ مَنَنَّا عَلَىٰ مُوسَىٰ وَهَـٰرُونَ",
+        "fr": "Et Nous accordâmes certes à Moïse et Aaron des faveurs,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v5-B",
+    "sourate": 93,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Ton Seigneur t’accordera certes [Ses faveurs], et alors tu seras satisfait."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:5",
+        "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "fr": "Ton Seigneur t’accordera certes [Ses faveurs], et alors tu seras satisfait.",
+        "correct": true
+      },
+      {
+        "ref": "75:30",
+        "ar": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمَسَاقُ",
+        "fr": "c’est vers ton Seigneur, ce jour-là que tu seras conduit.",
+        "correct": false
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v6-A",
+    "sourate": 93,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:6",
+        "ar": "أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé orphelin ? Alors Il t’a accueilli !",
+        "correct": true
+      },
+      {
+        "ref": "93:8",
+        "ar": "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé pauvre ? Alors Il t’a enrichi.",
+        "correct": false
+      },
+      {
+        "ref": "37:69",
+        "ar": "إِنَّهُمْ أَلْفَوْا۟ ءَابَآءَهُمْ ضَآلِّينَ",
+        "fr": "C’est qu’ils ont trouvé leurs ancêtres dans l’égarement,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v6-B",
+    "sourate": 93,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne t’a-t-Il pas trouvé orphelin ? Alors Il t’a accueilli !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:6",
+        "ar": "أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé orphelin ? Alors Il t’a accueilli !",
+        "correct": true
+      },
+      {
+        "ref": "37:69",
+        "ar": "إِنَّهُمْ أَلْفَوْا۟ ءَابَآءَهُمْ ضَآلِّينَ",
+        "fr": "C’est qu’ils ont trouvé leurs ancêtres dans l’égarement,",
+        "correct": false
+      },
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v7-A",
+    "sourate": 93,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَوَجَدَكَ ضَآلًّا فَهَدَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:7",
+        "ar": "وَوَجَدَكَ ضَآلًّا فَهَدَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé égaré ? Alors Il t’a guidé.",
+        "correct": true
+      },
+      {
+        "ref": "91:12",
+        "ar": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا",
+        "fr": "lorsque le plus misérable d’entre eux se leva (pour tuer la chamelle)",
+        "correct": false
+      },
+      {
+        "ref": "79:8",
+        "ar": "قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ",
+        "fr": "Ce jour-là, il y aura des cœurs qui seront agités d’effroi,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v7-B",
+    "sourate": 93,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne t’a-t-Il pas trouvé égaré ? Alors Il t’a guidé."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:7",
+        "ar": "وَوَجَدَكَ ضَآلًّا فَهَدَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé égaré ? Alors Il t’a guidé.",
+        "correct": true
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v8-A",
+    "sourate": 93,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:8",
+        "ar": "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé pauvre ? Alors Il t’a enrichi.",
+        "correct": true
+      },
+      {
+        "ref": "91:12",
+        "ar": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا",
+        "fr": "lorsque le plus misérable d’entre eux se leva (pour tuer la chamelle)",
+        "correct": false
+      },
+      {
+        "ref": "79:8",
+        "ar": "قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ",
+        "fr": "Ce jour-là, il y aura des cœurs qui seront agités d’effroi,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v8-B",
+    "sourate": 93,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Ne t’a-t-Il pas trouvé pauvre ? Alors Il t’a enrichi."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:8",
+        "ar": "وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ",
+        "fr": "Ne t’a-t-Il pas trouvé pauvre ? Alors Il t’a enrichi.",
+        "correct": true
+      },
+      {
+        "ref": "98:3",
+        "ar": "فِيهَا كُتُبٌ قَيِّمَةٌ",
+        "fr": "dans lesquelles se trouvent des prescriptions d’une rectitude parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "96:10",
+        "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+        "fr": "à un serviteur d’Allah (Mohammed) de célébrer la prière (As-Salât) ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v9-A",
+    "sourate": 93,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": true
+      },
+      {
+        "ref": "107:2",
+        "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+        "fr": "C’est bien lui qui repousse l’orphelin,",
+        "correct": false
+      },
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v9-B",
+    "sourate": 93,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Quant à l’orphelin, donc, ne le maltraite pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": true
+      },
+      {
+        "ref": "107:2",
+        "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+        "fr": "C’est bien lui qui repousse l’orphelin,",
+        "correct": false
+      },
+      {
+        "ref": "80:8",
+        "ar": "وَأَمَّا مَن جَآءَكَ يَسْعَىٰ",
+        "fr": "Et quant à celui qui vient à toi avec empressement.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v10-A",
+    "sourate": 93,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:10",
+        "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+        "fr": "Quant au demandeur, ne le repousse pas.",
+        "correct": true
+      },
+      {
+        "ref": "70:1",
+        "ar": "سَأَلَ سَآئِلٌۢ بِعَذَابٍ وَاقِعٍ",
+        "fr": "Un demandeur a réclamé un châtiment inéluctable,",
+        "correct": false
+      },
+      {
+        "ref": "107:2",
+        "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+        "fr": "C’est bien lui qui repousse l’orphelin,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v10-B",
+    "sourate": 93,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Quant au demandeur, ne le repousse pas."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:10",
+        "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+        "fr": "Quant au demandeur, ne le repousse pas.",
+        "correct": true
+      },
+      {
+        "ref": "70:1",
+        "ar": "سَأَلَ سَآئِلٌۢ بِعَذَابٍ وَاقِعٍ",
+        "fr": "Un demandeur a réclamé un châtiment inéluctable,",
+        "correct": false
+      },
+      {
+        "ref": "26:114",
+        "ar": "وَمَآ أَنَا۠ بِطَارِدِ ٱلْمُؤْمِنِينَ",
+        "fr": "Je ne suis pas celui qui repousse les croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v11-A",
+    "sourate": 93,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": true
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      },
+      {
+        "ref": "96:1",
+        "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+        "fr": "Lis, au nom de ton Seigneur qui a créé,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s93-v11-B",
+    "sourate": 93,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quant au bienfait de ton Seigneur, proclame-le."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": true
+      },
+      {
+        "ref": "96:8",
+        "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+        "fr": "Mais, c’est vers ton Seigneur qu’est le retour.",
+        "correct": false
+      },
+      {
+        "ref": "87:1",
+        "ar": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+        "fr": "Glorifie le nom de ton Seigneur, le Très Haut,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

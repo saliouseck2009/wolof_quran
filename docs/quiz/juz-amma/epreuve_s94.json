@@ -1,0 +1,450 @@
+[
+  {
+    "id": "s94-v1-A",
+    "sourate": 94,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:1",
+        "ar": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+        "fr": "N’avons-Nous pas ouvert pour toi ta poitrine ?",
+        "correct": true
+      },
+      {
+        "ref": "78:19",
+        "ar": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا",
+        "fr": "et le ciel sera ouvert et [présentera] des portes,",
+        "correct": false
+      },
+      {
+        "ref": "20:25",
+        "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى",
+        "fr": "[Moïse] dit : \"Seigneur ! Ouvre-moi ma poitrine ,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v1-B",
+    "sourate": 94,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "N’avons-Nous pas ouvert pour toi ta poitrine ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:1",
+        "ar": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+        "fr": "N’avons-Nous pas ouvert pour toi ta poitrine ?",
+        "correct": true
+      },
+      {
+        "ref": "78:19",
+        "ar": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا",
+        "fr": "et le ciel sera ouvert et [présentera] des portes,",
+        "correct": false
+      },
+      {
+        "ref": "38:82",
+        "ar": "قَالَ فَبِعِزَّتِكَ لَأُغْوِيَنَّهُمْ أَجْمَعِينَ",
+        "fr": "\"Par Ta puissance ! dit [Satan]. Je les séduirai assurément tous,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v2-A",
+    "sourate": 94,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": true
+      },
+      {
+        "ref": "77:16",
+        "ar": "أَلَمْ نُهْلِكِ ٱلْأَوَّلِينَ",
+        "fr": "N’avons-Nous pas fait périr les premières [générations] ?",
+        "correct": false
+      },
+      {
+        "ref": "78:13",
+        "ar": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا",
+        "fr": "et [y] avons placé une lampe (le soleil) très ardente,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v2-B",
+    "sourate": 94,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "Et ne t’avons-Nous pas déchargé du fardeau."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": true
+      },
+      {
+        "ref": "78:13",
+        "ar": "وَجَعَلْنَا سِرَاجًا وَهَّاجًا",
+        "fr": "et [y] avons placé une lampe (le soleil) très ardente,",
+        "correct": false
+      },
+      {
+        "ref": "77:17",
+        "ar": "ثُمَّ نُتْبِعُهُمُ ٱلْـَٔاخِرِينَ",
+        "fr": "Puis ne les avons-Nous pas fait suivre par les derniers ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v3-A",
+    "sourate": 94,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": true
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      },
+      {
+        "ref": "92:4",
+        "ar": "إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+        "fr": "Vos efforts sont divergents.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v3-B",
+    "sourate": 94,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "qui accablait ton dos ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": true
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v4-A",
+    "sourate": 94,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:4",
+        "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+        "fr": "Et exalté pour toi ta renommée ?",
+        "correct": true
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v4-B",
+    "sourate": 94,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Et exalté pour toi ta renommée ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:4",
+        "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+        "fr": "Et exalté pour toi ta renommée ?",
+        "correct": true
+      },
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v5-A",
+    "sourate": 94,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:5",
+        "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté est, certes, une facilité !",
+        "correct": true
+      },
+      {
+        "ref": "25:46",
+        "ar": "ثُمَّ قَبَضْنَـٰهُ إِلَيْنَا قَبْضًا يَسِيرًا",
+        "fr": "puis, Nous la saisissons [pour la ramener] vers Nous avec facilité.",
+        "correct": false
+      },
+      {
+        "ref": "82:13",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront, certes, dans un [jardin] de délice,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v5-B",
+    "sourate": 94,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "A côté de la difficulté est, certes, une facilité !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:5",
+        "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté est, certes, une facilité !",
+        "correct": true
+      },
+      {
+        "ref": "25:46",
+        "ar": "ثُمَّ قَبَضْنَـٰهُ إِلَيْنَا قَبْضًا يَسِيرًا",
+        "fr": "puis, Nous la saisissons [pour la ramener] vers Nous avec facilité.",
+        "correct": false
+      },
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v7-A",
+    "sourate": 94,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": true
+      },
+      {
+        "ref": "77:8",
+        "ar": "فَإِذَا ٱلنُّجُومُ طُمِسَتْ",
+        "fr": "Quand donc les étoiles seront effacées,",
+        "correct": false
+      },
+      {
+        "ref": "20:33",
+        "ar": "كَىْ نُسَبِّحَكَ كَثِيرًا",
+        "fr": "afin que nous Te glorifions beaucoup,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v7-B",
+    "sourate": 94,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Quand tu te libères, donc, lève-toi,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:7",
+        "ar": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+        "fr": "Quand tu te libères, donc, lève-toi,",
+        "correct": true
+      },
+      {
+        "ref": "77:8",
+        "ar": "فَإِذَا ٱلنُّجُومُ طُمِسَتْ",
+        "fr": "Quand donc les étoiles seront effacées,",
+        "correct": false
+      },
+      {
+        "ref": "94:4",
+        "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+        "fr": "Et exalté pour toi ta renommée ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v8-A",
+    "sourate": 94,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": true
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      },
+      {
+        "ref": "94:3",
+        "ar": "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+        "fr": "qui accablait ton dos ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s94-v8-B",
+    "sourate": 94,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "et à ton Seigneur aspire."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": true
+      },
+      {
+        "ref": "89:14",
+        "ar": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+        "fr": "Car ton Seigneur demeure aux aguets.",
+        "correct": false
+      },
+      {
+        "ref": "75:23",
+        "ar": "إِلَىٰ رَبِّهَا نَاظِرَةٌ",
+        "fr": "qui regarderont leur Seigneur ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

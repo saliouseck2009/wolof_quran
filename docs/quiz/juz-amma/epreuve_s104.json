@@ -1,0 +1,578 @@
+[
+  {
+    "id": "s104-v1-A",
+    "sourate": 104,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:1",
+        "ar": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",
+        "fr": "Malheur à tout calomniateur diffamateur,",
+        "correct": true
+      },
+      {
+        "ref": "68:11",
+        "ar": "هَمَّازٍ مَّشَّآءٍۭ بِنَمِيمٍ",
+        "fr": "grand diffamateur, grand colporteur de médisance,",
+        "correct": false
+      },
+      {
+        "ref": "26:222",
+        "ar": "تَنَزَّلُ عَلَىٰ كُلِّ أَفَّاكٍ أَثِيمٍ",
+        "fr": "Ils descendent sur tout calomniateur, pécheur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v1-B",
+    "sourate": 104,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Malheur à tout calomniateur diffamateur,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:1",
+        "ar": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",
+        "fr": "Malheur à tout calomniateur diffamateur,",
+        "correct": true
+      },
+      {
+        "ref": "68:11",
+        "ar": "هَمَّازٍ مَّشَّآءٍۭ بِنَمِيمٍ",
+        "fr": "grand diffamateur, grand colporteur de médisance,",
+        "correct": false
+      },
+      {
+        "ref": "75:35",
+        "ar": "ثُمَّ أَوْلَىٰ لَكَ فَأَوْلَىٰٓ",
+        "fr": "Et encore malheur à toi, malheur !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v2-A",
+    "sourate": 104,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:2",
+        "ar": "ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ",
+        "fr": "qui amasse une fortune et la compte,",
+        "correct": true
+      },
+      {
+        "ref": "69:28",
+        "ar": "مَآ أَغْنَىٰ عَنِّى مَالِيَهْ ۜ",
+        "fr": "Ma fortune ne m’a servi à rien.",
+        "correct": false
+      },
+      {
+        "ref": "69:26",
+        "ar": "وَلَمْ أَدْرِ مَا حِسَابِيَهْ",
+        "fr": "et ne pas avoir connu mon compte...",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v2-B",
+    "sourate": 104,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "qui amasse une fortune et la compte,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:2",
+        "ar": "ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ",
+        "fr": "qui amasse une fortune et la compte,",
+        "correct": true
+      },
+      {
+        "ref": "69:28",
+        "ar": "مَآ أَغْنَىٰ عَنِّى مَالِيَهْ ۜ",
+        "fr": "Ma fortune ne m’a servi à rien.",
+        "correct": false
+      },
+      {
+        "ref": "88:26",
+        "ar": "ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم",
+        "fr": "Ensuite, c’est à Nous de leur demander compte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v3-A",
+    "sourate": 104,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:3",
+        "ar": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ",
+        "fr": "pensant que sa fortune l’immortalisera.",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v3-B",
+    "sourate": 104,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "pensant que sa fortune l’immortalisera."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:3",
+        "ar": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ",
+        "fr": "pensant que sa fortune l’immortalisera.",
+        "correct": true
+      },
+      {
+        "ref": "96:6",
+        "ar": "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ",
+        "fr": "Prenez-garde ! Vraiment l’homme devient rebelle,",
+        "correct": false
+      },
+      {
+        "ref": "93:10",
+        "ar": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+        "fr": "Quant au demandeur, ne le repousse pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v4-A",
+    "sourate": 104,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:4",
+        "ar": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+        "fr": "Mais non ! Il sera certes, jeté dans la Hutamah.",
+        "correct": true
+      },
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": false
+      },
+      {
+        "ref": "75:26",
+        "ar": "كَلَّآ إِذَا بَلَغَتِ ٱلتَّرَاقِىَ",
+        "fr": "Mais non ! Quand [l’âme] en arrive aux clavicules.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v4-B",
+    "sourate": 104,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais non ! Il sera certes, jeté dans la Hutamah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:4",
+        "ar": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+        "fr": "Mais non ! Il sera certes, jeté dans la Hutamah.",
+        "correct": true
+      },
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": false
+      },
+      {
+        "ref": "75:1",
+        "ar": "لَآ أُقْسِمُ بِيَوْمِ ٱلْقِيَـٰمَةِ",
+        "fr": "Non !... Je jure par le jour de la Résurrection!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v5-A",
+    "sourate": 104,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:5",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+        "fr": "Et qui te dira ce qu’est la Hutamah ?",
+        "correct": true
+      },
+      {
+        "ref": "83:8",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ",
+        "fr": "et qui te dira ce qu’est le Sijjîn ? -",
+        "correct": false
+      },
+      {
+        "ref": "101:3",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+        "fr": "Et qui te dira ce qu’est le fracas?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v5-B",
+    "sourate": 104,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce qu’est la Hutamah ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:5",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+        "fr": "Et qui te dira ce qu’est la Hutamah ?",
+        "correct": true
+      },
+      {
+        "ref": "90:12",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ",
+        "fr": "Et qui te dira ce qu’est la voie difficile ?",
+        "correct": false
+      },
+      {
+        "ref": "86:2",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+        "fr": "Et qui te dira ce qu’est l’astre nocturne?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v6-A",
+    "sourate": 104,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:6",
+        "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+        "fr": "Le Feu attisé d’Allah.",
+        "correct": true
+      },
+      {
+        "ref": "85:5",
+        "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+        "fr": "au feu plein de combustible,",
+        "correct": false
+      },
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v6-B",
+    "sourate": 104,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Feu attisé d’Allah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:6",
+        "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+        "fr": "Le Feu attisé d’Allah.",
+        "correct": true
+      },
+      {
+        "ref": "88:4",
+        "ar": "تَصْلَىٰ نَارًا حَامِيَةً",
+        "fr": "Ils brûleront dans un Feu ardent,",
+        "correct": false
+      },
+      {
+        "ref": "87:10",
+        "ar": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+        "fr": "Quiconque craint (Allah) s’[en] rappellera,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v7-A",
+    "sourate": 104,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:7",
+        "ar": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ",
+        "fr": "qui monte jusqu’aux cœurs.",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v7-B",
+    "sourate": 104,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "qui monte jusqu’aux cœurs."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:7",
+        "ar": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ",
+        "fr": "qui monte jusqu’aux cœurs.",
+        "correct": true
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      },
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v8-A",
+    "sourate": 104,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:8",
+        "ar": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ",
+        "fr": "Il se refermera sur eux,",
+        "correct": true
+      },
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": false
+      },
+      {
+        "ref": "44:59",
+        "ar": "فَٱرْتَقِبْ إِنَّهُم مُّرْتَقِبُونَ",
+        "fr": "Attends donc. Eux aussi attendent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v8-B",
+    "sourate": 104,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Il se refermera sur eux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:8",
+        "ar": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ",
+        "fr": "Il se refermera sur eux,",
+        "correct": true
+      },
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": false
+      },
+      {
+        "ref": "23:10",
+        "ar": "أُو۟لَـٰٓئِكَ هُمُ ٱلْوَٰرِثُونَ",
+        "fr": "Ce sont eux les héritiers,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v9-A",
+    "sourate": 104,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "فِى عَمَدٍ مُّمَدَّدَةٍۭ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "104:9",
+        "ar": "فِى عَمَدٍ مُّمَدَّدَةٍۭ",
+        "fr": "en colonnes (de flammes) étendues.",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s104-v9-B",
+    "sourate": 104,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "en colonnes (de flammes) étendues."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "104:9",
+        "ar": "فِى عَمَدٍ مُّمَدَّدَةٍۭ",
+        "fr": "en colonnes (de flammes) étendues.",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

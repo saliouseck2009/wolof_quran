@@ -1,0 +1,2125 @@
+# Vérification de la banque de quiz Coran Wolof
+
+Périmètre vérifié — 572 questions, 33 manches et le référentiel des 114 sourates. Les identifiants et le champ `verifie` sont conservés.
+
+La version de référence pour les récits est [questions-personnages_v3.json](questions-personnages_v3.json). La relecture a corrigé trois bonnes réponses mal cochées dans la v2. La v2 est conservée pour l’historique.
+
+## Sources et limites
+
+- Quran.ai a fourni le texte arabe Uthmani Hafs, la version de Muhammad Hamidullah et le tafsir intégral d’Ibn Kathir en arabe. Le catalogue propose aussi un abrégé anglais. Le contrôle de départ a été effectué sur [12:4](https://quran.com/12:4?translations=31) et son [tafsir](https://quran.com/12:4/tafsirs/14).
+- Les nombres, les titres et l’ordre des sourates reposent sur les métadonnées ou le référentiel des titres fourni. Pour ces faits, `lien` sert de raccourci de lecture et `explication_sources` porte le type `metadonnees` afin de distinguer cet index d’un verset.
+- Outils Quran.ai utilisés — `list_editions`, `fetch_quran_metadata`, `fetch_quran`, `fetch_translation`, `fetch_tafsir`.
+- Autres outils disponibles — `fetch_grounding_rules`, `fetch_skills`, `fetch_word_concordance`, `fetch_word_morphology`, `fetch_word_paradigm`, `search_quran`, `search_translation`, `search_tafsir`, `relay_user_feedback`, `interactive_study` et ses extensions `_auth_connect_host`, `_context_read`, `_control`, `_ledger_add`, `_ledger_ai_help`, `_ledger_delete`, `_ledger_edit`, `_ledger_organize`, `_ledger_read`, `_link` et `_settings_open`.
+- Lorsque l’indice dépend d’un détail explicite du passage, un verset de contexte est utilisé. Quelques indices utilisent un passage parallèle, par exemple 38:41 pour l’épreuve d’Ayyub, quand le voisin immédiat reprend un mot de la réponse.
+- Aucun passage nécessaire introuvable dans les éditions demandées. Les passages rapprochés de la banque précédente viennent des mêmes éditions Quran.ai et les références communes recoupées correspondent.
+- Les variantes d’interprétation retenues pour la revue sont signalées par leur reformulation ou par une attribution explicite au tafsir. Le texte français du quiz reste une explication et les citations conservées sont signalées par des guillemets.
+
+## Bilan par fichier
+
+| Fichier | OK | Corrigées | À discuter | À supprimer | Total |
+|---|---:|---:|---:|---:|---:|
+| questions-personnages_v3.json | 44 | 96 | 0 | 0 | 140 |
+| questions-theme1-sourates_v2.json | 62 | 16 | 0 | 0 | 78 |
+| questions-sourates-sens-numeros_v2.json | 290 | 64 | 0 | 0 | 354 |
+
+Les ajouts de provenance, d’indice et de suivi sont recensés dans chaque JSON. Le statut « corrigée » signale une modification éditoriale ou une correction de lien.
+
+## Questions à discuter ou à supprimer
+
+Aucune question restante dans ces deux catégories après les reformulations indiquées ci-après.
+
+## Accroches par récit
+
+
+### Youssouf
+
+- Manche 1 — **Le rêve de Youssouf** — Un rêve ouvre le récit de Youssouf.
+- Manche 2 — **Du puits à la maison du gouverneur** — Le chemin de Youssouf le mène loin de sa famille.
+- Manche 3 — **Deux rêves en prison** — Deux compagnons se tournent vers Youssouf en prison.
+- Manche 4 — **Le rêve du roi et la disette** — Le roi cherche à comprendre les images de son rêve.
+- Manche 5 — **Les frères face à Youssouf** — Un voyage pour des provisions réunit les frères en Égypte.
+- Manche 6 — **La peine et l’espérance de Ya‘qoub** — Ya‘qoub garde espoir au milieu de l’épreuve.
+- Manche 7 — **Les retrouvailles** — La famille de Youssouf se retrouve après une longue séparation.
+
+### Luqman
+
+- Manche 1 — **La sagesse et le premier conseil** — Luqman s’adresse à son fils avec des paroles qui le guident.
+- Manche 2 — **Les parents et la responsabilité des actes** — Les conseils se poursuivent au cœur de la vie de famille.
+- Manche 3 — **La prière, la patience et le bon comportement** — Luqman évoque la conduite à tenir dans la vie quotidienne.
+
+### Maryam
+
+- Manche 1 — **L’annonce et la naissance** — Dans la solitude, Maryam reçoit une annonce inattendue.
+- Manche 2 — **Le retour auprès des siens** — Maryam revient parmi les siens avec son enfant.
+
+### Ibrahim
+
+- Manche 1 — **Face aux idoles** — Ibrahim interroge les siens sur ce qu’ils adorent.
+- Manche 2 — **Le feu** — Les paroles d’Ibrahim provoquent une réaction de son peuple.
+
+### Nuh
+
+- Manche 1 — **L’appel de Nuh à son peuple** — Nuh poursuit son appel malgré le refus de son peuple.
+- Manche 2 — **L’arche et la grande inondation** — L’eau monte, et l’arche emporte ceux qui y prennent place.
+
+### Yunus
+
+- Manche 1 — **Yunus et le poisson** — Le voyage de Yunus le mène de la mer à la terre ferme.
+
+### Musa
+
+- Manche 1 — **L’enfance de Musa** — Au cœur de l’épreuve, Allah rassure la mère de Musa.
+- Manche 2 — **Musa face à Pharaon** — Musa reçoit une mission face au pouvoir de Pharaon.
+- Manche 3 — **La sortie d’Égypte** — Les poursuivants de Musa se rapprochent au bord de la mer.
+
+### Adam
+
+- Manche 1 — **Adam, le premier homme** — Le récit d’Adam s’ouvre sur un échange avec les anges.
+  - Titre proposé pour décrire les passages de la manche : Adam et les anges.
+
+### Musa et Al-Khidr
+
+- Manche 1 — **Musa et le serviteur savant** — Musa entreprend un voyage pour apprendre.
+
+### Gens de la caverne
+
+- Manche 1 — **Le refuge dans la caverne** — De jeunes croyants prennent une décision ensemble.
+- Manche 2 — **Le long sommeil et ses leçons** — Le réveil des jeunes gens soulève de nouvelles questions.
+
+### Sulayman
+
+- Manche 1 — **Sulayman et les créatures** — Le récit de Sulayman passe de son armée au travail des djinns.
+- Manche 2 — **Sulayman et la reine de Saba** — Une lettre de Sulayman ouvre un échange avec la reine de Saba.
+
+### Ayyub
+
+- Manche 1 — **La patience d’Ayyub** — Ayyub se tourne vers Allah au milieu de son épreuve.
+
+### Zakariya
+
+- Manche 1 — **Zakariya et la naissance de Yahya** — Une annonce répond à la demande de Zakariya.
+
+### Hud
+
+- Manche 1 — **Hud et le peuple des ‘Ad** — Hud interpelle son peuple au sujet de sa conduite.
+
+### Salih
+
+- Manche 1 — **Salih et le peuple de Thamoud** — Salih invite les Thamoud à écouter son avertissement.
+
+### Shu‘ayb
+
+- Manche 1 — **Shu‘ayb et le peuple de Madyan** — Shu‘ayb appelle les siens à agir avec justice.
+
+### Dhoul-Qarnayn
+
+- Manche 1 — **Dhoul-Qarnayn et la barrière** — Un peuple demande protection à Dhoul-Qarnayn.
+
+### ‘Isa
+
+- Manche 1 — **Les miracles et la mission de ‘Isa** — Le Coran raconte des signes accordés à ‘Isa.
+
+Les cinq propositions de maquette ont été remplacées. Les trois accroches de Musa annonçaient des réponses sur le fleuve, la douceur ou les quarante nuits. Celles de Sulayman ont été recentrées sur les titres actuels et évitent de révéler la réaction des fourmis ou le choix final de la reine.
+
+## Corrections détaillées
+
+### questions-personnages.json vers la v3
+
+- **youssouf-Y01-v1**
+  - `explication` → Son père écoute le récit du rêve, puis lui donne un conseil. → Youssouf s’adresse à son père lorsqu’il lui raconte ce qu’il a vu en rêve.
+  - `sources` → ['https://quran.com/fr/joseph/4'] → ['https://quran.com/12:4?translations=31']
+  - Motif — Le passage 12:4 confirme la réponse « À son père ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y02-v1**
+  - `sources` → ['https://quran.com/fr/joseph/4'] → ['https://quran.com/12:4?translations=31']
+  - Motif — Le passage 12:4 confirme la réponse « Onze ».
+- **youssouf-Y03-v1**
+  - `question` → Dans le rêve d’enfance de Youssouf, que font les étoiles, le soleil et la lune ? → Dans le rêve de Youssouf, que font les étoiles, le soleil et la lune ?
+  - `explication` → Youssouf raconte ce geste à son père. Ce détail distingue son rêve de ceux des prisonniers et du roi. → Dans le rêve qu’il raconte à son père, les astres se prosternent devant lui.
+  - `sources` → ['https://quran.com/fr/joseph/4'] → ['https://quran.com/12:4?translations=31']
+  - Motif — Le passage 12:4 confirme la réponse « Ils se prosternent devant lui ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y04-v1**
+  - `sources` → ['https://quran.com/fr/joseph/5'] → ['https://quran.com/12:5?translations=31']
+  - Motif — Le passage 12:5 confirme la réponse « Il craint qu’ils complotent contre lui ».
+- **youssouf-Y05-v1**
+  - `sources` → ['https://quran.com/fr/joseph/6'] → ['https://quran.com/12:6?translations=31']
+  - Motif — Le passage 12:6 confirme la réponse « Ibrahim et Ishaq ».
+- **youssouf-Y06-v1**
+  - `choix` → ✓ Toute l’attention de leur père / Les réserves de leur famille / La direction d’une caravane → ✓ Gagner l’attention de leur père / Les réserves de leur famille / La direction d’une caravane
+  - `explication` → Les frères disent se sentir moins aimés. C’est leur propre jugement sur leur père. → Les frères se croient moins aimés. Ils pensent qu’en éloignant Youssouf, ils auront l’attention de leur père.
+  - `sources` → ['https://quran.com/fr/joseph/8-10'] → ['https://quran.com/12:8-10?translations=31']
+  - Motif — Le passage 12:8-10 confirme la réponse « Gagner l’attention de leur père ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y07-v1**
+  - `question` → Les frères de Youssouf veulent le tuer, mais l’un d’eux s’y oppose. Que propose-t-il ? → Quelle solution l’un des frères propose-t-il pour écarter Youssouf sans le tuer ?
+  - `sources` → ['https://quran.com/fr/joseph/10'] → ['https://quran.com/12:10?translations=31']
+  - Motif — Le passage 12:10 confirme la réponse « Le laisser dans un puits ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y08-v1**
+  - `explication` → Le père avait évoqué le loup avant leur départ. Les frères reprennent cette crainte dans leur récit. → Ya‘qoub craint qu’un loup ne dévore Youssouf. Ses fils reprennent cette crainte en racontant sa disparition.
+  - `sources` → ['https://quran.com/fr/joseph/13-17'] → ['https://quran.com/12:13-17?translations=31']
+  - Motif — Le passage 12:13-17 confirme la réponse « L’attaque d’un loup ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y09-v1**
+  - `explication` → La tunique est tachée d’un faux sang. Ya‘qoub ne les croit pas et répond : « Il ne me reste plus qu’une belle patience. » → Ils apportent la tunique avec du faux sang. Leur père met en doute leur récit et choisit de patienter.
+  - `sources` → ['https://quran.com/fr/joseph/18'] → ['https://quran.com/12:18?translations=31']
+  - Motif — Le passage 12:18 confirme la réponse « Une tunique tachée de sang ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y12-v1**
+  - `sources` → ['https://quran.com/fr/joseph/22'] → ['https://quran.com/12:22?translations=31']
+  - Motif — Le passage 12:22 confirme la réponse « La sagesse et le savoir ».
+- **youssouf-Y14-v1**
+  - `explication` → Un témoin propose d’examiner le sens de la déchirure. Le mari peut alors vérifier lui-même cet indice. → Le témoin propose de regarder où la tunique est déchirée. La déchirure dans le dos appuie la version de Youssouf.
+  - `sources` → ['https://quran.com/fr/joseph/26-28'] → ['https://quran.com/12:26-28?translations=31']
+  - Motif — Le passage 12:26-28 confirme la réponse « Elle est déchirée dans le dos ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y51-v1**
+  - `sources` → ['https://quran.com/fr/joseph/35'] → ['https://quran.com/12:35?translations=31']
+  - Motif — Le passage 12:35 confirme la réponse « L’emprisonner pour un temps ».
+- **youssouf-Y17-v1**
+  - `explication` → Les deux hommes disent ce qu’ils ont remarqué de sa conduite en lui demandant son aide. → Les deux hommes expliquent qu’ils tiennent Youssouf pour un homme de bien.
+  - `sources` → ['https://quran.com/fr/joseph/36'] → ['https://quran.com/12:36?translations=31']
+  - Motif — Le passage 12:36 confirme la réponse « Ils voient en lui un homme de bien ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y19-v1**
+  - `sources` → ['https://quran.com/fr/joseph/38'] → ['https://quran.com/12:38?translations=31']
+  - Motif — Le passage 12:38 confirme la réponse « Ibrahim, Ishaq et Ya‘qoub ».
+- **youssouf-Y20-v1**
+  - `sources` → ['https://quran.com/fr/joseph/39-40'] → ['https://quran.com/12:39-40?translations=31']
+  - Motif — Le passage 12:39-40 confirme la réponse « Adorer Allah seul ».
+- **youssouf-Y21-v1**
+  - `question` → Quand l’un des deux prisonniers est sur le point d’être libéré, que lui demande Youssouf ? → Que demande Youssouf au compagnon de prison dont il pense qu’il sera libéré ?
+  - `lien` → 12:41-42 → 12:42
+  - `sources` → ['https://quran.com/fr/joseph/41-42'] → ['https://quran.com/12:42?translations=31']
+  - Motif — Le passage 12:42 confirme la réponse « De parler de lui à son maître ». La révision précise la formulation, le passage ou le fait demandé.
+- **youssouf-Y24-v1**
+  - `lien` → 12:44-46 → 12:45-46
+  - `sources` → ['https://quran.com/fr/joseph/44-46'] → ['https://quran.com/12:45-46?translations=31']
+  - Motif — Le passage 12:45-46 confirme la réponse « Son ancien compagnon de prison libéré ». La révision précise la formulation, le passage ou le fait demandé.
+- **youssouf-Y25-v1**
+  - `question` → L’ancien prisonnier vient trouver Youssouf en prison. Quelle qualité lui reconnaît-il en l’interpellant ? → Quelle qualité l’ancien compagnon de prison reconnaît-il à Youssouf en lui rapportant le rêve du roi ?
+  - `choix` → ✓ Il dit la vérité / Il dirige les moissons / Il connaît les routes → ✓ Sa sincérité / Son habileté à diriger les récoltes / Sa connaissance des routes
+  - `explication` → C’est en faisant appel à sa véracité que l’homme lui rapporte les images vues par le roi. → L’ancien compagnon s’adresse à Youssouf comme à un homme qui dit vrai.
+  - `sources` → ['https://quran.com/fr/joseph/46'] → ['https://quran.com/12:46?translations=31']
+  - Motif — Le passage 12:46 confirme la réponse « Sa sincérité ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y26-v1**
+  - `sources` → ['https://quran.com/fr/joseph/47'] → ['https://quran.com/12:47?translations=31']
+  - Motif — Le passage 12:47 confirme la réponse « Sept ans ».
+- **youssouf-Y28-v1**
+  - `sources` → ['https://quran.com/fr/joseph/48'] → ['https://quran.com/12:48?translations=31']
+  - Motif — Le passage 12:48 confirme la réponse « À nourrir les gens durant la disette ».
+- **youssouf-Y31-v1**
+  - `question` → Une fois libéré de prison, quelle responsabilité Youssouf demande-t-il au roi ? → Quelle responsabilité Youssouf demande-t-il au roi ?
+  - `lien` → 12:54-55 → 12:55
+  - `sources` → ['https://quran.com/fr/joseph/54-55'] → ['https://quran.com/12:55?translations=31']
+  - Motif — Le passage 12:55 confirme la réponse « Gérer les réserves du pays ». La révision précise la formulation, le passage ou le fait demandé.
+- **youssouf-Y32-v1**
+  - `sources` → ['https://quran.com/fr/joseph/58'] → ['https://quran.com/12:58?translations=31']
+  - Motif — Le passage 12:58 confirme la réponse « Youssouf reconnaît ses frères, eux ne le reconnaissent pas ».
+- **youssouf-Y33-v1**
+  - `choix` → ✓ Un frère qu’ils ont du même père / Leur père en personne / Le voyageur qui avait trouvé le puits → ✓ Le petit frère de Youssouf / Leur père en personne / Le voyageur qui avait trouvé le puits
+  - `explication` → Youssouf lie le prochain ravitaillement à la venue de ce frère. → Youssouf demande qu’ils ramènent leur frère du côté de leur père. Il lie leur prochain ravitaillement à sa venue.
+  - `sources` → ['https://quran.com/fr/joseph/59-60'] → ['https://quran.com/12:59-60?translations=31']
+  - Motif — Le passage 12:59-60 confirme la réponse « Le petit frère de Youssouf ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y35-v1**
+  - `choix` → Promettre de rapporter deux fois plus de provisions / ✓ Promettre devant Allah de le ramener, sauf s’ils sont encerclés / Promettre de revenir le soir même → Promettre de rapporter deux fois plus de provisions / ✓ Jurer devant Allah de le ramener, sauf s’ils en sont empêchés / Promettre de revenir le soir même
+  - `explication` → Le père fait préciser leur responsabilité et prend Allah à témoin de leur engagement. → Ya‘qoub exige un engagement au nom d’Allah avant de le laisser partir. Il prévoit le cas où ses fils seraient encerclés.
+  - `sources` → ['https://quran.com/fr/joseph/66'] → ['https://quran.com/12:66?translations=31']
+  - Motif — Le passage 12:66 confirme la réponse « Jurer devant Allah de le ramener, sauf s’ils en sont empêchés ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y37-v1**
+  - `question` → Quand Youssouf garde son petit frère auprès de lui en Égypte, que lui révèle-t-il ? → Quand le petit frère de Youssouf arrive en Égypte, que lui révèle Youssouf en le prenant à part ?
+  - `sources` → ['https://quran.com/fr/joseph/69'] → ['https://quran.com/12:69?translations=31']
+  - Motif — Le passage 12:69 confirme la réponse « Qu’il est son frère ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y41-v1**
+  - `sources` → ['https://quran.com/fr/joseph/78-79'] → ['https://quran.com/12:78-79?translations=31']
+  - Motif — Le passage 12:78-79 confirme la réponse « Que l’un d’eux reste à la place du frère retenu ».
+- **youssouf-Y42-v1**
+  - `question` → Quand le petit frère de Youssouf est retenu en Égypte, lequel des grands frères décide de rester là-bas au lieu de rentrer ? → Quand le petit frère de Youssouf est retenu en Égypte, que décide le frère qui prend la parole après leur discussion ?
+  - `choix` → Tous les grands frères / ✓ L'aîné des frères / Aucun : ils rentrent tous → De rentrer immédiatement avec tous les autres / ✓ De rester sur place / De demander à leur père de venir en Égypte
+  - `explication` → Il dit qu'il ne partira pas avant que son père l'y autorise ou qu'Allah juge en sa faveur. → Le frère dit qu’il restera jusqu’à ce que son père le lui permette ou qu’Allah décide en sa faveur.
+  - `sources` → ['https://quran.com/fr/joseph/80'] → ['https://quran.com/12:80?translations=31', 'https://quran.com/12:80/tafsirs/14']
+  - Motif — Ibn Kathir rapporte des avis différents sur l’identité ou le rang du frère. La question porte désormais sur sa décision, que le verset établit.
+- **youssouf-Y43-v1**
+  - `sources` → ['https://quran.com/fr/joseph/86'] → ['https://quran.com/12:86?translations=31']
+  - Motif — Le passage 12:86 confirme la réponse « À Allah ».
+- **youssouf-Y45-v1**
+  - `question` → Lors de leur dernière visite en Égypte, que demandent les frères de Youssouf en expliquant que la famine a touché leur famille ? → Lors de leur dernière visite en Égypte, que demandent les frères de Youssouf pour leur ravitaillement ?
+  - `choix` → ✓ Une pleine mesure de provisions et de la charité / Une place à la cour et des terres / Des chameaux pour repartir avant la nuit → ✓ Une pleine mesure de provisions / Une place à la cour et des terres / Des chameaux pour repartir avant la nuit
+  - `explication` → Ils expliquent que les marchandises qu’ils ont pu apporter sont de faible valeur. → Les frères disent avoir apporté une marchandise de faible valeur. Ils demandent une pleine mesure et sollicitent la charité.
+  - `sources` → ['https://quran.com/fr/joseph/88'] → ['https://quran.com/12:88?translations=31']
+  - Motif — Le passage 12:88 confirme la réponse « Une pleine mesure de provisions ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y46-v1**
+  - `choix` → Le courage et l’éloquence / ✓ La piété et la patience / La force et la rapidité → Le courage et l’éloquence / ✓ La crainte d’Allah et la patience / La force et la rapidité
+  - `sources` → ['https://quran.com/fr/joseph/90'] → ['https://quran.com/12:90?translations=31']
+  - Motif — Le passage 12:90 confirme la réponse « La crainte d’Allah et la patience ». La révision simplifie la formulation ou la rapproche du passage.
+- **youssouf-Y47-v1**
+  - `question` → Quand les frères de Youssouf reconnaissent leur faute, comment répond-il ? → Quand les frères de Youssouf reconnaissent leur faute, comment les traite-t-il ?
+  - `choix` → Il leur demande de retourner au puits / Il leur demande de lui restituer son prix de vente / ✓ Il renonce aux reproches et demande qu’Allah leur pardonne → Il leur demande de retourner au puits / Il leur demande de lui restituer son prix de vente / ✓ Il leur épargne les reproches
+  - `explication` → Après leur aveu, Youssouf leur parle du pardon d’Allah. Il invite ensuite toute la famille à le rejoindre. → Youssouf leur dit qu’ils ne seront pas réprimandés ce jour-là. Il demande aussi à Allah de leur pardonner.
+  - `lien` → 12:91-93 → 12:91-92
+  - `sources` → ['https://quran.com/fr/joseph/91-93'] → ['https://quran.com/12:91-92?translations=31']
+  - Motif — Le passage 12:91-92 confirme la réponse « Il leur épargne les reproches ». La révision précise la formulation, le passage ou le fait demandé.
+- **youssouf-Y48-v1**
+  - `explication` → Youssouf avait envoyé sa tunique à son père en annonçant ce qui arriverait. → À l’arrivée du porteur de la bonne nouvelle, la tunique est appliquée sur le visage de Ya‘qoub, qui retrouve la vue.
+  - `lien` → 12:93-96 → 12:96
+  - `sources` → ['https://quran.com/fr/joseph/93-96'] → ['https://quran.com/12:96?translations=31']
+  - Motif — Le passage 12:96 confirme la réponse « La vue ». La révision précise la formulation, le passage ou le fait demandé.
+- **youssouf-Y49-v1**
+  - `lien` → 12:99-100 → 12:100
+  - `sources` → ['https://quran.com/fr/joseph/99-100'] → ['https://quran.com/12:100?translations=31']
+  - Motif — Le passage 12:100 confirme la réponse « La prosternation lors des retrouvailles familiales ». La révision précise la formulation, le passage ou le fait demandé.
+- **luqman-L01-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:12?translations=31']
+  - Motif — Le passage 31:12 confirme la réponse « La sagesse ».
+- **luqman-L02-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:12?translations=31']
+  - Motif — Le passage 31:12 confirme la réponse « À celui qui est reconnaissant ».
+- **luqman-L03-v1**
+  - `question` → Quel est le premier conseil de Luqman à son fils ? → Quel conseil Luqman donne-t-il à son fils au début de leur échange ?
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:13?translations=31']
+  - Motif — Le passage 31:13 confirme la réponse « Ne rien associer à Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **luqman-L04-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:13?translations=31']
+  - Motif — Le passage 31:13 confirme la réponse « Une injustice énorme ».
+- **luqman-L05-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:14?translations=31']
+  - Motif — Le passage 31:14 confirme la réponse « Deux ans ».
+- **luqman-L06-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:14?translations=31']
+  - Motif — Le passage 31:14 confirme la réponse « Envers ses parents ».
+- **luqman-L07-v1**
+  - `question` → Dans le récit de Luqman, si ses parents le poussent à associer quelqu’un à Allah, que doit faire l’enfant ? → Si ses parents le poussent à adorer d’autres divinités avec Allah, comment doit-il agir envers eux au quotidien ?
+  - `choix` → Les quitter définitivement / Leur obéir pour éviter un conflit / ✓ Ne pas leur obéir sur ce point, mais rester bien avec eux → Rompre tout lien avec eux / Faire ce qu’ils demandent pour éviter un conflit / ✓ Continuer à bien les traiter
+  - `explication` → Il ne leur obéit pas dans ce domaine, mais reste bon avec eux dans la vie courante. → Le passage demande de ne pas leur obéir sur ce point et de continuer à vivre avec eux convenablement.
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:15?translations=31']
+  - Motif — Le passage 31:15 confirme la réponse « Continuer à bien les traiter ». La révision simplifie la formulation ou la rapproche du passage.
+- **luqman-L08-v1**
+  - `explication` → Même cachée dans un rocher, dans les cieux ou sur la terre, Allah la ramènera : Il est subtil et parfaitement informé. → Luqman explique qu’Allah fera venir même ce qui pèse autant qu’un grain de moutarde, où que cela se trouve.
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:16?translations=31']
+  - Motif — Le passage 31:16 confirme la réponse « Allah la ramènera, même cachée dans un rocher ». La révision simplifie la formulation ou la rapproche du passage.
+- **luqman-L09-v1**
+  - `question` → Dans la sourate Luqman, quels conseils Luqman donne-t-il à son fils au verset 17 ? → Quel acte d’adoration Luqman demande-t-il à son fils d’accomplir ?
+  - `choix` → Se marier, travailler et épargner / Étudier, voyager et commercer / ✓ Accomplir la prière, recommander le bien, interdire le mal et patienter → Le pèlerinage / Le jeûne / ✓ La prière
+  - `explication` → Luqman recommande la prière, le bien, l’interdiction du mal et la patience face aux épreuves. → Luqman demande à son fils d’accomplir la prière. Il lui conseille aussi de recommander le bien et de patienter dans les épreuves.
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:17?translations=31']
+  - Motif — Le passage 31:17 confirme la réponse « La prière ». La révision simplifie la formulation ou la rapproche du passage.
+- **luqman-L10-v1**
+  - `question` → Quelle attitude Luqman interdit-il à son fils au verset 18 ? → Quelle façon de marcher Luqman déconseille-t-il à son fils ?
+  - `choix` → Le silence / ✓ L’orgueil : marcher en se pavanant / La timidité → Marcher lentement / ✓ Marcher avec orgueil / Marcher en silence
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:18?translations=31']
+  - Motif — Le passage 31:18 confirme la réponse « Marcher avec orgueil ». La révision simplifie la formulation ou la rapproche du passage.
+- **luqman-L11-v1**
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:19?translations=31']
+  - Motif — Le passage 31:19 confirme la réponse « En baissant la voix ».
+- **luqman-L12-v1**
+  - `question` → Dans ses conseils à son fils, quelle voix Luqman juge-t-il la plus désagréable ? → Dans ses conseils à son fils, à quel animal Luqman associe-t-il la voix la plus désagréable ?
+  - `sources` → ['https://quran.com/31'] → ['https://quran.com/31:19?translations=31']
+  - Motif — Le passage 31:19 confirme la réponse « Celle de l’âne ». La révision simplifie la formulation ou la rapproche du passage.
+- **maryam-M01-v1**
+  - `explication` → Maryam cherche refuge auprès du Tout Miséricordieux et lui dit de s’éloigner s’il craint Dieu. → Maryam cherche refuge auprès du Tout Miséricordieux. Elle s’adresse à l’homme en lui rappelant la crainte d’Allah.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:18?translations=31']
+  - Motif — Le passage 19:18 confirme la réponse « Qu’elle cherche refuge auprès du Tout Miséricordieux ». La révision simplifie la formulation ou la rapproche du passage.
+- **maryam-M02-v1**
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:19?translations=31']
+  - Motif — Le passage 19:19 confirme la réponse « Un fils pur ».
+- **maryam-M03-v1**
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:21?translations=31']
+  - Motif — Le passage 19:21 confirme la réponse « C’est facile pour Allah ».
+- **maryam-M04-v1**
+  - `question` → Maryam enfante près d’un palmier. Que lui demande la voix pour se nourrir ? → Quand Maryam est près du palmier, que lui demande la voix pour qu’elle obtienne des dattes ?
+  - `explication` → Allah lui montre une source et lui demande de secouer le palmier, d’où tomberont des dattes mûres. → La voix lui demande de secouer le tronc pour faire tomber des dattes mûres.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:25?translations=31']
+  - Motif — Le passage 19:25 confirme la réponse « Secouer le tronc du palmier ». La révision simplifie la formulation ou la rapproche du passage.
+- **maryam-M05-v1**
+  - `question` → Après la naissance de son enfant, que doit répondre Maryam si elle voit quelqu’un ? → Après la naissance de son enfant, quel engagement Maryam doit-elle annoncer à ceux qu’elle rencontre ?
+  - `choix` → Qu’elle cherche de l’eau / Qu’elle est la sœur d’un prophète / ✓ Qu’elle a fait vœu de jeûne et ne parlera à personne ce jour-là → Qu’elle cherche de l’eau / Qu’elle est la sœur d’un prophète / ✓ Qu’elle s’abstient de parler ce jour-là
+  - `explication` → Elle doit dire qu’elle s’est engagée à un jeûne envers le Tout Miséricordieux et ne parlera à aucun humain ce jour-là. → Maryam annonce un jeûne voué au Tout Miséricordieux et précise qu’elle ne parlera à personne ce jour-là.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:26?translations=31']
+  - Motif — Le passage 19:26 confirme la réponse « Qu’elle s’abstient de parler ce jour-là ». La révision simplifie la formulation ou la rapproche du passage.
+- **maryam-M06-v1**
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:29-30?translations=31']
+  - Motif — Le passage 19:29-30 confirme la réponse « L’enfant, dans son berceau ».
+- **maryam-M07-v1**
+  - `question` → Dans le berceau, que dit l’enfant de Maryam de lui-même ? → Dans le berceau, comment l’enfant de Maryam se présente-t-il dans ses premiers mots ?
+  - `choix` → Qu’il est un roi envoyé par le peuple / Qu’il est un sage venu d’ailleurs / ✓ Qu’il est le serviteur d’Allah, qui lui a donné le Livre et l’a fait prophète → Qu’il est un roi envoyé par le peuple / Qu’il est un sage venu d’ailleurs / ✓ Comme un serviteur d’Allah
+  - `explication` → L’enfant dit être le serviteur d’Allah, qui lui a donné le Livre et l’a fait prophète. → L’enfant se présente d’abord comme un serviteur d’Allah. Il dit ensuite qu’Allah lui a donné le Livre et l’a fait prophète.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:30?translations=31']
+  - Motif — Le passage 19:30 confirme la réponse « Comme un serviteur d’Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **maryam-M08-v1**
+  - `question` → Dans le berceau, l’enfant de Maryam dit ce qui lui est prescrit tant qu’il vivra. Quoi ? → Quelle pratique liée aux biens l’enfant de Maryam dit-il devoir observer toute sa vie ?
+  - `choix` → L’étude et le voyage / Le combat et l’exil / ✓ La prière et l’aumône légale → Le commerce / Le prêt / ✓ L’aumône obligatoire
+  - `explication` → L’enfant dit qu’Allah lui a prescrit la prière et l’aumône légale tant qu’il vivra. → L’enfant dit qu’Allah lui recommande l’aumône obligatoire et la prière tant qu’il vivra.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:31?translations=31']
+  - Motif — Le passage 19:31 confirme la réponse « L’aumône obligatoire ». La révision simplifie la formulation ou la rapproche du passage.
+- **ibrahim-I01-v1**
+  - `question` → Quand Ibrahim interroge son peuple sur les statues que ce peuple adore, comment justifie-t-il cette adoration ? → Quand Ibrahim interroge les siens sur les statues, comment justifient-ils leur adoration ?
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:52-53?translations=31']
+  - Motif — Le passage 21:52-53 confirme la réponse « Leurs ancêtres les adoraient déjà ». La révision simplifie la formulation ou la rapproche du passage.
+- **ibrahim-I02-v1**
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:56?translations=31']
+  - Motif — Le passage 21:56 confirme la réponse « Le Seigneur des cieux et de la terre, qui les a créés ».
+- **ibrahim-I03-v1**
+  - `explication` → Il brise les statues, à l’exception de la plus grande, peut-être pour qu’ils reviennent l’interroger. → Ibrahim brise les statues et en laisse une intacte, la plus grande.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:58?translations=31']
+  - Motif — Le passage 21:58 confirme la réponse « Il les met en morceaux, sauf la plus grande ». La révision simplifie la formulation ou la rapproche du passage.
+- **ibrahim-I04-v1**
+  - `choix` → ✓ La plus grande l’a fait : demandez-leur si elles peuvent parler / Il garde le silence / Oui, par ordre du roi → ✓ Il les renvoie à la plus grande des statues / Il garde le silence / Oui, par ordre du roi
+  - `explication` → Il leur répond que la plus grande des statues l’a fait, et qu’ils n’ont qu’à leur demander si elles parlent. → Ibrahim met la plus grande statue en cause et invite les gens à les interroger si elles peuvent parler. Il les amène ainsi à constater qu’elles ne parlent pas.
+  - `lien` → 21:63 → 21:63-65
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:63-65?translations=31']
+  - Motif — Le passage 21:63-65 confirme la réponse « Il les renvoie à la plus grande des statues ». La révision précise la formulation, le passage ou le fait demandé.
+- **ibrahim-I05-v1**
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:65-66?translations=31']
+  - Motif — Le passage 21:65-66 confirme la réponse « Qu’elles ne parlent pas ».
+- **ibrahim-I06-v1**
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:66-67?translations=31']
+  - Motif — Le passage 21:66-67 confirme la réponse « D’adorer ce qui ne peut ni leur être utile ni leur nuire ».
+- **ibrahim-I07-v1**
+  - `question` → Furieux contre Ibrahim, que décide son peuple contre lui ? → Quel sort le peuple d’Ibrahim décide-t-il de lui faire subir ?
+  - `explication` → Ils décident de le brûler pour venger leurs divinités. → Son peuple propose de le brûler pour défendre ses divinités.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:68?translations=31']
+  - Motif — Le passage 21:68 confirme la réponse « Le brûler ». La révision simplifie la formulation ou la rapproche du passage.
+- **ibrahim-I08-v1**
+  - `choix` → ✓ De devenir fraîcheur et salut pour Ibrahim / De s’éteindre aussitôt / De ne brûler que les idoles → ✓ D’être fraîcheur et salut pour Ibrahim / De s’éteindre aussitôt / De ne brûler que les idoles
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:69?translations=31']
+  - Motif — Le passage 21:69 confirme la réponse « D’être fraîcheur et salut pour Ibrahim ». La révision simplifie la formulation ou la rapproche du passage.
+- **nuh-N01-v1**
+  - `sources` → ['https://quran.com/29'] → ['https://quran.com/29:14?translations=31']
+  - Motif — Le passage 29:14 confirme la réponse « 950 ans ».
+- **nuh-N02-v1**
+  - `choix` → Ils lui demandent un miracle puis le suivent / ✓ Ils se bouchent les oreilles avec les doigts et se couvrent de leurs vêtements / Ils l’écoutent et le suivent tous → Ils lui demandent un miracle puis le suivent / ✓ Ils se bouchent les oreilles / Ils l’écoutent et le suivent tous
+  - `explication` → Nuh se plaint à Allah : chaque fois qu’il les appelle, ils se bouchent les oreilles et persistent dans leur orgueil. → Nuh raconte que les gens se bouchent les oreilles lorsqu’il les appelle. Ils se couvrent aussi de leurs vêtements.
+  - `sources` → ['https://quran.com/71'] → ['https://quran.com/71:7?translations=31']
+  - Motif — Le passage 71:7 confirme la réponse « Ils se bouchent les oreilles ». La révision simplifie la formulation ou la rapproche du passage.
+- **nuh-N03-v1**
+  - `explication` → Nuh leur dit : « Implorez le pardon de votre Seigneur. » Allah enverra alors la pluie, et accordera des biens, des enfants, des jardins et des rivières. → Nuh appelle son peuple à demander pardon à son Seigneur. Il évoque ensuite la pluie et les autres bienfaits qu’Allah peut lui accorder.
+  - `sources` → ['https://quran.com/71'] → ['https://quran.com/71:10-12?translations=31']
+  - Motif — Le passage 71:10-12 confirme la réponse « Implorer le pardon d’Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **nuh-N05-v1**
+  - `choix` → Quitter le pays seul / Creuser des puits pour son peuple / ✓ Construire l’arche sous Ses yeux → Quitter le pays seul / Creuser des puits pour son peuple / ✓ Construire une arche
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:37?translations=31']
+  - Motif — Le passage 11:37 confirme la réponse « Construire une arche ». La révision simplifie la formulation ou la rapproche du passage.
+- **nuh-N06-v1**
+  - `explication` → Chaque fois qu’ils passent, ils se moquent de lui. Nuh répond qu’ils sauront bientôt qui recevra le châtiment. → Les chefs de son peuple se moquent de lui lorsqu’ils le voient construire l’arche.
+  - `lien` → 11:38-39 → 11:38
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:38?translations=31']
+  - Motif — Le passage 11:38 confirme la réponse « Ils se moquent de lui ». La révision précise la formulation, le passage ou le fait demandé.
+- **nuh-N07-v1**
+  - `question` → Au moment de la grande inondation, que doit embarquer Nuh dans l’arche, en plus de sa famille et des croyants ? → Au moment de la grande inondation, que commande Allah à Nuh d’embarquer par couples ?
+  - `choix` → Tous les animaux du pays / Les richesses de son peuple / ✓ Un couple de chaque espèce → ✓ Des animaux / Des outils / Des réserves de grain
+  - `explication` → Allah lui ordonne de charger un couple de chaque espèce, sa famille sauf celui contre qui la parole a été prononcée, et les croyants. → Allah lui ordonne d’embarquer un couple de chaque espèce, ainsi que les croyants et les membres de sa famille concernés par l’ordre.
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:40?translations=31']
+  - Motif — 11:40 confirme la réponse « Des animaux ». La relecture a rectifié la case cochée dans la v2 pour l’aligner sur le passage et l’explication.
+- **nuh-N08-v1**
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:42-43?translations=31']
+  - Motif — Le passage 11:42-43 confirme la réponse « Qu’il se réfugiera sur une montagne ».
+- **nuh-N09-v1**
+  - `explication` → L’eau se retire, l’ordre est accompli, et l’arche s’immobilise sur le mont Al-Joudi. → Lorsque l’eau se retire, le verset dit que l’arche s’immobilise sur Al-Joudi. Le tafsir d’Ibn Kathir explique qu’Al-Joudi est une montagne.
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:44?translations=31', 'https://quran.com/11:44/tafsirs/14']
+  - Motif — Le passage 11:44 confirme la réponse « Al-Joudi ». La révision simplifie la formulation ou la rapproche du passage.
+- **yunus-U01-v1**
+  - `explication` → Yunus est appelé Dhoun-Noun, « celui du poisson », car il fut avalé par un grand poisson. Dhoul-Kifl et Dhoul-Qarnayn sont d’autres personnages. → Le verset emploie le surnom Dhoun-Noun. Le tafsir d’Ibn Kathir l’identifie comme Yunus, le prophète du récit du poisson.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:87?translations=31', 'https://quran.com/21:87/tafsirs/14']
+  - Motif — Le passage 21:87 confirme la réponse « Dhoun-Noun, « l’homme au poisson » ». La révision simplifie la formulation ou la rapproche du passage.
+- **yunus-U02-v1**
+  - `explication` → Yunus part, irrité, et s’enfuit vers le bateau comble. → Le passage raconte que Yunus s’enfuit vers un bateau chargé, avant le tirage au sort et l’épisode du poisson.
+  - `sources` → ['https://quran.com/37'] → ['https://quran.com/37:140?translations=31']
+  - Motif — Le passage 37:140 confirme la réponse « Vers un bateau chargé ». La révision simplifie la formulation ou la rapproche du passage.
+- **yunus-U03-v1**
+  - `explication` → Les passagers tirent au sort, et Yunus est du nombre des perdants. Il est jeté à l’eau, puis le poisson l’avale. → Un tirage au sort désigne Yunus pour être jeté à la mer. Le verset suivant raconte que le poisson l’avale.
+  - `lien` → 37:141 → 37:141-142
+  - `sources` → ['https://quran.com/37'] → ['https://quran.com/37:141-142?translations=31']
+  - Motif — Le passage 37:141-142 confirme la réponse « Par un tirage au sort qu’il perd ». La révision précise la formulation, le passage ou le fait demandé.
+- **yunus-U04-v1**
+  - `question` → Dans les ténèbres, à l’intérieur du poisson, quelle invocation Yunus adresse-t-il à Allah ? → Dans les ténèbres, que reconnaît Yunus au sujet de sa conduite ?
+  - `choix` → ✓ « Pas de divinité à part Toi ! Gloire à Toi ! J’ai été du nombre des injustes. » / « Seigneur, fais périr mon peuple. » / « Seigneur, donne-moi un royaume. » → Qu’il n’a commis aucune faute / ✓ Qu’il a été du nombre des injustes / Qu’il a toujours obéi dans cette épreuve
+  - `explication` → Yunus reconnaît la grandeur d’Allah et sa propre faute. Allah l’exauce et le sauve de l’angoisse : ainsi sauve-t-Il les croyants. → Yunus glorifie Allah et reconnaît sa faute. Allah répond à son appel et le délivre de l’angoisse.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:87-88?translations=31']
+  - Motif — 21:87 confirme la réponse « Qu’il a été du nombre des injustes ». La relecture a rectifié la case cochée dans la v2 pour l’aligner sur le passage et l’explication.
+- **yunus-U05-v1**
+  - `sources` → ['https://quran.com/37'] → ['https://quran.com/37:143-144?translations=31']
+  - Motif — Le passage 37:143-144 confirme la réponse « Il était de ceux qui glorifient Allah ».
+- **yunus-U07-v1**
+  - `explication` → Allah rejette Yunus sur la terre nue, le corps épuisé, puis fait pousser au-dessus de lui un plant de courge. → Le verset 145 décrit l’état de Yunus lorsqu’il est rejeté sur la terre. Hamidullah traduit la plante du verset 146 par un plant de courge.
+  - `sources` → ['https://quran.com/37'] → ['https://quran.com/37:145-146?translations=31']
+  - Motif — Le passage 37:145-146 confirme la réponse « Un plant de courge ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS01-v1**
+  - `sources` → ['https://quran.com/28'] → ['https://quran.com/28:7?translations=31']
+  - Motif — Le passage 28:7 confirme la réponse « Le mettre dans le fleuve ».
+- **musa-MS02-v1**
+  - `choix` → ✓ La famille de Pharaon / Une caravane de passage / Des pêcheurs → ✓ Les gens de Pharaon / Une caravane de passage / Des pêcheurs
+  - `explication` → La famille de Pharaon recueille l’enfant, celui-là même qui deviendra plus tard leur adversaire. → Les gens de Pharaon recueillent Musa après que sa mère l’a confié au flot.
+  - `sources` → ['https://quran.com/28'] → ['https://quran.com/28:8?translations=31']
+  - Motif — Le passage 28:8 confirme la réponse « Les gens de Pharaon ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS03-v1**
+  - `explication` → La femme de Pharaon dit : « Ne le tuez pas. Il pourrait nous être utile, ou nous l’adopterons comme fils. » → La femme de Pharaon demande qu’on épargne l’enfant et évoque la possibilité de l’adopter.
+  - `sources` → ['https://quran.com/28'] → ['https://quran.com/28:9?translations=31']
+  - Motif — Le passage 28:9 confirme la réponse « La femme de Pharaon ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS04-v1**
+  - `question` → Le bébé Musa refuse toutes les nourrices du palais. Comment retourne-t-il auprès de sa mère ? → Quand Musa ne prend le lait d’aucune nourrice, qui propose une famille pour s’occuper de lui ?
+  - `choix` → Pharaon fait chercher sa mère dans la ville / Sa mère se fait engager comme servante au palais / ✓ Sa sœur propose une famille pour l’allaiter : celle de sa propre mère → Une servante de Pharaon / ✓ Sa sœur / La femme de Pharaon
+  - `explication` → Sa sœur propose une famille qui prendra soin de lui. Allah le rend ainsi à sa mère, pour que ses yeux se réjouissent et qu’elle sache que Sa promesse est vraie. → La sœur de Musa propose une famille qui prendra soin de lui. Le passage raconte ensuite qu’Allah le rend à sa mère.
+  - `sources` → ['https://quran.com/28'] → ['https://quran.com/28:12-13?translations=31']
+  - Motif — 28:12 confirme la réponse « Sa sœur ». La relecture a rectifié la case cochée dans la v2 pour l’aligner sur le passage et l’explication.
+- **musa-MS05-v1**
+  - `question` → Quand Allah parle à Musa pour la première fois, Il lui demande ce qu’il tient dans sa main droite. Que répond Musa ? → Quand Allah lui demande ce qu’il tient dans sa main droite, que répond Musa ?
+  - `explication` → Musa répond que c’est son bâton : il s’appuie dessus et s’en sert pour faire tomber des feuilles pour ses moutons. → Musa répond qu’il tient son bâton. Il explique qu’il s’appuie dessus et s’en sert pour faire tomber des feuilles pour ses moutons.
+  - `sources` → ['https://quran.com/20'] → ['https://quran.com/20:17-18?translations=31']
+  - Motif — Le passage 20:17-18 confirme la réponse « Son bâton ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS06-v1**
+  - `question` → Avant d’aller vers Pharaon, quelle aide Musa demande-t-il à Allah, en plus d’une poitrine ouverte et d’une langue déliée ? → Avant d’aller vers Pharaon, qui Musa demande-t-il à Allah de lui donner comme soutien ?
+  - `choix` → Une armée pour le protéger / De l’or pour convaincre Pharaon / ✓ Que son frère Haroun l’aide dans sa mission → Une armée pour le protéger / De l’or pour convaincre Pharaon / ✓ Son frère Haroun
+  - `explication` → Musa demande : « Seigneur, ouvre-moi ma poitrine, facilite ma mission, dénoue ma langue », puis lui demande d’associer son frère Haroun à sa mission. → Musa demande un soutien parmi les siens. Il désigne son frère Haroun pour partager sa mission.
+  - `lien` → 20:25-32 → 20:29-32
+  - `sources` → ['https://quran.com/20'] → ['https://quran.com/20:29-32?translations=31']
+  - Motif — Le passage 20:29-32 confirme la réponse « Son frère Haroun ». La révision précise la formulation, le passage ou le fait demandé.
+- **musa-MS07-v1**
+  - `explication` → Allah leur dit de parler à Pharaon avec douceur, peut-être se rappellera-t-il ou craindra-t-il. Une leçon sur la manière d’appeler au bien, même face à un tyran. → Allah demande à Musa et à Haroun de s’adresser à Pharaon avec douceur pour qu’il puisse se rappeler ou craindre.
+  - `sources` → ['https://quran.com/20'] → ['https://quran.com/20:43-44?translations=31']
+  - Motif — Le passage 20:43-44 confirme la réponse « Avec douceur ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS08-v1**
+  - `explication` → Allah dit à Musa de jeter ce qu’il tient : son bâton avale ce que les magiciens ont fabriqué, car ce n’est qu’une ruse de magicien. → Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Il avait désigné cet objet comme son bâton quelques versets plus haut.
+  - `sources` → ['https://quran.com/20'] → ['https://quran.com/20:69?translations=31', 'https://quran.com/20:18?translations=31']
+  - Motif — Le passage 20:69 confirme la réponse « Il avale ce que les magiciens ont fabriqué ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS09-v1**
+  - `question` → Après avoir vu le signe de Musa, que font les magiciens de Pharaon ? → Après avoir vu le signe de Musa, quelle déclaration les magiciens font-ils ?
+  - `choix` → Ils recommencent leurs tours / ✓ Ils se prosternent et croient au Seigneur de Musa et Haroun / Ils s’enfuient de la ville → Ils disent qu’ils suivent toujours Pharaon / ✓ Ils déclarent croire au Seigneur de Musa et Haroun / Ils disent que le concours doit recommencer
+  - `explication` → Les magiciens se jettent prosternés et disent : « Nous avons foi au Seigneur de Haroun et de Musa ! » → Les magiciens se prosternent et déclarent leur foi au Seigneur de Haroun et de Musa.
+  - `sources` → ['https://quran.com/20'] → ['https://quran.com/20:70?translations=31']
+  - Motif — Le passage 20:70 confirme la réponse « Ils déclarent croire au Seigneur de Musa et Haroun ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS10-v1**
+  - `question` → Pharaon et son armée arrivent en vue de Musa et de son peuple, bloqués au bord de la mer. Que répond Musa à ceux qui ont peur ? → Alors que l’armée de Pharaon approche, quelle assurance Musa donne-t-il à ses compagnons ?
+  - `choix` → « Retournons en Égypte. » / ✓ « Mon Seigneur est avec moi, Il va me guider. » / « Rendons-nous à Pharaon. » → L’armée de Pharaon s’est déjà retirée / ✓ Son Seigneur est avec lui et le guidera / Les poursuivants ne les ont pas aperçus
+  - `explication` → Quand ses compagnons disent qu’ils vont être rattrapés, Musa répond avec confiance : « Jamais ! Mon Seigneur est avec moi, Il va me guider. » → Ses compagnons pensent qu’ils vont être rattrapés. Musa leur répond que son Seigneur est avec lui et qu’Il le guidera.
+  - `sources` → ['https://quran.com/26'] → ['https://quran.com/26:61-62?translations=31']
+  - Motif — Le passage 26:61-62 confirme la réponse « Son Seigneur est avec lui et le guidera ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS11-v1**
+  - `explication` → Musa frappe la mer de son bâton. Elle se fend, et chaque versant devient comme une énorme montagne. → Allah ordonne à Musa de frapper la mer avec son bâton. La mer se fend et chaque côté devient comme une immense montagne.
+  - `sources` → ['https://quran.com/26'] → ['https://quran.com/26:63?translations=31']
+  - Motif — Le passage 26:63 confirme la réponse « Frapper la mer de son bâton ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS12-v1**
+  - `explication` → Allah sauve Musa et tous ceux qui sont avec lui, puis engloutit les autres. Le corps de Pharaon est préservé pour servir de signe (10:92). → Allah sauve Musa et tous ceux qui l’accompagnent. Le passage rapporte ensuite que leurs poursuivants sont engloutis.
+  - `sources` → ['https://quran.com/26'] → ['https://quran.com/26:65-66?translations=31']
+  - Motif — Le passage 26:65-66 confirme la réponse « Ils sont engloutis par les eaux ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-MS13-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:142?translations=31']
+  - Motif — Le passage 7:142 confirme la réponse « Quarante nuits ».
+- **adam-AD01-v1**
+  - `question` → Quand Allah annonce aux anges qu’Il va établir un khalife sur terre, que craignent les anges ? → Quand Allah annonce aux anges qu’Il va établir un successeur sur terre, quel danger évoquent-ils ?
+  - `choix` → ✓ Qu’il y sème le désordre et y verse le sang / Qu’il refuse de prier / Qu’il soit plus fort qu’eux → ✓ Le désordre et le sang versé sur terre / Qu’il refuse de prier / Qu’il soit plus fort qu’eux
+  - `explication` → Les anges s’étonnent. Allah leur répond : « Je sais ce que vous ne savez pas. » → Les anges évoquent le désordre et le sang versé. Allah leur répond qu’Il sait ce qu’ils ignorent.
+  - `sources` → ['https://quran.com/2'] → ['https://quran.com/2:30?translations=31']
+  - Motif — Le passage 2:30 confirme la réponse « Le désordre et le sang versé sur terre ». La révision simplifie la formulation ou la rapproche du passage.
+- **adam-AD02-v1**
+  - `question` → Qu’Allah enseigne-t-Il à Adam pour montrer aux anges sa valeur ? → Qu’Allah enseigne-t-Il à Adam avant de mettre les anges à l’épreuve ?
+  - `explication` → Allah apprend à Adam tous les noms. Les anges, eux, reconnaissent ne savoir que ce qu’Allah leur a appris. → Allah enseigne à Adam tous les noms. Les anges reconnaissent ne savoir que ce qu’Allah leur a appris.
+  - `sources` → ['https://quran.com/2'] → ['https://quran.com/2:31-33?translations=31']
+  - Motif — Le passage 2:31-33 confirme la réponse « Les noms de toutes choses ». La révision simplifie la formulation ou la rapproche du passage.
+- **adam-AD03-v1**
+  - `sources` → ['https://quran.com/2'] → ['https://quran.com/2:34?translations=31']
+  - Motif — Le passage 2:34 confirme la réponse « Iblis ».
+- **adam-AD04-v1**
+  - `choix` → Il était occupé à adorer Allah / Il ne connaissait pas Adam / ✓ Il se croit meilleur : créé de feu, alors qu’Adam est créé d’argile → Il était occupé à adorer Allah / Il ne connaissait pas Adam / ✓ Il se croit supérieur à Adam à cause de leur origine
+  - `explication` → Iblis dit : « Je suis meilleur que lui. » Son orgueil est la cause de sa chute. → Iblis dit qu’il est meilleur qu’Adam. Il invoque le fait qu’il a été créé de feu tandis qu’Adam a été créé d’argile.
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:12?translations=31']
+  - Motif — Le passage 7:12 confirme la réponse « Il se croit supérieur à Adam à cause de leur origine ». La révision simplifie la formulation ou la rapproche du passage.
+- **adam-AD05-v1**
+  - `sources` → ['https://quran.com/2'] → ['https://quran.com/2:35?translations=31']
+  - Motif — Le passage 2:35 confirme la réponse « De s’approcher d’un certain arbre ».
+- **adam-AD06-v1**
+  - `question` → Après avoir mangé de l’arbre, quelle invocation Adam et son épouse adressent-ils à Allah ? → Après leur faute, que demandent Adam et son épouse à Allah ?
+  - `choix` → « Laisse-nous rester ici pour toujours. » / ✓ « Seigneur, nous nous sommes fait du tort. Si Tu ne nous pardonnes pas, nous serons perdants. » / « Ce n’est pas notre faute. » → De leur donner un royaume / ✓ De leur pardonner et de leur faire miséricorde / De faire disparaître l’arbre
+  - `explication` → Adam et son épouse reconnaissent leur faute et demandent pardon. Allah accueille leur repentir : Il est le Très Miséricordieux (2:37). → Adam et son épouse reconnaissent leur faute. Ils demandent pardon et miséricorde à leur Seigneur.
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:23?translations=31']
+  - Motif — Le passage 7:23 confirme la réponse « De leur pardonner et de leur faire miséricorde ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-et-al-khidr-KH01-v1**
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:60?translations=31']
+  - Motif — Le passage 18:60 confirme la réponse « Le lieu où les deux mers se rejoignent ».
+- **musa-et-al-khidr-KH02-v1**
+  - `question` → Pendant le voyage de Musa vers le confluent des deux mers, quel signe lui montre qu’il a dépassé le lieu de la rencontre ? → Quel signe permet à Musa de reconnaître le lieu où il doit revenir ?
+  - `choix` → Une étoile s’est levée / ✓ Le poisson qu’ils transportaient a disparu dans la mer / Leur bâton a fleuri → Une étoile s’est levée / ✓ Le poisson qu’ils transportaient est parti dans la mer / Leur bâton a fleuri
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:61-64?translations=31']
+  - Motif — Le passage 18:61-64 confirme la réponse « Le poisson qu’ils transportaient est parti dans la mer ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-et-al-khidr-KH03-v1**
+  - `explication` → Le serviteur savant prévient Musa qu’il n’aura pas la patience de le suivre, et lui demande de ne rien demander avant qu’il l’explique. → Le serviteur savant lui demande d’attendre qu’il aborde lui-même ce qui arrive avant de lui poser une question.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:70?translations=31']
+  - Motif — Le passage 18:70 confirme la réponse « Ne lui poser aucune question avant qu’il en parle lui-même ». La révision simplifie la formulation ou la rapproche du passage.
+- **musa-et-al-khidr-KH04-v1**
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:79?translations=31']
+  - Motif — Le passage 18:79 confirme la réponse « Pour que le roi qui saisissait de force les bateaux ne le prenne pas ».
+- **musa-et-al-khidr-KH05-v1**
+  - `question` → Pourquoi le serviteur savant répare-t-il un mur dans une ville qui leur a refusé l’hospitalité ? → Pourquoi le serviteur savant redresse-t-il un mur dans le village qui leur refuse l’hospitalité ?
+  - `choix` → Pour gagner un salaire / Pour remercier les habitants / ✓ Sous le mur se trouve le trésor de deux orphelins dont le père était vertueux → Pour gagner un salaire / Pour remercier les habitants / ✓ Pour préserver le trésor de deux orphelins
+  - `explication` → Le mur protège le trésor des deux orphelins jusqu’à leur âge adulte, par miséricorde d’Allah. Le serviteur précise qu’il n’a pas agi de son propre chef. → Le mur protège le trésor de deux orphelins jusqu’à ce qu’ils atteignent l’âge où ils pourront le récupérer.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:82?translations=31']
+  - Motif — Le passage 18:82 confirme la réponse « Pour préserver le trésor de deux orphelins ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF01-v1**
+  - `choix` → ✓ Pour garder leur foi en Allah seul, face à un peuple qui adorait d’autres divinités / Pour chercher un trésor / Pour fuir une famine → ✓ Pour préserver leur foi / Pour chercher un trésor / Pour fuir une famine
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:13-16?translations=31']
+  - Motif — Le passage 18:13-16 confirme la réponse « Pour préserver leur foi ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF02-v1**
+  - `question` → En entrant dans la caverne, que demandent les jeunes gens à Allah ? → En se réfugiant dans la caverne, de qui les jeunes gens espèrent-ils recevoir miséricorde et aide ?
+  - `choix` → Des richesses pour vivre / ✓ Sa miséricorde et une bonne direction dans leur affaire / La victoire sur leur peuple → Des habitants de la ville / ✓ D’Allah / D’un voyageur
+  - `explication` → Ils disent : « Seigneur, accorde-nous de Ta part une miséricorde, et assure-nous la droiture dans notre affaire. » → Les jeunes gens s’adressent à Allah. Ils Lui demandent Sa miséricorde et de bien les guider dans leur situation.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:10?translations=31']
+  - Motif — Le passage 18:10 confirme la réponse « D’Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF03-v1**
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:18?translations=31']
+  - Motif — Le passage 18:18 confirme la réponse « Un chien ».
+- **gens-de-la-caverne-KF04-v1**
+  - `question` → Selon le Coran, combien de temps les gens de la caverne restent-ils endormis ? → Quelle durée le verset 25 d’Al-Kahf indique-t-il pour le séjour dans la caverne ?
+  - `explication` → Ils demeurent dans leur caverne trois cents ans, et en ajoutent neuf. → Le passage donne trois cents ans auxquels s’ajoutent neuf années. La question porte sur cette durée exprimée dans le verset.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:25?translations=31']
+  - Motif — Le passage 18:25 confirme la réponse « Trois cent neuf ans ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF05-v1**
+  - `choix` → Prévenir le roi de leur retour / ✓ Acheter discrètement de la nourriture avec leur monnaie d’argent / Retrouver leurs familles → Prévenir le roi de leur retour / ✓ Acheter discrètement de la nourriture / Retrouver leurs familles
+  - `explication` → Ils pensent n’avoir dormi qu’un jour ou moins. Ils envoient l’un d’eux acheter la nourriture la plus pure, en restant discret. → Ils envoient l’un d’eux chercher de quoi manger en ville. Ils lui demandent d’agir avec discrétion.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:19?translations=31']
+  - Motif — Le passage 18:19 confirme la réponse « Acheter discrètement de la nourriture ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF06-v1**
+  - `explication` → Les gens avancent trois, cinq ou sept. Le Coran rappelle que seul Allah connaît le mieux leur nombre, et qu’il ne faut pas en disputer. → Le verset mentionne plusieurs estimations. Il demande de dire que le Seigneur connaît mieux leur nombre et que peu de gens le savent.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:22?translations=31']
+  - Motif — Le passage 18:22 confirme la réponse « Allah est Celui qui connaît le mieux leur nombre ». La révision simplifie la formulation ou la rapproche du passage.
+- **gens-de-la-caverne-KF07-v1**
+  - `explication` → Allah dit : ne dis jamais « Je ferai cela demain » sans ajouter « si Allah le veut ». Et si tu oublies, rappelle-toi ton Seigneur. → Le passage demande de dire « Si Allah le veut ! » quand on annonce ce qu’on fera le lendemain. Il invite aussi à se souvenir de son Seigneur en cas d’oubli.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:23-24?translations=31']
+  - Motif — Le passage 18:23-24 confirme la réponse « « Si Allah le veut » (in châ Allah) ». La révision simplifie la formulation ou la rapproche du passage.
+- **sulayman-SL01-v1**
+  - `explication` → Sulayman dit : « On nous a appris le langage des oiseaux, et on nous a donné de toute chose. C’est là une grâce évidente. » → Sulayman dit qu’on lui a appris le langage des oiseaux. Il présente ce savoir comme une grâce évidente.
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:16?translations=31']
+  - Motif — Le passage 27:16 confirme la réponse « Le langage des oiseaux ». La révision simplifie la formulation ou la rapproche du passage.
+- **sulayman-SL02-v1**
+  - `choix` → Apporter leurs provisions au roi / ✓ Entrer dans leurs demeures pour ne pas être écrasées sans que l’armée s’en rende compte / Attaquer l’armée → Apporter leurs provisions au roi / ✓ De rentrer dans leurs demeures / Attaquer l’armée
+  - `explication` → Sulayman sourit en l’entendant, et remercie Allah pour Ses bienfaits envers lui et ses parents. → La fourmi leur dit de se mettre à l’abri pour que Sulayman et son armée ne les écrasent pas sans s’en rendre compte.
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:18-19?translations=31']
+  - Motif — Le passage 27:18-19 confirme la réponse « De rentrer dans leurs demeures ». La révision simplifie la formulation ou la rapproche du passage.
+- **sulayman-SL03-v1**
+  - `choix` → Un messager le leur annonce / La huppe le leur dit / ✓ Une petite bête de la terre ronge sa canne, et il s’écroule → Un messager le leur annonce / La huppe le leur dit / ✓ Une bête ronge sa canne et il tombe
+  - `explication` → Les djinns continuent de travailler sans savoir qu’il est mort. Cela montre qu’ils ne connaissent pas l’inconnu. → Les djinns comprennent qu’il est mort lorsqu’il tombe après qu’une bête a rongé sa canne. Le passage montre qu’ils ne connaissaient pas l’Invisible.
+  - `sources` → ['https://quran.com/34'] → ['https://quran.com/34:14?translations=31']
+  - Motif — Le passage 34:14 confirme la réponse « Une bête ronge sa canne et il tombe ». La révision simplifie la formulation ou la rapproche du passage.
+- **sulayman-SL04-v1**
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:20-22?translations=31']
+  - Motif — Le passage 27:20-22 confirme la réponse « La huppe ».
+- **sulayman-SL05-v1**
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:24?translations=31']
+  - Motif — Le passage 27:24 confirme la réponse « Le soleil ».
+- **sulayman-SL06-v1**
+  - `choix` → Il le partage avec son armée / Il l’accepte et fait la paix / ✓ Il le refuse : ce qu’Allah lui a donné vaut mieux → Il le partage avec son armée / Il l’accepte et fait la paix / ✓ Il refuse le cadeau
+  - `explication` → Sulayman dit : « Est-ce avec des biens que vous voulez m’aider ? Ce qu’Allah m’a procuré est meilleur que ce qu’Il vous a procuré. » → Sulayman déclare que ce qu’Allah lui a donné vaut mieux que les biens qu’on lui offre.
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:36?translations=31']
+  - Motif — Le passage 27:36 confirme la réponse « Il refuse le cadeau ». La révision simplifie la formulation ou la rapproche du passage.
+- **sulayman-SL07-v1**
+  - `choix` → Elle retourne à son ancien culte / Elle déclare la guerre à Sulayman / ✓ Elle se soumet avec Sulayman à Allah, Seigneur des mondes → Elle retourne à son ancien culte / Elle déclare la guerre à Sulayman / ✓ Elle se soumet à Allah
+  - `sources` → ['https://quran.com/27'] → ['https://quran.com/27:44?translations=31']
+  - Motif — Le passage 27:44 confirme la réponse « Elle se soumet à Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **ayyub-AY01-v1**
+  - `question` → Pendant son épreuve, comment le prophète Ayyub s’adresse-t-il à Allah ? → À quelle qualité d’Allah Ayyub fait-il appel pendant son épreuve ?
+  - `choix` → « Laisse-moi mourir tout de suite. » / « Pourquoi moi ? Je ne prierai plus. » / ✓ « Le mal m’a touché, et Tu es le plus miséricordieux des miséricordieux. » → À Sa puissance / À Sa justice / ✓ À Sa miséricorde
+  - `explication` → Ayyub se plaint de son mal à Allah seul, avec confiance en Sa miséricorde. Allah l’exauce et enlève le mal qui le touchait. → Ayyub dit à son Seigneur que le mal l’a atteint et fait appel à Sa miséricorde.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:83?translations=31']
+  - Motif — Le passage 21:83 confirme la réponse « À Sa miséricorde ». La révision simplifie la formulation ou la rapproche du passage.
+- **ayyub-AY02-v1**
+  - `question` → Que demande Allah au prophète Ayyub de faire pour être guéri ? → Quel geste Allah demande-t-Il à Ayyub au moment où Il lui indique une eau pour se laver et boire ?
+  - `choix` → ✓ Frapper le sol du pied : une source d’eau jaillit pour se laver et boire / Jeûner quarante jours / Partir en voyage → ✓ Frapper le sol du pied / Jeûner quarante jours / Partir en voyage
+  - `explication` → Allah lui dit de frapper le sol du pied. Une eau fraîche jaillit, pour se laver et pour boire. → Allah ordonne à Ayyub de frapper du pied et lui indique une eau fraîche pour se laver et boire.
+  - `sources` → ['https://quran.com/38'] → ['https://quran.com/38:42?translations=31']
+  - Motif — Le passage 38:42 confirme la réponse « Frapper le sol du pied ». La révision simplifie la formulation ou la rapproche du passage.
+- **ayyub-AY03-v1**
+  - `question` → Après l’épreuve d’Ayyub, que lui rend Allah ? → Après l’épreuve d’Ayyub, qui Allah lui rend-Il ?
+  - `choix` → Un royaume / Seulement sa santé / ✓ Sa famille, et autant avec elle → Un royaume / Seulement sa santé / ✓ Sa famille
+  - `explication` → Allah lui rend sa famille et autant avec elle, par miséricorde, et comme rappel pour ceux qui L’adorent. → Allah enlève le mal qui atteint Ayyub et lui rend sa famille, et autant avec elle.
+  - `sources` → ['https://quran.com/21'] → ['https://quran.com/21:84?translations=31']
+  - Motif — Le passage 21:84 confirme la réponse « Sa famille ». La révision simplifie la formulation ou la rapproche du passage.
+- **ayyub-AY04-v1**
+  - `explication` → Allah dit : « Nous l’avons trouvé vraiment endurant. Quel bon serviteur ! Sans cesse il se repentait. » → Allah loue Ayyub pour son endurance dans l’épreuve et le présente comme un bon serviteur qui revient vers Lui.
+  - `sources` → ['https://quran.com/38'] → ['https://quran.com/38:44?translations=31']
+  - Motif — Le passage 38:44 confirme la réponse « La patience ». La révision simplifie la formulation ou la rapproche du passage.
+- **zakariya-ZK01-v1**
+  - `choix` → En criant devant tout le peuple / ✓ À voix basse, en secret / En écrivant sa demande → En criant devant tout le peuple / ✓ En secret / En écrivant sa demande
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:3-4?translations=31']
+  - Motif — Le passage 19:3-4 confirme la réponse « En secret ». La révision simplifie la formulation ou la rapproche du passage.
+- **zakariya-ZK03-v1**
+  - `question` → Quel nom Allah donne-t-Il au fils de Zakariya, un nom que personne n’avait porté avant lui ? → Quel nom est annoncé à Zakariya pour son fils ?
+  - `explication` → Allah annonce à Zakariya un garçon nommé Yahya, un nom qu’Il n’avait donné à personne auparavant. → Le verset annonce la naissance d’un fils et donne son nom, Yahya.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:7?translations=31']
+  - Motif — Le passage 19:7 confirme la réponse « Yahya ». La révision simplifie la formulation ou la rapproche du passage.
+- **zakariya-ZK02-v1**
+  - `question` → Pourquoi Zakariya s’étonne-t-il de l’annonce d’un fils ? → Pourquoi Zakariya se demande-t-il comment il peut avoir un fils ?
+  - `choix` → ✓ Sa femme est stérile et lui est très âgé / Il a déjà dix fils / Il est en prison → ✓ Il est âgé et sa femme ne peut pas avoir d’enfant / Il a déjà dix fils / Il est en prison
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:8-9?translations=31']
+  - Motif — Le passage 19:8-9 confirme la réponse « Il est âgé et sa femme ne peut pas avoir d’enfant ». La révision simplifie la formulation ou la rapproche du passage.
+- **zakariya-ZK04-v1**
+  - `choix` → Voir une nouvelle étoile / Entendre une voix chaque nuit / ✓ Ne pas pouvoir parler aux gens pendant trois nuits, tout en étant en bonne santé → Voir une nouvelle étoile / Entendre une voix chaque nuit / ✓ Il ne pourra pas parler aux gens pendant trois nuits
+  - `explication` → Zakariya, bien portant, ne peut parler aux gens pendant trois nuits. Il leur fait signe de glorifier Allah matin et soir. → Allah lui annonce qu’il ne parlera pas aux gens pendant trois nuits, alors qu’il se porte bien.
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:10-11?translations=31']
+  - Motif — Le passage 19:10-11 confirme la réponse « Il ne pourra pas parler aux gens pendant trois nuits ». La révision simplifie la formulation ou la rapproche du passage.
+- **zakariya-ZK05-v1**
+  - `choix` → ✓ Il est bon envers eux, ni violent ni désobéissant / Il les quitte très jeune / Il leur désobéit souvent → ✓ Il se montre dévoué envers ses parents / Il les quitte très jeune / Il leur désobéit souvent
+  - `sources` → ['https://quran.com/19'] → ['https://quran.com/19:14?translations=31']
+  - Motif — Le passage 19:14 confirme la réponse « Il se montre dévoué envers ses parents ». La révision simplifie la formulation ou la rapproche du passage.
+- **hud-HD01-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:65?translations=31']
+  - Motif — Le passage 7:65 confirme la réponse « Les ‘Ad ».
+- **hud-HD02-v1**
+  - `question` → De quoi le peuple des ‘Ad se vante-t-il face au prophète Hud ? → Selon la sourate Fussilat, de quoi les ‘Ad se vantent-ils ?
+  - `choix` → ✓ De sa force : « Qui est plus fort que nous ? » / De sa science / De ses bateaux → ✓ De leur force / De sa science / De ses bateaux
+  - `explication` → Les ‘Ad s’enorgueillissent sur terre. Le Coran répond : Allah, qui les a créés, est plus fort qu’eux. → Les ‘Ad se vantent de leur force. Le verset leur rappelle qu’Allah, qui les a créés, est plus fort qu’eux.
+  - `sources` → ['https://quran.com/41'] → ['https://quran.com/41:15?translations=31']
+  - Motif — Le passage 41:15 confirme la réponse « De leur force ». La révision simplifie la formulation ou la rapproche du passage.
+- **hud-HD03-v1**
+  - `choix` → Une pluie de pierres / ✓ Un vent violent et glacial, pendant sept nuits et huit jours / Un tremblement de terre → Une pluie de pierres / ✓ Un vent violent et glacial / Un tremblement de terre
+  - `sources` → ['https://quran.com/69'] → ['https://quran.com/69:6-7?translations=31']
+  - Motif — Le passage 69:6-7 confirme la réponse « Un vent violent et glacial ». La révision simplifie la formulation ou la rapproche du passage.
+- **salih-SH01-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:73?translations=31']
+  - Motif — Le passage 7:73 confirme la réponse « Les Thamoud ».
+- **salih-SH02-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:74?translations=31']
+  - Motif — Le passage 7:74 confirme la réponse « Y tailler des maisons ».
+- **salih-SH03-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:73?translations=31']
+  - Motif — Le passage 7:73 confirme la réponse « Une chamelle ».
+- **salih-SH04-v1**
+  - `choix` → ✓ Un jour pour elle de boire, un jour pour eux / Elle boit seulement la nuit / Elle ne boit jamais au puits → ✓ La chamelle et le peuple boivent à des jours différents / Elle boit seulement la nuit / Elle ne boit jamais au puits
+  - `explication` → Salih dit : « Voici une chamelle : à elle de boire un jour, et à vous de boire un jour fixé. » → Salih annonce que la chamelle a un jour pour boire et que son peuple a un autre jour fixé.
+  - `sources` → ['https://quran.com/26'] → ['https://quran.com/26:155?translations=31']
+  - Motif — Le passage 26:155 confirme la réponse « La chamelle et le peuple boivent à des jours différents ». La révision simplifie la formulation ou la rapproche du passage.
+- **salih-SH05-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:77-78?translations=31']
+  - Motif — Le passage 7:77-78 confirme la réponse « Il l’égorge ».
+- **shuayb-SB01-v1**
+  - `sources` → ['https://quran.com/7'] → ['https://quran.com/7:85?translations=31']
+  - Motif — Le passage 7:85 confirme la réponse « Le peuple de Madyan ».
+- **shuayb-SB02-v1**
+  - `choix` → Vendre trop loin de chez eux / ✓ Tricher sur la mesure et le poids / Refuser de commercer → Vendre trop loin de chez eux / ✓ Donner moins que ce qui est dû en pesant ou en mesurant / Refuser de commercer
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:84-85?translations=31']
+  - Motif — Le passage 11:84-85 confirme la réponse « Donner moins que ce qui est dû en pesant ou en mesurant ». La révision simplifie la formulation ou la rapproche du passage.
+- **shuayb-SB03-v1**
+  - `question` → Que dit le prophète Shu‘ayb de sa propre mission ? → Selon Shu‘ayb, de qui dépend la réussite de sa mission ?
+  - `choix` → ✓ Il ne veut que la réforme, autant qu’il le peut, et sa réussite ne vient que d’Allah / Il veut prendre leurs richesses / Il veut devenir leur roi → ✓ D’Allah / Il veut prendre leurs richesses / Il veut devenir leur roi
+  - `explication` → Shu‘ayb dit : « Je ne veux que la réforme, autant que je le puis. Ma réussite ne dépend que d’Allah. En Lui je place ma confiance. » → Shu‘ayb dit qu’il veut améliorer la situation autant qu’il le peut et que sa réussite dépend d’Allah.
+  - `sources` → ['https://quran.com/11'] → ['https://quran.com/11:88?translations=31']
+  - Motif — Le passage 11:88 confirme la réponse « D’Allah ». La révision simplifie la formulation ou la rapproche du passage.
+- **dhoul-qarnayn-DQ01-v1**
+  - `question` → Dans la sourate Al-Kahf, que répond Dhoul-Qarnayn quand un peuple lui offre un paiement pour être protégé ? → Quelle aide Dhoul-Qarnayn demande-t-il au peuple qui veut le payer pour bâtir une barrière ?
+  - `choix` → Il demande le double / ✓ Ce qu’Allah lui a donné vaut mieux ; il leur demande seulement de l’aider avec leurs forces / Il accepte et s’en va → Il demande le double / ✓ De participer aux travaux / Il accepte et s’en va
+  - `explication` → Ce peuple veut le payer pour une barrière contre Ya’jouj et Ma’jouj. Dhoul-Qarnayn refuse le paiement et leur demande leur aide. → Dhoul-Qarnayn estime que ce que son Seigneur lui a donné vaut mieux que le paiement proposé. Il leur demande de l’aider par leurs forces.
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:94-95?translations=31']
+  - Motif — Le passage 18:94-95 confirme la réponse « De participer aux travaux ». La révision simplifie la formulation ou la rapproche du passage.
+- **dhoul-qarnayn-DQ02-v1**
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:96?translations=31']
+  - Motif — Le passage 18:96 confirme la réponse « Des blocs de fer recouverts de cuivre fondu ».
+- **dhoul-qarnayn-DQ03-v1**
+  - `choix` → À son armée / ✓ À son Seigneur : « C’est une miséricorde de mon Seigneur » / À sa propre force → À son armée / ✓ À son Seigneur / À sa propre force
+  - `sources` → ['https://quran.com/18'] → ['https://quran.com/18:98?translations=31']
+  - Motif — Le passage 18:98 confirme la réponse « À son Seigneur ». La révision simplifie la formulation ou la rapproche du passage.
+- **isa-IS01-v1**
+  - `question` → Par la permission d’Allah, quel miracle ‘Isa fait-il avec de l’argile ? → Que devient la forme d’oiseau que ‘Isa façonne d’argile et dans laquelle il souffle, avec la permission d’Allah ?
+  - `choix` → Il construit une maison en un jour / ✓ Il façonne un oiseau, souffle dedans, et il devient un vrai oiseau / Il fait une statue qui parle → Elle se brise sur le sol / ✓ Elle devient un oiseau vivant / Elle reste une forme d’argile
+  - `explication` → ‘Isa précise qu’il le fait par la permission d’Allah, tout comme guérir l’aveugle-né et le lépreux, et ressusciter les morts. → ‘Isa façonne une forme d’oiseau en argile et souffle dedans. Elle devient un oiseau par la permission d’Allah.
+  - `sources` → ['https://quran.com/3'] → ['https://quran.com/3:49?translations=31']
+  - Motif — Le passage 3:49 confirme la réponse « Elle devient un oiseau vivant ». La révision simplifie la formulation ou la rapproche du passage.
+- **isa-IS02-v1**
+  - `question` → Selon le Coran, que demandent les apôtres à ‘Isa de faire descendre du ciel ? → Quel signe les disciples de ‘Isa demandent-ils à recevoir du ciel ?
+  - `explication` → Les apôtres demandent une table servie du ciel. Cet épisode donne son nom à la sourate Al-Ma’ida, « la table servie ». → Les disciples demandent si le Seigneur de ‘Isa peut faire descendre pour eux une table servie du ciel.
+  - `sources` → ['https://quran.com/5'] → ['https://quran.com/5:112?translations=31']
+  - Motif — Le passage 5:112 confirme la réponse « Une table servie ». La révision simplifie la formulation ou la rapproche du passage.
+- **isa-IS03-v1**
+  - `question` → Que dit le Coran sur la fin de ‘Isa sur terre ? → Dans la sourate An-Nisa, que dit le Coran au sujet de la crucifixion de ‘Isa ?
+  - `choix` → Il a été crucifié puis enterré / Il s’est enfui en Égypte / ✓ Il n’a été ni tué ni crucifié : Allah l’a élevé vers Lui → Il a été crucifié puis enterré / Il s’est enfui en Égypte / ✓ Il n’a été ni tué ni crucifié
+  - `sources` → ['https://quran.com/4'] → ['https://quran.com/4:157-158?translations=31']
+  - Motif — Le passage 4:157-158 confirme la réponse « Il n’a été ni tué ni crucifié ». La révision simplifie la formulation ou la rapproche du passage.
+- **isa-IS04-v1**
+  - `sources` → ['https://quran.com/61'] → ['https://quran.com/61:6?translations=31']
+  - Motif — Le passage 61:6 confirme la réponse « Un messager nommé Ahmad ».
+
+### questions-theme1-sourates.json
+
+- **sourates-002-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:67?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-002-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:67?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-016-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16:68?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-016-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16:68?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-027-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27:18?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-027-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27:18?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-029-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29:41?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-029-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29:41?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-105-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-105-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-006-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6:142?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-006-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6:142?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-024-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24:35?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-024-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24:35?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-018-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18:9?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-018-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18:9?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-017-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-017-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-054-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-054-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-053-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-053-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-091-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-091-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-092-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-092-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-089-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-089-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-057-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57:25?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-057-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57:25?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-068-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-068-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68:1?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-062-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62:9?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-062-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62:9?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-030-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30:2?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-030-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30:2?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-026-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26:224?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-026-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26:224?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-021-sens-v1**
+  - `lien` → 21:1 → 21:72
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21:72?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-021-sens-v2**
+  - `lien` → 21:1 → 21:72
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21:72?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-022-sens-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22:27?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-022-sens-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22:27?translations=31']
+  - Motif — Le sens de référence est de statut F. Les deux autres choix ne sont pas des sens du même titre.
+- **sourates-total-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/']
+  - Motif — Le total est établi par les 114 entrées de l’index Quran.ai.
+- **sourates-total-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/']
+  - Motif — Le total est établi par les 114 entrées de l’index Quran.ai.
+- **sourates-juz-v1**
+  - `explication` → Le Coran est divisé en 30 juz, pratique pour le lire en un mois. → Le découpage usuel du Coran compte 30 parties numérotées, appelées juz.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/juz/1', 'https://quran.com/juz/30']
+  - Motif — Le juz est une division du texte. Les versets ne fixent ni ce découpage ni des fractions de longueur exactement égales.
+- **sourates-juz-v2**
+  - `question` → Un juz représente quelle fraction du Coran ? → Quel numéro porte la dernière partie du Coran, appelée juz ?
+  - `choix` → Un vingtième / Un dixième / ✓ Un trentième → 20 / 10 / ✓ 30
+  - `explication` → Le Coran est divisé en 30 juz, pratique pour le lire en un mois. → Le découpage usuel du Coran compte 30 parties numérotées, appelées juz.
+  - `lien` → 2:142 → 78:1
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/juz/1', 'https://quran.com/juz/30']
+  - Motif — Le juz est une division du texte. Les versets ne fixent ni ce découpage ni des fractions de longueur exactement égales.
+- **sourates-premiere-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — L’index établit la première position d’Al-Fatiha. La variante reformulée porte sur cet ordre.
+- **sourates-premiere-v2**
+  - `question` → Quelle sourate, appelée l'Ouverture, est récitée dans chaque prière ? → Quelle sourate ouvre le Coran avant Al-Baqarah ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — L’index établit la première position d’Al-Fatiha. La variante reformulée porte sur cet ordre.
+- **sourates-derniere-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114']
+  - Motif — L’index place An-Nas en dernière position, juste après Al-Falaq.
+- **sourates-derniere-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114']
+  - Motif — L’index place An-Nas en dernière position, juste après Al-Falaq.
+- **sourates-longue-v1**
+  - `question` → Quelle est la plus longue sourate du Coran ? → Quelle sourate du Coran a le plus de versets ?
+  - `explication` → Al-Baqarah compte 286 versets : c'est la plus longue sourate. → Al-Baqarah compte 286 versets, le nombre le plus élevé parmi les sourates.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2']
+  - Motif — Le nombre de versets a été comparé pour les 114 sourates à partir des métadonnées.
+- **sourates-longue-v2**
+  - `explication` → Al-Baqarah compte 286 versets : c'est la plus longue sourate. → Al-Baqarah compte 286 versets, le nombre le plus élevé parmi les sourates.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2']
+  - Motif — Le nombre de versets a été comparé pour les 114 sourates à partir des métadonnées.
+- **sourates-courte-v1**
+  - `question` → Quelle est la plus courte sourate du Coran ? → Quelle sourate compte le moins de mots en arabe ?
+  - `explication` → Al-Kawthar : 3 versets, 10 mots. Al-Asr et An-Nasr ont aussi 3 versets, mais plus de mots. → Al-Kawthar compte trois versets et dix mots en arabe. En nombre de versets, Al-‘Asr et An-Nasr en comptent aussi trois.
+  - `lien` → 108:1 → 108:1-3
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108:1-3?translations=31', 'https://quran.com/103', 'https://quran.com/110']
+  - Motif — La question indique le critère. Le décompte des mots arabes confirme le minimum d’Al-Kawthar et les métadonnées confirment les comptes de versets.
+- **sourates-courte-v2**
+  - `question` → Laquelle de ces sourates est la plus courte ? → Parmi ces trois sourates, laquelle compte le moins de versets ?
+  - `explication` → Al-Kawthar : 3 versets, 10 mots. Al-Asr et An-Nasr ont aussi 3 versets, mais plus de mots. → Al-Kawthar compte trois versets et dix mots en arabe. En nombre de versets, Al-‘Asr et An-Nasr en comptent aussi trois.
+  - `lien` → 108:1 → 108:1-3
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108:1-3?translations=31', 'https://quran.com/106', 'https://quran.com/112']
+  - Motif — La question indique le critère. Le décompte des mots arabes confirme le minimum d’Al-Kawthar et les métadonnées confirment les comptes de versets.
+- **sourates-basmala-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9']
+  - Motif — L’index et l’ouverture d’At-Tawba confirment l’absence de la formule d’ouverture.
+- **sourates-basmala-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9']
+  - Motif — L’index et l’ouverture d’At-Tawba confirment l’absence de la formule d’ouverture.
+- **sourates-verset-long-v1**
+  - `question` → Dans quelle sourate et à quel verset se trouve le plus long verset ? → Quel verset du Coran compte le plus de mots en arabe ?
+  - `explication` → C'est le verset de la dette et de sa mise par écrit, le plus long du Coran. → Le verset 282 d’Al-Baqarah traite des dettes à terme et demande de les mettre par écrit.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:282?translations=31']
+  - Motif — Le comptage sur le texte arabe complet confirme la longueur de 2:282. Hamidullah confirme le sujet de la dette à terme.
+- **sourates-verset-long-v2**
+  - `explication` → C'est le verset de la dette et de sa mise par écrit, le plus long du Coran. → Le verset 282 d’Al-Baqarah traite des dettes à terme et demande de les mettre par écrit.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:282?translations=31']
+  - Motif — Le comptage sur le texte arabe complet confirme la longueur de 2:282. Hamidullah confirme le sujet de la dette à terme.
+- **sourates-animal-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27:18?translations=31']
+  - Motif — Les titres et leurs sens confirment la distinction entre la lumière et les noms d’animaux.
+- **sourates-animal-v2**
+  - `explication` → An-Naml (la fourmi) porte un nom d'animal ; An-Nur (la lumière) non. → An-Nur signifie « la lumière ». An-Naml désigne la fourmi et An-Nahl l’abeille.
+  - `lien` → 27:18 → 24:35
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/24:35?translations=31', 'https://quran.com/16:68?translations=31', 'https://quran.com/27:18?translations=31']
+  - Motif — Les titres et leurs sens confirment la distinction entre la lumière et les noms d’animaux.
+- **sourates-nuh-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/71'] → ['https://quran.com/71:1?translations=31']
+  - Motif — Le titre de la sourate 71 et son premier verset identifient Nuh.
+- **sourates-nuh-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/71'] → ['https://quran.com/71:1?translations=31']
+  - Motif — Le titre de la sourate 71 et son premier verset identifient Nuh.
+- **sourates-yusuf-v1**
+  - `lien` → 12:1 → 12:4
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/12'] → ['https://quran.com/12:4?translations=31']
+  - Motif — L’index confirme le titre Yusuf et le numéro 12.
+- **sourates-yusuf-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/12'] → ['https://quran.com/12']
+  - Motif — L’index confirme le titre Yusuf et le numéro 12.
+- **sourates-maryam-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/19'] → ['https://quran.com/19']
+  - Motif — Le titre Maryam et son numéro sont confirmés par l’index. Le passage présente Maryam et l’annonce.
+- **sourates-maryam-v2**
+  - `explication` → Maryam est la 19e sourate. → Maryam donne son nom à la sourate 19. Elle y reçoit l’annonce de la naissance d’un fils.
+  - `lien` → 19:1 → 19:16-21
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/19'] → ['https://quran.com/19:16-21?translations=31']
+  - Motif — Le titre Maryam et son numéro sont confirmés par l’index. Le passage présente Maryam et l’annonce.
+- **sourates-quraysh-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/106'] → ['https://quran.com/106']
+  - Motif — L’index Quran.ai confirme le numéro 106 et le nom de la sourate.
+- **sourates-quraysh-v2**
+  - `question` → Quelle sourate porte le nom de la tribu du Prophète ﷺ ? → Quelle sourate s’ouvre en évoquant les Quraysh ?
+  - `explication` → Quraysh est la 106e sourate. → Le premier verset nomme les Quraysh. La sourate porte ce nom et occupe la 106e place.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/106'] → ['https://quran.com/106:1?translations=31']
+  - Motif — La question porte sur le nom présent dans le verset, sans faire appel à un fait historique extérieur au passage.
+- **sourates-yasin-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/36'] → ['https://quran.com/36']
+  - Motif — L’index Quran.ai confirme le numéro 36 et le nom de la sourate.
+- **sourates-yasin-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/36'] → ['https://quran.com/36']
+  - Motif — L’index Quran.ai confirme le numéro 36 et le nom de la sourate.
+- **sourates-rahman-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55']
+  - Motif — L’index Quran.ai confirme le numéro 55 et le nom de la sourate.
+- **sourates-rahman-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55']
+  - Motif — L’index Quran.ai confirme le numéro 55 et le nom de la sourate.
+- **sourates-mulk-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67']
+  - Motif — L’index Quran.ai confirme le numéro 67 et le nom de la sourate.
+- **sourates-mulk-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67']
+  - Motif — L’index Quran.ai confirme le numéro 67 et le nom de la sourate.
+- **sourates-ikhlas-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/112'] → ['https://quran.com/112']
+  - Motif — L’index Quran.ai confirme le numéro 112 et le nom de la sourate.
+- **sourates-ikhlas-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/112'] → ['https://quran.com/112']
+  - Motif — L’index Quran.ai confirme le numéro 112 et le nom de la sourate.
+- **sourates-trois-dernieres-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/112', 'https://quran.com/113', 'https://quran.com/114']
+  - Motif — L’index place Al-Ikhlas, Al-Falaq et An-Nas aux trois dernières positions.
+- **sourates-trois-dernieres-v2**
+  - `lien` → 114:1 → 113:1
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/112', 'https://quran.com/113', 'https://quran.com/114']
+  - Motif — L’index place Al-Ikhlas, Al-Falaq et An-Nas aux trois dernières positions.
+
+### questions-sourates-sens-numeros.json
+
+- **sens-001-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — Le référentiel donne « L'Ouverture » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-001-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — Le référentiel donne « L'Ouverture » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-002-v1**
+  - `lien` → 2:1 → 2:67
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:67?translations=31']
+  - Motif — Le référentiel donne « La vache » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-002-v2**
+  - `lien` → 2:1 → 2:67
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2:67?translations=31']
+  - Motif — Le référentiel donne « La vache » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-003-v1**
+  - `lien` → 3:1 → 3:33
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/3'] → ['https://quran.com/3:33?translations=31']
+  - Motif — Le référentiel donne « La famille d'Imran » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-003-v2**
+  - `lien` → 3:1 → 3:33
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/3'] → ['https://quran.com/3:33?translations=31']
+  - Motif — Le référentiel donne « La famille d'Imran » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-004-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/4'] → ['https://quran.com/4:1?translations=31']
+  - Motif — Le référentiel donne « Les femmes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-004-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/4'] → ['https://quran.com/4:1?translations=31']
+  - Motif — Le référentiel donne « Les femmes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-005-v1**
+  - `lien` → 5:1 → 5:112
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/5'] → ['https://quran.com/5:112?translations=31']
+  - Motif — Le référentiel donne « La table servie » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-005-v2**
+  - `lien` → 5:1 → 5:112
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/5'] → ['https://quran.com/5:112?translations=31']
+  - Motif — Le référentiel donne « La table servie » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-006-v1**
+  - `lien` → 6:1 → 6:142
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6:142?translations=31']
+  - Motif — Le référentiel donne « Le bétail » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-006-v2**
+  - `lien` → 6:1 → 6:142
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6:142?translations=31']
+  - Motif — Le référentiel donne « Le bétail » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-007-v1**
+  - `lien` → 7:1 → 7:46
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/7'] → ['https://quran.com/7:46?translations=31']
+  - Motif — Le référentiel donne « Les hauteurs » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-007-v2**
+  - `lien` → 7:1 → 7:46
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/7'] → ['https://quran.com/7:46?translations=31']
+  - Motif — Le référentiel donne « Les hauteurs » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-008-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/8'] → ['https://quran.com/8:1?translations=31']
+  - Motif — Le référentiel donne « Le butin » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-008-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/8'] → ['https://quran.com/8:1?translations=31']
+  - Motif — Le référentiel donne « Le butin » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-009-v1**
+  - `lien` → 9:1 → 9:104
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9:104?translations=31']
+  - Motif — Le référentiel donne « Le repentir » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-009-v2**
+  - `lien` → 9:1 → 9:104
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9:104?translations=31']
+  - Motif — Le référentiel donne « Le repentir » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-013-v1**
+  - `lien` → 13:1 → 13:13
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/13'] → ['https://quran.com/13:13?translations=31']
+  - Motif — Le référentiel donne « Le tonnerre » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-013-v2**
+  - `lien` → 13:1 → 13:13
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/13'] → ['https://quran.com/13:13?translations=31']
+  - Motif — Le référentiel donne « Le tonnerre » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-016-v1**
+  - `lien` → 16:1 → 16:68
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16:68?translations=31']
+  - Motif — Le référentiel donne « L'abeille » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-016-v2**
+  - `lien` → 16:1 → 16:68
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16:68?translations=31']
+  - Motif — Le référentiel donne « L'abeille » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-017-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17:1?translations=31']
+  - Motif — Le référentiel donne « Le voyage nocturne » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-017-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17:1?translations=31']
+  - Motif — Le référentiel donne « Le voyage nocturne » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-018-v1**
+  - `lien` → 18:1 → 18:9
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18:9?translations=31']
+  - Motif — Le référentiel donne « La caverne » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-018-v2**
+  - `lien` → 18:1 → 18:9
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18:9?translations=31']
+  - Motif — Le référentiel donne « La caverne » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-021-v1**
+  - `lien` → 21:1 → 21:72
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21:72?translations=31']
+  - Motif — Le référentiel donne « Les prophètes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-021-v2**
+  - `lien` → 21:1 → 21:72
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21:72?translations=31']
+  - Motif — Le référentiel donne « Les prophètes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-022-v1**
+  - `lien` → 22:1 → 22:27
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22:27?translations=31']
+  - Motif — Le référentiel donne « Le pèlerinage » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-022-v2**
+  - `lien` → 22:1 → 22:27
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22:27?translations=31']
+  - Motif — Le référentiel donne « Le pèlerinage » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-023-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/23'] → ['https://quran.com/23:1?translations=31']
+  - Motif — Le référentiel donne « Les croyants » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-023-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/23'] → ['https://quran.com/23:1?translations=31']
+  - Motif — Le référentiel donne « Les croyants » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-024-v1**
+  - `lien` → 24:1 → 24:35
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24:35?translations=31']
+  - Motif — Le référentiel donne « La lumière » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-024-v2**
+  - `lien` → 24:1 → 24:35
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24:35?translations=31']
+  - Motif — Le référentiel donne « La lumière » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-025-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/25'] → ['https://quran.com/25:1?translations=31']
+  - Motif — Le référentiel donne « Le discernement » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-025-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/25'] → ['https://quran.com/25:1?translations=31']
+  - Motif — Le référentiel donne « Le discernement » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-026-v1**
+  - `lien` → 26:1 → 26:224
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26:224?translations=31']
+  - Motif — Le référentiel donne « Les poètes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-026-v2**
+  - `lien` → 26:1 → 26:224
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26:224?translations=31']
+  - Motif — Le référentiel donne « Les poètes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-027-v1**
+  - `lien` → 27:1 → 27:18
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27:18?translations=31']
+  - Motif — Le référentiel donne « La fourmi » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-027-v2**
+  - `lien` → 27:1 → 27:18
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27:18?translations=31']
+  - Motif — Le référentiel donne « La fourmi » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-028-v1**
+  - `lien` → 28:1 → 28:25
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/28'] → ['https://quran.com/28:25?translations=31']
+  - Motif — Le référentiel donne « Le récit » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-028-v2**
+  - `lien` → 28:1 → 28:25
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/28'] → ['https://quran.com/28:25?translations=31']
+  - Motif — Le référentiel donne « Le récit » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-029-v1**
+  - `lien` → 29:1 → 29:41
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29:41?translations=31']
+  - Motif — Le référentiel donne « L'araignée » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-029-v2**
+  - `lien` → 29:1 → 29:41
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29:41?translations=31']
+  - Motif — Le référentiel donne « L'araignée » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-030-v1**
+  - `lien` → 30:1 → 30:2
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30:2?translations=31']
+  - Motif — Le référentiel donne « Les Romains » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-030-v2**
+  - `lien` → 30:1 → 30:2
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30:2?translations=31']
+  - Motif — Le référentiel donne « Les Romains » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-032-v1**
+  - `lien` → 32:1 → 32:15
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/32'] → ['https://quran.com/32:15?translations=31']
+  - Motif — Le référentiel donne « La prosternation » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-032-v2**
+  - `lien` → 32:1 → 32:15
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/32'] → ['https://quran.com/32:15?translations=31']
+  - Motif — Le référentiel donne « La prosternation » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-033-v1**
+  - `lien` → 33:1 → 33:20
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/33'] → ['https://quran.com/33:20?translations=31']
+  - Motif — Le référentiel donne « Les coalisés » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-033-v2**
+  - `lien` → 33:1 → 33:20
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/33'] → ['https://quran.com/33:20?translations=31']
+  - Motif — Le référentiel donne « Les coalisés » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-039-v1**
+  - `lien` → 39:1 → 39:71
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/39'] → ['https://quran.com/39:71?translations=31']
+  - Motif — Le référentiel donne « Les groupes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-039-v2**
+  - `lien` → 39:1 → 39:71
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/39'] → ['https://quran.com/39:71?translations=31']
+  - Motif — Le référentiel donne « Les groupes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-042-v1**
+  - `lien` → 42:1 → 42:38
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/42'] → ['https://quran.com/42:38?translations=31']
+  - Motif — Le référentiel donne « La consultation » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-042-v2**
+  - `lien` → 42:1 → 42:38
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/42'] → ['https://quran.com/42:38?translations=31']
+  - Motif — Le référentiel donne « La consultation » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-044-v1**
+  - `lien` → 44:1 → 44:10
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/44'] → ['https://quran.com/44:10?translations=31']
+  - Motif — Le référentiel donne « La fumée » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-044-v2**
+  - `lien` → 44:1 → 44:10
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/44'] → ['https://quran.com/44:10?translations=31']
+  - Motif — Le référentiel donne « La fumée » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-046-v1**
+  - `lien` → 46:1 → 46:21
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/46'] → ['https://quran.com/46:21?translations=31']
+  - Motif — Le référentiel donne « Les dunes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-046-v2**
+  - `lien` → 46:1 → 46:21
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/46'] → ['https://quran.com/46:21?translations=31']
+  - Motif — Le référentiel donne « Les dunes » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-048-v1**
+  - `question` → Que signifie Al-Fath ? → Quel sens donne-t-on au titre Al-Fath dans ce quiz ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/48'] → ['https://quran.com/48:1?translations=31']
+  - Motif — Le référentiel donne « La victoire » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-048-v2**
+  - `question` → Quelle sourate porte le nom suivant : « La victoire » ? → Quel titre de sourate correspond ici à « La victoire » ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/48'] → ['https://quran.com/48:1?translations=31']
+  - Motif — Le référentiel donne « La victoire » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-049-v1**
+  - `lien` → 49:1 → 49:4
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/49'] → ['https://quran.com/49:4?translations=31']
+  - Motif — Le référentiel donne « Les appartements » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-049-v2**
+  - `lien` → 49:1 → 49:4
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/49'] → ['https://quran.com/49:4?translations=31']
+  - Motif — Le référentiel donne « Les appartements » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-052-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/52'] → ['https://quran.com/52:1?translations=31']
+  - Motif — Le référentiel donne « Le mont » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-052-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/52'] → ['https://quran.com/52:1?translations=31']
+  - Motif — Le référentiel donne « Le mont » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-053-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53:1?translations=31']
+  - Motif — Le référentiel donne « L'étoile » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-053-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53:1?translations=31']
+  - Motif — Le référentiel donne « L'étoile » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-054-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54:1?translations=31']
+  - Motif — Le référentiel donne « La lune » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-054-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54:1?translations=31']
+  - Motif — Le référentiel donne « La lune » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-055-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55:1?translations=31']
+  - Motif — Le référentiel donne « Le Tout Miséricordieux » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-055-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55:1?translations=31']
+  - Motif — Le référentiel donne « Le Tout Miséricordieux » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-057-v1**
+  - `lien` → 57:1 → 57:25
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57:25?translations=31']
+  - Motif — Le référentiel donne « Le fer » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-057-v2**
+  - `lien` → 57:1 → 57:25
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57:25?translations=31']
+  - Motif — Le référentiel donne « Le fer » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-061-v1**
+  - `lien` → 61:1 → 61:4
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/61'] → ['https://quran.com/61:4?translations=31']
+  - Motif — Le référentiel donne « Le rang » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-061-v2**
+  - `lien` → 61:1 → 61:4
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/61'] → ['https://quran.com/61:4?translations=31']
+  - Motif — Le référentiel donne « Le rang » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-062-v1**
+  - `lien` → 62:1 → 62:9
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62:9?translations=31']
+  - Motif — Le référentiel donne « Le vendredi » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-062-v2**
+  - `lien` → 62:1 → 62:9
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62:9?translations=31']
+  - Motif — Le référentiel donne « Le vendredi » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-063-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/63'] → ['https://quran.com/63:1?translations=31']
+  - Motif — Le référentiel donne « Les hypocrites » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-063-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/63'] → ['https://quran.com/63:1?translations=31']
+  - Motif — Le référentiel donne « Les hypocrites » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-065-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/65'] → ['https://quran.com/65:1?translations=31']
+  - Motif — Le référentiel donne « Le divorce » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-065-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/65'] → ['https://quran.com/65:1?translations=31']
+  - Motif — Le référentiel donne « Le divorce » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-066-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/66'] → ['https://quran.com/66:1?translations=31']
+  - Motif — Le référentiel donne « L'interdiction » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-066-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/66'] → ['https://quran.com/66:1?translations=31']
+  - Motif — Le référentiel donne « L'interdiction » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-067-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67:1?translations=31']
+  - Motif — Le référentiel donne « La royauté » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-067-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67:1?translations=31']
+  - Motif — Le référentiel donne « La royauté » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-068-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68:1?translations=31']
+  - Motif — Le référentiel donne « La plume » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-068-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68:1?translations=31']
+  - Motif — Le référentiel donne « La plume » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-072-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/72'] → ['https://quran.com/72:1?translations=31']
+  - Motif — Le référentiel donne « Les djinns » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-072-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/72'] → ['https://quran.com/72:1?translations=31']
+  - Motif — Le référentiel donne « Les djinns » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-075-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/75'] → ['https://quran.com/75:1?translations=31']
+  - Motif — Le référentiel donne « La résurrection » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-075-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/75'] → ['https://quran.com/75:1?translations=31']
+  - Motif — Le référentiel donne « La résurrection » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-076-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/76'] → ['https://quran.com/76:1?translations=31']
+  - Motif — Le référentiel donne « L'homme » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-076-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/76'] → ['https://quran.com/76:1?translations=31']
+  - Motif — Le référentiel donne « L'homme » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-078-v1**
+  - `lien` → 78:1 → 78:2
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/78'] → ['https://quran.com/78:2?translations=31']
+  - Motif — Le référentiel donne « La grande nouvelle » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-078-v2**
+  - `lien` → 78:1 → 78:2
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/78'] → ['https://quran.com/78:2?translations=31']
+  - Motif — Le référentiel donne « La grande nouvelle » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-083-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/83'] → ['https://quran.com/83:1?translations=31']
+  - Motif — Le référentiel donne « Les fraudeurs » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-083-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/83'] → ['https://quran.com/83:1?translations=31']
+  - Motif — Le référentiel donne « Les fraudeurs » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-085-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/85'] → ['https://quran.com/85:1?translations=31']
+  - Motif — Le référentiel donne « Les constellations » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-085-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/85'] → ['https://quran.com/85:1?translations=31']
+  - Motif — Le référentiel donne « Les constellations » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-087-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/87'] → ['https://quran.com/87:1?translations=31']
+  - Motif — Le référentiel donne « Le Très-Haut » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-087-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/87'] → ['https://quran.com/87:1?translations=31']
+  - Motif — Le référentiel donne « Le Très-Haut » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-089-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89:1?translations=31']
+  - Motif — Le référentiel donne « L'aube » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-089-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89:1?translations=31']
+  - Motif — Le référentiel donne « L'aube » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-090-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/90'] → ['https://quran.com/90:1?translations=31']
+  - Motif — Le référentiel donne « La cité » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-090-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/90'] → ['https://quran.com/90:1?translations=31']
+  - Motif — Le référentiel donne « La cité » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-091-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91:1?translations=31']
+  - Motif — Le référentiel donne « Le soleil » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-091-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91:1?translations=31']
+  - Motif — Le référentiel donne « Le soleil » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-092-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92:1?translations=31']
+  - Motif — Le référentiel donne « La nuit » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-092-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92:1?translations=31']
+  - Motif — Le référentiel donne « La nuit » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-095-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/95'] → ['https://quran.com/95:1?translations=31']
+  - Motif — Le référentiel donne « Le figuier » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-095-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/95'] → ['https://quran.com/95:1?translations=31']
+  - Motif — Le référentiel donne « Le figuier » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-098-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/98'] → ['https://quran.com/98:1?translations=31']
+  - Motif — Le référentiel donne « La preuve » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-098-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/98'] → ['https://quran.com/98:1?translations=31']
+  - Motif — Le référentiel donne « La preuve » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-099-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/99'] → ['https://quran.com/99:1?translations=31']
+  - Motif — Le référentiel donne « Le tremblement de terre » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-099-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/99'] → ['https://quran.com/99:1?translations=31']
+  - Motif — Le référentiel donne « Le tremblement de terre » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-105-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105:1?translations=31']
+  - Motif — Le référentiel donne « L'éléphant » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-105-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105:1?translations=31']
+  - Motif — Le référentiel donne « L'éléphant » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-108-v1**
+  - `question` → Que signifie Al-Kawthar ? → Quel sens donne-t-on au titre Al-Kawthar dans ce quiz ?
+  - `explication` → Al-Kawthar (sourate 108) signifie « l'abondance ». → Dans ce quiz, le titre Al-Kawthar est rendu par « L’abondance ». Ibn Kathir rapporte aussi que ce nom désigne un fleuve du Paradis.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108:1?translations=31', 'https://quran.com/108:1/tafsirs/14']
+  - Motif — Le référentiel donne « L'abondance » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-108-v2**
+  - `question` → Quelle sourate porte le nom suivant : « L'abondance » ? → Quel titre de sourate correspond ici à « L'abondance » ?
+  - `explication` → Al-Kawthar (sourate 108) signifie « l'abondance ». → Dans ce quiz, le titre Al-Kawthar est rendu par « L’abondance ». Ibn Kathir rapporte aussi que ce nom désigne un fleuve du Paradis.
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108:1?translations=31', 'https://quran.com/108:1/tafsirs/14']
+  - Motif — Le référentiel donne « L'abondance » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-109-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/109'] → ['https://quran.com/109:1?translations=31']
+  - Motif — Le référentiel donne « Les mécréants » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-109-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/109'] → ['https://quran.com/109:1?translations=31']
+  - Motif — Le référentiel donne « Les mécréants » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-110-v1**
+  - `question` → Que signifie An-Nasr ? → Quel sens donne-t-on au titre An-Nasr dans ce quiz ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/110'] → ['https://quran.com/110:1?translations=31']
+  - Motif — Le référentiel donne « Le secours » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-110-v2**
+  - `question` → Quelle sourate porte le nom suivant : « Le secours » ? → Quel titre de sourate correspond ici à « Le secours » ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/110'] → ['https://quran.com/110:1?translations=31']
+  - Motif — Le référentiel donne « Le secours » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-113-v1**
+  - `question` → Que signifie Al-Falaq ? → Quel sens donne-t-on au titre Al-Falaq dans ce quiz ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/113'] → ['https://quran.com/113:1?translations=31']
+  - Motif — Le référentiel donne « L'aube naissante » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-113-v2**
+  - `question` → Quelle sourate porte le nom suivant : « L'aube naissante » ? → Quel titre de sourate correspond ici à « L'aube naissante » ?
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/113'] → ['https://quran.com/113:1?translations=31']
+  - Motif — Le référentiel donne « L'aube naissante » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-114-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114:1?translations=31']
+  - Motif — Le référentiel donne « Les gens » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **sens-114-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114:1?translations=31']
+  - Motif — Le référentiel donne « Les gens » pour ce titre de statut F. Les distracteurs ne correspondent pas à une autre traduction de ce titre.
+- **num-001-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — L’index Quran.ai confirme le numéro 1 et le nom associé.
+- **num-001-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/1'] → ['https://quran.com/1']
+  - Motif — L’index Quran.ai confirme le numéro 1 et le nom associé.
+- **num-002-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2']
+  - Motif — L’index Quran.ai confirme le numéro 2 et le nom associé.
+- **num-002-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/2'] → ['https://quran.com/2']
+  - Motif — L’index Quran.ai confirme le numéro 2 et le nom associé.
+- **num-003-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/3'] → ['https://quran.com/3']
+  - Motif — L’index Quran.ai confirme le numéro 3 et le nom associé.
+- **num-003-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/3'] → ['https://quran.com/3']
+  - Motif — L’index Quran.ai confirme le numéro 3 et le nom associé.
+- **num-004-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/4'] → ['https://quran.com/4']
+  - Motif — L’index Quran.ai confirme le numéro 4 et le nom associé.
+- **num-004-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/4'] → ['https://quran.com/4']
+  - Motif — L’index Quran.ai confirme le numéro 4 et le nom associé.
+- **num-005-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/5'] → ['https://quran.com/5']
+  - Motif — L’index Quran.ai confirme le numéro 5 et le nom associé.
+- **num-005-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/5'] → ['https://quran.com/5']
+  - Motif — L’index Quran.ai confirme le numéro 5 et le nom associé.
+- **num-006-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6']
+  - Motif — L’index Quran.ai confirme le numéro 6 et le nom associé.
+- **num-006-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/6'] → ['https://quran.com/6']
+  - Motif — L’index Quran.ai confirme le numéro 6 et le nom associé.
+- **num-007-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/7'] → ['https://quran.com/7']
+  - Motif — L’index Quran.ai confirme le numéro 7 et le nom associé.
+- **num-007-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/7'] → ['https://quran.com/7']
+  - Motif — L’index Quran.ai confirme le numéro 7 et le nom associé.
+- **num-008-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/8'] → ['https://quran.com/8']
+  - Motif — L’index Quran.ai confirme le numéro 8 et le nom associé.
+- **num-008-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/8'] → ['https://quran.com/8']
+  - Motif — L’index Quran.ai confirme le numéro 8 et le nom associé.
+- **num-009-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9']
+  - Motif — L’index Quran.ai confirme le numéro 9 et le nom associé.
+- **num-009-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/9'] → ['https://quran.com/9']
+  - Motif — L’index Quran.ai confirme le numéro 9 et le nom associé.
+- **num-010-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/10'] → ['https://quran.com/10']
+  - Motif — L’index Quran.ai confirme le numéro 10 et le nom associé.
+- **num-010-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/10'] → ['https://quran.com/10']
+  - Motif — L’index Quran.ai confirme le numéro 10 et le nom associé.
+- **num-011-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/11'] → ['https://quran.com/11']
+  - Motif — L’index Quran.ai confirme le numéro 11 et le nom associé.
+- **num-011-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/11'] → ['https://quran.com/11']
+  - Motif — L’index Quran.ai confirme le numéro 11 et le nom associé.
+- **num-012-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/12'] → ['https://quran.com/12']
+  - Motif — L’index Quran.ai confirme le numéro 12 et le nom associé.
+- **num-012-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/12'] → ['https://quran.com/12']
+  - Motif — L’index Quran.ai confirme le numéro 12 et le nom associé.
+- **num-013-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/13'] → ['https://quran.com/13']
+  - Motif — L’index Quran.ai confirme le numéro 13 et le nom associé.
+- **num-013-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/13'] → ['https://quran.com/13']
+  - Motif — L’index Quran.ai confirme le numéro 13 et le nom associé.
+- **num-014-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/14'] → ['https://quran.com/14']
+  - Motif — L’index Quran.ai confirme le numéro 14 et le nom associé.
+- **num-014-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/14'] → ['https://quran.com/14']
+  - Motif — L’index Quran.ai confirme le numéro 14 et le nom associé.
+- **num-015-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/15'] → ['https://quran.com/15']
+  - Motif — L’index Quran.ai confirme le numéro 15 et le nom associé.
+- **num-015-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/15'] → ['https://quran.com/15']
+  - Motif — L’index Quran.ai confirme le numéro 15 et le nom associé.
+- **num-016-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16']
+  - Motif — L’index Quran.ai confirme le numéro 16 et le nom associé.
+- **num-016-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/16'] → ['https://quran.com/16']
+  - Motif — L’index Quran.ai confirme le numéro 16 et le nom associé.
+- **num-017-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17']
+  - Motif — L’index Quran.ai confirme le numéro 17 et le nom associé.
+- **num-017-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/17'] → ['https://quran.com/17']
+  - Motif — L’index Quran.ai confirme le numéro 17 et le nom associé.
+- **num-018-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18']
+  - Motif — L’index Quran.ai confirme le numéro 18 et le nom associé.
+- **num-018-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/18'] → ['https://quran.com/18']
+  - Motif — L’index Quran.ai confirme le numéro 18 et le nom associé.
+- **num-019-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/19'] → ['https://quran.com/19']
+  - Motif — L’index Quran.ai confirme le numéro 19 et le nom associé.
+- **num-019-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/19'] → ['https://quran.com/19']
+  - Motif — L’index Quran.ai confirme le numéro 19 et le nom associé.
+- **num-020-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/20'] → ['https://quran.com/20']
+  - Motif — L’index Quran.ai confirme le numéro 20 et le nom associé.
+- **num-020-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/20'] → ['https://quran.com/20']
+  - Motif — L’index Quran.ai confirme le numéro 20 et le nom associé.
+- **num-021-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21']
+  - Motif — L’index Quran.ai confirme le numéro 21 et le nom associé.
+- **num-021-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/21'] → ['https://quran.com/21']
+  - Motif — L’index Quran.ai confirme le numéro 21 et le nom associé.
+- **num-022-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22']
+  - Motif — L’index Quran.ai confirme le numéro 22 et le nom associé.
+- **num-022-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/22'] → ['https://quran.com/22']
+  - Motif — L’index Quran.ai confirme le numéro 22 et le nom associé.
+- **num-023-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/23'] → ['https://quran.com/23']
+  - Motif — L’index Quran.ai confirme le numéro 23 et le nom associé.
+- **num-023-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/23'] → ['https://quran.com/23']
+  - Motif — L’index Quran.ai confirme le numéro 23 et le nom associé.
+- **num-024-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24']
+  - Motif — L’index Quran.ai confirme le numéro 24 et le nom associé.
+- **num-024-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/24'] → ['https://quran.com/24']
+  - Motif — L’index Quran.ai confirme le numéro 24 et le nom associé.
+- **num-025-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/25'] → ['https://quran.com/25']
+  - Motif — L’index Quran.ai confirme le numéro 25 et le nom associé.
+- **num-025-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/25'] → ['https://quran.com/25']
+  - Motif — L’index Quran.ai confirme le numéro 25 et le nom associé.
+- **num-026-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26']
+  - Motif — L’index Quran.ai confirme le numéro 26 et le nom associé.
+- **num-026-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/26'] → ['https://quran.com/26']
+  - Motif — L’index Quran.ai confirme le numéro 26 et le nom associé.
+- **num-027-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27']
+  - Motif — L’index Quran.ai confirme le numéro 27 et le nom associé.
+- **num-027-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/27'] → ['https://quran.com/27']
+  - Motif — L’index Quran.ai confirme le numéro 27 et le nom associé.
+- **num-028-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/28'] → ['https://quran.com/28']
+  - Motif — L’index Quran.ai confirme le numéro 28 et le nom associé.
+- **num-028-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/28'] → ['https://quran.com/28']
+  - Motif — L’index Quran.ai confirme le numéro 28 et le nom associé.
+- **num-029-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29']
+  - Motif — L’index Quran.ai confirme le numéro 29 et le nom associé.
+- **num-029-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/29'] → ['https://quran.com/29']
+  - Motif — L’index Quran.ai confirme le numéro 29 et le nom associé.
+- **num-030-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30']
+  - Motif — L’index Quran.ai confirme le numéro 30 et le nom associé.
+- **num-030-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/30'] → ['https://quran.com/30']
+  - Motif — L’index Quran.ai confirme le numéro 30 et le nom associé.
+- **num-031-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/31'] → ['https://quran.com/31']
+  - Motif — L’index Quran.ai confirme le numéro 31 et le nom associé.
+- **num-031-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/31'] → ['https://quran.com/31']
+  - Motif — L’index Quran.ai confirme le numéro 31 et le nom associé.
+- **num-032-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/32'] → ['https://quran.com/32']
+  - Motif — L’index Quran.ai confirme le numéro 32 et le nom associé.
+- **num-032-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/32'] → ['https://quran.com/32']
+  - Motif — L’index Quran.ai confirme le numéro 32 et le nom associé.
+- **num-033-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/33'] → ['https://quran.com/33']
+  - Motif — L’index Quran.ai confirme le numéro 33 et le nom associé.
+- **num-033-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/33'] → ['https://quran.com/33']
+  - Motif — L’index Quran.ai confirme le numéro 33 et le nom associé.
+- **num-034-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/34'] → ['https://quran.com/34']
+  - Motif — L’index Quran.ai confirme le numéro 34 et le nom associé.
+- **num-034-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/34'] → ['https://quran.com/34']
+  - Motif — L’index Quran.ai confirme le numéro 34 et le nom associé.
+- **num-035-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/35'] → ['https://quran.com/35']
+  - Motif — L’index Quran.ai confirme le numéro 35 et le nom associé.
+- **num-035-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/35'] → ['https://quran.com/35']
+  - Motif — L’index Quran.ai confirme le numéro 35 et le nom associé.
+- **num-036-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/36'] → ['https://quran.com/36']
+  - Motif — L’index Quran.ai confirme le numéro 36 et le nom associé.
+- **num-036-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/36'] → ['https://quran.com/36']
+  - Motif — L’index Quran.ai confirme le numéro 36 et le nom associé.
+- **num-037-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/37'] → ['https://quran.com/37']
+  - Motif — L’index Quran.ai confirme le numéro 37 et le nom associé.
+- **num-037-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/37'] → ['https://quran.com/37']
+  - Motif — L’index Quran.ai confirme le numéro 37 et le nom associé.
+- **num-038-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/38'] → ['https://quran.com/38']
+  - Motif — L’index Quran.ai confirme le numéro 38 et le nom associé.
+- **num-038-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/38'] → ['https://quran.com/38']
+  - Motif — L’index Quran.ai confirme le numéro 38 et le nom associé.
+- **num-039-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/39'] → ['https://quran.com/39']
+  - Motif — L’index Quran.ai confirme le numéro 39 et le nom associé.
+- **num-039-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/39'] → ['https://quran.com/39']
+  - Motif — L’index Quran.ai confirme le numéro 39 et le nom associé.
+- **num-040-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/40'] → ['https://quran.com/40']
+  - Motif — L’index Quran.ai confirme le numéro 40 et le nom associé.
+- **num-040-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/40'] → ['https://quran.com/40']
+  - Motif — L’index Quran.ai confirme le numéro 40 et le nom associé.
+- **num-041-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/41'] → ['https://quran.com/41']
+  - Motif — L’index Quran.ai confirme le numéro 41 et le nom associé.
+- **num-041-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/41'] → ['https://quran.com/41']
+  - Motif — L’index Quran.ai confirme le numéro 41 et le nom associé.
+- **num-042-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/42'] → ['https://quran.com/42']
+  - Motif — L’index Quran.ai confirme le numéro 42 et le nom associé.
+- **num-042-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/42'] → ['https://quran.com/42']
+  - Motif — L’index Quran.ai confirme le numéro 42 et le nom associé.
+- **num-043-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/43'] → ['https://quran.com/43']
+  - Motif — L’index Quran.ai confirme le numéro 43 et le nom associé.
+- **num-043-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/43'] → ['https://quran.com/43']
+  - Motif — L’index Quran.ai confirme le numéro 43 et le nom associé.
+- **num-044-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/44'] → ['https://quran.com/44']
+  - Motif — L’index Quran.ai confirme le numéro 44 et le nom associé.
+- **num-044-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/44'] → ['https://quran.com/44']
+  - Motif — L’index Quran.ai confirme le numéro 44 et le nom associé.
+- **num-045-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/45'] → ['https://quran.com/45']
+  - Motif — L’index Quran.ai confirme le numéro 45 et le nom associé.
+- **num-045-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/45'] → ['https://quran.com/45']
+  - Motif — L’index Quran.ai confirme le numéro 45 et le nom associé.
+- **num-046-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/46'] → ['https://quran.com/46']
+  - Motif — L’index Quran.ai confirme le numéro 46 et le nom associé.
+- **num-046-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/46'] → ['https://quran.com/46']
+  - Motif — L’index Quran.ai confirme le numéro 46 et le nom associé.
+- **num-047-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/47'] → ['https://quran.com/47']
+  - Motif — L’index Quran.ai confirme le numéro 47 et le nom associé.
+- **num-047-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/47'] → ['https://quran.com/47']
+  - Motif — L’index Quran.ai confirme le numéro 47 et le nom associé.
+- **num-048-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/48'] → ['https://quran.com/48']
+  - Motif — L’index Quran.ai confirme le numéro 48 et le nom associé.
+- **num-048-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/48'] → ['https://quran.com/48']
+  - Motif — L’index Quran.ai confirme le numéro 48 et le nom associé.
+- **num-049-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/49'] → ['https://quran.com/49']
+  - Motif — L’index Quran.ai confirme le numéro 49 et le nom associé.
+- **num-049-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/49'] → ['https://quran.com/49']
+  - Motif — L’index Quran.ai confirme le numéro 49 et le nom associé.
+- **num-050-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/50'] → ['https://quran.com/50']
+  - Motif — L’index Quran.ai confirme le numéro 50 et le nom associé.
+- **num-050-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/50'] → ['https://quran.com/50']
+  - Motif — L’index Quran.ai confirme le numéro 50 et le nom associé.
+- **num-051-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/51'] → ['https://quran.com/51']
+  - Motif — L’index Quran.ai confirme le numéro 51 et le nom associé.
+- **num-051-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/51'] → ['https://quran.com/51']
+  - Motif — L’index Quran.ai confirme le numéro 51 et le nom associé.
+- **num-052-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/52'] → ['https://quran.com/52']
+  - Motif — L’index Quran.ai confirme le numéro 52 et le nom associé.
+- **num-052-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/52'] → ['https://quran.com/52']
+  - Motif — L’index Quran.ai confirme le numéro 52 et le nom associé.
+- **num-053-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53']
+  - Motif — L’index Quran.ai confirme le numéro 53 et le nom associé.
+- **num-053-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/53'] → ['https://quran.com/53']
+  - Motif — L’index Quran.ai confirme le numéro 53 et le nom associé.
+- **num-054-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54']
+  - Motif — L’index Quran.ai confirme le numéro 54 et le nom associé.
+- **num-054-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/54'] → ['https://quran.com/54']
+  - Motif — L’index Quran.ai confirme le numéro 54 et le nom associé.
+- **num-055-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55']
+  - Motif — L’index Quran.ai confirme le numéro 55 et le nom associé.
+- **num-055-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/55'] → ['https://quran.com/55']
+  - Motif — L’index Quran.ai confirme le numéro 55 et le nom associé.
+- **num-056-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/56'] → ['https://quran.com/56']
+  - Motif — L’index Quran.ai confirme le numéro 56 et le nom associé.
+- **num-056-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/56'] → ['https://quran.com/56']
+  - Motif — L’index Quran.ai confirme le numéro 56 et le nom associé.
+- **num-057-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57']
+  - Motif — L’index Quran.ai confirme le numéro 57 et le nom associé.
+- **num-057-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/57'] → ['https://quran.com/57']
+  - Motif — L’index Quran.ai confirme le numéro 57 et le nom associé.
+- **num-058-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/58'] → ['https://quran.com/58']
+  - Motif — L’index Quran.ai confirme le numéro 58 et le nom associé.
+- **num-058-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/58'] → ['https://quran.com/58']
+  - Motif — L’index Quran.ai confirme le numéro 58 et le nom associé.
+- **num-059-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/59'] → ['https://quran.com/59']
+  - Motif — L’index Quran.ai confirme le numéro 59 et le nom associé.
+- **num-059-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/59'] → ['https://quran.com/59']
+  - Motif — L’index Quran.ai confirme le numéro 59 et le nom associé.
+- **num-060-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/60'] → ['https://quran.com/60']
+  - Motif — L’index Quran.ai confirme le numéro 60 et le nom associé.
+- **num-060-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/60'] → ['https://quran.com/60']
+  - Motif — L’index Quran.ai confirme le numéro 60 et le nom associé.
+- **num-061-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/61'] → ['https://quran.com/61']
+  - Motif — L’index Quran.ai confirme le numéro 61 et le nom associé.
+- **num-061-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/61'] → ['https://quran.com/61']
+  - Motif — L’index Quran.ai confirme le numéro 61 et le nom associé.
+- **num-062-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62']
+  - Motif — L’index Quran.ai confirme le numéro 62 et le nom associé.
+- **num-062-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/62'] → ['https://quran.com/62']
+  - Motif — L’index Quran.ai confirme le numéro 62 et le nom associé.
+- **num-063-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/63'] → ['https://quran.com/63']
+  - Motif — L’index Quran.ai confirme le numéro 63 et le nom associé.
+- **num-063-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/63'] → ['https://quran.com/63']
+  - Motif — L’index Quran.ai confirme le numéro 63 et le nom associé.
+- **num-064-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/64'] → ['https://quran.com/64']
+  - Motif — L’index Quran.ai confirme le numéro 64 et le nom associé.
+- **num-064-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/64'] → ['https://quran.com/64']
+  - Motif — L’index Quran.ai confirme le numéro 64 et le nom associé.
+- **num-065-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/65'] → ['https://quran.com/65']
+  - Motif — L’index Quran.ai confirme le numéro 65 et le nom associé.
+- **num-065-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/65'] → ['https://quran.com/65']
+  - Motif — L’index Quran.ai confirme le numéro 65 et le nom associé.
+- **num-066-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/66'] → ['https://quran.com/66']
+  - Motif — L’index Quran.ai confirme le numéro 66 et le nom associé.
+- **num-066-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/66'] → ['https://quran.com/66']
+  - Motif — L’index Quran.ai confirme le numéro 66 et le nom associé.
+- **num-067-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67']
+  - Motif — L’index Quran.ai confirme le numéro 67 et le nom associé.
+- **num-067-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/67'] → ['https://quran.com/67']
+  - Motif — L’index Quran.ai confirme le numéro 67 et le nom associé.
+- **num-068-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68']
+  - Motif — L’index Quran.ai confirme le numéro 68 et le nom associé.
+- **num-068-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/68'] → ['https://quran.com/68']
+  - Motif — L’index Quran.ai confirme le numéro 68 et le nom associé.
+- **num-069-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/69'] → ['https://quran.com/69']
+  - Motif — L’index Quran.ai confirme le numéro 69 et le nom associé.
+- **num-069-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/69'] → ['https://quran.com/69']
+  - Motif — L’index Quran.ai confirme le numéro 69 et le nom associé.
+- **num-070-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/70'] → ['https://quran.com/70']
+  - Motif — L’index Quran.ai confirme le numéro 70 et le nom associé.
+- **num-070-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/70'] → ['https://quran.com/70']
+  - Motif — L’index Quran.ai confirme le numéro 70 et le nom associé.
+- **num-071-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/71'] → ['https://quran.com/71']
+  - Motif — L’index Quran.ai confirme le numéro 71 et le nom associé.
+- **num-071-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/71'] → ['https://quran.com/71']
+  - Motif — L’index Quran.ai confirme le numéro 71 et le nom associé.
+- **num-072-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/72'] → ['https://quran.com/72']
+  - Motif — L’index Quran.ai confirme le numéro 72 et le nom associé.
+- **num-072-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/72'] → ['https://quran.com/72']
+  - Motif — L’index Quran.ai confirme le numéro 72 et le nom associé.
+- **num-073-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/73'] → ['https://quran.com/73']
+  - Motif — L’index Quran.ai confirme le numéro 73 et le nom associé.
+- **num-073-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/73'] → ['https://quran.com/73']
+  - Motif — L’index Quran.ai confirme le numéro 73 et le nom associé.
+- **num-074-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/74'] → ['https://quran.com/74']
+  - Motif — L’index Quran.ai confirme le numéro 74 et le nom associé.
+- **num-074-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/74'] → ['https://quran.com/74']
+  - Motif — L’index Quran.ai confirme le numéro 74 et le nom associé.
+- **num-075-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/75'] → ['https://quran.com/75']
+  - Motif — L’index Quran.ai confirme le numéro 75 et le nom associé.
+- **num-075-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/75'] → ['https://quran.com/75']
+  - Motif — L’index Quran.ai confirme le numéro 75 et le nom associé.
+- **num-076-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/76'] → ['https://quran.com/76']
+  - Motif — L’index Quran.ai confirme le numéro 76 et le nom associé.
+- **num-076-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/76'] → ['https://quran.com/76']
+  - Motif — L’index Quran.ai confirme le numéro 76 et le nom associé.
+- **num-077-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/77'] → ['https://quran.com/77']
+  - Motif — L’index Quran.ai confirme le numéro 77 et le nom associé.
+- **num-077-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/77'] → ['https://quran.com/77']
+  - Motif — L’index Quran.ai confirme le numéro 77 et le nom associé.
+- **num-078-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/78'] → ['https://quran.com/78']
+  - Motif — L’index Quran.ai confirme le numéro 78 et le nom associé.
+- **num-078-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/78'] → ['https://quran.com/78']
+  - Motif — L’index Quran.ai confirme le numéro 78 et le nom associé.
+- **num-079-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/79'] → ['https://quran.com/79']
+  - Motif — L’index Quran.ai confirme le numéro 79 et le nom associé.
+- **num-079-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/79'] → ['https://quran.com/79']
+  - Motif — L’index Quran.ai confirme le numéro 79 et le nom associé.
+- **num-080-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/80'] → ['https://quran.com/80']
+  - Motif — L’index Quran.ai confirme le numéro 80 et le nom associé.
+- **num-080-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/80'] → ['https://quran.com/80']
+  - Motif — L’index Quran.ai confirme le numéro 80 et le nom associé.
+- **num-081-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/81'] → ['https://quran.com/81']
+  - Motif — L’index Quran.ai confirme le numéro 81 et le nom associé.
+- **num-081-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/81'] → ['https://quran.com/81']
+  - Motif — L’index Quran.ai confirme le numéro 81 et le nom associé.
+- **num-082-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/82'] → ['https://quran.com/82']
+  - Motif — L’index Quran.ai confirme le numéro 82 et le nom associé.
+- **num-082-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/82'] → ['https://quran.com/82']
+  - Motif — L’index Quran.ai confirme le numéro 82 et le nom associé.
+- **num-083-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/83'] → ['https://quran.com/83']
+  - Motif — L’index Quran.ai confirme le numéro 83 et le nom associé.
+- **num-083-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/83'] → ['https://quran.com/83']
+  - Motif — L’index Quran.ai confirme le numéro 83 et le nom associé.
+- **num-084-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/84'] → ['https://quran.com/84']
+  - Motif — L’index Quran.ai confirme le numéro 84 et le nom associé.
+- **num-084-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/84'] → ['https://quran.com/84']
+  - Motif — L’index Quran.ai confirme le numéro 84 et le nom associé.
+- **num-085-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/85'] → ['https://quran.com/85']
+  - Motif — L’index Quran.ai confirme le numéro 85 et le nom associé.
+- **num-085-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/85'] → ['https://quran.com/85']
+  - Motif — L’index Quran.ai confirme le numéro 85 et le nom associé.
+- **num-086-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/86'] → ['https://quran.com/86']
+  - Motif — L’index Quran.ai confirme le numéro 86 et le nom associé.
+- **num-086-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/86'] → ['https://quran.com/86']
+  - Motif — L’index Quran.ai confirme le numéro 86 et le nom associé.
+- **num-087-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/87'] → ['https://quran.com/87']
+  - Motif — L’index Quran.ai confirme le numéro 87 et le nom associé.
+- **num-087-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/87'] → ['https://quran.com/87']
+  - Motif — L’index Quran.ai confirme le numéro 87 et le nom associé.
+- **num-088-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/88'] → ['https://quran.com/88']
+  - Motif — L’index Quran.ai confirme le numéro 88 et le nom associé.
+- **num-088-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/88'] → ['https://quran.com/88']
+  - Motif — L’index Quran.ai confirme le numéro 88 et le nom associé.
+- **num-089-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89']
+  - Motif — L’index Quran.ai confirme le numéro 89 et le nom associé.
+- **num-089-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/89'] → ['https://quran.com/89']
+  - Motif — L’index Quran.ai confirme le numéro 89 et le nom associé.
+- **num-090-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/90'] → ['https://quran.com/90']
+  - Motif — L’index Quran.ai confirme le numéro 90 et le nom associé.
+- **num-090-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/90'] → ['https://quran.com/90']
+  - Motif — L’index Quran.ai confirme le numéro 90 et le nom associé.
+- **num-091-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91']
+  - Motif — L’index Quran.ai confirme le numéro 91 et le nom associé.
+- **num-091-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/91'] → ['https://quran.com/91']
+  - Motif — L’index Quran.ai confirme le numéro 91 et le nom associé.
+- **num-092-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92']
+  - Motif — L’index Quran.ai confirme le numéro 92 et le nom associé.
+- **num-092-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/92'] → ['https://quran.com/92']
+  - Motif — L’index Quran.ai confirme le numéro 92 et le nom associé.
+- **num-093-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/93'] → ['https://quran.com/93']
+  - Motif — L’index Quran.ai confirme le numéro 93 et le nom associé.
+- **num-093-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/93'] → ['https://quran.com/93']
+  - Motif — L’index Quran.ai confirme le numéro 93 et le nom associé.
+- **num-094-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/94'] → ['https://quran.com/94']
+  - Motif — L’index Quran.ai confirme le numéro 94 et le nom associé.
+- **num-094-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/94'] → ['https://quran.com/94']
+  - Motif — L’index Quran.ai confirme le numéro 94 et le nom associé.
+- **num-095-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/95'] → ['https://quran.com/95']
+  - Motif — L’index Quran.ai confirme le numéro 95 et le nom associé.
+- **num-095-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/95'] → ['https://quran.com/95']
+  - Motif — L’index Quran.ai confirme le numéro 95 et le nom associé.
+- **num-096-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/96'] → ['https://quran.com/96']
+  - Motif — L’index Quran.ai confirme le numéro 96 et le nom associé.
+- **num-096-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/96'] → ['https://quran.com/96']
+  - Motif — L’index Quran.ai confirme le numéro 96 et le nom associé.
+- **num-097-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/97'] → ['https://quran.com/97']
+  - Motif — L’index Quran.ai confirme le numéro 97 et le nom associé.
+- **num-097-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/97'] → ['https://quran.com/97']
+  - Motif — L’index Quran.ai confirme le numéro 97 et le nom associé.
+- **num-098-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/98'] → ['https://quran.com/98']
+  - Motif — L’index Quran.ai confirme le numéro 98 et le nom associé.
+- **num-098-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/98'] → ['https://quran.com/98']
+  - Motif — L’index Quran.ai confirme le numéro 98 et le nom associé.
+- **num-099-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/99'] → ['https://quran.com/99']
+  - Motif — L’index Quran.ai confirme le numéro 99 et le nom associé.
+- **num-099-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/99'] → ['https://quran.com/99']
+  - Motif — L’index Quran.ai confirme le numéro 99 et le nom associé.
+- **num-100-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/100'] → ['https://quran.com/100']
+  - Motif — L’index Quran.ai confirme le numéro 100 et le nom associé.
+- **num-100-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/100'] → ['https://quran.com/100']
+  - Motif — L’index Quran.ai confirme le numéro 100 et le nom associé.
+- **num-101-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/101'] → ['https://quran.com/101']
+  - Motif — L’index Quran.ai confirme le numéro 101 et le nom associé.
+- **num-101-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/101'] → ['https://quran.com/101']
+  - Motif — L’index Quran.ai confirme le numéro 101 et le nom associé.
+- **num-102-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/102'] → ['https://quran.com/102']
+  - Motif — L’index Quran.ai confirme le numéro 102 et le nom associé.
+- **num-102-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/102'] → ['https://quran.com/102']
+  - Motif — L’index Quran.ai confirme le numéro 102 et le nom associé.
+- **num-103-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/103'] → ['https://quran.com/103']
+  - Motif — L’index Quran.ai confirme le numéro 103 et le nom associé.
+- **num-103-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/103'] → ['https://quran.com/103']
+  - Motif — L’index Quran.ai confirme le numéro 103 et le nom associé.
+- **num-104-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/104'] → ['https://quran.com/104']
+  - Motif — L’index Quran.ai confirme le numéro 104 et le nom associé.
+- **num-104-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/104'] → ['https://quran.com/104']
+  - Motif — L’index Quran.ai confirme le numéro 104 et le nom associé.
+- **num-105-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105']
+  - Motif — L’index Quran.ai confirme le numéro 105 et le nom associé.
+- **num-105-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/105'] → ['https://quran.com/105']
+  - Motif — L’index Quran.ai confirme le numéro 105 et le nom associé.
+- **num-106-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/106'] → ['https://quran.com/106']
+  - Motif — L’index Quran.ai confirme le numéro 106 et le nom associé.
+- **num-106-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/106'] → ['https://quran.com/106']
+  - Motif — L’index Quran.ai confirme le numéro 106 et le nom associé.
+- **num-107-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/107'] → ['https://quran.com/107']
+  - Motif — L’index Quran.ai confirme le numéro 107 et le nom associé.
+- **num-107-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/107'] → ['https://quran.com/107']
+  - Motif — L’index Quran.ai confirme le numéro 107 et le nom associé.
+- **num-108-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108']
+  - Motif — L’index Quran.ai confirme le numéro 108 et le nom associé.
+- **num-108-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/108'] → ['https://quran.com/108']
+  - Motif — L’index Quran.ai confirme le numéro 108 et le nom associé.
+- **num-109-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/109'] → ['https://quran.com/109']
+  - Motif — L’index Quran.ai confirme le numéro 109 et le nom associé.
+- **num-109-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/109'] → ['https://quran.com/109']
+  - Motif — L’index Quran.ai confirme le numéro 109 et le nom associé.
+- **num-110-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/110'] → ['https://quran.com/110']
+  - Motif — L’index Quran.ai confirme le numéro 110 et le nom associé.
+- **num-110-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/110'] → ['https://quran.com/110']
+  - Motif — L’index Quran.ai confirme le numéro 110 et le nom associé.
+- **num-111-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/111'] → ['https://quran.com/111']
+  - Motif — L’index Quran.ai confirme le numéro 111 et le nom associé.
+- **num-111-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/111'] → ['https://quran.com/111']
+  - Motif — L’index Quran.ai confirme le numéro 111 et le nom associé.
+- **num-112-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/112'] → ['https://quran.com/112']
+  - Motif — L’index Quran.ai confirme le numéro 112 et le nom associé.
+- **num-112-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/112'] → ['https://quran.com/112']
+  - Motif — L’index Quran.ai confirme le numéro 112 et le nom associé.
+- **num-113-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/113'] → ['https://quran.com/113']
+  - Motif — L’index Quran.ai confirme le numéro 113 et le nom associé.
+- **num-113-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/113'] → ['https://quran.com/113']
+  - Motif — L’index Quran.ai confirme le numéro 113 et le nom associé.
+- **num-114-v1**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114']
+  - Motif — L’index Quran.ai confirme le numéro 114 et le nom associé.
+- **num-114-v2**
+  - `sources` → ['https://api.alquran.cloud/v1/surah', 'https://quran.com/114'] → ['https://quran.com/114']
+  - Motif — L’index Quran.ai confirme le numéro 114 et le nom associé.
+

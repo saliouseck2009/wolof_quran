@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "s82-v1-A",
+    "sourate": 82,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ",
+        "fr": "Quand le ciel se rompra,",
+        "correct": true
+      },
+      {
+        "ref": "84:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+        "fr": "Quand le ciel se déchirera.",
+        "correct": false
+      },
+      {
+        "ref": "85:1",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ",
+        "fr": "Par le ciel aux constellations !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v1-B",
+    "sourate": 82,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Quand le ciel se rompra,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ",
+        "fr": "Quand le ciel se rompra,",
+        "correct": true
+      },
+      {
+        "ref": "84:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+        "fr": "Quand le ciel se déchirera.",
+        "correct": false
+      },
+      {
+        "ref": "81:11",
+        "ar": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+        "fr": "et le ciel écorché,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v2-A",
+    "sourate": 82,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:2",
+        "ar": "وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ",
+        "fr": "et que les étoiles se disperseront,",
+        "correct": true
+      },
+      {
+        "ref": "81:2",
+        "ar": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ",
+        "fr": "et que les étoiles deviendront ternes,",
+        "correct": false
+      },
+      {
+        "ref": "77:8",
+        "ar": "فَإِذَا ٱلنُّجُومُ طُمِسَتْ",
+        "fr": "Quand donc les étoiles seront effacées,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v2-B",
+    "sourate": 82,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "et que les étoiles se disperseront,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:2",
+        "ar": "وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ",
+        "fr": "et que les étoiles se disperseront,",
+        "correct": true
+      },
+      {
+        "ref": "81:2",
+        "ar": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ",
+        "fr": "et que les étoiles deviendront ternes,",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v3-A",
+    "sourate": 82,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا ٱلْبِحَارُ فُجِّرَتْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:3",
+        "ar": "وَإِذَا ٱلْبِحَارُ فُجِّرَتْ",
+        "fr": "et que les mers confondront leurs eaux,",
+        "correct": true
+      },
+      {
+        "ref": "81:6",
+        "ar": "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ",
+        "fr": "et les mers allumées,",
+        "correct": false
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v3-B",
+    "sourate": 82,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "et que les mers confondront leurs eaux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:3",
+        "ar": "وَإِذَا ٱلْبِحَارُ فُجِّرَتْ",
+        "fr": "et que les mers confondront leurs eaux,",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v4-A",
+    "sourate": 82,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:4",
+        "ar": "وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ",
+        "fr": "et que les tombeaux seront bouleversés,",
+        "correct": true
+      },
+      {
+        "ref": "37:172",
+        "ar": "إِنَّهُمْ لَهُمُ ٱلْمَنصُورُونَ",
+        "fr": "que ce sont eux qui seront secourus,",
+        "correct": false
+      },
+      {
+        "ref": "56:42",
+        "ar": "فِى سَمُومٍ وَحَمِيمٍ",
+        "fr": "ils seront au milieu d’un souffle brûlant et d’une eau bouillante,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v4-B",
+    "sourate": 82,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "et que les tombeaux seront bouleversés,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:4",
+        "ar": "وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ",
+        "fr": "et que les tombeaux seront bouleversés,",
+        "correct": true
+      },
+      {
+        "ref": "81:10",
+        "ar": "وَإِذَا ٱلصُّحُفُ نُشِرَتْ",
+        "fr": "Et quand les feuilles seront déployées,",
+        "correct": false
+      },
+      {
+        "ref": "77:10",
+        "ar": "وَإِذَا ٱلْجِبَالُ نُسِفَتْ",
+        "fr": "et que les montagnes seront pulvérisées,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v5-A",
+    "sourate": 82,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:5",
+        "ar": "عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ",
+        "fr": "toute âme saura alors ce qu’elle a accompli et ce qu’elle a remis de faire à plus tard.",
+        "correct": true
+      },
+      {
+        "ref": "81:14",
+        "ar": "عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ",
+        "fr": "chaque âme saura ce qu’elle a présenté.",
+        "correct": false
+      },
+      {
+        "ref": "89:26",
+        "ar": "وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌ",
+        "fr": "et nul ne saura garrotter comme Lui garrotte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v5-B",
+    "sourate": 82,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "toute âme saura alors ce qu’elle a accompli et ce qu’elle a remis de faire à plus tard."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:5",
+        "ar": "عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ",
+        "fr": "toute âme saura alors ce qu’elle a accompli et ce qu’elle a remis de faire à plus tard.",
+        "correct": true
+      },
+      {
+        "ref": "75:13",
+        "ar": "يُنَبَّؤُا۟ ٱلْإِنسَـٰنُ يَوْمَئِذٍۭ بِمَا قَدَّمَ وَأَخَّرَ",
+        "fr": "L’homme sera informé ce jour-là de ce qu’il aura avancé et de ce qu’il aura remis à plus tard.",
+        "correct": false
+      },
+      {
+        "ref": "97:1",
+        "ar": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+        "fr": "Nous l’avons certes, fait descendre (le Coran) pendant la nuit d’Al-Qadr (du Destin).",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v6-A",
+    "sourate": 82,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:6",
+        "ar": "يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ",
+        "fr": "Ô homme ! Qu’est-ce qui t’a trompé au sujet de ton Seigneur, le Noble,",
+        "correct": true
+      },
+      {
+        "ref": "3:43",
+        "ar": "يَـٰمَرْيَمُ ٱقْنُتِى لِرَبِّكِ وَٱسْجُدِى وَٱرْكَعِى مَعَ ٱلرَّٰكِعِينَ",
+        "fr": "\"Ô Marie ! Obéis à Ton Seigneur, prosterne-toi, et incline-toi avec ceux qui s’inclinent :\".",
+        "correct": false
+      },
+      {
+        "ref": "20:105",
+        "ar": "وَيَسْـَٔلُونَكَ عَنِ ٱلْجِبَالِ فَقُلْ يَنسِفُهَا رَبِّى نَسْفًا",
+        "fr": "Et ils t’interrogent au sujet des montagnes. Dis : \"Mon Seigneur les dispersera comme la poussière,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v6-B",
+    "sourate": 82,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Ô homme ! Qu’est-ce qui t’a trompé au sujet de ton Seigneur, le Noble,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:6",
+        "ar": "يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ",
+        "fr": "Ô homme ! Qu’est-ce qui t’a trompé au sujet de ton Seigneur, le Noble,",
+        "correct": true
+      },
+      {
+        "ref": "3:43",
+        "ar": "يَـٰمَرْيَمُ ٱقْنُتِى لِرَبِّكِ وَٱسْجُدِى وَٱرْكَعِى مَعَ ٱلرَّٰكِعِينَ",
+        "fr": "\"Ô Marie ! Obéis à Ton Seigneur, prosterne-toi, et incline-toi avec ceux qui s’inclinent :\".",
+        "correct": false
+      },
+      {
+        "ref": "89:6",
+        "ar": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+        "fr": "N’as-tu pas vu comment ton Seigneur a agi avec les 'Âd.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v7-A",
+    "sourate": 82,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:7",
+        "ar": "ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ",
+        "fr": "qui t’a créé, puis modelé et constitué harmonieusement ?",
+        "correct": true
+      },
+      {
+        "ref": "96:2",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ",
+        "fr": "qui a créé l’homme d’une adhérence.",
+        "correct": false
+      },
+      {
+        "ref": "43:27",
+        "ar": "إِلَّا ٱلَّذِى فَطَرَنِى فَإِنَّهُۥ سَيَهْدِينِ",
+        "fr": "à l’exception de Celui qui m’a créé, car c’est Lui en vérité qui me guidera.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v7-B",
+    "sourate": 82,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "qui t’a créé, puis modelé et constitué harmonieusement ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:7",
+        "ar": "ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ",
+        "fr": "qui t’a créé, puis modelé et constitué harmonieusement ?",
+        "correct": true
+      },
+      {
+        "ref": "87:2",
+        "ar": "ٱلَّذِى خَلَقَ فَسَوَّىٰ",
+        "fr": "Celui Qui a créé et agencé harmonieusement,",
+        "correct": false
+      },
+      {
+        "ref": "96:2",
+        "ar": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ",
+        "fr": "qui a créé l’homme d’une adhérence.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v8-A",
+    "sourate": 82,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:8",
+        "ar": "فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ",
+        "fr": "Il t’a façonné dans la forme qu’Il a voulue.",
+        "correct": true
+      },
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "96:5",
+        "ar": "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ",
+        "fr": "a enseigné à l’homme ce qu’il ne savait pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v8-B",
+    "sourate": 82,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Il t’a façonné dans la forme qu’Il a voulue."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:8",
+        "ar": "فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ",
+        "fr": "Il t’a façonné dans la forme qu’Il a voulue.",
+        "correct": true
+      },
+      {
+        "ref": "95:4",
+        "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ",
+        "fr": "Nous avons certes créé l’homme dans la forme la plus parfaite.",
+        "correct": false
+      },
+      {
+        "ref": "99:8",
+        "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ",
+        "fr": "et quiconque fait un mal fût-ce du poids d’un atome, le verra",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v9-A",
+    "sourate": 82,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": true
+      },
+      {
+        "ref": "56:81",
+        "ar": "أَفَبِهَـٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ",
+        "fr": "Est-ce ce discours-là que vous traitez de mensonge ?",
+        "correct": false
+      },
+      {
+        "ref": "107:1",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+        "fr": "Vois-tu celui qui traite de mensonge la Rétribution ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v9-B",
+    "sourate": 82,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:9",
+        "ar": "كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ",
+        "fr": "Non...! [malgré tout] vous traitez la Rétribution de mensonge;",
+        "correct": true
+      },
+      {
+        "ref": "56:81",
+        "ar": "أَفَبِهَـٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ",
+        "fr": "Est-ce ce discours-là que vous traitez de mensonge ?",
+        "correct": false
+      },
+      {
+        "ref": "74:46",
+        "ar": "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ",
+        "fr": "et nous traitions de mensonge le jour de la Rétribution,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v10-A",
+    "sourate": 82,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِنَّ عَلَيْكُمْ لَحَـٰفِظِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:10",
+        "ar": "وَإِنَّ عَلَيْكُمْ لَحَـٰفِظِينَ",
+        "fr": "alors que veillent sur vous des gardiens,",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v10-B",
+    "sourate": 82,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "alors que veillent sur vous des gardiens,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:10",
+        "ar": "وَإِنَّ عَلَيْكُمْ لَحَـٰفِظِينَ",
+        "fr": "alors que veillent sur vous des gardiens,",
+        "correct": true
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v12-A",
+    "sourate": 82,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "يَعْلَمُونَ مَا تَفْعَلُونَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:12",
+        "ar": "يَعْلَمُونَ مَا تَفْعَلُونَ",
+        "fr": "qui savent ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "96:9",
+        "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+        "fr": "As-tu vu celui qui interdit.",
+        "correct": false
+      },
+      {
+        "ref": "96:12",
+        "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+        "fr": "ou s’il ordonne la piété?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v12-B",
+    "sourate": 82,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "qui savent ce que vous faites."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:12",
+        "ar": "يَعْلَمُونَ مَا تَفْعَلُونَ",
+        "fr": "qui savent ce que vous faites.",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v13-A",
+    "sourate": 82,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:13",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront, certes, dans un [jardin] de délice,",
+        "correct": true
+      },
+      {
+        "ref": "15:45",
+        "ar": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّـٰتٍ وَعُيُونٍ",
+        "fr": "Certes, les pieux seront dans des jardins avec des sources.",
+        "correct": false
+      },
+      {
+        "ref": "53:15",
+        "ar": "عِندَهَا جَنَّةُ ٱلْمَأْوَىٰٓ",
+        "fr": "près d’elle se trouve le jardin du refuge (de Maawâ) :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v13-B",
+    "sourate": 82,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Les bons seront, certes, dans un [jardin] de délice,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:13",
+        "ar": "إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ",
+        "fr": "Les bons seront, certes, dans un [jardin] de délice,",
+        "correct": true
+      },
+      {
+        "ref": "15:45",
+        "ar": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّـٰتٍ وَعُيُونٍ",
+        "fr": "Certes, les pieux seront dans des jardins avec des sources.",
+        "correct": false
+      },
+      {
+        "ref": "88:5",
+        "ar": "تُسْقَىٰ مِنْ عَيْنٍ ءَانِيَةٍ",
+        "fr": "et seront abreuvés d’une source bouillante.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v14-A",
+    "sourate": 82,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:14",
+        "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ",
+        "fr": "et les libertins seront, certes, dans une fournaise,",
+        "correct": true
+      },
+      {
+        "ref": "83:16",
+        "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ",
+        "fr": "ensuite, ils brûleront certes, dans la Fournaise;",
+        "correct": false
+      },
+      {
+        "ref": "15:45",
+        "ar": "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّـٰتٍ وَعُيُونٍ",
+        "fr": "Certes, les pieux seront dans des jardins avec des sources.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v14-B",
+    "sourate": 82,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "et les libertins seront, certes, dans une fournaise,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:14",
+        "ar": "وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ",
+        "fr": "et les libertins seront, certes, dans une fournaise,",
+        "correct": true
+      },
+      {
+        "ref": "83:16",
+        "ar": "ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ",
+        "fr": "ensuite, ils brûleront certes, dans la Fournaise;",
+        "correct": false
+      },
+      {
+        "ref": "69:31",
+        "ar": "ثُمَّ ٱلْجَحِيمَ صَلُّوهُ",
+        "fr": "ensuite, brûlez-le dans la Fournaise ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v15-A",
+    "sourate": 82,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:15",
+        "ar": "يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ",
+        "fr": "où ils brûleront, le jour de la Rétribution,",
+        "correct": true
+      },
+      {
+        "ref": "33:42",
+        "ar": "وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا",
+        "fr": "et glorifiez-Le à la pointe et au déclin du jour.",
+        "correct": false
+      },
+      {
+        "ref": "75:24",
+        "ar": "وَوُجُوهٌ يَوْمَئِذٍۭ بَاسِرَةٌ",
+        "fr": "et il y aura ce jour-là, des visages assombris,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v15-B",
+    "sourate": 82,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "où ils brûleront, le jour de la Rétribution,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:15",
+        "ar": "يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ",
+        "fr": "où ils brûleront, le jour de la Rétribution,",
+        "correct": true
+      },
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": false
+      },
+      {
+        "ref": "88:4",
+        "ar": "تَصْلَىٰ نَارًا حَامِيَةً",
+        "fr": "Ils brûleront dans un Feu ardent,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v16-A",
+    "sourate": 82,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا هُمْ عَنْهَا بِغَآئِبِينَ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:16",
+        "ar": "وَمَا هُمْ عَنْهَا بِغَآئِبِينَ",
+        "fr": "incapables de s’en échapper.",
+        "correct": true
+      },
+      {
+        "ref": "95:3",
+        "ar": "وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+        "fr": "Et par cette Cité sûre!",
+        "correct": false
+      },
+      {
+        "ref": "94:8",
+        "ar": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+        "fr": "et à ton Seigneur aspire.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v16-B",
+    "sourate": 82,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "incapables de s’en échapper."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:16",
+        "ar": "وَمَا هُمْ عَنْهَا بِغَآئِبِينَ",
+        "fr": "incapables de s’en échapper.",
+        "correct": true
+      },
+      {
+        "ref": "92:5",
+        "ar": "فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ",
+        "fr": "Celui qui donne et craint (Allah).",
+        "correct": false
+      },
+      {
+        "ref": "92:15",
+        "ar": "لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى",
+        "fr": "où ne brûlera que le damné,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v17-A",
+    "sourate": 82,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:17",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": true
+      },
+      {
+        "ref": "77:14",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+        "fr": "Et qui te dira ce qu’est le Jour de la Décision ?",
+        "correct": false
+      },
+      {
+        "ref": "95:7",
+        "ar": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+        "fr": "Après cela, qu’est-ce qui te fait traiter la rétribution de mensonge ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v17-B",
+    "sourate": 82,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:17",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+        "fr": "Et qui te dira ce qu’est le jour de la Rétribution ?",
+        "correct": true
+      },
+      {
+        "ref": "77:14",
+        "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلْفَصْلِ",
+        "fr": "Et qui te dira ce qu’est le Jour de la Décision ?",
+        "correct": false
+      },
+      {
+        "ref": "37:20",
+        "ar": "وَقَالُوا۟ يَـٰوَيْلَنَا هَـٰذَا يَوْمُ ٱلدِّينِ",
+        "fr": "et ils diront : \"Malheur à nous ! C’est le jour de la Rétribution.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v19-A",
+    "sourate": 82,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "82:19",
+        "ar": "يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+        "fr": "Le jour où aucune âme ne pourra rien en faveur d’une autre âme. Et ce jour-là, le commandement sera à Allah.",
+        "correct": true
+      },
+      {
+        "ref": "36:54",
+        "ar": "فَٱلْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْـًٔا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ",
+        "fr": "Ce jour-là, aucune âme ne sera lésée en rien. Et vous ne serez rétribués que selon ce que vous faisiez.",
+        "correct": false
+      },
+      {
+        "ref": "11:105",
+        "ar": "يَوْمَ يَأْتِ لَا تَكَلَّمُ نَفْسٌ إِلَّا بِإِذْنِهِۦ ۚ فَمِنْهُمْ شَقِىٌّ وَسَعِيدٌ",
+        "fr": "Le jour où cela arrivera, nulle âme ne parlera qu’avec Sa permission (celle d’Allah). Il y aura des damnés et des heureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s82-v19-B",
+    "sourate": 82,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Le jour où aucune âme ne pourra rien en faveur d’une autre âme. Et ce jour-là, le commandement sera à Allah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "82:19",
+        "ar": "يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+        "fr": "Le jour où aucune âme ne pourra rien en faveur d’une autre âme. Et ce jour-là, le commandement sera à Allah.",
+        "correct": true
+      },
+      {
+        "ref": "36:54",
+        "ar": "فَٱلْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْـًٔا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ",
+        "fr": "Ce jour-là, aucune âme ne sera lésée en rien. Et vous ne serez rétribués que selon ce que vous faisiez.",
+        "correct": false
+      },
+      {
+        "ref": "44:41",
+        "ar": "يَوْمَ لَا يُغْنِى مَوْلًى عَن مَّوْلًى شَيْـًٔا وَلَا هُمْ يُنصَرُونَ",
+        "fr": "Le jour où un allié ne sera d’aucune utilité à un [autre] allié ; et ils ne seront point secourus non plus,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

@@ -1,0 +1,1218 @@
+[
+  {
+    "id": "s85-v1-A",
+    "sourate": 85,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:1",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ",
+        "fr": "Par le ciel aux constellations !",
+        "correct": true
+      },
+      {
+        "ref": "84:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+        "fr": "Quand le ciel se déchirera.",
+        "correct": false
+      },
+      {
+        "ref": "82:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ",
+        "fr": "Quand le ciel se rompra,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v1-B",
+    "sourate": 85,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Par le ciel aux constellations !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:1",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ",
+        "fr": "Par le ciel aux constellations !",
+        "correct": true
+      },
+      {
+        "ref": "84:1",
+        "ar": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+        "fr": "Quand le ciel se déchirera.",
+        "correct": false
+      },
+      {
+        "ref": "81:11",
+        "ar": "وَإِذَا ٱلسَّمَآءُ كُشِطَتْ",
+        "fr": "et le ciel écorché,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v4-A",
+    "sourate": 85,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "قُتِلَ أَصْحَـٰبُ ٱلْأُخْدُودِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:4",
+        "ar": "قُتِلَ أَصْحَـٰبُ ٱلْأُخْدُودِ",
+        "fr": "Périssent les gens ceux [qui creusèrent ] des fossés (Al Ukhdûd),",
+        "correct": true
+      },
+      {
+        "ref": "53:19",
+        "ar": "أَفَرَءَيْتُمُ ٱللَّـٰتَ وَٱلْعُزَّىٰ",
+        "fr": "Que vous en semble [des divinités] Lât et Al 'Uzzâ,",
+        "correct": false
+      },
+      {
+        "ref": "26:214",
+        "ar": "وَأَنذِرْ عَشِيرَتَكَ ٱلْأَقْرَبِينَ",
+        "fr": "Et avertis les gens qui te sont les plus proches.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v4-B",
+    "sourate": 85,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Périssent les gens ceux [qui creusèrent ] des fossés (Al Ukhdûd),"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:4",
+        "ar": "قُتِلَ أَصْحَـٰبُ ٱلْأُخْدُودِ",
+        "fr": "Périssent les gens ceux [qui creusèrent ] des fossés (Al Ukhdûd),",
+        "correct": true
+      },
+      {
+        "ref": "53:19",
+        "ar": "أَفَرَءَيْتُمُ ٱللَّـٰتَ وَٱلْعُزَّىٰ",
+        "fr": "Que vous en semble [des divinités] Lât et Al 'Uzzâ,",
+        "correct": false
+      },
+      {
+        "ref": "90:18",
+        "ar": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ",
+        "fr": "Ceux-là sont les gens de la droite ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v5-A",
+    "sourate": 85,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:5",
+        "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+        "fr": "au feu plein de combustible,",
+        "correct": true
+      },
+      {
+        "ref": "100:4",
+        "ar": "فَأَثَرْنَ بِهِۦ نَقْعًا",
+        "fr": "et font ainsi voler la poussière,",
+        "correct": false
+      },
+      {
+        "ref": "100:5",
+        "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+        "fr": "et pénètrent au centre de la troupe ennemie.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v5-B",
+    "sourate": 85,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "au feu plein de combustible,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:5",
+        "ar": "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ",
+        "fr": "au feu plein de combustible,",
+        "correct": true
+      },
+      {
+        "ref": "90:20",
+        "ar": "عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ",
+        "fr": "Le Feu se refermera sur eux.",
+        "correct": false
+      },
+      {
+        "ref": "88:4",
+        "ar": "تَصْلَىٰ نَارًا حَامِيَةً",
+        "fr": "Ils brûleront dans un Feu ardent,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v6-A",
+    "sourate": 85,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "إِذْ هُمْ عَلَيْهَا قُعُودٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:6",
+        "ar": "إِذْ هُمْ عَلَيْهَا قُعُودٌ",
+        "fr": "cependant qu’ils étaient assis tout autour,",
+        "correct": true
+      },
+      {
+        "ref": "27:77",
+        "ar": "وَإِنَّهُۥ لَهُدًى وَرَحْمَةٌ لِّلْمُؤْمِنِينَ",
+        "fr": "cependant qu’il est pour les croyants un guide et une miséricorde.",
+        "correct": false
+      },
+      {
+        "ref": "37:122",
+        "ar": "إِنَّهُمَا مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+        "fr": "car ils étaient du nombre de Nos serviteurs croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v6-B",
+    "sourate": 85,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "cependant qu’ils étaient assis tout autour,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:6",
+        "ar": "إِذْ هُمْ عَلَيْهَا قُعُودٌ",
+        "fr": "cependant qu’ils étaient assis tout autour,",
+        "correct": true
+      },
+      {
+        "ref": "26:56",
+        "ar": "وَإِنَّا لَجَمِيعٌ حَـٰذِرُونَ",
+        "fr": "Cependant, nous sommes tous vigilants.\"",
+        "correct": false
+      },
+      {
+        "ref": "37:122",
+        "ar": "إِنَّهُمَا مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ",
+        "fr": "car ils étaient du nombre de Nos serviteurs croyants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v7-A",
+    "sourate": 85,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:7",
+        "ar": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌ",
+        "fr": "ils étaient ainsi témoins de ce qu’ils faisaient des croyants,",
+        "correct": true
+      },
+      {
+        "ref": "21:86",
+        "ar": "وَأَدْخَلْنَـٰهُمْ فِى رَحْمَتِنَآ ۖ إِنَّهُم مِّنَ ٱلصَّـٰلِحِينَ",
+        "fr": "que Nous fîmes entrer en Notre miséricorde car ils étaient vraiment du nombre des gens de bien.",
+        "correct": false
+      },
+      {
+        "ref": "23:46",
+        "ar": "إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَٱسْتَكْبَرُوا۟ وَكَانُوا۟ قَوْمًا عَالِينَ",
+        "fr": "vers Pharaon et ses notables mais ceux-ci s’enflèrent d’orgueil : ils étaient des gens hautains.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v7-B",
+    "sourate": 85,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "ils étaient ainsi témoins de ce qu’ils faisaient des croyants,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:7",
+        "ar": "وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌ",
+        "fr": "ils étaient ainsi témoins de ce qu’ils faisaient des croyants,",
+        "correct": true
+      },
+      {
+        "ref": "83:36",
+        "ar": "هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ",
+        "fr": "Est-ce que les infidèles ont eu la récompense de ce qu’ils faisaient ?",
+        "correct": false
+      },
+      {
+        "ref": "74:43",
+        "ar": "قَالُوا۟ لَمْ نَكُ مِنَ ٱلْمُصَلِّينَ",
+        "fr": "Ils diront : \"Nous n’étions pas de ceux qui faisaient la prière (As-Salât),",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v8-A",
+    "sourate": 85,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:8",
+        "ar": "وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ",
+        "fr": "à qui ils ne leur reprochaient que d’avoir cru en Allah, le Puissant, le Digne de louange,",
+        "correct": true
+      },
+      {
+        "ref": "44:42",
+        "ar": "إِلَّا مَن رَّحِمَ ٱللَّهُ ۚ إِنَّهُۥ هُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ",
+        "fr": "sauf celui qui Allah fera miséricorde. Car c’est Lui, le Puissant, le Très Miséricordieux.",
+        "correct": false
+      },
+      {
+        "ref": "30:5",
+        "ar": "بِنَصْرِ ٱللَّهِ ۚ يَنصُرُ مَن يَشَآءُ ۖ وَهُوَ ٱلْعَزِيزُ ٱلرَّحِيمُ",
+        "fr": "du secours d’Allah. Il secourt qui Il veut et Il est le Tout Puissant, le Tout Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v8-B",
+    "sourate": 85,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "à qui ils ne leur reprochaient que d’avoir cru en Allah, le Puissant, le Digne de louange,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:8",
+        "ar": "وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ",
+        "fr": "à qui ils ne leur reprochaient que d’avoir cru en Allah, le Puissant, le Digne de louange,",
+        "correct": true
+      },
+      {
+        "ref": "44:18",
+        "ar": "أَنْ أَدُّوٓا۟ إِلَىَّ عِبَادَ ٱللَّهِ ۖ إِنِّى لَكُمْ رَسُولٌ أَمِينٌ",
+        "fr": "[leur disant] : \"Livrez-moi les serviteurs d’Allah ! Je suis pour vous un Messager digne de confiance.",
+        "correct": false
+      },
+      {
+        "ref": "45:36",
+        "ar": "فَلِلَّهِ ٱلْحَمْدُ رَبِّ ٱلسَّمَـٰوَٰتِ وَرَبِّ ٱلْأَرْضِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "fr": "Louange à Allah, Seigneur des cieux et Seigneur de la terre : Seigneur de l’univers.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v9-A",
+    "sourate": 85,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:9",
+        "ar": "ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "Auquel appartient la royauté des cieux et de la Terre. Allah est témoin de toute chose.",
+        "correct": true
+      },
+      {
+        "ref": "57:5",
+        "ar": "لَّهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَإِلَى ٱللَّهِ تُرْجَعُ ٱلْأُمُورُ",
+        "fr": "A Lui appartient la souveraineté des cieux et de la Terre. Et à Allah tout est ramené.",
+        "correct": false
+      },
+      {
+        "ref": "3:189",
+        "ar": "وَلِلَّهِ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+        "fr": "A Allah appartient le royaume des cieux et de la terre. Et Allah est Omnipotent.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v9-B",
+    "sourate": 85,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Auquel appartient la royauté des cieux et de la Terre. Allah est témoin de toute chose."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:9",
+        "ar": "ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ",
+        "fr": "Auquel appartient la royauté des cieux et de la Terre. Allah est témoin de toute chose.",
+        "correct": true
+      },
+      {
+        "ref": "3:189",
+        "ar": "وَلِلَّهِ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+        "fr": "A Allah appartient le royaume des cieux et de la terre. Et Allah est Omnipotent.",
+        "correct": false
+      },
+      {
+        "ref": "49:18",
+        "ar": "إِنَّ ٱللَّهَ يَعْلَمُ غَيْبَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ بَصِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Allah connaît l’Inconnaissable des cieux et de la Terre et Allah est Clairvoyant sur ce que vous faites.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v10-A",
+    "sourate": 85,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:10",
+        "ar": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ",
+        "fr": "Ceux qui font subir des épreuves aux croyants et aux croyantes, puis ne se repentent pas, auront le châtiment de l’Enfer et le supplice du feu.",
+        "correct": true
+      },
+      {
+        "ref": "40:49",
+        "ar": "وَقَالَ ٱلَّذِينَ فِى ٱلنَّارِ لِخَزَنَةِ جَهَنَّمَ ٱدْعُوا۟ رَبَّكُمْ يُخَفِّفْ عَنَّا يَوْمًا مِّنَ ٱلْعَذَابِ",
+        "fr": "Et ceux qui seront dans le Feu diront aux gardiens de l’Enfer : \"Priez votre Seigneur de nous alléger un jour de [notre] supplice.\"",
+        "correct": false
+      },
+      {
+        "ref": "45:11",
+        "ar": "هَـٰذَا هُدًى ۖ وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِ رَبِّهِمْ لَهُمْ عَذَابٌ مِّن رِّجْزٍ أَلِيمٌ",
+        "fr": "Ceci [le Coran] est un guide. Et ceux qui récusent les versets de leur Seigneur auront le supplice d’un châtiment douloureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v10-B",
+    "sourate": 85,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui font subir des épreuves aux croyants et aux croyantes, puis ne se repentent pas, auront le châtiment de l’Enfer et le supplice du feu."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:10",
+        "ar": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ",
+        "fr": "Ceux qui font subir des épreuves aux croyants et aux croyantes, puis ne se repentent pas, auront le châtiment de l’Enfer et le supplice du feu.",
+        "correct": true
+      },
+      {
+        "ref": "40:49",
+        "ar": "وَقَالَ ٱلَّذِينَ فِى ٱلنَّارِ لِخَزَنَةِ جَهَنَّمَ ٱدْعُوا۟ رَبَّكُمْ يُخَفِّفْ عَنَّا يَوْمًا مِّنَ ٱلْعَذَابِ",
+        "fr": "Et ceux qui seront dans le Feu diront aux gardiens de l’Enfer : \"Priez votre Seigneur de nous alléger un jour de [notre] supplice.\"",
+        "correct": false
+      },
+      {
+        "ref": "34:5",
+        "ar": "وَٱلَّذِينَ سَعَوْ فِىٓ ءَايَـٰتِنَا مُعَـٰجِزِينَ أُو۟لَـٰٓئِكَ لَهُمْ عَذَابٌ مِّن رِّجْزٍ أَلِيمٌ",
+        "fr": "Et ceux qui s’efforcent de rendre vains Nos versets, ceux-là auront le châtiment d’un supplice douloureux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v11-A",
+    "sourate": 85,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:11",
+        "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ",
+        "fr": "Ceux qui croient et accomplissent les bonnes œuvres auront des Jardins sous lesquels coulent les ruisseaux. Cela est le grand succès.",
+        "correct": true
+      },
+      {
+        "ref": "22:14",
+        "ar": "إِنَّ ٱللَّهَ يُدْخِلُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ إِنَّ ٱللَّهَ يَفْعَلُ مَا يُرِيدُ",
+        "fr": "Ceux qui croient et font de bonnes œuvres, Allah les fait entrer aux Jardins sous lesquels coulent les ruisseaux, car Allah fait certes ce qu’Il veut.",
+        "correct": false
+      },
+      {
+        "ref": "9:89",
+        "ar": "أَعَدَّ ٱللَّهُ لَهُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَا ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+        "fr": "Allah a préparé pour eux des Jardins sous lesquels coulent les ruisseaux, pour qu’ils y demeurent éternellement. Voilà l’énorme succès!",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v11-B",
+    "sourate": 85,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Ceux qui croient et accomplissent les bonnes œuvres auront des Jardins sous lesquels coulent les ruisseaux. Cela est le grand succès."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:11",
+        "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ",
+        "fr": "Ceux qui croient et accomplissent les bonnes œuvres auront des Jardins sous lesquels coulent les ruisseaux. Cela est le grand succès.",
+        "correct": true
+      },
+      {
+        "ref": "22:14",
+        "ar": "إِنَّ ٱللَّهَ يُدْخِلُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ إِنَّ ٱللَّهَ يَفْعَلُ مَا يُرِيدُ",
+        "fr": "Ceux qui croient et font de bonnes œuvres, Allah les fait entrer aux Jardins sous lesquels coulent les ruisseaux, car Allah fait certes ce qu’Il veut.",
+        "correct": false
+      },
+      {
+        "ref": "32:19",
+        "ar": "أَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ جَنَّـٰتُ ٱلْمَأْوَىٰ نُزُلًۢا بِمَا كَانُوا۟ يَعْمَلُونَ",
+        "fr": "Ceux qui croient et accomplissent les bonnes œuvres, auront leur résidence dans les Jardins du Refuge, en récompense de ce qu’ils œuvraient .",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v12-A",
+    "sourate": 85,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:12",
+        "ar": "إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ",
+        "fr": "La riposte de ton Seigneur est redoutable.",
+        "correct": true
+      },
+      {
+        "ref": "96:3",
+        "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+        "fr": "Lis! Ton Seigneur est le Très Noble,",
+        "correct": false
+      },
+      {
+        "ref": "89:28",
+        "ar": "ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً",
+        "fr": "retourne vers ton Seigneur, satisfaite et agréée ;",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v12-B",
+    "sourate": 85,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "La riposte de ton Seigneur est redoutable."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:12",
+        "ar": "إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ",
+        "fr": "La riposte de ton Seigneur est redoutable.",
+        "correct": true
+      },
+      {
+        "ref": "99:5",
+        "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+        "fr": "selon ce que ton Seigneur lui aura révélé [ordonné].",
+        "correct": false
+      },
+      {
+        "ref": "93:11",
+        "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+        "fr": "Et quant au bienfait de ton Seigneur, proclame-le.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v13-A",
+    "sourate": 85,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:13",
+        "ar": "إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ",
+        "fr": "C’est Lui, certes, qui commence (la création) et la refait.",
+        "correct": true
+      },
+      {
+        "ref": "93:4",
+        "ar": "وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ",
+        "fr": "La vie dernière t’est, certes, meilleure que la vie présente.",
+        "correct": false
+      },
+      {
+        "ref": "92:13",
+        "ar": "وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ",
+        "fr": "à Nous appartient, certes, la vie dernière et la vie présente.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v13-B",
+    "sourate": 85,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "C’est Lui, certes, qui commence (la création) et la refait."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:13",
+        "ar": "إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ",
+        "fr": "C’est Lui, certes, qui commence (la création) et la refait.",
+        "correct": true
+      },
+      {
+        "ref": "94:6",
+        "ar": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "fr": "A côté de la difficulté, est certes, une facilité !",
+        "correct": false
+      },
+      {
+        "ref": "93:5",
+        "ar": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "fr": "Ton Seigneur t’accordera certes [Ses faveurs], et alors tu seras satisfait.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v14-A",
+    "sourate": 85,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:14",
+        "ar": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+        "fr": "Et c’est Lui le Pardonneur, le Tout Affectueux,",
+        "correct": true
+      },
+      {
+        "ref": "94:2",
+        "ar": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "fr": "Et ne t’avons-Nous pas déchargé du fardeau.",
+        "correct": false
+      },
+      {
+        "ref": "91:11",
+        "ar": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ",
+        "fr": "Les Thamûd, par leur transgression, ont crié au mensonge,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v14-B",
+    "sourate": 85,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Et c’est Lui le Pardonneur, le Tout Affectueux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:14",
+        "ar": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+        "fr": "Et c’est Lui le Pardonneur, le Tout Affectueux,",
+        "correct": true
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      },
+      {
+        "ref": "99:2",
+        "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+        "fr": "et que la terre fera sortir ses fardeaux,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v15-A",
+    "sourate": 85,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:15",
+        "ar": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ",
+        "fr": "Le Maître du Trône, le Tout Glorieux,",
+        "correct": true
+      },
+      {
+        "ref": "102:3",
+        "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "fr": "Mais non ! Vous saurez bientôt !",
+        "correct": false
+      },
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v15-B",
+    "sourate": 85,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Le Maître du Trône, le Tout Glorieux,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:15",
+        "ar": "ذُو ٱلْعَرْشِ ٱلْمَجِيدُ",
+        "fr": "Le Maître du Trône, le Tout Glorieux,",
+        "correct": true
+      },
+      {
+        "ref": "1:4",
+        "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "fr": "Maître du Jour de la Rétribution.",
+        "correct": false
+      },
+      {
+        "ref": "99:4",
+        "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+        "fr": "Ce jour-là, elle contera son histoire,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v16-A",
+    "sourate": 85,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "فَعَّالٌ لِّمَا يُرِيدُ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:16",
+        "ar": "فَعَّالٌ لِّمَا يُرِيدُ",
+        "fr": "Il réalise parfaitement tout ce qu’Il veut.",
+        "correct": true
+      },
+      {
+        "ref": "51:7",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ",
+        "fr": "Par le ciel aux voies parfaitement tracées !",
+        "correct": false
+      },
+      {
+        "ref": "74:55",
+        "ar": "فَمَن شَآءَ ذَكَرَهُۥ",
+        "fr": "Quiconque veut, qu’il se le rappelle.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v16-B",
+    "sourate": 85,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "Il réalise parfaitement tout ce qu’Il veut."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:16",
+        "ar": "فَعَّالٌ لِّمَا يُرِيدُ",
+        "fr": "Il réalise parfaitement tout ce qu’Il veut.",
+        "correct": true
+      },
+      {
+        "ref": "51:7",
+        "ar": "وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ",
+        "fr": "Par le ciel aux voies parfaitement tracées !",
+        "correct": false
+      },
+      {
+        "ref": "80:12",
+        "ar": "فَمَن شَآءَ ذَكَرَهُۥ",
+        "fr": "quiconque veut, donc, s’en rappelle,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v17-A",
+    "sourate": 85,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:17",
+        "ar": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ",
+        "fr": "T’est-il parvenu le récit des armées,",
+        "correct": true
+      },
+      {
+        "ref": "79:15",
+        "ar": "هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ",
+        "fr": "Le récit de Moïse t’est-il parvenu ?",
+        "correct": false
+      },
+      {
+        "ref": "88:1",
+        "ar": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَـٰشِيَةِ",
+        "fr": "T’est-il parvenu le récit de l’enveloppante ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v17-B",
+    "sourate": 85,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "T’est-il parvenu le récit des armées,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:17",
+        "ar": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ",
+        "fr": "T’est-il parvenu le récit des armées,",
+        "correct": true
+      },
+      {
+        "ref": "88:1",
+        "ar": "هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَـٰشِيَةِ",
+        "fr": "T’est-il parvenu le récit de l’enveloppante ?",
+        "correct": false
+      },
+      {
+        "ref": "20:9",
+        "ar": "وَهَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ",
+        "fr": "Et le récit de Moïse t’est-il parvenu ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v19-A",
+    "sourate": 85,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:19",
+        "ar": "بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍ",
+        "fr": "Mais ceux qui ne croient pas persistent à démentir,",
+        "correct": true
+      },
+      {
+        "ref": "43:69",
+        "ar": "ٱلَّذِينَ ءَامَنُوا۟ بِـَٔايَـٰتِنَا وَكَانُوا۟ مُسْلِمِينَ",
+        "fr": "Ceux qui croient en Nos signe et sont musulmans ,",
+        "correct": false
+      },
+      {
+        "ref": "37:52",
+        "ar": "يَقُولُ أَءِنَّكَ لَمِنَ ٱلْمُصَدِّقِينَ",
+        "fr": "qui disait : \"Es-tu vraiment de ceux qui croient ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v19-B",
+    "sourate": 85,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais ceux qui ne croient pas persistent à démentir,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:19",
+        "ar": "بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍ",
+        "fr": "Mais ceux qui ne croient pas persistent à démentir,",
+        "correct": true
+      },
+      {
+        "ref": "43:69",
+        "ar": "ٱلَّذِينَ ءَامَنُوا۟ بِـَٔايَـٰتِنَا وَكَانُوا۟ مُسْلِمِينَ",
+        "fr": "Ceux qui croient en Nos signe et sont musulmans ,",
+        "correct": false
+      },
+      {
+        "ref": "23:58",
+        "ar": "وَٱلَّذِينَ هُم بِـَٔايَـٰتِ رَبِّهِمْ يُؤْمِنُونَ",
+        "fr": "(et ceux) qui croient aux versets de leur Seigneur,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v20-A",
+    "sourate": 85,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:20",
+        "ar": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ",
+        "fr": "alors qu’Allah, derrière eux, les cerne de toutes parts.",
+        "correct": true
+      },
+      {
+        "ref": "105:3",
+        "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+        "fr": "et envoyé sur eux des oiseaux par volées.",
+        "correct": false
+      },
+      {
+        "ref": "15:40",
+        "ar": "إِلَّا عِبَادَكَ مِنْهُمُ ٱلْمُخْلَصِينَ",
+        "fr": "à l’exception, parmi eux, de Tes serviteurs élus.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v20-B",
+    "sourate": 85,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "alors qu’Allah, derrière eux, les cerne de toutes parts."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:20",
+        "ar": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ",
+        "fr": "alors qu’Allah, derrière eux, les cerne de toutes parts.",
+        "correct": true
+      },
+      {
+        "ref": "44:25",
+        "ar": "كَمْ تَرَكُوا۟ مِن جَنَّـٰتٍ وَعُيُونٍ",
+        "fr": "Que de jardins et de sources ils laissèrent [derrière eux]",
+        "correct": false
+      },
+      {
+        "ref": "83:30",
+        "ar": "وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ",
+        "fr": "et, passant près d’eux, ils se faisaient des œillades,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v21-A",
+    "sourate": 85,
+    "verset": 21,
+    "format": "A",
+    "enonce": {
+      "ar": "بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:21",
+        "ar": "بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ",
+        "fr": "Mais c’est plutôt un Coran glorifié.",
+        "correct": true
+      },
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "75:20",
+        "ar": "كَلَّا بَلْ تُحِبُّونَ ٱلْعَاجِلَةَ",
+        "fr": "Mais vous aimez plutôt [la vie] éphémère,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v21-B",
+    "sourate": 85,
+    "verset": 21,
+    "format": "B",
+    "enonce": {
+      "fr": "Mais c’est plutôt un Coran glorifié."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:21",
+        "ar": "بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ",
+        "fr": "Mais c’est plutôt un Coran glorifié.",
+        "correct": true
+      },
+      {
+        "ref": "87:16",
+        "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا",
+        "fr": "Mais, vous préférez plutôt la vie présente,",
+        "correct": false
+      },
+      {
+        "ref": "75:5",
+        "ar": "بَلْ يُرِيدُ ٱلْإِنسَـٰنُ لِيَفْجُرَ أَمَامَهُۥ",
+        "fr": "L’homme voudrait plutôt continuer à vivre en libertin.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v22-A",
+    "sourate": 85,
+    "verset": 22,
+    "format": "A",
+    "enonce": {
+      "ar": "فِى لَوْحٍ مَّحْفُوظٍۭ"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "85:22",
+        "ar": "فِى لَوْحٍ مَّحْفُوظٍۭ",
+        "fr": "préservé sur une Tablette (auprès d’Allah).",
+        "correct": true
+      },
+      {
+        "ref": "37:49",
+        "ar": "كَأَنَّهُنَّ بَيْضٌ مَّكْنُونٌ",
+        "fr": "semblables au blanc bien préservé de l’œuf .",
+        "correct": false
+      },
+      {
+        "ref": "20:19",
+        "ar": "قَالَ أَلْقِهَا يَـٰمُوسَىٰ",
+        "fr": "[Allah lui] dit : \"Jette-le, ô Moïse !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s85-v22-B",
+    "sourate": 85,
+    "verset": 22,
+    "format": "B",
+    "enonce": {
+      "fr": "préservé sur une Tablette (auprès d’Allah)."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "85:22",
+        "ar": "فِى لَوْحٍ مَّحْفُوظٍۭ",
+        "fr": "préservé sur une Tablette (auprès d’Allah).",
+        "correct": true
+      },
+      {
+        "ref": "37:49",
+        "ar": "كَأَنَّهُنَّ بَيْضٌ مَّكْنُونٌ",
+        "fr": "semblables au blanc bien préservé de l’œuf .",
+        "correct": false
+      },
+      {
+        "ref": "91:15",
+        "ar": "وَلَا يَخَافُ عُقْبَـٰهَا",
+        "fr": "Et Allah n’a aucune crainte des conséquences.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]

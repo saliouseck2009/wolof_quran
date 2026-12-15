@@ -1,0 +1,1794 @@
+[
+  {
+    "id": "s72-v1-A",
+    "sourate": 72,
+    "verset": 1,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:1",
+        "ar": "قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا",
+        "fr": "Dis : \"Il m’a été révélé qu’un groupe de djinns prêtèrent l’oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse,",
+        "correct": true
+      },
+      {
+        "ref": "36:69",
+        "ar": "وَمَا عَلَّمْنَـٰهُ ٱلشِّعْرَ وَمَا يَنۢبَغِى لَهُۥٓ ۚ إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْءَانٌ مُّبِينٌ",
+        "fr": "Nous ne lui (à Mohammed) avons pas enseigné la poésie ; cela ne lui convient pas non plus. Ceci n’est qu’un rappel et une Lecture [Coran] claire,",
+        "correct": false
+      },
+      {
+        "ref": "41:26",
+        "ar": "وَقَالَ ٱلَّذِينَ كَفَرُوا۟ لَا تَسْمَعُوا۟ لِهَـٰذَا ٱلْقُرْءَانِ وَٱلْغَوْا۟ فِيهِ لَعَلَّكُمْ تَغْلِبُونَ",
+        "fr": "Et ceux qui avaient mécru dirent : \"Ne prêtez pas l’oreille à ce Coran, et faites du chahut (pendant sa récitation) afin d’avoir le dessus.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v1-B",
+    "sourate": 72,
+    "verset": 1,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Il m’a été révélé qu’un groupe de djinns prêtèrent l’oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:1",
+        "ar": "قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا",
+        "fr": "Dis : \"Il m’a été révélé qu’un groupe de djinns prêtèrent l’oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse,",
+        "correct": true
+      },
+      {
+        "ref": "36:69",
+        "ar": "وَمَا عَلَّمْنَـٰهُ ٱلشِّعْرَ وَمَا يَنۢبَغِى لَهُۥٓ ۚ إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْءَانٌ مُّبِينٌ",
+        "fr": "Nous ne lui (à Mohammed) avons pas enseigné la poésie ; cela ne lui convient pas non plus. Ceci n’est qu’un rappel et une Lecture [Coran] claire,",
+        "correct": false
+      },
+      {
+        "ref": "72:13",
+        "ar": "وَأَنَّا لَمَّا سَمِعْنَا ٱلْهُدَىٰٓ ءَامَنَّا بِهِۦ ۖ فَمَن يُؤْمِنۢ بِرَبِّهِۦ فَلَا يَخَافُ بَخْسًا وَلَا رَهَقًا",
+        "fr": "Et lorsque nous avons entendu le guide [le Coran], nous y avons cru, et quiconque croit en son Seigneur ne craint alors ni diminution de récompense ni oppression.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v2-A",
+    "sourate": 72,
+    "verset": 2,
+    "format": "A",
+    "enonce": {
+      "ar": "يَهْدِىٓ إِلَى ٱلرُّشْدِ فَـَٔامَنَّا بِهِۦ ۖ وَلَن نُّشْرِكَ بِرَبِّنَآ أَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:2",
+        "ar": "يَهْدِىٓ إِلَى ٱلرُّشْدِ فَـَٔامَنَّا بِهِۦ ۖ وَلَن نُّشْرِكَ بِرَبِّنَآ أَحَدًا",
+        "fr": "qui guide vers la droiture. Nous y avons cru, et nous n’associerons jamais personne à notre Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "25:74",
+        "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        "fr": "et ceux qui disent : “Notre Seigneur! Donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux !”",
+        "correct": false
+      },
+      {
+        "ref": "3:16",
+        "ar": "ٱلَّذِينَ يَقُولُونَ رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ",
+        "fr": "ceux qui disent: “Ô notre Seigneur ! Nous avons foi; pardonne-nous donc nos péchés, et protège-nous du châtiment du Feu !”,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v2-B",
+    "sourate": 72,
+    "verset": 2,
+    "format": "B",
+    "enonce": {
+      "fr": "qui guide vers la droiture. Nous y avons cru, et nous n’associerons jamais personne à notre Seigneur."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:2",
+        "ar": "يَهْدِىٓ إِلَى ٱلرُّشْدِ فَـَٔامَنَّا بِهِۦ ۖ وَلَن نُّشْرِكَ بِرَبِّنَآ أَحَدًا",
+        "fr": "qui guide vers la droiture. Nous y avons cru, et nous n’associerons jamais personne à notre Seigneur.",
+        "correct": true
+      },
+      {
+        "ref": "24:46",
+        "ar": "لَّقَدْ أَنزَلْنَآ ءَايَـٰتٍ مُّبَيِّنَـٰتٍ ۚ وَٱللَّهُ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Nous avons certes fait descendre des versets explicites. Et Allah guide qui Il veut vers un droit chemin.",
+        "correct": false
+      },
+      {
+        "ref": "3:53",
+        "ar": "رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلْتَ وَٱتَّبَعْنَا ٱلرَّسُولَ فَٱكْتُبْنَا مَعَ ٱلشَّـٰهِدِينَ",
+        "fr": "Seigneur! Nous avons cru à ce que Tu as fait descendre et suivi le Messager. Inscris-nous donc parmi ceux qui témoignent !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v3-A",
+    "sourate": 72,
+    "verset": 3,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ تَعَـٰلَىٰ جَدُّ رَبِّنَا مَا ٱتَّخَذَ صَـٰحِبَةً وَلَا وَلَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:3",
+        "ar": "وَأَنَّهُۥ تَعَـٰلَىٰ جَدُّ رَبِّنَا مَا ٱتَّخَذَ صَـٰحِبَةً وَلَا وَلَدًا",
+        "fr": "En vérité notre Seigneur - que Sa grandeur soit exaltée - ne S’est donné ni compagne, ni enfant !",
+        "correct": true
+      },
+      {
+        "ref": "20:50",
+        "ar": "قَالَ رَبُّنَا ٱلَّذِىٓ أَعْطَىٰ كُلَّ شَىْءٍ خَلْقَهُۥ ثُمَّ هَدَىٰ",
+        "fr": "\"Notre Seigneur, dit Moïse, est Celui qui a donné à chaque chose sa propre nature puis l’a dirigée.\"",
+        "correct": false
+      },
+      {
+        "ref": "34:26",
+        "ar": "قُلْ يَجْمَعُ بَيْنَنَا رَبُّنَا ثُمَّ يَفْتَحُ بَيْنَنَا بِٱلْحَقِّ وَهُوَ ٱلْفَتَّاحُ ٱلْعَلِيمُ",
+        "fr": "Dis : \"Notre Seigneur nous réunira, puis Il tranchera entre nous, avec la vérité, car c’est Lui le Grand Juge, l’Omniscient.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v3-B",
+    "sourate": 72,
+    "verset": 3,
+    "format": "B",
+    "enonce": {
+      "fr": "En vérité notre Seigneur - que Sa grandeur soit exaltée - ne S’est donné ni compagne, ni enfant !"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:3",
+        "ar": "وَأَنَّهُۥ تَعَـٰلَىٰ جَدُّ رَبِّنَا مَا ٱتَّخَذَ صَـٰحِبَةً وَلَا وَلَدًا",
+        "fr": "En vérité notre Seigneur - que Sa grandeur soit exaltée - ne S’est donné ni compagne, ni enfant !",
+        "correct": true
+      },
+      {
+        "ref": "20:50",
+        "ar": "قَالَ رَبُّنَا ٱلَّذِىٓ أَعْطَىٰ كُلَّ شَىْءٍ خَلْقَهُۥ ثُمَّ هَدَىٰ",
+        "fr": "\"Notre Seigneur, dit Moïse, est Celui qui a donné à chaque chose sa propre nature puis l’a dirigée.\"",
+        "correct": false
+      },
+      {
+        "ref": "21:26",
+        "ar": "وَقَالُوا۟ ٱتَّخَذَ ٱلرَّحْمَـٰنُ وَلَدًا ۗ سُبْحَـٰنَهُۥ ۚ بَلْ عِبَادٌ مُّكْرَمُونَ",
+        "fr": "Et ils dirent : “Le Tout Miséricordieux s’est donné un enfant.” Gloire à Lui ! Mais ce sont plutôt des serviteurs honorés .",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v4-A",
+    "sourate": 72,
+    "verset": 4,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ كَانَ يَقُولُ سَفِيهُنَا عَلَى ٱللَّهِ شَطَطًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:4",
+        "ar": "وَأَنَّهُۥ كَانَ يَقُولُ سَفِيهُنَا عَلَى ٱللَّهِ شَطَطًا",
+        "fr": "Notre insensé [Iblîs] disait des extravagances contre Allah.",
+        "correct": true
+      },
+      {
+        "ref": "15:31",
+        "ar": "إِلَّآ إِبْلِيسَ أَبَىٰٓ أَن يَكُونَ مَعَ ٱلسَّـٰجِدِينَ",
+        "fr": "excepté Iblîs qui refusa d’être avec les prosternés.",
+        "correct": false
+      },
+      {
+        "ref": "79:10",
+        "ar": "يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ",
+        "fr": "Ils disent : \"Quoi ! Serons-nous ramenés à notre vie première,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v4-B",
+    "sourate": 72,
+    "verset": 4,
+    "format": "B",
+    "enonce": {
+      "fr": "Notre insensé [Iblîs] disait des extravagances contre Allah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:4",
+        "ar": "وَأَنَّهُۥ كَانَ يَقُولُ سَفِيهُنَا عَلَى ٱللَّهِ شَطَطًا",
+        "fr": "Notre insensé [Iblîs] disait des extravagances contre Allah.",
+        "correct": true
+      },
+      {
+        "ref": "15:31",
+        "ar": "إِلَّآ إِبْلِيسَ أَبَىٰٓ أَن يَكُونَ مَعَ ٱلسَّـٰجِدِينَ",
+        "fr": "excepté Iblîs qui refusa d’être avec les prosternés.",
+        "correct": false
+      },
+      {
+        "ref": "76:10",
+        "ar": "إِنَّا نَخَافُ مِن رَّبِّنَا يَوْمًا عَبُوسًا قَمْطَرِيرًا",
+        "fr": "Nous redoutons, de notre Seigneur, un jour terrible et catastrophique.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v5-A",
+    "sourate": 72,
+    "verset": 5,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلْإِنسُ وَٱلْجِنُّ عَلَى ٱللَّهِ كَذِبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:5",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلْإِنسُ وَٱلْجِنُّ عَلَى ٱللَّهِ كَذِبًا",
+        "fr": "Et nous pensions que ni les humains ni les djinns ne sauraient jamais proférer de mensonge contre Allah.",
+        "correct": true
+      },
+      {
+        "ref": "23:38",
+        "ar": "إِنْ هُوَ إِلَّا رَجُلٌ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا وَمَا نَحْنُ لَهُۥ بِمُؤْمِنِينَ",
+        "fr": "Ce n’est qu’un homme qui forge un mensonge contre Allah ; et nous ne croirons pas en lui.\"",
+        "correct": false
+      },
+      {
+        "ref": "10:69",
+        "ar": "قُلْ إِنَّ ٱلَّذِينَ يَفْتَرُونَ عَلَى ٱللَّهِ ٱلْكَذِبَ لَا يُفْلِحُونَ",
+        "fr": "Dis : \"En vérité, ceux qui forgent le mensonge contre Allah ne réussiront pas.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v5-B",
+    "sourate": 72,
+    "verset": 5,
+    "format": "B",
+    "enonce": {
+      "fr": "Et nous pensions que ni les humains ni les djinns ne sauraient jamais proférer de mensonge contre Allah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:5",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلْإِنسُ وَٱلْجِنُّ عَلَى ٱللَّهِ كَذِبًا",
+        "fr": "Et nous pensions que ni les humains ni les djinns ne sauraient jamais proférer de mensonge contre Allah.",
+        "correct": true
+      },
+      {
+        "ref": "10:69",
+        "ar": "قُلْ إِنَّ ٱلَّذِينَ يَفْتَرُونَ عَلَى ٱللَّهِ ٱلْكَذِبَ لَا يُفْلِحُونَ",
+        "fr": "Dis : \"En vérité, ceux qui forgent le mensonge contre Allah ne réussiront pas.\"",
+        "correct": false
+      },
+      {
+        "ref": "72:22",
+        "ar": "قُلْ إِنِّى لَن يُجِيرَنِى مِنَ ٱللَّهِ أَحَدٌ وَلَنْ أَجِدَ مِن دُونِهِۦ مُلْتَحَدًا",
+        "fr": "Dis : \"Vraiment, personne ne saura me protéger contre Allah ; et jamais je ne trouverai de refuge en dehors de Lui.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v6-A",
+    "sourate": 72,
+    "verset": 6,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ كَانَ رِجَالٌ مِّنَ ٱلْإِنسِ يَعُوذُونَ بِرِجَالٍ مِّنَ ٱلْجِنِّ فَزَادُوهُمْ رَهَقًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:6",
+        "ar": "وَأَنَّهُۥ كَانَ رِجَالٌ مِّنَ ٱلْإِنسِ يَعُوذُونَ بِرِجَالٍ مِّنَ ٱلْجِنِّ فَزَادُوهُمْ رَهَقًا",
+        "fr": "Or, il y avait parmi les humains, des hommes qui cherchaient protection auprès des hommes parmi les djinns mais cela ne fît qu’accroître leur détresse.",
+        "correct": true
+      },
+      {
+        "ref": "40:27",
+        "ar": "وَقَالَ مُوسَىٰٓ إِنِّى عُذْتُ بِرَبِّى وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ لَّا يُؤْمِنُ بِيَوْمِ ٱلْحِسَابِ",
+        "fr": "Moïse [lui] dit : \"Je cherche auprès de mon Seigneur et le vôtre, protection contre tout orgueilleux qui ne croit pas au jour du Compte.\"",
+        "correct": false
+      },
+      {
+        "ref": "27:17",
+        "ar": "وَحُشِرَ لِسُلَيْمَـٰنَ جُنُودُهُۥ مِنَ ٱلْجِنِّ وَٱلْإِنسِ وَٱلطَّيْرِ فَهُمْ يُوزَعُونَ",
+        "fr": "Et furent rassemblées pour Salomon, ses armées de djinns, d’hommes et d’oiseaux, et ils furent placées en rangs.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v6-B",
+    "sourate": 72,
+    "verset": 6,
+    "format": "B",
+    "enonce": {
+      "fr": "Or, il y avait parmi les humains, des hommes qui cherchaient protection auprès des hommes parmi les djinns mais cela ne fît qu’accroître leur détresse."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:6",
+        "ar": "وَأَنَّهُۥ كَانَ رِجَالٌ مِّنَ ٱلْإِنسِ يَعُوذُونَ بِرِجَالٍ مِّنَ ٱلْجِنِّ فَزَادُوهُمْ رَهَقًا",
+        "fr": "Or, il y avait parmi les humains, des hommes qui cherchaient protection auprès des hommes parmi les djinns mais cela ne fît qu’accroître leur détresse.",
+        "correct": true
+      },
+      {
+        "ref": "40:27",
+        "ar": "وَقَالَ مُوسَىٰٓ إِنِّى عُذْتُ بِرَبِّى وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ لَّا يُؤْمِنُ بِيَوْمِ ٱلْحِسَابِ",
+        "fr": "Moïse [lui] dit : \"Je cherche auprès de mon Seigneur et le vôtre, protection contre tout orgueilleux qui ne croit pas au jour du Compte.\"",
+        "correct": false
+      },
+      {
+        "ref": "12:45",
+        "ar": "وَقَالَ ٱلَّذِى نَجَا مِنْهُمَا وَٱدَّكَرَ بَعْدَ أُمَّةٍ أَنَا۠ أُنَبِّئُكُم بِتَأْوِيلِهِۦ فَأَرْسِلُونِ",
+        "fr": "Or, celui des deux qui avait été délivré et qui, après quelque temps se rappela, dit: “Je vous en donnerai l’interprétation. Envoyez-moi donc !”",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v7-A",
+    "sourate": 72,
+    "verset": 7,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:7",
+        "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا",
+        "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne.",
+        "correct": true
+      },
+      {
+        "ref": "72:2",
+        "ar": "يَهْدِىٓ إِلَى ٱلرُّشْدِ فَـَٔامَنَّا بِهِۦ ۖ وَلَن نُّشْرِكَ بِرَبِّنَآ أَحَدًا",
+        "fr": "qui guide vers la droiture. Nous y avons cru, et nous n’associerons jamais personne à notre Seigneur.",
+        "correct": false
+      },
+      {
+        "ref": "72:18",
+        "ar": "وَأَنَّ ٱلْمَسَـٰجِدَ لِلَّهِ فَلَا تَدْعُوا۟ مَعَ ٱللَّهِ أَحَدًا",
+        "fr": "Les mosquées sont consacrées à Allah: n’invoquez donc personne avec Allah.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v7-B",
+    "sourate": 72,
+    "verset": 7,
+    "format": "B",
+    "enonce": {
+      "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:7",
+        "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا",
+        "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne.",
+        "correct": true
+      },
+      {
+        "ref": "72:2",
+        "ar": "يَهْدِىٓ إِلَى ٱلرُّشْدِ فَـَٔامَنَّا بِهِۦ ۖ وَلَن نُّشْرِكَ بِرَبِّنَآ أَحَدًا",
+        "fr": "qui guide vers la droiture. Nous y avons cru, et nous n’associerons jamais personne à notre Seigneur.",
+        "correct": false
+      },
+      {
+        "ref": "18:38",
+        "ar": "لَّـٰكِنَّا۠ هُوَ ٱللَّهُ رَبِّى وَلَآ أُشْرِكُ بِرَبِّىٓ أَحَدًا",
+        "fr": "Quant à moi, c’est Allah qui est mon Seigneur ; et je n’associe personne à mon Seigneur !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v8-A",
+    "sourate": 72,
+    "verset": 8,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا لَمَسْنَا ٱلسَّمَآءَ فَوَجَدْنَـٰهَا مُلِئَتْ حَرَسًا شَدِيدًا وَشُهُبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:8",
+        "ar": "وَأَنَّا لَمَسْنَا ٱلسَّمَآءَ فَوَجَدْنَـٰهَا مُلِئَتْ حَرَسًا شَدِيدًا وَشُهُبًا",
+        "fr": "Nous avions frôlé le ciel et Nous l’avions trouvé plein d’une forte garde et de bolides.",
+        "correct": true
+      },
+      {
+        "ref": "83:15",
+        "ar": "كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ",
+        "fr": "Qu’ils prennent garde ! En vérité ce jour-là un voile les empêchera de voir leur Seigneur,",
+        "correct": false
+      },
+      {
+        "ref": "50:32",
+        "ar": "هَـٰذَا مَا تُوعَدُونَ لِكُلِّ أَوَّابٍ حَفِيظٍ",
+        "fr": "\"Voilà ce qui vous a été promis, [ainsi qu’] à tout homme plein de repentir et respectueux [des prescriptions divines]",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v8-B",
+    "sourate": 72,
+    "verset": 8,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous avions frôlé le ciel et Nous l’avions trouvé plein d’une forte garde et de bolides."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:8",
+        "ar": "وَأَنَّا لَمَسْنَا ٱلسَّمَآءَ فَوَجَدْنَـٰهَا مُلِئَتْ حَرَسًا شَدِيدًا وَشُهُبًا",
+        "fr": "Nous avions frôlé le ciel et Nous l’avions trouvé plein d’une forte garde et de bolides.",
+        "correct": true
+      },
+      {
+        "ref": "83:15",
+        "ar": "كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ",
+        "fr": "Qu’ils prennent garde ! En vérité ce jour-là un voile les empêchera de voir leur Seigneur,",
+        "correct": false
+      },
+      {
+        "ref": "16:47",
+        "ar": "أَوْ يَأْخُذَهُمْ عَلَىٰ تَخَوُّفٍ فَإِنَّ رَبَّكُمْ لَرَءُوفٌ رَّحِيمٌ",
+        "fr": "Ou bien qu’Il les saisisse en plein effroi ? Vraiment, votre Seigneur est Compatissant et Miséricordieux.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v9-A",
+    "sourate": 72,
+    "verset": 9,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا كُنَّا نَقْعُدُ مِنْهَا مَقَـٰعِدَ لِلسَّمْعِ ۖ فَمَن يَسْتَمِعِ ٱلْـَٔانَ يَجِدْ لَهُۥ شِهَابًا رَّصَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:9",
+        "ar": "وَأَنَّا كُنَّا نَقْعُدُ مِنْهَا مَقَـٰعِدَ لِلسَّمْعِ ۖ فَمَن يَسْتَمِعِ ٱلْـَٔانَ يَجِدْ لَهُۥ شِهَابًا رَّصَدًا",
+        "fr": "Nous y prenions place pour écouter. Mais quiconque prête l’oreille maintenant, trouve contre lui un bolide aux aguets.",
+        "correct": true
+      },
+      {
+        "ref": "50:37",
+        "ar": "إِنَّ فِى ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُۥ قَلْبٌ أَوْ أَلْقَى ٱلسَّمْعَ وَهُوَ شَهِيدٌ",
+        "fr": "Il y a bien là un rappel pour quiconque a un cœur, prête l’oreille tout en étant témoin.",
+        "correct": false
+      },
+      {
+        "ref": "4:111",
+        "ar": "وَمَن يَكْسِبْ إِثْمًا فَإِنَّمَا يَكْسِبُهُۥ عَلَىٰ نَفْسِهِۦ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
+        "fr": "Quiconque acquiert un péché, ne l’acquiert que contre lui- même. Et Allah est Omniscient et Sage.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v9-B",
+    "sourate": 72,
+    "verset": 9,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous y prenions place pour écouter. Mais quiconque prête l’oreille maintenant, trouve contre lui un bolide aux aguets."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:9",
+        "ar": "وَأَنَّا كُنَّا نَقْعُدُ مِنْهَا مَقَـٰعِدَ لِلسَّمْعِ ۖ فَمَن يَسْتَمِعِ ٱلْـَٔانَ يَجِدْ لَهُۥ شِهَابًا رَّصَدًا",
+        "fr": "Nous y prenions place pour écouter. Mais quiconque prête l’oreille maintenant, trouve contre lui un bolide aux aguets.",
+        "correct": true
+      },
+      {
+        "ref": "50:37",
+        "ar": "إِنَّ فِى ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُۥ قَلْبٌ أَوْ أَلْقَى ٱلسَّمْعَ وَهُوَ شَهِيدٌ",
+        "fr": "Il y a bien là un rappel pour quiconque a un cœur, prête l’oreille tout en étant témoin.",
+        "correct": false
+      },
+      {
+        "ref": "45:15",
+        "ar": "مَنْ عَمِلَ صَـٰلِحًا فَلِنَفْسِهِۦ ۖ وَمَنْ أَسَآءَ فَعَلَيْهَا ۖ ثُمَّ إِلَىٰ رَبِّكُمْ تُرْجَعُونَ",
+        "fr": "Quiconque fait le bien, le fait pour lui-même; et quiconque agit mal, agit contre lui-même. Puis vous serez ramenés vers votre Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v10-A",
+    "sourate": 72,
+    "verset": 10,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا لَا نَدْرِىٓ أَشَرٌّ أُرِيدَ بِمَن فِى ٱلْأَرْضِ أَمْ أَرَادَ بِهِمْ رَبُّهُمْ رَشَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:10",
+        "ar": "وَأَنَّا لَا نَدْرِىٓ أَشَرٌّ أُرِيدَ بِمَن فِى ٱلْأَرْضِ أَمْ أَرَادَ بِهِمْ رَبُّهُمْ رَشَدًا",
+        "fr": "Nous ne savons pas si on veut du mal aux habitants de la terre ou si leur Seigneur veut les mettre sur le droit chemin.",
+        "correct": true
+      },
+      {
+        "ref": "24:46",
+        "ar": "لَّقَدْ أَنزَلْنَآ ءَايَـٰتٍ مُّبَيِّنَـٰتٍ ۚ وَٱللَّهُ يَهْدِى مَن يَشَآءُ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Nous avons certes fait descendre des versets explicites. Et Allah guide qui Il veut vers un droit chemin.",
+        "correct": false
+      },
+      {
+        "ref": "67:22",
+        "ar": "أَفَمَن يَمْشِى مُكِبًّا عَلَىٰ وَجْهِهِۦٓ أَهْدَىٰٓ أَمَّن يَمْشِى سَوِيًّا عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Qui est donc mieux guidé ? Celui qui marche face contre terre ou celui qui marche redressé sur un chemin droit.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v10-B",
+    "sourate": 72,
+    "verset": 10,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous ne savons pas si on veut du mal aux habitants de la terre ou si leur Seigneur veut les mettre sur le droit chemin."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:10",
+        "ar": "وَأَنَّا لَا نَدْرِىٓ أَشَرٌّ أُرِيدَ بِمَن فِى ٱلْأَرْضِ أَمْ أَرَادَ بِهِمْ رَبُّهُمْ رَشَدًا",
+        "fr": "Nous ne savons pas si on veut du mal aux habitants de la terre ou si leur Seigneur veut les mettre sur le droit chemin.",
+        "correct": true
+      },
+      {
+        "ref": "67:22",
+        "ar": "أَفَمَن يَمْشِى مُكِبًّا عَلَىٰ وَجْهِهِۦٓ أَهْدَىٰٓ أَمَّن يَمْشِى سَوِيًّا عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+        "fr": "Qui est donc mieux guidé ? Celui qui marche face contre terre ou celui qui marche redressé sur un chemin droit.",
+        "correct": false
+      },
+      {
+        "ref": "46:13",
+        "ar": "إِنَّ ٱلَّذِينَ قَالُوا۟ رَبُّنَا ٱللَّهُ ثُمَّ ٱسْتَقَـٰمُوا۟ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+        "fr": "Ceux qui disent : \"Notre Seigneur est Allah\" et qui ensuite se tiennent sur le droit chemin. Ils ne doivent avoir aucune crainte et ne seront point affligés.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v11-A",
+    "sourate": 72,
+    "verset": 11,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا مِنَّا ٱلصَّـٰلِحُونَ وَمِنَّا دُونَ ذَٰلِكَ ۖ كُنَّا طَرَآئِقَ قِدَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:11",
+        "ar": "وَأَنَّا مِنَّا ٱلصَّـٰلِحُونَ وَمِنَّا دُونَ ذَٰلِكَ ۖ كُنَّا طَرَآئِقَ قِدَدًا",
+        "fr": "Il y a parmi nous des vertueux et [d’autre] qui le sont moins: nous étions divisés en différentes sectes.",
+        "correct": true
+      },
+      {
+        "ref": "23:53",
+        "ar": "فَتَقَطَّعُوٓا۟ أَمْرَهُم بَيْنَهُمْ زُبُرًا ۖ كُلُّ حِزْبٍۭ بِمَا لَدَيْهِمْ فَرِحُونَ",
+        "fr": "Mais ils se sont divisés en sectes, chaque secte exultant ce qu’elle détenait.",
+        "correct": false
+      },
+      {
+        "ref": "30:32",
+        "ar": "مِنَ ٱلَّذِينَ فَرَّقُوا۟ دِينَهُمْ وَكَانُوا۟ شِيَعًا ۖ كُلُّ حِزْبٍۭ بِمَا لَدَيْهِمْ فَرِحُونَ",
+        "fr": "parmi ceux qui ont divisé leur religion et sont devenus des sectes, chaque parti exultant de ce qu’il détenait.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v11-B",
+    "sourate": 72,
+    "verset": 11,
+    "format": "B",
+    "enonce": {
+      "fr": "Il y a parmi nous des vertueux et [d’autre] qui le sont moins: nous étions divisés en différentes sectes."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:11",
+        "ar": "وَأَنَّا مِنَّا ٱلصَّـٰلِحُونَ وَمِنَّا دُونَ ذَٰلِكَ ۖ كُنَّا طَرَآئِقَ قِدَدًا",
+        "fr": "Il y a parmi nous des vertueux et [d’autre] qui le sont moins: nous étions divisés en différentes sectes.",
+        "correct": true
+      },
+      {
+        "ref": "23:53",
+        "ar": "فَتَقَطَّعُوٓا۟ أَمْرَهُم بَيْنَهُمْ زُبُرًا ۖ كُلُّ حِزْبٍۭ بِمَا لَدَيْهِمْ فَرِحُونَ",
+        "fr": "Mais ils se sont divisés en sectes, chaque secte exultant ce qu’elle détenait.",
+        "correct": false
+      },
+      {
+        "ref": "26:29",
+        "ar": "قَالَ لَئِنِ ٱتَّخَذْتَ إِلَـٰهًا غَيْرِى لَأَجْعَلَنَّكَ مِنَ ٱلْمَسْجُونِينَ",
+        "fr": "\"Si tu adoptes, dit [Pharaon], une divinité autre que moi, je te mettrai parmi les prisonniers.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v12-A",
+    "sourate": 72,
+    "verset": 12,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن نُّعْجِزَ ٱللَّهَ فِى ٱلْأَرْضِ وَلَن نُّعْجِزَهُۥ هَرَبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:12",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن نُّعْجِزَ ٱللَّهَ فِى ٱلْأَرْضِ وَلَن نُّعْجِزَهُۥ هَرَبًا",
+        "fr": "Nous pensions bien que nous ne saurions jamais réduire Allah à l’impuissance sur la terre et que nous ne saurions jamais le réduire à l’impuissance en nous enfuyant.",
+        "correct": true
+      },
+      {
+        "ref": "72:5",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلْإِنسُ وَٱلْجِنُّ عَلَى ٱللَّهِ كَذِبًا",
+        "fr": "Et nous pensions que ni les humains ni les djinns ne sauraient jamais proférer de mensonge contre Allah.",
+        "correct": false
+      },
+      {
+        "ref": "47:29",
+        "ar": "أَمْ حَسِبَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ أَن لَّن يُخْرِجَ ٱللَّهُ أَضْغَـٰنَهُمْ",
+        "fr": "Ou bien est-ce que ceux qui ont une maladie au cœur escomptent qu’Allah ne saura jamais faire apparaître leur haine ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v12-B",
+    "sourate": 72,
+    "verset": 12,
+    "format": "B",
+    "enonce": {
+      "fr": "Nous pensions bien que nous ne saurions jamais réduire Allah à l’impuissance sur la terre et que nous ne saurions jamais le réduire à l’impuissance en nous enfuyant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:12",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن نُّعْجِزَ ٱللَّهَ فِى ٱلْأَرْضِ وَلَن نُّعْجِزَهُۥ هَرَبًا",
+        "fr": "Nous pensions bien que nous ne saurions jamais réduire Allah à l’impuissance sur la terre et que nous ne saurions jamais le réduire à l’impuissance en nous enfuyant.",
+        "correct": true
+      },
+      {
+        "ref": "72:5",
+        "ar": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلْإِنسُ وَٱلْجِنُّ عَلَى ٱللَّهِ كَذِبًا",
+        "fr": "Et nous pensions que ni les humains ni les djinns ne sauraient jamais proférer de mensonge contre Allah.",
+        "correct": false
+      },
+      {
+        "ref": "47:29",
+        "ar": "أَمْ حَسِبَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ أَن لَّن يُخْرِجَ ٱللَّهُ أَضْغَـٰنَهُمْ",
+        "fr": "Ou bien est-ce que ceux qui ont une maladie au cœur escomptent qu’Allah ne saura jamais faire apparaître leur haine ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v13-A",
+    "sourate": 72,
+    "verset": 13,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا لَمَّا سَمِعْنَا ٱلْهُدَىٰٓ ءَامَنَّا بِهِۦ ۖ فَمَن يُؤْمِنۢ بِرَبِّهِۦ فَلَا يَخَافُ بَخْسًا وَلَا رَهَقًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:13",
+        "ar": "وَأَنَّا لَمَّا سَمِعْنَا ٱلْهُدَىٰٓ ءَامَنَّا بِهِۦ ۖ فَمَن يُؤْمِنۢ بِرَبِّهِۦ فَلَا يَخَافُ بَخْسًا وَلَا رَهَقًا",
+        "fr": "Et lorsque nous avons entendu le guide [le Coran], nous y avons cru, et quiconque croit en son Seigneur ne craint alors ni diminution de récompense ni oppression.",
+        "correct": true
+      },
+      {
+        "ref": "72:1",
+        "ar": "قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا",
+        "fr": "Dis : \"Il m’a été révélé qu’un groupe de djinns prêtèrent l’oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse,",
+        "correct": false
+      },
+      {
+        "ref": "32:12",
+        "ar": "وَلَوْ تَرَىٰٓ إِذِ ٱلْمُجْرِمُونَ نَاكِسُوا۟ رُءُوسِهِمْ عِندَ رَبِّهِمْ رَبَّنَآ أَبْصَرْنَا وَسَمِعْنَا فَٱرْجِعْنَا نَعْمَلْ صَـٰلِحًا إِنَّا مُوقِنُونَ",
+        "fr": "Si tu voyais alors les criminels [comparaître], têtes basses devant leur Seigneur ! \"Notre Seigneur, Nous avons vu et entendu, renvoie-nous donc afin que nous puissions faire du bien; nous croyons (maintenant) avec certitude.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v13-B",
+    "sourate": 72,
+    "verset": 13,
+    "format": "B",
+    "enonce": {
+      "fr": "Et lorsque nous avons entendu le guide [le Coran], nous y avons cru, et quiconque croit en son Seigneur ne craint alors ni diminution de récompense ni oppression."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:13",
+        "ar": "وَأَنَّا لَمَّا سَمِعْنَا ٱلْهُدَىٰٓ ءَامَنَّا بِهِۦ ۖ فَمَن يُؤْمِنۢ بِرَبِّهِۦ فَلَا يَخَافُ بَخْسًا وَلَا رَهَقًا",
+        "fr": "Et lorsque nous avons entendu le guide [le Coran], nous y avons cru, et quiconque croit en son Seigneur ne craint alors ni diminution de récompense ni oppression.",
+        "correct": true
+      },
+      {
+        "ref": "72:1",
+        "ar": "قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا",
+        "fr": "Dis : \"Il m’a été révélé qu’un groupe de djinns prêtèrent l’oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse,",
+        "correct": false
+      },
+      {
+        "ref": "36:11",
+        "ar": "إِنَّمَا تُنذِرُ مَنِ ٱتَّبَعَ ٱلذِّكْرَ وَخَشِىَ ٱلرَّحْمَـٰنَ بِٱلْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍ وَأَجْرٍ كَرِيمٍ",
+        "fr": "Tu avertis seulement celui qui suit le Rappel (le Coran), et craint le Tout Miséricordieux, malgré qu’il ne Le voit pas. Annonce-lui un pardon et une récompense généreuse.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v14-A",
+    "sourate": 72,
+    "verset": 14,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّا مِنَّا ٱلْمُسْلِمُونَ وَمِنَّا ٱلْقَـٰسِطُونَ ۖ فَمَنْ أَسْلَمَ فَأُو۟لَـٰٓئِكَ تَحَرَّوْا۟ رَشَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:14",
+        "ar": "وَأَنَّا مِنَّا ٱلْمُسْلِمُونَ وَمِنَّا ٱلْقَـٰسِطُونَ ۖ فَمَنْ أَسْلَمَ فَأُو۟لَـٰٓئِكَ تَحَرَّوْا۟ رَشَدًا",
+        "fr": "Il y a parmi nous les Musulmans, et il y en a les injustes [qui ont dévié]. Et ceux qui se sont convertis à l’Islam sont ceux qui ont cherché la droiture.",
+        "correct": true
+      },
+      {
+        "ref": "3:128",
+        "ar": "لَيْسَ لَكَ مِنَ ٱلْأَمْرِ شَىْءٌ أَوْ يَتُوبَ عَلَيْهِمْ أَوْ يُعَذِّبَهُمْ فَإِنَّهُمْ ظَـٰلِمُونَ",
+        "fr": "Tu n’as (Mohammad) aucune part dans l’ordre (divin) - qu’Il (Allah) accepte leur repentir (en embrassant l’islam) ou qu’Il les châtie, car ils sont bien des injustes.",
+        "correct": false
+      },
+      {
+        "ref": "17:42",
+        "ar": "قُل لَّوْ كَانَ مَعَهُۥٓ ءَالِهَةٌ كَمَا يَقُولُونَ إِذًا لَّٱبْتَغَوْا۟ إِلَىٰ ذِى ٱلْعَرْشِ سَبِيلًا",
+        "fr": "Dis : \"S’il y avait des divinités avec Lui, comme ils le disent, elles auraient alors cherché un chemin [pour atteindre] le Détenteur du Trône.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v14-B",
+    "sourate": 72,
+    "verset": 14,
+    "format": "B",
+    "enonce": {
+      "fr": "Il y a parmi nous les Musulmans, et il y en a les injustes [qui ont dévié]. Et ceux qui se sont convertis à l’Islam sont ceux qui ont cherché la droiture."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:14",
+        "ar": "وَأَنَّا مِنَّا ٱلْمُسْلِمُونَ وَمِنَّا ٱلْقَـٰسِطُونَ ۖ فَمَنْ أَسْلَمَ فَأُو۟لَـٰٓئِكَ تَحَرَّوْا۟ رَشَدًا",
+        "fr": "Il y a parmi nous les Musulmans, et il y en a les injustes [qui ont dévié]. Et ceux qui se sont convertis à l’Islam sont ceux qui ont cherché la droiture.",
+        "correct": true
+      },
+      {
+        "ref": "3:128",
+        "ar": "لَيْسَ لَكَ مِنَ ٱلْأَمْرِ شَىْءٌ أَوْ يَتُوبَ عَلَيْهِمْ أَوْ يُعَذِّبَهُمْ فَإِنَّهُمْ ظَـٰلِمُونَ",
+        "fr": "Tu n’as (Mohammad) aucune part dans l’ordre (divin) - qu’Il (Allah) accepte leur repentir (en embrassant l’islam) ou qu’Il les châtie, car ils sont bien des injustes.",
+        "correct": false
+      },
+      {
+        "ref": "3:80",
+        "ar": "وَلَا يَأْمُرَكُمْ أَن تَتَّخِذُوا۟ ٱلْمَلَـٰٓئِكَةَ وَٱلنَّبِيِّـۧنَ أَرْبَابًا ۗ أَيَأْمُرُكُم بِٱلْكُفْرِ بَعْدَ إِذْ أَنتُم مُّسْلِمُونَ",
+        "fr": "Et Il ne va pas vous recommander de prendre pour seigneurs les Anges et les Prophètes. Vous commanderait-il de rejeter la foi, après que vous êtes devenus Musulmans?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v15-A",
+    "sourate": 72,
+    "verset": 15,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَمَّا ٱلْقَـٰسِطُونَ فَكَانُوا۟ لِجَهَنَّمَ حَطَبًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:15",
+        "ar": "وَأَمَّا ٱلْقَـٰسِطُونَ فَكَانُوا۟ لِجَهَنَّمَ حَطَبًا",
+        "fr": "Et quant aux injustes, ils formeront le combustible de l’Enfer.",
+        "correct": true
+      },
+      {
+        "ref": "43:74",
+        "ar": "إِنَّ ٱلْمُجْرِمِينَ فِى عَذَابِ جَهَنَّمَ خَـٰلِدُونَ",
+        "fr": "Quant aux criminels, ils demeureront dans le châtiment de l’Enfer,",
+        "correct": false
+      },
+      {
+        "ref": "79:30",
+        "ar": "وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ",
+        "fr": "Et quant à la terre, après cela, Il l’a étendue :",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v15-B",
+    "sourate": 72,
+    "verset": 15,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quant aux injustes, ils formeront le combustible de l’Enfer."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:15",
+        "ar": "وَأَمَّا ٱلْقَـٰسِطُونَ فَكَانُوا۟ لِجَهَنَّمَ حَطَبًا",
+        "fr": "Et quant aux injustes, ils formeront le combustible de l’Enfer.",
+        "correct": true
+      },
+      {
+        "ref": "43:74",
+        "ar": "إِنَّ ٱلْمُجْرِمِينَ فِى عَذَابِ جَهَنَّمَ خَـٰلِدُونَ",
+        "fr": "Quant aux criminels, ils demeureront dans le châtiment de l’Enfer,",
+        "correct": false
+      },
+      {
+        "ref": "93:9",
+        "ar": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+        "fr": "Quant à l’orphelin, donc, ne le maltraite pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v16-A",
+    "sourate": 72,
+    "verset": 16,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَلَّوِ ٱسْتَقَـٰمُوا۟ عَلَى ٱلطَّرِيقَةِ لَأَسْقَيْنَـٰهُم مَّآءً غَدَقًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:16",
+        "ar": "وَأَلَّوِ ٱسْتَقَـٰمُوا۟ عَلَى ٱلطَّرِيقَةِ لَأَسْقَيْنَـٰهُم مَّآءً غَدَقًا",
+        "fr": "Et s’ils se maintenaient dans la bonne direction, Nous les aurions abreuvés, certes d’une eau abondante,",
+        "correct": true
+      },
+      {
+        "ref": "77:27",
+        "ar": "وَجَعَلْنَا فِيهَا رَوَٰسِىَ شَـٰمِخَـٰتٍ وَأَسْقَيْنَـٰكُم مَّآءً فُرَاتًا",
+        "fr": "Et n’y avons-Nous pas placé fermement de hautes montagnes ? Et ne vous avons-Nous pas abreuvés d’eau douce ?",
+        "correct": false
+      },
+      {
+        "ref": "25:51",
+        "ar": "وَلَوْ شِئْنَا لَبَعَثْنَا فِى كُلِّ قَرْيَةٍ نَّذِيرًا",
+        "fr": "Or, si Nous l'avions voulu, Nous aurions certes envoyé dans chaque cité un avertisseur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v16-B",
+    "sourate": 72,
+    "verset": 16,
+    "format": "B",
+    "enonce": {
+      "fr": "Et s’ils se maintenaient dans la bonne direction, Nous les aurions abreuvés, certes d’une eau abondante,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:16",
+        "ar": "وَأَلَّوِ ٱسْتَقَـٰمُوا۟ عَلَى ٱلطَّرِيقَةِ لَأَسْقَيْنَـٰهُم مَّآءً غَدَقًا",
+        "fr": "Et s’ils se maintenaient dans la bonne direction, Nous les aurions abreuvés, certes d’une eau abondante,",
+        "correct": true
+      },
+      {
+        "ref": "77:27",
+        "ar": "وَجَعَلْنَا فِيهَا رَوَٰسِىَ شَـٰمِخَـٰتٍ وَأَسْقَيْنَـٰكُم مَّآءً فُرَاتًا",
+        "fr": "Et n’y avons-Nous pas placé fermement de hautes montagnes ? Et ne vous avons-Nous pas abreuvés d’eau douce ?",
+        "correct": false
+      },
+      {
+        "ref": "76:17",
+        "ar": "وَيُسْقَوْنَ فِيهَا كَأْسًا كَانَ مِزَاجُهَا زَنجَبِيلًا",
+        "fr": "Et là, ils seront abreuvés d’une coupe dont le mélange sera de gingembre,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v17-A",
+    "sourate": 72,
+    "verset": 17,
+    "format": "A",
+    "enonce": {
+      "ar": "لِّنَفْتِنَهُمْ فِيهِ ۚ وَمَن يُعْرِضْ عَن ذِكْرِ رَبِّهِۦ يَسْلُكْهُ عَذَابًا صَعَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:17",
+        "ar": "لِّنَفْتِنَهُمْ فِيهِ ۚ وَمَن يُعْرِضْ عَن ذِكْرِ رَبِّهِۦ يَسْلُكْهُ عَذَابًا صَعَدًا",
+        "fr": "afin de les y éprouver. Et quiconque se détourne du rappel de son Seigneur, Il l’achemine vers un châtiment sans cesse croissant.",
+        "correct": true
+      },
+      {
+        "ref": "38:32",
+        "ar": "فَقَالَ إِنِّىٓ أَحْبَبْتُ حُبَّ ٱلْخَيْرِ عَن ذِكْرِ رَبِّى حَتَّىٰ تَوَارَتْ بِٱلْحِجَابِ",
+        "fr": "il dit : \"Oui, je me suis complu à aimer les biens (de ce monde) au point [d’oublier] le rappel de mon Seigneur jusqu’à ce que [le soleil] se soit caché derrière son voile.",
+        "correct": false
+      },
+      {
+        "ref": "11:26",
+        "ar": "أَن لَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ ۖ إِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ أَلِيمٍ",
+        "fr": "afin que vous n’adoriez qu’Allah. Je crains pour vous le châtiment d’un jour douloureux.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v17-B",
+    "sourate": 72,
+    "verset": 17,
+    "format": "B",
+    "enonce": {
+      "fr": "afin de les y éprouver. Et quiconque se détourne du rappel de son Seigneur, Il l’achemine vers un châtiment sans cesse croissant."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:17",
+        "ar": "لِّنَفْتِنَهُمْ فِيهِ ۚ وَمَن يُعْرِضْ عَن ذِكْرِ رَبِّهِۦ يَسْلُكْهُ عَذَابًا صَعَدًا",
+        "fr": "afin de les y éprouver. Et quiconque se détourne du rappel de son Seigneur, Il l’achemine vers un châtiment sans cesse croissant.",
+        "correct": true
+      },
+      {
+        "ref": "20:124",
+        "ar": "وَمَنْ أَعْرَضَ عَن ذِكْرِى فَإِنَّ لَهُۥ مَعِيشَةً ضَنكًا وَنَحْشُرُهُۥ يَوْمَ ٱلْقِيَـٰمَةِ أَعْمَىٰ",
+        "fr": "Et quiconque se détourne de Mon Rappel, mènera certes, une vie pleine de gêne, et le Jour de la Résurrection Nous l’amènerons aveugle au rassemblement.\"",
+        "correct": false
+      },
+      {
+        "ref": "21:42",
+        "ar": "قُلْ مَن يَكْلَؤُكُم بِٱلَّيْلِ وَٱلنَّهَارِ مِنَ ٱلرَّحْمَـٰنِ ۗ بَلْ هُمْ عَن ذِكْرِ رَبِّهِم مُّعْرِضُونَ",
+        "fr": "Dis : \"Qui vous protège la nuit et le jour, contre le [châtiment] du Tout Miséricordieux ?\" Pourtant ils se détournent du rappel de leur Seigneur.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v18-A",
+    "sourate": 72,
+    "verset": 18,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّ ٱلْمَسَـٰجِدَ لِلَّهِ فَلَا تَدْعُوا۟ مَعَ ٱللَّهِ أَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:18",
+        "ar": "وَأَنَّ ٱلْمَسَـٰجِدَ لِلَّهِ فَلَا تَدْعُوا۟ مَعَ ٱللَّهِ أَحَدًا",
+        "fr": "Les mosquées sont consacrées à Allah: n’invoquez donc personne avec Allah.",
+        "correct": true
+      },
+      {
+        "ref": "72:7",
+        "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا",
+        "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne.",
+        "correct": false
+      },
+      {
+        "ref": "40:81",
+        "ar": "وَيُرِيكُمْ ءَايَـٰتِهِۦ فَأَىَّ ءَايَـٰتِ ٱللَّهِ تُنكِرُونَ",
+        "fr": "Et Il vous montre Ses merveilles. Quelles merveilles d’Allah niez-vous donc ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v18-B",
+    "sourate": 72,
+    "verset": 18,
+    "format": "B",
+    "enonce": {
+      "fr": "Les mosquées sont consacrées à Allah: n’invoquez donc personne avec Allah."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:18",
+        "ar": "وَأَنَّ ٱلْمَسَـٰجِدَ لِلَّهِ فَلَا تَدْعُوا۟ مَعَ ٱللَّهِ أَحَدًا",
+        "fr": "Les mosquées sont consacrées à Allah: n’invoquez donc personne avec Allah.",
+        "correct": true
+      },
+      {
+        "ref": "72:7",
+        "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا",
+        "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne.",
+        "correct": false
+      },
+      {
+        "ref": "51:50",
+        "ar": "فَفِرُّوٓا۟ إِلَى ٱللَّهِ ۖ إِنِّى لَكُم مِّنْهُ نَذِيرٌ مُّبِينٌ",
+        "fr": "\"Fuyez donc vers Allah. Moi, je suis pour vous de Sa part, un avertisseur explicite.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v19-A",
+    "sourate": 72,
+    "verset": 19,
+    "format": "A",
+    "enonce": {
+      "ar": "وَأَنَّهُۥ لَمَّا قَامَ عَبْدُ ٱللَّهِ يَدْعُوهُ كَادُوا۟ يَكُونُونَ عَلَيْهِ لِبَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:19",
+        "ar": "وَأَنَّهُۥ لَمَّا قَامَ عَبْدُ ٱللَّهِ يَدْعُوهُ كَادُوا۟ يَكُونُونَ عَلَيْهِ لِبَدًا",
+        "fr": "Et quand le serviteur d’Allah s’est mis debout pour L’invoquer, ils faillirent se ruer en masse sur lui .",
+        "correct": true
+      },
+      {
+        "ref": "40:14",
+        "ar": "فَٱدْعُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ وَلَوْ كَرِهَ ٱلْكَـٰفِرُونَ",
+        "fr": "Invoquer Allah donc, en Lui vouant un culte exclusif, quelque répulsion qu’en aient les mécréants.",
+        "correct": false
+      },
+      {
+        "ref": "41:19",
+        "ar": "وَيَوْمَ يُحْشَرُ أَعْدَآءُ ٱللَّهِ إِلَى ٱلنَّارِ فَهُمْ يُوزَعُونَ",
+        "fr": "Et le jour où les ennemis d’Allah seront rassemblés en masse vers le Feu... Puis on les poussera [dans sa direction].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v19-B",
+    "sourate": 72,
+    "verset": 19,
+    "format": "B",
+    "enonce": {
+      "fr": "Et quand le serviteur d’Allah s’est mis debout pour L’invoquer, ils faillirent se ruer en masse sur lui ."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:19",
+        "ar": "وَأَنَّهُۥ لَمَّا قَامَ عَبْدُ ٱللَّهِ يَدْعُوهُ كَادُوا۟ يَكُونُونَ عَلَيْهِ لِبَدًا",
+        "fr": "Et quand le serviteur d’Allah s’est mis debout pour L’invoquer, ils faillirent se ruer en masse sur lui .",
+        "correct": true
+      },
+      {
+        "ref": "40:14",
+        "ar": "فَٱدْعُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ وَلَوْ كَرِهَ ٱلْكَـٰفِرُونَ",
+        "fr": "Invoquer Allah donc, en Lui vouant un culte exclusif, quelque répulsion qu’en aient les mécréants.",
+        "correct": false
+      },
+      {
+        "ref": "38:17",
+        "ar": "ٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَٱذْكُرْ عَبْدَنَا دَاوُۥدَ ذَا ٱلْأَيْدِ ۖ إِنَّهُۥٓ أَوَّابٌ",
+        "fr": "Endure ce qu’ils disent ; et rappelle-toi David, Notre serviteur, doué de force [dans l’adoration] et plein de repentir [à Allah].",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v20-A",
+    "sourate": 72,
+    "verset": 20,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ إِنَّمَآ أَدْعُوا۟ رَبِّى وَلَآ أُشْرِكُ بِهِۦٓ أَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:20",
+        "ar": "قُلْ إِنَّمَآ أَدْعُوا۟ رَبِّى وَلَآ أُشْرِكُ بِهِۦٓ أَحَدًا",
+        "fr": "Dis : \"Je n’invoque que mon Seigneur et ne Lui associe personne.\"",
+        "correct": true
+      },
+      {
+        "ref": "6:15",
+        "ar": "قُلْ إِنِّىٓ أَخَافُ إِنْ عَصَيْتُ رَبِّى عَذَابَ يَوْمٍ عَظِيمٍ",
+        "fr": "Dis : \"Je crains, si je désobéis à mon Seigneur, le châtiment d’un jour redoutable .\"",
+        "correct": false
+      },
+      {
+        "ref": "39:14",
+        "ar": "قُلِ ٱللَّهَ أَعْبُدُ مُخْلِصًا لَّهُۥ دِينِى",
+        "fr": "Dis: \"C’est Allah que j’adore, et Lui voue exclusivement mon culte.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v20-B",
+    "sourate": 72,
+    "verset": 20,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Je n’invoque que mon Seigneur et ne Lui associe personne.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:20",
+        "ar": "قُلْ إِنَّمَآ أَدْعُوا۟ رَبِّى وَلَآ أُشْرِكُ بِهِۦٓ أَحَدًا",
+        "fr": "Dis : \"Je n’invoque que mon Seigneur et ne Lui associe personne.\"",
+        "correct": true
+      },
+      {
+        "ref": "6:15",
+        "ar": "قُلْ إِنِّىٓ أَخَافُ إِنْ عَصَيْتُ رَبِّى عَذَابَ يَوْمٍ عَظِيمٍ",
+        "fr": "Dis : \"Je crains, si je désobéis à mon Seigneur, le châtiment d’un jour redoutable .\"",
+        "correct": false
+      },
+      {
+        "ref": "3:51",
+        "ar": "إِنَّ ٱللَّهَ رَبِّى وَرَبُّكُمْ فَٱعْبُدُوهُ ۗ هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ",
+        "fr": "Allah est mon Seigneur et votre Seigneur. Adorez-Le donc ! Voilà le chemin droit.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v21-A",
+    "sourate": 72,
+    "verset": 21,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ إِنِّى لَآ أَمْلِكُ لَكُمْ ضَرًّا وَلَا رَشَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:21",
+        "ar": "قُلْ إِنِّى لَآ أَمْلِكُ لَكُمْ ضَرًّا وَلَا رَشَدًا",
+        "fr": "Dis : \"Je ne possède aucun moyen pour vous faire du mal, ni pour vous mettre sur le chemin droit.\"",
+        "correct": true
+      },
+      {
+        "ref": "6:149",
+        "ar": "قُلْ فَلِلَّهِ ٱلْحُجَّةُ ٱلْبَـٰلِغَةُ ۖ فَلَوْ شَآءَ لَهَدَىٰكُمْ أَجْمَعِينَ",
+        "fr": "Dis : \"L’argument décisif appartient à Allah. S’Il avait voulu certainement Il vous aurait tous guidés. (sur le droit chemin).\"",
+        "correct": false
+      },
+      {
+        "ref": "4:121",
+        "ar": "أُو۟لَـٰٓئِكَ مَأْوَىٰهُمْ جَهَنَّمُ وَلَا يَجِدُونَ عَنْهَا مَحِيصًا",
+        "fr": "Voilà ceux dont le refuge est l’Enfer. Et ils ne trouveront aucun moyen d’y échapper !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v21-B",
+    "sourate": 72,
+    "verset": 21,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Je ne possède aucun moyen pour vous faire du mal, ni pour vous mettre sur le chemin droit.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:21",
+        "ar": "قُلْ إِنِّى لَآ أَمْلِكُ لَكُمْ ضَرًّا وَلَا رَشَدًا",
+        "fr": "Dis : \"Je ne possède aucun moyen pour vous faire du mal, ni pour vous mettre sur le chemin droit.\"",
+        "correct": true
+      },
+      {
+        "ref": "6:149",
+        "ar": "قُلْ فَلِلَّهِ ٱلْحُجَّةُ ٱلْبَـٰلِغَةُ ۖ فَلَوْ شَآءَ لَهَدَىٰكُمْ أَجْمَعِينَ",
+        "fr": "Dis : \"L’argument décisif appartient à Allah. S’Il avait voulu certainement Il vous aurait tous guidés. (sur le droit chemin).\"",
+        "correct": false
+      },
+      {
+        "ref": "4:121",
+        "ar": "أُو۟لَـٰٓئِكَ مَأْوَىٰهُمْ جَهَنَّمُ وَلَا يَجِدُونَ عَنْهَا مَحِيصًا",
+        "fr": "Voilà ceux dont le refuge est l’Enfer. Et ils ne trouveront aucun moyen d’y échapper !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v22-A",
+    "sourate": 72,
+    "verset": 22,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ إِنِّى لَن يُجِيرَنِى مِنَ ٱللَّهِ أَحَدٌ وَلَنْ أَجِدَ مِن دُونِهِۦ مُلْتَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:22",
+        "ar": "قُلْ إِنِّى لَن يُجِيرَنِى مِنَ ٱللَّهِ أَحَدٌ وَلَنْ أَجِدَ مِن دُونِهِۦ مُلْتَحَدًا",
+        "fr": "Dis : \"Vraiment, personne ne saura me protéger contre Allah ; et jamais je ne trouverai de refuge en dehors de Lui.",
+        "correct": true
+      },
+      {
+        "ref": "41:36",
+        "ar": "وَإِمَّا يَنزَغَنَّكَ مِنَ ٱلشَّيْطَـٰنِ نَزْغٌ فَٱسْتَعِذْ بِٱللَّهِ ۖ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+        "fr": "Et si jamais le Diable (Satan) t’incite (à agir autrement), alors cherche refuge auprès Allah ; c’est Lui, vraiment l’Audient, l’Omniscient.",
+        "correct": false
+      },
+      {
+        "ref": "47:29",
+        "ar": "أَمْ حَسِبَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ أَن لَّن يُخْرِجَ ٱللَّهُ أَضْغَـٰنَهُمْ",
+        "fr": "Ou bien est-ce que ceux qui ont une maladie au cœur escomptent qu’Allah ne saura jamais faire apparaître leur haine ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v22-B",
+    "sourate": 72,
+    "verset": 22,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Vraiment, personne ne saura me protéger contre Allah ; et jamais je ne trouverai de refuge en dehors de Lui."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:22",
+        "ar": "قُلْ إِنِّى لَن يُجِيرَنِى مِنَ ٱللَّهِ أَحَدٌ وَلَنْ أَجِدَ مِن دُونِهِۦ مُلْتَحَدًا",
+        "fr": "Dis : \"Vraiment, personne ne saura me protéger contre Allah ; et jamais je ne trouverai de refuge en dehors de Lui.",
+        "correct": true
+      },
+      {
+        "ref": "41:36",
+        "ar": "وَإِمَّا يَنزَغَنَّكَ مِنَ ٱلشَّيْطَـٰنِ نَزْغٌ فَٱسْتَعِذْ بِٱللَّهِ ۖ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+        "fr": "Et si jamais le Diable (Satan) t’incite (à agir autrement), alors cherche refuge auprès Allah ; c’est Lui, vraiment l’Audient, l’Omniscient.",
+        "correct": false
+      },
+      {
+        "ref": "7:200",
+        "ar": "وَإِمَّا يَنزَغَنَّكَ مِنَ ٱلشَّيْطَـٰنِ نَزْغٌ فَٱسْتَعِذْ بِٱللَّهِ ۚ إِنَّهُۥ سَمِيعٌ عَلِيمٌ",
+        "fr": "Et si jamais le Diable (Satan) t’incite à faire le mal, alors cherche refuge auprès d’Allah. Certes, Il entend, et sait tout.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v23-A",
+    "sourate": 72,
+    "verset": 23,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا بَلَـٰغًا مِّنَ ٱللَّهِ وَرِسَـٰلَـٰتِهِۦ ۚ وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ فَإِنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ أَبَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:23",
+        "ar": "إِلَّا بَلَـٰغًا مِّنَ ٱللَّهِ وَرِسَـٰلَـٰتِهِۦ ۚ وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ فَإِنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ أَبَدًا",
+        "fr": "[Je ne puis que transmettre] une communication et des messages [émanant] d’Allah. Et quiconque désobéit à Allah et à son Messager aura le feu de l’Enfer pour y demeurer éternellement.",
+        "correct": true
+      },
+      {
+        "ref": "4:14",
+        "ar": "وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ وَيَتَعَدَّ حُدُودَهُۥ يُدْخِلْهُ نَارًا خَـٰلِدًا فِيهَا وَلَهُۥ عَذَابٌ مُّهِينٌ",
+        "fr": "Et quiconque désobéit à Allah et à Son messager, et transgresse Ses limites, Il le fera entrer au Feu pour y demeurer éternellement. Et celui- là aura un châtiment avilissant.",
+        "correct": false
+      },
+      {
+        "ref": "9:63",
+        "ar": "أَلَمْ يَعْلَمُوٓا۟ أَنَّهُۥ مَن يُحَادِدِ ٱللَّهَ وَرَسُولَهُۥ فَأَنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدًا فِيهَا ۚ ذَٰلِكَ ٱلْخِزْىُ ٱلْعَظِيمُ",
+        "fr": "Ne savent-ils pas qu’en vérité quiconque s’oppose à Allah et à Son Messager, aura le feu de l’Enfer pour y demeurer éternellement ? Et voilà l’immense opprobre.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v23-B",
+    "sourate": 72,
+    "verset": 23,
+    "format": "B",
+    "enonce": {
+      "fr": "[Je ne puis que transmettre] une communication et des messages [émanant] d’Allah. Et quiconque désobéit à Allah et à son Messager aura le feu de l’Enfer pour y demeurer éternellement."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:23",
+        "ar": "إِلَّا بَلَـٰغًا مِّنَ ٱللَّهِ وَرِسَـٰلَـٰتِهِۦ ۚ وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ فَإِنَّ لَهُۥ نَارَ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ أَبَدًا",
+        "fr": "[Je ne puis que transmettre] une communication et des messages [émanant] d’Allah. Et quiconque désobéit à Allah et à son Messager aura le feu de l’Enfer pour y demeurer éternellement.",
+        "correct": true
+      },
+      {
+        "ref": "4:14",
+        "ar": "وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ وَيَتَعَدَّ حُدُودَهُۥ يُدْخِلْهُ نَارًا خَـٰلِدًا فِيهَا وَلَهُۥ عَذَابٌ مُّهِينٌ",
+        "fr": "Et quiconque désobéit à Allah et à Son messager, et transgresse Ses limites, Il le fera entrer au Feu pour y demeurer éternellement. Et celui- là aura un châtiment avilissant.",
+        "correct": false
+      },
+      {
+        "ref": "4:93",
+        "ar": "وَمَن يَقْتُلْ مُؤْمِنًا مُّتَعَمِّدًا فَجَزَآؤُهُۥ جَهَنَّمُ خَـٰلِدًا فِيهَا وَغَضِبَ ٱللَّهُ عَلَيْهِ وَلَعَنَهُۥ وَأَعَدَّ لَهُۥ عَذَابًا عَظِيمًا",
+        "fr": "Et quiconque tue intentionnellement un croyant, Sa rétribution alors sera l’Enfer, pour y demeurer éternellement. Et Allah l’a frappé de Sa colère, l’a maudit et lui a préparé un immense châtiment.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v24-A",
+    "sourate": 72,
+    "verset": 24,
+    "format": "A",
+    "enonce": {
+      "ar": "حَتَّىٰٓ إِذَا رَأَوْا۟ مَا يُوعَدُونَ فَسَيَعْلَمُونَ مَنْ أَضْعَفُ نَاصِرًا وَأَقَلُّ عَدَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:24",
+        "ar": "حَتَّىٰٓ إِذَا رَأَوْا۟ مَا يُوعَدُونَ فَسَيَعْلَمُونَ مَنْ أَضْعَفُ نَاصِرًا وَأَقَلُّ عَدَدًا",
+        "fr": "Puis, quand ils verront ce dont on les menaçait, ils sauront lesquels ont les secours les plus faibles et [lesquels] sont les moins nombreux.",
+        "correct": true
+      },
+      {
+        "ref": "70:42",
+        "ar": "فَذَرْهُمْ يَخُوضُوا۟ وَيَلْعَبُوا۟ حَتَّىٰ يُلَـٰقُوا۟ يَوْمَهُمُ ٱلَّذِى يُوعَدُونَ",
+        "fr": "Laisse-les donc s’enfoncer (dans leur mécréance) et se divertir jusqu’à ce qu’ils rencontrent leur jour dont on les menaçait,",
+        "correct": false
+      },
+      {
+        "ref": "70:44",
+        "ar": "خَـٰشِعَةً أَبْصَـٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌ ۚ ذَٰلِكَ ٱلْيَوْمُ ٱلَّذِى كَانُوا۟ يُوعَدُونَ",
+        "fr": "leurs yeux seront abaissés, l’avilissement les couvrira. C’est cela le jour dont on les menaçait !",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v24-B",
+    "sourate": 72,
+    "verset": 24,
+    "format": "B",
+    "enonce": {
+      "fr": "Puis, quand ils verront ce dont on les menaçait, ils sauront lesquels ont les secours les plus faibles et [lesquels] sont les moins nombreux."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:24",
+        "ar": "حَتَّىٰٓ إِذَا رَأَوْا۟ مَا يُوعَدُونَ فَسَيَعْلَمُونَ مَنْ أَضْعَفُ نَاصِرًا وَأَقَلُّ عَدَدًا",
+        "fr": "Puis, quand ils verront ce dont on les menaçait, ils sauront lesquels ont les secours les plus faibles et [lesquels] sont les moins nombreux.",
+        "correct": true
+      },
+      {
+        "ref": "70:44",
+        "ar": "خَـٰشِعَةً أَبْصَـٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌ ۚ ذَٰلِكَ ٱلْيَوْمُ ٱلَّذِى كَانُوا۟ يُوعَدُونَ",
+        "fr": "leurs yeux seront abaissés, l’avilissement les couvrira. C’est cela le jour dont on les menaçait !",
+        "correct": false
+      },
+      {
+        "ref": "67:27",
+        "ar": "فَلَمَّا رَأَوْهُ زُلْفَةً سِيٓـَٔتْ وُجُوهُ ٱلَّذِينَ كَفَرُوا۟ وَقِيلَ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تَدَّعُونَ",
+        "fr": "Puis, quand ils verront (le châtiment) de près, les visages de ceux qui ont mécru seront affligés. Et il leur sera dit : \"Voilà ce que vous réclamiez.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v25-A",
+    "sourate": 72,
+    "verset": 25,
+    "format": "A",
+    "enonce": {
+      "ar": "قُلْ إِنْ أَدْرِىٓ أَقَرِيبٌ مَّا تُوعَدُونَ أَمْ يَجْعَلُ لَهُۥ رَبِّىٓ أَمَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:25",
+        "ar": "قُلْ إِنْ أَدْرِىٓ أَقَرِيبٌ مَّا تُوعَدُونَ أَمْ يَجْعَلُ لَهُۥ رَبِّىٓ أَمَدًا",
+        "fr": "Dis : \"Je ne sais pas si ce dont vous êtes menacés est proche, ou bien, si mon Seigneur va lui assigner un délai.",
+        "correct": true
+      },
+      {
+        "ref": "21:109",
+        "ar": "فَإِن تَوَلَّوْا۟ فَقُلْ ءَاذَنتُكُمْ عَلَىٰ سَوَآءٍ ۖ وَإِنْ أَدْرِىٓ أَقَرِيبٌ أَم بَعِيدٌ مَّا تُوعَدُونَ",
+        "fr": "Si ensuite ils se détournent dis alors : \"Je vous ai avertis en toute équité ; et je ne sais si ce qui vous est promis est proche ou lointain.",
+        "correct": false
+      },
+      {
+        "ref": "7:62",
+        "ar": "أُبَلِّغُكُمْ رِسَـٰلَـٰتِ رَبِّى وَأَنصَحُ لَكُمْ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",
+        "fr": "Je vous communique les messages de mon Seigneur, et je vous donne conseil sincère, et je sais d’Allah ce que vous ne savez pas.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v25-B",
+    "sourate": 72,
+    "verset": 25,
+    "format": "B",
+    "enonce": {
+      "fr": "Dis : \"Je ne sais pas si ce dont vous êtes menacés est proche, ou bien, si mon Seigneur va lui assigner un délai."
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:25",
+        "ar": "قُلْ إِنْ أَدْرِىٓ أَقَرِيبٌ مَّا تُوعَدُونَ أَمْ يَجْعَلُ لَهُۥ رَبِّىٓ أَمَدًا",
+        "fr": "Dis : \"Je ne sais pas si ce dont vous êtes menacés est proche, ou bien, si mon Seigneur va lui assigner un délai.",
+        "correct": true
+      },
+      {
+        "ref": "21:109",
+        "ar": "فَإِن تَوَلَّوْا۟ فَقُلْ ءَاذَنتُكُمْ عَلَىٰ سَوَآءٍ ۖ وَإِنْ أَدْرِىٓ أَقَرِيبٌ أَم بَعِيدٌ مَّا تُوعَدُونَ",
+        "fr": "Si ensuite ils se détournent dis alors : \"Je vous ai avertis en toute équité ; et je ne sais si ce qui vous est promis est proche ou lointain.",
+        "correct": false
+      },
+      {
+        "ref": "14:7",
+        "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌ",
+        "fr": "Et lorsque votre Seigneur proclama : \"Si vous êtes reconnaissants, très certainement J’augmenterai [Mes bienfaits] pour vous. Mais si vous êtes ingrats , alors Mon châtiment sera terrible !\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v26-A",
+    "sourate": 72,
+    "verset": 26,
+    "format": "A",
+    "enonce": {
+      "ar": "عَـٰلِمُ ٱلْغَيْبِ فَلَا يُظْهِرُ عَلَىٰ غَيْبِهِۦٓ أَحَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:26",
+        "ar": "عَـٰلِمُ ٱلْغَيْبِ فَلَا يُظْهِرُ عَلَىٰ غَيْبِهِۦٓ أَحَدًا",
+        "fr": "[C’est Lui] qui connaît le mystère. Il ne dévoile Son mystère à personne,",
+        "correct": true
+      },
+      {
+        "ref": "72:7",
+        "ar": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًا",
+        "fr": "Et ils avaient pensé comme vous avez pensé qu’Allah ne ressusciterait jamais personne.",
+        "correct": false
+      },
+      {
+        "ref": "72:20",
+        "ar": "قُلْ إِنَّمَآ أَدْعُوا۟ رَبِّى وَلَآ أُشْرِكُ بِهِۦٓ أَحَدًا",
+        "fr": "Dis : \"Je n’invoque que mon Seigneur et ne Lui associe personne.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v26-B",
+    "sourate": 72,
+    "verset": 26,
+    "format": "B",
+    "enonce": {
+      "fr": "[C’est Lui] qui connaît le mystère. Il ne dévoile Son mystère à personne,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:26",
+        "ar": "عَـٰلِمُ ٱلْغَيْبِ فَلَا يُظْهِرُ عَلَىٰ غَيْبِهِۦٓ أَحَدًا",
+        "fr": "[C’est Lui] qui connaît le mystère. Il ne dévoile Son mystère à personne,",
+        "correct": true
+      },
+      {
+        "ref": "92:19",
+        "ar": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ",
+        "fr": "et auprès de qui personne ne profite d’un bienfait intéressé,",
+        "correct": false
+      },
+      {
+        "ref": "90:5",
+        "ar": "أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ",
+        "fr": "Pense-t-il que personne ne pourra rien contre lui ?",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v27-A",
+    "sourate": 72,
+    "verset": 27,
+    "format": "A",
+    "enonce": {
+      "ar": "إِلَّا مَنِ ٱرْتَضَىٰ مِن رَّسُولٍ فَإِنَّهُۥ يَسْلُكُ مِنۢ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِۦ رَصَدًا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:27",
+        "ar": "إِلَّا مَنِ ٱرْتَضَىٰ مِن رَّسُولٍ فَإِنَّهُۥ يَسْلُكُ مِنۢ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِۦ رَصَدًا",
+        "fr": "sauf à celui qu’Il agrée comme Messager et qu’Il fait précéder et suivre de gardiens vigilants,",
+        "correct": true
+      },
+      {
+        "ref": "19:60",
+        "ar": "إِلَّا مَن تَابَ وَءَامَنَ وَعَمِلَ صَـٰلِحًا فَأُو۟لَـٰٓئِكَ يَدْخُلُونَ ٱلْجَنَّةَ وَلَا يُظْلَمُونَ شَيْـًٔا",
+        "fr": "sauf celui qui se repent, croit et fait le bien : ceux-là entreront au Paradis et ne seront point lésés,",
+        "correct": false
+      },
+      {
+        "ref": "17:95",
+        "ar": "قُل لَّوْ كَانَ فِى ٱلْأَرْضِ مَلَـٰٓئِكَةٌ يَمْشُونَ مُطْمَئِنِّينَ لَنَزَّلْنَا عَلَيْهِم مِّنَ ٱلسَّمَآءِ مَلَكًا رَّسُولًا",
+        "fr": "Dis : \"S’il y avait sur Terre des Anges marchant tranquillement, Nous aurions certes fait descendre sur eux du ciel un Ange-Messager.\"",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v27-B",
+    "sourate": 72,
+    "verset": 27,
+    "format": "B",
+    "enonce": {
+      "fr": "sauf à celui qu’Il agrée comme Messager et qu’Il fait précéder et suivre de gardiens vigilants,"
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:27",
+        "ar": "إِلَّا مَنِ ٱرْتَضَىٰ مِن رَّسُولٍ فَإِنَّهُۥ يَسْلُكُ مِنۢ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِۦ رَصَدًا",
+        "fr": "sauf à celui qu’Il agrée comme Messager et qu’Il fait précéder et suivre de gardiens vigilants,",
+        "correct": true
+      },
+      {
+        "ref": "19:60",
+        "ar": "إِلَّا مَن تَابَ وَءَامَنَ وَعَمِلَ صَـٰلِحًا فَأُو۟لَـٰٓئِكَ يَدْخُلُونَ ٱلْجَنَّةَ وَلَا يُظْلَمُونَ شَيْـًٔا",
+        "fr": "sauf celui qui se repent, croit et fait le bien : ceux-là entreront au Paradis et ne seront point lésés,",
+        "correct": false
+      },
+      {
+        "ref": "3:85",
+        "ar": "وَمَن يَبْتَغِ غَيْرَ ٱلْإِسْلَـٰمِ دِينًا فَلَن يُقْبَلَ مِنْهُ وَهُوَ فِى ٱلْـَٔاخِرَةِ مِنَ ٱلْخَـٰسِرِينَ",
+        "fr": "Et quiconque désire une religion autre que l’islam, ne sera point agrée, et il sera, dans l’au-delà, parmi les perdants.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v28-A",
+    "sourate": 72,
+    "verset": 28,
+    "format": "A",
+    "enonce": {
+      "ar": "لِّيَعْلَمَ أَن قَدْ أَبْلَغُوا۟ رِسَـٰلَـٰتِ رَبِّهِمْ وَأَحَاطَ بِمَا لَدَيْهِمْ وَأَحْصَىٰ كُلَّ شَىْءٍ عَدَدًۢا"
+    },
+    "question": "Quelle est sa traduction ?",
+    "choix": [
+      {
+        "ref": "72:28",
+        "ar": "لِّيَعْلَمَ أَن قَدْ أَبْلَغُوا۟ رِسَـٰلَـٰتِ رَبِّهِمْ وَأَحَاطَ بِمَا لَدَيْهِمْ وَأَحْصَىٰ كُلَّ شَىْءٍ عَدَدًۢا",
+        "fr": "afin qu’Il sache s’ils ont bien transmis les messages de leur Seigneur. Il cerne (de Son savoir) ce qui est avec eux, et dénombre exactement toute chose.\"",
+        "correct": true
+      },
+      {
+        "ref": "40:80",
+        "ar": "وَلَكُمْ فِيهَا مَنَـٰفِعُ وَلِتَبْلُغُوا۟ عَلَيْهَا حَاجَةً فِى صُدُورِكُمْ وَعَلَيْهَا وَعَلَى ٱلْفُلْكِ تُحْمَلُونَ",
+        "fr": "et vous y avez des profits et afin que vous atteigniez sur eux une chose nécessaire qui vous tenait à cœur . C’est sur eux et sur les vaisseaux que vous êtes transportés.",
+        "correct": false
+      },
+      {
+        "ref": "18:40",
+        "ar": "فَعَسَىٰ رَبِّىٓ أَن يُؤْتِيَنِ خَيْرًا مِّن جَنَّتِكَ وَيُرْسِلَ عَلَيْهَا حُسْبَانًا مِّنَ ٱلسَّمَآءِ فَتُصْبِحَ صَعِيدًا زَلَقًا",
+        "fr": "il se peut que mon Seigneur, bientôt, me donne quelque chose de meilleur que ton jardin, qu’Il envoie sur [ce dernier], du ciel, quelque calamité, et que son sol devienne glissant,",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  },
+  {
+    "id": "s72-v28-B",
+    "sourate": 72,
+    "verset": 28,
+    "format": "B",
+    "enonce": {
+      "fr": "afin qu’Il sache s’ils ont bien transmis les messages de leur Seigneur. Il cerne (de Son savoir) ce qui est avec eux, et dénombre exactement toute chose.\""
+    },
+    "question": "Quel est ce verset en arabe ?",
+    "choix": [
+      {
+        "ref": "72:28",
+        "ar": "لِّيَعْلَمَ أَن قَدْ أَبْلَغُوا۟ رِسَـٰلَـٰتِ رَبِّهِمْ وَأَحَاطَ بِمَا لَدَيْهِمْ وَأَحْصَىٰ كُلَّ شَىْءٍ عَدَدًۢا",
+        "fr": "afin qu’Il sache s’ils ont bien transmis les messages de leur Seigneur. Il cerne (de Son savoir) ce qui est avec eux, et dénombre exactement toute chose.\"",
+        "correct": true
+      },
+      {
+        "ref": "7:93",
+        "ar": "فَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَـٰقَوْمِ لَقَدْ أَبْلَغْتُكُمْ رِسَـٰلَـٰتِ رَبِّى وَنَصَحْتُ لَكُمْ ۖ فَكَيْفَ ءَاسَىٰ عَلَىٰ قَوْمٍ كَـٰفِرِينَ",
+        "fr": "Il se détourna d’eux et dit : \"Ô mon peuple ! Je vous ai bien communiqué les messages de mon Seigneur et donné des conseils. Comment donc m’attristerais-je sur des gens mécréants ?\"",
+        "correct": false
+      },
+      {
+        "ref": "18:7",
+        "ar": "إِنَّا جَعَلْنَا مَا عَلَى ٱلْأَرْضِ زِينَةً لَّهَا لِنَبْلُوَهُمْ أَيُّهُمْ أَحْسَنُ عَمَلًا",
+        "fr": "Nous avons placé ce qu’il y a sur la Terre pour l’embellir, afin d’éprouver (les hommes et afin de savoir) qui d’entre eux sont les meilleurs dans leurs œuvres.",
+        "correct": false
+      }
+    ],
+    "partie": null,
+    "verifie": false
+  }
+]
