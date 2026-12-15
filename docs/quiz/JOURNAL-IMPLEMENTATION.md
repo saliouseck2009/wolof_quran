@@ -16,9 +16,9 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | P0-1 | Branche `feat/quiz`, contenu suivi, dossiers, `CLAUDE.md` | Fait (15/12) | 76745c5 | Build : `OK version 20261215-291898ac`, identique au manifeste en ligne. Dossiers `quiz/` créés avec leur premier fichier (P0-2), pas de `.gitkeep` |
 | P0-2 | Source de contenu (HTTP / fichiers), installation des packs | Fait (15/12) | 2ce15f1, 97ac039 | `QuizContentSource` (HTTP, fichiers), `QuizContentInstaller`, `QuizContentStore` (`<support>/quiz_content/<version>/<id>.json`, `current.json` en dernier), page prototype `/quiz-prototype`. 17 tests de contenu + 4 tests de la page |
 | P0-3 | Poppins 500 et 600, couleurs du quiz | Fait (15/12) | 5b96837 | Poppins Medium, SemiBold et ExtraBold (google/fonts, OFL dans `fonts/Poppins-OFL.txt`). `QuizColors` (`lib/core/quiz/quiz_colors.dart`), 34 couleurs relevées dans les 13 écrans du prototype |
-| P0-4 | Horloge injectable, tests de dates | Fait (15/12) | (ce commit) | `QuizClock` (`lib/core/quiz/quiz_clock.dart`) sur `package:clock` : `now()`, `nowUtc()`, `today()` en `LocalDate`, jours de debug. 9 tests, verts avec `TZ=` Kiritimati (+14), Pago Pago (−11), New York (heure d'été), Dakar, Lord Howe (décalage de 30 min) |
+| P0-4 | Horloge injectable, tests de dates | Fait (15/12) | d49723b | `QuizClock` (`lib/core/quiz/quiz_clock.dart`) sur `package:clock` : `now()`, `nowUtc()`, `today()` en `LocalDate`, jours de debug. 9 tests, verts avec `TZ=` Kiritimati (+14), Pago Pago (−11), New York (heure d'été), Dakar, Lord Howe (décalage de 30 min) |
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
-| P0-6 | Vérifier `quran.dart` du cache pub | À faire | | |
+| P0-6 | Vérifier `quran.dart` du cache pub | Fait (15/12) | (ce commit) | **Aucune différence.** Archive officielle `quran-1.3.3.tar.gz` (SHA-256 `17e250bf…cced77`, identique à `archive_sha256` de pub.dev et à `pubspec.lock`) : `diff -r` avec `~/.pub-cache/hosted/pub.dev/quran-1.3.3/` ne trouve rien. La date du 30/04 sur `lib/quran.dart` n'est qu'une date de fichier ; le contenu est celui publié. Cache non modifié |
 | T1 | Packs en mémoire | À faire | | |
 | T2 | Texte d'un verset | À faire | | |
 | T3 | Base v5 | À faire | | À valider avant de coder |
