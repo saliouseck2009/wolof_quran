@@ -15,7 +15,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | --- | --- | --- | --- | --- |
 | P0-1 | Branche `feat/quiz`, contenu suivi, dossiers, `CLAUDE.md` | Fait (15/12) | 76745c5 | Build : `OK version 20261215-291898ac`, identique au manifeste en ligne. Dossiers `quiz/` créés avec leur premier fichier (P0-2), pas de `.gitkeep` |
 | P0-2 | Source de contenu (HTTP / fichiers), installation des packs | Fait (15/12) | 2ce15f1, 97ac039 | `QuizContentSource` (HTTP, fichiers), `QuizContentInstaller`, `QuizContentStore` (`<support>/quiz_content/<version>/<id>.json`, `current.json` en dernier), page prototype `/quiz-prototype`. 17 tests de contenu + 4 tests de la page |
-| P0-3 | Poppins 500 et 600, couleurs du quiz | À faire | | |
+| P0-3 | Poppins 500 et 600, couleurs du quiz | Fait (15/12) | (ce commit) | Poppins Medium, SemiBold et ExtraBold (google/fonts, OFL dans `fonts/Poppins-OFL.txt`). `QuizColors` (`lib/core/quiz/quiz_colors.dart`), 34 couleurs relevées dans les 13 écrans du prototype |
 | P0-4 | Horloge injectable, tests de dates | À faire | | |
 | P0-5 | Comparaison des textes du Coran | Fait (15/12) | | Arabe du package, français des packs |
 | P0-6 | Vérifier `quran.dart` du cache pub | À faire | | |
@@ -41,6 +41,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (15/12, P0-2) Les libellés de la page prototype sont des textes de debug en anglais écrits en dur (ce n'est pas un écran de maquette, et elle doit pouvoir afficher une erreur quand le pack `textes` n'est pas encore installé). Les écrans du quiz liront le pack.
 - (15/12, P0-2) Une version déjà installée n'est pas retéléchargée : seul `manifest.json` est relu. Après une installation réussie, les dossiers des autres versions sont supprimés (une partie en cours lit son instantané, pas les packs).
 - (15/12, P0-2) Un `schema` de manifeste différent de 1 est refusé (l'installé reste). `app_version_min` est lu mais pas encore appliqué (V1).
+- (15/12, P0-3) Ajout de Poppins **ExtraBold (800)** en plus de 500 et 600 : les maquettes l'utilisent (24 fois dans les 13 écrans du prototype, 212 fois en tout : « Bravo ! », « Presque ! », chiffres du bilan). Le brief ne citait que 400 à 700.
+- (15/12, P0-3) Les nouveaux poids sont en version 4.004 (google/fonts actuel) ; Regular et Bold déjà embarqués sont en 3.010. Même dessin ; à surveiller si un écart de chasse se voit.
+- (15/12, P0-3) `QuizColors` n'est pas enregistré dans les thèmes de l'app : `QuizColors.of(context)` renvoie la palette claire si l'extension manque. Aucun changement dans `theme.dart`, et le quiz garde ses couleurs claires en thème sombre (prototype en clair seulement).
+- (15/12, P0-3) Bordure des réponses : `#DDE3E1` (35 usages dans les écrans du prototype). `#E3E7E6` cité par le brief n'apparaît que dans FunColl et FunCollVide ; `#E6E2D6` seulement dans FunRevVide (ombre des cartes crème, gardée sous le nom `warmShadow`).
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
