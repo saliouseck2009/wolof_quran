@@ -17,6 +17,8 @@ import '../blocs/mushaf/mushaf_state.dart';
 import '../cubits/bookmark_cubit.dart';
 import '../../core/navigation/create_reading_goal_arguments.dart';
 import '../../core/navigation/route_observers.dart';
+import '../../core/reading/practice_page_timer.dart';
+import '../../domain/usecases/practice_activity_usecases.dart';
 import '../../domain/entities/reading_session.dart';
 import '../../domain/entities/reading_validation.dart';
 import '../cubits/quran_settings_cubit.dart';
@@ -101,6 +103,11 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   ReadingSession? _session;
   Timer? _pageViewedDebounce;
 
+  /// Days of practice: a page read here counts, with or without a goal.
+  final PracticePageTimer _practice = PracticePageTimer(
+    onPageRead: (_) => locator<RecordReadingPageUseCase>()(),
+  );
+
   /// The tracker only runs while both the app and this route are visible.
   bool _appVisible = true;
   bool _routeVisible = true;
@@ -157,6 +164,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     modalRouteObserver.unsubscribe(this);
     _lifecycleListener.dispose();
     _pageViewedDebounce?.cancel();
+    _practice.dispose();
     _tracker.dispose();
     _closeSession();
     WakelockPlus.disable();
@@ -177,6 +185,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   void _setRouteVisible(bool visible) {
     _routeVisible = visible;
     _tracker.onVisibilityChanged(_appVisible && _routeVisible);
+    _practice.setVisible(_appVisible && _routeVisible);
   }
 
   void _setAppVisible(bool visible) {
@@ -185,6 +194,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     }
     _appVisible = visible;
     _tracker.onVisibilityChanged(_appVisible && _routeVisible);
+    _practice.setVisible(_appVisible && _routeVisible);
     // Sessions map to foreground stretches, so a killed app leaves nothing
     // half written.
     if (visible) {
@@ -207,6 +217,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   }
 
   void _handlePageViewed(int page) {
+    _practice.onPageShown(page);
     _tracker.onPageChanged(
       page,
       facingPages: [

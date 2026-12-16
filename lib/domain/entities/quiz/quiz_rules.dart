@@ -35,6 +35,9 @@ class QuizRules extends Equatable {
   final Map<String, QuizGameRule> games;
   final Set<int> activeWaves;
 
+  /// Missed days filled per calendar week (`jours_de_pratique`).
+  final int gracePerWeek;
+
   const QuizRules({
     required this.reviewStepsDays,
     required this.errorReturnStep,
@@ -42,6 +45,7 @@ class QuizRules extends Equatable {
     required this.stars,
     required this.games,
     required this.activeWaves,
+    this.gracePerWeek = 1,
   });
 
   static const QuizRules defaults = QuizRules(
@@ -60,6 +64,7 @@ class QuizRules extends Equatable {
       'revision': QuizGameRule(active: true, wave: 1),
     },
     activeWaves: {1},
+    gracePerWeek: 1,
   );
 
   /// True when [gameId] is active and its wave is open.
@@ -86,5 +91,6 @@ class QuizRules extends Equatable {
     stars,
     games,
     activeWaves,
+    gracePerWeek,
   ];
 }

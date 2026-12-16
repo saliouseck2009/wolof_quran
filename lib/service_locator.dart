@@ -65,7 +65,11 @@ import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
 import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
+import 'data/datasources/daily_activity_local_data_source.dart';
+import 'data/repositories/practice_activity_repository_impl.dart';
 import 'domain/entities/quiz/quiz_features.dart';
+import 'domain/repositories/practice_activity_repository.dart';
+import 'domain/usecases/practice_activity_usecases.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
 import 'domain/repositories/quiz/quiz_progress_repository.dart';
 import 'domain/repositories/quiz/quiz_rules_repository.dart';
@@ -248,6 +252,26 @@ void _registerQuiz() {
   locator.registerLazySingleton<QuizProgressRepository>(
     () => QuizProgressRepositoryImpl(
       QuizProgressLocalDataSource(() => locator<DatabaseHelper>().database),
+      locator<QuizClock>(),
+    ),
+  );
+  // Days of practice: Mushaf pages read (with or without a goal) and quiz
+  // answers, shared by the reader and the quiz.
+  locator.registerLazySingleton<PracticeActivityRepository>(
+    () => PracticeActivityRepositoryImpl(
+      DailyActivityLocalDataSource(() => locator<DatabaseHelper>().database),
+    ),
+  );
+  locator.registerLazySingleton<RecordReadingPageUseCase>(
+    () => RecordReadingPageUseCase(
+      locator<PracticeActivityRepository>(),
+      locator<QuizClock>(),
+    ),
+  );
+  locator.registerLazySingleton<LoadPracticeSummaryUseCase>(
+    () => LoadPracticeSummaryUseCase(
+      locator<PracticeActivityRepository>(),
+      locator<QuizRulesRepository>(),
       locator<QuizClock>(),
     ),
   );

@@ -34,6 +34,10 @@ class QuizRulesModel {
     final stars = json['etoiles'];
     final games = json['jeux'];
     final waves = json['vagues_actives'];
+    final practice = json['jours_de_pratique'];
+    final grace = practice is Map ? practice['grace_par_semaine'] : null;
+    final validGrace = grace is int && grace >= 0 && grace <= 7;
+    if (!validGrace) _warn('jours_de_pratique.grace_par_semaine', grace);
 
     return QuizRules(
       reviewStepsDays: reviewSteps,
@@ -63,6 +67,7 @@ class QuizRulesModel {
       activeWaves: waves is List
           ? waves.whereType<int>().toSet()
           : defaults.activeWaves,
+      gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
     );
   }
 
