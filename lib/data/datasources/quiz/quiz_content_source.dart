@@ -11,10 +11,32 @@ import 'quiz_content_exception.dart';
 abstract class QuizContentSource {
   /// The raw bytes of [relativePath]. Throws [QuizContentException].
   Future<List<int>> read(String relativePath);
+
+  /// Reads [relativePath] unless it is unchanged since the read that
+  /// returned [etag]. Sources without validators always read the bytes.
+  Future<QuizContentResponse> readIfChanged(
+    String relativePath, {
+    String? etag,
+  }) async => QuizContentResponse(await read(relativePath));
+}
+
+/// The bytes of a conditional read, or none when the file did not change.
+class QuizContentResponse {
+  /// Null when the server answered that the file did not change.
+  final List<int>? bytes;
+
+  /// Validator to send with the next read of the same file.
+  final String? etag;
+
+  const QuizContentResponse(this.bytes, {this.etag});
+
+  const QuizContentResponse.notModified({this.etag}) : bytes = null;
+
+  bool get notModified => bytes == null;
 }
 
 /// Reads the hosted content over HTTPS.
-class HttpQuizContentSource implements QuizContentSource {
+class HttpQuizContentSource extends QuizContentSource {
   final Dio _dio;
   final String _baseUrl;
 
@@ -23,7 +45,14 @@ class HttpQuizContentSource implements QuizContentSource {
       _baseUrl = baseUrl.endsWith('/') ? baseUrl : '$baseUrl/';
 
   @override
-  Future<List<int>> read(String relativePath) async {
+  Future<List<int>> read(String relativePath) async =>
+      (await readIfChanged(relativePath)).bytes!;
+
+  @override
+  Future<QuizContentResponse> readIfChanged(
+    String relativePath, {
+    String? etag,
+  }) async {
     final url = '$_baseUrl$relativePath';
     try {
       final response = await _dio.get<List<int>>(
@@ -32,13 +61,21 @@ class HttpQuizContentSource implements QuizContentSource {
           responseType: ResponseType.bytes,
           sendTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 30),
+          headers: {if (etag != null) 'If-None-Match': etag},
+          validateStatus: (status) =>
+              status != null &&
+              (status >= 200 && status < 300 || status == 304),
         ),
       );
+      final newEtag = response.headers.value('etag');
+      if (response.statusCode == 304) {
+        return QuizContentResponse.notModified(etag: newEtag ?? etag);
+      }
       final data = response.data;
-      if (data == null) {
+      if (data == null || data.isEmpty) {
         throw QuizContentException('Empty response for $relativePath');
       }
-      return data;
+      return QuizContentResponse(data, etag: newEtag);
     } on DioException catch (e) {
       throw QuizContentException(
         'Could not download $relativePath',
@@ -49,7 +86,7 @@ class HttpQuizContentSource implements QuizContentSource {
 }
 
 /// Reads a local copy of the content folder.
-class FileQuizContentSource implements QuizContentSource {
+class FileQuizContentSource extends QuizContentSource {
   final Directory _root;
 
   FileQuizContentSource(this._root);

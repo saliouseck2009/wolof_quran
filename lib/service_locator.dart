@@ -54,6 +54,7 @@ import 'data/datasources/remote_config_service.dart';
 
 // Quiz
 import 'core/quiz/quiz_clock.dart';
+import 'core/services/app_info_service.dart';
 import 'core/quiz/quiz_config.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
@@ -226,8 +227,10 @@ void _registerQuiz() {
         store: locator<QuizContentStore>(),
         packIds: QuizFeatures.requiredPackIds(),
         now: locator<QuizClock>().nowUtc,
+        appVersion: AppInfoService.getAppVersionLabel,
       ),
       store: locator<QuizContentStore>(),
+      today: locator<QuizClock>().today,
     ),
   );
   locator.registerLazySingleton<QuizRulesRepository>(

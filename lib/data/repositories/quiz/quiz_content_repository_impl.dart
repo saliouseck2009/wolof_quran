@@ -1,35 +1,84 @@
 import 'dart:developer';
 
+import '../../../core/reading/local_date.dart';
 import '../../../domain/entities/quiz/installed_quiz_content.dart';
 import '../../../domain/repositories/quiz/quiz_content_repository.dart';
+import '../../datasources/quiz/quiz_content_exception.dart';
 import '../../datasources/quiz/quiz_content_installer.dart';
 import '../../datasources/quiz/quiz_content_store.dart';
 
 class QuizContentRepositoryImpl implements QuizContentRepository {
   final QuizContentInstaller _installer;
   final QuizContentStore _store;
+  final LocalDate Function() _today;
+  Future<QuizContentUpdate>? _running;
 
+  /// [today] gives the local day of the daily check.
   QuizContentRepositoryImpl({
     required QuizContentInstaller installer,
     required QuizContentStore store,
+    LocalDate Function()? today,
   }) : _installer = installer,
-       _store = store;
+       _store = store,
+       _today = today ?? LocalDate.today;
 
   @override
-  Future<QuizContentUpdate> update() async {
+  Future<QuizContentUpdate> update({bool force = false}) {
+    // Two callers at once (app launch and quiz opening) share one check.
+    return _running ??= _update(force).whenComplete(() => _running = null);
+  }
+
+  Future<QuizContentUpdate> _update(bool force) async {
+    final state = await _store.readUpdateState();
+    final current = await _store.readCurrent();
+    final today = _today();
+    if (!force && current != null && state.checkedOn == today) {
+      return QuizContentUpdate(
+        content: current,
+        installedNewVersion: false,
+        appUpdateRequired: state.appUpdateRequired,
+        skipped: true,
+      );
+    }
     try {
-      final (content, isNew) = await _installer.install();
-      return QuizContentUpdate(content: content, installedNewVersion: isNew);
+      final result = await _installer.installIfChanged(etag: state.etag);
+      await _store.writeUpdateState(
+        QuizUpdateState(etag: result.etag, checkedOn: today),
+      );
+      return QuizContentUpdate(
+        content: result.content,
+        installedNewVersion: result.installedNewVersion,
+      );
+    } on QuizAppUpdateRequired catch (e) {
+      log('QuizContentRepository: $e, keeping installed content');
+      // The manifest was read: no need to ask again today. Its validator
+      // is not kept, so the next check reads it whole.
+      await _store.writeUpdateState(
+        QuizUpdateState(checkedOn: today, appUpdateRequired: e.minVersion),
+      );
+      return QuizContentUpdate(
+        content: current,
+        installedNewVersion: false,
+        error: '$e',
+        appUpdateRequired: e.minVersion,
+      );
     } catch (e) {
       log(
         'QuizContentRepository: update failed, keeping installed content — $e',
       );
+      // Not marked as checked: the next opening tries again.
       return QuizContentUpdate(
         content: await _store.readCurrent(),
         installedNewVersion: false,
         error: '$e',
       );
     }
+  }
+
+  @override
+  Future<QuizContentUpdate?> refreshIfInstalled() async {
+    if (await _store.readCurrent() == null) return null;
+    return update();
   }
 
   @override

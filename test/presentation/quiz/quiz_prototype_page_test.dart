@@ -21,7 +21,7 @@ class _FakeRepository implements QuizContentRepository {
   _FakeRepository({this.installedSummary, this.error});
 
   @override
-  Future<QuizContentUpdate> update() async {
+  Future<QuizContentUpdate> update({bool force = false}) async {
     updates++;
     return QuizContentUpdate(
       content: null,
@@ -29,6 +29,9 @@ class _FakeRepository implements QuizContentRepository {
       error: error,
     );
   }
+
+  @override
+  Future<QuizContentUpdate?> refreshIfInstalled() async => null;
 
   @override
   Future<InstalledQuizContent?> installed() async => null;

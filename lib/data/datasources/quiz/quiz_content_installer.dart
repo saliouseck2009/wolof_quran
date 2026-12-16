@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
+import '../../../core/quiz/app_version.dart';
 import '../../../domain/entities/quiz/installed_quiz_content.dart';
 import '../../../domain/entities/quiz/quiz_manifest.dart';
 import '../../models/quiz/quiz_manifest_model.dart';
@@ -19,27 +20,61 @@ class QuizContentInstaller {
   final QuizContentStore _store;
   final List<String> _packIds;
   final DateTime Function() _now;
+  final Future<String> Function()? _appVersion;
 
+  /// [appVersion] gives the installed app version, checked against the
+  /// manifest's `app_version_min`; without it the check is skipped.
   QuizContentInstaller({
     required QuizContentSource source,
     required QuizContentStore store,
     required List<String> packIds,
     DateTime Function()? now,
+    Future<String> Function()? appVersion,
   }) : _source = source,
        _store = store,
        _packIds = List.unmodifiable(packIds),
-       _now = now ?? DateTime.now;
+       _now = now ?? DateTime.now,
+       _appVersion = appVersion;
 
   /// Installs the hosted version unless it is already installed, and
   /// returns the installed content with whether it is new. Throws
   /// [QuizContentException]; the previous version then stays.
   Future<(InstalledQuizContent, bool)> install() async {
-    final manifest = await _readManifest();
+    final result = await installIfChanged();
+    return (result.content, result.installedNewVersion);
+  }
+
+  /// Like [install], but sends [etag] with the manifest read when the
+  /// installed version has every required pack: an unchanged manifest is
+  /// then not downloaded again. Packs whose SHA-256 did not change are
+  /// copied from the installed version instead of downloaded.
+  ///
+  /// Throws [QuizAppUpdateRequired] when the content needs a newer app,
+  /// and [QuizContentException] on any other failure; the installed
+  /// version stays in both cases.
+  Future<QuizInstallResult> installIfChanged({String? etag}) async {
     final current = await _store.readCurrent();
-    if (current != null &&
-        current.contentVersion == manifest.contentVersion &&
-        _packIds.every(current.packIds.contains)) {
-      return (current, false);
+    final complete =
+        current != null && _packIds.every(current.packIds.contains);
+    final response = await _source.readIfChanged(
+      'manifest.json',
+      etag: complete ? etag : null,
+    );
+    if (response.notModified && complete) {
+      return QuizInstallResult(
+        content: current,
+        installedNewVersion: false,
+        etag: response.etag,
+      );
+    }
+    final manifest = _parseManifest(response.bytes!);
+    await _checkAppVersion(manifest);
+    if (complete && current.contentVersion == manifest.contentVersion) {
+      return QuizInstallResult(
+        content: current,
+        installedNewVersion: false,
+        etag: response.etag,
+      );
     }
 
     final version = manifest.contentVersion;
@@ -52,18 +87,27 @@ class QuizContentInstaller {
             'Pack "$id" missing from manifest $version',
           );
         }
-        final json = await _downloadPack(pack);
-        await _store.writeAtomically(await _store.packFile(version, id), json);
+        final target = await _store.packFile(version, id);
+        if (!await _reuseInstalledPack(current, id, pack, target)) {
+          await _store.writeAtomically(target, await _downloadPack(pack));
+        }
       }
       final content = InstalledQuizContent(
         contentVersion: version,
         withdrawals: manifest.withdrawals,
         packIds: _packIds,
         installedAt: _now().toUtc(),
+        packHashes: {
+          for (final id in _packIds) id: manifest.pack(id)!.sha256Json,
+        },
       );
       await _store.writeCurrent(content);
       await _cleanUp(version);
-      return (content, true);
+      return QuizInstallResult(
+        content: content,
+        installedNewVersion: true,
+        etag: response.etag,
+      );
     } catch (_) {
       // The current version may share this folder when only new packs were
       // missing: keep it then.
@@ -74,8 +118,45 @@ class QuizContentInstaller {
     }
   }
 
-  Future<QuizManifest> _readManifest() async {
-    final bytes = _decompressIfGzip(await _source.read('manifest.json'));
+  /// Copies the pack [id] of the installed version to [target] when its
+  /// SHA-256 is the one the manifest expects. Returns false when the pack
+  /// must be downloaded.
+  Future<bool> _reuseInstalledPack(
+    InstalledQuizContent? current,
+    String id,
+    QuizPackInfo pack,
+    File target,
+  ) async {
+    if (current == null || current.packHashes[id] != pack.sha256Json) {
+      return false;
+    }
+    final source = await _store.packFile(current.contentVersion, id);
+    if (source.path == target.path) return true;
+    try {
+      final bytes = await source.readAsBytes();
+      // Checked again: the installed file could have been damaged.
+      if (sha256.convert(bytes).toString() != pack.sha256Json) return false;
+      await _store.writeAtomically(target, bytes);
+      return true;
+    } on FileSystemException {
+      return false;
+    }
+  }
+
+  Future<void> _checkAppVersion(QuizManifest manifest) async {
+    final appVersion = await _appVersion?.call();
+    // Unknown version (`--` when the platform cannot tell): never block.
+    if (appVersion == null || !RegExp(r'^\d').hasMatch(appVersion)) return;
+    if (compareAppVersions(manifest.appVersionMin, appVersion) > 0) {
+      throw QuizAppUpdateRequired(
+        minVersion: manifest.appVersionMin,
+        appVersion: appVersion,
+      );
+    }
+  }
+
+  QuizManifest _parseManifest(List<int> raw) {
+    final bytes = _decompressIfGzip(raw);
     final QuizManifest manifest;
     try {
       manifest = QuizManifestModel.fromJson(
@@ -128,4 +209,19 @@ class QuizContentInstaller {
       log('QuizContentInstaller: clean-up failed — $e');
     }
   }
+}
+
+/// What [QuizContentInstaller.installIfChanged] did.
+class QuizInstallResult {
+  final InstalledQuizContent content;
+  final bool installedNewVersion;
+
+  /// Validator of the manifest read, for the next check.
+  final String? etag;
+
+  const QuizInstallResult({
+    required this.content,
+    required this.installedNewVersion,
+    this.etag,
+  });
 }

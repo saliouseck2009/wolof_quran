@@ -11,6 +11,7 @@ import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/domain/repositories/reciter_repository.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
+import 'package:wolof_quran/domain/repositories/quiz/quiz_content_repository.dart';
 import 'package:wolof_quran/domain/repositories/reading_goal_repository.dart';
 import 'package:wolof_quran/domain/repositories/seasonal_theme_repository.dart';
 import 'package:wolof_quran/domain/usecases/download_surah_audio_usecase.dart';
@@ -53,6 +54,8 @@ void main() async {
   runApp(const MyApp());
   // Media-button launches can have no visible activity or first frame.
   unawaited(initializeBackgroundAudio());
+  // Daily check of the quiz content, only for people who opened the quiz.
+  unawaited(locator<QuizContentRepository>().refreshIfInstalled());
 }
 
 class MyApp extends StatelessWidget {

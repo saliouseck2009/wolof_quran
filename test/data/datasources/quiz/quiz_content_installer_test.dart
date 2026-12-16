@@ -21,7 +21,7 @@ Map<String, dynamic> _distManifest() =>
         as Map<String, dynamic>;
 
 /// Reads `docs/quiz/dist/`, with paths that can be replaced or made to fail.
-class _Source implements QuizContentSource {
+class _Source extends QuizContentSource {
   final _files = FileQuizContentSource(_dist);
   final Map<String, List<int>> overrides = {};
   bool offline = false;
@@ -36,6 +36,25 @@ class _Source implements QuizContentSource {
     final override = overrides[relativePath];
     if (override != null) return Future.value(override);
     return _files.read(relativePath);
+  }
+
+  /// Validator served with the manifest; a read that sends it back gets a
+  /// "not modified" answer.
+  String? manifestEtag;
+
+  @override
+  Future<QuizContentResponse> readIfChanged(
+    String relativePath, {
+    String? etag,
+  }) async {
+    if (relativePath == 'manifest.json' &&
+        manifestEtag != null &&
+        etag == manifestEtag) {
+      reads.add('$relativePath (304)');
+      if (offline) throw const QuizContentException('offline');
+      return QuizContentResponse.notModified(etag: etag);
+    }
+    return QuizContentResponse(await read(relativePath), etag: manifestEtag);
   }
 
   void setManifest(Map<String, dynamic> manifest) =>
@@ -216,6 +235,148 @@ void main() {
     expect(Directory(p.join(root.path, 'quiz', version)).existsSync(), isFalse);
   });
 
+  group('update of installed content (V1)', () {
+    test('an unchanged manifest (304) reads nothing else', () async {
+      source.manifestEtag = '"v1"';
+      final first = await installer.installIfChanged();
+      expect(first.etag, '"v1"');
+      source.reads.clear();
+
+      final second = await installer.installIfChanged(etag: '"v1"');
+
+      expect(second.installedNewVersion, isFalse);
+      expect(second.content, first.content);
+      expect(source.reads, ['manifest.json (304)']);
+    });
+
+    test('the validator is not sent when a required pack is missing', () async {
+      source.manifestEtag = '"v1"';
+      await installer.installIfChanged();
+      (await store.packFile(version, 'textes')).deleteSync();
+      source.reads.clear();
+
+      final result = await installer.installIfChanged(etag: '"v1"');
+
+      expect(source.reads.first, 'manifest.json');
+      expect(result.content.packIds, contains('textes'));
+      expect(await store.readCurrent(), isNotNull);
+    });
+
+    test(
+      'a new version reuses the packs whose SHA-256 did not change',
+      () async {
+        await installer.install();
+        final manifest = _distManifest()..['version_contenu'] = 'next-version';
+        source.setManifest(manifest);
+        source.reads.clear();
+
+        final (content, isNew) = await installer.install();
+
+        expect(isNew, isTrue);
+        expect(source.reads, ['manifest.json']);
+        expect(content.packHashes.keys, ['regles', 'textes', 'recits']);
+        for (final id in content.packIds) {
+          expect(
+            await (await store.packFile('next-version', id)).exists(),
+            isTrue,
+          );
+        }
+        expect(
+          Directory(p.join(root.path, 'quiz', version)).existsSync(),
+          isFalse,
+        );
+      },
+    );
+
+    test('only the changed pack is downloaded', () async {
+      await installer.install();
+      final manifest = _distManifest()..['version_contenu'] = 'next-version';
+      final textes =
+          (manifest['packs'] as List).firstWhere(
+                (pack) => pack['id'] == 'textes',
+              )
+              as Map;
+      final json =
+          jsonDecode(
+                utf8.decode(
+                  gzip.decode(
+                    File(
+                      p.join(_dist.path, textes['fichier'] as String),
+                    ).readAsBytesSync(),
+                  ),
+                ),
+              )
+              as Map<String, dynamic>;
+      (json['question'] as Map)['bravo'] = 'Bravo !!';
+      final bytes = utf8.encode(jsonEncode(json));
+      textes['fichier'] = 'packs/textes-new.json.gz';
+      textes['sha256_json'] = sha256.convert(bytes).toString();
+      source.overrides['packs/textes-new.json.gz'] = gzip.encode(bytes);
+      source.setManifest(manifest);
+      source.reads.clear();
+
+      await installer.install();
+
+      expect(source.reads, ['manifest.json', 'packs/textes-new.json.gz']);
+      final installed = await store.readPack('next-version', 'textes');
+      expect((installed['question'] as Map)['bravo'], 'Bravo !!');
+    });
+
+    test('a damaged installed pack is downloaded instead of copied', () async {
+      await installer.install();
+      (await store.packFile(version, 'recits')).writeAsStringSync('{}');
+      source.setManifest(_distManifest()..['version_contenu'] = 'next-version');
+
+      final (content, _) = await installer.install();
+
+      final recits = await store.readPack(content.contentVersion, 'recits');
+      expect((recits['questions'] as List), hasLength(280));
+    });
+
+    group('app_version_min', () {
+      QuizContentInstaller withApp(String version) => QuizContentInstaller(
+        source: source,
+        store: store,
+        packIds: QuizFeatures.requiredPackIds(),
+        appVersion: () async => version,
+      );
+
+      test('a newer minimum keeps the installed content', () async {
+        final (previous, _) = await installer.install();
+        source.setManifest(
+          _distManifest()
+            ..['version_contenu'] = 'next-version'
+            ..['app_version_min'] = '1.5.0',
+        );
+        source.reads.clear();
+
+        await expectLater(
+          withApp('1.4.1+18').installIfChanged(),
+          throwsA(
+            isA<QuizAppUpdateRequired>()
+                .having((e) => e.minVersion, 'min', '1.5.0')
+                .having((e) => e.appVersion, 'app', '1.4.1+18'),
+          ),
+        );
+        expect(source.reads, ['manifest.json']);
+        expect(await store.readCurrent(), previous);
+      });
+
+      test('the same or an older minimum installs', () async {
+        source.setManifest(_distManifest()..['app_version_min'] = '1.5.0');
+        expect(
+          (await withApp('1.5.0+19').installIfChanged()).content,
+          isNotNull,
+        );
+      });
+
+      test('an unknown app version never blocks', () async {
+        source.setManifest(_distManifest()..['app_version_min'] = '9.0.0');
+        expect((await withApp('--').installIfChanged()).content, isNotNull);
+      });
+    });
+  });
+
   group('QuizContentStore.readCurrent', () {
     test('ignores a corrupted pointer', () async {
       await installer.install();
@@ -262,6 +423,32 @@ void main() {
         source.read('manifest.json'),
         throwsA(isA<QuizContentException>()),
       );
+    });
+
+    test('sends the validator and reads a 304 as not modified', () async {
+      final source = HttpQuizContentSource(
+        dio: Dio()
+          ..httpClientAdapter = _FakeAdapter((options) {
+            if (options.headers['If-None-Match'] == '"abc"') {
+              return ResponseBody.fromBytes([], 304);
+            }
+            return ResponseBody.fromBytes(
+              [7],
+              200,
+              headers: {
+                'etag': ['"abc"'],
+              },
+            );
+          }),
+        baseUrl: 'https://example.test/',
+      );
+
+      final first = await source.readIfChanged('manifest.json');
+      expect(first.bytes, [7]);
+      expect(first.etag, '"abc"');
+      final second = await source.readIfChanged('manifest.json', etag: '"abc"');
+      expect(second.notModified, isTrue);
+      expect(second.etag, '"abc"');
     });
 
     test('the default URL is the hosted content repository', () {

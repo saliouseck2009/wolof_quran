@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import '../../../core/reading/local_date.dart';
 import '../../../domain/entities/quiz/installed_quiz_content.dart';
 
 /// The installed quiz content on disk:
@@ -16,6 +17,7 @@ import '../../../domain/entities/quiz/installed_quiz_content.dart';
 /// all its packs are in place.
 class QuizContentStore {
   static const String _pointerFile = 'current.json';
+  static const String _updateStateFile = 'update_state.json';
 
   final Future<Directory> Function() _root;
 
@@ -43,6 +45,7 @@ class QuizContentStore {
       if (version is! String || packs is! List || installedAt == null) {
         return null;
       }
+      final hashes = json['pack_sha256'];
       final content = InstalledQuizContent(
         contentVersion: version,
         withdrawals: (json['withdrawals'] as List? ?? const [])
@@ -50,6 +53,12 @@ class QuizContentStore {
             .toSet(),
         packIds: packs.whereType<String>().toList(),
         installedAt: installedAt.toUtc(),
+        packHashes: hashes is Map
+            ? {
+                for (final entry in hashes.entries)
+                  if (entry.value is String) '${entry.key}': entry.value,
+              }
+            : const {},
       );
       for (final id in content.packIds) {
         if (!await packFile(
@@ -93,10 +102,48 @@ class QuizContentStore {
       'withdrawals': content.withdrawals.toList()..sort(),
       'packs': content.packIds,
       'installed_at': content.installedAt.toUtc().toIso8601String(),
+      'pack_sha256': content.packHashes,
     });
     await writeAtomically(
       File(p.join(root.path, _pointerFile)),
       utf8.encode(json),
+    );
+  }
+
+  /// What the last update check left: the manifest validator, the day of
+  /// the check and the app version the content asked for.
+  Future<QuizUpdateState> readUpdateState() async {
+    final file = File(p.join((await _rootDir()).path, _updateStateFile));
+    try {
+      if (!await file.exists()) return const QuizUpdateState();
+      final json = jsonDecode(await file.readAsString());
+      if (json is! Map) return const QuizUpdateState();
+      final checkedOn = json['checked_on'];
+      return QuizUpdateState(
+        etag: json['etag'] as String?,
+        checkedOn: checkedOn is String ? LocalDate.tryParse(checkedOn) : null,
+        appUpdateRequired: json['app_update_required'] as String?,
+      );
+    } on FormatException {
+      return const QuizUpdateState();
+    } on TypeError {
+      return const QuizUpdateState();
+    } on FileSystemException {
+      return const QuizUpdateState();
+    }
+  }
+
+  Future<void> writeUpdateState(QuizUpdateState state) async {
+    final root = await _rootDir();
+    await writeAtomically(
+      File(p.join(root.path, _updateStateFile)),
+      utf8.encode(
+        jsonEncode({
+          'etag': state.etag,
+          'checked_on': state.checkedOn?.toString(),
+          'app_update_required': state.appUpdateRequired,
+        }),
+      ),
     );
   }
 
@@ -122,4 +169,18 @@ class QuizContentStore {
       }
     }
   }
+}
+
+/// State of the daily content check, kept next to the content.
+class QuizUpdateState {
+  /// Validator of the last manifest read, sent as `If-None-Match`.
+  final String? etag;
+
+  /// Local day of the last successful check.
+  final LocalDate? checkedOn;
+
+  /// App version the hosted content needs, when newer than the app.
+  final String? appUpdateRequired;
+
+  const QuizUpdateState({this.etag, this.checkedOn, this.appUpdateRequired});
 }

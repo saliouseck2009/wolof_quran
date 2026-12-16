@@ -94,7 +94,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
 | V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | Fait (16/12) | c917f9e | `QuizFeatures` + `QuizFeature` (`lib/domain/entities/quiz/quiz_features.dart`) : capacités de l'app ∩ `regles` ; packs à installer tirés des capacités. Clés de textes déclarées dans `QuizTextKeys` (`quiz_text_keys.dart`), lues par `QuizTexts.of` ; les 68 appels du prototype migrés. `QuizRules` lit `manche_rapide.questions` et connaît `question_du_jour` et `manche_rapide` par défaut. 6 tests de fonctionnalités, 69 tests de clés (existence et variables) |
-| V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | À faire | | |
+| V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | Fait (16/12) | COMMIT_V1 | `QuizContentSource.readIfChanged` (`If-None-Match`, 304), `QuizContentInstaller.installIfChanged` (pack à empreinte inchangée copié depuis la version installée, contrôlé à nouveau ; `QuizAppUpdateRequired`), `QuizContentRepositoryImpl.update({force})` (une vérification par jour, état dans `update_state.json` : ETag, jour, version d'app demandée ; deux appels simultanés partagent la même vérification), `refreshIfInstalled()` appelé au lancement de l'app (`main.dart`), `compareAppVersions`. 10 tests de l'installateur, 8 du dépôt, 1 de versions |
 | V2 | Retraits pendant une partie et en révision | 1 | À faire | | |
 | V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | À faire | | |
 | V6 | Activité quotidienne, série, jour de grâce (proposition à valider) | 1,5 | À faire | | |
@@ -152,6 +152,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V4) Les packs à installer viennent des seules capacités de l'app (`regles`, `textes`, `recits` en 1.5.0), pas de `regles.jeux` : la liste est connue avant que le pack `regles` soit installé, et un jeu activé à distance trouve son contenu déjà là. `epreuve` et `sourates` ne sont plus téléchargés.
 - (16/12, V4) Le plafond de 20 cartes par révision reste une constante (`StartRevisionUseCase.maxCards`) : `regles.json` n'a pas de clé pour lui et je ne modifie pas les fichiers de contenu. À ajouter à `regles.json` (par exemple `revision.cartes_max`) si Saliou veut le régler à distance.
 - (16/12, V4) Un texte s'appelle maintenant par sa constante (`texts.of(QuizTextKeys.questionBravo)`). En debug, des variables différentes de celles déclarées sont signalées dans le journal de l'app.
+- (16/12, V1) Hors `quiz/` : une ligne dans `lib/main.dart` (vérification du contenu au lancement, en arrière-plan, sans effet tant que le quiz n'a jamais été ouvert) et la version de l'app passée à l'installateur dans `service_locator.dart` (`AppInfoService.getAppVersionLabel`).
+- (16/12, V1) Une vérification ratée (pas de réseau) n'est pas marquée comme faite : la prochaine ouverture réessaie. Une vérification qui trouve `app_version_min` trop haut est marquée faite pour la journée, sans garder l'ETag, pour relire le manifeste en entier le lendemain. Une version d'app inconnue (`--`) ne bloque jamais.
+- (16/12, V1) Ancienne version : la décision P0-2 tient (supprimée après une installation réussie, une partie lit son instantané). Le plan disait de la garder tant qu'une partie l'utilise : inutile avec les instantanés.
+- (16/12, V1) L'ouverture du quiz attend encore la vérification (la page prototype l'attend) ; avec la vérification quotidienne, elle ne lit plus rien les autres fois de la journée. L'écran de V3 et l'accueil (V7) la lanceront en arrière-plan quand le contenu est déjà là.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
