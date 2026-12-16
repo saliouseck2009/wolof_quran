@@ -1,6 +1,6 @@
 # Proposition · bloc B de la phase 2 (V6, V5) et stockage de la question du jour (V8)
 
-Rédigé le 16/12/2026 au point d'arrêt B. Le brief (`BRIEF-PHASE-2.md`, section 0) demande de faire valider avant de coder tout ce qui touche le lecteur Mushaf, les notifications existantes et le schéma de la base. Rien de ce qui suit n'est codé.
+Rédigé le 16/12/2026 au point d'arrêt B. **Validé par Saliou le 16/12 : les recommandations B1 à B7 sont retenues.** Le brief (`BRIEF-PHASE-2.md`, section 0) demande de faire valider avant de coder tout ce qui touche le lecteur Mushaf, les notifications existantes et le schéma de la base. Rien de ce qui suit n'est codé.
 
 Chaque partie finit par les questions à trancher, avec ma recommandation en premier.
 
