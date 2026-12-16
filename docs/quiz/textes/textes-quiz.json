@@ -182,7 +182,12 @@
     "reset_texte": "Ta progression du quiz sera effacée. Tes jours de pratique, ta lecture et tes favoris ne changent pas.",
     "reset_garder": "Garder ma progression",
     "reset_effacer": "Oui, tout effacer",
-    "quitter_manche_gardees": "{n} bonne(s) réponse(s) gardée(s)"
+    "quitter_manche_gardees": "{n} bonne(s) réponse(s) gardée(s)",
+    "reset_medailles": "{n} médailles de récits",
+    "reset_medailles_une": "1 médaille de récit",
+    "reset_etoiles": "{n} étoiles gagnées",
+    "reset_revisions": "Tes questions à revoir",
+    "reset_etoiles_une": "1 étoile gagnée"
   },
   "notifications": {
     "_info": "Le titre fait au plus 40 caractères, le texte au plus 90. {teaser} = l'avant-goût de la question du jour, ex. « Un oiseau, un roi, un message… ».",
@@ -230,7 +235,7 @@
     "coups_de_pouce": "Coups de pouce",
     "coups_de_pouce_texte": "Retirer une réponse, voir le verset",
     "recommencer": "Recommencer à zéro",
-    "recommencer_texte": "Efface médailles, collection, révisions et records",
+    "recommencer_texte": "Efface médailles, étoiles et révisions",
     "effacer": "Effacer",
     "rappel_titre": "À quel moment de la journée ?",
     "rappel_vers": "vers {heure}",
@@ -240,7 +245,12 @@
     "rappel_activer": "Activer le rappel",
     "rappel_plus_tard": "Plus tard",
     "rappel_enregistrer": "Enregistrer",
-    "rappel_refus": "Les notifications sont bloquées. Autorise-les dans les réglages du téléphone pour recevoir le rappel."
+    "rappel_refus": "Les notifications sont bloquées. Autorise-les dans les réglages du téléphone pour recevoir le rappel.",
+    "groupe_rappel": "RAPPEL",
+    "groupe_jeu": "PENDANT LE JEU",
+    "groupe_progression": "MA PROGRESSION",
+    "changer": "Changer",
+    "moment_texte": "{moment} · {heure}"
   },
   "partage": {
     "_info": "L'image 9:16 est générée par l'app : icône de l'app, médaille, nom « Coran Wolof », mention des stores ou QR code. Les liens complets vont dans le message de partage.",
