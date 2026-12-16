@@ -385,3 +385,32 @@ class SaveHelpUseCase {
   Future<void> call(String sessionId, HelpUsage help) =>
       _progress.saveHelp(sessionId, help);
 }
+
+/// « N à revoir », the same everywhere (quiz home, revision, prototype
+/// page, notification): the turns left in the revision in progress, or
+/// the cards due today that can be shown (at most
+/// [StartRevisionUseCase.maxCards], the size of one revision).
+class CountDueReviewsUseCase {
+  final RecitsRepository _recits;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+
+  CountDueReviewsUseCase(this._recits, this._progress, this._clock);
+
+  Future<int> call() async {
+    final inProgress = await _progress.inProgress(
+      QuizSessionKind.revision,
+      StartRevisionUseCase.ref,
+    );
+    if (inProgress != null) {
+      return inProgress.queue.length - inProgress.position;
+    }
+    final due = await playableDueCards(
+      _progress,
+      await _recits.catalog(),
+      _clock.today(),
+      limit: StartRevisionUseCase.maxCards,
+    );
+    return due.length;
+  }
+}

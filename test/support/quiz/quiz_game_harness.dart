@@ -114,6 +114,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
     startRevision: startRevision,
     startQuickRound: startQuickRound,
     startDailyQuestion: startDaily,
+    countDueReviews: CountDueReviewsUseCase(recits, progress, this.clock),
     practiceSummary: LoadPracticeSummaryUseCase(
       PracticeActivityRepositoryImpl(
         DailyActivityLocalDataSource(() async => database.db),

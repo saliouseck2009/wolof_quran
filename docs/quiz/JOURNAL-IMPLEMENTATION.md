@@ -101,7 +101,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V5 | Planificateur de notifications commun | 1 | Fait (16/12) | 4d9a9dd | `AppNotifications` (`lib/core/services/app_notifications.dart`) : seul propriétaire du plugin (`NotificationPlatform`), une initialisation, `cancelFeature`, touchers répartis par préfixe et toucher de lancement gardé pour le premier abonné de sa fonctionnalité. `NotificationFeature` : lecture 0 à 19 999 (canal `reading_reminders`), quiz 20 000 à 20 999, préfixe `quiz:`, canal « Quiz ». `FeatureReminderScheduler` ; `LocalNotificationsReminderScheduler` en devient l'adaptateur pour la lecture (`cancelAll()` n'annule plus que la lecture, B4). `ReadingReminderService` et ses tests inchangés. 7 tests |
 | V9 | Tous les récits et manche rapide | 2 | Fait (16/12) | 52ff788 | `RecitsPage` (FunRecits, `/quiz-recits`) : étoiles gagnées sur 99, carte « En cours », tuiles par rangées de deux (4 couleurs en alternance, une pastille par manche terminée). `LoadRecitsListUseCase` (2 requêtes : résultats de manches et parties en cours). `StartQuickRoundUseCase` (sorte `rapide`, v1, jamais répondues d'abord, tous les récits ou un seul, question exclue), `QuickRoundPage` (`/quiz-rapide`) et bilan court `QuickRoundEndPage`. Pluriels : `recitSummaryText` (« 1 manche » / « 3 manches », Q7). Boutons « Récits du Coran » et « Manche rapide » sur la page prototype. 7 tests sur vraie base, 3 tests de parcours en widgets (dont 320 de large, police ×2) |
 | V8 | Question du jour | 2 | Fait (16/12) | f5c0e02 | Base **version 6** : table `quiz_daily_picks` (`QuizSchema.createVersion6`, `if (oldVersion < 6)`), migrations v4 → v6 et v5 → v6 testées. `PickDailyQuestionUseCase` (règle de l'écart 3, récits seuls, choix figé par `INSERT OR IGNORE`, reprise d'un choix retiré non joué), `StartDailyQuestionUseCase` (sorte `qdj`, `ref` = la date ; partie déjà jouée relue). `DailyQuestionPage` (`/quiz-qdj`) : FunQdj (en-tête or, date, série), FunQdjFin, FunQdjOups, relecture seule. Suites : manche rapide du même récit sans la question du jour. FunRecitNew : « Tu l’as déjà croisé dans ta question du jour ». Élision « de » → « d’ » devant un nom à voyelle (« Récit d’Adam »). Panneau de résultat défilant (¾ de l'écran au plus). 7 tests sur vraie base, 3 parcours en widgets, 2 tests d'élision, 1 de migration |
-| V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | À faire | | |
+| V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | Fait (16/12) | COMMIT_V10 | `RevisionEmptyView` (FunRevVide) : bandeau « Rien à revoir aujourd’hui », prochaine révision (mini-calendrier, jour, nombre), « En attendant, tu peux… » (continuer le récit en cours, manche rapide), « Retour au quiz ». `CountDueReviewsUseCase` : le « N à revoir » unique (tours restants de la révision en cours, sinon cartes dues jouables, 20 au plus), utilisé par la page prototype et bientôt l'accueil et les notifications. 2 tests de parcours mis à jour ou ajoutés |
 | V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
 | V14 | Navigation et liens profonds | 0,5 | À faire | | |
 | V11 | Rappel quotidien | 1,5 | À faire | | |
@@ -178,6 +178,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V8) « Rattrape-toi : 3 questions » lance, comme « Encore 3 questions sur … », une manche rapide du récit de la question (le dossier ne précise pas le récit pour le rattrapage).
 - (16/12, V8) La pastille de l'en-tête montre la série avant la réponse (« 14 jours »), puis la série avec aujourd'hui (« Jour validé · 15 jours »). Série à 0 : pastille masquée.
 - (16/12, V8) Élision : `QuizTexts.get` écrit « d’{prophete} » au lieu de « de {prophete} » quand le nom commence par une voyelle (Adam, Ibrahim, Ayyub, Idris…). Corrige aussi les textes du prototype (« Récit d’Ibrahim · 1/4 », « Médaille d’Adam »).
+- (16/12, V10) FunRevVide n'affiche pas l'exemple de question de la maquette (« dont « Qui recueille le bébé Musa ? » ») : comme dans FunRev, la question manquée donnerait la réponse d'une révision à venir. Maquette à mettre à jour avec la ligne 7.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -259,6 +260,12 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `question.qdj_rattrape` | Rattrape-toi : {n} questions | FunQdjOups |
 | `accueil.jours_un` | 1 jour | FunQdj (et accueil) |
 | `etats_vides.recit_vu_qdj` | Tu l’as déjà croisé dans ta question du jour. | FunRecitNew |
+| `etats_vides.revision_prochaine_titre` | Prochaine révision {jour} | FunRevVide |
+| `etats_vides.revision_prochaine_nombre` / `_une` | {n} questions / 1 question | FunRevVide |
+| `etats_vides.revision_en_attendant` | En attendant, tu peux… | FunRevVide |
+| `etats_vides.revision_continuer` | Continuer {prophete} | FunRevVide |
+| `etats_vides.revision_manche_rapide` | Une manche rapide | FunRevVide |
+| `etats_vides.revision_manche_rapide_ar` | سورة | FunRevVide |
 
 ## Manques de contenu constatés
 

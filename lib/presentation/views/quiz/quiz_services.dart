@@ -25,6 +25,7 @@ class QuizServices {
   final StartQuickRoundUseCase startQuickRound;
   final StartDailyQuestionUseCase startDailyQuestion;
   final LoadPracticeSummaryUseCase practiceSummary;
+  final CountDueReviewsUseCase countDueReviews;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -40,6 +41,7 @@ class QuizServices {
     required this.startQuickRound,
     required this.startDailyQuestion,
     required this.practiceSummary,
+    required this.countDueReviews,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

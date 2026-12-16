@@ -304,6 +304,7 @@ void _registerQuiz() {
         clock,
       ),
       practiceSummary: locator<LoadPracticeSummaryUseCase>(),
+      countDueReviews: CountDueReviewsUseCase(recits, progress, clock),
       recordAnswer: RecordAnswerUseCase(progress, clock),
       saveHelp: SaveHelpUseCase(progress),
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

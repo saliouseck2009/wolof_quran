@@ -14,11 +14,16 @@ void main() {
 
   /// Plays [mancheId] on the harness day, missing the questions whose
   /// index is in [missed].
-  Future<void> play(String mancheId, {Set<int> missed = const {}}) async {
-    var session = await h.startManche(mancheId);
+  Future<void> play(
+    String mancheId, {
+    Set<int> missed = const {},
+    QuizGameHarness? harness,
+  }) async {
+    final game = harness ?? h;
+    var session = await game.startManche(mancheId);
     var index = 0;
     while (session.current != null) {
-      session = (await h.answer(
+      session = (await game.answer(
         session,
         correct: !missed.contains(index++),
       )).session;
@@ -200,14 +205,43 @@ void main() {
     expect(find.text('Prochaine révision demain'), findsNWidgets(2));
   });
 
-  testWidgets('nothing due: the empty state with the next revision', (
+  testWidgets('FunRevVide: the next revision and what to do meanwhile', (
     tester,
   ) async {
     await openRevision(tester, () => play('m-musa-1', missed: {0}));
 
     expect(find.text('Rien à revoir aujourd\'hui'), findsOneWidget);
     expect(find.text('0 à revoir'), findsOneWidget);
-    expect(find.text('Prochaine révision mardi · 1 questions'), findsOneWidget);
+    expect(find.text('Prochaine révision mardi'), findsOneWidget);
+    expect(find.text('1 question'), findsOneWidget);
+    expect(find.text('MAR'), findsOneWidget);
+    expect(find.text('En attendant, tu peux…'), findsOneWidget);
+    expect(find.text('Continuer Musa'), findsOneWidget);
+    expect(find.text('Manche 2 · Musa face à Pharaon'), findsOneWidget);
     expect(find.text('Commencer la révision'), findsNothing);
+    // Never the question missed: it would give the answer away.
+    expect(find.textContaining('recueille'), findsNothing);
+
+    await tapAndSettle(
+      tester,
+      find.text('Une manche rapide'),
+      until: find.textContaining('· 1/3'),
+    );
+  });
+
+  testWidgets('the « à revoir » count is the same everywhere', (tester) async {
+    await tester.runAsync(() async {
+      final local = await QuizGameHarness.create();
+      try {
+        await play('m-musa-1', missed: {0, 1}, harness: local);
+        local.nextDay();
+        expect(await local.services.countDueReviews(), 2);
+        var revision = (await local.startRevision())!;
+        revision = (await local.answer(revision, correct: true)).session;
+        expect(await local.services.countDueReviews(), 1);
+      } finally {
+        await local.dispose();
+      }
+    });
   });
 }

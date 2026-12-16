@@ -185,9 +185,7 @@ class _ProgressCard extends StatefulWidget {
 class _ProgressCardState extends State<_ProgressCard> {
   late Future<int> _due = _countDue();
 
-  Future<int> _countDue() async => (await widget.services.progress.dueCards(
-    widget.services.clock.today(),
-  )).length;
+  Future<int> _countDue() => widget.services.countDueReviews();
 
   void _refresh() {
     setState(() {

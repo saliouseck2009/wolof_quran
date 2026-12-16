@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/reading/local_date.dart';
 import '../../../domain/entities/quiz/progress/progress_rules.dart';
@@ -7,14 +8,18 @@ import '../../../domain/entities/quiz/progress/review_card.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
+import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/review_steps_track.dart';
+import 'quick_round_page.dart';
 import 'quiz_day_format.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
+import 'recit_page.dart';
+import 'revision_empty_view.dart';
 import 'revision_game_page.dart';
 
 class _RevisionStart {
@@ -26,6 +31,9 @@ class _RevisionStart {
   final LocalDate? nextDue;
   final int nextDueCount;
 
+  /// For FunRevVide: the story to continue.
+  final RecitsList recits;
+
   const _RevisionStart({
     required this.due,
     required this.inProgress,
@@ -34,12 +42,13 @@ class _RevisionStart {
     required this.today,
     required this.nextDue,
     required this.nextDueCount,
+    required this.recits,
   });
 }
 
 /// FunRev: the cards due today, without question text nor prophet name
 /// (31 revision questions have the story's character as answer), and the
-/// revision steps. Nothing due: a simple empty state (FunRevVide is V10).
+/// revision steps. Nothing due: FunRevVide ([RevisionEmptyView]).
 class RevisionPage extends StatelessWidget {
   static const String routeName = '/quiz-revision';
 
@@ -70,6 +79,7 @@ class RevisionPage extends StatelessWidget {
       nextDueCount: nextDue == null
           ? 0
           : (await progress.dueCards(nextDue)).length,
+      recits: await LoadRecitsListUseCase(services.recits, progress)(),
     );
   }
 
@@ -78,13 +88,33 @@ class RevisionPage extends StatelessWidget {
     final services = this.services ?? QuizServices.registered;
     return QuizLoading<_RevisionStart>(
       load: () => _load(services),
-      builder: (context, start, reload) => _RevisionView(
-        start: start,
-        onStart: () async {
-          await Navigator.of(context).pushNamed(RevisionGamePage.routeName);
+      builder: (context, start, reload) {
+        Future<void> open(String route, [Object? arguments]) async {
+          await Navigator.of(context).pushNamed(route, arguments: arguments);
           reload();
-        },
-      ),
+        }
+
+        final inProgress = start.inProgress;
+        final remaining = inProgress == null
+            ? start.due.length
+            : inProgress.queue.length - inProgress.position;
+        if (remaining == 0) {
+          return RevisionEmptyView(
+            texts: start.texts,
+            today: start.today,
+            nextDue: start.nextDue,
+            nextDueCount: start.nextDueCount,
+            inProgressRecit: start.recits.inProgress,
+            onContinueRecit: (recitId) =>
+                open(RecitPage.routeName, RecitArguments(recitId)),
+            onQuickRound: () => open(QuickRoundPage.routeName),
+          );
+        }
+        return _RevisionView(
+          start: start,
+          onStart: () => open(RevisionGamePage.routeName),
+        );
+      },
     );
   }
 }

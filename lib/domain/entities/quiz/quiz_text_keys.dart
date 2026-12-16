@@ -17,6 +17,41 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const jeuxMancheRapideSousTitre = QuizTextKey(
+    'jeux',
+    'manche_rapide_sous_titre',
+  );
+  static const etatsVidesRevisionMancheRapideAr = QuizTextKey(
+    'etats_vides',
+    'revision_manche_rapide_ar',
+  );
+  static const etatsVidesRevisionMancheRapide = QuizTextKey(
+    'etats_vides',
+    'revision_manche_rapide',
+  );
+  static const etatsVidesRevisionContinuer = QuizTextKey(
+    'etats_vides',
+    'revision_continuer',
+    {'prophete'},
+  );
+  static const etatsVidesRevisionEnAttendant = QuizTextKey(
+    'etats_vides',
+    'revision_en_attendant',
+  );
+  static const etatsVidesRevisionProchaineNombreUne = QuizTextKey(
+    'etats_vides',
+    'revision_prochaine_nombre_une',
+  );
+  static const etatsVidesRevisionProchaineNombre = QuizTextKey(
+    'etats_vides',
+    'revision_prochaine_nombre',
+    {'n'},
+  );
+  static const etatsVidesRevisionProchaineTitre = QuizTextKey(
+    'etats_vides',
+    'revision_prochaine_titre',
+    {'jour'},
+  );
   static const etatsVidesRecitVuQdj = QuizTextKey(
     'etats_vides',
     'recit_vu_qdj',
@@ -359,6 +394,14 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    jeuxMancheRapideSousTitre,
+    etatsVidesRevisionMancheRapideAr,
+    etatsVidesRevisionMancheRapide,
+    etatsVidesRevisionContinuer,
+    etatsVidesRevisionEnAttendant,
+    etatsVidesRevisionProchaineNombreUne,
+    etatsVidesRevisionProchaineNombre,
+    etatsVidesRevisionProchaineTitre,
     etatsVidesRecitVuQdj,
     questionPasCetteFois,
     hudhudQdjMauvaise,
