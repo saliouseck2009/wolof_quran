@@ -348,3 +348,19 @@ Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine 
 `PROPOSITION-BLOC-B.md` : V6 (page lue = 5 s affichée, avec ou sans objectif ; 3 appels dans le lecteur ; série calculée par une fonction pure), V5 (`AppNotifications` seul propriétaire du plugin, plages d'identifiants et préfixe `quiz:`, la lecture n'annule plus que ses rappels, toucher de lancement gardé pour le premier abonné) et le stockage de la question du jour (table `quiz_daily_picks` en base v6, partie de sorte `qdj`). Rien n'est codé. Questions B1 à B7 dans le document, avec mes recommandations. **Validé par Saliou le 16/12** : les sept recommandations sont retenues.
 
 Constat en lisant le code : aujourd'hui, un toucher sur une notification qui n'est pas celle d'un objectif ouvre la page des objectifs, et le toucher qui lance l'app peut se perdre si personne n'écoute encore. V5 corrige les deux.
+
+### Point d'arrêt C · les jeux de la 1.5.0 (16/12)
+
+**Fait.** V6 et V5 (bloc B, validés par Saliou), puis V9, V8, V10, V7, V14 sur `feat/quiz`, un commit par tâche (plus un commit de contenu par lot de textes), rien de poussé. `fvm flutter analyze` : aucun problème. `fvm flutter test` : 755 tests verts, 1 échec, le test AyahPlayButton déjà connu.
+
+**Vérifié sur simulateur iOS** (copie du dépôt, contenu local de `dist/` : les textes ajoutés depuis `20261215-b5f96e4e` ne sont pas en ligne) : app réinstallée, tuile « Quiz » → FunContenuPrep → « Commencer » → FunHubNew (« Jour 1 », bulle de Hudhud, carte « TA PREMIÈRE QUESTION » avec la question d'Adam) → FunQdj (« RÉCIT D’ADAM », date) → bonne réponse : FunQdjFin (« Jour validé · 1 jour », bulle, « Encore 3 questions sur Adam ») → « Terminer » : FunHubFait sans redémarrer (semaine avec mercredi fait, « 0 à revoir »). FunRecits (0 / 99, tuiles colorées, pastilles). Manche rapide (« RÉCIT DE YOUSSOUF · 1/3 ») et sa feuille de pause.
+
+**Non vérifié.** Le mini-lecteur audio au-dessus des écrans du quiz (risque 7) : le téléchargement d'une sourate reste à 0 % sur ce simulateur, pas de lecture possible. À refaire sur un appareil ou à la recette (V16).
+
+**Écart vu, non corrigé.** Sur FunQdj, le dégradé or de l'en-tête commence sous la barre d'état (la maquette le fait monter jusqu'en haut). La vue de question est dans une `SafeArea` ; à reprendre avec le reste de l'affichage à la recette.
+
+**Reste.** Bloc D (V11 rappel quotidien, V12 réglages et remise à zéro, V13 médaille et partage, V15 vibrations), puis V16. Contenu `20261216-9dc211ca` construit, pas publié.
+
+**Questions à Saliou.**
+- Les décisions du 16/12 ci-dessus (V6 à V14), en particulier : la règle de choix de la question du jour (Adam d'abord), la phrase de Hudhud selon la huppe, l'élision « d’ », la carte « En cours » de FunRecits, FunRevVide sans exemple de question.
+- Publier le contenu maintenant (beaucoup de textes ajoutés) ou au prochain point ?
