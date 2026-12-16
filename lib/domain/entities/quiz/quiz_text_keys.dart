@@ -17,6 +17,49 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const etatsVidesRecitVuQdj = QuizTextKey(
+    'etats_vides',
+    'recit_vu_qdj',
+  );
+  static const questionPasCetteFois = QuizTextKey('question', 'pas_cette_fois');
+  static const hudhudQdjMauvaise = QuizTextKey('hudhud', 'qdj_mauvaise');
+  static const hudhudQdjBonneSulayman = QuizTextKey(
+    'hudhud',
+    'qdj_bonne_sulayman',
+  );
+  static const hudhudQdjBonne = QuizTextKey('hudhud', 'qdj_bonne');
+  static const accueilJoursUn = QuizTextKey('accueil', 'jours_un');
+  static const accueilJours = QuizTextKey('accueil', 'jours', {'n'});
+  static const questionQdjRattrape = QuizTextKey('question', 'qdj_rattrape', {
+    'n',
+  });
+  static const questionQdjEncore = QuizTextKey('question', 'qdj_encore', {
+    'n',
+    'prophete',
+  });
+  static const questionQdjRevient = QuizTextKey('question', 'qdj_revient');
+  static const questionQdjJourValideQuandMemeUn = QuizTextKey(
+    'question',
+    'qdj_jour_valide_quand_meme_un',
+  );
+  static const questionQdjJourValideQuandMeme = QuizTextKey(
+    'question',
+    'qdj_jour_valide_quand_meme',
+    {'n'},
+  );
+  static const questionQdjJourValideUn = QuizTextKey(
+    'question',
+    'qdj_jour_valide_un',
+  );
+  static const questionQdjJourValide = QuizTextKey(
+    'question',
+    'qdj_jour_valide',
+    {'n'},
+  );
+  static const questionQdjCarte = QuizTextKey('question', 'qdj_carte', {
+    'prophete',
+  });
+  static const questionQdjTitre = QuizTextKey('question', 'qdj_titre');
   static const bilansRapideTexteParfait = QuizTextKey(
     'bilans',
     'rapide_texte_parfait',
@@ -316,6 +359,22 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    etatsVidesRecitVuQdj,
+    questionPasCetteFois,
+    hudhudQdjMauvaise,
+    hudhudQdjBonneSulayman,
+    hudhudQdjBonne,
+    accueilJoursUn,
+    accueilJours,
+    questionQdjRattrape,
+    questionQdjEncore,
+    questionQdjRevient,
+    questionQdjJourValideQuandMemeUn,
+    questionQdjJourValideQuandMeme,
+    questionQdjJourValideUn,
+    questionQdjJourValide,
+    questionQdjCarte,
+    questionQdjTitre,
     bilansRapideTexteParfait,
     bilansRapideTexte,
     bilansRapideScoreUne,

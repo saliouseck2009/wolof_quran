@@ -19,7 +19,7 @@ class DatabaseHelper {
   static const String readingSessionsTable = 'reading_sessions';
 
   /// Current schema version: 5 adds the quiz tables.
-  static const int schemaVersion = 5;
+  static const int schemaVersion = 6;
 
   DatabaseHelper._internal();
 
@@ -89,6 +89,9 @@ class DatabaseHelper {
     }
     if (oldVersion < 5) {
       await QuizSchema.create(db);
+    }
+    if (oldVersion < 6) {
+      await QuizSchema.createVersion6(db);
     }
   }
 

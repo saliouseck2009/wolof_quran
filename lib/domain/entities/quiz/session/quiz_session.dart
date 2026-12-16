@@ -12,7 +12,10 @@ enum QuizSessionKind {
   revision('revision'),
 
   /// 3 questions drawn at random, without stars nor unlocking.
-  quickRound('rapide');
+  quickRound('rapide'),
+
+  /// The question of the day: one question, ref = its local day.
+  dailyQuestion('qdj');
 
   final String storageName;
 
@@ -66,6 +69,9 @@ class QuizGameParams extends Equatable {
 
   /// Same as a round: mistakes go to the revision of tomorrow.
   static const QuizGameParams quickRound = manche;
+
+  /// Same as a round: helps allowed, a mistake goes to the revision.
+  static const QuizGameParams dailyQuestion = manche;
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,

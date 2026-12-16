@@ -30,11 +30,26 @@ class QuizQuestionChrome {
   /// revision, whose length can grow with retries).
   final bool segmented;
 
+  /// Replaces the bar with the close button and the progress (the
+  /// question of the day has a header of its own).
+  final Widget Function(BuildContext context, QuizGameState state)? header;
+
+  /// Replaces the result panel (the question of the day has its own
+  /// actions after the answer).
+  final Widget Function(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+  )?
+  resultPanel;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
     this.tone = QuizCardTone.story,
     this.segmented = true,
+    this.header,
+    this.resultPanel,
   });
 }
 
@@ -71,12 +86,13 @@ class QuizQuestionView extends StatelessWidget {
             bottom: !showingResult,
             child: Column(
               children: [
-                _TopBar(
-                  state: state,
-                  chrome: chrome,
-                  texts: texts,
-                  onClose: onClose,
-                ),
+                chrome.header?.call(context, state) ??
+                    _TopBar(
+                      state: state,
+                      chrome: chrome,
+                      texts: texts,
+                      onClose: onClose,
+                    ),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
@@ -129,7 +145,8 @@ class QuizQuestionView extends StatelessWidget {
                   ),
                 ),
                 if (showingResult)
-                  _resultPanel(context, state, item)
+                  chrome.resultPanel?.call(context, state, item) ??
+                      _resultPanel(context, state, item)
                 else if (state.session.params.helpsAllowed)
                   _HelpBar(
                     state: state,

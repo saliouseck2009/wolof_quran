@@ -49,6 +49,32 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
       _local.deleteCards(keys);
 
   @override
+  Future<QuizSession?> latestSession(QuizSessionKind kind, String ref) =>
+      _local.latestSession(kind, ref);
+
+  @override
+  Future<DailyPick?> dailyPick(LocalDate date) => _local.dailyPick(date);
+
+  @override
+  Future<DailyPick> saveDailyPick(DailyPick pick) =>
+      _local.saveDailyPick(pick, _clock.nowUtc().millisecondsSinceEpoch);
+
+  @override
+  Future<void> deleteDailyPick(LocalDate date) => _local.deleteDailyPick(date);
+
+  @override
+  Future<List<DailyPick>> dailyPicksFrom(LocalDate from) =>
+      _local.dailyPicksFrom(from);
+
+  @override
+  Future<Set<String>> dailyQuestionIdsAnswered() =>
+      _local.dailyQuestionIdsAnswered();
+
+  @override
+  Future<Map<String, int>> lastAnswerByKnowledge() =>
+      _local.lastAnswerByKnowledge();
+
+  @override
   Future<Set<String>> answeredKnowledgeKeys() => _local.answeredKnowledgeKeys();
 
   @override

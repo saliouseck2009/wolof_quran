@@ -324,6 +324,88 @@ class QuizProgressLocalDataSource {
     }
   }
 
+  Future<QuizSession?> latestSession(QuizSessionKind kind, String ref) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.sessions,
+      where: 'kind = ? AND ref = ?',
+      whereArgs: [kind.storageName, ref],
+      orderBy: 'created_at DESC',
+      limit: 1,
+    );
+    return rows.isEmpty ? null : _load(db, rows.single);
+  }
+
+  Future<DailyPick?> dailyPick(LocalDate date) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.dailyPicks,
+      where: 'local_date = ?',
+      whereArgs: [date.toIso()],
+    );
+    return rows.isEmpty ? null : _pickFromRow(rows.single);
+  }
+
+  Future<DailyPick> saveDailyPick(DailyPick pick, int nowMs) async {
+    final db = await _database();
+    // Two callers at once keep the same pick.
+    await db.rawInsert(
+      'INSERT OR IGNORE INTO ${QuizSchema.dailyPicks} '
+      '(local_date, question_id, knowledge_key, created_at) VALUES (?, ?, ?, ?)',
+      [pick.date.toIso(), pick.questionId, pick.knowledgeKey.value, nowMs],
+    );
+    return (await dailyPick(pick.date))!;
+  }
+
+  Future<void> deleteDailyPick(LocalDate date) async {
+    final db = await _database();
+    await db.delete(
+      QuizSchema.dailyPicks,
+      where: 'local_date = ?',
+      whereArgs: [date.toIso()],
+    );
+  }
+
+  Future<List<DailyPick>> dailyPicksFrom(LocalDate from) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.dailyPicks,
+      where: 'local_date >= ?',
+      whereArgs: [from.toIso()],
+      orderBy: 'local_date ASC',
+    );
+    return rows.map(_pickFromRow).toList();
+  }
+
+  Future<Set<String>> dailyQuestionIdsAnswered() async {
+    final db = await _database();
+    final rows = await db.rawQuery(
+      'SELECT DISTINCT a.question_id AS id FROM ${QuizSchema.answers} a '
+      'JOIN ${QuizSchema.sessions} s ON s.id = a.session_id '
+      'WHERE s.kind = ?',
+      [QuizSessionKind.dailyQuestion.storageName],
+    );
+    return {for (final row in rows) row['id']! as String};
+  }
+
+  Future<Map<String, int>> lastAnswerByKnowledge() async {
+    final db = await _database();
+    final rows = await db.rawQuery(
+      'SELECT knowledge_key, MAX(answered_at) AS last '
+      'FROM ${QuizSchema.answers} GROUP BY knowledge_key',
+    );
+    return {
+      for (final row in rows)
+        row['knowledge_key']! as String: row['last']! as int,
+    };
+  }
+
+  static DailyPick _pickFromRow(Map<String, Object?> row) => DailyPick(
+    date: LocalDate.parse(row['local_date']! as String),
+    questionId: row['question_id']! as String,
+    knowledgeKey: KnowledgeKey.parse(row['knowledge_key']! as String),
+  );
+
   Future<Set<String>> answeredKnowledgeKeys() async {
     final db = await _database();
     final rows = await db.rawQuery(
@@ -401,6 +483,7 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.answers);
       await txn.delete(QuizSchema.reviewCards);
       await txn.delete(QuizSchema.mancheResults);
+      await txn.delete(QuizSchema.dailyPicks);
       await txn.update(QuizSchema.dailyActivity, {'quiz_answers': 0});
     });
   }

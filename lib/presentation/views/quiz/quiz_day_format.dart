@@ -10,3 +10,9 @@ String quizDayName(LocalDate day, LocalDate today, {String locale = 'fr'}) {
   final pattern = distance < 7 ? 'EEEE' : 'd MMMM';
   return DateFormat(pattern, locale).format(day.toDateTime());
 }
+
+/// The date at the top of the question of the day: « Jeudi 26 novembre ».
+String quizFullDay(LocalDate day, {String locale = 'fr'}) {
+  final text = DateFormat('EEEE d MMMM', locale).format(day.toDateTime());
+  return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
+}

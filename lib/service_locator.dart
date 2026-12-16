@@ -77,6 +77,7 @@ import 'domain/repositories/quiz/quiz_rules_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
+import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
 import 'presentation/views/quiz/quiz_services.dart';
@@ -296,6 +297,13 @@ void _registerQuiz() {
       startManche: StartMancheUseCase(recits, rules, progress, clock),
       startRevision: StartRevisionUseCase(recits, rules, progress, clock),
       startQuickRound: StartQuickRoundUseCase(recits, rules, progress, clock),
+      startDailyQuestion: StartDailyQuestionUseCase(
+        recits,
+        rules,
+        progress,
+        clock,
+      ),
+      practiceSummary: locator<LoadPracticeSummaryUseCase>(),
       recordAnswer: RecordAnswerUseCase(progress, clock),
       saveHelp: SaveHelpUseCase(progress),
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

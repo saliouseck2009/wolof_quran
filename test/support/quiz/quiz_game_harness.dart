@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:clock/clock.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
+import 'package:wolof_quran/data/datasources/daily_activity_local_data_source.dart';
+import 'package:wolof_quran/data/repositories/practice_activity_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/practice_activity_usecases.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_progress_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_rules_repository_impl.dart';
@@ -9,6 +12,7 @@ import 'package:wolof_quran/data/repositories/quiz/quiz_texts_repository_impl.da
 import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
+import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
@@ -51,6 +55,17 @@ class QuizGameHarness {
     progress,
     clock,
     random: Random(13),
+  );
+  late final PickDailyQuestionUseCase pickDaily = PickDailyQuestionUseCase(
+    recits,
+    progress,
+  );
+  late final StartDailyQuestionUseCase startDaily = StartDailyQuestionUseCase(
+    recits,
+    rules,
+    progress,
+    clock,
+    random: Random(17),
   );
   late final RecordAnswerUseCase record = RecordAnswerUseCase(progress, clock);
   late final SaveHelpUseCase saveHelp = SaveHelpUseCase(progress);
@@ -98,6 +113,14 @@ extension QuizGameHarnessServices on QuizGameHarness {
     startManche: startManche,
     startRevision: startRevision,
     startQuickRound: startQuickRound,
+    startDailyQuestion: startDaily,
+    practiceSummary: LoadPracticeSummaryUseCase(
+      PracticeActivityRepositoryImpl(
+        DailyActivityLocalDataSource(() async => database.db),
+      ),
+      rules,
+      this.clock,
+    ),
     recordAnswer: record,
     saveHelp: saveHelp,
     recitOverview: LoadRecitOverviewUseCase(recits, progress),

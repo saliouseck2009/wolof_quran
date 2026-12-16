@@ -27,13 +27,22 @@ class RecitPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(RecitOverview, QuizTexts)>(
-      load: () async => (
-        await services.recitOverview(recitId),
-        await services.textsRepository.texts(),
+    return QuizLoading<(RecitOverview, QuizTexts, bool)>(
+      load: () async {
+        final overview = await services.recitOverview(recitId);
+        final catalog = await services.recits.catalog();
+        final dailyIds = await services.progress.dailyQuestionIdsAnswered();
+        final seenInDaily = dailyIds.any(
+          (id) => catalog.question(id)?.character == overview.recit.character,
+        );
+        return (overview, await services.textsRepository.texts(), seenInDaily);
+      },
+      builder: (context, value, reload) => _RecitView(
+        overview: value.$1,
+        texts: value.$2,
+        seenInDaily: value.$3,
+        reload: reload,
       ),
-      builder: (context, value, reload) =>
-          _RecitView(overview: value.$1, texts: value.$2, reload: reload),
     );
   }
 }
@@ -41,11 +50,15 @@ class RecitPage extends StatelessWidget {
 class _RecitView extends StatelessWidget {
   final RecitOverview overview;
   final QuizTexts texts;
+
+  /// A question of this story was the question of a day already.
+  final bool seenInDaily;
   final VoidCallback reload;
 
   const _RecitView({
     required this.overview,
     required this.texts,
+    required this.seenInDaily,
     required this.reload,
   });
 
@@ -66,7 +79,7 @@ class _RecitView extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _Header(overview: overview, texts: texts),
+          _Header(overview: overview, texts: texts, seenInDaily: seenInDaily),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
             child: Column(
@@ -141,8 +154,13 @@ class _RecitView extends StatelessWidget {
 class _Header extends StatelessWidget {
   final RecitOverview overview;
   final QuizTexts texts;
+  final bool seenInDaily;
 
-  const _Header({required this.overview, required this.texts});
+  const _Header({
+    required this.overview,
+    required this.texts,
+    required this.seenInDaily,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +245,7 @@ class _Header extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    if (overview.notStarted)
+                    if (overview.notStarted) ...[
                       Text(
                         texts.of(QuizTextKeys.etatsVidesRecitPasCommence, {
                           'n': recit.maxStars,
@@ -237,8 +255,18 @@ class _Header extends StatelessWidget {
                           weight: FontWeight.w600,
                           color: c.goldSoft,
                         ),
-                      )
-                    else ...[
+                      ),
+                      if (seenInDaily) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          texts.of(QuizTextKeys.etatsVidesRecitVuQdj),
+                          style: QuizTextStyles.poppins(
+                            size: 13,
+                            color: c.onGreenSoft,
+                          ),
+                        ),
+                      ],
+                    ] else ...[
                       ClipRRect(
                         borderRadius: BorderRadius.circular(5),
                         child: LinearProgressIndicator(

@@ -14,6 +14,7 @@ const _quizTables = {
   'quiz_review_cards',
   'quiz_manche_results',
   'daily_activity',
+  'quiz_daily_picks',
 };
 
 Future<Set<String>> _names(Database db, String type) async => {
@@ -43,12 +44,12 @@ Map<String, Object?> _session(String id, {String status = 'in_progress'}) => {
 void main() {
   setUpAll(sqfliteFfiInit);
 
-  test('a new install creates the quiz tables at version 5', () async {
+  test('a new install creates the quiz tables at version 6', () async {
     final database = await TestDatabase.open();
     addTearDown(database.dispose);
 
-    expect(await database.db.getVersion(), 5);
-    expect(DatabaseHelper.schemaVersion, 5);
+    expect(await database.db.getVersion(), 6);
+    expect(DatabaseHelper.schemaVersion, 6);
     final tables = await _names(database.db, 'table');
     expect(tables, containsAll(_quizTables));
     expect(tables, containsAll(['reading_goals', 'bookmarks']));
@@ -111,13 +112,39 @@ void main() {
     final v5 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v5.close);
 
-    expect(await v5.getVersion(), 5);
+    expect(await v5.getVersion(), 6);
     expect(await _names(v5, 'table'), containsAll(_quizTables));
     final goals = await v5.query('reading_goals');
     expect(goals, hasLength(1));
     expect(goals.single, containsPair('name', 'Khatm'));
     expect(goals.single, containsPair('total_pages', 604));
     expect(await v5.query('reading_goal_pages'), hasLength(1));
+  });
+
+  test('migrating a v5 database keeps a game in progress', () async {
+    final dir = await Directory.systemTemp.createTemp('quiz_migration_v5');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'v5.db');
+    final v5 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 5,
+        onCreate: (db, _) async {
+          await QuizSchema.create(db);
+          // As version 5 left it: no daily picks yet.
+          await db.execute('DROP TABLE quiz_daily_picks');
+        },
+      ),
+    );
+    await v5.insert('quiz_sessions', _session('s1'));
+    await v5.close();
+
+    final v6 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    addTearDown(v6.close);
+
+    expect(await v6.getVersion(), 6);
+    expect(await _names(v6, 'table'), contains('quiz_daily_picks'));
+    expect(await v6.query('quiz_sessions'), hasLength(1));
   });
 
   group('constraints', () {

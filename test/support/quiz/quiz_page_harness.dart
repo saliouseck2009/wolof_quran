@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
@@ -34,6 +35,7 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
       services: services,
     ),
     RecitsPage.routeName => RecitsPage(services: services),
+    DailyQuestionPage.routeName => DailyQuestionPage(services: services),
     QuickRoundPage.routeName => QuickRoundPage(
       arguments: args is QuickRoundArguments
           ? args

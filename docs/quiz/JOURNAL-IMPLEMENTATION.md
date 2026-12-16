@@ -100,7 +100,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V6 | Activité quotidienne, série, jour de grâce | 1,5 | Fait (16/12) | c945b8b | `PracticePageTimer` (`lib/core/reading/`) : page affichée 5 s, lecteur visible, avec ou sans objectif ; branché par 3 appels dans `mushaf_page.dart` (page affichée, visibilité, `dispose`). `RecordReadingPageUseCase` → `daily_activity.reading_pages` au jour de `QuizClock`. `PracticeSummary.compute` (pur) : série, record, jours, ligne de la semaine (fait, grâce, manqué, aujourd'hui, à venir) ; la grâce garde la série sans l'allonger (B1). `LoadPracticeSummaryUseCase`, `QuizRules.gracePerWeek`. 11 tests de la série, 5 du minuteur, 4 sur vraie base ; tests du lecteur inchangés et verts |
 | V5 | Planificateur de notifications commun | 1 | Fait (16/12) | 4d9a9dd | `AppNotifications` (`lib/core/services/app_notifications.dart`) : seul propriétaire du plugin (`NotificationPlatform`), une initialisation, `cancelFeature`, touchers répartis par préfixe et toucher de lancement gardé pour le premier abonné de sa fonctionnalité. `NotificationFeature` : lecture 0 à 19 999 (canal `reading_reminders`), quiz 20 000 à 20 999, préfixe `quiz:`, canal « Quiz ». `FeatureReminderScheduler` ; `LocalNotificationsReminderScheduler` en devient l'adaptateur pour la lecture (`cancelAll()` n'annule plus que la lecture, B4). `ReadingReminderService` et ses tests inchangés. 7 tests |
 | V9 | Tous les récits et manche rapide | 2 | Fait (16/12) | 52ff788 | `RecitsPage` (FunRecits, `/quiz-recits`) : étoiles gagnées sur 99, carte « En cours », tuiles par rangées de deux (4 couleurs en alternance, une pastille par manche terminée). `LoadRecitsListUseCase` (2 requêtes : résultats de manches et parties en cours). `StartQuickRoundUseCase` (sorte `rapide`, v1, jamais répondues d'abord, tous les récits ou un seul, question exclue), `QuickRoundPage` (`/quiz-rapide`) et bilan court `QuickRoundEndPage`. Pluriels : `recitSummaryText` (« 1 manche » / « 3 manches », Q7). Boutons « Récits du Coran » et « Manche rapide » sur la page prototype. 7 tests sur vraie base, 3 tests de parcours en widgets (dont 320 de large, police ×2) |
-| V8 | Question du jour | 2 | À faire | | Stockage proposé dans `PROPOSITION-BLOC-B.md`, partie 3 (table `quiz_daily_picks`, base v6) |
+| V8 | Question du jour | 2 | Fait (16/12) | COMMIT_V8 | Base **version 6** : table `quiz_daily_picks` (`QuizSchema.createVersion6`, `if (oldVersion < 6)`), migrations v4 → v6 et v5 → v6 testées. `PickDailyQuestionUseCase` (règle de l'écart 3, récits seuls, choix figé par `INSERT OR IGNORE`, reprise d'un choix retiré non joué), `StartDailyQuestionUseCase` (sorte `qdj`, `ref` = la date ; partie déjà jouée relue). `DailyQuestionPage` (`/quiz-qdj`) : FunQdj (en-tête or, date, série), FunQdjFin, FunQdjOups, relecture seule. Suites : manche rapide du même récit sans la question du jour. FunRecitNew : « Tu l’as déjà croisé dans ta question du jour ». Élision « de » → « d’ » devant un nom à voyelle (« Récit d’Adam »). Panneau de résultat défilant (¾ de l'écran au plus). 7 tests sur vraie base, 3 parcours en widgets, 2 tests d'élision, 1 de migration |
 | V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | À faire | | |
 | V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
 | V14 | Navigation et liens profonds | 0,5 | À faire | | |
@@ -172,6 +172,12 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V9) La manche rapide puise dans tous les récits (le dossier dit « récits et sourates déjà débloqués » : tous les récits sont ouverts, les sourates attendent Q1). Le nombre de questions vient de `regles.jeux.manche_rapide.questions`.
 - (16/12, V9) Fond gris `#F4F4F4` de FunRecits et 4 paires de couleurs de tuiles, gardés en constantes statiques de `QuizColors` (pas dans l'extension de thème).
 - (16/12, V9) `jeux.recit_resume` passe de « {m} manche(s) · {n} questions » à « {m} manches · {n} questions », avec `jeux.recit_resume_une` pour une manche.
+- (16/12, V8) Hors `quiz/` : `database_helper.dart` passe en version 6 (`if (oldVersion < 6) QuizSchema.createVersion6`). Un test existant du schéma est modifié (version attendue 5 → 6) : c'est le changement validé en B6.
+- (16/12, V8) Choix de la question : premier récit pas fini (ordre des prophètes), première question v1 de ce récit dont le fait n'a jamais reçu de réponse ni été choisi un autre jour (60 jours en arrière et les jours à venir) ; sinon n'importe quel récit ; tout répondu : le fait répondu il y a le plus longtemps. Conséquence : un nouvel utilisateur commence par Adam, question 1.
+- (16/12, V8) Phrase de Hudhud dans FunQdjFin et FunQdjOups : `hudhud.qdj_bonne_sulayman` quand la question ou sa réponse parle de la huppe, sinon `hudhud.qdj_bonne` (juste) ou `hudhud.qdj_mauvaise` (erreur). La maquette montre toujours une bulle ; le contenu n'a pas de phrase par question.
+- (16/12, V8) « Rattrape-toi : 3 questions » lance, comme « Encore 3 questions sur … », une manche rapide du récit de la question (le dossier ne précise pas le récit pour le rattrapage).
+- (16/12, V8) La pastille de l'en-tête montre la série avant la réponse (« 14 jours »), puis la série avec aujourd'hui (« Jour validé · 15 jours »). Série à 0 : pastille masquée.
+- (16/12, V8) Élision : `QuizTexts.get` écrit « d’{prophete} » au lieu de « de {prophete} » quand le nom commence par une voyelle (Adam, Ibrahim, Ayyub, Idris…). Corrige aussi les textes du prototype (« Récit d’Ibrahim · 1/4 », « Médaille d’Adam »).
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -244,6 +250,15 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `bilans.rapide_score_une` | {n} sur 1 trouvée | Bilan de manche rapide |
 | `bilans.rapide_texte` | Les questions manquées reviendront demain dans ta révision. | Bilan de manche rapide |
 | `bilans.rapide_texte_parfait` | Tout trouvé ! Rien à revoir demain. | Bilan de manche rapide |
+| `question.qdj_titre` | QUESTION DU JOUR | FunQdj |
+| `question.qdj_carte` | Récit de {prophete} | FunQdj |
+| `question.qdj_jour_valide` / `_un` | Jour validé · {n} jours / Jour validé · 1 jour | FunQdjFin |
+| `question.qdj_jour_valide_quand_meme` / `_un` | Jour validé quand même · {n} jours. / … · 1 jour. | FunQdjOups |
+| `question.qdj_revient` | La question revient demain dans ta révision. | FunQdjOups |
+| `question.qdj_encore` | Encore {n} questions sur {prophete} | FunQdjFin |
+| `question.qdj_rattrape` | Rattrape-toi : {n} questions | FunQdjOups |
+| `accueil.jours_un` | 1 jour | FunQdj (et accueil) |
+| `etats_vides.recit_vu_qdj` | Tu l’as déjà croisé dans ta question du jour. | FunRecitNew |
 
 ## Manques de contenu constatés
 

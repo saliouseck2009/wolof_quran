@@ -8,6 +8,7 @@ import '../../../domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_prototype_cubit.dart';
 import 'quiz_services.dart';
+import 'daily_question_page.dart';
 import 'quick_round_page.dart';
 import 'recit_page.dart';
 import 'recits_page.dart';
@@ -221,6 +222,12 @@ class _ProgressCardState extends State<_ProgressCard> {
               onPressed: () =>
                   _open(RecitPage.routeName, const RecitArguments('musa')),
               child: const Text('Récit de Musa'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const ValueKey('open-daily'),
+              onPressed: () => _open(DailyQuestionPage.routeName, null),
+              child: const Text('Question du jour'),
             ),
             const SizedBox(height: 8),
             OutlinedButton(

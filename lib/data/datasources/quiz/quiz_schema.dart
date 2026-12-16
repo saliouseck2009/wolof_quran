@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
-/// Tables of the quiz progress, added in database version 5.
+/// Tables of the quiz progress, added in database version 5 ([create]);
+/// the daily question picks came with version 6 ([createVersion6]).
 ///
 /// Instants are INTEGER milliseconds UTC, like the rest of
 /// `DatabaseHelper`; local days are TEXT `YYYY-MM-DD`. The sqlite of
@@ -15,6 +16,9 @@ class QuizSchema {
 
   /// Shared with the reading of the Mushaf later on.
   static const String dailyActivity = 'daily_activity';
+
+  /// The question of each day, chosen once (version 6).
+  static const String dailyPicks = 'quiz_daily_picks';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -104,6 +108,20 @@ class QuizSchema {
         quiz_answers INTEGER NOT NULL DEFAULT 0,
         reading_pages INTEGER NOT NULL DEFAULT 0,
         grace_used INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+    await createVersion6(db);
+  }
+
+  /// Added in version 6: the question chosen for each local day, kept so
+  /// the home, the notification and the screen show the same one.
+  static Future<void> createVersion6(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $dailyPicks (
+        local_date TEXT PRIMARY KEY,
+        question_id TEXT NOT NULL,
+        knowledge_key TEXT NOT NULL,
+        created_at INTEGER NOT NULL
       )
     ''');
   }

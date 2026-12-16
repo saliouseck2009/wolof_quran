@@ -25,11 +25,12 @@ class QuizTexts {
     String key, [
     Map<String, Object> variables = const {},
   ]) {
-    final template = _sections[section]?[key];
-    if (template == null) {
+    final raw = _sections[section]?[key];
+    if (raw == null) {
       _reportInDebug('missing text $section.$key');
       return '$section.$key';
     }
+    final template = elideBeforeVowel(raw, variables);
     return formatQuizText(
       template,
       variables,
@@ -58,6 +59,22 @@ class QuizTexts {
   static void _reportInDebug(String message) {
     if (kDebugMode) log('QuizTexts: $message');
   }
+}
+
+/// French elision before a name that starts with a vowel: « de {prophete} »
+/// becomes « d’{prophete} » when the name is Adam, Ibrahim, Ayyub… (« Récit
+/// d’Adam », never « Récit de Adam »). Only « de » followed directly by a
+/// variable is touched.
+String elideBeforeVowel(String template, Map<String, Object> variables) {
+  return template.replaceAllMapped(RegExp(r'\b([dD])e \{(\w+)\}'), (match) {
+    final value = '${variables[match.group(2)!] ?? ''}';
+    final startsWithVowel = RegExp(
+      r'^[AEIOUÂÀÉÈÊÎÔÛaeiouâàéèêîôû]',
+    ).hasMatch(value);
+    return startsWithVowel
+        ? '${match.group(1)}’{${match.group(2)}}'
+        : match.group(0)!;
+  });
 }
 
 /// Replaces each `{name}` of [template] by `variables[name]`. A variable

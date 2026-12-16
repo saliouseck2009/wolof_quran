@@ -6,6 +6,8 @@ import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
 import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
+import '../../../domain/usecases/practice_activity_usecases.dart';
+import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../service_locator.dart';
@@ -21,6 +23,8 @@ class QuizServices {
   final StartMancheUseCase startManche;
   final StartRevisionUseCase startRevision;
   final StartQuickRoundUseCase startQuickRound;
+  final StartDailyQuestionUseCase startDailyQuestion;
+  final LoadPracticeSummaryUseCase practiceSummary;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -34,6 +38,8 @@ class QuizServices {
     required this.startManche,
     required this.startRevision,
     required this.startQuickRound,
+    required this.startDailyQuestion,
+    required this.practiceSummary,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

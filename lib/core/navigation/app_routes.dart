@@ -18,6 +18,7 @@ import 'package:wolof_quran/presentation/views/reading_goals_page.dart';
 import 'package:wolof_quran/presentation/views/create_reading_goal_page.dart';
 import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_prototype_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
@@ -118,6 +119,11 @@ class AppRoutes {
         );
       case QuizEntryPage.routeName:
         return _materialRoute(view: const QuizEntryPage(), settings: settings);
+      case DailyQuestionPage.routeName:
+        return _materialRoute(
+          view: const DailyQuestionPage(),
+          settings: settings,
+        );
       case RecitsPage.routeName:
         return _materialRoute(view: const RecitsPage(), settings: settings);
       case QuickRoundPage.routeName:

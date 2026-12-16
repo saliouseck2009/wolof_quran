@@ -172,6 +172,28 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
   Future<void> deleteCards(Iterable<KnowledgeKey> keys) async {}
 
   @override
+  Future<QuizSession?> latestSession(QuizSessionKind kind, String ref) async =>
+      current.kind == kind && current.ref == ref ? current : null;
+
+  @override
+  Future<DailyPick?> dailyPick(LocalDate date) async => null;
+
+  @override
+  Future<DailyPick> saveDailyPick(DailyPick pick) async => pick;
+
+  @override
+  Future<void> deleteDailyPick(LocalDate date) async {}
+
+  @override
+  Future<List<DailyPick>> dailyPicksFrom(LocalDate from) async => const [];
+
+  @override
+  Future<Set<String>> dailyQuestionIdsAnswered() async => const {};
+
+  @override
+  Future<Map<String, int>> lastAnswerByKnowledge() async => const {};
+
+  @override
   Future<Set<String>> answeredKnowledgeKeys() async => const {};
 
   @override

@@ -10,6 +10,9 @@ enum QuizCardTone {
 
   /// A revision: neutral brown gradient (« مراجعة »), never the prophet.
   revision,
+
+  /// The question of the day: gold gradient, Arabic name in white.
+  daily,
 }
 
 /// The question card: a gradient header with a label and a big Arabic
@@ -44,6 +47,12 @@ class QuizStoryCard extends StatelessWidget {
         c.revisionHeaderEnd,
         c.surface,
         c.hintBorder,
+      ),
+      QuizCardTone.daily => (
+        c.goldStroke,
+        c.onGold,
+        c.surface,
+        const Color(0xFFE3D6B4),
       ),
     };
 
@@ -84,9 +93,11 @@ class QuizStoryCard extends StatelessWidget {
                     style: QuizTextStyles.poppins(
                       size: 11,
                       weight: FontWeight.w700,
-                      color: tone == QuizCardTone.story
-                          ? c.greenDark
-                          : c.onGold,
+                      color: switch (tone) {
+                        QuizCardTone.story => c.greenDark,
+                        QuizCardTone.revision => c.onGold,
+                        QuizCardTone.daily => c.goldStroke,
+                      },
                     ),
                   ),
                 ),

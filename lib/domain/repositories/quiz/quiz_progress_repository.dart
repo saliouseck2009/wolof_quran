@@ -92,6 +92,22 @@ class MancheResult extends Equatable {
   ];
 }
 
+/// The question chosen for a local day.
+class DailyPick extends Equatable {
+  final LocalDate date;
+  final String questionId;
+  final KnowledgeKey knowledgeKey;
+
+  const DailyPick({
+    required this.date,
+    required this.questionId,
+    required this.knowledgeKey,
+  });
+
+  @override
+  List<Object?> get props => [date, questionId, knowledgeKey];
+}
+
 /// The player's quiz progress. [recordAnswer] is the only place that
 /// writes the progress of an answer.
 abstract class QuizProgressRepository {
@@ -120,6 +136,27 @@ abstract class QuizProgressRepository {
 
   /// Deletes review cards that have no question left to show.
   Future<void> deleteCards(Iterable<KnowledgeKey> keys);
+
+  /// The game of [kind] and [ref] started last, whatever its status.
+  Future<QuizSession?> latestSession(QuizSessionKind kind, String ref);
+
+  /// The question chosen for [date], or null.
+  Future<DailyPick?> dailyPick(LocalDate date);
+
+  /// Saves [pick] unless [DailyPick.date] already has one; returns the
+  /// pick kept for that date.
+  Future<DailyPick> saveDailyPick(DailyPick pick);
+
+  Future<void> deleteDailyPick(LocalDate date);
+
+  /// Picks from [from] on.
+  Future<List<DailyPick>> dailyPicksFrom(LocalDate from);
+
+  /// Ids of the questions answered as a question of the day.
+  Future<Set<String>> dailyQuestionIdsAnswered();
+
+  /// Last answer instant (ms UTC) by knowledge key.
+  Future<Map<String, int>> lastAnswerByKnowledge();
 
   /// Knowledge keys with at least one recorded answer, in any game.
   Future<Set<String>> answeredKnowledgeKeys();
