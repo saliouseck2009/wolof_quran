@@ -85,6 +85,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
   QuizServices get services => QuizServices(
     textsRepository: QuizTextsRepositoryImpl(dist.store),
     recits: recits,
+    rules: rules,
     progress: progress,
     clock: this.clock,
     startManche: startManche,

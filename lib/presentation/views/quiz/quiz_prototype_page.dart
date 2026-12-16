@@ -9,6 +9,7 @@ import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_prototype_cubit.dart';
 import 'quiz_services.dart';
 import 'recit_page.dart';
+import 'revision_page.dart';
 
 /// Developer page of the quiz prototype, reached with
 /// `--dart-define=QUIZ_PROTOTYPE=true`. Not a design screen: its texts are
@@ -190,7 +191,7 @@ class _ProgressCardState extends State<_ProgressCard> {
     });
   }
 
-  Future<void> _open(String routeName, Object arguments) async {
+  Future<void> _open(String routeName, Object? arguments) async {
     await Navigator.of(context).pushNamed(routeName, arguments: arguments);
     if (mounted) _refresh();
   }
@@ -223,7 +224,7 @@ class _ProgressCardState extends State<_ProgressCard> {
               future: _due,
               builder: (context, snapshot) => OutlinedButton(
                 key: const ValueKey('open-revision'),
-                onPressed: null,
+                onPressed: () => _open(RevisionPage.routeName, null),
                 child: Text('Révision (${snapshot.data ?? '…'} à revoir)'),
               ),
             ),

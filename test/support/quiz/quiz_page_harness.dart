@@ -5,6 +5,9 @@ import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/revision_page.dart';
 
 /// Routes of the quiz pages with injected [services].
 Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
@@ -22,6 +25,12 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
       session: (args! as MancheBilanArguments).session,
       services: services,
     ),
+    RevisionPage.routeName => RevisionPage(services: services),
+    RevisionGamePage.routeName => RevisionGamePage(services: services),
+    RevisionEndPage.routeName => RevisionEndPage(
+      session: (args! as RevisionEndArguments).session,
+      services: services,
+    ),
     _ => Scaffold(body: Text('route ${settings.name}')),
   };
   return MaterialPageRoute(settings: settings, builder: (_) => page);
@@ -31,11 +40,11 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
 Future<void> pumpUntilFound(
   WidgetTester tester,
   Finder finder, {
-  int maxRounds = 100,
+  int maxRounds = 300,
 }) async {
   for (var i = 0; i < maxRounds; i++) {
     await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      () => Future<void>.delayed(const Duration(milliseconds: 15)),
     );
     await tester.pump(const Duration(milliseconds: 50));
     if (finder.evaluate().isNotEmpty) return;

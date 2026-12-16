@@ -255,6 +255,7 @@ void _registerQuiz() {
     return QuizServices(
       textsRepository: locator<QuizTextsRepository>(),
       recits: recits,
+      rules: rules,
       progress: progress,
       clock: clock,
       startManche: StartMancheUseCase(recits, rules, progress, clock),

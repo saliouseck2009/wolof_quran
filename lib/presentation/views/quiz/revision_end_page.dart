@@ -1,0 +1,274 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/reading/local_date.dart';
+import '../../../domain/entities/quiz/progress/answer_outcome.dart';
+import '../../../domain/entities/quiz/progress/review_card.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/recits_catalog.dart';
+import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/review_steps_track.dart';
+import 'quiz_loading.dart';
+import 'quiz_services.dart';
+
+class _RevisionEnd {
+  final QuizTexts texts;
+  final RecitsCatalog catalog;
+  final Map<String, ReviewCard?> cards;
+  final LocalDate today;
+
+  const _RevisionEnd({
+    required this.texts,
+    required this.catalog,
+    required this.cards,
+    required this.today,
+  });
+}
+
+/// FunRevFin: after the answers, everything is shown: Arabic name,
+/// question, right answer, step reached and next revision.
+class RevisionEndPage extends StatelessWidget {
+  static const String routeName = '/quiz-revision-end';
+
+  final QuizSession session;
+  final QuizServices? services;
+
+  const RevisionEndPage({super.key, required this.session, this.services});
+
+  @override
+  Widget build(BuildContext context) {
+    final services = this.services ?? QuizServices.registered;
+    return QuizLoading<_RevisionEnd>(
+      load: () async => _RevisionEnd(
+        texts: await services.textsRepository.texts(),
+        catalog: await services.recits.catalog(),
+        cards: {
+          for (final item in session.items)
+            item.knowledgeKey.value: await services.progress.card(
+              item.knowledgeKey,
+            ),
+        },
+        today: services.clock.today(),
+      ),
+      builder: (context, end, _) =>
+          _RevisionEndView(session: session, end: end),
+    );
+  }
+}
+
+class _RevisionEndView extends StatelessWidget {
+  final QuizSession session;
+  final _RevisionEnd end;
+
+  const _RevisionEndView({required this.session, required this.end});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final texts = end.texts;
+    final total = session.items.length;
+    final found = session.firstOutcomes
+        .where((outcome) => outcome?.isCorrect ?? false)
+        .length;
+    final title = found == total
+        ? (total == 1
+              ? texts.get('bilans', 'revision_fin_titre_une')
+              : texts.get('bilans', 'revision_fin_titre', {'n': total}))
+        : texts.get('bilans', 'revision_fin_titre_partiel', {
+            'n': found,
+            'total': total,
+          });
+
+    return Scaffold(
+      backgroundColor: c.background,
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: c.revisionBand,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                child: Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 40,
+                      backgroundColor: c.revisionHeader,
+                      child: Icon(
+                        found == total
+                            ? Icons.check_rounded
+                            : Icons.replay_rounded,
+                        size: 44,
+                        color: c.surface,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 24,
+                        weight: FontWeight.w700,
+                        color: c.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      texts.get('bilans', 'revision_fin_texte'),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 14,
+                        color: c.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                for (var i = 0; i < session.items.length; i++) ...[
+                  _ItemCard(
+                    item: session.items[i],
+                    outcome: session.firstOutcomes[i],
+                    card: end.cards[session.items[i].knowledgeKey.value],
+                    end: end,
+                    steps: session.rules.reviewStepsDays,
+                  ),
+                  const SizedBox(height: 14),
+                ],
+              ],
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: QuizPrimaryButton(
+                label: texts.get('bilans', 'terminer'),
+                tone: QuizButtonTone.revision,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ItemCard extends StatelessWidget {
+  final QuizItem item;
+  final AnswerOutcome? outcome;
+  final ReviewCard? card;
+  final _RevisionEnd end;
+  final List<int> steps;
+
+  const _ItemCard({
+    required this.item,
+    required this.outcome,
+    required this.card,
+    required this.end,
+    required this.steps,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final texts = end.texts;
+    final recit = end.catalog.recit(item.context['recit_id'] ?? '');
+    final card = this.card;
+    final String next;
+    if (card == null) {
+      next = '';
+    } else if (card.mastered) {
+      next = texts.get('bilans', 'revision_maitrisee');
+    } else {
+      final days = end.today.daysUntil(card.dueDate);
+      next = days <= 1
+          ? texts.get('bilans', 'revision_prochaine_demain')
+          : texts.get('bilans', 'revision_prochaine_dans', {'n': days});
+    }
+
+    return Container(
+      key: ValueKey('end-${item.knowledgeKey.value}'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (recit != null) ...[
+                Text(
+                  recit.nameAr,
+                  textDirection: TextDirection.rtl,
+                  style: QuizTextStyles.arabic(
+                    size: 26,
+                    color: c.revisionHeader,
+                  ).copyWith(height: 1.3),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.question,
+                      style: QuizTextStyles.poppins(
+                        size: 13.5,
+                        color: c.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      item.correctChoice.text,
+                      style: QuizTextStyles.poppins(
+                        size: 16,
+                        weight: FontWeight.w700,
+                        color: outcome == AnswerOutcome.wrong
+                            ? c.onError
+                            : c.ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (card != null) ...[
+            const SizedBox(height: 14),
+            ReviewStepsTrack(
+              labels: [
+                for (final days in steps)
+                  texts.get('jeux', 'revision_palier_jours', {'n': days}),
+              ],
+              current: card.stepIndex,
+              mastered: card.mastered,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              next,
+              style: QuizTextStyles.poppins(
+                size: 13,
+                weight: FontWeight.w700,
+                color: c.onGold,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

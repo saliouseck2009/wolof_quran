@@ -1,0 +1,352 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/reading/local_date.dart';
+import '../../../domain/entities/quiz/progress/progress_rules.dart';
+import '../../../domain/entities/quiz/progress/review_card.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
+import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_pill.dart';
+import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/review_steps_track.dart';
+import 'quiz_day_format.dart';
+import 'quiz_loading.dart';
+import 'quiz_services.dart';
+import 'revision_game_page.dart';
+
+class _RevisionStart {
+  final List<ReviewCard> due;
+  final QuizSession? inProgress;
+  final ProgressRules rules;
+  final QuizTexts texts;
+  final LocalDate today;
+  final LocalDate? nextDue;
+  final int nextDueCount;
+
+  const _RevisionStart({
+    required this.due,
+    required this.inProgress,
+    required this.rules,
+    required this.texts,
+    required this.today,
+    required this.nextDue,
+    required this.nextDueCount,
+  });
+}
+
+/// FunRev: the cards due today, without question text nor prophet name
+/// (31 revision questions have the story's character as answer), and the
+/// revision steps. Nothing due: a simple empty state (FunRevVide is V10).
+class RevisionPage extends StatelessWidget {
+  static const String routeName = '/quiz-revision';
+
+  final QuizServices? services;
+
+  const RevisionPage({super.key, this.services});
+
+  Future<_RevisionStart> _load(QuizServices services) async {
+    final today = services.clock.today();
+    final progress = services.progress;
+    final nextDue = await progress.nextDueDate();
+    return _RevisionStart(
+      due: await progress.dueCards(today, limit: StartRevisionUseCase.maxCards),
+      inProgress: await progress.inProgress(
+        QuizSessionKind.revision,
+        StartRevisionUseCase.ref,
+      ),
+      rules: ProgressRules.from(await services.rules.rules()),
+      texts: await services.textsRepository.texts(),
+      today: today,
+      nextDue: nextDue,
+      nextDueCount: nextDue == null
+          ? 0
+          : (await progress.dueCards(nextDue)).length,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = this.services ?? QuizServices.registered;
+    return QuizLoading<_RevisionStart>(
+      load: () => _load(services),
+      builder: (context, start, reload) => _RevisionView(
+        start: start,
+        onStart: () async {
+          await Navigator.of(context).pushNamed(RevisionGamePage.routeName);
+          reload();
+        },
+      ),
+    );
+  }
+}
+
+class _RevisionView extends StatelessWidget {
+  final _RevisionStart start;
+  final VoidCallback onStart;
+
+  const _RevisionView({required this.start, required this.onStart});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final texts = start.texts;
+    final inProgress = start.inProgress;
+    final remaining = inProgress == null
+        ? start.due.length
+        : inProgress.queue.length - inProgress.position;
+    final empty = remaining == 0;
+
+    return Scaffold(
+      backgroundColor: c.background,
+      body: Column(
+        children: [
+          Container(
+            color: c.revisionBand,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 4, 20, 24),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          icon: Icon(
+                            Icons.close_rounded,
+                            color: c.inkSecondary,
+                          ),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).closeButtonTooltip,
+                        ),
+                        Expanded(
+                          child: Text(
+                            texts.get('jeux', 'revision_titre'),
+                            style: QuizTextStyles.poppins(
+                              size: 18,
+                              weight: FontWeight.w700,
+                              color: c.ink,
+                            ),
+                          ),
+                        ),
+                        QuizPill(
+                          text: texts.get('jeux', 'revision_a_revoir', {
+                            'n': remaining,
+                          }),
+                          background: c.surface,
+                          foreground: c.ink,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    if (empty)
+                      const Hudhud(size: 96)
+                    else
+                      Container(
+                        width: 96,
+                        height: 96,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: c.goldSoft,
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(color: c.goldStroke, width: 2),
+                        ),
+                        child: Text(
+                          '$remaining',
+                          style: QuizTextStyles.poppins(
+                            size: 40,
+                            weight: FontWeight.w800,
+                            color: c.goldInk,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 16),
+                    Text(
+                      empty
+                          ? texts.get('etats_vides', 'revision_titre')
+                          : remaining == 1
+                          ? texts.get('jeux', 'revision_attend_une')
+                          : texts.get('jeux', 'revision_attendent', {
+                              'n': remaining,
+                            }),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 24,
+                        weight: FontWeight.w700,
+                        color: c.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        empty
+                            ? texts.get('etats_vides', 'revision_texte')
+                            : _context(texts),
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 14,
+                          color: c.inkSecondary,
+                          height: 1.45,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                if (empty && start.nextDue != null)
+                  Text(
+                    texts.get('etats_vides', 'revision_prochaine', {
+                      'jour': quizDayName(start.nextDue!, start.today),
+                      'n': start.nextDueCount,
+                    }),
+                    key: const ValueKey('next-revision'),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      color: c.onGold,
+                    ),
+                  ),
+                for (final card in start.due) ...[
+                  _CardRow(card: card, texts: texts, today: start.today),
+                  const SizedBox(height: 12),
+                ],
+                if (!empty)
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: c.surface,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          texts.get('jeux', 'revision_paliers'),
+                          style: QuizTextStyles.poppins(
+                            size: 14,
+                            weight: FontWeight.w700,
+                            color: c.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        ReviewStepsTrack(
+                          labels: [
+                            for (final days in start.rules.reviewStepsDays)
+                              texts.get('jeux', 'revision_palier_jours', {
+                                'n': days,
+                              }),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (!empty)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: QuizPrimaryButton(
+                  key: const ValueKey('start-revision'),
+                  label: texts.get('jeux', 'commencer_revision'),
+                  icon: Icons.play_arrow_rounded,
+                  tone: QuizButtonTone.revision,
+                  onPressed: onStart,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// « Tu les avais manquées mardi. … », from the most recent mistake.
+  String _context(QuizTexts texts) {
+    final days = [
+      for (final card in start.due)
+        if (card.lastWrongDate != null) card.lastWrongDate!,
+    ]..sort();
+    if (days.isEmpty) return '';
+    final day = quizDayName(days.last, start.today);
+    return start.due.length == 1
+        ? texts.get('jeux', 'revision_manquee_une', {'jour': day})
+        : texts.get('jeux', 'revision_manquees', {'jour': day});
+  }
+}
+
+/// A due card, neutral: the revision badge, the game and the day it was
+/// missed. Never the question nor the prophet before the answer.
+class _CardRow extends StatelessWidget {
+  final ReviewCard card;
+  final QuizTexts texts;
+  final LocalDate today;
+
+  const _CardRow({
+    required this.card,
+    required this.texts,
+    required this.today,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final missed = card.lastWrongDate;
+    return Container(
+      key: ValueKey('due-${card.key.value}'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Text(
+            texts.get('question', 'revision_arabe'),
+            textDirection: TextDirection.rtl,
+            style: QuizTextStyles.arabic(
+              size: 22,
+              color: c.revisionHeader,
+            ).copyWith(height: 1.3),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  texts.get('jeux', 'recits_titre').toUpperCase(),
+                  style: QuizTextStyles.poppins(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    color: c.onGold,
+                  ),
+                ),
+                if (missed != null)
+                  Text(
+                    texts.get('jeux', 'revision_ligne_manquee', {
+                      'jour': quizDayName(missed, today),
+                    }),
+                    style: QuizTextStyles.poppins(size: 14, color: c.ink),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

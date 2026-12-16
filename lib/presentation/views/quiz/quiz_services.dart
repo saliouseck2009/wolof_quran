@@ -3,6 +3,7 @@ import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
 import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
+import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
@@ -14,6 +15,7 @@ import '../../../service_locator.dart';
 class QuizServices {
   final QuizTextsRepository textsRepository;
   final RecitsRepository recits;
+  final QuizRulesRepository rules;
   final QuizProgressRepository progress;
   final QuizClock clock;
   final StartMancheUseCase startManche;
@@ -25,6 +27,7 @@ class QuizServices {
   const QuizServices({
     required this.textsRepository,
     required this.recits,
+    required this.rules,
     required this.progress,
     required this.clock,
     required this.startManche,

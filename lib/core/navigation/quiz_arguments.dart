@@ -18,3 +18,10 @@ class MancheBilanArguments {
 
   const MancheBilanArguments(this.session);
 }
+
+class RevisionEndArguments {
+  /// The finished revision.
+  final QuizSession session;
+
+  const RevisionEndArguments(this.session);
+}

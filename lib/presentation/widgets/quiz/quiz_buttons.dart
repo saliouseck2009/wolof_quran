@@ -4,7 +4,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import 'quiz_text_styles.dart';
 
 /// Colours of a [QuizPrimaryButton].
-enum QuizButtonTone { green, gold, success, error }
+enum QuizButtonTone { green, gold, success, error, revision }
 
 /// A full-width button in relief (a solid shadow under it), as in the
 /// mockups: 56 high, radius 18, the shadow drops when pressed.
@@ -45,6 +45,11 @@ class _QuizPrimaryButtonState extends State<QuizPrimaryButton> {
         colors.surface,
       ),
       QuizButtonTone.error => (colors.error, colors.onError, colors.surface),
+      QuizButtonTone.revision => (
+        colors.revisionHeader,
+        colors.revisionHeaderEnd,
+        colors.surface,
+      ),
     };
     final enabled = widget.onPressed != null;
     const depth = 5.0;
