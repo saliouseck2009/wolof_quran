@@ -1,7 +1,13 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
+import 'package:wolof_quran/data/repositories/quiz/quiz_content_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_features.dart';
+import 'package:wolof_quran/domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'package:wolof_quran/data/datasources/daily_activity_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/practice_activity_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/practice_activity_usecases.dart';
@@ -18,6 +24,7 @@ import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
 import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 
+import 'fake_quiz_settings.dart';
 import 'installed_dist.dart';
 import 'test_database.dart';
 
@@ -70,6 +77,27 @@ class QuizGameHarness {
   );
   late final RecordAnswerUseCase record = RecordAnswerUseCase(progress, clock);
   late final SaveHelpUseCase saveHelp = SaveHelpUseCase(progress);
+
+  final FakeQuizSettingsRepository settings = FakeQuizSettingsRepository();
+  final FakeQuizReminderSink reminders = FakeQuizReminderSink();
+
+  late final SyncQuizReminderUseCase syncReminder = SyncQuizReminderUseCase(
+    settings: settings,
+    content: QuizContentRepositoryImpl(
+      installer: QuizContentInstaller(
+        source: FileQuizContentSource(Directory('docs/quiz/dist')),
+        store: dist.store,
+        packIds: QuizFeatures.requiredPackIds(),
+      ),
+      store: dist.store,
+    ),
+    recits: recits,
+    rules: rules,
+    texts: QuizTextsRepositoryImpl(dist.store),
+    progress: progress,
+    clock: clock,
+    sink: reminders,
+  );
 
   QuizGameHarness._(this.dist, this.database, this.now);
 
@@ -132,6 +160,8 @@ extension QuizGameHarnessServices on QuizGameHarness {
         this.clock,
         practice,
       ),
+      settings: settings,
+      syncReminder: syncReminder,
       recordAnswer: record,
       saveHelp: saveHelp,
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

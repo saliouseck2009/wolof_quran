@@ -12,6 +12,7 @@ import 'package:wolof_quran/domain/repositories/reciter_repository.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_content_repository.dart';
+import 'package:wolof_quran/domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'package:wolof_quran/domain/repositories/reading_goal_repository.dart';
 import 'package:wolof_quran/domain/repositories/seasonal_theme_repository.dart';
 import 'package:wolof_quran/domain/usecases/download_surah_audio_usecase.dart';
@@ -57,6 +58,8 @@ void main() async {
   unawaited(initializeBackgroundAudio());
   // Daily check of the quiz content, only for people who opened the quiz.
   unawaited(locator<QuizContentRepository>().refreshIfInstalled());
+  // The quiz reminders of the next days (does nothing when off).
+  unawaited(locator<SyncQuizReminderUseCase>()());
 }
 
 class MyApp extends StatelessWidget {

@@ -61,6 +61,7 @@ class _QuizHomePageState extends State<QuizHomePage> {
       _future = _load();
     });
     _scheduleMidnight();
+    unawaited(_services.syncReminder());
   }
 
   Future<(QuizHome, QuizTexts)> _load() async =>

@@ -1,0 +1,70 @@
+import 'package:equatable/equatable.dart';
+
+/// When the daily reminder comes (`regles.rappel_heures`).
+enum ReminderMoment {
+  fajr('fajr'),
+  midi('midi'),
+  soir('soir');
+
+  /// Key in `rappel_heures` and in the texts (`qdj_fajr_titre`).
+  final String id;
+
+  const ReminderMoment(this.id);
+
+  static ReminderMoment fromId(String? id) =>
+      values.firstWhere((m) => m.id == id, orElse: () => fajr);
+}
+
+/// The quiz settings of the user (FunReglages) and what the quiz already
+/// showed once (the reminder offer, new medals).
+class QuizSettings extends Equatable {
+  final bool reminderEnabled;
+  final ReminderMoment reminderMoment;
+
+  /// FunRappel was offered after the first round: never again.
+  final bool reminderOffered;
+
+  /// Haptic feedback on answers.
+  final bool vibrations;
+
+  /// « Retirer une réponse » and « Voir le verset » in every game.
+  final bool helps;
+
+  /// Stories whose « Nouvelle médaille » was shown.
+  final Set<String> medalsSeen;
+
+  const QuizSettings({
+    this.reminderEnabled = false,
+    this.reminderMoment = ReminderMoment.fajr,
+    this.reminderOffered = false,
+    this.vibrations = true,
+    this.helps = true,
+    this.medalsSeen = const {},
+  });
+
+  QuizSettings copyWith({
+    bool? reminderEnabled,
+    ReminderMoment? reminderMoment,
+    bool? reminderOffered,
+    bool? vibrations,
+    bool? helps,
+    Set<String>? medalsSeen,
+  }) => QuizSettings(
+    reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+    reminderMoment: reminderMoment ?? this.reminderMoment,
+    reminderOffered: reminderOffered ?? this.reminderOffered,
+    vibrations: vibrations ?? this.vibrations,
+    helps: helps ?? this.helps,
+    medalsSeen: medalsSeen ?? this.medalsSeen,
+  );
+
+  @override
+  List<Object?> get props => [
+    reminderEnabled,
+    reminderMoment,
+    reminderOffered,
+    vibrations,
+    helps,
+    medalsSeen,
+  ];
+}

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -50,7 +52,14 @@ class DailyQuestionPage extends StatelessWidget {
             saveHelp: services.saveHelp,
             clock: services.clock,
           ),
-          child: _DailyGame(start: start),
+          child: BlocListener<QuizGameCubit, QuizGameState>(
+            listenWhen: (previous, current) =>
+                previous.phase != current.phase &&
+                current.phase == QuizGamePhase.result,
+            // Today's reminder is cancelled once the question is played.
+            listener: (_, _) => unawaited(services.syncReminder()),
+            child: _DailyGame(start: start),
+          ),
         );
       },
     );

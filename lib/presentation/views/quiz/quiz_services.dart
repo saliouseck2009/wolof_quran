@@ -4,12 +4,14 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
 import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
 import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
+import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
 import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/practice_activity_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
+import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../service_locator.dart';
 
@@ -28,6 +30,8 @@ class QuizServices {
   final LoadPracticeSummaryUseCase practiceSummary;
   final CountDueReviewsUseCase countDueReviews;
   final LoadQuizHomeUseCase quizHome;
+  final QuizSettingsRepository settings;
+  final SyncQuizReminderUseCase syncReminder;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -45,6 +49,8 @@ class QuizServices {
     required this.practiceSummary,
     required this.countDueReviews,
     required this.quizHome,
+    required this.settings,
+    required this.syncReminder,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

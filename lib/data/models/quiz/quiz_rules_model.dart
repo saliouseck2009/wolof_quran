@@ -68,7 +68,25 @@ class QuizRulesModel {
           ? waves.whereType<int>().toSet()
           : defaults.activeWaves,
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
+      reminderMinutes: _reminderMinutes(json['rappel_heures']),
     );
+  }
+
+  /// `{"fajr": "06:30", …}`; an invalid time keeps its default.
+  static Map<String, int> _reminderMinutes(Object? json) {
+    final result = {...QuizRules.defaults.reminderMinutes};
+    if (json is! Map) return result;
+    for (final entry in json.entries) {
+      final match = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch('${entry.value}');
+      final hour = int.tryParse(match?.group(1) ?? '');
+      final minute = int.tryParse(match?.group(2) ?? '');
+      if (hour == null || minute == null || hour > 23 || minute > 59) {
+        _warn('rappel_heures.${entry.key}', entry.value);
+        continue;
+      }
+      result['${entry.key}'] = hour * 60 + minute;
+    }
+    return result;
   }
 
   static int? _intOrNull(Object? value) => value is int ? value : null;

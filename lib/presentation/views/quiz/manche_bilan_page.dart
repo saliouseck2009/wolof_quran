@@ -11,6 +11,7 @@ import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
+import 'reminder_sheet.dart';
 
 /// FunBilan and, after the last round of a story, FunBilanFin (without
 /// « Recevoir ma médaille »: medals come later, V13).
@@ -31,10 +32,58 @@ class MancheBilanPage extends StatelessWidget {
         await services.recitOverview(recitId),
         await services.textsRepository.texts(),
       ),
-      builder: (context, value, _) =>
-          _BilanView(session: session, overview: value.$1, texts: value.$2),
+      builder: (context, value, _) => _OfferReminderOnce(
+        services: services,
+        texts: value.$2,
+        child: _BilanView(
+          session: session,
+          overview: value.$1,
+          texts: value.$2,
+        ),
+      ),
     );
   }
+}
+
+/// FunRappel is offered once, over the summary of the first round played
+/// to its end.
+class _OfferReminderOnce extends StatefulWidget {
+  final QuizServices services;
+  final QuizTexts texts;
+  final Widget child;
+
+  const _OfferReminderOnce({
+    required this.services,
+    required this.texts,
+    required this.child,
+  });
+
+  @override
+  State<_OfferReminderOnce> createState() => _OfferReminderOnceState();
+}
+
+class _OfferReminderOnceState extends State<_OfferReminderOnce> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _offer());
+  }
+
+  Future<void> _offer() async {
+    final settings = await widget.services.settings.settings();
+    if (settings.reminderOffered || settings.reminderEnabled || !mounted) {
+      return;
+    }
+    await showReminderSheet(
+      context,
+      services: widget.services,
+      texts: widget.texts,
+      offer: true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _BilanView extends StatelessWidget {

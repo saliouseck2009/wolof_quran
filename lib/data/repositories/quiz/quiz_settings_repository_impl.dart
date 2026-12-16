@@ -1,0 +1,60 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../domain/entities/quiz/quiz_settings.dart';
+import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
+
+/// The quiz settings in the shared preferences, under `quiz_…` keys.
+class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
+  static const _reminderEnabled = 'quiz_reminder_enabled';
+  static const _reminderMoment = 'quiz_reminder_moment';
+  static const _reminderOffered = 'quiz_reminder_offered';
+  static const _vibrations = 'quiz_vibrations';
+  static const _helps = 'quiz_helps';
+  static const _medalsSeen = 'quiz_medals_seen';
+
+  static const _keys = [
+    _reminderEnabled,
+    _reminderMoment,
+    _reminderOffered,
+    _vibrations,
+    _helps,
+    _medalsSeen,
+  ];
+
+  final SharedPreferences _prefs;
+
+  QuizSettingsRepositoryImpl(this._prefs);
+
+  @override
+  Future<QuizSettings> settings() async {
+    const defaults = QuizSettings();
+    return QuizSettings(
+      reminderEnabled: _prefs.getBool(_reminderEnabled) ?? false,
+      reminderMoment: ReminderMoment.fromId(_prefs.getString(_reminderMoment)),
+      reminderOffered: _prefs.getBool(_reminderOffered) ?? false,
+      vibrations: _prefs.getBool(_vibrations) ?? defaults.vibrations,
+      helps: _prefs.getBool(_helps) ?? defaults.helps,
+      medalsSeen: (_prefs.getStringList(_medalsSeen) ?? const []).toSet(),
+    );
+  }
+
+  @override
+  Future<void> save(QuizSettings settings) async {
+    await _prefs.setBool(_reminderEnabled, settings.reminderEnabled);
+    await _prefs.setString(_reminderMoment, settings.reminderMoment.id);
+    await _prefs.setBool(_reminderOffered, settings.reminderOffered);
+    await _prefs.setBool(_vibrations, settings.vibrations);
+    await _prefs.setBool(_helps, settings.helps);
+    await _prefs.setStringList(
+      _medalsSeen,
+      settings.medalsSeen.toList()..sort(),
+    );
+  }
+
+  @override
+  Future<void> reset() async {
+    for (final key in _keys) {
+      await _prefs.remove(key);
+    }
+  }
+}

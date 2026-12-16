@@ -17,6 +17,91 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const reglagesMomentSoir = QuizTextKey('reglages', 'moment_soir');
+  static const reglagesMomentMidi = QuizTextKey('reglages', 'moment_midi');
+  static const reglagesMomentFajr = QuizTextKey('reglages', 'moment_fajr');
+  static const reglagesRappelRefus = QuizTextKey('reglages', 'rappel_refus');
+  static const reglagesRappelEnregistrer = QuizTextKey(
+    'reglages',
+    'rappel_enregistrer',
+  );
+  static const reglagesRappelPlusTard = QuizTextKey(
+    'reglages',
+    'rappel_plus_tard',
+  );
+  static const reglagesRappelActiver = QuizTextKey(
+    'reglages',
+    'rappel_activer',
+  );
+  static const reglagesRappelApercuQuand = QuizTextKey(
+    'reglages',
+    'rappel_apercu_quand',
+  );
+  static const reglagesRappelApercuApp = QuizTextKey(
+    'reglages',
+    'rappel_apercu_app',
+  );
+  static const reglagesRappelApercu = QuizTextKey('reglages', 'rappel_apercu');
+  static const reglagesRappelVers = QuizTextKey('reglages', 'rappel_vers', {
+    'heure',
+  });
+  static const reglagesRappelTitre = QuizTextKey('reglages', 'rappel_titre');
+  static const hudhudRappelProposition = QuizTextKey(
+    'hudhud',
+    'rappel_proposition',
+  );
+  static const notificationsQdjSoirTexteSans = QuizTextKey(
+    'notifications',
+    'qdj_soir_texte_sans',
+  );
+  static const notificationsQdjSoirTexte = QuizTextKey(
+    'notifications',
+    'qdj_soir_texte',
+    {'teaser'},
+  );
+  static const notificationsQdjSoirTitre = QuizTextKey(
+    'notifications',
+    'qdj_soir_titre',
+  );
+  static const notificationsQdjMidiTexteSans = QuizTextKey(
+    'notifications',
+    'qdj_midi_texte_sans',
+  );
+  static const notificationsQdjMidiTexte = QuizTextKey(
+    'notifications',
+    'qdj_midi_texte',
+    {'teaser'},
+  );
+  static const notificationsQdjMidiTitre = QuizTextKey(
+    'notifications',
+    'qdj_midi_titre',
+  );
+  static const notificationsQdjFajrTexteSans = QuizTextKey(
+    'notifications',
+    'qdj_fajr_texte_sans',
+  );
+  static const notificationsQdjFajrTexte = QuizTextKey(
+    'notifications',
+    'qdj_fajr_texte',
+    {'teaser'},
+  );
+  static const notificationsQdjFajrTitre = QuizTextKey(
+    'notifications',
+    'qdj_fajr_titre',
+  );
+  static const notificationsRevisionTexte = QuizTextKey(
+    'notifications',
+    'revision_texte',
+  );
+  static const notificationsRevisionTitreUne = QuizTextKey(
+    'notifications',
+    'revision_titre_une',
+  );
+  static const notificationsRevisionTitre = QuizTextKey(
+    'notifications',
+    'revision_titre',
+    {'n'},
+  );
   static const hudhudBienvenue = QuizTextKey('hudhud', 'bienvenue');
   static const accueilRecitsSousTitreEnCours = QuizTextKey(
     'accueil',
@@ -426,6 +511,31 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    reglagesMomentSoir,
+    reglagesMomentMidi,
+    reglagesMomentFajr,
+    reglagesRappelRefus,
+    reglagesRappelEnregistrer,
+    reglagesRappelPlusTard,
+    reglagesRappelActiver,
+    reglagesRappelApercuQuand,
+    reglagesRappelApercuApp,
+    reglagesRappelApercu,
+    reglagesRappelVers,
+    reglagesRappelTitre,
+    hudhudRappelProposition,
+    notificationsQdjSoirTexteSans,
+    notificationsQdjSoirTexte,
+    notificationsQdjSoirTitre,
+    notificationsQdjMidiTexteSans,
+    notificationsQdjMidiTexte,
+    notificationsQdjMidiTitre,
+    notificationsQdjFajrTexteSans,
+    notificationsQdjFajrTexte,
+    notificationsQdjFajrTitre,
+    notificationsRevisionTexte,
+    notificationsRevisionTitreUne,
+    notificationsRevisionTitre,
     hudhudBienvenue,
     accueilRecitsSousTitreEnCours,
     accueilRecitsSousTitreDebut,

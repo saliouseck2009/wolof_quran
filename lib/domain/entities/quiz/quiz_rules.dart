@@ -38,6 +38,10 @@ class QuizRules extends Equatable {
   /// Missed days filled per calendar week (`jours_de_pratique`).
   final int gracePerWeek;
 
+  /// Time of the daily reminder by moment (`rappel_heures`): minutes after
+  /// midnight, by `fajr`, `midi`, `soir`.
+  final Map<String, int> reminderMinutes;
+
   const QuizRules({
     required this.reviewStepsDays,
     required this.errorReturnStep,
@@ -46,7 +50,14 @@ class QuizRules extends Equatable {
     required this.games,
     required this.activeWaves,
     this.gracePerWeek = 1,
+    this.reminderMinutes = _defaultReminderMinutes,
   });
+
+  static const Map<String, int> _defaultReminderMinutes = {
+    'fajr': 6 * 60 + 30,
+    'midi': 13 * 60,
+    'soir': 20 * 60 + 30,
+  };
 
   static const QuizRules defaults = QuizRules(
     reviewStepsDays: [1, 3, 7, 21],
@@ -65,7 +76,12 @@ class QuizRules extends Equatable {
     },
     activeWaves: {1},
     gracePerWeek: 1,
+    reminderMinutes: _defaultReminderMinutes,
   );
+
+  /// Minutes after midnight of the reminder at [moment].
+  int reminderMinutesOf(String moment) =>
+      reminderMinutes[moment] ?? _defaultReminderMinutes[moment] ?? 6 * 60;
 
   /// True when [gameId] is active and its wave is open.
   bool isGameEnabled(String gameId) {
@@ -92,5 +108,6 @@ class QuizRules extends Equatable {
     games,
     activeWaves,
     gracePerWeek,
+    reminderMinutes,
   ];
 }

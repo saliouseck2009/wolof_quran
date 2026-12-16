@@ -62,7 +62,9 @@ import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
 import 'data/datasources/quiz/quiz_content_store.dart';
 import 'data/repositories/quiz/quiz_content_repository_impl.dart';
+import 'data/datasources/quiz/notification_quiz_reminder_sink.dart';
 import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
+import 'data/repositories/quiz/quiz_settings_repository_impl.dart';
 import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
@@ -74,12 +76,14 @@ import 'domain/usecases/practice_activity_usecases.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
 import 'domain/repositories/quiz/quiz_progress_repository.dart';
 import 'domain/repositories/quiz/quiz_rules_repository.dart';
+import 'domain/repositories/quiz/quiz_settings_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/quiz_home_usecase.dart';
+import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
 import 'presentation/views/quiz/quiz_services.dart';
 
@@ -217,10 +221,10 @@ Future<void> setupDependencies() async {
     ),
   );
 
-  _registerQuiz();
+  _registerQuiz(prefs);
 }
 
-void _registerQuiz() {
+void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<QuizClock>(() => QuizClock());
   locator.registerLazySingleton<QuizContentStore>(
     () => QuizContentStore(() async {
@@ -284,6 +288,21 @@ void _registerQuiz() {
       locator<QuizClock>(),
     ),
   );
+  locator.registerLazySingleton<QuizSettingsRepository>(
+    () => QuizSettingsRepositoryImpl(prefs),
+  );
+  locator.registerLazySingleton<SyncQuizReminderUseCase>(
+    () => SyncQuizReminderUseCase(
+      settings: locator<QuizSettingsRepository>(),
+      content: locator<QuizContentRepository>(),
+      recits: locator<RecitsRepository>(),
+      rules: locator<QuizRulesRepository>(),
+      texts: locator<QuizTextsRepository>(),
+      progress: locator<QuizProgressRepository>(),
+      clock: locator<QuizClock>(),
+      sink: NotificationQuizReminderSink(locator<AppNotifications>()),
+    ),
+  );
   locator.registerLazySingleton<QuizServices>(() {
     final clock = locator<QuizClock>();
     final progress = locator<QuizProgressRepository>();
@@ -313,6 +332,8 @@ void _registerQuiz() {
         clock,
         locator<LoadPracticeSummaryUseCase>(),
       ),
+      settings: locator<QuizSettingsRepository>(),
+      syncReminder: locator<SyncQuizReminderUseCase>(),
       recordAnswer: RecordAnswerUseCase(progress, clock),
       saveHelp: SaveHelpUseCase(progress),
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

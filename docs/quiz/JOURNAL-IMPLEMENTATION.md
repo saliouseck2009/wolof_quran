@@ -104,7 +104,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | Fait (16/12) | 5375e6d | `RevisionEmptyView` (FunRevVide) : bandeau « Rien à revoir aujourd’hui », prochaine révision (mini-calendrier, jour, nombre), « En attendant, tu peux… » (continuer le récit en cours, manche rapide), « Retour au quiz ». `CountDueReviewsUseCase` : le « N à revoir » unique (tours restants de la révision en cours, sinon cartes dues jouables, 20 au plus), utilisé par la page prototype et bientôt l'accueil et les notifications. 2 tests de parcours mis à jour ou ajoutés |
 | V7 | Accueil du quiz et entrée dans l'app | 2 | Fait (16/12) | 7da85fd | `QuizHomePage` (`/quiz-accueil`) : FunHubNew (bulle de bienvenue, « Jour 1 »), FunHub (carte or avec le texte de la question du jour, semaine, « N à revoir »), FunHubFait (carte « faite », relecture). État recalculé au retour d'un écran, au retour de l'app et à minuit local (minuterie). Tuiles : Récits du Coran (récit en cours ou Adam, barre), Manche rapide ; les autres masquées par `QuizFeatures`. `LoadQuizHomeUseCase`. Entrée de l'app (Q2) : tuile « Quiz » (`quizTile` dans les ARB) visible si `quiz_enabled` vaut `true` dans le Gist, toujours en debug ou avec `QUIZ_PROTOTYPE` ; `/quiz` mène maintenant à l'accueil du quiz ; la page prototype reste accessible par un lien de debug en bas de l'accueil. 3 tests |
 | V14 | Navigation et liens profonds | 0,5 | Fait (16/12) | 584c306 | Routes des écrans du quiz dans `AppRoutes` (`/quiz`, `/quiz-accueil`, `/quiz-qdj`, `/quiz-recits`, `/quiz-rapide`, `/quiz-rapide-fin` en plus du prototype). `QuizNotificationTaps` (autour de l'app dans `main.dart`) : un toucher `quiz:qdj`, à froid ou app ouverte, ouvre `/quiz` avec `QuizEntryArguments(openAfter: /quiz-qdj)` : l'accueil du quiz, puis la question du jour par-dessus ; « retour » ramène à l'accueil du quiz puis à l'app. Il initialise `AppNotifications` pour lire le toucher de lancement. 2 tests des touchers, 1 test de `openAfter` |
-| V11 | Rappel quotidien | 1,5 | À faire | | |
+| V11 | Rappel quotidien | 1,5 | Fait (16/12) | COMMIT_V11 | Réglages du quiz dans les préférences (`QuizSettingsRepository`, clés `quiz_…`). `QuizReminderPlan` (pur) : une notification par jour sur 7 jours, à l'heure du moment choisi (`regles.rappel_heures`), aucune aujourd'hui si la question du jour est jouée ou l'heure passée ; texte de révision les jours où des cartes sont dues, sinon texte du moment avec l'avant-goût (question de 70 caractères au plus, sinon texte sans avant-goût, Q8). `SyncQuizReminderUseCase` (annule puis planifie dans la plage du quiz via `NotificationQuizReminderSink`), lancé au démarrage de l'app, à l'ouverture de l'accueil du quiz, après la question du jour et à chaque réglage. `ReminderSheet` (FunRappel) : proposé une fois sur le bilan de la première manche terminée, aperçu de la notification, permission ; refus : le rappel reste éteint et la feuille le dit. 4 tests du plan, 3 de synchronisation, 2 de l'écran |
 | V12 | Réglages du quiz et remise à zéro | 1 | À faire | | |
 | V13 | Médaille de récit et partage | 2 (+0,5) | À faire | | |
 | V15 | Vibrations (sons selon Q6) | 0,5 | À faire | | |
@@ -185,6 +185,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V7) Ligne de la semaine : jour fait = rond orange clair avec flamme, aujourd'hui = orange plein, jour de grâce = vert clair avec bouclier (pas dans la maquette), manqué et à venir = gris.
 - (16/12, V7) Tests : une requête lancée par `runAsync` juste après l'affichage de l'accueil bloquait le test (le catalogue chargé dans la zone de test de Flutter). Contourné en préparant les données avant d'ouvrir l'écran ; sans effet dans l'app.
 - (16/12, V14) Hors `quiz/` : `main.dart` (le widget `QuizNotificationTaps` autour de l'arbre ; le reformatage décale l'indentation de tout le bloc, sans autre changement).
+- (16/12, V11) Refus de la permission : la feuille affiche « Les notifications sont bloquées. Autorise-les dans les réglages du téléphone… », sans bouton vers les réglages du téléphone (il faudrait une nouvelle dépendance, `app_settings` ou `permission_handler`). À ajouter si Saliou le veut.
+- (16/12, V11) Les textes `notifications.serie_en_jeu_*` et `notifications.recit_a_finir_*` ne sont pas utilisés : le dossier ne prévoit que le texte de révision ou celui de la question du jour.
+- (16/12, V11) Aperçu de FunRappel : la notification réelle de demain (révision ou question du jour), pas l'exemple « Tu avais hésité entre deux sourates » de la maquette (sourates hors 1.5.0).
+- (16/12, V11) Hors `quiz/` : une ligne dans `main.dart` (planification au démarrage).
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -274,6 +278,15 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `etats_vides.revision_manche_rapide_ar` | سورة | FunRevVide |
 | `accueil.recits_badge` | {n} RÉCITS | FunHub |
 | `accueil.qdj_faite_titre_erreur` | Jour validé. La prochaine arrive demain | FunHubFait (après une erreur) |
+| `notifications.revision_titre_une` | 1 question à revoir | Notification |
+| `notifications.qdj_fajr_texte_sans` / `midi` / `soir` | Textes sans avant-goût (question trop longue) | Notification |
+| `hudhud.rappel_proposition` | Belle première manche ! Je te fais signe demain ? | FunRappel |
+| `reglages.rappel_titre` | À quel moment de la journée ? | FunRappel |
+| `reglages.rappel_vers` | vers {heure} | FunRappel |
+| `reglages.rappel_apercu` | TU RECEVRAS QUELQUE CHOSE COMME : | FunRappel |
+| `reglages.rappel_apercu_app` / `_quand` | Coran Wolof / maintenant | FunRappel |
+| `reglages.rappel_activer` / `_plus_tard` / `_enregistrer` | Activer le rappel / Plus tard / Enregistrer | FunRappel |
+| `reglages.rappel_refus` | Les notifications sont bloquées… | FunRappel |
 
 ## Manques de contenu constatés
 
