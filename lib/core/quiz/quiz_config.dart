@@ -12,6 +12,3 @@ const String quizContentBaseUrl = String.fromEnvironment(
 /// Shows the quiz prototype entry on the home page. Off in release builds
 /// unless built with `--dart-define=QUIZ_PROTOTYPE=true`.
 const bool quizPrototypeEnabled = bool.fromEnvironment('QUIZ_PROTOTYPE');
-
-/// Packs the prototype installs: rules, interface texts and the stories.
-const List<String> quizPrototypePackIds = ['regles', 'textes', 'recits'];

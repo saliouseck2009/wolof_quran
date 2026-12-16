@@ -26,6 +26,9 @@ void main() {
       expect(rules.isGameEnabled('revision'), isTrue);
       expect(rules.isGameEnabled('devine'), isFalse);
       expect(rules.isGameEnabled('unknown'), isFalse);
+      expect(rules.isGameEnabled('question_du_jour'), isTrue);
+      expect(rules.isGameEnabled('manche_rapide'), isTrue);
+      expect(rules.quickRoundQuestionCount, 3);
     });
 
     test('the defaults match the published pack', () async {

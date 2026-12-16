@@ -1,0 +1,315 @@
+// Text keys of the `textes` pack used by the app, declared in one place
+// so a test can check each against docs/quiz/textes/textes-quiz.json.
+
+/// A key of the `textes` pack and the variables its text uses.
+class QuizTextKey {
+  final String section;
+  final String key;
+
+  /// Names of the `{variables}` of the text.
+  final Set<String> variables;
+
+  const QuizTextKey(this.section, this.key, [this.variables = const {}]);
+
+  @override
+  String toString() => '$section.$key';
+}
+
+/// Every text key the quiz uses.
+abstract final class QuizTextKeys {
+  static const bilansARevoir = QuizTextKey('bilans', 'a_revoir');
+  static const bilansAvecIndice = QuizTextKey('bilans', 'avec_indice');
+  static const bilansBilanTitreFin = QuizTextKey('bilans', 'bilan_titre_fin', {
+    'm',
+    'prophete',
+    'total',
+  });
+  static const bilansBilanTitreManche = QuizTextKey(
+    'bilans',
+    'bilan_titre_manche',
+    {'m', 'prophete'},
+  );
+  static const bilansMancheReussie = QuizTextKey('bilans', 'manche_reussie');
+  static const bilansMancheSuivante = QuizTextKey('bilans', 'manche_suivante', {
+    'm',
+    'titre',
+  });
+  static const bilansMedailleProgression = QuizTextKey(
+    'bilans',
+    'medaille_progression',
+    {'m', 'prophete', 'total'},
+  );
+  static const bilansRecitTermine = QuizTextKey('bilans', 'recit_termine');
+  static const bilansRetourQuiz = QuizTextKey('bilans', 'retour_quiz');
+  static const bilansRevisionFinTexte = QuizTextKey(
+    'bilans',
+    'revision_fin_texte',
+  );
+  static const bilansRevisionFinTitre = QuizTextKey(
+    'bilans',
+    'revision_fin_titre',
+    {'n'},
+  );
+  static const bilansRevisionFinTitrePartiel = QuizTextKey(
+    'bilans',
+    'revision_fin_titre_partiel',
+    {'n', 'total'},
+  );
+  static const bilansRevisionFinTitreUne = QuizTextKey(
+    'bilans',
+    'revision_fin_titre_une',
+  );
+  static const bilansRevisionMaitrisee = QuizTextKey(
+    'bilans',
+    'revision_maitrisee',
+  );
+  static const bilansRevisionProchaineDans = QuizTextKey(
+    'bilans',
+    'revision_prochaine_dans',
+    {'n'},
+  );
+  static const bilansRevisionProchaineDemain = QuizTextKey(
+    'bilans',
+    'revision_prochaine_demain',
+  );
+  static const bilansTerminer = QuizTextKey('bilans', 'terminer');
+  static const bilansTrouveesSeul = QuizTextKey('bilans', 'trouvees_seul');
+  static const dialoguesArreterPourLInstant = QuizTextKey(
+    'dialogues',
+    'arreter_pour_l_instant',
+  );
+  static const dialoguesContinuerManche = QuizTextKey(
+    'dialogues',
+    'continuer_manche',
+  );
+  static const dialoguesQuitterMancheGardees = QuizTextKey(
+    'dialogues',
+    'quitter_manche_gardees',
+    {'n'},
+  );
+  static const dialoguesQuitterMancheReprise = QuizTextKey(
+    'dialogues',
+    'quitter_manche_reprise',
+    {'q', 'total'},
+  );
+  static const dialoguesQuitterMancheTexte = QuizTextKey(
+    'dialogues',
+    'quitter_manche_texte',
+  );
+  static const dialoguesQuitterMancheTitre = QuizTextKey(
+    'dialogues',
+    'quitter_manche_titre',
+  );
+  static const etatsVidesMancheVerrouillee = QuizTextKey(
+    'etats_vides',
+    'manche_verrouillee',
+    {'m'},
+  );
+  static const etatsVidesRecitPasCommence = QuizTextKey(
+    'etats_vides',
+    'recit_pas_commence',
+    {'n'},
+  );
+  static const etatsVidesRevisionProchaine = QuizTextKey(
+    'etats_vides',
+    'revision_prochaine',
+    {'jour', 'n'},
+  );
+  static const etatsVidesRevisionTexte = QuizTextKey(
+    'etats_vides',
+    'revision_texte',
+  );
+  static const etatsVidesRevisionTitre = QuizTextKey(
+    'etats_vides',
+    'revision_titre',
+  );
+  static const hudhudMancheFinie = QuizTextKey('hudhud', 'manche_finie', {
+    'prophete',
+  });
+  static const hudhudRecitFini = QuizTextKey('hudhud', 'recit_fini', {
+    'prophete',
+  });
+  static const jeuxCommencerRecit = QuizTextKey('jeux', 'commencer_recit');
+  static const jeuxCommencerRevision = QuizTextKey(
+    'jeux',
+    'commencer_revision',
+  );
+  static const jeuxJouerManche = QuizTextKey('jeux', 'jouer_manche', {'m'});
+  static const jeuxLireDansSourates = QuizTextKey('jeux', 'lire_dans_sourates');
+  static const jeuxMancheEntete = QuizTextKey('jeux', 'manche_entete', {
+    'm',
+    'n',
+  });
+  static const jeuxRecitLabel = QuizTextKey('jeux', 'recit_label');
+  static const jeuxRecitProgression = QuizTextKey('jeux', 'recit_progression', {
+    'm',
+    'max',
+    'n',
+    'total',
+  });
+  static const jeuxRecitResume = QuizTextKey('jeux', 'recit_resume', {
+    'm',
+    'n',
+  });
+  static const jeuxRecitsTitre = QuizTextKey('jeux', 'recits_titre');
+  static const jeuxRevisionARevoir = QuizTextKey('jeux', 'revision_a_revoir', {
+    'n',
+  });
+  static const jeuxRevisionAttendUne = QuizTextKey(
+    'jeux',
+    'revision_attend_une',
+  );
+  static const jeuxRevisionAttendent = QuizTextKey(
+    'jeux',
+    'revision_attendent',
+    {'n'},
+  );
+  static const jeuxRevisionCompteur = QuizTextKey('jeux', 'revision_compteur', {
+    'n',
+    'total',
+  });
+  static const jeuxRevisionLigneManquee = QuizTextKey(
+    'jeux',
+    'revision_ligne_manquee',
+    {'jour'},
+  );
+  static const jeuxRevisionManqueeUne = QuizTextKey(
+    'jeux',
+    'revision_manquee_une',
+    {'jour'},
+  );
+  static const jeuxRevisionManquees = QuizTextKey('jeux', 'revision_manquees', {
+    'jour',
+  });
+  static const jeuxRevisionPalierJours = QuizTextKey(
+    'jeux',
+    'revision_palier_jours',
+    {'n'},
+  );
+  static const jeuxRevisionPaliers = QuizTextKey('jeux', 'revision_paliers');
+  static const jeuxRevisionTitre = QuizTextKey('jeux', 'revision_titre');
+  static const questionAvecIndiceInfo = QuizTextKey(
+    'question',
+    'avec_indice_info',
+  );
+  static const questionBonneReponseEtait = QuizTextKey(
+    'question',
+    'bonne_reponse_etait',
+    {'reponse'},
+  );
+  static const questionBravo = QuizTextKey('question', 'bravo');
+  static const questionCarteRecit = QuizTextKey('question', 'carte_recit', {
+    'n',
+    'prophete',
+    'total',
+  });
+  static const questionContinuer = QuizTextKey('question', 'continuer');
+  static const questionCoupDePouce = QuizTextKey('question', 'coup_de_pouce');
+  static const questionDAffilee = QuizTextKey('question', 'd_affilee', {'n'});
+  static const questionFormuleeAutrement = QuizTextKey(
+    'question',
+    'formulee_autrement',
+  );
+  static const questionPresque = QuizTextKey('question', 'presque');
+  static const questionRetirerReponse = QuizTextKey(
+    'question',
+    'retirer_reponse',
+  );
+  static const questionRevenirQuestion = QuizTextKey(
+    'question',
+    'revenir_question',
+  );
+  static const questionRevientRevision = QuizTextKey(
+    'question',
+    'revient_revision',
+  );
+  static const questionRevisionArabe = QuizTextKey(
+    'question',
+    'revision_arabe',
+  );
+  static const questionRevisionLabel = QuizTextKey(
+    'question',
+    'revision_label',
+  );
+  static const questionTrouveAvecIndice = QuizTextKey(
+    'question',
+    'trouve_avec_indice',
+  );
+  static const questionTrouveSeul = QuizTextKey('question', 'trouve_seul');
+  static const questionVersetPanneauTitre = QuizTextKey(
+    'question',
+    'verset_panneau_titre',
+  );
+  static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
+
+  static const List<QuizTextKey> all = [
+    bilansARevoir,
+    bilansAvecIndice,
+    bilansBilanTitreFin,
+    bilansBilanTitreManche,
+    bilansMancheReussie,
+    bilansMancheSuivante,
+    bilansMedailleProgression,
+    bilansRecitTermine,
+    bilansRetourQuiz,
+    bilansRevisionFinTexte,
+    bilansRevisionFinTitre,
+    bilansRevisionFinTitrePartiel,
+    bilansRevisionFinTitreUne,
+    bilansRevisionMaitrisee,
+    bilansRevisionProchaineDans,
+    bilansRevisionProchaineDemain,
+    bilansTerminer,
+    bilansTrouveesSeul,
+    dialoguesArreterPourLInstant,
+    dialoguesContinuerManche,
+    dialoguesQuitterMancheGardees,
+    dialoguesQuitterMancheReprise,
+    dialoguesQuitterMancheTexte,
+    dialoguesQuitterMancheTitre,
+    etatsVidesMancheVerrouillee,
+    etatsVidesRecitPasCommence,
+    etatsVidesRevisionProchaine,
+    etatsVidesRevisionTexte,
+    etatsVidesRevisionTitre,
+    hudhudMancheFinie,
+    hudhudRecitFini,
+    jeuxCommencerRecit,
+    jeuxCommencerRevision,
+    jeuxJouerManche,
+    jeuxLireDansSourates,
+    jeuxMancheEntete,
+    jeuxRecitLabel,
+    jeuxRecitProgression,
+    jeuxRecitResume,
+    jeuxRecitsTitre,
+    jeuxRevisionARevoir,
+    jeuxRevisionAttendUne,
+    jeuxRevisionAttendent,
+    jeuxRevisionCompteur,
+    jeuxRevisionLigneManquee,
+    jeuxRevisionManqueeUne,
+    jeuxRevisionManquees,
+    jeuxRevisionPalierJours,
+    jeuxRevisionPaliers,
+    jeuxRevisionTitre,
+    questionAvecIndiceInfo,
+    questionBonneReponseEtait,
+    questionBravo,
+    questionCarteRecit,
+    questionContinuer,
+    questionCoupDePouce,
+    questionDAffilee,
+    questionFormuleeAutrement,
+    questionPresque,
+    questionRetirerReponse,
+    questionRevenirQuestion,
+    questionRevientRevision,
+    questionRevisionArabe,
+    questionRevisionLabel,
+    questionTrouveAvecIndice,
+    questionTrouveSeul,
+    questionVersetPanneauTitre,
+    questionVoirVerset,
+  ];
+}

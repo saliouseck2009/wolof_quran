@@ -11,6 +11,7 @@ import 'package:wolof_quran/data/datasources/quiz/quiz_content_exception.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_store.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_features.dart';
 
 /// The content built in the repository, as the app receives it.
 final _dist = Directory('docs/quiz/dist');
@@ -54,7 +55,7 @@ void main() {
     installer = QuizContentInstaller(
       source: source,
       store: store,
-      packIds: quizPrototypePackIds,
+      packIds: QuizFeatures.requiredPackIds(),
       now: () => DateTime.utc(2026, 12, 15, 10),
     );
   });
@@ -77,7 +78,7 @@ void main() {
     for (final pack in manifest['packs'] as List) {
       final id = pack['id'] as String;
       final file = await store.packFile(version, id);
-      if (quizPrototypePackIds.contains(id)) {
+      if (QuizFeatures.requiredPackIds().contains(id)) {
         expect(
           sha256.convert(await file.readAsBytes()).toString(),
           pack['sha256_json'],

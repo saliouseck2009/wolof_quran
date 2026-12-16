@@ -53,7 +53,10 @@ class QuizRulesModel {
                 if (entry.value is Map)
                   '${entry.key}': QuizGameRule(
                     active: (entry.value as Map)['active'] == true,
-                    wave: (entry.value as Map)['vague'] as int?,
+                    wave: _intOrNull((entry.value as Map)['vague']),
+                    questionCount: _intOrNull(
+                      (entry.value as Map)['questions'],
+                    ),
                   ),
             }
           : defaults.games,
@@ -62,6 +65,8 @@ class QuizRulesModel {
           : defaults.activeWaves,
     );
   }
+
+  static int? _intOrNull(Object? value) => value is int ? value : null;
 
   static bool _increasing(List<int> values) {
     for (var i = 1; i < values.length; i++) {

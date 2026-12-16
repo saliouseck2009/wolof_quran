@@ -76,12 +76,12 @@ class _BilanView extends StatelessWidget {
                 children: [
                   Text(
                     (isLast
-                            ? texts.get('bilans', 'bilan_titre_fin', {
+                            ? texts.of(QuizTextKeys.bilansBilanTitreFin, {
                                 'prophete': recit.character,
                                 'm': number,
                                 'total': total,
                               })
-                            : texts.get('bilans', 'bilan_titre_manche', {
+                            : texts.of(QuizTextKeys.bilansBilanTitreManche, {
                                 'prophete': recit.character,
                                 'm': number,
                               }))
@@ -116,9 +116,10 @@ class _BilanView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    texts.get(
-                      'bilans',
-                      isLast ? 'recit_termine' : 'manche_reussie',
+                    texts.of(
+                      isLast
+                          ? QuizTextKeys.bilansRecitTermine
+                          : QuizTextKeys.bilansMancheReussie,
                     ),
                     textAlign: TextAlign.center,
                     style: QuizTextStyles.poppins(
@@ -130,9 +131,10 @@ class _BilanView extends StatelessWidget {
                   const SizedBox(height: 18),
                   // No sentence per round in the content: a generic one.
                   HudhudBubble(
-                    text: texts.get(
-                      'hudhud',
-                      isLast ? 'recit_fini' : 'manche_finie',
+                    text: texts.of(
+                      isLast
+                          ? QuizTextKeys.hudhudRecitFini
+                          : QuizTextKeys.hudhudMancheFinie,
                       {'prophete': recit.character},
                     ),
                   ),
@@ -141,19 +143,19 @@ class _BilanView extends StatelessWidget {
                     children: [
                       _Count(
                         value: result?.alone ?? 0,
-                        label: texts.get('bilans', 'trouvees_seul'),
+                        label: texts.of(QuizTextKeys.bilansTrouveesSeul),
                         color: c.successOnDark,
                       ),
                       const SizedBox(width: 10),
                       _Count(
                         value: result?.withHelp ?? 0,
-                        label: texts.get('bilans', 'avec_indice'),
+                        label: texts.of(QuizTextKeys.bilansAvecIndice),
                         color: c.goldSoft,
                       ),
                       const SizedBox(width: 10),
                       _Count(
                         value: result?.wrong ?? 0,
-                        label: texts.get('bilans', 'a_revoir'),
+                        label: texts.of(QuizTextKeys.bilansARevoir),
                         color: const Color(0xFFF2A07B),
                       ),
                     ],
@@ -185,11 +187,14 @@ class _BilanView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                texts.get('bilans', 'medaille_progression', {
-                                  'prophete': recit.character,
-                                  'm': overview.finishedCount,
-                                  'total': total,
-                                }),
+                                texts.of(
+                                  QuizTextKeys.bilansMedailleProgression,
+                                  {
+                                    'prophete': recit.character,
+                                    'm': overview.finishedCount,
+                                    'total': total,
+                                  },
+                                ),
                                 style: QuizTextStyles.poppins(
                                   size: 15,
                                   weight: FontWeight.w700,
@@ -224,7 +229,7 @@ class _BilanView extends StatelessWidget {
                   if (!isLast && following != null)
                     QuizPrimaryButton(
                       key: const ValueKey('next-manche'),
-                      label: texts.get('bilans', 'manche_suivante', {
+                      label: texts.of(QuizTextKeys.bilansMancheSuivante, {
                         'm': following.manche.number,
                         'titre': following.manche.title,
                       }),
@@ -237,7 +242,7 @@ class _BilanView extends StatelessWidget {
                           ),
                     ),
                   QuizTextButton(
-                    label: texts.get('bilans', 'retour_quiz'),
+                    label: texts.of(QuizTextKeys.bilansRetourQuiz),
                     color: c.surface,
                     onPressed: () => Navigator.of(context).pop(),
                   ),

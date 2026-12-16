@@ -93,7 +93,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | À faire | | |
+| V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | Fait (16/12) | COMMIT_V4 | `QuizFeatures` + `QuizFeature` (`lib/domain/entities/quiz/quiz_features.dart`) : capacités de l'app ∩ `regles` ; packs à installer tirés des capacités. Clés de textes déclarées dans `QuizTextKeys` (`quiz_text_keys.dart`), lues par `QuizTexts.of` ; les 68 appels du prototype migrés. `QuizRules` lit `manche_rapide.questions` et connaît `question_du_jour` et `manche_rapide` par défaut. 6 tests de fonctionnalités, 69 tests de clés (existence et variables) |
 | V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | À faire | | |
 | V2 | Retraits pendant une partie et en révision | 1 | À faire | | |
 | V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | À faire | | |
@@ -149,6 +149,9 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, T8) FunRevFin quand une réponse est ratée : titre `bilans.revision_fin_titre_partiel` (« Tu as retrouvé 1 réponse(s) sur 2 ») et icône « à refaire » ; la maquette ne montre que le cas tout réussi.
 - (16/12, T8) Plafond provisoire de 20 cartes par révision (`StartRevisionUseCase.maxCards`), les plus anciennes d'abord.
 - (16/12, vérif simulateur) Sur FunBilan avec 1 étoile, la grande étoile du milieu est vide (les étoiles se remplissent de gauche à droite). Conforme à la règle, à voir si la maquette veut une autre disposition.
+- (16/12, V4) Les packs à installer viennent des seules capacités de l'app (`regles`, `textes`, `recits` en 1.5.0), pas de `regles.jeux` : la liste est connue avant que le pack `regles` soit installé, et un jeu activé à distance trouve son contenu déjà là. `epreuve` et `sourates` ne sont plus téléchargés.
+- (16/12, V4) Le plafond de 20 cartes par révision reste une constante (`StartRevisionUseCase.maxCards`) : `regles.json` n'a pas de clé pour lui et je ne modifie pas les fichiers de contenu. À ajouter à `regles.json` (par exemple `revision.cartes_max`) si Saliou veut le régler à distance.
+- (16/12, V4) Un texte s'appelle maintenant par sa constante (`texts.of(QuizTextKeys.questionBravo)`). En debug, des variables différentes de celles déclarées sont signalées dans le journal de l'app.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 

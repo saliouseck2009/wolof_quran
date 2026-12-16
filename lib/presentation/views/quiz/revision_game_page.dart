@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/entities/quiz/quiz_text_keys.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
@@ -54,8 +55,8 @@ class RevisionGamePage extends StatelessWidget {
               texts: texts,
               verses: resources.verses,
               chrome: QuizQuestionChrome(
-                cardLabel: (_) => texts.get('question', 'revision_label'),
-                cardArabic: (_) => texts.get('question', 'revision_arabe'),
+                cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
+                cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),
                 tone: QuizCardTone.revision,
                 segmented: false,
               ),

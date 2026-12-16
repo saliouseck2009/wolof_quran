@@ -5,10 +5,14 @@ class QuizGameRule extends Equatable {
   final bool active;
   final int? wave;
 
-  const QuizGameRule({required this.active, this.wave});
+  /// Questions in one game, when the pack gives a single number
+  /// (`manche_rapide.questions`).
+  final int? questionCount;
+
+  const QuizGameRule({required this.active, this.wave, this.questionCount});
 
   @override
-  List<Object?> get props => [active, wave];
+  List<Object?> get props => [active, wave, questionCount];
 }
 
 /// The rules of the `regles` pack used by the app. Every threshold comes
@@ -50,7 +54,9 @@ class QuizRules extends Equatable {
       3: 'tout trouvé seul',
     },
     games: {
+      'question_du_jour': QuizGameRule(active: true, wave: 1),
       'recits': QuizGameRule(active: true, wave: 1),
+      'manche_rapide': QuizGameRule(active: true, wave: 1, questionCount: 3),
       'revision': QuizGameRule(active: true, wave: 1),
     },
     activeWaves: {1},
@@ -62,6 +68,14 @@ class QuizRules extends Equatable {
     if (game == null || !game.active) return false;
     final wave = game.wave;
     return wave == null || activeWaves.contains(wave);
+  }
+
+  /// Questions of a quick round (`jeux.manche_rapide.questions`).
+  int get quickRoundQuestionCount {
+    final count = games['manche_rapide']?.questionCount;
+    return count != null && count > 0
+        ? count
+        : defaults.games['manche_rapide']!.questionCount!;
   }
 
   @override

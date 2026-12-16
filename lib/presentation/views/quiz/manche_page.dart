@@ -77,7 +77,7 @@ class _MancheGame extends StatelessWidget {
           texts: texts,
           verses: resources.verses,
           chrome: QuizQuestionChrome(
-            cardLabel: (state) => texts.get('question', 'carte_recit', {
+            cardLabel: (state) => texts.of(QuizTextKeys.questionCarteRecit, {
               'prophete': character,
               'n': state.number,
               'total': state.session.items.length,
@@ -144,7 +144,7 @@ class QuitMancheSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          texts.get('dialogues', 'quitter_manche_titre'),
+          texts.of(QuizTextKeys.dialoguesQuitterMancheTitre),
           textAlign: TextAlign.center,
           style: QuizTextStyles.poppins(
             size: 22,
@@ -154,7 +154,7 @@ class QuitMancheSheet extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          texts.get('dialogues', 'quitter_manche_texte'),
+          texts.of(QuizTextKeys.dialoguesQuitterMancheTexte),
           textAlign: TextAlign.center,
           style: QuizTextStyles.poppins(size: 15, color: c.inkSecondary),
         ),
@@ -170,11 +170,13 @@ class QuitMancheSheet extends StatelessWidget {
               if (kept > 0)
                 bullet(
                   c.success,
-                  texts.get('dialogues', 'quitter_manche_gardees', {'n': kept}),
+                  texts.of(QuizTextKeys.dialoguesQuitterMancheGardees, {
+                    'n': kept,
+                  }),
                 ),
               bullet(
                 c.goldDeep,
-                texts.get('dialogues', 'quitter_manche_reprise', {
+                texts.of(QuizTextKeys.dialoguesQuitterMancheReprise, {
                   'q': resumeAt,
                   'total': session.queue.length,
                 }),
@@ -184,12 +186,12 @@ class QuitMancheSheet extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         QuizPrimaryButton(
-          label: texts.get('dialogues', 'continuer_manche'),
+          label: texts.of(QuizTextKeys.dialoguesContinuerManche),
           onPressed: () => Navigator.of(context).pop(false),
         ),
         const SizedBox(height: 6),
         QuizTextButton(
-          label: texts.get('dialogues', 'arreter_pour_l_instant'),
+          label: texts.of(QuizTextKeys.dialoguesArreterPourLInstant),
           onPressed: () => Navigator.of(context).pop(true),
         ),
       ],

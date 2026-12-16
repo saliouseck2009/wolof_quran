@@ -180,29 +180,34 @@ class QuizQuestionView extends StatelessWidget {
     final reference = verses.reference(link.surah, link.ayah, link.ayahEnd);
     final String subtitle;
     if (outcome.isCorrect) {
-      final found = texts.get(
-        'question',
-        outcome == AnswerOutcome.alone ? 'trouve_seul' : 'trouve_avec_indice',
+      final found = texts.of(
+        outcome == AnswerOutcome.alone
+            ? QuizTextKeys.questionTrouveSeul
+            : QuizTextKeys.questionTrouveAvecIndice,
       );
       subtitle = streak >= 2
-          ? '$found · ${texts.get('question', 'd_affilee', {'n': streak})}'
+          ? '$found · ${texts.of(QuizTextKeys.questionDAffilee, {'n': streak})}'
           : found;
     } else {
-      subtitle = texts.get('question', 'bonne_reponse_etait', {
+      subtitle = texts.of(QuizTextKeys.questionBonneReponseEtait, {
         'reponse': item.correctChoice.text,
       });
     }
     return QuizResultPanel(
       key: const ValueKey('result-panel'),
       success: outcome.isCorrect,
-      title: texts.get('question', outcome.isCorrect ? 'bravo' : 'presque'),
+      title: texts.of(
+        outcome.isCorrect
+            ? QuizTextKeys.questionBravo
+            : QuizTextKeys.questionPresque,
+      ),
       subtitle: subtitle,
       explanation: item.explanation,
       reference: reference,
       note: !outcome.isCorrect && state.session.params.sendsToRevision
-          ? texts.get('question', 'revient_revision')
+          ? texts.of(QuizTextKeys.questionRevientRevision)
           : null,
-      continueLabel: texts.get('question', 'continuer'),
+      continueLabel: texts.of(QuizTextKeys.questionContinuer),
       onContinue: () => context.read<QuizGameCubit>().next(),
     );
   }
@@ -262,7 +267,7 @@ class _TopBar extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        texts.get('jeux', 'revision_compteur', {
+                        texts.of(QuizTextKeys.jeuxRevisionCompteur, {
                           'n': state.number,
                           'total': session.queue.length,
                         }),
@@ -311,7 +316,9 @@ class _QuestionCard extends StatelessWidget {
           if (item.reformulated) ...[
             QuizPill(
               key: const ValueKey('reformulated'),
-              text: texts.get('question', 'formulee_autrement').toUpperCase(),
+              text: texts
+                  .of(QuizTextKeys.questionFormuleeAutrement)
+                  .toUpperCase(),
               background: c.gold.withValues(alpha: 0.6),
               foreground: c.onGold,
               icon: Icons.replay_rounded,
@@ -368,7 +375,7 @@ class _HelpBar extends StatelessWidget {
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  texts.get('question', 'coup_de_pouce'),
+                  texts.of(QuizTextKeys.questionCoupDePouce),
                   style: QuizTextStyles.poppins(
                     size: 14,
                     weight: FontWeight.w700,
@@ -384,7 +391,7 @@ class _HelpBar extends StatelessWidget {
               Expanded(
                 child: QuizHintButton(
                   key: const ValueKey('help-remove'),
-                  label: texts.get('question', 'retirer_reponse'),
+                  label: texts.of(QuizTextKeys.questionRetirerReponse),
                   onPressed: answering && state.help.removedChoice == null
                       ? cubit.removeAnswer
                       : null,
@@ -396,7 +403,7 @@ class _HelpBar extends StatelessWidget {
                 Expanded(
                   child: QuizHintButton(
                     key: const ValueKey('help-verse'),
-                    label: texts.get('question', 'voir_verset'),
+                    label: texts.of(QuizTextKeys.questionVoirVerset),
                     onPressed: answering
                         ? () {
                             cubit.showVerse();
@@ -448,7 +455,7 @@ class QuizVerseSheet extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                texts.get('question', 'verset_panneau_titre'),
+                texts.of(QuizTextKeys.questionVersetPanneauTitre),
                 style: QuizTextStyles.poppins(
                   size: 18,
                   weight: FontWeight.w700,
@@ -497,13 +504,13 @@ class QuizVerseSheet extends StatelessWidget {
         // phase 3).
         const SizedBox(height: 14),
         Text(
-          texts.get('question', 'avec_indice_info'),
+          texts.of(QuizTextKeys.questionAvecIndiceInfo),
           textAlign: TextAlign.center,
           style: QuizTextStyles.poppins(size: 12.5, color: c.inkSecondary),
         ),
         const SizedBox(height: 14),
         QuizPrimaryButton(
-          label: texts.get('question', 'revenir_question'),
+          label: texts.of(QuizTextKeys.questionRevenirQuestion),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

@@ -74,9 +74,9 @@ class _RevisionEndView extends StatelessWidget {
         .length;
     final title = found == total
         ? (total == 1
-              ? texts.get('bilans', 'revision_fin_titre_une')
-              : texts.get('bilans', 'revision_fin_titre', {'n': total}))
-        : texts.get('bilans', 'revision_fin_titre_partiel', {
+              ? texts.of(QuizTextKeys.bilansRevisionFinTitreUne)
+              : texts.of(QuizTextKeys.bilansRevisionFinTitre, {'n': total}))
+        : texts.of(QuizTextKeys.bilansRevisionFinTitrePartiel, {
             'n': found,
             'total': total,
           });
@@ -117,7 +117,7 @@ class _RevisionEndView extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      texts.get('bilans', 'revision_fin_texte'),
+                      texts.of(QuizTextKeys.bilansRevisionFinTexte),
                       textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(
                         size: 14,
@@ -151,7 +151,7 @@ class _RevisionEndView extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: QuizPrimaryButton(
-                label: texts.get('bilans', 'terminer'),
+                label: texts.of(QuizTextKeys.bilansTerminer),
                 tone: QuizButtonTone.revision,
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -188,12 +188,12 @@ class _ItemCard extends StatelessWidget {
     if (card == null) {
       next = '';
     } else if (card.mastered) {
-      next = texts.get('bilans', 'revision_maitrisee');
+      next = texts.of(QuizTextKeys.bilansRevisionMaitrisee);
     } else {
       final days = end.today.daysUntil(card.dueDate);
       next = days <= 1
-          ? texts.get('bilans', 'revision_prochaine_demain')
-          : texts.get('bilans', 'revision_prochaine_dans', {'n': days});
+          ? texts.of(QuizTextKeys.bilansRevisionProchaineDemain)
+          : texts.of(QuizTextKeys.bilansRevisionProchaineDans, {'n': days});
     }
 
     return Container(
@@ -252,7 +252,7 @@ class _ItemCard extends StatelessWidget {
             ReviewStepsTrack(
               labels: [
                 for (final days in steps)
-                  texts.get('jeux', 'revision_palier_jours', {'n': days}),
+                  texts.of(QuizTextKeys.jeuxRevisionPalierJours, {'n': days}),
               ],
               current: card.stepIndex,
               mastered: card.mastered,

@@ -2,6 +2,10 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 
+import 'quiz_text_keys.dart';
+
+export 'quiz_text_keys.dart';
+
 /// Interface texts of the quiz, from the `textes` pack, by section and key
 /// (`question.bravo`). Variables are written `{name}`.
 class QuizTexts {
@@ -32,6 +36,23 @@ class QuizTexts {
       onMissing: (name) =>
           _reportInDebug('missing variable {$name} in $section.$key'),
     );
+  }
+
+  /// The text of [textKey], declared in `QuizTextKeys`. In debug, passing
+  /// other variables than the declared ones is reported.
+  String of(QuizTextKey textKey, [Map<String, Object> variables = const {}]) {
+    assert(() {
+      final passed = variables.keys.toSet();
+      if (passed.length != textKey.variables.length ||
+          !passed.containsAll(textKey.variables)) {
+        _reportInDebug(
+          'variables $passed passed to $textKey, '
+          'which declares ${textKey.variables}',
+        );
+      }
+      return true;
+    }());
+    return get(textKey.section, textKey.key, variables);
   }
 
   static void _reportInDebug(String message) {

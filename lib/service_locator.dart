@@ -64,6 +64,7 @@ import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
 import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
+import 'domain/entities/quiz/quiz_features.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
 import 'domain/repositories/quiz/quiz_progress_repository.dart';
 import 'domain/repositories/quiz/quiz_rules_repository.dart';
@@ -223,7 +224,7 @@ void _registerQuiz() {
           baseUrl: quizContentBaseUrl,
         ),
         store: locator<QuizContentStore>(),
-        packIds: quizPrototypePackIds,
+        packIds: QuizFeatures.requiredPackIds(),
         now: locator<QuizClock>().nowUtc,
       ),
       store: locator<QuizContentStore>(),

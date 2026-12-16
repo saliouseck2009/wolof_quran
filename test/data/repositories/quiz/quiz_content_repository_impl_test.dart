@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:wolof_quran/core/quiz/quiz_config.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_features.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_exception.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
@@ -42,7 +42,7 @@ void main() {
       installer: QuizContentInstaller(
         source: source,
         store: store,
-        packIds: quizPrototypePackIds,
+        packIds: QuizFeatures.requiredPackIds(),
       ),
       store: store,
     );

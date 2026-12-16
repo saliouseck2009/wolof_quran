@@ -125,7 +125,7 @@ class _RevisionView extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            texts.get('jeux', 'revision_titre'),
+                            texts.of(QuizTextKeys.jeuxRevisionTitre),
                             style: QuizTextStyles.poppins(
                               size: 18,
                               weight: FontWeight.w700,
@@ -134,7 +134,7 @@ class _RevisionView extends StatelessWidget {
                           ),
                         ),
                         QuizPill(
-                          text: texts.get('jeux', 'revision_a_revoir', {
+                          text: texts.of(QuizTextKeys.jeuxRevisionARevoir, {
                             'n': remaining,
                           }),
                           background: c.surface,
@@ -167,10 +167,10 @@ class _RevisionView extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(
                       empty
-                          ? texts.get('etats_vides', 'revision_titre')
+                          ? texts.of(QuizTextKeys.etatsVidesRevisionTitre)
                           : remaining == 1
-                          ? texts.get('jeux', 'revision_attend_une')
-                          : texts.get('jeux', 'revision_attendent', {
+                          ? texts.of(QuizTextKeys.jeuxRevisionAttendUne)
+                          : texts.of(QuizTextKeys.jeuxRevisionAttendent, {
                               'n': remaining,
                             }),
                       textAlign: TextAlign.center,
@@ -185,7 +185,7 @@ class _RevisionView extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         empty
-                            ? texts.get('etats_vides', 'revision_texte')
+                            ? texts.of(QuizTextKeys.etatsVidesRevisionTexte)
                             : _context(texts),
                         textAlign: TextAlign.center,
                         style: QuizTextStyles.poppins(
@@ -206,7 +206,7 @@ class _RevisionView extends StatelessWidget {
               children: [
                 if (empty && start.nextDue != null)
                   Text(
-                    texts.get('etats_vides', 'revision_prochaine', {
+                    texts.of(QuizTextKeys.etatsVidesRevisionProchaine, {
                       'jour': quizDayName(start.nextDue!, start.today),
                       'n': start.nextDueCount,
                     }),
@@ -233,7 +233,7 @@ class _RevisionView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          texts.get('jeux', 'revision_paliers'),
+                          texts.of(QuizTextKeys.jeuxRevisionPaliers),
                           style: QuizTextStyles.poppins(
                             size: 14,
                             weight: FontWeight.w700,
@@ -244,7 +244,7 @@ class _RevisionView extends StatelessWidget {
                         ReviewStepsTrack(
                           labels: [
                             for (final days in start.rules.reviewStepsDays)
-                              texts.get('jeux', 'revision_palier_jours', {
+                              texts.of(QuizTextKeys.jeuxRevisionPalierJours, {
                                 'n': days,
                               }),
                           ],
@@ -262,7 +262,7 @@ class _RevisionView extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                 child: QuizPrimaryButton(
                   key: const ValueKey('start-revision'),
-                  label: texts.get('jeux', 'commencer_revision'),
+                  label: texts.of(QuizTextKeys.jeuxCommencerRevision),
                   icon: Icons.play_arrow_rounded,
                   tone: QuizButtonTone.revision,
                   onPressed: onStart,
@@ -283,8 +283,8 @@ class _RevisionView extends StatelessWidget {
     if (days.isEmpty) return '';
     final day = quizDayName(days.last, start.today);
     return start.due.length == 1
-        ? texts.get('jeux', 'revision_manquee_une', {'jour': day})
-        : texts.get('jeux', 'revision_manquees', {'jour': day});
+        ? texts.of(QuizTextKeys.jeuxRevisionManqueeUne, {'jour': day})
+        : texts.of(QuizTextKeys.jeuxRevisionManquees, {'jour': day});
   }
 }
 
@@ -315,7 +315,7 @@ class _CardRow extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            texts.get('question', 'revision_arabe'),
+            texts.of(QuizTextKeys.questionRevisionArabe),
             textDirection: TextDirection.rtl,
             style: QuizTextStyles.arabic(
               size: 22,
@@ -328,7 +328,7 @@ class _CardRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  texts.get('jeux', 'recits_titre').toUpperCase(),
+                  texts.of(QuizTextKeys.jeuxRecitsTitre).toUpperCase(),
                   style: QuizTextStyles.poppins(
                     size: 12,
                     weight: FontWeight.w700,
@@ -337,7 +337,7 @@ class _CardRow extends StatelessWidget {
                 ),
                 if (missed != null)
                   Text(
-                    texts.get('jeux', 'revision_ligne_manquee', {
+                    texts.of(QuizTextKeys.jeuxRevisionLigneManquee, {
                       'jour': quizDayName(missed, today),
                     }),
                     style: QuizTextStyles.poppins(size: 14, color: c.ink),

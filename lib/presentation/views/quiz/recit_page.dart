@@ -78,8 +78,8 @@ class _RecitView extends StatelessWidget {
                     isLast: i == overview.manches.length - 1,
                     texts: texts,
                     playLabel: overview.notStarted
-                        ? texts.get('jeux', 'commencer_recit')
-                        : texts.get('jeux', 'jouer_manche', {
+                        ? texts.of(QuizTextKeys.jeuxCommencerRecit)
+                        : texts.of(QuizTextKeys.jeuxJouerManche, {
                             'm': overview.manches[i].manche.number,
                           }),
                     onPlay: () => _play(context, overview.manches[i].manche.id),
@@ -93,7 +93,7 @@ class _RecitView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  texts.get('jeux', 'lire_dans_sourates'),
+                  texts.of(QuizTextKeys.jeuxLireDansSourates),
                   style: QuizTextStyles.poppins(
                     size: 14,
                     weight: FontWeight.w700,
@@ -184,7 +184,9 @@ class _Header extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                texts.get('jeux', 'recit_label').toUpperCase(),
+                                texts
+                                    .of(QuizTextKeys.jeuxRecitLabel)
+                                    .toUpperCase(),
                                 style: QuizTextStyles.poppins(
                                   size: 12,
                                   weight: FontWeight.w700,
@@ -200,7 +202,7 @@ class _Header extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                texts.get('jeux', 'recit_resume', {
+                                texts.of(QuizTextKeys.jeuxRecitResume, {
                                   'm': total,
                                   'n': recit.questionCount,
                                 }),
@@ -225,7 +227,7 @@ class _Header extends StatelessWidget {
                     const SizedBox(height: 12),
                     if (overview.notStarted)
                       Text(
-                        texts.get('etats_vides', 'recit_pas_commence', {
+                        texts.of(QuizTextKeys.etatsVidesRecitPasCommence, {
                           'n': recit.maxStars,
                         }),
                         style: QuizTextStyles.poppins(
@@ -246,7 +248,7 @@ class _Header extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        texts.get('jeux', 'recit_progression', {
+                        texts.of(QuizTextKeys.jeuxRecitProgression, {
                           'm': overview.finishedCount,
                           'total': total,
                           'n': overview.stars,
@@ -346,7 +348,7 @@ class _MancheRow extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            texts.get('jeux', 'manche_entete', {
+                            texts.of(QuizTextKeys.jeuxMancheEntete, {
                               'm': manche.number,
                               'n': manche.questionCount,
                             }).toUpperCase(),
@@ -374,9 +376,10 @@ class _MancheRow extends StatelessWidget {
                         else if (locked)
                           Flexible(
                             child: Text(
-                              texts.get('etats_vides', 'manche_verrouillee', {
-                                'm': manche.number - 1,
-                              }),
+                              texts.of(
+                                QuizTextKeys.etatsVidesMancheVerrouillee,
+                                {'m': manche.number - 1},
+                              ),
                               style: QuizTextStyles.poppins(
                                 size: 12,
                                 color: c.inkSecondary,
@@ -415,7 +418,7 @@ class _MancheRow extends StatelessWidget {
                       else
                         QuizTextButton(
                           key: ValueKey('replay-${manche.id}'),
-                          label: texts.get('jeux', 'jouer_manche', {
+                          label: texts.of(QuizTextKeys.jeuxJouerManche, {
                             'm': manche.number,
                           }),
                           color: c.green,
