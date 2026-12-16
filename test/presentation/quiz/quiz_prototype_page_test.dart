@@ -21,7 +21,10 @@ class _FakeRepository implements QuizContentRepository {
   _FakeRepository({this.installedSummary, this.error});
 
   @override
-  Future<QuizContentUpdate> update({bool force = false}) async {
+  Future<QuizContentUpdate> update({
+    bool force = false,
+    void Function(int doneBytes, int totalBytes)? onProgress,
+  }) async {
     updates++;
     return QuizContentUpdate(
       content: null,

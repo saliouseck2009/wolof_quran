@@ -96,7 +96,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | Fait (16/12) | c917f9e | `QuizFeatures` + `QuizFeature` (`lib/domain/entities/quiz/quiz_features.dart`) : capacités de l'app ∩ `regles` ; packs à installer tirés des capacités. Clés de textes déclarées dans `QuizTextKeys` (`quiz_text_keys.dart`), lues par `QuizTexts.of` ; les 68 appels du prototype migrés. `QuizRules` lit `manche_rapide.questions` et connaît `question_du_jour` et `manche_rapide` par défaut. 6 tests de fonctionnalités, 69 tests de clés (existence et variables) |
 | V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | Fait (16/12) | dce8d22 | `QuizContentSource.readIfChanged` (`If-None-Match`, 304), `QuizContentInstaller.installIfChanged` (pack à empreinte inchangée copié depuis la version installée, contrôlé à nouveau ; `QuizAppUpdateRequired`), `QuizContentRepositoryImpl.update({force})` (une vérification par jour, état dans `update_state.json` : ETag, jour, version d'app demandée ; deux appels simultanés partagent la même vérification), `refreshIfInstalled()` appelé au lancement de l'app (`main.dart`), `compareAppVersions`. 10 tests de l'installateur, 8 du dépôt, 1 de versions |
 | V2 | Retraits pendant une partie et en révision | 1 | Fait (16/12) | cc72e57 | À la reprise (`StartManche`, `StartRevision`), `dropWithdrawnItems` sort de la file les questions retirées, jouées ou non (`QuizProgressRepository.removeItems`, une transaction) ; la partie se termine si rien ne reste. Résultat et étoiles sur les questions encore dans la file (`QuizSession.activeItemIndices`, aussi utilisé par la barre, le compteur et FunRevFin). `playableDueCards` supprime les cartes sans variante valide (`deleteCards`), à l'ouverture de FunRev et au lancement d'une révision. 8 tests sur vraie base, retraits publiés par un vrai manifeste installé |
-| V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | À faire | | |
+| V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | Fait (16/12) | COMMIT_V3 | `QuizEntryPage` (route `/quiz`, porte du quiz) : contenu installé → ouvre la destination tout de suite (page prototype en attendant l'accueil de V7) et vérifie la mise à jour en arrière-plan ; sinon FunContenuPrep avec la progression réelle (octets compressés, `onProgress` de l'installateur), FunContenuHorsLigne (« Réessayer », « Retour à la lecture ») ou écran « mise à jour de l'app » (`app_version_min`, ouvre la page du store). Textes : section `contenu` du pack, copiés dans `quiz_bootstrap_texts.dart` (test d'égalité). 5 couleurs ajoutées à `QuizColors`. La tuile « Quiz (prototype) » passe par `/quiz`. 6 tests de widgets, 1 test des textes copiés |
 | V6 | Activité quotidienne, série, jour de grâce (proposition à valider) | 1,5 | À faire | | |
 | V5 | Planificateur de notifications commun (proposition à valider) | 1 | À faire | | |
 | V9 | Tous les récits et manche rapide | 2 | À faire | | |
@@ -159,6 +159,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V2) Une partie dont toutes les questions sont retirées se termine sans étoiles et **sans** résultat de manche : elle ne débloque pas la manche suivante (le brief proposait l'inverse, « à confirmer »). Raison : `best_stars` est obligatoire, et ce cas ne peut pas arriver avec le contenu actuel (une manche est faite de ses questions v1 ; si elles étaient toutes retirées, la manche n'aurait plus de question dans le pack et ne se jouerait plus). À revoir si Saliou préfère le déblocage.
 - (16/12, V2) Une question est « retirée » pour une partie quand le catalogue installé ne la donne plus (`RecitsCatalog.question(id) == null`), donc aussi si elle disparaissait du pack. Les retraits s'appliquent à la reprise d'une partie, pas pendant qu'un écran de question est ouvert : la mise à jour du contenu se fait au lancement et à l'ouverture du quiz.
 - (16/12, V2) Seules les cartes **dues** sont nettoyées (à l'ouverture de FunRev et au lancement de la révision) ; une carte future sans variante le sera le jour où elle devient due. Le compteur « N à revoir » ne compte donc jamais une carte injouable.
+- (16/12, V3) FunContenuPrep : « Commencer » s'active quand le contenu est prêt, comme la maquette (pas de passage automatique). La barre est verte unie (la maquette a un dégradé vert → vert succès).
+- (16/12, V3) Libellé du paquet : « Récits et versets » au lieu de « Récits, sourates, versets » (le pack `sourates` n'est plus téléchargé, Q1). Taille annoncée hors connexion : « 0,1 Mo » écrit dans le texte (le manifeste n'est pas lisible sans réseau ; les 3 packs font 67 Ko compressés), au lieu de « 0,2 Mo ».
+- (16/12, V3) Écran « mise à jour de l'app » sans maquette : même mise en page que FunContenuHorsLigne, sans pastille. Il n'apparaît que sans contenu installé ; avec un contenu installé, le quiz garde ce contenu sans rien dire (V1).
+- (16/12, V3) Hors `quiz/` : route `/quiz` dans `AppRoutes`, tuile de développement de l'accueil vers `/quiz`.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -204,6 +208,23 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `bilans.revision_maitrisee` | Maîtrisée : elle ne reviendra plus | FunRevFin |
 | `bilans.terminer` | Terminer | FunRevFin |
 | `hudhud.manche_finie` | Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}. | FunBilan, FunBilanFin |
+| `contenu.titre` | Quiz | FunContenuPrep, FunContenuHorsLigne |
+| `contenu.prep_titre` | Je prépare tes questions… | FunContenuPrep |
+| `contenu.prep_sous_titre` | Une seule fois, quelques secondes. | FunContenuPrep |
+| `contenu.prep_paquet` | Récits et versets | FunContenuPrep |
+| `contenu.prep_taille` | {fait} / {total} Mo | FunContenuPrep |
+| `contenu.prep_hors_ligne` | Ensuite, le quiz marche sans connexion. | FunContenuPrep |
+| `contenu.prep_mises_a_jour` | Les questions se mettent à jour toutes seules quand on en corrige ou en ajoute. | FunContenuPrep |
+| `contenu.prep_bouton_attente` | Commencer · bientôt prêt | FunContenuPrep |
+| `contenu.prep_bouton` | Commencer | FunContenuPrep |
+| `contenu.hors_ligne_titre` | Il me faut une connexion, juste une fois | FunContenuHorsLigne |
+| `contenu.hors_ligne_texte` | Pour ta première visite, le quiz télécharge ses questions (0,1 Mo). Ensuite, il marche sans connexion. | FunContenuHorsLigne |
+| `contenu.hors_ligne_badge` | Pas de connexion pour l’instant | FunContenuHorsLigne |
+| `contenu.reessayer` | Réessayer | FunContenuHorsLigne |
+| `contenu.retour_lecture` | Retour à la lecture | FunContenuHorsLigne, mise à jour |
+| `contenu.maj_titre` | Une mise à jour de l’app est nécessaire | Mise à jour de l'app (sans maquette) |
+| `contenu.maj_texte` | Les questions du quiz demandent la version {version} de Coran Wolof. Mets l’app à jour pour continuer. | Mise à jour de l'app |
+| `contenu.maj_bouton` | Mettre à jour l’app | Mise à jour de l'app |
 
 ## Manques de contenu constatés
 
@@ -211,6 +232,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | --- | --- | --- |
 | 15/12 | Pas de phrase de bilan par manche (FunBilan montre une phrase propre à la manche) | Phrase générique du pack : `hudhud.manche_finie` (ajoutée le 16/12) |
 | 16/12 | 38 textes d'interface manquants pour les écrans du prototype (voir la liste ci-dessus) | Ajoutés à `textes-quiz.json`, `dist/` reconstruit : version `20261215-b5f96e4e`, publiée dans `wolof_quran_content` le 16/12 |
+| 16/12 | 17 textes des écrans de préparation du contenu (section `contenu`, V3) | Ajoutés à `textes-quiz.json`, `dist/` reconstruit : version `20261216-04dcca27`. **Pas encore publiée** dans `wolof_quran_content` ; l'app n'en a pas besoin pour ces écrans (copie embarquée), mais la publier garde le pack à jour |
 | 15/12 | Pas de liste de noms de sourates translittérés (« Al-Qasas » dans les maquettes, « Al Qasas » dans le package `quran`) | Noms du package, comme le reste de l'app |
 
 ## Points d'arrêt

@@ -23,12 +23,22 @@ class QuizContentRepositoryImpl implements QuizContentRepository {
        _today = today ?? LocalDate.today;
 
   @override
-  Future<QuizContentUpdate> update({bool force = false}) {
-    // Two callers at once (app launch and quiz opening) share one check.
-    return _running ??= _update(force).whenComplete(() => _running = null);
+  Future<QuizContentUpdate> update({
+    bool force = false,
+    void Function(int doneBytes, int totalBytes)? onProgress,
+  }) {
+    // Two callers at once (app launch and quiz opening) share one check;
+    // only the first one gets the progress.
+    return _running ??= _update(
+      force,
+      onProgress,
+    ).whenComplete(() => _running = null);
   }
 
-  Future<QuizContentUpdate> _update(bool force) async {
+  Future<QuizContentUpdate> _update(
+    bool force,
+    void Function(int, int)? onProgress,
+  ) async {
     final state = await _store.readUpdateState();
     final current = await _store.readCurrent();
     final today = _today();
@@ -41,7 +51,10 @@ class QuizContentRepositoryImpl implements QuizContentRepository {
       );
     }
     try {
-      final result = await _installer.installIfChanged(etag: state.etag);
+      final result = await _installer.installIfChanged(
+        etag: state.etag,
+        onProgress: onProgress,
+      );
       await _store.writeUpdateState(
         QuizUpdateState(etag: result.etag, checkedOn: today),
       );

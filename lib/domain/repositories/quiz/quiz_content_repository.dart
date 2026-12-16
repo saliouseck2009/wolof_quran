@@ -7,8 +7,12 @@ abstract class QuizContentRepository {
   /// the result carries the error.
   ///
   /// Checks at most once a day once content is installed, unless [force];
-  /// without installed content it always tries.
-  Future<QuizContentUpdate> update({bool force = false});
+  /// without installed content it always tries. [onProgress] gets the
+  /// compressed bytes downloaded and the total, during an install.
+  Future<QuizContentUpdate> update({
+    bool force = false,
+    void Function(int doneBytes, int totalBytes)? onProgress,
+  });
 
   /// The daily [update], only for users who already have the content (it
   /// runs at app launch: people who never opened the quiz download

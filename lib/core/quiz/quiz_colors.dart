@@ -125,8 +125,28 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// « Écouter le tafsir » chip text.
   final Color referenceInk;
 
+  /// Body text of the content and empty screens.
+  final Color inkBody;
+
+  /// Circle behind Hudhud, and notices.
+  final Color halo;
+
+  /// Circle behind Hudhud when something is missing.
+  final Color haloMuted;
+
+  /// A main button that is not ready yet.
+  final Color buttonWaiting;
+
+  /// Text of a notice on [halo].
+  final Color onNotice;
+
   const QuizColors({
     required this.referenceInk,
+    required this.inkBody,
+    required this.halo,
+    required this.haloMuted,
+    required this.buttonWaiting,
+    required this.onNotice,
     required this.revisionHeaderEnd,
     required this.revisionHeader,
     required this.onStreak,
@@ -207,6 +227,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
     onDisabled: Color(0xFFA3ACA9),
     streak: Color(0xFFF6B34A),
     streakStroke: Color(0xFFE8763A),
+    inkBody: Color(0xFF3E4A47),
+    halo: Color(0xFFFFF4D6),
+    haloMuted: Color(0xFFECE8DC),
+    buttonWaiting: Color(0xFFC9D6D2),
+    onNotice: Color(0xFF4A3A10),
   );
 
   static QuizColors of(BuildContext context) =>
@@ -215,6 +240,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
   @override
   QuizColors copyWith({
     Color? referenceInk,
+    Color? inkBody,
+    Color? halo,
+    Color? haloMuted,
+    Color? buttonWaiting,
+    Color? onNotice,
     Color? revisionHeaderEnd,
     Color? revisionHeader,
     Color? onStreak,
@@ -256,6 +286,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
   }) {
     return QuizColors(
       referenceInk: referenceInk ?? this.referenceInk,
+      inkBody: inkBody ?? this.inkBody,
+      halo: halo ?? this.halo,
+      haloMuted: haloMuted ?? this.haloMuted,
+      buttonWaiting: buttonWaiting ?? this.buttonWaiting,
+      onNotice: onNotice ?? this.onNotice,
       revisionHeaderEnd: revisionHeaderEnd ?? this.revisionHeaderEnd,
       revisionHeader: revisionHeader ?? this.revisionHeader,
       onStreak: onStreak ?? this.onStreak,
@@ -302,6 +337,11 @@ class QuizColors extends ThemeExtension<QuizColors> {
     if (other is! QuizColors) return this;
     return QuizColors(
       referenceInk: Color.lerp(referenceInk, other.referenceInk, t)!,
+      inkBody: Color.lerp(inkBody, other.inkBody, t)!,
+      halo: Color.lerp(halo, other.halo, t)!,
+      haloMuted: Color.lerp(haloMuted, other.haloMuted, t)!,
+      buttonWaiting: Color.lerp(buttonWaiting, other.buttonWaiting, t)!,
+      onNotice: Color.lerp(onNotice, other.onNotice, t)!,
       revisionHeaderEnd: Color.lerp(
         revisionHeaderEnd,
         other.revisionHeaderEnd,

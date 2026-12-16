@@ -52,7 +52,13 @@ class QuizContentInstaller {
   /// Throws [QuizAppUpdateRequired] when the content needs a newer app,
   /// and [QuizContentException] on any other failure; the installed
   /// version stays in both cases.
-  Future<QuizInstallResult> installIfChanged({String? etag}) async {
+  ///
+  /// [onProgress] gets the compressed bytes downloaded so far and the
+  /// total to download, once the manifest is read and after each pack.
+  Future<QuizInstallResult> installIfChanged({
+    String? etag,
+    QuizInstallProgress? onProgress,
+  }) async {
     final current = await _store.readCurrent();
     final complete =
         current != null && _packIds.every(current.packIds.contains);
@@ -80,17 +86,23 @@ class QuizContentInstaller {
     final version = manifest.contentVersion;
     final dir = await _store.versionDir(version);
     try {
-      for (final id in _packIds) {
-        final pack = manifest.pack(id);
-        if (pack == null) {
-          throw QuizContentException(
-            'Pack "$id" missing from manifest $version',
-          );
-        }
-        final target = await _store.packFile(version, id);
-        if (!await _reuseInstalledPack(current, id, pack, target)) {
+      final packs = [
+        for (final id in _packIds)
+          manifest.pack(id) ??
+              (throw QuizContentException(
+                'Pack "$id" missing from manifest $version',
+              )),
+      ];
+      final total = packs.fold(0, (sum, pack) => sum + pack.gzBytes);
+      var done = 0;
+      onProgress?.call(done, total);
+      for (final pack in packs) {
+        final target = await _store.packFile(version, pack.id);
+        if (!await _reuseInstalledPack(current, pack.id, pack, target)) {
           await _store.writeAtomically(target, await _downloadPack(pack));
         }
+        done += pack.gzBytes;
+        onProgress?.call(done, total);
       }
       final content = InstalledQuizContent(
         contentVersion: version,
@@ -210,6 +222,9 @@ class QuizContentInstaller {
     }
   }
 }
+
+/// Progress of an install: compressed bytes done and to do.
+typedef QuizInstallProgress = void Function(int doneBytes, int totalBytes);
 
 /// What [QuizContentInstaller.installIfChanged] did.
 class QuizInstallResult {

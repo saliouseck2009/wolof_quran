@@ -17,6 +17,43 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const contenuTitre = QuizTextKey('contenu', 'titre');
+  static const contenuPrepTitre = QuizTextKey('contenu', 'prep_titre');
+  static const contenuPrepSousTitre = QuizTextKey('contenu', 'prep_sous_titre');
+  static const contenuPrepPaquet = QuizTextKey('contenu', 'prep_paquet');
+  static const contenuPrepTaille = QuizTextKey('contenu', 'prep_taille', {
+    'fait',
+    'total',
+  });
+  static const contenuPrepHorsLigne = QuizTextKey('contenu', 'prep_hors_ligne');
+  static const contenuPrepMisesAJour = QuizTextKey(
+    'contenu',
+    'prep_mises_a_jour',
+  );
+  static const contenuPrepBoutonAttente = QuizTextKey(
+    'contenu',
+    'prep_bouton_attente',
+  );
+  static const contenuPrepBouton = QuizTextKey('contenu', 'prep_bouton');
+  static const contenuHorsLigneTitre = QuizTextKey(
+    'contenu',
+    'hors_ligne_titre',
+  );
+  static const contenuHorsLigneTexte = QuizTextKey(
+    'contenu',
+    'hors_ligne_texte',
+  );
+  static const contenuHorsLigneBadge = QuizTextKey(
+    'contenu',
+    'hors_ligne_badge',
+  );
+  static const contenuReessayer = QuizTextKey('contenu', 'reessayer');
+  static const contenuRetourLecture = QuizTextKey('contenu', 'retour_lecture');
+  static const contenuMajTitre = QuizTextKey('contenu', 'maj_titre');
+  static const contenuMajTexte = QuizTextKey('contenu', 'maj_texte', {
+    'version',
+  });
+  static const contenuMajBouton = QuizTextKey('contenu', 'maj_bouton');
   static const bilansARevoir = QuizTextKey('bilans', 'a_revoir');
   static const bilansAvecIndice = QuizTextKey('bilans', 'avec_indice');
   static const bilansBilanTitreFin = QuizTextKey('bilans', 'bilan_titre_fin', {
@@ -243,6 +280,23 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    contenuTitre,
+    contenuPrepTitre,
+    contenuPrepSousTitre,
+    contenuPrepPaquet,
+    contenuPrepTaille,
+    contenuPrepHorsLigne,
+    contenuPrepMisesAJour,
+    contenuPrepBoutonAttente,
+    contenuPrepBouton,
+    contenuHorsLigneTitre,
+    contenuHorsLigneTexte,
+    contenuHorsLigneBadge,
+    contenuReessayer,
+    contenuRetourLecture,
+    contenuMajTitre,
+    contenuMajTexte,
+    contenuMajBouton,
     bilansARevoir,
     bilansAvecIndice,
     bilansBilanTitreFin,

@@ -12,3 +12,8 @@ const String quizContentBaseUrl = String.fromEnvironment(
 /// Shows the quiz prototype entry on the home page. Off in release builds
 /// unless built with `--dart-define=QUIZ_PROTOTYPE=true`.
 const bool quizPrototypeEnabled = bool.fromEnvironment('QUIZ_PROTOTYPE');
+
+/// Store pages of the app, opened when the quiz content needs a newer app.
+const String quizStoreUrlAndroid =
+    'https://play.google.com/store/apps/details?id=com.saliouseck.wolofquran';
+const String quizStoreUrlIos = 'https://apps.apple.com/app/id6761394820';
