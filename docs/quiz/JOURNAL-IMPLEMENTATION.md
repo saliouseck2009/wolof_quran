@@ -93,7 +93,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | Fait (16/12) | COMMIT_V4 | `QuizFeatures` + `QuizFeature` (`lib/domain/entities/quiz/quiz_features.dart`) : capacités de l'app ∩ `regles` ; packs à installer tirés des capacités. Clés de textes déclarées dans `QuizTextKeys` (`quiz_text_keys.dart`), lues par `QuizTexts.of` ; les 68 appels du prototype migrés. `QuizRules` lit `manche_rapide.questions` et connaît `question_du_jour` et `manche_rapide` par défaut. 6 tests de fonctionnalités, 69 tests de clés (existence et variables) |
+| V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | Fait (16/12) | c917f9e | `QuizFeatures` + `QuizFeature` (`lib/domain/entities/quiz/quiz_features.dart`) : capacités de l'app ∩ `regles` ; packs à installer tirés des capacités. Clés de textes déclarées dans `QuizTextKeys` (`quiz_text_keys.dart`), lues par `QuizTexts.of` ; les 68 appels du prototype migrés. `QuizRules` lit `manche_rapide.questions` et connaît `question_du_jour` et `manche_rapide` par défaut. 6 tests de fonctionnalités, 69 tests de clés (existence et variables) |
 | V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | À faire | | |
 | V2 | Retraits pendant une partie et en révision | 1 | À faire | | |
 | V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | À faire | | |
