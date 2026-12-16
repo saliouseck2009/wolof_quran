@@ -29,7 +29,9 @@
     "choisis_ton_jeu": "Choisis ton jeu",
     "recits_sous_titre_debut": "Commence par Adam",
     "recits_sous_titre_en_cours": "{prophete} · manche {m} sur {total}",
-    "jours_un": "1 jour"
+    "jours_un": "1 jour",
+    "recits_badge": "{n} RÉCITS",
+    "qdj_faite_titre_erreur": "Jour validé. La prochaine arrive demain"
   },
   "jeux": {
     "recits_titre": "Récits du Coran",
