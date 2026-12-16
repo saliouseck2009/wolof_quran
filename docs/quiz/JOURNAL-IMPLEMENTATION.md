@@ -185,7 +185,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine avec les suivants ») : T3 et T4 ont été codés selon `PROPOSITION-T3-T4.md`, avec mes réponses à ses 5 questions (section « Décisions à valider »). Rien n'a été poussé.
 
-**Fait.** T1 à T9 sur `feat/quiz`, un commit par tâche (plus un commit de contenu pour les textes). `fvm flutter analyze` : aucun problème. `fvm flutter test` : 523 tests verts (dont environ 150 du quiz), 1 échec, le test AyahPlayButton déjà connu, qui échoue aussi sur `main`. Trois passes complètes identiques.
+**Fait.** T1 à T9 sur `feat/quiz`, un commit par tâche (plus un commit de contenu pour les textes). `fvm flutter analyze` : aucun problème. `fvm flutter test` : 523 tests verts (dont 138 du quiz), 1 échec, le test AyahPlayButton déjà connu, qui échoue aussi sur `main`. Trois passes complètes identiques.
 
 **Vérifié sur simulateur iOS** (copie du dépôt, contenu local de `dist/` parce que les nouveaux textes ne sont pas encore en ligne) :
 1. FunRecitNew, puis la manche 1 : FunQuestion, FunQVerset, Bravo « Trouvé avec un indice », Presque ! avec la note de révision.
