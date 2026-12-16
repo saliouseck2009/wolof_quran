@@ -97,10 +97,10 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | Fait (16/12) | dce8d22 | `QuizContentSource.readIfChanged` (`If-None-Match`, 304), `QuizContentInstaller.installIfChanged` (pack à empreinte inchangée copié depuis la version installée, contrôlé à nouveau ; `QuizAppUpdateRequired`), `QuizContentRepositoryImpl.update({force})` (une vérification par jour, état dans `update_state.json` : ETag, jour, version d'app demandée ; deux appels simultanés partagent la même vérification), `refreshIfInstalled()` appelé au lancement de l'app (`main.dart`), `compareAppVersions`. 10 tests de l'installateur, 8 du dépôt, 1 de versions |
 | V2 | Retraits pendant une partie et en révision | 1 | Fait (16/12) | cc72e57 | À la reprise (`StartManche`, `StartRevision`), `dropWithdrawnItems` sort de la file les questions retirées, jouées ou non (`QuizProgressRepository.removeItems`, une transaction) ; la partie se termine si rien ne reste. Résultat et étoiles sur les questions encore dans la file (`QuizSession.activeItemIndices`, aussi utilisé par la barre, le compteur et FunRevFin). `playableDueCards` supprime les cartes sans variante valide (`deleteCards`), à l'ouverture de FunRev et au lancement d'une révision. 8 tests sur vraie base, retraits publiés par un vrai manifeste installé |
 | V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | Fait (16/12) | 3728041 | `QuizEntryPage` (route `/quiz`, porte du quiz) : contenu installé → ouvre la destination tout de suite (page prototype en attendant l'accueil de V7) et vérifie la mise à jour en arrière-plan ; sinon FunContenuPrep avec la progression réelle (octets compressés, `onProgress` de l'installateur), FunContenuHorsLigne (« Réessayer », « Retour à la lecture ») ou écran « mise à jour de l'app » (`app_version_min`, ouvre la page du store). Textes : section `contenu` du pack, copiés dans `quiz_bootstrap_texts.dart` (test d'égalité). 5 couleurs ajoutées à `QuizColors`. La tuile « Quiz (prototype) » passe par `/quiz`. 6 tests de widgets, 1 test des textes copiés |
-| V6 | Activité quotidienne, série, jour de grâce (proposition à valider) | 1,5 | À faire | | |
-| V5 | Planificateur de notifications commun (proposition à valider) | 1 | À faire | | |
+| V6 | Activité quotidienne, série, jour de grâce (proposition à valider) | 1,5 | Proposition écrite (16/12), en attente | | `PROPOSITION-BLOC-B.md`, partie 1 |
+| V5 | Planificateur de notifications commun (proposition à valider) | 1 | Proposition écrite (16/12), en attente | | `PROPOSITION-BLOC-B.md`, partie 2 |
 | V9 | Tous les récits et manche rapide | 2 | À faire | | |
-| V8 | Question du jour | 2 | À faire | | |
+| V8 | Question du jour | 2 | À faire | | Stockage proposé dans `PROPOSITION-BLOC-B.md`, partie 3 (table `quiz_daily_picks`, base v6) |
 | V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | À faire | | |
 | V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
 | V14 | Navigation et liens profonds | 0,5 | À faire | | |
@@ -293,3 +293,9 @@ Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine 
 - Une partie dont toutes les questions sont retirées ne débloque pas la manche suivante (cas impossible avec le contenu actuel). D'accord ?
 - Les libellés de FunContenuPrep : « Récits et versets » et « (0,1 Mo) » au lieu de la maquette (sourates retirées par Q1).
 - Publier `20261216-04dcca27` maintenant ou avec le prochain lot ?
+
+### Point d'arrêt B · propositions avant de coder (16/12)
+
+`PROPOSITION-BLOC-B.md` : V6 (page lue = 5 s affichée, avec ou sans objectif ; 3 appels dans le lecteur ; série calculée par une fonction pure), V5 (`AppNotifications` seul propriétaire du plugin, plages d'identifiants et préfixe `quiz:`, la lecture n'annule plus que ses rappels, toucher de lancement gardé pour le premier abonné) et le stockage de la question du jour (table `quiz_daily_picks` en base v6, partie de sorte `qdj`). Rien n'est codé. Questions B1 à B7 dans le document, avec mes recommandations.
+
+Constat en lisant le code : aujourd'hui, un toucher sur une notification qui n'est pas celle d'un objectif ouvre la page des objectifs, et le toucher qui lance l'app peut se perdre si personne n'écoute encore. V5 corrige les deux.
