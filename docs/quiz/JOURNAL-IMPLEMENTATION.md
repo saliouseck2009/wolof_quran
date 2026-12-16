@@ -6,7 +6,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 
 - Repo public : https://github.com/saliouseck2009/wolof_quran_content
 - URL de base (dossier qui contient `manifest.json`) : `https://raw.githubusercontent.com/saliouseck2009/wolof_quran_content/main/`
-- Version en ligne : `20261215-291898ac` (mise en ligne le 15/12, les 10 packs vérifiés par SHA-256 via les liens raw)
+- Version en ligne : `20261215-b5f96e4e` (mise en ligne le 16/12 par Claude Code à la demande de Saliou : seul le pack `textes` a changé, commit du pack `78545a0` puis du manifeste `6d8e665` ; les 10 packs vérifiés par SHA-256 via les liens raw). Version précédente : `20261215-291898ac` (15/12), ses packs restent en ligne
 - Mise à jour : `build_content.py`, puis copier dans ce repo les nouveaux packs et `manifest.json` (un seul commit suffit : les nouveaux packs ont un nouveau nom) ; ne jamais supprimer les anciens packs. GitHub met les fichiers raw en cache 5 minutes.
 
 ## État des tâches
@@ -200,7 +200,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | Date | Manque | Contournement |
 | --- | --- | --- |
 | 15/12 | Pas de phrase de bilan par manche (FunBilan montre une phrase propre à la manche) | Phrase générique du pack : `hudhud.manche_finie` (ajoutée le 16/12) |
-| 16/12 | 38 textes d'interface manquants pour les écrans du prototype (voir la liste ci-dessus) | Ajoutés à `textes-quiz.json`, `dist/` reconstruit : version `20261215-b5f96e4e`. **À publier** dans `wolof_quran_content` : tant que ce n'est pas fait, l'app téléchargée affiche ces textes sous la forme `section.clé` |
+| 16/12 | 38 textes d'interface manquants pour les écrans du prototype (voir la liste ci-dessus) | Ajoutés à `textes-quiz.json`, `dist/` reconstruit : version `20261215-b5f96e4e`, publiée dans `wolof_quran_content` le 16/12 |
 | 15/12 | Pas de liste de noms de sourates translittérés (« Al-Qasas » dans les maquettes, « Al Qasas » dans le package `quran`) | Noms du package, comme le reste de l'app |
 
 ## Points d'arrêt
