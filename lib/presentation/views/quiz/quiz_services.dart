@@ -9,6 +9,7 @@ import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/practice_activity_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
+import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
@@ -34,6 +35,7 @@ class QuizServices {
   final QuizSettingsRepository settings;
   final SyncQuizReminderUseCase syncReminder;
   final ResetQuizUseCase resetQuiz;
+  final LoadMedalsUseCase medals;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -54,6 +56,7 @@ class QuizServices {
     required this.settings,
     required this.syncReminder,
     required this.resetQuiz,
+    required this.medals,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

@@ -106,10 +106,10 @@ void main() {
       expect(
         texts.get('bilans', 'medaille_progression', {
           'prophete': 'Musa',
-          'm': 1,
+          'm': 2,
           'total': 3,
         }),
-        'Médaille de Musa · 1 manche(s) sur 3',
+        'Médaille de Musa · 2 manches sur 3',
       );
     });
 

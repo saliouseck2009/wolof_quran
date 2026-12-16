@@ -74,12 +74,16 @@ class MancheResult extends Equatable {
   final int lastStars;
   final int completedCount;
 
+  /// When the round was finished the first time, in UTC.
+  final DateTime? firstCompletedAt;
+
   const MancheResult({
     required this.mancheId,
     required this.recitId,
     required this.bestStars,
     required this.lastStars,
     required this.completedCount,
+    this.firstCompletedAt,
   });
 
   @override
@@ -89,6 +93,7 @@ class MancheResult extends Equatable {
     bestStars,
     lastStars,
     completedCount,
+    firstCompletedAt,
   ];
 }
 

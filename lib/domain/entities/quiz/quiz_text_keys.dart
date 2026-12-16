@@ -17,6 +17,118 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const partageMessageRecit = QuizTextKey('partage', 'message_recit', {
+    'prophete',
+  });
+  static const partageImageBas = QuizTextKey('partage', 'image_bas');
+  static const partageImageDecouvre = QuizTextKey('partage', 'image_decouvre');
+  static const partageImageProgressionUne = QuizTextKey(
+    'partage',
+    'image_progression_une',
+    {'total'},
+  );
+  static const partageImageProgression = QuizTextKey(
+    'partage',
+    'image_progression',
+    {'n', 'total'},
+  );
+  static const partageImageTitre = QuizTextKey('partage', 'image_titre');
+  static const partageImageApp = QuizTextKey('partage', 'image_app');
+  static const partageBoutonPartager = QuizTextKey(
+    'partage',
+    'bouton_partager',
+  );
+  static const partageEcranTexte = QuizTextKey('partage', 'ecran_texte');
+  static const partageEcranTitre = QuizTextKey('partage', 'ecran_titre');
+  static const partagePartagerMaMedaille = QuizTextKey(
+    'partage',
+    'partager_ma_medaille',
+  );
+  static const partagePartager = QuizTextKey('partage', 'partager');
+  static const bilansMedailleManchesFaitesUne = QuizTextKey(
+    'bilans',
+    'medaille_manches_faites_une',
+    {'m'},
+  );
+  static const bilansMedailleManchesFaites = QuizTextKey(
+    'bilans',
+    'medaille_manches_faites',
+    {'m', 'total'},
+  );
+  static const bilansMedailleObtenueCourt = QuizTextKey(
+    'bilans',
+    'medaille_obtenue_court',
+    {'date'},
+  );
+  static const bilansMedailleAGagner = QuizTextKey(
+    'bilans',
+    'medaille_a_gagner',
+  );
+  static const bilansMedailleEnCours = QuizTextKey(
+    'bilans',
+    'medaille_en_cours',
+  );
+  static const bilansMedailleObtenue = QuizTextKey(
+    'bilans',
+    'medaille_obtenue',
+  );
+  static const bilansReprendre = QuizTextKey('bilans', 'reprendre');
+  static const bilansMedailleProchaine = QuizTextKey(
+    'bilans',
+    'medaille_prochaine',
+  );
+  static const bilansMedaillesRegle = QuizTextKey('bilans', 'medailles_regle');
+  static const bilansMedaillesSur = QuizTextKey('bilans', 'medailles_sur', {
+    'total',
+  });
+  static const bilansMedaillesGroupe = QuizTextKey(
+    'bilans',
+    'medailles_groupe',
+  );
+  static const bilansMedaillesTitre = QuizTextKey('bilans', 'medailles_titre');
+  static const bilansRejouerRecit = QuizTextKey('bilans', 'rejouer_recit');
+  static const bilansMedailleSourates = QuizTextKey(
+    'bilans',
+    'medaille_sourates',
+  );
+  static const bilansMedailleTrouveesSeul = QuizTextKey(
+    'bilans',
+    'medaille_trouvees_seul',
+  );
+  static const bilansMedailleEtoiles = QuizTextKey(
+    'bilans',
+    'medaille_etoiles',
+  );
+  static const bilansMedailleObtenueLe = QuizTextKey(
+    'bilans',
+    'medaille_obtenue_le',
+    {'date'},
+  );
+  static const bilansMedailleTitrePage = QuizTextKey(
+    'bilans',
+    'medaille_titre_page',
+  );
+  static const bilansVoirMedailles = QuizTextKey('bilans', 'voir_medailles');
+  static const bilansMedailleCompte = QuizTextKey('bilans', 'medaille_compte', {
+    'n',
+    'total',
+  });
+  static const bilansMedailleTexte = QuizTextKey('bilans', 'medaille_texte', {
+    'prophete',
+  });
+  static const bilansMedailleNouvelle = QuizTextKey(
+    'bilans',
+    'medaille_nouvelle',
+  );
+  static const bilansRecevoirMedaille = QuizTextKey(
+    'bilans',
+    'recevoir_medaille',
+  );
+  static const bilansMedailleProgressionUne = QuizTextKey(
+    'bilans',
+    'medaille_progression_une',
+    {'prophete', 'total'},
+  );
   static const dialoguesResetEtoilesUne = QuizTextKey(
     'dialogues',
     'reset_etoiles_une',
@@ -567,6 +679,42 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    partageMessageRecit,
+    partageImageBas,
+    partageImageDecouvre,
+    partageImageProgressionUne,
+    partageImageProgression,
+    partageImageTitre,
+    partageImageApp,
+    partageBoutonPartager,
+    partageEcranTexte,
+    partageEcranTitre,
+    partagePartagerMaMedaille,
+    partagePartager,
+    bilansMedailleManchesFaitesUne,
+    bilansMedailleManchesFaites,
+    bilansMedailleObtenueCourt,
+    bilansMedailleAGagner,
+    bilansMedailleEnCours,
+    bilansMedailleObtenue,
+    bilansReprendre,
+    bilansMedailleProchaine,
+    bilansMedaillesRegle,
+    bilansMedaillesSur,
+    bilansMedaillesGroupe,
+    bilansMedaillesTitre,
+    bilansRejouerRecit,
+    bilansMedailleSourates,
+    bilansMedailleTrouveesSeul,
+    bilansMedailleEtoiles,
+    bilansMedailleObtenueLe,
+    bilansMedailleTitrePage,
+    bilansVoirMedailles,
+    bilansMedailleCompte,
+    bilansMedailleTexte,
+    bilansMedailleNouvelle,
+    bilansRecevoirMedaille,
+    bilansMedailleProgressionUne,
     dialoguesResetEtoilesUne,
     dialoguesResetRevisions,
     dialoguesResetEtoiles,

@@ -49,3 +49,9 @@ class QuizEntryArguments {
 
   const QuizEntryArguments({this.openAfter});
 }
+
+class MedalArguments {
+  final String recitId;
+
+  const MedalArguments(this.recitId);
+}

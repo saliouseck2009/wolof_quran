@@ -9,6 +9,7 @@ import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_page.dart';
+import 'medal_pages.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'reminder_sheet.dart';
@@ -236,14 +237,23 @@ class _BilanView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                texts.of(
-                                  QuizTextKeys.bilansMedailleProgression,
-                                  {
-                                    'prophete': recit.character,
-                                    'm': overview.finishedCount,
-                                    'total': total,
-                                  },
-                                ),
+                                overview.finishedCount == 1
+                                    ? texts.of(
+                                        QuizTextKeys
+                                            .bilansMedailleProgressionUne,
+                                        {
+                                          'prophete': recit.character,
+                                          'total': total,
+                                        },
+                                      )
+                                    : texts.of(
+                                        QuizTextKeys.bilansMedailleProgression,
+                                        {
+                                          'prophete': recit.character,
+                                          'm': overview.finishedCount,
+                                          'total': total,
+                                        },
+                                      ),
                                 style: QuizTextStyles.poppins(
                                   size: 15,
                                   weight: FontWeight.w700,
@@ -275,7 +285,19 @@ class _BilanView extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
               child: Column(
                 children: [
-                  if (!isLast && following != null)
+                  if (overview.finishedCount == total)
+                    QuizPrimaryButton(
+                      key: const ValueKey('receive-medal'),
+                      label: texts.of(QuizTextKeys.bilansRecevoirMedaille),
+                      icon: Icons.emoji_events_outlined,
+                      tone: QuizButtonTone.gold,
+                      onPressed: () =>
+                          Navigator.of(context).pushReplacementNamed(
+                            MedalUnlockPage.routeName,
+                            arguments: MedalArguments(recit.id),
+                          ),
+                    )
+                  else if (!isLast && following != null)
                     QuizPrimaryButton(
                       key: const ValueKey('next-manche'),
                       label: texts.of(QuizTextKeys.bilansMancheSuivante, {

@@ -126,7 +126,7 @@ void main() {
     // FunBilan.
     await pumpUntilFound(
       tester,
-      find.text('Médaille de Musa · 1 manche(s) sur 3'),
+      find.text('Médaille de Musa · 1 manche sur 3'),
     );
     expect(find.text('RÉCIT DE MUSA · MANCHE 1'), findsOneWidget);
     expect(find.text('4'), findsOneWidget); // trouvées seul
@@ -148,43 +148,44 @@ void main() {
     expect(find.text('Après la manche 2'), findsOneWidget);
   });
 
-  testWidgets('FunBilanFin after the last round, without the medal button', (
-    tester,
-  ) async {
-    await openMusa(tester, finishedBefore: ['m-musa-1', 'm-musa-2']);
-    _current = 'm-musa-3';
+  testWidgets(
+    'FunBilanFin after the last round, with « Recevoir ma médaille »',
+    (tester) async {
+      await openMusa(tester, finishedBefore: ['m-musa-1', 'm-musa-2']);
+      _current = 'm-musa-3';
 
-    await tapAndSettle(
-      tester,
-      find.text('Jouer la manche 3'),
-      until: find.text('RÉCIT DE MUSA · 1/4'),
-    );
-    for (var q = 1; q <= 4; q++) {
-      await answerRight(tester);
-      await tester.tap(find.text('Continuer'));
+      await tapAndSettle(
+        tester,
+        find.text('Jouer la manche 3'),
+        until: find.text('RÉCIT DE MUSA · 1/4'),
+      );
+      for (var q = 1; q <= 4; q++) {
+        await answerRight(tester);
+        await tester.tap(find.text('Continuer'));
+        await pumpUntilFound(
+          tester,
+          q < 4
+              ? find.text('RÉCIT DE MUSA · ${q + 1}/4')
+              : find.text('Récit terminé !'),
+        );
+      }
       await pumpUntilFound(
         tester,
-        q < 4
-            ? find.text('RÉCIT DE MUSA · ${q + 1}/4')
-            : find.text('Récit terminé !'),
+        find.text('Médaille de Musa · 3 manches sur 3'),
       );
-    }
-    await pumpUntilFound(
-      tester,
-      find.text('Médaille de Musa · 3 manche(s) sur 3'),
-    );
 
-    expect(find.text('RÉCIT DE MUSA · MANCHE 3 SUR 3'), findsOneWidget);
-    expect(
-      find.text(
-        'Tu connais tout le récit de Musa. Une nouvelle médaille t\'attend !',
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('next-manche')), findsNothing);
-    expect(find.text('Recevoir ma médaille'), findsNothing);
-    expect(find.text('Retour au quiz'), findsOneWidget);
-  });
+      expect(find.text('RÉCIT DE MUSA · MANCHE 3 SUR 3'), findsOneWidget);
+      expect(
+        find.text(
+          'Tu connais tout le récit de Musa. Une nouvelle médaille t\'attend !',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('next-manche')), findsNothing);
+      expect(find.text('Recevoir ma médaille'), findsOneWidget);
+      expect(find.text('Retour au quiz'), findsOneWidget);
+    },
+  );
 }
 
 /// The round being played, for `answerRight`.

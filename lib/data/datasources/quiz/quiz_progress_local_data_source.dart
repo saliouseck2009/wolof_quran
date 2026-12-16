@@ -437,6 +437,12 @@ class QuizProgressLocalDataSource {
           bestStars: row['best_stars']! as int,
           lastStars: row['last_stars']! as int,
           completedCount: row['completed_count']! as int,
+          firstCompletedAt: row['first_completed_at'] == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(
+                  row['first_completed_at']! as int,
+                  isUtc: true,
+                ),
         ),
     };
   }

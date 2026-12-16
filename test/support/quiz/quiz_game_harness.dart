@@ -20,6 +20,7 @@ import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
 import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
@@ -164,6 +165,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),
+      medals: LoadMedalsUseCase(recits, progress, settings),
       recordAnswer: record,
       saveHelp: saveHelp,
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

@@ -19,6 +19,7 @@ import 'package:wolof_quran/presentation/views/create_reading_goal_page.dart';
 import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
@@ -124,6 +125,26 @@ class AppRoutes {
           view: QuizEntryPage(
             openAfter: args is QuizEntryArguments ? args.openAfter : null,
           ),
+          settings: settings,
+        );
+      case MedalsPage.routeName:
+        return _materialRoute(view: const MedalsPage(), settings: settings);
+      case MedalUnlockPage.routeName:
+        if (args is! MedalArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MedalUnlockPage(recitId: args.recitId),
+          settings: settings,
+        );
+      case MedalPage.routeName:
+        if (args is! MedalArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MedalPage(recitId: args.recitId),
+          settings: settings,
+        );
+      case MedalSharePage.routeName:
+        if (args is! MedalArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MedalSharePage(recitId: args.recitId),
           settings: settings,
         );
       case QuizSettingsPage.routeName:

@@ -81,6 +81,7 @@ import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
+import 'domain/usecases/quiz/medal_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
@@ -335,6 +336,11 @@ void _registerQuiz(SharedPreferences prefs) {
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),
+      medals: LoadMedalsUseCase(
+        recits,
+        progress,
+        locator<QuizSettingsRepository>(),
+      ),
       resetQuiz: ResetQuizUseCase(
         progress,
         locator<QuizSettingsRepository>(),
