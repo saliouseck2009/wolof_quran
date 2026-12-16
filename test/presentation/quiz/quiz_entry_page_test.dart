@@ -71,6 +71,29 @@ void main() {
     expect(repository.pending, hasLength(1));
   });
 
+  testWidgets('openAfter opens a screen over the quiz home', (tester) async {
+    final repository = _Repository()..installedContent = _content;
+    await tester.pumpWidget(
+      MaterialApp(
+        routes: {
+          '/dest': (_) => const Scaffold(body: Text('DEST')),
+          '/after': (_) => const Scaffold(body: Text('AFTER')),
+        },
+        home: QuizEntryPage(
+          destination: '/dest',
+          openAfter: '/after',
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('AFTER'), findsOneWidget);
+    Navigator.of(tester.element(find.text('AFTER'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('DEST'), findsOneWidget);
+  });
+
   testWidgets('FunContenuPrep: progress, then « Commencer »', (tester) async {
     final repository = _Repository();
     await _pump(tester, repository);

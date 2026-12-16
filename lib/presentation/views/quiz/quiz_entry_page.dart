@@ -30,11 +30,15 @@ class QuizEntryPage extends StatefulWidget {
   static const String defaultDestination = QuizHomePage.routeName;
 
   final String destination;
+
+  /// Opened over [destination] once the content is ready.
+  final String? openAfter;
   final QuizContentRepository? repository;
 
   const QuizEntryPage({
     super.key,
     this.destination = defaultDestination,
+    this.openAfter,
     this.repository,
   });
 
@@ -65,7 +69,7 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
     if (installed != null) {
       // Daily check in the background: the quiz opens without waiting.
       unawaited(_repository.update());
-      unawaited(Navigator.of(context).pushReplacementNamed(widget.destination));
+      _start();
       return;
     }
     await _prepare();
@@ -99,8 +103,12 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
     });
   }
 
-  void _start() =>
-      Navigator.of(context).pushReplacementNamed(widget.destination);
+  void _start() {
+    final navigator = Navigator.of(context);
+    unawaited(navigator.pushReplacementNamed(widget.destination));
+    final openAfter = widget.openAfter;
+    if (openAfter != null) unawaited(navigator.pushNamed(openAfter));
+  }
 
   void _back() => Navigator.of(context).maybePop();
 

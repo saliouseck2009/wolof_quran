@@ -119,7 +119,12 @@ class AppRoutes {
           settings: settings,
         );
       case QuizEntryPage.routeName:
-        return _materialRoute(view: const QuizEntryPage(), settings: settings);
+        return _materialRoute(
+          view: QuizEntryPage(
+            openAfter: args is QuizEntryArguments ? args.openAfter : null,
+          ),
+          settings: settings,
+        );
       case QuizHomePage.routeName:
         return _materialRoute(view: const QuizHomePage(), settings: settings);
       case DailyQuestionPage.routeName:

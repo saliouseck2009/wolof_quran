@@ -41,3 +41,11 @@ class QuickRoundEndArguments {
 
   const QuickRoundEndArguments(this.session);
 }
+
+class QuizEntryArguments {
+  /// A screen to open over the quiz home once the content is ready (the
+  /// question of the day, from its notification).
+  final String? openAfter;
+
+  const QuizEntryArguments({this.openAfter});
+}
