@@ -274,3 +274,22 @@ Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine 
 - Les 38 textes ajoutés (liste ci-dessus), en particulier `hudhud.manche_finie` et la phrase de FunBilanFin qui annonce une médaille.
 - Les fichiers hors quiz modifiés et non suivis : toujours laissés tels quels.
 
+
+
+### Point d'arrêt A · phase 2, contenu distant et règles (16/12)
+
+**Fait.** V4, V1, V2, V3 sur `feat/quiz`, un commit par tâche (plus un commit de contenu), rien de poussé. `fvm flutter analyze` : aucun problème. `fvm flutter test` : 649 tests verts, 1 échec, le test AyahPlayButton déjà connu.
+
+- **V4** : un jeu s'affiche si l'app le sait faire et si `regles` l'active ; les packs installés sont ceux des jeux de l'app (`regles`, `textes`, `recits`). Toutes les clés de textes du code sont déclarées et vérifiées contre `textes-quiz.json` par un test.
+- **V1** : une vérification du manifeste par jour (au lancement de l'app si le quiz a déjà été ouvert, et à l'ouverture du quiz), avec ETag ; un pack inchangé est copié, pas retéléchargé ; `app_version_min` trop haut garde le contenu installé.
+- **V2** : une question retirée sort de la partie en cours à la reprise, jouée ou non ; les étoiles sont recalculées sur les questions restantes ; une carte sans formulation valide est supprimée. Testé avec un manifeste de retrait réellement installé (`quiz_withdrawals_test.dart`).
+- **V3** : porte du quiz `/quiz` avec FunContenuPrep (progression réelle), FunContenuHorsLigne et un écran « mise à jour de l'app ».
+
+**Vérifié sur simulateur iOS** (copie du dépôt, `QUIZ_PROTOTYPE=true`) : app réinstallée, tuile Quiz → FunContenuPrep pendant le téléchargement depuis GitHub, puis « Commencer » → page prototype (« installed, up to date ») ; avec une adresse de contenu injoignable → FunContenuHorsLigne après le délai de 10 s. Deux écarts vus et corrigés : le chiffre téléchargé arrondi vers le haut (« 0,1 / 0,1 Mo » à 7 %), « Retour à la lecture » gris au lieu de vert. Le bouton « Check for an update » de la page prototype force maintenant la vérification.
+
+**Reste.** Bloc B (V6, V5) : propositions à écrire et à faire valider avant de coder. Contenu `20261216-04dcca27` (section `contenu`) construit mais pas publié.
+
+**Questions à Saliou.**
+- Une partie dont toutes les questions sont retirées ne débloque pas la manche suivante (cas impossible avec le contenu actuel). D'accord ?
+- Les libellés de FunContenuPrep : « Récits et versets » et « (0,1 Mo) » au lieu de la maquette (sourates retirées par Q1).
+- Publier `20261216-04dcca27` maintenant ou avec le prochain lot ?

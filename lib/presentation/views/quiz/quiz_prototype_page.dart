@@ -70,7 +70,8 @@ class _QuizPrototypeView extends StatelessWidget {
                   const SizedBox(height: 16),
                 ],
                 FilledButton.icon(
-                  onPressed: () => context.read<QuizPrototypeCubit>().load(),
+                  onPressed: () =>
+                      context.read<QuizPrototypeCubit>().load(force: true),
                   icon: const Icon(Icons.refresh),
                   label: const Text('Check for an update'),
                 ),

@@ -34,8 +34,9 @@ class PrepareQuizContentUseCase
   @override
   Future<QuizContentReadiness> call({
     NoParams params = const NoParams(),
+    bool force = false,
   }) async {
-    final update = await repository.update();
+    final update = await repository.update(force: force);
     return QuizContentReadiness(
       summary: await repository.summary(),
       installedNewVersion: update.installedNewVersion,

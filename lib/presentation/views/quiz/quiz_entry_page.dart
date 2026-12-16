@@ -167,6 +167,7 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
                     const SizedBox(height: 10),
                     QuizTextButton(
                       label: texts.of(QuizTextKeys.contenuRetourLecture),
+                      color: c.green,
                       onPressed: _back,
                     ),
                   ],
@@ -182,6 +183,7 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
                     const SizedBox(height: 10),
                     QuizTextButton(
                       label: texts.of(QuizTextKeys.contenuRetourLecture),
+                      color: c.green,
                       onPressed: _back,
                     ),
                   ],
@@ -195,11 +197,14 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
   }
 }
 
-/// Megabytes as the mockup writes them: one decimal, French comma, at
-/// least « 0,1 » once something counts.
-String formatQuizMegabytes(int bytes) {
+/// Megabytes as the mockup writes them: one decimal, French comma. A size
+/// to download shows at least « 0,1 » ([atLeastATenth]); bytes already
+/// downloaded are rounded down, so the count never runs ahead of the bar.
+String formatQuizMegabytes(int bytes, {bool atLeastATenth = true}) {
   if (bytes <= 0) return '0';
-  final tenths = (bytes / 100000).round().clamp(1, 1 << 30);
+  final tenths = atLeastATenth
+      ? (bytes / 100000).round().clamp(1, 1 << 30)
+      : bytes ~/ 100000;
   final whole = tenths ~/ 10;
   final decimal = tenths % 10;
   return decimal == 0 ? '$whole' : '$whole,$decimal';
@@ -321,9 +326,12 @@ class _Preparing extends StatelessWidget {
                       if (total != null)
                         Text(
                           texts.of(QuizTextKeys.contenuPrepTaille, {
-                            'fait': formatQuizMegabytes(
-                              ready ? total : doneBytes,
-                            ),
+                            'fait': ready
+                                ? formatQuizMegabytes(total)
+                                : formatQuizMegabytes(
+                                    doneBytes,
+                                    atLeastATenth: false,
+                                  ),
                             'total': formatQuizMegabytes(total),
                           }),
                           style: QuizTextStyles.poppins(

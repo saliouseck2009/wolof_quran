@@ -79,7 +79,7 @@ void main() {
     expect(find.text('Commencer · bientôt prêt'), findsOneWidget);
     repository.progress!(30000, 67000);
     await tester.pump();
-    expect(find.text('0,1 / 0,1 Mo'), findsOneWidget);
+    expect(find.text('0 / 0,1 Mo'), findsOneWidget);
 
     repository.finish();
     await tester.pump();
@@ -154,5 +154,7 @@ void main() {
     expect(formatQuizMegabytes(150000), '0,2');
     expect(formatQuizMegabytes(1840295), '1,8');
     expect(formatQuizMegabytes(2000000), '2');
+    expect(formatQuizMegabytes(30000, atLeastATenth: false), '0');
+    expect(formatQuizMegabytes(190000, atLeastATenth: false), '0,1');
   });
 }

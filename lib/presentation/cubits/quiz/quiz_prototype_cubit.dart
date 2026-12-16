@@ -11,9 +11,10 @@ class QuizPrototypeCubit extends Cubit<QuizPrototypeState> {
   QuizPrototypeCubit(this._prepareContent)
     : super(const QuizPrototypeState.loading());
 
-  Future<void> load() async {
+  /// [force] reads the hosted manifest even if it was checked today.
+  Future<void> load({bool force = false}) async {
     emit(const QuizPrototypeState.loading());
-    final readiness = await _prepareContent();
+    final readiness = await _prepareContent(force: force);
     if (isClosed) return;
     emit(QuizPrototypeState.ready(readiness));
   }
