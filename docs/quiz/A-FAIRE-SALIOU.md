@@ -1,0 +1,21 @@
+# Ce que Saliou doit faire (Claude Code ne peut pas le faire)
+
+Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les actions **bloquantes** sont aussi signalées dans la conversation au moment où elles bloquent.
+
+## Avant la sortie de la 1.5.0
+
+- [ ] **Publier le contenu** construit dans `docs/quiz/dist/` (dernière version : voir `dist/manifest.json`) dans `wolof_quran_content`. Claude Code peut le faire si tu le demandes (il l'a fait le 16/12 pour `20261215-b5f96e4e`). Sans publication, l'app téléchargée affiche les nouveaux textes sous la forme `section.clé`.
+- [ ] **Relire les textes ajoutés** par Claude Code (tableau « Clés de textes ajoutées » du journal) et les décisions de la section « Décisions à valider ».
+- [ ] **Mettre à jour les maquettes** des écarts listés dans le journal (FunRev et FunRevVide sans texte de question, ligne 7).
+
+## Au moment de la sortie (L5 à L7)
+
+- [ ] **Recette sur appareils réels** (Android et iOS) : en particulier ce que le simulateur n'a pas permis de vérifier (mini-lecteur audio au-dessus des écrans du quiz, notification reçue à l'heure, partage vers WhatsApp).
+- [ ] **Numéro de version** et fiches des stores, envoi en revue.
+- [ ] **Activer le quiz** une fois la version acceptée : ajouter `"quiz_enabled": true` dans le Gist lu par `RemoteConfigService` (`support_config.json`). Avant, la tuile « Quiz » n'apparaît qu'en debug.
+- [ ] `app_version_min` : ne pas y toucher pour l'instant (décision Q9) ; le relever quand un contenu publié demandera une version récente de l'app.
+
+## Plus tard
+
+- [ ] Vérifier les 432 questions du pack `sourates` (toutes `verifie: false`) avant de les mettre dans la question du jour (Q1).
+- [ ] Décider s'il faut des avant-goûts propres aux notifications (aujourd'hui : le texte de la question s'il est court, Q8).

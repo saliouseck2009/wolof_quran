@@ -1,6 +1,6 @@
 # Journal d'implémentation du quiz
 
-Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ (phases 0 et 1) est `BRIEF-CLAUDE-CODE.md` ; la phase 2 suit `BRIEF-PHASE-2.md`.
+Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ (phases 0 et 1) est `BRIEF-CLAUDE-CODE.md` ; la phase 2 suit `BRIEF-PHASE-2.md`. Ce que Saliou doit faire lui-même est listé dans `A-FAIRE-SALIOU.md`.
 
 ## Hébergement du contenu
 
