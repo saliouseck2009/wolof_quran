@@ -141,19 +141,19 @@ class _BilanView extends StatelessWidget {
                   const SizedBox(height: 18),
                   Row(
                     children: [
-                      _Count(
+                      BilanCount(
                         value: result?.alone ?? 0,
                         label: texts.of(QuizTextKeys.bilansTrouveesSeul),
                         color: c.successOnDark,
                       ),
                       const SizedBox(width: 10),
-                      _Count(
+                      BilanCount(
                         value: result?.withHelp ?? 0,
                         label: texts.of(QuizTextKeys.bilansAvecIndice),
                         color: c.goldSoft,
                       ),
                       const SizedBox(width: 10),
-                      _Count(
+                      BilanCount(
                         value: result?.wrong ?? 0,
                         label: texts.of(QuizTextKeys.bilansARevoir),
                         color: const Color(0xFFF2A07B),
@@ -256,12 +256,17 @@ class _BilanView extends StatelessWidget {
   }
 }
 
-class _Count extends StatelessWidget {
+class BilanCount extends StatelessWidget {
   final int value;
   final String label;
   final Color color;
 
-  const _Count({required this.value, required this.label, required this.color});
+  const BilanCount({
+    super.key,
+    required this.value,
+    required this.label,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -45,6 +45,13 @@ class QuizGameHarness {
     clock,
     random: Random(11),
   );
+  late final StartQuickRoundUseCase startQuickRound = StartQuickRoundUseCase(
+    recits,
+    rules,
+    progress,
+    clock,
+    random: Random(13),
+  );
   late final RecordAnswerUseCase record = RecordAnswerUseCase(progress, clock);
   late final SaveHelpUseCase saveHelp = SaveHelpUseCase(progress);
 
@@ -90,6 +97,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
     clock: this.clock,
     startManche: startManche,
     startRevision: startRevision,
+    startQuickRound: startQuickRound,
     recordAnswer: record,
     saveHelp: saveHelp,
     recitOverview: LoadRecitOverviewUseCase(recits, progress),

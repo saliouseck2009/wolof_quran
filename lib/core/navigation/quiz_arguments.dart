@@ -25,3 +25,19 @@ class RevisionEndArguments {
 
   const RevisionEndArguments(this.session);
 }
+
+class QuickRoundArguments {
+  /// Questions of this story only; every story when null.
+  final String? recitId;
+
+  /// Left out of the draw (the question of the day).
+  final String? excludeQuestionId;
+
+  const QuickRoundArguments({this.recitId, this.excludeQuestionId});
+}
+
+class QuickRoundEndArguments {
+  final QuizSession session;
+
+  const QuickRoundEndArguments(this.session);
+}

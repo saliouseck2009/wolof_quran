@@ -10,6 +10,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../mushaf_page.dart';
 import 'manche_page.dart';
+import 'quiz_counted_texts.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 
@@ -202,10 +203,11 @@ class _Header extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                texts.of(QuizTextKeys.jeuxRecitResume, {
-                                  'm': total,
-                                  'n': recit.questionCount,
-                                }),
+                                recitSummaryText(
+                                  texts,
+                                  total,
+                                  recit.questionCount,
+                                ),
                                 style: QuizTextStyles.poppins(
                                   size: 14,
                                   color: c.onGreenSoft,

@@ -295,6 +295,7 @@ void _registerQuiz() {
       clock: clock,
       startManche: StartMancheUseCase(recits, rules, progress, clock),
       startRevision: StartRevisionUseCase(recits, rules, progress, clock),
+      startQuickRound: StartQuickRoundUseCase(recits, rules, progress, clock),
       recordAnswer: RecordAnswerUseCase(progress, clock),
       saveHelp: SaveHelpUseCase(progress),
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

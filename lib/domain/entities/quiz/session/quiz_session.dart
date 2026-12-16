@@ -9,7 +9,10 @@ import '../recits_catalog.dart';
 
 enum QuizSessionKind {
   manche('manche'),
-  revision('revision');
+  revision('revision'),
+
+  /// 3 questions drawn at random, without stars nor unlocking.
+  quickRound('rapide');
 
   final String storageName;
 
@@ -60,6 +63,9 @@ class QuizGameParams extends Equatable {
     retryAfterError: false,
     isRevision: false,
   );
+
+  /// Same as a round: mistakes go to the revision of tomorrow.
+  static const QuizGameParams quickRound = manche;
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,

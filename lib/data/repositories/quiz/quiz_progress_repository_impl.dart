@@ -18,6 +18,10 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
       _local.inProgress(kind, ref);
 
   @override
+  Future<List<QuizSession>> inProgressSessions(QuizSessionKind kind) =>
+      _local.inProgressSessions(kind);
+
+  @override
   Future<QuizSession> createSession(QuizSession session) =>
       _local.createSession(session);
 
@@ -43,6 +47,13 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
   @override
   Future<void> deleteCards(Iterable<KnowledgeKey> keys) =>
       _local.deleteCards(keys);
+
+  @override
+  Future<Set<String>> answeredKnowledgeKeys() => _local.answeredKnowledgeKeys();
+
+  @override
+  Future<String?> lastPlayedRef(QuizSessionKind kind) =>
+      _local.lastPlayedRef(kind);
 
   @override
   Future<Map<String, MancheResult>> mancheResults() => _local.mancheResults();

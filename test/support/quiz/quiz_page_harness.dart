@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
+import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
@@ -29,6 +31,17 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     RevisionGamePage.routeName => RevisionGamePage(services: services),
     RevisionEndPage.routeName => RevisionEndPage(
       session: (args! as RevisionEndArguments).session,
+      services: services,
+    ),
+    RecitsPage.routeName => RecitsPage(services: services),
+    QuickRoundPage.routeName => QuickRoundPage(
+      arguments: args is QuickRoundArguments
+          ? args
+          : const QuickRoundArguments(),
+      services: services,
+    ),
+    QuickRoundEndPage.routeName => QuickRoundEndPage(
+      session: (args! as QuickRoundEndArguments).session,
       services: services,
     ),
     _ => Scaffold(body: Text('route ${settings.name}')),

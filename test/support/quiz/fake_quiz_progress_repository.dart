@@ -155,6 +155,10 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
       current.isCompleted ? null : current;
 
   @override
+  Future<List<QuizSession>> inProgressSessions(QuizSessionKind kind) async =>
+      current.isCompleted || current.kind != kind ? const [] : [current];
+
+  @override
   Future<QuizSession> createSession(QuizSession session) async =>
       current = session;
 
@@ -166,6 +170,12 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
 
   @override
   Future<void> deleteCards(Iterable<KnowledgeKey> keys) async {}
+
+  @override
+  Future<Set<String>> answeredKnowledgeKeys() async => const {};
+
+  @override
+  Future<String?> lastPlayedRef(QuizSessionKind kind) async => null;
 
   @override
   Future<Map<String, MancheResult>> mancheResults() async => const {};

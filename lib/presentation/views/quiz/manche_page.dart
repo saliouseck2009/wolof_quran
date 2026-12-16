@@ -94,14 +94,20 @@ class _MancheGame extends StatelessWidget {
   /// unanswered question.
   Future<void> _confirmQuit(BuildContext context, QuizTexts texts) async {
     final session = context.read<QuizGameCubit>().state.session;
-    final stop = await showQuizSheet<bool>(
-      context: context,
-      builder: (sheetContext) =>
-          QuitMancheSheet(session: session, texts: texts),
-    );
+    final stop = await showQuizSheetForQuit(context, session, texts);
     if (stop == true && context.mounted) Navigator.of(context).pop();
   }
 }
+
+/// Opens FunQuitManche; true when the player stops for now.
+Future<bool?> showQuizSheetForQuit(
+  BuildContext context,
+  QuizSession session,
+  QuizTexts texts,
+) => showQuizSheet<bool>(
+  context: context,
+  builder: (sheetContext) => QuitMancheSheet(session: session, texts: texts),
+);
 
 /// FunQuitManche.
 class QuitMancheSheet extends StatelessWidget {

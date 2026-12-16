@@ -97,6 +97,9 @@ class MancheResult extends Equatable {
 abstract class QuizProgressRepository {
   Future<QuizSession?> inProgress(QuizSessionKind kind, String ref);
 
+  /// Every game of [kind] in progress.
+  Future<List<QuizSession>> inProgressSessions(QuizSessionKind kind);
+
   /// Saves a new game. When another game of the same round is already in
   /// progress, that game is returned instead.
   Future<QuizSession> createSession(QuizSession session);
@@ -117,6 +120,13 @@ abstract class QuizProgressRepository {
 
   /// Deletes review cards that have no question left to show.
   Future<void> deleteCards(Iterable<KnowledgeKey> keys);
+
+  /// Knowledge keys with at least one recorded answer, in any game.
+  Future<Set<String>> answeredKnowledgeKeys();
+
+  /// Ref of the game of [kind] played last (in progress or finished), or
+  /// null when none.
+  Future<String?> lastPlayedRef(QuizSessionKind kind);
 
   /// Results of the finished rounds, by round id.
   Future<Map<String, MancheResult>> mancheResults();

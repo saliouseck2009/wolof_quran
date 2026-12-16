@@ -20,6 +20,8 @@ import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_prototype_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
@@ -116,6 +118,23 @@ class AppRoutes {
         );
       case QuizEntryPage.routeName:
         return _materialRoute(view: const QuizEntryPage(), settings: settings);
+      case RecitsPage.routeName:
+        return _materialRoute(view: const RecitsPage(), settings: settings);
+      case QuickRoundPage.routeName:
+        return _materialRoute(
+          view: QuickRoundPage(
+            arguments: args is QuickRoundArguments
+                ? args
+                : const QuickRoundArguments(),
+          ),
+          settings: settings,
+        );
+      case QuickRoundEndPage.routeName:
+        if (args is! QuickRoundEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: QuickRoundEndPage(session: args.session),
+          settings: settings,
+        );
       case QuizPrototypePage.routeName:
         return _materialRoute(
           view: const QuizPrototypePage(),

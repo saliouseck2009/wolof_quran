@@ -8,7 +8,9 @@ import '../../../domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_prototype_cubit.dart';
 import 'quiz_services.dart';
+import 'quick_round_page.dart';
 import 'recit_page.dart';
+import 'recits_page.dart';
 import 'revision_page.dart';
 
 /// Developer page of the quiz prototype, reached with
@@ -219,6 +221,18 @@ class _ProgressCardState extends State<_ProgressCard> {
               onPressed: () =>
                   _open(RecitPage.routeName, const RecitArguments('musa')),
               child: const Text('Récit de Musa'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const ValueKey('open-recits'),
+              onPressed: () => _open(RecitsPage.routeName, null),
+              child: const Text('Récits du Coran'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const ValueKey('open-quick-round'),
+              onPressed: () => _open(QuickRoundPage.routeName, null),
+              child: const Text('Manche rapide'),
             ),
             const SizedBox(height: 8),
             FutureBuilder<int>(

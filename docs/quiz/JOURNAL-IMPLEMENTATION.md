@@ -99,7 +99,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | Fait (16/12) | 3728041 | `QuizEntryPage` (route `/quiz`, porte du quiz) : contenu installé → ouvre la destination tout de suite (page prototype en attendant l'accueil de V7) et vérifie la mise à jour en arrière-plan ; sinon FunContenuPrep avec la progression réelle (octets compressés, `onProgress` de l'installateur), FunContenuHorsLigne (« Réessayer », « Retour à la lecture ») ou écran « mise à jour de l'app » (`app_version_min`, ouvre la page du store). Textes : section `contenu` du pack, copiés dans `quiz_bootstrap_texts.dart` (test d'égalité). 5 couleurs ajoutées à `QuizColors`. La tuile « Quiz (prototype) » passe par `/quiz`. 6 tests de widgets, 1 test des textes copiés |
 | V6 | Activité quotidienne, série, jour de grâce | 1,5 | Fait (16/12) | c945b8b | `PracticePageTimer` (`lib/core/reading/`) : page affichée 5 s, lecteur visible, avec ou sans objectif ; branché par 3 appels dans `mushaf_page.dart` (page affichée, visibilité, `dispose`). `RecordReadingPageUseCase` → `daily_activity.reading_pages` au jour de `QuizClock`. `PracticeSummary.compute` (pur) : série, record, jours, ligne de la semaine (fait, grâce, manqué, aujourd'hui, à venir) ; la grâce garde la série sans l'allonger (B1). `LoadPracticeSummaryUseCase`, `QuizRules.gracePerWeek`. 11 tests de la série, 5 du minuteur, 4 sur vraie base ; tests du lecteur inchangés et verts |
 | V5 | Planificateur de notifications commun | 1 | Fait (16/12) | 4d9a9dd | `AppNotifications` (`lib/core/services/app_notifications.dart`) : seul propriétaire du plugin (`NotificationPlatform`), une initialisation, `cancelFeature`, touchers répartis par préfixe et toucher de lancement gardé pour le premier abonné de sa fonctionnalité. `NotificationFeature` : lecture 0 à 19 999 (canal `reading_reminders`), quiz 20 000 à 20 999, préfixe `quiz:`, canal « Quiz ». `FeatureReminderScheduler` ; `LocalNotificationsReminderScheduler` en devient l'adaptateur pour la lecture (`cancelAll()` n'annule plus que la lecture, B4). `ReadingReminderService` et ses tests inchangés. 7 tests |
-| V9 | Tous les récits et manche rapide | 2 | À faire | | |
+| V9 | Tous les récits et manche rapide | 2 | Fait (16/12) | COMMIT_V9 | `RecitsPage` (FunRecits, `/quiz-recits`) : étoiles gagnées sur 99, carte « En cours », tuiles par rangées de deux (4 couleurs en alternance, une pastille par manche terminée). `LoadRecitsListUseCase` (2 requêtes : résultats de manches et parties en cours). `StartQuickRoundUseCase` (sorte `rapide`, v1, jamais répondues d'abord, tous les récits ou un seul, question exclue), `QuickRoundPage` (`/quiz-rapide`) et bilan court `QuickRoundEndPage`. Pluriels : `recitSummaryText` (« 1 manche » / « 3 manches », Q7). Boutons « Récits du Coran » et « Manche rapide » sur la page prototype. 7 tests sur vraie base, 3 tests de parcours en widgets (dont 320 de large, police ×2) |
 | V8 | Question du jour | 2 | À faire | | Stockage proposé dans `PROPOSITION-BLOC-B.md`, partie 3 (table `quiz_daily_picks`, base v6) |
 | V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | À faire | | |
 | V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
@@ -167,6 +167,11 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V6) Une page revue plus tard le même jour compte de nouveau (`reading_pages` compte des lectures de page, pas des pages distinctes). Seul « au moins une » compte pour le jour de pratique en 1.5.0 ; à revoir si Mes performances (phase 6) veut des pages distinctes.
 - (16/12, V6) Une erreur d'écriture du compte de pages est journalisée et ignorée : le lecteur ne doit jamais échouer à cause du quiz.
 - (16/12, V5) Hors `quiz/` : `lib/core/services/app_notifications.dart` (nouveau), `lib/core/services/reading_reminder_service.dart` (le planificateur de la lecture n'est plus qu'un adaptateur ; le code du plugin a été déplacé, pas changé), `service_locator.dart`. Effets pour la lecture : un changement d'objectif n'efface plus les notifications du quiz, un toucher de notification du quiz n'ouvre plus la page des objectifs, et le toucher qui lance l'app n'est plus perdu s'il arrive avant l'abonnement de l'écran.
+- (16/12, V9) Carte « En cours » : le dernier récit joué en manche, tant qu'il lui reste une manche à finir ; elle disparaît avant la première manche et quand ce récit est fini (le dossier ne dit pas quoi montrer alors).
+- (16/12, V9) Bilan de la manche rapide sans maquette : fond vert du bilan, « Manche rapide », Hudhud, « {n} sur {total} trouvées », phrase selon les erreurs, les trois compteurs du bilan, « Terminer » (revient à l'écran d'avant). Quitter une manche rapide ouvre la même feuille que la manche (FunQuitManche) ; la partie est gardée et reprise par la tuile.
+- (16/12, V9) La manche rapide puise dans tous les récits (le dossier dit « récits et sourates déjà débloqués » : tous les récits sont ouverts, les sourates attendent Q1). Le nombre de questions vient de `regles.jeux.manche_rapide.questions`.
+- (16/12, V9) Fond gris `#F4F4F4` de FunRecits et 4 paires de couleurs de tuiles, gardés en constantes statiques de `QuizColors` (pas dans l'extension de thème).
+- (16/12, V9) `jeux.recit_resume` passe de « {m} manche(s) · {n} questions » à « {m} manches · {n} questions », avec `jeux.recit_resume_une` pour une manche.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -229,6 +234,16 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `contenu.maj_titre` | Une mise à jour de l’app est nécessaire | Mise à jour de l'app (sans maquette) |
 | `contenu.maj_texte` | Les questions du quiz demandent la version {version} de Coran Wolof. Mets l’app à jour pour continuer. | Mise à jour de l'app |
 | `contenu.maj_bouton` | Mettre à jour l’app | Mise à jour de l'app |
+| `jeux.recit_resume_une` | 1 manche · {n} questions | FunRecits, FunRecit |
+| `jeux.recits_resume` | {n} récits · {m} manches | FunRecits |
+| `jeux.recits_en_cours` | EN COURS | FunRecits |
+| `jeux.recits_en_cours_manche` | Manche {m} · {titre} | FunRecits |
+| `jeux.recits_ordre` | Dans l’ordre des prophètes | FunRecits |
+| `jeux.etoiles_sur` | {n} / {total} | FunRecits |
+| `bilans.rapide_score` | {n} sur {total} trouvées | Bilan de manche rapide (sans maquette) |
+| `bilans.rapide_score_une` | {n} sur 1 trouvée | Bilan de manche rapide |
+| `bilans.rapide_texte` | Les questions manquées reviendront demain dans ta révision. | Bilan de manche rapide |
+| `bilans.rapide_texte_parfait` | Tout trouvé ! Rien à revoir demain. | Bilan de manche rapide |
 
 ## Manques de contenu constatés
 

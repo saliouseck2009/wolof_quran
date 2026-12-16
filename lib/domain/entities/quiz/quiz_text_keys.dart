@@ -17,6 +17,42 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const bilansRapideTexteParfait = QuizTextKey(
+    'bilans',
+    'rapide_texte_parfait',
+  );
+  static const bilansRapideTexte = QuizTextKey('bilans', 'rapide_texte');
+  static const bilansRapideScoreUne = QuizTextKey(
+    'bilans',
+    'rapide_score_une',
+    {'n'},
+  );
+  static const bilansRapideScore = QuizTextKey('bilans', 'rapide_score', {
+    'n',
+    'total',
+  });
+  static const jeuxMancheRapideTitre = QuizTextKey(
+    'jeux',
+    'manche_rapide_titre',
+  );
+  static const jeuxEtoilesSur = QuizTextKey('jeux', 'etoiles_sur', {
+    'n',
+    'total',
+  });
+  static const jeuxRecitsOrdre = QuizTextKey('jeux', 'recits_ordre');
+  static const jeuxRecitsEnCoursManche = QuizTextKey(
+    'jeux',
+    'recits_en_cours_manche',
+    {'m', 'titre'},
+  );
+  static const jeuxRecitsEnCours = QuizTextKey('jeux', 'recits_en_cours');
+  static const jeuxRecitsResume = QuizTextKey('jeux', 'recits_resume', {
+    'm',
+    'n',
+  });
+  static const jeuxRecitResumeUne = QuizTextKey('jeux', 'recit_resume_une', {
+    'n',
+  });
   static const contenuTitre = QuizTextKey('contenu', 'titre');
   static const contenuPrepTitre = QuizTextKey('contenu', 'prep_titre');
   static const contenuPrepSousTitre = QuizTextKey('contenu', 'prep_sous_titre');
@@ -280,6 +316,17 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    bilansRapideTexteParfait,
+    bilansRapideTexte,
+    bilansRapideScoreUne,
+    bilansRapideScore,
+    jeuxMancheRapideTitre,
+    jeuxEtoilesSur,
+    jeuxRecitsOrdre,
+    jeuxRecitsEnCoursManche,
+    jeuxRecitsEnCours,
+    jeuxRecitsResume,
+    jeuxRecitResumeUne,
     contenuTitre,
     contenuPrepTitre,
     contenuPrepSousTitre,

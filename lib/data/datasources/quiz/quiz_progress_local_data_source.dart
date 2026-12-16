@@ -35,6 +35,16 @@ class QuizProgressLocalDataSource {
     return rows.isEmpty ? null : _load(db, rows.single);
   }
 
+  Future<List<QuizSession>> inProgressSessions(QuizSessionKind kind) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.sessions,
+      where: 'kind = ? AND status = ?',
+      whereArgs: [kind.storageName, QuizSessionStatus.inProgress.storageName],
+    );
+    return [for (final row in rows) await _load(db, row)];
+  }
+
   Future<QuizSession> createSession(QuizSession session) async {
     final db = await _database();
     try {
@@ -312,6 +322,27 @@ class QuizProgressLocalDataSource {
         nowMs: nowMs,
       );
     }
+  }
+
+  Future<Set<String>> answeredKnowledgeKeys() async {
+    final db = await _database();
+    final rows = await db.rawQuery(
+      'SELECT DISTINCT knowledge_key FROM ${QuizSchema.answers}',
+    );
+    return {for (final row in rows) row['knowledge_key']! as String};
+  }
+
+  Future<String?> lastPlayedRef(QuizSessionKind kind) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.sessions,
+      columns: ['ref'],
+      where: 'kind = ?',
+      whereArgs: [kind.storageName],
+      orderBy: 'updated_at DESC',
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.single['ref'] as String?;
   }
 
   Future<Map<String, MancheResult>> mancheResults() async {

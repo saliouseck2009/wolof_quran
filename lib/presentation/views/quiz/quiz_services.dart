@@ -20,6 +20,7 @@ class QuizServices {
   final QuizClock clock;
   final StartMancheUseCase startManche;
   final StartRevisionUseCase startRevision;
+  final StartQuickRoundUseCase startQuickRound;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -32,6 +33,7 @@ class QuizServices {
     required this.clock,
     required this.startManche,
     required this.startRevision,
+    required this.startQuickRound,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

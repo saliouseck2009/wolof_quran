@@ -47,6 +47,17 @@ String recitIdOf(RecitsCatalog catalog, String mancheId) {
   return '';
 }
 
+/// The round a question belongs to (its character and round number).
+Manche? mancheOf(RecitsCatalog catalog, RecitQuestion question) {
+  for (final manche in catalog.manches) {
+    if (manche.character == question.character &&
+        manche.number == question.manche) {
+      return manche;
+    }
+  }
+  return null;
+}
+
 /// Takes out of a game in progress the items whose question is no longer
 /// usable (withdrawn since the game started). Returns the game as it is
 /// now: possibly finished when nothing is left to play.
@@ -211,22 +222,7 @@ class StartRevisionUseCase {
       );
       if (variant == null) continue; // Deleted by playableDueCards.
       final question = variant.question;
-      final mancheId = catalog.manches
-          .firstWhere(
-            (m) =>
-                m.character == question.character &&
-                m.number == question.manche,
-            orElse: () => const Manche(
-              id: '',
-              character: '',
-              number: 0,
-              title: '',
-              hook: '',
-              questionCount: 0,
-              verses: '',
-            ),
-          )
-          .id;
+      final mancheId = mancheOf(catalog, question)?.id ?? '';
       items.add(
         recitItem(
           question,
@@ -248,6 +244,97 @@ class StartRevisionUseCase {
         contentVersion: catalog.contentVersion,
         rules: ProgressRules.from(await _rules.rules()),
         params: QuizGameParams.revision,
+        items: items,
+        queue: [for (var i = 0; i < items.length; i++) QueueEntry(i)],
+        position: 0,
+        streak: 0,
+        pendingHelp: HelpUsage.none,
+        status: QuizSessionStatus.inProgress,
+        result: null,
+        answers: const [],
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+  }
+}
+
+/// Resumes the quick round in progress, or draws one: questions of
+/// variant 1 from every story, or from [recitId] only, never answered
+/// first, at random. [excludeQuestionId] (the question of the day) is
+/// left out. No stars, no unlocking; mistakes go to the revision.
+class StartQuickRoundUseCase {
+  /// Ref of a quick round over every story.
+  static const String allStories = 'all';
+
+  final RecitsRepository _recits;
+  final QuizRulesRepository _rules;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+  final Random _random;
+  final Uuid _uuid;
+
+  StartQuickRoundUseCase(
+    this._recits,
+    this._rules,
+    this._progress,
+    this._clock, {
+    Random? random,
+    Uuid uuid = const Uuid(),
+  }) : _random = random ?? Random(),
+       _uuid = uuid;
+
+  Future<QuizSession> call({String? recitId, String? excludeQuestionId}) async {
+    final ref = recitId ?? allStories;
+    final catalog = await _recits.catalog();
+    final existing = await _progress.inProgress(
+      QuizSessionKind.quickRound,
+      ref,
+    );
+    if (existing != null) {
+      return dropWithdrawnItems(existing, catalog, _progress);
+    }
+
+    final character = recitId == null
+        ? null
+        : catalog.recit(recitId)?.character;
+    final pool = [
+      for (final question in catalog.questions)
+        if (question.variant == 1 &&
+            question.id != excludeQuestionId &&
+            (character == null || question.character == character))
+          question,
+    ];
+    if (pool.isEmpty) throw StateError('No question for quick round $ref');
+    final answered = await _progress.answeredKnowledgeKeys();
+    bool isNew(RecitQuestion q) =>
+        !answered.contains(KnowledgeKey.recit(q.factId).value);
+    final fresh = pool.where(isNew).toList()..shuffle(_random);
+    final seen = pool.where((q) => !isNew(q)).toList()..shuffle(_random);
+    final rules = await _rules.rules();
+    final picked = [...fresh, ...seen].take(rules.quickRoundQuestionCount);
+
+    final items = [
+      for (final question in picked)
+        () {
+          final manche = mancheOf(catalog, question);
+          return recitItem(
+            question,
+            random: _random,
+            recitId: manche == null ? '' : recitIdOf(catalog, manche.id),
+            mancheId: manche?.id ?? '',
+          );
+        }(),
+    ];
+    final now = _clock.nowUtc();
+    return _progress.createSession(
+      QuizSession(
+        id: _uuid.v4(),
+        kind: QuizSessionKind.quickRound,
+        ref: ref,
+        contentVersion: catalog.contentVersion,
+        rules: ProgressRules.from(rules),
+        params: QuizGameParams.quickRound,
         items: items,
         queue: [for (var i = 0; i < items.length; i++) QueueEntry(i)],
         position: 0,

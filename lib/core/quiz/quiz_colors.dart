@@ -234,6 +234,23 @@ class QuizColors extends ThemeExtension<QuizColors> {
     onNotice: Color(0xFF4A3A10),
   );
 
+  /// Tiles of the story list (FunRecits), in turn: background and ink.
+  static const List<(Color, Color)> recitTiles = [
+    (Color(0xFFE3F1EC), Color(0xFF00695F)),
+    (Color(0xFFF8EDCF), Color(0xFF7A5F12)),
+    (Color(0xFFF6E7DC), Color(0xFF8A4B2A)),
+    (Color(0xFFE2ECF5), Color(0xFF2F5F8A)),
+  ];
+
+  /// Grey background of the story list.
+  static const Color listBackground = Color(0xFFF4F4F4);
+
+  /// Second line of the « En cours » card.
+  static const Color onGreenMuted = Color(0xFFD5ECE7);
+
+  /// Relief of the « En cours » card.
+  static const Color greenShadow = Color(0xFF00332B);
+
   static QuizColors of(BuildContext context) =>
       Theme.of(context).extension<QuizColors>() ?? light;
 
