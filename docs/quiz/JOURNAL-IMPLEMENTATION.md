@@ -75,19 +75,19 @@ Brief : `BRIEF-PHASE-2.md` (16/12). Ordre des tâches du brief, total estimé 19
 
 ### Questions Q1 à Q9 du brief
 
-Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 est modifiée.
 
 | # | Sujet | Réponse |
 | --- | --- | --- |
-| Q1 | Question du jour : récits seuls (sourates non vérifiées) | |
-| Q2 | Entrée du quiz en release : clé `quiz_enabled` du Gist | |
-| Q3 | Pastille « N jours » non cliquable | |
-| Q4 | FunMedailles simple (récits) | |
-| Q5 | Partage seul, pas d'enregistrement dans la galerie | |
-| Q6 | Vibrations seules, sons en phase 3 | |
-| Q7 | Pluriels : paires de clés | |
-| Q8 | Avant-goût des notifications : texte de la question si court | |
-| Q9 | `app_version_min` à 1.5.0 à la publication | |
+| Q1 | Question du jour : récits seuls (sourates non vérifiées) | Validé (16/12) |
+| Q2 | Entrée du quiz en release : clé `quiz_enabled` du Gist | Validé (16/12) |
+| Q3 | Pastille « N jours » non cliquable | Validé (16/12) |
+| Q4 | FunMedailles simple (récits) | Validé (16/12) |
+| Q5 | Partage seul, pas d'enregistrement dans la galerie | Validé (16/12) |
+| Q6 | Vibrations seules, sons en phase 3 | Validé (16/12) |
+| Q7 | Pluriels : paires de clés | Validé (16/12) |
+| Q8 | Avant-goût des notifications : texte de la question si court | Validé (16/12) |
+| Q9 | `app_version_min` | **Modifié (16/12)** : ne pas le relever tout de suite, plusieurs lots pourront partir ensemble en production. On le relèvera plus tard, quand un contenu publié demandera une version récente de l'app. |
 
 ### État des tâches
 

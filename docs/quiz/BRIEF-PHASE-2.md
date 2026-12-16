@@ -35,6 +35,8 @@ C'est la première version publique du quiz. Elle contient les récits, la quest
 
 ## 3. Questions à trancher (réponses dans le journal)
 
+**Réponses de Saliou le 16/12** : les recommandations de Q1 à Q8 sont validées. Q9 est modifiée (voir la ligne).
+
 | # | Question | Recommandation |
 | --- | --- | --- |
 | Q1 | La question du jour alterne-t-elle récits et sourates (écart 3), alors que les 432 questions du pack `sourates` sont toutes `verifie: false` ? | Récits seuls en 1.5.0, avec un drapeau prêt pour les sourates. Pack `sourates` non téléchargé. |
@@ -45,7 +47,7 @@ C'est la première version publique du quiz. Elle contient les récits, la quest
 | Q6 | Sons de réponse (V15) : sans coordinateur audio (phase 3), un son joué avec `just_audio` peut couper ou baisser le tafsir en cours. | Vibrations seules en 1.5.0 (`HapticFeedback`, sans dépendance). Les sons viendront avec A0, et le réglage « Sons » reste masqué. |
 | Q7 | Les textes au pluriel « (s) » (risque 6 du journal) | Des paires de clés (`…_une` / `…`), comme `jeux.revision_attend_une`. On corrige les clés existantes en « (s) » au fil des écrans touchés. |
 | Q8 | Le contenu n'a pas d'avant-goût (`{teaser}`) pour les notifications de la question du jour. | Le texte de la question s'il fait 70 caractères au plus. Sinon, une variante de la notification sans `{teaser}` (clé à ajouter). |
-| Q9 | `app_version_min` vaut `1.0.0`, écrit en dur dans `build_content.py`. | Saliou le passe à `1.5.0` au moment de publier la version, quand le contenu utilisera quelque chose que seule la 1.5.0 sait lire. Le code de V1 applique la règle quelle que soit la valeur. |
+| Q9 | `app_version_min` vaut `1.0.0`, écrit en dur dans `build_content.py`. | **Tranché le 16/12** : on n'y touche pas pour l'instant, plusieurs lots pourront partir ensemble en production. On le relèvera plus tard, au moment de publier un contenu que seule une version récente sait lire. Le code de V1 applique la règle quelle que soit la valeur. |
 
 ## 4. Ce qui existe après le prototype (16/12)
 
