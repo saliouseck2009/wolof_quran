@@ -1,6 +1,6 @@
 # Journal d'implémentation du quiz
 
-Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ est `BRIEF-CLAUDE-CODE.md`.
+Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ (phases 0 et 1) est `BRIEF-CLAUDE-CODE.md` ; la phase 2 suit `BRIEF-PHASE-2.md`.
 
 ## Hébergement du contenu
 
@@ -68,6 +68,47 @@ Mêmes unités que le plan (jours effectifs pour une personne, tests compris). L
 | 5 · 1.7.0 | 13 j | **12 j** | Pack `epreuve` de 1,8 Mo : il faudra mesurer le temps de chargement en mémoire (T1 lit tout le pack d'un coup). Le contrat accepte déjà `epreuve:` et `sourate:`. |
 | 6 · 1.8.0 | 8,5 j | **8 j** | Le Duel n'envoie pas en révision : déjà prévu par `QuizGameParams.sendsToRevision`. |
 | **Total** | 70,5 j | **63,5 j** | Sorties et recettes non comprises, comme dans le plan. |
+
+## Phase 2 · 1.5.0
+
+Brief : `BRIEF-PHASE-2.md` (16/12). Ordre des tâches du brief, total estimé 19,5 j (0,5 j de plus que la réestimation de T9, pour FunMedailles si Q4 suit la recommandation).
+
+### Questions Q1 à Q9 du brief
+
+Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+
+| # | Sujet | Réponse |
+| --- | --- | --- |
+| Q1 | Question du jour : récits seuls (sourates non vérifiées) | |
+| Q2 | Entrée du quiz en release : clé `quiz_enabled` du Gist | |
+| Q3 | Pastille « N jours » non cliquable | |
+| Q4 | FunMedailles simple (récits) | |
+| Q5 | Partage seul, pas d'enregistrement dans la galerie | |
+| Q6 | Vibrations seules, sons en phase 3 | |
+| Q7 | Pluriels : paires de clés | |
+| Q8 | Avant-goût des notifications : texte de la question si court | |
+| Q9 | `app_version_min` à 1.5.0 à la publication | |
+
+### État des tâches
+
+| ID | Tâche | Jours | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- | --- |
+| V4 | Règles et textes partout, fonctionnalités disponibles | 0,5 | À faire | | |
+| V1 | Mise à jour du contenu (ETag, une fois par jour, `app_version_min`) | 1,5 | À faire | | |
+| V2 | Retraits pendant une partie et en révision | 1 | À faire | | |
+| V3 | FunContenuPrep et FunContenuHorsLigne | 0,5 | À faire | | |
+| V6 | Activité quotidienne, série, jour de grâce (proposition à valider) | 1,5 | À faire | | |
+| V5 | Planificateur de notifications commun (proposition à valider) | 1 | À faire | | |
+| V9 | Tous les récits et manche rapide | 2 | À faire | | |
+| V8 | Question du jour | 2 | À faire | | |
+| V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | À faire | | |
+| V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
+| V14 | Navigation et liens profonds | 0,5 | À faire | | |
+| V11 | Rappel quotidien | 1,5 | À faire | | |
+| V12 | Réglages du quiz et remise à zéro | 1 | À faire | | |
+| V13 | Médaille de récit et partage | 2 (+0,5) | À faire | | |
+| V15 | Vibrations (sons selon Q6) | 0,5 | À faire | | |
+| V16 | Recette de la version | 1,5 | À faire | | |
 
 ## Décisions à valider
 
