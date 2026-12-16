@@ -28,7 +28,8 @@
     "a_revoir": "à revoir",
     "choisis_ton_jeu": "Choisis ton jeu",
     "recits_sous_titre_debut": "Commence par Adam",
-    "recits_sous_titre_en_cours": "{prophete} · manche {m} sur {total}"
+    "recits_sous_titre_en_cours": "{prophete} · manche {m} sur {total}",
+    "jours_un": "1 jour"
   },
   "jeux": {
     "recits_titre": "Récits du Coran",
@@ -91,7 +92,16 @@
     "trouve_avec_indice": "Trouvé avec un indice",
     "d_affilee": "{n} d’affilée",
     "revision_label": "Révision",
-    "revision_arabe": "مراجعة"
+    "revision_arabe": "مراجعة",
+    "qdj_titre": "QUESTION DU JOUR",
+    "qdj_carte": "Récit de {prophete}",
+    "qdj_jour_valide": "Jour validé · {n} jours",
+    "qdj_jour_valide_un": "Jour validé · 1 jour",
+    "qdj_jour_valide_quand_meme": "Jour validé quand même · {n} jours.",
+    "qdj_jour_valide_quand_meme_un": "Jour validé quand même · 1 jour.",
+    "qdj_revient": "La question revient demain dans ta révision.",
+    "qdj_encore": "Encore {n} questions sur {prophete}",
+    "qdj_rattrape": "Rattrape-toi : {n} questions"
   },
   "bilans": {
     "manche_reussie": "Manche réussie !",
@@ -141,7 +151,8 @@
     "performances_texte": "Lis une page ou réponds à une question : la journée compte.",
     "performances_info": "Tes calendriers, médailles et chiffres apparaîtront ici dès ta première question.",
     "recit_pas_commence": "Pas encore commencé · {n} étoiles à gagner",
-    "manche_verrouillee": "Après la manche {m}"
+    "manche_verrouillee": "Après la manche {m}",
+    "recit_vu_qdj": "Tu l’as déjà croisé dans ta question du jour."
   },
   "dialogues": {
     "quitter_manche_titre": "Faire une pause ?",
