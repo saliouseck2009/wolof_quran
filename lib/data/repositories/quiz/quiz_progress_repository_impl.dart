@@ -33,6 +33,18 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
       _local.recordAnswer(command);
 
   @override
+  Future<QuizSession?> removeItems(String sessionId, Set<int> itemIndices) =>
+      _local.removeItems(
+        sessionId,
+        itemIndices,
+        _clock.nowUtc().millisecondsSinceEpoch,
+      );
+
+  @override
+  Future<void> deleteCards(Iterable<KnowledgeKey> keys) =>
+      _local.deleteCards(keys);
+
+  @override
   Future<Map<String, MancheResult>> mancheResults() => _local.mancheResults();
 
   @override

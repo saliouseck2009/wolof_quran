@@ -286,6 +286,17 @@ class QuizSession extends Equatable {
   /// The turn to play, or null once every turn is answered.
   QueueEntry? get current => position < queue.length ? queue[position] : null;
 
+  /// Items still played, in item order. An item whose question was
+  /// withdrawn during the game leaves the queue, and with it the progress
+  /// bar and the result.
+  List<int> get activeItemIndices {
+    final active = {for (final entry in queue) entry.itemIndex};
+    return [
+      for (var i = 0; i < items.length; i++)
+        if (active.contains(i)) i,
+    ];
+  }
+
   /// Outcome of the first attempt of each item, null when not answered.
   List<AnswerOutcome?> get firstOutcomes {
     final outcomes = List<AnswerOutcome?>.filled(items.length, null);

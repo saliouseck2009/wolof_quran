@@ -80,7 +80,7 @@ class _MancheGame extends StatelessWidget {
             cardLabel: (state) => texts.of(QuizTextKeys.questionCarteRecit, {
               'prophete': character,
               'n': state.number,
-              'total': state.session.items.length,
+              'total': state.session.activeItemIndices.length,
             }),
             cardArabic: (_) => recit?.nameAr ?? '',
           ),

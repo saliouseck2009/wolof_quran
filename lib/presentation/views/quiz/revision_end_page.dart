@@ -68,9 +68,10 @@ class _RevisionEndView extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final texts = end.texts;
-    final total = session.items.length;
-    final found = session.firstOutcomes
-        .where((outcome) => outcome?.isCorrect ?? false)
+    final active = session.activeItemIndices;
+    final total = active.length;
+    final found = active
+        .where((i) => session.firstOutcomes[i]?.isCorrect ?? false)
         .length;
     final title = found == total
         ? (total == 1
@@ -133,7 +134,7 @@ class _RevisionEndView extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                for (var i = 0; i < session.items.length; i++) ...[
+                for (final i in active) ...[
                   _ItemCard(
                     item: session.items[i],
                     outcome: session.firstOutcomes[i],

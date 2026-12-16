@@ -159,6 +159,15 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
       current = session;
 
   @override
+  Future<QuizSession?> removeItems(
+    String sessionId,
+    Set<int> itemIndices,
+  ) async => current;
+
+  @override
+  Future<void> deleteCards(Iterable<KnowledgeKey> keys) async {}
+
+  @override
   Future<Map<String, MancheResult>> mancheResults() async => const {};
 
   @override

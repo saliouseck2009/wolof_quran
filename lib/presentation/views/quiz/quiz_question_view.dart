@@ -247,10 +247,10 @@ class _TopBar extends StatelessWidget {
             child: chrome.segmented
                 ? QuizProgressSegments(
                     outcomes: [
-                      for (final outcome in session.firstOutcomes)
-                        if (outcome != null) outcome,
+                      for (final i in session.activeItemIndices)
+                        ?session.firstOutcomes[i],
                     ],
-                    total: session.items.length,
+                    total: session.activeItemIndices.length,
                   )
                 : Row(
                     children: [

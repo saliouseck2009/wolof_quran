@@ -111,6 +111,13 @@ abstract class QuizProgressRepository {
   /// turn the end of the game with its result. An attempt is counted once.
   Future<RecordAnswerResult> recordAnswer(RecordAnswerCommand command);
 
+  /// Takes withdrawn items out of a game in progress; ends it when nothing
+  /// is left to play. Returns the updated game.
+  Future<QuizSession?> removeItems(String sessionId, Set<int> itemIndices);
+
+  /// Deletes review cards that have no question left to show.
+  Future<void> deleteCards(Iterable<KnowledgeKey> keys);
+
   /// Results of the finished rounds, by round id.
   Future<Map<String, MancheResult>> mancheResults();
 

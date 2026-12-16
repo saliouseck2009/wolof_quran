@@ -50,9 +50,15 @@ class RevisionPage extends StatelessWidget {
   Future<_RevisionStart> _load(QuizServices services) async {
     final today = services.clock.today();
     final progress = services.progress;
+    final due = await playableDueCards(
+      progress,
+      await services.recits.catalog(),
+      today,
+      limit: StartRevisionUseCase.maxCards,
+    );
     final nextDue = await progress.nextDueDate();
     return _RevisionStart(
-      due: await progress.dueCards(today, limit: StartRevisionUseCase.maxCards),
+      due: due,
       inProgress: await progress.inProgress(
         QuizSessionKind.revision,
         StartRevisionUseCase.ref,

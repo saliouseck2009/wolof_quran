@@ -176,31 +176,17 @@ class QuizProgressLocalDataSource {
 
       // 5. The last turn ends the game in the same transaction.
       if (position >= queue.length) {
-        final firsts = [
-          ...session.answers.where((a) => a.attempt == 1).map((a) => a.outcome),
-          if (entry.attempt == 1) outcome,
-        ];
-        final isManche = session.kind == QuizSessionKind.manche;
-        final stars = isManche ? RoundRules.stars(firsts) : null;
-        values['status'] = QuizSessionStatus.completed.storageName;
-        values['completed_at'] = nowMs;
-        values['result_json'] = jsonEncode(
-          QuizSessionResult(
-            stars: stars,
-            alone: firsts.where((o) => o == AnswerOutcome.alone).length,
-            withHelp: firsts.where((o) => o == AnswerOutcome.withHelp).length,
-            wrong: firsts.where((o) => o == AnswerOutcome.wrong).length,
-          ).toJson(),
+        await _complete(
+          txn,
+          session: session,
+          queue: queue,
+          answers: [
+            ...session.answers.map((a) => (a.itemIndex, a.attempt, a.outcome)),
+            (entry.itemIndex, entry.attempt, outcome),
+          ],
+          values: values,
+          nowMs: nowMs,
         );
-        if (isManche && stars != null) {
-          await _saveMancheResult(
-            txn,
-            mancheId: session.ref,
-            recitId: item.context['recit_id'] ?? '',
-            stars: stars,
-            nowMs: nowMs,
-          );
-        }
       }
       await txn.update(
         QuizSchema.sessions,
@@ -216,6 +202,116 @@ class QuizProgressLocalDataSource {
         card: card,
       );
     });
+  }
+
+  /// Takes the items [itemIndices] out of the game in progress [sessionId]
+  /// (their questions were withdrawn): their turns leave the queue, played
+  /// or not, so they count neither as a mistake nor in the result. A game
+  /// left with nothing to play ends in the same transaction; with no item
+  /// left at all, it ends without stars. Returns the updated game.
+  Future<QuizSession?> removeItems(
+    String sessionId,
+    Set<int> itemIndices,
+    int nowMs,
+  ) async {
+    final db = await _database();
+    return db.transaction((txn) async {
+      final session = await _sessionIn(txn, sessionId);
+      if (session == null ||
+          session.status != QuizSessionStatus.inProgress ||
+          itemIndices.isEmpty) {
+        return session;
+      }
+      final queue = <QueueEntry>[];
+      var position = session.position;
+      for (var i = 0; i < session.queue.length; i++) {
+        final entry = session.queue[i];
+        if (itemIndices.contains(entry.itemIndex)) {
+          if (i < session.position) position--;
+        } else {
+          queue.add(entry);
+        }
+      }
+      final values = <String, Object?>{
+        'queue_json': QuizSessionModel.queueToJson(queue),
+        'position': position,
+        'updated_at': nowMs,
+      };
+      if (position >= queue.length) {
+        await _complete(
+          txn,
+          session: session,
+          queue: queue,
+          answers: [
+            for (final a in session.answers)
+              (a.itemIndex, a.attempt, a.outcome),
+          ],
+          values: values,
+          nowMs: nowMs,
+        );
+      }
+      await txn.update(
+        QuizSchema.sessions,
+        values,
+        where: 'id = ?',
+        whereArgs: [session.id],
+      );
+      return _sessionIn(txn, session.id);
+    });
+  }
+
+  /// Deletes the review cards of [keys] (no presentation left to show).
+  Future<void> deleteCards(Iterable<KnowledgeKey> keys) async {
+    final values = [for (final key in keys) key.value];
+    if (values.isEmpty) return;
+    final db = await _database();
+    await db.delete(
+      QuizSchema.reviewCards,
+      where: 'knowledge_key IN (${List.filled(values.length, '?').join(', ')})',
+      whereArgs: values,
+    );
+  }
+
+  /// Ends [session] in the current transaction: fills [values] with the
+  /// status and result, and saves the round result. The result counts the
+  /// first attempts of the items still in [queue]; a round with no item
+  /// left gets no stars and no round result.
+  Future<void> _complete(
+    DatabaseExecutor txn, {
+    required QuizSession session,
+    required List<QueueEntry> queue,
+    required List<(int, int, AnswerOutcome)> answers,
+    required Map<String, Object?> values,
+    required int nowMs,
+  }) async {
+    final active = {for (final entry in queue) entry.itemIndex};
+    final firsts = [
+      for (final (itemIndex, attempt, outcome) in answers)
+        if (attempt == 1 && active.contains(itemIndex)) outcome,
+    ];
+    final isManche = session.kind == QuizSessionKind.manche;
+    final stars = isManche && firsts.isNotEmpty
+        ? RoundRules.stars(firsts)
+        : null;
+    values['status'] = QuizSessionStatus.completed.storageName;
+    values['completed_at'] = nowMs;
+    values['result_json'] = jsonEncode(
+      QuizSessionResult(
+        stars: stars,
+        alone: firsts.where((o) => o == AnswerOutcome.alone).length,
+        withHelp: firsts.where((o) => o == AnswerOutcome.withHelp).length,
+        wrong: firsts.where((o) => o == AnswerOutcome.wrong).length,
+      ).toJson(),
+    );
+    if (isManche && stars != null) {
+      await _saveMancheResult(
+        txn,
+        mancheId: session.ref,
+        recitId: session.items.first.context['recit_id'] ?? '',
+        stars: stars,
+        nowMs: nowMs,
+      );
+    }
   }
 
   Future<Map<String, MancheResult>> mancheResults() async {

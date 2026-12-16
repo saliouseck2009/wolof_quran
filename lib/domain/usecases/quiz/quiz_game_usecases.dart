@@ -4,9 +4,11 @@ import 'dart:math' show Random;
 import 'package:uuid/uuid.dart';
 
 import '../../../core/quiz/quiz_clock.dart';
+import '../../../core/reading/local_date.dart';
 import '../../entities/quiz/progress/answer_outcome.dart';
 import '../../entities/quiz/progress/knowledge_key.dart';
 import '../../entities/quiz/progress/progress_rules.dart';
+import '../../entities/quiz/progress/review_card.dart';
 import '../../entities/quiz/progress/round_rules.dart';
 import '../../entities/quiz/recits_catalog.dart';
 import '../../entities/quiz/session/quiz_session.dart';
@@ -45,6 +47,51 @@ String recitIdOf(RecitsCatalog catalog, String mancheId) {
   return '';
 }
 
+/// Takes out of a game in progress the items whose question is no longer
+/// usable (withdrawn since the game started). Returns the game as it is
+/// now: possibly finished when nothing is left to play.
+Future<QuizSession> dropWithdrawnItems(
+  QuizSession session,
+  RecitsCatalog catalog,
+  QuizProgressRepository progress,
+) async {
+  final withdrawn = {
+    for (var i = 0; i < session.items.length; i++)
+      if (catalog.question(session.items[i].questionId) == null) i,
+  };
+  if (withdrawn.isEmpty) return session;
+  log(
+    'Quiz: ${withdrawn.length} withdrawn question(s) taken out of '
+    'game ${session.id}',
+  );
+  return await progress.removeItems(session.id, withdrawn) ?? session;
+}
+
+/// The review cards due on [today] that can still be shown. A card of a
+/// story fact with no usable variant left (every presentation withdrawn)
+/// is deleted.
+Future<List<ReviewCard>> playableDueCards(
+  QuizProgressRepository progress,
+  RecitsCatalog catalog,
+  LocalDate today, {
+  int? limit,
+}) async {
+  final due = await progress.dueCards(today, limit: limit);
+  final unplayable = [
+    for (final card in due)
+      if (card.key.value.startsWith('recit:') &&
+          RevisionVariant.select(
+                catalog.variantsOf(card.key.value.substring('recit:'.length)),
+              ) ==
+              null)
+        card.key,
+  ];
+  if (unplayable.isEmpty) return due;
+  log('Quiz: ${unplayable.length} card(s) without question deleted');
+  await progress.deleteCards(unplayable);
+  return progress.dueCards(today, limit: limit);
+}
+
 /// Resumes the game in progress of a round, or starts a new one: questions
 /// in file order, choices shuffled once and frozen, rules frozen.
 class StartMancheUseCase {
@@ -70,9 +117,11 @@ class StartMancheUseCase {
       QuizSessionKind.manche,
       mancheId,
     );
-    if (existing != null) return existing;
-
     final catalog = await _recits.catalog();
+    if (existing != null) {
+      return dropWithdrawnItems(existing, catalog, _progress);
+    }
+
     final questions = catalog.roundQuestions(mancheId);
     if (questions.isEmpty) {
       throw StateError('Round $mancheId has no question');
@@ -137,11 +186,18 @@ class StartRevisionUseCase {
 
   Future<QuizSession?> call() async {
     final existing = await _progress.inProgress(QuizSessionKind.revision, ref);
-    if (existing != null) return existing;
-
-    final cards = await _progress.dueCards(_clock.today(), limit: maxCards);
-    if (cards.isEmpty) return null;
     final catalog = await _recits.catalog();
+    if (existing != null) {
+      return dropWithdrawnItems(existing, catalog, _progress);
+    }
+
+    final cards = await playableDueCards(
+      _progress,
+      catalog,
+      _clock.today(),
+      limit: maxCards,
+    );
+    if (cards.isEmpty) return null;
 
     final items = <QuizItem>[];
     for (final card in cards) {
@@ -153,11 +209,7 @@ class StartRevisionUseCase {
       final variant = RevisionVariant.select(
         catalog.variantsOf(value.substring('recit:'.length)),
       );
-      if (variant == null) {
-        // V2 will clean such cards up; skip it meanwhile.
-        log('StartRevision: no usable variant for $value, card skipped');
-        continue;
-      }
+      if (variant == null) continue; // Deleted by playableDueCards.
       final question = variant.question;
       final mancheId = catalog.manches
           .firstWhere(
