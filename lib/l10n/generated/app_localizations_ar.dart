@@ -1042,6 +1042,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get quizTile => 'اختبار';
+
+  @override
   String get readingGoals => 'أهدافي';
 
   @override

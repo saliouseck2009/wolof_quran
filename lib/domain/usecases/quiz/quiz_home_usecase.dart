@@ -1,0 +1,115 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../core/quiz/quiz_clock.dart';
+import '../../entities/practice/practice_summary.dart';
+import '../../entities/quiz/progress/answer_outcome.dart';
+import '../../entities/quiz/quiz_features.dart';
+import '../../entities/quiz/session/quiz_session.dart';
+import '../../repositories/quiz/quiz_progress_repository.dart';
+import '../../repositories/quiz/quiz_rules_repository.dart';
+import '../../repositories/quiz/recits_repository.dart';
+import '../practice_activity_usecases.dart';
+import 'daily_question_usecases.dart';
+import 'quiz_game_usecases.dart';
+import 'recit_overview_usecase.dart';
+
+/// Which of the three states of the quiz home to show (Flow 1).
+enum QuizHomeState {
+  /// No quiz answer yet: FunHubNew.
+  firstVisit,
+
+  /// The question of the day is waiting: FunHub.
+  dailyToPlay,
+
+  /// The question of the day is played: FunHubFait.
+  dailyDone,
+}
+
+/// Everything the quiz home shows, computed when it opens, on the way back
+/// from a game and at midnight.
+class QuizHome extends Equatable {
+  final QuizHomeState state;
+  final PracticeSummary practice;
+
+  /// « N à revoir ».
+  final int dueReviews;
+
+  /// Text of today's question, for the gold card.
+  final String dailyQuestionText;
+
+  /// Outcome of today's question once played.
+  final AnswerOutcome? dailyOutcome;
+
+  final RecitsList recits;
+  final QuizFeatures features;
+
+  const QuizHome({
+    required this.state,
+    required this.practice,
+    required this.dueReviews,
+    required this.dailyQuestionText,
+    required this.dailyOutcome,
+    required this.recits,
+    required this.features,
+  });
+
+  @override
+  List<Object?> get props => [
+    state,
+    practice,
+    dueReviews,
+    dailyQuestionText,
+    dailyOutcome,
+    recits,
+    features,
+  ];
+}
+
+class LoadQuizHomeUseCase {
+  final RecitsRepository _recits;
+  final QuizRulesRepository _rules;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+  final LoadPracticeSummaryUseCase _practice;
+  final CountDueReviewsUseCase _countDue;
+  final PickDailyQuestionUseCase _pickDaily;
+
+  LoadQuizHomeUseCase(
+    this._recits,
+    this._rules,
+    this._progress,
+    this._clock,
+    this._practice,
+  ) : _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
+      _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
+
+  Future<QuizHome> call() async {
+    final today = _clock.today();
+    final catalog = await _recits.catalog();
+    final pick = await _pickDaily(today);
+    final daily = await _progress.latestSession(
+      QuizSessionKind.dailyQuestion,
+      today.toIso(),
+    );
+    final answered = daily?.answers.isNotEmpty ?? false;
+    final firstVisit =
+        !answered && (await _progress.answeredKnowledgeKeys()).isEmpty;
+    return QuizHome(
+      state: firstVisit
+          ? QuizHomeState.firstVisit
+          : answered
+          ? QuizHomeState.dailyDone
+          : QuizHomeState.dailyToPlay,
+      practice: await _practice(),
+      dueReviews: await _countDue(),
+      // The game started today keeps its snapshot; else the day's pick.
+      dailyQuestionText:
+          daily?.items.single.question ??
+          catalog.question(pick.questionId)?.question ??
+          '',
+      dailyOutcome: answered ? daily!.answers.first.outcome : null,
+      recits: await LoadRecitsListUseCase(_recits, _progress)(),
+      features: QuizFeatures(await _rules.rules()),
+    );
+  }
+}

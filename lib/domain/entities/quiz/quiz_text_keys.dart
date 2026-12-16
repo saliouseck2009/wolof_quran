@@ -17,6 +17,38 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const hudhudBienvenue = QuizTextKey('hudhud', 'bienvenue');
+  static const accueilRecitsSousTitreEnCours = QuizTextKey(
+    'accueil',
+    'recits_sous_titre_en_cours',
+    {'m', 'prophete', 'total'},
+  );
+  static const accueilRecitsSousTitreDebut = QuizTextKey(
+    'accueil',
+    'recits_sous_titre_debut',
+  );
+  static const accueilChoisisTonJeu = QuizTextKey('accueil', 'choisis_ton_jeu');
+  static const accueilARevoir = QuizTextKey('accueil', 'a_revoir');
+  static const accueilQdjFaiteSousTitre = QuizTextKey(
+    'accueil',
+    'qdj_faite_sous_titre',
+  );
+  static const accueilQdjFaiteTitre = QuizTextKey('accueil', 'qdj_faite_titre');
+  static const accueilQdjFaiteLabel = QuizTextKey('accueil', 'qdj_faite_label');
+  static const accueilQdjLabelPremiere = QuizTextKey(
+    'accueil',
+    'qdj_label_premiere',
+  );
+  static const accueilQdjLabel = QuizTextKey('accueil', 'qdj_label');
+  static const accueilJour1 = QuizTextKey('accueil', 'jour_1');
+  static const accueilTitre = QuizTextKey('accueil', 'titre');
+  static const accueilQdjFaiteTitreErreur = QuizTextKey(
+    'accueil',
+    'qdj_faite_titre_erreur',
+  );
+  static const accueilRecitsBadge = QuizTextKey('accueil', 'recits_badge', {
+    'n',
+  });
   static const jeuxMancheRapideSousTitre = QuizTextKey(
     'jeux',
     'manche_rapide_sous_titre',
@@ -394,6 +426,20 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    hudhudBienvenue,
+    accueilRecitsSousTitreEnCours,
+    accueilRecitsSousTitreDebut,
+    accueilChoisisTonJeu,
+    accueilARevoir,
+    accueilQdjFaiteSousTitre,
+    accueilQdjFaiteTitre,
+    accueilQdjFaiteLabel,
+    accueilQdjLabelPremiere,
+    accueilQdjLabel,
+    accueilJour1,
+    accueilTitre,
+    accueilQdjFaiteTitreErreur,
+    accueilRecitsBadge,
     jeuxMancheRapideSousTitre,
     etatsVidesRevisionMancheRapideAr,
     etatsVidesRevisionMancheRapide,

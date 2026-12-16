@@ -1,0 +1,795 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_config.dart';
+import '../../../domain/entities/practice/practice_summary.dart';
+import '../../../domain/entities/quiz/quiz_features.dart';
+import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
+import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_text_styles.dart';
+import 'daily_question_page.dart';
+import 'quick_round_page.dart';
+import 'quiz_counted_texts.dart';
+import 'quiz_prototype_page.dart';
+import 'quiz_services.dart';
+import 'recits_page.dart';
+import 'revision_page.dart';
+
+/// The quiz home: FunHubNew (first visit), FunHub (question of the day to
+/// play) or FunHubFait (played). Its state is computed again on the way
+/// back from a game, when the app comes back and at local midnight.
+class QuizHomePage extends StatefulWidget {
+  static const String routeName = '/quiz-accueil';
+
+  final QuizServices? services;
+
+  const QuizHomePage({super.key, this.services});
+
+  @override
+  State<QuizHomePage> createState() => _QuizHomePageState();
+}
+
+class _QuizHomePageState extends State<QuizHomePage> {
+  late final QuizServices _services =
+      widget.services ?? QuizServices.registered;
+  late final AppLifecycleListener _lifecycle;
+  Timer? _midnight;
+  Future<(QuizHome, QuizTexts)>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _reload);
+    _reload();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _midnight?.cancel();
+    super.dispose();
+  }
+
+  void _reload() {
+    if (!mounted) return;
+    setState(() {
+      _future = _load();
+    });
+    _scheduleMidnight();
+  }
+
+  Future<(QuizHome, QuizTexts)> _load() async =>
+      (await _services.quizHome(), await _services.textsRepository.texts());
+
+  /// The question of the day changes at local midnight.
+  void _scheduleMidnight() {
+    _midnight?.cancel();
+    final now = _services.clock.now();
+    final next = DateTime(now.year, now.month, now.day + 1, 0, 0, 5);
+    _midnight = Timer(next.difference(now), _reload);
+  }
+
+  Future<void> _open(String route, [Object? arguments]) async {
+    await Navigator.of(context).pushNamed(route, arguments: arguments);
+    _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return FutureBuilder<(QuizHome, QuizTexts)>(
+      future: _future,
+      builder: (context, snapshot) {
+        final data = snapshot.data;
+        if (data == null) {
+          return Scaffold(
+            backgroundColor: QuizColors.listBackground,
+            appBar: AppBar(backgroundColor: c.greenDark),
+            body: Center(
+              child: snapshot.hasError
+                  ? Text(
+                      '${snapshot.error}',
+                      style: QuizTextStyles.poppins(size: 13, color: c.error),
+                    )
+                  : const CircularProgressIndicator(),
+            ),
+          );
+        }
+        final (home, texts) = data;
+        return _HomeView(home: home, texts: texts, open: _open);
+      },
+    );
+  }
+}
+
+class _HomeView extends StatelessWidget {
+  final QuizHome home;
+  final QuizTexts texts;
+  final Future<void> Function(String route, [Object? arguments]) open;
+
+  const _HomeView({
+    required this.home,
+    required this.texts,
+    required this.open,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final first = home.state == QuizHomeState.firstVisit;
+    final features = home.features;
+    return Scaffold(
+      backgroundColor: QuizColors.listBackground,
+      body: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          _Header(home: home, texts: texts, open: open),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (first)
+                  _Welcome(texts: texts)
+                else
+                  _WeekLine(
+                    home: home,
+                    texts: texts,
+                    onRevision: features.isAvailable(QuizFeature.revision)
+                        ? () => open(RevisionPage.routeName)
+                        : null,
+                  ),
+                const SizedBox(height: 18),
+                Text(
+                  texts.of(QuizTextKeys.accueilChoisisTonJeu),
+                  style: QuizTextStyles.poppins(
+                    size: 20,
+                    weight: FontWeight.w700,
+                    color: c.ink,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                if (features.isAvailable(QuizFeature.recits))
+                  _RecitsTile(
+                    recits: home.recits,
+                    texts: texts,
+                    onTap: () => open(RecitsPage.routeName),
+                  ),
+                if (features.isAvailable(QuizFeature.quickRound)) ...[
+                  const SizedBox(height: 14),
+                  _QuickRoundTile(
+                    texts: texts,
+                    onTap: () => open(QuickRoundPage.routeName),
+                  ),
+                ],
+                if (kDebugMode || quizPrototypeEnabled) ...[
+                  const SizedBox(height: 24),
+                  TextButton(
+                    key: const ValueKey('quiz-debug-tools'),
+                    onPressed: () => open(QuizPrototypePage.routeName),
+                    child: const Text('Debug tools (prototype page)'),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  final QuizHome home;
+  final QuizTexts texts;
+  final Future<void> Function(String route, [Object? arguments]) open;
+
+  const _Header({required this.home, required this.texts, required this.open});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final first = home.state == QuizHomeState.firstVisit;
+    final days = home.practice.currentStreak;
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [c.greenDark, c.green],
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 8, 16, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: Icon(
+                      Icons.chevron_left_rounded,
+                      color: c.surface,
+                      size: 28,
+                    ),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
+                  ),
+                  Expanded(
+                    child: Text(
+                      texts.of(QuizTextKeys.accueilTitre),
+                      style: QuizTextStyles.poppins(
+                        size: 22,
+                        weight: FontWeight.w700,
+                        color: c.surface,
+                      ),
+                    ),
+                  ),
+                  // TODO(V12): settings icon to FunReglages.
+                  // Not tappable in 1.5.0 (decision Q3): FunPerf comes later.
+                  Container(
+                    key: const ValueKey('quiz-days'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: c.surface.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_rounded,
+                          size: 18,
+                          color: c.gold,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          first || days == 0
+                              ? texts.of(QuizTextKeys.accueilJour1)
+                              : daysText(texts, days),
+                          style: QuizTextStyles.poppins(
+                            weight: FontWeight.w700,
+                            color: c.surface,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (home.features.isAvailable(QuizFeature.dailyQuestion)) ...[
+                const SizedBox(height: 14),
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: _DailyCard(
+                    home: home,
+                    texts: texts,
+                    onTap: () => open(DailyQuestionPage.routeName),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The gold card of the question of the day, or its « faite » state.
+class _DailyCard extends StatelessWidget {
+  final QuizHome home;
+  final QuizTexts texts;
+  final VoidCallback onTap;
+
+  const _DailyCard({
+    required this.home,
+    required this.texts,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final done = home.state == QuizHomeState.dailyDone;
+    final label = switch (home.state) {
+      QuizHomeState.firstVisit => texts.of(
+        QuizTextKeys.accueilQdjLabelPremiere,
+      ),
+      QuizHomeState.dailyToPlay => texts.of(QuizTextKeys.accueilQdjLabel),
+      QuizHomeState.dailyDone => texts.of(QuizTextKeys.accueilQdjFaiteLabel),
+    };
+    final title = done
+        ? texts.of(
+            home.dailyOutcome?.isCorrect ?? false
+                ? QuizTextKeys.accueilQdjFaiteTitre
+                : QuizTextKeys.accueilQdjFaiteTitreErreur,
+          )
+        : home.dailyQuestionText;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('daily-card'),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
+          decoration: BoxDecoration(
+            gradient: done
+                ? null
+                : LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [c.gold, c.goldDeep],
+                  ),
+            color: done ? c.hintBackground : null,
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: [
+              BoxShadow(
+                color: done ? c.hintBorder : c.goldStroke,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              const Hudhud(size: 72),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: QuizTextStyles.poppins(
+                        size: 11.5,
+                        weight: FontWeight.w700,
+                        letterSpacing: 0.9,
+                        color: done ? c.onSuccess : c.goldInk,
+                      ),
+                    ),
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: QuizTextStyles.poppins(
+                        weight: FontWeight.w700,
+                        height: 1.3,
+                        color: c.goldInk,
+                      ),
+                    ),
+                    if (done)
+                      Text(
+                        texts.of(QuizTextKeys.accueilQdjFaiteSousTitre),
+                        style: QuizTextStyles.poppins(
+                          size: 12.5,
+                          color: c.onHint,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: done ? c.success : c.goldInk,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                  color: done ? c.surface : c.gold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Welcome extends StatelessWidget {
+  final QuizTexts texts;
+
+  const _Welcome({required this.texts});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        const Hudhud(size: 64),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+                bottomRight: Radius.circular(20),
+                bottomLeft: Radius.circular(4),
+              ),
+              boxShadow: [
+                BoxShadow(color: c.warmShadow, offset: const Offset(0, 3)),
+              ],
+            ),
+            child: Text(
+              texts.of(QuizTextKeys.hudhudBienvenue),
+              style: QuizTextStyles.poppins(
+                size: 14.5,
+                height: 1.45,
+                color: c.ink,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The 7 days of the week and « N à revoir ».
+class _WeekLine extends StatelessWidget {
+  final QuizHome home;
+  final QuizTexts texts;
+  final VoidCallback? onRevision;
+
+  const _WeekLine({
+    required this.home,
+    required this.texts,
+    required this.onRevision,
+  });
+
+  static const _letters = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final due = home.dueReviews;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Wrap(
+              spacing: 5,
+              runSpacing: 6,
+              children: [
+                for (var i = 0; i < 7; i++)
+                  _DayDot(status: home.practice.week[i], letter: _letters[i]),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Semantics(
+            button: onRevision != null,
+            child: GestureDetector(
+              key: const ValueKey('home-revision'),
+              onTap: onRevision,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: due == 0 ? c.successBackground : c.revisionBand,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '$due',
+                      style: QuizTextStyles.poppins(
+                        weight: FontWeight.w800,
+                        color: due == 0 ? c.onSuccess : c.onHint,
+                      ),
+                    ),
+                    Text(
+                      texts.of(QuizTextKeys.accueilARevoir),
+                      style: QuizTextStyles.poppins(
+                        size: 11,
+                        weight: FontWeight.w700,
+                        color: due == 0 ? c.onSuccess : c.onHint,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DayDot extends StatelessWidget {
+  final PracticeDayStatus status;
+  final String letter;
+
+  const _DayDot({required this.status, required this.letter});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final (
+      Color fill,
+      Color border,
+      IconData? icon,
+      Color iconColor,
+    ) = switch (status) {
+      PracticeDayStatus.done => (
+        c.streakBackground,
+        c.streak,
+        Icons.local_fire_department_rounded,
+        c.streakStroke,
+      ),
+      PracticeDayStatus.grace => (
+        c.greenLight,
+        c.green,
+        Icons.shield_outlined,
+        c.green,
+      ),
+      PracticeDayStatus.today => (
+        c.streakStroke,
+        c.streakStroke,
+        null,
+        c.surface,
+      ),
+      PracticeDayStatus.missed => (
+        const Color(0xFFF1F3F2),
+        c.border,
+        null,
+        c.inkMuted,
+      ),
+      PracticeDayStatus.upcoming => (
+        const Color(0xFFF1F3F2),
+        c.border,
+        null,
+        c.inkMuted,
+      ),
+    };
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 26,
+          height: 26,
+          decoration: BoxDecoration(
+            color: fill,
+            shape: BoxShape.circle,
+            border: Border.all(color: border, width: 2),
+          ),
+          child: icon == null ? null : Icon(icon, size: 14, color: iconColor),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          letter,
+          style: QuizTextStyles.poppins(
+            size: 10.5,
+            weight: FontWeight.w600,
+            color: c.inkSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _RecitsTile extends StatelessWidget {
+  final RecitsList recits;
+  final QuizTexts texts;
+  final VoidCallback onTap;
+
+  const _RecitsTile({
+    required this.recits,
+    required this.texts,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final current = recits.inProgress;
+    final main = current?.recit ?? recits.recits.first.recit;
+    final index = recits.recits.indexWhere((r) => r.recit.id == main.id);
+    final following = [
+      for (final overview in recits.recits.skip(index + 1).take(2))
+        overview.recit.nameAr,
+    ];
+    final progress = current == null || current.manches.isEmpty
+        ? 0.0
+        : current.finishedCount / current.manches.length;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('home-recits'),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: const Color(0xFFD7EEE7),
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: c.green.withValues(alpha: 0.2),
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 96,
+                height: 96,
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      main.nameAr,
+                      textDirection: TextDirection.rtl,
+                      maxLines: 1,
+                      style: QuizTextStyles.arabic(
+                        size: 26,
+                        color: c.green,
+                      ).copyWith(height: 1.2),
+                    ),
+                    Text(
+                      following.join(' · '),
+                      textDirection: TextDirection.rtl,
+                      maxLines: 1,
+                      style: QuizTextStyles.arabic(
+                        size: 14,
+                        color: c.onGold,
+                      ).copyWith(height: 1.2),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: c.surface,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        texts.of(QuizTextKeys.accueilRecitsBadge, {
+                          'n': recits.recits.length,
+                        }),
+                        style: QuizTextStyles.poppins(
+                          size: 11,
+                          weight: FontWeight.w700,
+                          color: c.green,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      texts.of(QuizTextKeys.jeuxRecitsTitre),
+                      style: QuizTextStyles.poppins(
+                        size: 19,
+                        weight: FontWeight.w700,
+                        color: c.green,
+                      ),
+                    ),
+                    Text(
+                      current == null
+                          ? texts.of(QuizTextKeys.accueilRecitsSousTitreDebut)
+                          : texts.of(
+                              QuizTextKeys.accueilRecitsSousTitreEnCours,
+                              {
+                                'prophete': current.recit.character,
+                                'm': current.next.manche.number,
+                                'total': current.manches.length,
+                              },
+                            ),
+                      style: QuizTextStyles.poppins(size: 13, color: c.inkBody),
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 8,
+                        color: c.green,
+                        backgroundColor: c.surface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickRoundTile extends StatelessWidget {
+  final QuizTexts texts;
+  final VoidCallback onTap;
+
+  const _QuickRoundTile({required this.texts, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('home-quick-round'),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFFB9C4C1), width: 2),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.bolt_rounded, color: c.green, size: 30),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      texts.of(QuizTextKeys.jeuxMancheRapideTitre),
+                      style: QuizTextStyles.poppins(
+                        weight: FontWeight.w700,
+                        color: c.green,
+                      ),
+                    ),
+                    Text(
+                      texts.of(QuizTextKeys.jeuxMancheRapideSousTitre),
+                      style: QuizTextStyles.poppins(
+                        size: 12.5,
+                        color: c.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

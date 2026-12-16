@@ -102,7 +102,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V9 | Tous les récits et manche rapide | 2 | Fait (16/12) | 52ff788 | `RecitsPage` (FunRecits, `/quiz-recits`) : étoiles gagnées sur 99, carte « En cours », tuiles par rangées de deux (4 couleurs en alternance, une pastille par manche terminée). `LoadRecitsListUseCase` (2 requêtes : résultats de manches et parties en cours). `StartQuickRoundUseCase` (sorte `rapide`, v1, jamais répondues d'abord, tous les récits ou un seul, question exclue), `QuickRoundPage` (`/quiz-rapide`) et bilan court `QuickRoundEndPage`. Pluriels : `recitSummaryText` (« 1 manche » / « 3 manches », Q7). Boutons « Récits du Coran » et « Manche rapide » sur la page prototype. 7 tests sur vraie base, 3 tests de parcours en widgets (dont 320 de large, police ×2) |
 | V8 | Question du jour | 2 | Fait (16/12) | f5c0e02 | Base **version 6** : table `quiz_daily_picks` (`QuizSchema.createVersion6`, `if (oldVersion < 6)`), migrations v4 → v6 et v5 → v6 testées. `PickDailyQuestionUseCase` (règle de l'écart 3, récits seuls, choix figé par `INSERT OR IGNORE`, reprise d'un choix retiré non joué), `StartDailyQuestionUseCase` (sorte `qdj`, `ref` = la date ; partie déjà jouée relue). `DailyQuestionPage` (`/quiz-qdj`) : FunQdj (en-tête or, date, série), FunQdjFin, FunQdjOups, relecture seule. Suites : manche rapide du même récit sans la question du jour. FunRecitNew : « Tu l’as déjà croisé dans ta question du jour ». Élision « de » → « d’ » devant un nom à voyelle (« Récit d’Adam »). Panneau de résultat défilant (¾ de l'écran au plus). 7 tests sur vraie base, 3 parcours en widgets, 2 tests d'élision, 1 de migration |
 | V10 | Révision complète (FunRevVide, compteur partagé) | 0,5 | Fait (16/12) | 5375e6d | `RevisionEmptyView` (FunRevVide) : bandeau « Rien à revoir aujourd’hui », prochaine révision (mini-calendrier, jour, nombre), « En attendant, tu peux… » (continuer le récit en cours, manche rapide), « Retour au quiz ». `CountDueReviewsUseCase` : le « N à revoir » unique (tours restants de la révision en cours, sinon cartes dues jouables, 20 au plus), utilisé par la page prototype et bientôt l'accueil et les notifications. 2 tests de parcours mis à jour ou ajoutés |
-| V7 | Accueil du quiz et entrée dans l'app | 2 | À faire | | |
+| V7 | Accueil du quiz et entrée dans l'app | 2 | Fait (16/12) | COMMIT_V7 | `QuizHomePage` (`/quiz-accueil`) : FunHubNew (bulle de bienvenue, « Jour 1 »), FunHub (carte or avec le texte de la question du jour, semaine, « N à revoir »), FunHubFait (carte « faite », relecture). État recalculé au retour d'un écran, au retour de l'app et à minuit local (minuterie). Tuiles : Récits du Coran (récit en cours ou Adam, barre), Manche rapide ; les autres masquées par `QuizFeatures`. `LoadQuizHomeUseCase`. Entrée de l'app (Q2) : tuile « Quiz » (`quizTile` dans les ARB) visible si `quiz_enabled` vaut `true` dans le Gist, toujours en debug ou avec `QUIZ_PROTOTYPE` ; `/quiz` mène maintenant à l'accueil du quiz ; la page prototype reste accessible par un lien de debug en bas de l'accueil. 3 tests |
 | V14 | Navigation et liens profonds | 0,5 | À faire | | |
 | V11 | Rappel quotidien | 1,5 | À faire | | |
 | V12 | Réglages du quiz et remise à zéro | 1 | À faire | | |
@@ -179,6 +179,11 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V8) La pastille de l'en-tête montre la série avant la réponse (« 14 jours »), puis la série avec aujourd'hui (« Jour validé · 15 jours »). Série à 0 : pastille masquée.
 - (16/12, V8) Élision : `QuizTexts.get` écrit « d’{prophete} » au lieu de « de {prophete} » quand le nom commence par une voyelle (Adam, Ibrahim, Ayyub, Idris…). Corrige aussi les textes du prototype (« Récit d’Ibrahim · 1/4 », « Médaille d’Adam »).
 - (16/12, V10) FunRevVide n'affiche pas l'exemple de question de la maquette (« dont « Qui recueille le bébé Musa ? » ») : comme dans FunRev, la question manquée donnerait la réponse d'une révision à venir. Maquette à mettre à jour avec la ligne 7.
+- (16/12, V7) Hors `quiz/` : `RemoteConfigService` (clé `quiz_enabled`, `false` par défaut), `home_actions_grid.dart` (la tuile « Quiz (prototype) » devient « Quiz »), clé `quizTile` dans les trois fichiers ARB (texte de l'accueil de l'app, pas d'un écran du quiz : le pack `textes` n'est pas encore installé à ce moment), `app_routes.dart`.
+- (16/12, V7) **À faire par Saliou au moment de la sortie** : ajouter `"quiz_enabled": true` dans le Gist quand la 1.5.0 est acceptée par les stores (L7). Avant, la tuile n'apparaît qu'en debug.
+- (16/12, V7) Pas d'icône Réglages dans l'en-tête tant que FunReglages n'existe pas (V12). Pastille « N jours » non cliquable (Q3). Carte FunHubFait après une erreur : « Jour validé. La prochaine arrive demain » (clé ajoutée) au lieu de « Bravo ! … ».
+- (16/12, V7) Ligne de la semaine : jour fait = rond orange clair avec flamme, aujourd'hui = orange plein, jour de grâce = vert clair avec bouclier (pas dans la maquette), manqué et à venir = gris.
+- (16/12, V7) Tests : une requête lancée par `runAsync` juste après l'affichage de l'accueil bloquait le test (le catalogue chargé dans la zone de test de Flutter). Contourné en préparant les données avant d'ouvrir l'écran ; sans effet dans l'app.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -266,6 +271,8 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `etats_vides.revision_continuer` | Continuer {prophete} | FunRevVide |
 | `etats_vides.revision_manche_rapide` | Une manche rapide | FunRevVide |
 | `etats_vides.revision_manche_rapide_ar` | سورة | FunRevVide |
+| `accueil.recits_badge` | {n} RÉCITS | FunHub |
+| `accueil.qdj_faite_titre_erreur` | Jour validé. La prochaine arrive demain | FunHubFait (après une erreur) |
 
 ## Manques de contenu constatés
 

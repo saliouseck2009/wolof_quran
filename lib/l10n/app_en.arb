@@ -1338,6 +1338,10 @@
       }
     }
   },
+  "quizTile": "Quiz",
+  "@quizTile": {
+    "description": "Home tile that opens the quiz"
+  },
   "readingGoals": "My goals",
   "@readingGoals": {
     "description": "Title of the reading goals screen and home tile"

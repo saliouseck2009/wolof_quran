@@ -9,6 +9,7 @@ import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/practice_activity_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
+import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../service_locator.dart';
 
@@ -26,6 +27,7 @@ class QuizServices {
   final StartDailyQuestionUseCase startDailyQuestion;
   final LoadPracticeSummaryUseCase practiceSummary;
   final CountDueReviewsUseCase countDueReviews;
+  final LoadQuizHomeUseCase quizHome;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -42,6 +44,7 @@ class QuizServices {
     required this.startDailyQuestion,
     required this.practiceSummary,
     required this.countDueReviews,
+    required this.quizHome,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,

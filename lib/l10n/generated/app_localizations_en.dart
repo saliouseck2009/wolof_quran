@@ -1044,6 +1044,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quizTile => 'Quiz';
+
+  @override
   String get readingGoals => 'My goals';
 
   @override

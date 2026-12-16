@@ -1058,6 +1058,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quizTile => 'Quiz';
+
+  @override
   String get readingGoals => 'Mes objectifs';
 
   @override

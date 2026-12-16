@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../core/quiz/quiz_config.dart';
+import '../../data/datasources/remote_config_service.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../service_locator.dart';
 import '../utils/home_card_colors.dart';
 import '../views/mushaf_page.dart';
 import '../views/quiz/quiz_entry_page.dart';
@@ -17,7 +20,22 @@ class HomeActionsGrid extends StatelessWidget {
   /// Number of ongoing reading goals, or null while they are loading.
   final int? ongoingGoals;
 
-  const HomeActionsGrid({super.key, this.ongoingGoals});
+  /// Shows the quiz tile; by default from the remote switch
+  /// (`quiz_enabled`), always in debug builds or with `QUIZ_PROTOTYPE`.
+  final bool? quizEntry;
+
+  const HomeActionsGrid({super.key, this.ongoingGoals, this.quizEntry});
+
+  bool get showQuizEntry {
+    final forced = quizEntry;
+    if (forced != null) return forced;
+    if (kDebugMode || quizPrototypeEnabled) return true;
+    try {
+      return locator<RemoteConfigService>().quizEnabled;
+    } catch (_) {
+      return false;
+    }
+  }
 
   static const double _gap = 12;
   static const double _tileHeight = 104;
@@ -62,11 +80,10 @@ class HomeActionsGrid extends StatelessWidget {
         title: localizations.bookmarks,
         routeName: '/bookmarks',
       ),
-      // Developer entry, only with --dart-define=QUIZ_PROTOTYPE=true.
-      if (quizPrototypeEnabled)
-        const _MenuEntry(
+      if (showQuizEntry)
+        _MenuEntry(
           icon: Icons.quiz_outlined,
-          title: 'Quiz (prototype)',
+          title: localizations.quizTile,
           routeName: QuizEntryPage.routeName,
         ),
     ];

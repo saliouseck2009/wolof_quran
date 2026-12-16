@@ -14,6 +14,7 @@ import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
 import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 
@@ -104,26 +105,36 @@ class QuizGameHarness {
 
 /// Quiz services over the harness, for page tests.
 extension QuizGameHarnessServices on QuizGameHarness {
-  QuizServices get services => QuizServices(
-    textsRepository: QuizTextsRepositoryImpl(dist.store),
-    recits: recits,
-    rules: rules,
-    progress: progress,
-    clock: this.clock,
-    startManche: startManche,
-    startRevision: startRevision,
-    startQuickRound: startQuickRound,
-    startDailyQuestion: startDaily,
-    countDueReviews: CountDueReviewsUseCase(recits, progress, this.clock),
-    practiceSummary: LoadPracticeSummaryUseCase(
+  QuizServices get services {
+    final practice = LoadPracticeSummaryUseCase(
       PracticeActivityRepositoryImpl(
         DailyActivityLocalDataSource(() async => database.db),
       ),
       rules,
       this.clock,
-    ),
-    recordAnswer: record,
-    saveHelp: saveHelp,
-    recitOverview: LoadRecitOverviewUseCase(recits, progress),
-  );
+    );
+    return QuizServices(
+      textsRepository: QuizTextsRepositoryImpl(dist.store),
+      recits: recits,
+      rules: rules,
+      progress: progress,
+      clock: this.clock,
+      startManche: startManche,
+      startRevision: startRevision,
+      startQuickRound: startQuickRound,
+      startDailyQuestion: startDaily,
+      countDueReviews: CountDueReviewsUseCase(recits, progress, this.clock),
+      practiceSummary: practice,
+      quizHome: LoadQuizHomeUseCase(
+        recits,
+        rules,
+        progress,
+        this.clock,
+        practice,
+      ),
+      recordAnswer: record,
+      saveHelp: saveHelp,
+      recitOverview: LoadRecitOverviewUseCase(recits, progress),
+    );
+  }
 }

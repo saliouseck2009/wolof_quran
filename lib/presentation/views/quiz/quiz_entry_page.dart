@@ -14,7 +14,7 @@ import '../../../service_locator.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-import 'quiz_prototype_page.dart';
+import 'quiz_home_page.dart';
 
 /// The door of the quiz. With content installed it opens [destination]
 /// at once and checks for an update in the background. Without content it
@@ -26,9 +26,8 @@ import 'quiz_prototype_page.dart';
 class QuizEntryPage extends StatefulWidget {
   static const String routeName = '/quiz';
 
-  /// Where the quiz starts once its content is there. The quiz home (V7)
-  /// replaces the prototype page.
-  static const String defaultDestination = QuizPrototypePage.routeName;
+  /// Where the quiz starts once its content is there.
+  static const String defaultDestination = QuizHomePage.routeName;
 
   final String destination;
   final QuizContentRepository? repository;

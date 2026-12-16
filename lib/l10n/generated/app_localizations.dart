@@ -1900,6 +1900,12 @@ abstract class AppLocalizations {
   /// **'{count} v.'**
   String verseCountShort(int count);
 
+  /// Home tile that opens the quiz
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get quizTile;
+
   /// Title of the reading goals screen and home tile
   ///
   /// In en, this message translates to:

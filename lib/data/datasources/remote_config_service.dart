@@ -16,6 +16,9 @@ class RemoteConfigService {
   /// Key of the [SeasonalThemeConfig] object in the remote JSON.
   static const String seasonalThemeKey = 'seasonal_theme';
 
+  /// Key of the switch that shows the quiz on the home page (`true`).
+  static const String quizEnabledKey = 'quiz_enabled';
+
   /// ── IMPORTANT ──
   /// Replace this URL with the **raw** URL of your GitHub Gist file.
   /// Format: `https://gist.githubusercontent.com/{user}/{gist_id}/raw/{filename}`
@@ -28,6 +31,7 @@ class RemoteConfigService {
 
   SupportConfig _config = SupportConfig.defaults;
   SeasonalThemeConfig _seasonalTheme = SeasonalThemeConfig.disabled;
+  bool _quizEnabled = false;
   final StreamController<SeasonalThemeConfig> _seasonalThemeChanges =
       StreamController<SeasonalThemeConfig>.broadcast();
   DateTime? _lastFetch;
@@ -47,6 +51,10 @@ class RemoteConfigService {
   /// Current seasonal theme switch, off until the remote config says
   /// otherwise.
   SeasonalThemeConfig get seasonalTheme => _seasonalTheme;
+
+  /// Whether the quiz shows on the home page; off until the remote config
+  /// switches it on, once the version is accepted by the stores.
+  bool get quizEnabled => _quizEnabled;
 
   /// Emits the seasonal theme switch each time a fetch changes it.
   Stream<SeasonalThemeConfig> get seasonalThemeChanges =>
@@ -114,6 +122,7 @@ class RemoteConfigService {
       _seasonalTheme = seasonalTheme;
       _seasonalThemeChanges.add(seasonalTheme);
     }
+    _quizEnabled = json[quizEnabledKey] == true;
     _config = SupportConfig.fromJson(json);
   }
 }
