@@ -55,6 +55,7 @@ import 'data/datasources/remote_config_service.dart';
 // Quiz
 import 'core/quiz/quiz_clock.dart';
 import 'core/services/app_info_service.dart';
+import 'core/services/app_notifications.dart';
 import 'core/quiz/quiz_config.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
@@ -186,9 +187,15 @@ Future<void> setupDependencies() async {
     ),
   );
 
+  // The only owner of the notifications plugin, shared by the reading
+  // reminders and the quiz.
+  locator.registerLazySingleton<AppNotifications>(() => AppNotifications());
+
   locator.registerLazySingleton<ReadingReminderService>(
     () => ReadingReminderService(
-      scheduler: LocalNotificationsReminderScheduler(),
+      scheduler: LocalNotificationsReminderScheduler(
+        locator<AppNotifications>(),
+      ),
     ),
   );
 

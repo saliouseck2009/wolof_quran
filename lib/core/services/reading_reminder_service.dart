@@ -1,12 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
-import 'package:timezone/timezone.dart' as tz;
-
 import '../../domain/entities/reading_goal.dart';
 import '../../domain/entities/reading_goal_progress.dart';
 import '../reading/local_date.dart';
+import 'app_notifications.dart';
 
 /// One notification to schedule.
 class ScheduledReminder {
@@ -194,112 +191,10 @@ class ReadingReminderService {
   }
 }
 
-/// [ReminderScheduler] backed by flutter_local_notifications.
-class LocalNotificationsReminderScheduler implements ReminderScheduler {
-  static const _channelId = 'reading_reminders';
-  static const _channelName = 'Reading reminders';
-
-  final FlutterLocalNotificationsPlugin _plugin;
-  final _taps = StreamController<String>.broadcast();
-  bool _initialized = false;
-
-  LocalNotificationsReminderScheduler({FlutterLocalNotificationsPlugin? plugin})
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
-
-  @override
-  Stream<String> get taps => _taps.stream;
-
-  void _onResponse(NotificationResponse response) {
-    final payload = response.payload;
-    if (payload != null && payload.isNotEmpty) {
-      _taps.add(payload);
-    }
-  }
-
-  @override
-  Future<void> initialize() async {
-    if (_initialized) {
-      return;
-    }
-    tz_data.initializeTimeZones();
-    await _plugin.initialize(
-      onDidReceiveNotificationResponse: _onResponse,
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/launcher_icon'),
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-        macOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-    );
-    _initialized = true;
-    // A tap that launched the app is not delivered through the callback.
-    final launch = await _plugin.getNotificationAppLaunchDetails();
-    final response = launch?.notificationResponse;
-    if (launch?.didNotificationLaunchApp == true && response != null) {
-      _onResponse(response);
-    }
-  }
-
-  @override
-  Future<bool> requestPermission() async {
-    await initialize();
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    if (android != null) {
-      return await android.requestNotificationsPermission() ?? false;
-    }
-    final ios = _plugin
-        .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-        >();
-    if (ios != null) {
-      return await ios.requestPermissions(
-            alert: true,
-            badge: true,
-            sound: true,
-          ) ??
-          false;
-    }
-    return true;
-  }
-
-  @override
-  Future<void> cancelAll() async {
-    await initialize();
-    await _plugin.cancelAll();
-  }
-
-  @override
-  Future<void> schedule(ScheduledReminder reminder) async {
-    await initialize();
-    // The reminder is an absolute instant, so the UTC location is exact
-    // without knowing the device's zone name.
-    final at = tz.TZDateTime.from(reminder.at, tz.UTC);
-    await _plugin.zonedSchedule(
-      id: reminder.id,
-      title: reminder.title,
-      body: reminder.body,
-      payload: reminder.payload,
-      scheduledDate: at,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          _channelName,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-        ),
-        iOS: DarwinNotificationDetails(),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-    );
-  }
+/// [ReminderScheduler] of the reading reminders, over the app's shared
+/// [AppNotifications]: its [cancelAll] cancels the reading reminders only,
+/// never the notifications of the quiz, and its taps exclude the quiz.
+class LocalNotificationsReminderScheduler extends FeatureReminderScheduler {
+  LocalNotificationsReminderScheduler(AppNotifications notifications)
+    : super(notifications, NotificationFeature.reading);
 }
