@@ -105,7 +105,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V7 | Accueil du quiz et entrée dans l'app | 2 | Fait (16/12) | 7da85fd | `QuizHomePage` (`/quiz-accueil`) : FunHubNew (bulle de bienvenue, « Jour 1 »), FunHub (carte or avec le texte de la question du jour, semaine, « N à revoir »), FunHubFait (carte « faite », relecture). État recalculé au retour d'un écran, au retour de l'app et à minuit local (minuterie). Tuiles : Récits du Coran (récit en cours ou Adam, barre), Manche rapide ; les autres masquées par `QuizFeatures`. `LoadQuizHomeUseCase`. Entrée de l'app (Q2) : tuile « Quiz » (`quizTile` dans les ARB) visible si `quiz_enabled` vaut `true` dans le Gist, toujours en debug ou avec `QUIZ_PROTOTYPE` ; `/quiz` mène maintenant à l'accueil du quiz ; la page prototype reste accessible par un lien de debug en bas de l'accueil. 3 tests |
 | V14 | Navigation et liens profonds | 0,5 | Fait (16/12) | 584c306 | Routes des écrans du quiz dans `AppRoutes` (`/quiz`, `/quiz-accueil`, `/quiz-qdj`, `/quiz-recits`, `/quiz-rapide`, `/quiz-rapide-fin` en plus du prototype). `QuizNotificationTaps` (autour de l'app dans `main.dart`) : un toucher `quiz:qdj`, à froid ou app ouverte, ouvre `/quiz` avec `QuizEntryArguments(openAfter: /quiz-qdj)` : l'accueil du quiz, puis la question du jour par-dessus ; « retour » ramène à l'accueil du quiz puis à l'app. Il initialise `AppNotifications` pour lire le toucher de lancement. 2 tests des touchers, 1 test de `openAfter` |
 | V11 | Rappel quotidien | 1,5 | Fait (16/12) | ec806df | Réglages du quiz dans les préférences (`QuizSettingsRepository`, clés `quiz_…`). `QuizReminderPlan` (pur) : une notification par jour sur 7 jours, à l'heure du moment choisi (`regles.rappel_heures`), aucune aujourd'hui si la question du jour est jouée ou l'heure passée ; texte de révision les jours où des cartes sont dues, sinon texte du moment avec l'avant-goût (question de 70 caractères au plus, sinon texte sans avant-goût, Q8). `SyncQuizReminderUseCase` (annule puis planifie dans la plage du quiz via `NotificationQuizReminderSink`), lancé au démarrage de l'app, à l'ouverture de l'accueil du quiz, après la question du jour et à chaque réglage. `ReminderSheet` (FunRappel) : proposé une fois sur le bilan de la première manche terminée, aperçu de la notification, permission ; refus : le rappel reste éteint et la feuille le dit. 4 tests du plan, 3 de synchronisation, 2 de l'écran |
-| V12 | Réglages du quiz et remise à zéro | 1 | À faire | | |
+| V12 | Réglages du quiz et remise à zéro | 1 | Fait (16/12) | COMMIT_V12 | `QuizSettingsPage` (FunReglages, `/quiz-reglages`, icône de l'accueil du quiz) : Rappel (interrupteur avec demande de permission, moment → FunRappel), Pendant le jeu (Vibrations, Coups de pouce), Ma progression (Recommencer à zéro). `ResetSheet` (FunReset) avec ce qui sera effacé (médailles, étoiles, questions à revoir) ; `ResetQuizUseCase` : parties, réponses, cartes, étoiles, choix du jour, indicateurs « rappel proposé » et « médailles vues » effacés ; gardés : jours de pratique (`daily_activity` n'est plus touché), réglages, données de l'app. Coups de pouce éteints : la barre d'aide disparaît de tous les jeux (`QuizQuestionChrome.helpsEnabled`). 3 tests |
 | V13 | Médaille de récit et partage | 2 (+0,5) | À faire | | |
 | V15 | Vibrations (sons selon Q6) | 0,5 | À faire | | |
 | V16 | Recette de la version | 1,5 | À faire | | |
@@ -189,6 +189,8 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V11) Les textes `notifications.serie_en_jeu_*` et `notifications.recit_a_finir_*` ne sont pas utilisés : le dossier ne prévoit que le texte de révision ou celui de la question du jour.
 - (16/12, V11) Aperçu de FunRappel : la notification réelle de demain (révision ou question du jour), pas l'exemple « Tu avais hésité entre deux sourates » de la maquette (sourates hors 1.5.0).
 - (16/12, V11) Hors `quiz/` : une ligne dans `main.dart` (planification au démarrage).
+- (16/12, V12) La remise à zéro garde les réglages de l'utilisateur (rappel, moment, vibrations, coups de pouce) : le dossier dit « progression du quiz » ; seuls les indicateurs « déjà montré » repartent. Groupe Récitation, Sons et Chrono du Défi masqués (Q6, phases suivantes). `reglages.recommencer_texte` réécrit : « Efface médailles, étoiles et révisions » (la collection et les records n'existent pas en 1.5.0).
+- (16/12, V12) `QuizProgressRepository.clear()` ne remet plus `quiz_answers` à zéro dans `daily_activity` (écart 9 : les jours de pratique restent). Le test de `clear` est adapté en conséquence.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -287,6 +289,12 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `reglages.rappel_apercu_app` / `_quand` | Coran Wolof / maintenant | FunRappel |
 | `reglages.rappel_activer` / `_plus_tard` / `_enregistrer` | Activer le rappel / Plus tard / Enregistrer | FunRappel |
 | `reglages.rappel_refus` | Les notifications sont bloquées… | FunRappel |
+| `reglages.groupe_rappel` / `_jeu` / `_progression` | RAPPEL / PENDANT LE JEU / MA PROGRESSION | FunReglages |
+| `reglages.changer` | Changer | FunReglages |
+| `reglages.moment_texte` | {moment} · {heure} | FunReglages |
+| `dialogues.reset_medailles` / `_une` | {n} médailles de récits / 1 médaille de récit | FunReset |
+| `dialogues.reset_etoiles` / `_une` | {n} étoiles gagnées / 1 étoile gagnée | FunReset |
+| `dialogues.reset_revisions` | Tes questions à revoir | FunReset |
 
 ## Manques de contenu constatés
 

@@ -16,6 +16,7 @@ import 'daily_question_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
 import 'quiz_prototype_page.dart';
+import 'quiz_settings_page.dart';
 import 'quiz_services.dart';
 import 'recits_page.dart';
 import 'revision_page.dart';
@@ -235,7 +236,12 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // TODO(V12): settings icon to FunReglages.
+                  IconButton(
+                    key: const ValueKey('quiz-settings'),
+                    onPressed: () => open(QuizSettingsPage.routeName),
+                    icon: Icon(Icons.settings_outlined, color: c.surface),
+                    tooltip: texts.of(QuizTextKeys.reglagesTitre),
+                  ),
                   // Not tappable in 1.5.0 (decision Q3): FunPerf comes later.
                   Container(
                     key: const ValueKey('quiz-days'),

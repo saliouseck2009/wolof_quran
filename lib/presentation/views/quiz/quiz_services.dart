@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../../domain/usecases/quiz/reset_quiz_usecase.dart';
 import '../../../service_locator.dart';
 
 /// What the quiz screens use, in one place: registered in the service
@@ -32,6 +33,7 @@ class QuizServices {
   final LoadQuizHomeUseCase quizHome;
   final QuizSettingsRepository settings;
   final SyncQuizReminderUseCase syncReminder;
+  final ResetQuizUseCase resetQuiz;
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
@@ -51,6 +53,7 @@ class QuizServices {
     required this.quizHome,
     required this.settings,
     required this.syncReminder,
+    required this.resetQuiz,
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,
@@ -58,13 +61,17 @@ class QuizServices {
 
   static QuizServices get registered => locator<QuizServices>();
 
-  /// Texts and stories of the installed content.
+  /// Texts and stories of the installed content, and the settings that
+  /// change the games.
   Future<QuizResources> resources() async {
     final catalog = await recits.catalog();
+    final quizSettings = await settings.settings();
     return QuizResources(
       texts: await textsRepository.texts(),
       catalog: catalog,
       verses: VerseTextService(frenchVerse: catalog.frenchVerse),
+      helpsEnabled: quizSettings.helps,
+      vibrations: quizSettings.vibrations,
     );
   }
 }
@@ -74,9 +81,17 @@ class QuizResources {
   final RecitsCatalog catalog;
   final VerseTextService verses;
 
+  /// « Coups de pouce » of the quiz settings.
+  final bool helpsEnabled;
+
+  /// « Vibrations » of the quiz settings.
+  final bool vibrations;
+
   const QuizResources({
     required this.texts,
     required this.catalog,
     required this.verses,
+    this.helpsEnabled = true,
+    this.vibrations = true,
   });
 }

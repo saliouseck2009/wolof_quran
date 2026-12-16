@@ -179,6 +179,6 @@ abstract class QuizProgressRepository {
   /// Quiz answers counted on [date].
   Future<int> answersOn(LocalDate date);
 
-  /// Erases the whole quiz progress (debug).
+  /// Erases the quiz progress; the days of practice stay.
   Future<void> clear();
 }

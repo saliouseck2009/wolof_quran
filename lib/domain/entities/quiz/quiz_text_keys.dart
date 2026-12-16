@@ -17,6 +17,62 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const dialoguesResetEtoilesUne = QuizTextKey(
+    'dialogues',
+    'reset_etoiles_une',
+  );
+  static const dialoguesResetRevisions = QuizTextKey(
+    'dialogues',
+    'reset_revisions',
+  );
+  static const dialoguesResetEtoiles = QuizTextKey(
+    'dialogues',
+    'reset_etoiles',
+    {'n'},
+  );
+  static const dialoguesResetMedaillesUne = QuizTextKey(
+    'dialogues',
+    'reset_medailles_une',
+  );
+  static const dialoguesResetMedailles = QuizTextKey(
+    'dialogues',
+    'reset_medailles',
+    {'n'},
+  );
+  static const dialoguesResetEffacer = QuizTextKey(
+    'dialogues',
+    'reset_effacer',
+  );
+  static const dialoguesResetGarder = QuizTextKey('dialogues', 'reset_garder');
+  static const dialoguesResetTexte = QuizTextKey('dialogues', 'reset_texte');
+  static const dialoguesResetTitre = QuizTextKey('dialogues', 'reset_titre');
+  static const reglagesEffacer = QuizTextKey('reglages', 'effacer');
+  static const reglagesRecommencerTexte = QuizTextKey(
+    'reglages',
+    'recommencer_texte',
+  );
+  static const reglagesRecommencer = QuizTextKey('reglages', 'recommencer');
+  static const reglagesCoupsDePouceTexte = QuizTextKey(
+    'reglages',
+    'coups_de_pouce_texte',
+  );
+  static const reglagesCoupsDePouce = QuizTextKey('reglages', 'coups_de_pouce');
+  static const reglagesVibrations = QuizTextKey('reglages', 'vibrations');
+  static const reglagesGroupeProgression = QuizTextKey(
+    'reglages',
+    'groupe_progression',
+  );
+  static const reglagesGroupeJeu = QuizTextKey('reglages', 'groupe_jeu');
+  static const reglagesGroupeRappel = QuizTextKey('reglages', 'groupe_rappel');
+  static const reglagesChanger = QuizTextKey('reglages', 'changer');
+  static const reglagesMomentTexte = QuizTextKey('reglages', 'moment_texte', {
+    'heure',
+    'moment',
+  });
+  static const reglagesMoment = QuizTextKey('reglages', 'moment');
+  static const reglagesRappelTexte = QuizTextKey('reglages', 'rappel_texte');
+  static const reglagesRappel = QuizTextKey('reglages', 'rappel');
+  static const reglagesTitre = QuizTextKey('reglages', 'titre');
   static const reglagesMomentSoir = QuizTextKey('reglages', 'moment_soir');
   static const reglagesMomentMidi = QuizTextKey('reglages', 'moment_midi');
   static const reglagesMomentFajr = QuizTextKey('reglages', 'moment_fajr');
@@ -511,6 +567,30 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    dialoguesResetEtoilesUne,
+    dialoguesResetRevisions,
+    dialoguesResetEtoiles,
+    dialoguesResetMedaillesUne,
+    dialoguesResetMedailles,
+    dialoguesResetEffacer,
+    dialoguesResetGarder,
+    dialoguesResetTexte,
+    dialoguesResetTitre,
+    reglagesEffacer,
+    reglagesRecommencerTexte,
+    reglagesRecommencer,
+    reglagesCoupsDePouceTexte,
+    reglagesCoupsDePouce,
+    reglagesVibrations,
+    reglagesGroupeProgression,
+    reglagesGroupeJeu,
+    reglagesGroupeRappel,
+    reglagesChanger,
+    reglagesMomentTexte,
+    reglagesMoment,
+    reglagesRappelTexte,
+    reglagesRappel,
+    reglagesTitre,
     reglagesMomentSoir,
     reglagesMomentMidi,
     reglagesMomentFajr,

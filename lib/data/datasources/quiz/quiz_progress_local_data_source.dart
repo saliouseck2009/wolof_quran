@@ -475,7 +475,8 @@ class QuizProgressLocalDataSource {
     return rows.isEmpty ? 0 : rows.single['quiz_answers']! as int;
   }
 
-  /// Erases the quiz progress. The daily activity keeps its reading pages.
+  /// Erases the quiz progress (« Recommencer à zéro »). The days of
+  /// practice stay (gap 9 of the design file): `daily_activity` is kept.
   Future<void> clear() async {
     final db = await _database();
     await db.transaction((txn) async {
@@ -484,7 +485,6 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.reviewCards);
       await txn.delete(QuizSchema.mancheResults);
       await txn.delete(QuizSchema.dailyPicks);
-      await txn.update(QuizSchema.dailyActivity, {'quiz_answers': 0});
     });
   }
 

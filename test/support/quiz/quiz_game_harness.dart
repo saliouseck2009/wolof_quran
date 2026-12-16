@@ -8,6 +8,7 @@ import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_content_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_features.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_reminder_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/reset_quiz_usecase.dart';
 import 'package:wolof_quran/data/datasources/daily_activity_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/practice_activity_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/practice_activity_usecases.dart';
@@ -162,6 +163,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       ),
       settings: settings,
       syncReminder: syncReminder,
+      resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),
       recordAnswer: record,
       saveHelp: saveHelp,
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

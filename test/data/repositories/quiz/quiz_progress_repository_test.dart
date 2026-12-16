@@ -298,14 +298,16 @@ void main() {
       expect(rows, hasLength(2));
     });
 
-    test('clear erases the quiz progress', () async {
+    test('clear erases the quiz progress, keeps the days of practice', () async {
       await missOnMonday();
+      final answers = await h.progress.answersOn(_monday);
 
       await h.progress.clear();
 
       expect(await h.progress.mancheResults(), isEmpty);
       expect(await h.progress.nextDueDate(), isNull);
-      expect(await h.progress.answersOn(_monday), 0);
+      expect(await h.progress.answeredKnowledgeKeys(), isEmpty);
+      expect(await h.progress.answersOn(_monday), answers);
     });
   });
 }

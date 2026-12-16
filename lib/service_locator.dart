@@ -84,6 +84,7 @@ import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
+import 'domain/usecases/quiz/reset_quiz_usecase.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
 import 'presentation/views/quiz/quiz_services.dart';
 
@@ -334,6 +335,11 @@ void _registerQuiz(SharedPreferences prefs) {
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),
+      resetQuiz: ResetQuizUseCase(
+        progress,
+        locator<QuizSettingsRepository>(),
+        locator<SyncQuizReminderUseCase>(),
+      ),
       recordAnswer: RecordAnswerUseCase(progress, clock),
       saveHelp: SaveHelpUseCase(progress),
       recitOverview: LoadRecitOverviewUseCase(recits, progress),

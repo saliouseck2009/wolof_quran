@@ -43,6 +43,9 @@ class QuizQuestionChrome {
   )?
   resultPanel;
 
+  /// The helps of the game, unless switched off in the quiz settings.
+  final bool helpsEnabled;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
@@ -50,6 +53,7 @@ class QuizQuestionChrome {
     this.segmented = true,
     this.header,
     this.resultPanel,
+    this.helpsEnabled = true,
   });
 }
 
@@ -147,7 +151,8 @@ class QuizQuestionView extends StatelessWidget {
                 if (showingResult)
                   chrome.resultPanel?.call(context, state, item) ??
                       _resultPanel(context, state, item)
-                else if (state.session.params.helpsAllowed)
+                else if (state.session.params.helpsAllowed &&
+                    chrome.helpsEnabled)
                   _HelpBar(
                     state: state,
                     item: item,
