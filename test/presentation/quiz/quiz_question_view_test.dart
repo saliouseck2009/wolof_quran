@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
@@ -261,5 +262,63 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(cubit.state.phase, QuizGamePhase.finished);
+  });
+
+  group('vibrations', () {
+    late List<String> haptics;
+
+    setUp(() {
+      haptics = [];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'HapticFeedback.vibrate') {
+              haptics.add('${call.arguments}');
+            }
+            return null;
+          });
+    });
+
+    tearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    QuizQuestionChrome chrome({required bool vibrations}) => QuizQuestionChrome(
+      cardLabel: (_) => 'x',
+      cardArabic: (_) => 'موسى',
+      vibrations: vibrations,
+    );
+
+    testWidgets('a light tap for a right answer, a strong one for a mistake', (
+      tester,
+    ) async {
+      final session = fakeSession([fakeItem(1), fakeItem(2)]);
+      final (cubit, _) = await _pump(
+        tester,
+        session,
+        chrome: chrome(vibrations: true),
+      );
+      final right = session.items[0].correctIndex;
+      await tester.tap(find.byKey(ValueKey('answer-$right')));
+      await tester.pumpAndSettle();
+      expect(haptics, ['HapticFeedbackType.lightImpact']);
+
+      cubit.next();
+      await tester.pumpAndSettle();
+      final wrong = session.items[1].choices.indexWhere((c) => !c.correct);
+      await tester.tap(find.byKey(ValueKey('answer-$wrong')));
+      await tester.pumpAndSettle();
+      expect(haptics.last, 'HapticFeedbackType.heavyImpact');
+    });
+
+    testWidgets('switched off: no vibration', (tester) async {
+      final session = fakeSession([fakeItem(1)]);
+      await _pump(tester, session, chrome: chrome(vibrations: false));
+      await tester.tap(
+        find.byKey(ValueKey('answer-${session.items[0].correctIndex}')),
+      );
+      await tester.pumpAndSettle();
+      expect(haptics, isEmpty);
+    });
   });
 }

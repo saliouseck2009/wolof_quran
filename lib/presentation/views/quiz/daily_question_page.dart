@@ -107,6 +107,7 @@ class _DailyGame extends StatelessWidget {
       verses: start.resources.verses,
       chrome: QuizQuestionChrome(
         helpsEnabled: start.resources.helpsEnabled,
+        vibrations: start.resources.vibrations,
         tone: QuizCardTone.daily,
         cardLabel: (_) => texts.of(QuizTextKeys.questionQdjCarte, {
           'prophete': start.character,

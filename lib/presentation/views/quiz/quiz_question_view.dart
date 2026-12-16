@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
@@ -46,6 +47,9 @@ class QuizQuestionChrome {
   /// The helps of the game, unless switched off in the quiz settings.
   final bool helpsEnabled;
 
+  /// A haptic tap on each answer (« Vibrations » of the quiz settings).
+  final bool vibrations;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
@@ -54,7 +58,19 @@ class QuizQuestionChrome {
     this.header,
     this.resultPanel,
     this.helpsEnabled = true,
+    this.vibrations = true,
   });
+}
+
+/// A light tap for a right answer, a stronger one for a mistake. Nothing
+/// while a verse is read: only answers vibrate.
+void quizAnswerHaptic(AnswerOutcome? outcome) {
+  if (outcome == null) return;
+  if (outcome.isCorrect) {
+    HapticFeedback.lightImpact();
+  } else {
+    HapticFeedback.heavyImpact();
+  }
 }
 
 /// FunQuestion, FunQVerset, FunBravo and FunOups for any game.
@@ -79,91 +95,99 @@ class QuizQuestionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return BlocBuilder<QuizGameCubit, QuizGameState>(
-      builder: (context, state) {
-        final item = state.item;
-        if (item == null) return Scaffold(backgroundColor: c.background);
-        final showingResult = state.phase == QuizGamePhase.result;
-        return Scaffold(
-          backgroundColor: c.background,
-          body: SafeArea(
-            bottom: !showingResult,
-            child: Column(
-              children: [
-                chrome.header?.call(context, state) ??
-                    _TopBar(
+    return BlocListener<QuizGameCubit, QuizGameState>(
+      listenWhen: (previous, current) =>
+          chrome.vibrations &&
+          previous.phase != current.phase &&
+          current.phase == QuizGamePhase.result,
+      listener: (_, state) => quizAnswerHaptic(state.outcome),
+      child: BlocBuilder<QuizGameCubit, QuizGameState>(
+        builder: (context, state) {
+          final item = state.item;
+          if (item == null) return Scaffold(backgroundColor: c.background);
+          final showingResult = state.phase == QuizGamePhase.result;
+          return Scaffold(
+            backgroundColor: c.background,
+            body: SafeArea(
+              bottom: !showingResult,
+              child: Column(
+                children: [
+                  chrome.header?.call(context, state) ??
+                      _TopBar(
+                        state: state,
+                        chrome: chrome,
+                        texts: texts,
+                        onClose: onClose,
+                      ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (showingResult)
+                            Text(
+                              item.question,
+                              style: QuizTextStyles.poppins(
+                                size: 19,
+                                weight: FontWeight.w700,
+                                color: c.ink.withValues(alpha: 0.55),
+                              ),
+                            )
+                          else
+                            _QuestionCard(
+                              state: state,
+                              item: item,
+                              chrome: chrome,
+                              texts: texts,
+                            ),
+                          const SizedBox(height: 18),
+                          for (var i = 0; i < item.choices.length; i++) ...[
+                            if (i > 0) const SizedBox(height: 12),
+                            QuizAnswerButton(
+                              key: ValueKey('answer-$i'),
+                              letter: _letters[i],
+                              text: item.choices[i].text,
+                              state: _answerState(state, item, i),
+                              onTap:
+                                  state.phase == QuizGamePhase.answering &&
+                                      state.help.removedChoice != i
+                                  ? () =>
+                                        context.read<QuizGameCubit>().answer(i)
+                                  : null,
+                            ),
+                          ],
+                          if (state.error != null) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              state.error!,
+                              style: QuizTextStyles.poppins(
+                                size: 12,
+                                color: c.error,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (showingResult)
+                    chrome.resultPanel?.call(context, state, item) ??
+                        _resultPanel(context, state, item)
+                  else if (state.session.params.helpsAllowed &&
+                      chrome.helpsEnabled)
+                    _HelpBar(
                       state: state,
-                      chrome: chrome,
+                      item: item,
                       texts: texts,
-                      onClose: onClose,
+                      verses: verses,
                     ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (showingResult)
-                          Text(
-                            item.question,
-                            style: QuizTextStyles.poppins(
-                              size: 19,
-                              weight: FontWeight.w700,
-                              color: c.ink.withValues(alpha: 0.55),
-                            ),
-                          )
-                        else
-                          _QuestionCard(
-                            state: state,
-                            item: item,
-                            chrome: chrome,
-                            texts: texts,
-                          ),
-                        const SizedBox(height: 18),
-                        for (var i = 0; i < item.choices.length; i++) ...[
-                          if (i > 0) const SizedBox(height: 12),
-                          QuizAnswerButton(
-                            key: ValueKey('answer-$i'),
-                            letter: _letters[i],
-                            text: item.choices[i].text,
-                            state: _answerState(state, item, i),
-                            onTap:
-                                state.phase == QuizGamePhase.answering &&
-                                    state.help.removedChoice != i
-                                ? () => context.read<QuizGameCubit>().answer(i)
-                                : null,
-                          ),
-                        ],
-                        if (state.error != null) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            state.error!,
-                            style: QuizTextStyles.poppins(
-                              size: 12,
-                              color: c.error,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-                if (showingResult)
-                  chrome.resultPanel?.call(context, state, item) ??
-                      _resultPanel(context, state, item)
-                else if (state.session.params.helpsAllowed &&
-                    chrome.helpsEnabled)
-                  _HelpBar(
-                    state: state,
-                    item: item,
-                    texts: texts,
-                    verses: verses,
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

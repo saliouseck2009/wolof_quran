@@ -56,6 +56,7 @@ class RevisionGamePage extends StatelessWidget {
               verses: resources.verses,
               chrome: QuizQuestionChrome(
                 helpsEnabled: resources.helpsEnabled,
+                vibrations: resources.vibrations,
                 cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
                 cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),
                 tone: QuizCardTone.revision,
