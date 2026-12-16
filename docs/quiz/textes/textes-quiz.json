@@ -152,7 +152,14 @@
     "performances_info": "Tes calendriers, médailles et chiffres apparaîtront ici dès ta première question.",
     "recit_pas_commence": "Pas encore commencé · {n} étoiles à gagner",
     "manche_verrouillee": "Après la manche {m}",
-    "recit_vu_qdj": "Tu l’as déjà croisé dans ta question du jour."
+    "recit_vu_qdj": "Tu l’as déjà croisé dans ta question du jour.",
+    "revision_prochaine_titre": "Prochaine révision {jour}",
+    "revision_prochaine_nombre": "{n} questions",
+    "revision_prochaine_nombre_une": "1 question",
+    "revision_en_attendant": "En attendant, tu peux…",
+    "revision_continuer": "Continuer {prophete}",
+    "revision_manche_rapide": "Une manche rapide",
+    "revision_manche_rapide_ar": "سورة"
   },
   "dialogues": {
     "quitter_manche_titre": "Faire une pause ?",
