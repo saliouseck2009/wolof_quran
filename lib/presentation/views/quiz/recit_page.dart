@@ -234,13 +234,18 @@ class _Header extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Text(
-                          recit.nameAr,
-                          textDirection: TextDirection.rtl,
-                          style: QuizTextStyles.arabic(
-                            size: 56,
-                            color: c.goldSoft,
-                          ).copyWith(height: 1.2),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              recit.nameAr,
+                              textDirection: TextDirection.rtl,
+                              style: QuizTextStyles.arabic(
+                                size: 56,
+                                color: c.goldSoft,
+                              ).copyWith(height: 1.2),
+                            ),
+                          ),
                         ),
                       ],
                     ),

@@ -44,139 +44,160 @@ class RevisionEmptyView extends StatelessWidget {
       backgroundColor: c.background,
       body: Column(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: c.revisionBand,
-              borderRadius: const BorderRadius.vertical(
-                bottom: Radius.circular(32),
-              ),
-            ),
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 16, 30),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.of(context).maybePop(),
-                          icon: Icon(Icons.close_rounded, color: c.goldInk),
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).closeButtonTooltip,
-                        ),
-                        Expanded(
-                          child: Text(
-                            texts.of(QuizTextKeys.jeuxRevisionTitre),
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: c.revisionBand,
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(32),
+                    ),
+                  ),
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 16, 30),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              IconButton(
+                                onPressed: () =>
+                                    Navigator.of(context).maybePop(),
+                                icon: Icon(
+                                  Icons.close_rounded,
+                                  color: c.goldInk,
+                                ),
+                                tooltip: MaterialLocalizations.of(
+                                  context,
+                                ).closeButtonTooltip,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  texts.of(QuizTextKeys.jeuxRevisionTitre),
+                                  style: QuizTextStyles.poppins(
+                                    size: 18,
+                                    weight: FontWeight.w700,
+                                    color: c.ink,
+                                  ),
+                                ),
+                              ),
+                              Flexible(
+                                child: QuizPill(
+                                  text: texts.of(
+                                    QuizTextKeys.jeuxRevisionARevoir,
+                                    {'n': 0},
+                                  ),
+                                  background: c.surface,
+                                  foreground: c.onSuccess,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            width: 110,
+                            height: 110,
+                            decoration: BoxDecoration(
+                              color: c.success,
+                              borderRadius: BorderRadius.circular(30),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: c.onSuccess,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: Icon(
+                              Icons.check_rounded,
+                              color: c.surface,
+                              size: 64,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          Text(
+                            texts.of(QuizTextKeys.etatsVidesRevisionTitre),
+                            textAlign: TextAlign.center,
                             style: QuizTextStyles.poppins(
-                              size: 18,
-                              weight: FontWeight.w700,
+                              size: 26,
+                              weight: FontWeight.w800,
                               color: c.ink,
                             ),
                           ),
-                        ),
-                        QuizPill(
-                          text: texts.of(QuizTextKeys.jeuxRevisionARevoir, {
-                            'n': 0,
-                          }),
-                          background: c.surface,
-                          foreground: c.onSuccess,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      width: 110,
-                      height: 110,
-                      decoration: BoxDecoration(
-                        color: c.success,
-                        borderRadius: BorderRadius.circular(30),
-                        boxShadow: [
-                          BoxShadow(
-                            color: c.onSuccess,
-                            offset: const Offset(0, 6),
+                          const SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Text(
+                              texts.of(QuizTextKeys.etatsVidesRevisionTexte),
+                              textAlign: TextAlign.center,
+                              style: QuizTextStyles.poppins(
+                                size: 15,
+                                height: 1.5,
+                                color: c.onHint,
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                      child: Icon(
-                        Icons.check_rounded,
-                        color: c.surface,
-                        size: 64,
-                      ),
                     ),
-                    const SizedBox(height: 18),
-                    Text(
-                      texts.of(QuizTextKeys.etatsVidesRevisionTitre),
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 26,
-                        weight: FontWeight.w800,
-                        color: c.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        texts.of(QuizTextKeys.etatsVidesRevisionTexte),
-                        textAlign: TextAlign.center,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (nextDue != null) ...[
+                        _NextRevision(
+                          key: const ValueKey('next-revision'),
+                          texts: texts,
+                          day: nextDue,
+                          today: today,
+                          count: nextDueCount,
+                        ),
+                        const SizedBox(height: 18),
+                      ],
+                      Text(
+                        texts.of(QuizTextKeys.etatsVidesRevisionEnAttendant),
                         style: QuizTextStyles.poppins(
-                          size: 15,
-                          height: 1.5,
-                          color: c.onHint,
+                          size: 14,
+                          weight: FontWeight.w700,
+                          color: c.ink,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-              children: [
-                if (nextDue != null) ...[
-                  _NextRevision(
-                    key: const ValueKey('next-revision'),
-                    texts: texts,
-                    day: nextDue,
-                    today: today,
-                    count: nextDueCount,
+                      const SizedBox(height: 12),
+                      if (recit != null) ...[
+                        _Suggestion(
+                          arabic: recit.recit.nameAr,
+                          title: texts.of(
+                            QuizTextKeys.etatsVidesRevisionContinuer,
+                            {'prophete': recit.recit.character},
+                          ),
+                          subtitle: texts
+                              .of(QuizTextKeys.jeuxRecitsEnCoursManche, {
+                                'm': recit.next.manche.number,
+                                'titre': recit.next.manche.title,
+                              }),
+                          onTap: () => onContinueRecit(recit.recit.id),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      _Suggestion(
+                        arabic: texts.of(
+                          QuizTextKeys.etatsVidesRevisionMancheRapideAr,
+                        ),
+                        title: texts.of(
+                          QuizTextKeys.etatsVidesRevisionMancheRapide,
+                        ),
+                        subtitle: texts.of(
+                          QuizTextKeys.jeuxMancheRapideSousTitre,
+                        ),
+                        onTap: onQuickRound,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 18),
-                ],
-                Text(
-                  texts.of(QuizTextKeys.etatsVidesRevisionEnAttendant),
-                  style: QuizTextStyles.poppins(
-                    size: 14,
-                    weight: FontWeight.w700,
-                    color: c.ink,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (recit != null) ...[
-                  _Suggestion(
-                    arabic: recit.recit.nameAr,
-                    title: texts.of(QuizTextKeys.etatsVidesRevisionContinuer, {
-                      'prophete': recit.recit.character,
-                    }),
-                    subtitle: texts.of(QuizTextKeys.jeuxRecitsEnCoursManche, {
-                      'm': recit.next.manche.number,
-                      'titre': recit.next.manche.title,
-                    }),
-                    onTap: () => onContinueRecit(recit.recit.id),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                _Suggestion(
-                  arabic: texts.of(
-                    QuizTextKeys.etatsVidesRevisionMancheRapideAr,
-                  ),
-                  title: texts.of(QuizTextKeys.etatsVidesRevisionMancheRapide),
-                  subtitle: texts.of(QuizTextKeys.jeuxMancheRapideSousTitre),
-                  onTap: onQuickRound,
                 ),
               ],
             ),

@@ -126,15 +126,17 @@ class MedalUnlockPage extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SizedBox(
-                                width: 160,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(4),
-                                  child: LinearProgressIndicator(
-                                    value: data.earnedCount / total,
-                                    minHeight: 8,
-                                    color: c.goldDeep,
-                                    backgroundColor: c.track,
+                              Flexible(
+                                child: SizedBox(
+                                  width: 160,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(4),
+                                    child: LinearProgressIndicator(
+                                      value: data.earnedCount / total,
+                                      minHeight: 8,
+                                      color: c.goldDeep,
+                                      backgroundColor: c.track,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -432,14 +434,16 @@ class MedalsPage extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 6),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: Text(
-                                  texts.of(QuizTextKeys.bilansMedaillesSur, {
-                                    'total': medals.length,
-                                  }),
-                                  style: QuizTextStyles.poppins(
-                                    color: c.inkSecondary,
+                              Flexible(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Text(
+                                    texts.of(QuizTextKeys.bilansMedaillesSur, {
+                                      'total': medals.length,
+                                    }),
+                                    style: QuizTextStyles.poppins(
+                                      color: c.inkSecondary,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -643,8 +647,8 @@ class _MedalSharePageState extends State<MedalSharePage> {
         return Scaffold(
           backgroundColor: c.background,
           body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            // Scrolls when a large system font leaves no room.
+            child: ListView(
               children: [
                 Row(
                   children: [
@@ -671,11 +675,13 @@ class _MedalSharePageState extends State<MedalSharePage> {
                     ),
                   ],
                 ),
-                Expanded(
+                SizedBox(
+                  height: MediaQuery.sizeOf(context).height * 0.55,
                   child: Padding(
                     padding: const EdgeInsets.all(20),
                     child: Center(
                       child: FittedBox(
+                        fit: BoxFit.contain,
                         child: RepaintBoundary(
                           key: _imageKey,
                           child: MedalShareImage(
@@ -753,91 +759,94 @@ class MedalShareImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return SizedBox(
-      width: _MedalSharePageState.imageSize.width,
-      height: _MedalSharePageState.imageSize.height,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [c.background, const Color(0xFFFFF4D6)],
+    // A picture: its layout never follows the system font size.
+    return MediaQuery.withNoTextScaling(
+      child: SizedBox(
+        width: _MedalSharePageState.imageSize.width,
+        height: _MedalSharePageState.imageSize.height,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [c.background, const Color(0xFFFFF4D6)],
+            ),
           ),
-        ),
-        child: MedalRays(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: Image.asset(
-                        'assets/icon/app_icon.png',
-                        width: 22,
-                        height: 22,
+          child: MedalRays(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: Image.asset(
+                          'assets/icon/app_icon.png',
+                          width: 22,
+                          height: 22,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      texts.of(QuizTextKeys.partageImageApp),
-                      style: QuizTextStyles.poppins(
-                        size: 13,
-                        weight: FontWeight.w700,
-                        color: c.greenDark,
+                      const SizedBox(width: 6),
+                      Text(
+                        texts.of(QuizTextKeys.partageImageApp),
+                        style: QuizTextStyles.poppins(
+                          size: 13,
+                          weight: FontWeight.w700,
+                          color: c.greenDark,
+                        ),
                       ),
+                    ],
+                  ),
+                  const Spacer(),
+                  MedalCoin(arabic: medal.recit.nameAr, size: 140),
+                  const SizedBox(height: 16),
+                  Text(
+                    texts.of(QuizTextKeys.partageImageTitre),
+                    style: QuizTextStyles.poppins(
+                      size: 10,
+                      weight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                      color: c.onGold,
                     ),
-                  ],
-                ),
-                const Spacer(),
-                MedalCoin(arabic: medal.recit.nameAr, size: 140),
-                const SizedBox(height: 16),
-                Text(
-                  texts.of(QuizTextKeys.partageImageTitre),
-                  style: QuizTextStyles.poppins(
-                    size: 10,
-                    weight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: c.onGold,
                   ),
-                ),
-                Text(
-                  medal.recit.character,
-                  style: QuizTextStyles.poppins(
-                    size: 28,
-                    weight: FontWeight.w800,
-                    color: c.ink,
+                  Text(
+                    medal.recit.character,
+                    style: QuizTextStyles.poppins(
+                      size: 28,
+                      weight: FontWeight.w800,
+                      color: c.ink,
+                    ),
                   ),
-                ),
-                Text(
-                  earnedCount == 1
-                      ? texts.of(QuizTextKeys.partageImageProgressionUne, {
-                          'total': total,
-                        })
-                      : texts.of(QuizTextKeys.partageImageProgression, {
-                          'n': earnedCount,
-                          'total': total,
-                        }),
-                  textAlign: TextAlign.center,
-                  style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
-                ),
-                const Spacer(),
-                Text(
-                  texts.of(QuizTextKeys.partageImageDecouvre),
-                  style: QuizTextStyles.poppins(size: 10, color: c.inkMuted),
-                ),
-                Text(
-                  texts.of(QuizTextKeys.partageImageBas),
-                  textAlign: TextAlign.center,
-                  style: QuizTextStyles.poppins(
-                    size: 11,
-                    weight: FontWeight.w700,
-                    color: c.greenDark,
+                  Text(
+                    earnedCount == 1
+                        ? texts.of(QuizTextKeys.partageImageProgressionUne, {
+                            'total': total,
+                          })
+                        : texts.of(QuizTextKeys.partageImageProgression, {
+                            'n': earnedCount,
+                            'total': total,
+                          }),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
                   ),
-                ),
-              ],
+                  const Spacer(),
+                  Text(
+                    texts.of(QuizTextKeys.partageImageDecouvre),
+                    style: QuizTextStyles.poppins(size: 10, color: c.inkMuted),
+                  ),
+                  Text(
+                    texts.of(QuizTextKeys.partageImageBas),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 11,
+                      weight: FontWeight.w700,
+                      color: c.greenDark,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

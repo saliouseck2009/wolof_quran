@@ -243,35 +243,40 @@ class _Header extends StatelessWidget {
                     tooltip: texts.of(QuizTextKeys.reglagesTitre),
                   ),
                   // Not tappable in 1.5.0 (decision Q3): FunPerf comes later.
-                  Container(
-                    key: const ValueKey('quiz-days'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: c.surface.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.local_fire_department_rounded,
-                          size: 18,
-                          color: c.gold,
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Container(
+                        key: const ValueKey('quiz-days'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          first || days == 0
-                              ? texts.of(QuizTextKeys.accueilJour1)
-                              : daysText(texts, days),
-                          style: QuizTextStyles.poppins(
-                            weight: FontWeight.w700,
-                            color: c.surface,
-                          ),
+                        decoration: BoxDecoration(
+                          color: c.surface.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(999),
                         ),
-                      ],
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.local_fire_department_rounded,
+                              size: 18,
+                              color: c.gold,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              first || days == 0
+                                  ? texts.of(QuizTextKeys.accueilJour1)
+                                  : daysText(texts, days),
+                              style: QuizTextStyles.poppins(
+                                weight: FontWeight.w700,
+                                color: c.surface,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ],

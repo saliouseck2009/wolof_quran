@@ -109,6 +109,8 @@ class QuizQuestionView extends StatelessWidget {
           return Scaffold(
             backgroundColor: c.background,
             body: SafeArea(
+              // A header of its own paints under the status bar.
+              top: chrome.header == null,
               bottom: !showingResult,
               child: Column(
                 children: [
@@ -119,69 +121,98 @@ class QuizQuestionView extends StatelessWidget {
                         texts: texts,
                         onClose: onClose,
                       ),
+                  // The helps sit at the bottom when there is room and
+                  // scroll with the answers when the text is large.
                   Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (showingResult)
-                            Text(
-                              item.question,
-                              style: QuizTextStyles.poppins(
-                                size: 19,
-                                weight: FontWeight.w700,
-                                color: c.ink.withValues(alpha: 0.55),
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  20,
+                                  8,
+                                  20,
+                                  20,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (showingResult)
+                                      Text(
+                                        item.question,
+                                        style: QuizTextStyles.poppins(
+                                          size: 19,
+                                          weight: FontWeight.w700,
+                                          color: c.ink.withValues(alpha: 0.55),
+                                        ),
+                                      )
+                                    else
+                                      _QuestionCard(
+                                        state: state,
+                                        item: item,
+                                        chrome: chrome,
+                                        texts: texts,
+                                      ),
+                                    const SizedBox(height: 18),
+                                    for (
+                                      var i = 0;
+                                      i < item.choices.length;
+                                      i++
+                                    ) ...[
+                                      if (i > 0) const SizedBox(height: 12),
+                                      QuizAnswerButton(
+                                        key: ValueKey('answer-$i'),
+                                        letter: _letters[i],
+                                        text: item.choices[i].text,
+                                        state: _answerState(state, item, i),
+                                        onTap:
+                                            state.phase ==
+                                                    QuizGamePhase.answering &&
+                                                state.help.removedChoice != i
+                                            ? () => context
+                                                  .read<QuizGameCubit>()
+                                                  .answer(i)
+                                            : null,
+                                      ),
+                                    ],
+                                    if (state.error != null) ...[
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        state.error!,
+                                        style: QuizTextStyles.poppins(
+                                          size: 12,
+                                          color: c.error,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
                               ),
-                            )
-                          else
-                            _QuestionCard(
-                              state: state,
-                              item: item,
-                              chrome: chrome,
-                              texts: texts,
-                            ),
-                          const SizedBox(height: 18),
-                          for (var i = 0; i < item.choices.length; i++) ...[
-                            if (i > 0) const SizedBox(height: 12),
-                            QuizAnswerButton(
-                              key: ValueKey('answer-$i'),
-                              letter: _letters[i],
-                              text: item.choices[i].text,
-                              state: _answerState(state, item, i),
-                              onTap:
-                                  state.phase == QuizGamePhase.answering &&
-                                      state.help.removedChoice != i
-                                  ? () =>
-                                        context.read<QuizGameCubit>().answer(i)
-                                  : null,
-                            ),
-                          ],
-                          if (state.error != null) ...[
-                            const SizedBox(height: 12),
-                            Text(
-                              state.error!,
-                              style: QuizTextStyles.poppins(
-                                size: 12,
-                                color: c.error,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
+                              if (!showingResult &&
+                                  state.session.params.helpsAllowed &&
+                                  chrome.helpsEnabled) ...[
+                                const Spacer(),
+                                _HelpBar(
+                                  state: state,
+                                  item: item,
+                                  texts: texts,
+                                  verses: verses,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   if (showingResult)
                     chrome.resultPanel?.call(context, state, item) ??
-                        _resultPanel(context, state, item)
-                  else if (state.session.params.helpsAllowed &&
-                      chrome.helpsEnabled)
-                    _HelpBar(
-                      state: state,
-                      item: item,
-                      texts: texts,
-                      verses: verses,
-                    ),
+                        _resultPanel(context, state, item),
                 ],
               ),
             ),

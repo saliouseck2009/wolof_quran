@@ -147,6 +147,7 @@ class _DailyReview extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.background,
       body: SafeArea(
+        top: false,
         bottom: false,
         child: Column(
           children: [
@@ -212,7 +213,13 @@ class _DailyHeader extends StatelessWidget {
           colors: [c.gold, c.background],
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(8, 8, 16, 10),
+      // Below the status bar: the gradient goes up to the top.
+      padding: EdgeInsets.fromLTRB(
+        8,
+        8 + MediaQuery.paddingOf(context).top,
+        16,
+        10,
+      ),
       child: Row(
         children: [
           IconButton(
@@ -247,29 +254,37 @@ class _DailyHeader extends StatelessWidget {
             ),
           ),
           if (days > 0)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.local_fire_department_rounded,
-                    size: 18,
-                    color: c.streakStroke,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    daysText(start.texts, days),
-                    style: QuizTextStyles.poppins(
-                      weight: FontWeight.w700,
-                      color: c.onStreak,
-                    ),
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(999),
                   ),
-                ],
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 18,
+                        color: c.streakStroke,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        daysText(start.texts, days),
+                        style: QuizTextStyles.poppins(
+                          weight: FontWeight.w700,
+                          color: c.onStreak,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
         ],

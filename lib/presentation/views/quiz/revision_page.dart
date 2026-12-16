@@ -139,155 +139,176 @@ class _RevisionView extends StatelessWidget {
       backgroundColor: c.background,
       body: Column(
         children: [
-          Container(
-            color: c.revisionBand,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 20, 24),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.of(context).maybePop(),
-                          icon: Icon(
-                            Icons.close_rounded,
-                            color: c.inkSecondary,
+          // The header scrolls with the cards: a large system font
+          // leaves room for both.
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                Container(
+                  color: c.revisionBand,
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 20, 24),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              IconButton(
+                                onPressed: () =>
+                                    Navigator.of(context).maybePop(),
+                                icon: Icon(
+                                  Icons.close_rounded,
+                                  color: c.inkSecondary,
+                                ),
+                                tooltip: MaterialLocalizations.of(
+                                  context,
+                                ).closeButtonTooltip,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  texts.of(QuizTextKeys.jeuxRevisionTitre),
+                                  style: QuizTextStyles.poppins(
+                                    size: 18,
+                                    weight: FontWeight.w700,
+                                    color: c.ink,
+                                  ),
+                                ),
+                              ),
+                              Flexible(
+                                child: QuizPill(
+                                  text: texts.of(
+                                    QuizTextKeys.jeuxRevisionARevoir,
+                                    {'n': remaining},
+                                  ),
+                                  background: c.surface,
+                                  foreground: c.ink,
+                                ),
+                              ),
+                            ],
                           ),
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).closeButtonTooltip,
-                        ),
-                        Expanded(
-                          child: Text(
-                            texts.of(QuizTextKeys.jeuxRevisionTitre),
+                          const SizedBox(height: 16),
+                          if (empty)
+                            const Hudhud(size: 96)
+                          else
+                            Container(
+                              width: 96,
+                              height: 96,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: c.goldSoft,
+                                borderRadius: BorderRadius.circular(22),
+                                border: Border.all(
+                                  color: c.goldStroke,
+                                  width: 2,
+                                ),
+                              ),
+                              child: Text(
+                                '$remaining',
+                                style: QuizTextStyles.poppins(
+                                  size: 40,
+                                  weight: FontWeight.w800,
+                                  color: c.goldInk,
+                                ),
+                              ),
+                            ),
+                          const SizedBox(height: 16),
+                          Text(
+                            empty
+                                ? texts.of(QuizTextKeys.etatsVidesRevisionTitre)
+                                : remaining == 1
+                                ? texts.of(QuizTextKeys.jeuxRevisionAttendUne)
+                                : texts.of(QuizTextKeys.jeuxRevisionAttendent, {
+                                    'n': remaining,
+                                  }),
+                            textAlign: TextAlign.center,
                             style: QuizTextStyles.poppins(
-                              size: 18,
+                              size: 24,
                               weight: FontWeight.w700,
                               color: c.ink,
                             ),
                           ),
-                        ),
-                        QuizPill(
-                          text: texts.of(QuizTextKeys.jeuxRevisionARevoir, {
-                            'n': remaining,
-                          }),
-                          background: c.surface,
-                          foreground: c.ink,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    if (empty)
-                      const Hudhud(size: 96)
-                    else
-                      Container(
-                        width: 96,
-                        height: 96,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: c.goldSoft,
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: c.goldStroke, width: 2),
-                        ),
-                        child: Text(
-                          '$remaining',
-                          style: QuizTextStyles.poppins(
-                            size: 40,
-                            weight: FontWeight.w800,
-                            color: c.goldInk,
+                          const SizedBox(height: 8),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              empty
+                                  ? texts.of(
+                                      QuizTextKeys.etatsVidesRevisionTexte,
+                                    )
+                                  : _context(texts),
+                              textAlign: TextAlign.center,
+                              style: QuizTextStyles.poppins(
+                                size: 14,
+                                color: c.inkSecondary,
+                                height: 1.45,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    const SizedBox(height: 16),
-                    Text(
-                      empty
-                          ? texts.of(QuizTextKeys.etatsVidesRevisionTitre)
-                          : remaining == 1
-                          ? texts.of(QuizTextKeys.jeuxRevisionAttendUne)
-                          : texts.of(QuizTextKeys.jeuxRevisionAttendent, {
-                              'n': remaining,
-                            }),
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 24,
-                        weight: FontWeight.w700,
-                        color: c.ink,
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Text(
-                        empty
-                            ? texts.of(QuizTextKeys.etatsVidesRevisionTexte)
-                            : _context(texts),
-                        textAlign: TextAlign.center,
-                        style: QuizTextStyles.poppins(
-                          size: 14,
-                          color: c.inkSecondary,
-                          height: 1.45,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                if (empty && start.nextDue != null)
-                  Text(
-                    texts.of(QuizTextKeys.etatsVidesRevisionProchaine, {
-                      'jour': quizDayName(start.nextDue!, start.today),
-                      'n': start.nextDueCount,
-                    }),
-                    key: const ValueKey('next-revision'),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      color: c.onGold,
-                    ),
-                  ),
-                for (final card in start.due) ...[
-                  _CardRow(card: card, texts: texts, today: start.today),
-                  const SizedBox(height: 12),
-                ],
-                if (!empty)
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (empty && start.nextDue != null)
                         Text(
-                          texts.of(QuizTextKeys.jeuxRevisionPaliers),
+                          texts.of(QuizTextKeys.etatsVidesRevisionProchaine, {
+                            'jour': quizDayName(start.nextDue!, start.today),
+                            'n': start.nextDueCount,
+                          }),
+                          key: const ValueKey('next-revision'),
+                          textAlign: TextAlign.center,
                           style: QuizTextStyles.poppins(
-                            size: 14,
-                            weight: FontWeight.w700,
-                            color: c.ink,
+                            size: 15,
+                            weight: FontWeight.w600,
+                            color: c.onGold,
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        ReviewStepsTrack(
-                          labels: [
-                            for (final days in start.rules.reviewStepsDays)
-                              texts.of(QuizTextKeys.jeuxRevisionPalierJours, {
-                                'n': days,
-                              }),
-                          ],
-                        ),
+                      for (final card in start.due) ...[
+                        _CardRow(card: card, texts: texts, today: start.today),
+                        const SizedBox(height: 12),
                       ],
-                    ),
+                      if (!empty)
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: c.surface,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                texts.of(QuizTextKeys.jeuxRevisionPaliers),
+                                style: QuizTextStyles.poppins(
+                                  size: 14,
+                                  weight: FontWeight.w700,
+                                  color: c.ink,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              ReviewStepsTrack(
+                                labels: [
+                                  for (final days
+                                      in start.rules.reviewStepsDays)
+                                    texts.of(
+                                      QuizTextKeys.jeuxRevisionPalierJours,
+                                      {'n': days},
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),
