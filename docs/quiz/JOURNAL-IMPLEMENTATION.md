@@ -26,8 +26,48 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 | T5 | Kit d'interface | Fait (16/12) | 79d88a8 | `lib/presentation/widgets/quiz/` : `QuizAnswerButton` (5 états), `QuizResultPanel`, `QuizProgressSegments`, `QuizPill` / `QuizStreakPill`, `QuizStoryCard` (vert ou révision brun), `showQuizSheet`, `QuizPrimaryButton` / `QuizHintButton` / `QuizTextButton`, `Hudhud` en `CustomPainter` (pas de `flutter_svg`). 9 tests de widgets (états, 44 pt, 320 de large × police 200 %) |
 | T6 | Moteur de question | Fait (16/12) | 975540b | Partie sauvegardée (`QuizSession` : instantané, `queue_json`, règles figées), `QuizProgressLocalDataSource.recordAnswer` (une transaction : réponse, carte, activité du jour, position, série, nouvelle tentative, fin de partie et étoiles), use cases `StartManche`, `StartRevision`, `RecordAnswer`, `SaveHelp`, `QuizGameCubit` (ne connaît pas les récits) et `QuizQuestionView` (FunQuestion, FunQVerset, FunBravo, FunOups). 16 tests sur vraie base + vrai contenu, 11 tests de widgets (double appui, aide reprise, « Voir le verset » caché) |
 | T7 | Récit de Musa | Fait (16/12) | d6b4398 | `RecitPage` (FunRecitNew / FunRecit, frise, verrous, puces vers le Mushaf), `MancheGamePage` (boucle, FunQuitManche, retour système = pause), `MancheBilanPage` (FunBilan / FunBilanFin sans « Recevoir ma médaille »), `LoadRecitOverviewUseCase`, `QuizServices`, routes `/quiz-recit`, `/quiz-manche`, `/quiz-manche-bilan`, boutons de la page prototype (« Récit de Musa », debug « Avancer d'un jour », « Effacer la progression du quiz »). 5 tests du récit + 2 tests du parcours complet en widgets (vraie base, vrai contenu) |
-| T8 | Révision | Fait (16/12) | (ce commit) | `RevisionPage` (FunRev, lignes neutres, frise des paliers, état vide simple), `RevisionGamePage` (FunRevQ, bandeau « مراجعة » / « RÉVISION », compteur 1 / N), `RevisionEndPage` (FunRevFin : nom arabe, question, bonne réponse, palier, prochaine révision). Routes `/quiz-revision`, `/quiz-revision-game`, `/quiz-revision-end`, bouton « Révision (N à revoir) » de la page prototype. 4 tests de bout en bout avec horloge simulée + 2 tests de dates |
-| T9 | Bilan et réestimation | À faire | | |
+| T8 | Révision | Fait (16/12) | df3be0f | `RevisionPage` (FunRev, lignes neutres, frise des paliers, état vide simple), `RevisionGamePage` (FunRevQ, bandeau « مراجعة » / « RÉVISION », compteur 1 / N), `RevisionEndPage` (FunRevFin : nom arabe, question, bonne réponse, palier, prochaine révision). Routes `/quiz-revision`, `/quiz-revision-game`, `/quiz-revision-end`, bouton « Révision (N à revoir) » de la page prototype. 4 tests de bout en bout avec horloge simulée + 2 tests de dates |
+| T9 | Bilan et réestimation | Fait (16/12) | (ce commit) | Section « Bilan du prototype (T9) » ci-dessous |
+
+## Bilan du prototype (T9)
+
+Écrit le 16/12 après T1 à T8. Les phases 0 et 1 ont été faites d'une traite les 15 et 16/12 (Saliou a demandé d'enchaîner sans s'arrêter aux points d'arrêt 2 et 3). Les durées ci-dessous comparent l'effort relatif des tâches, pas des jours calendaires.
+
+### Ce qui a pris plus ou moins que prévu
+
+| Tâche | Prévu | Constat |
+| --- | --- | --- |
+| T1, T2 | 1,5 j | Moins : le format des packs est propre et stable, les tests sur le vrai `dist/` suffisent. |
+| T3 | 1,5 j | Moins : le schéma tient dans un fichier, la migration est un `if (oldVersion < 5)`. Le seul vrai travail est la testabilité de `DatabaseHelper` (singleton) et le schéma v4 figé pour le test. |
+| T4 | 1,5 j | Moins : tout est pur, les cas du brief se testent en une seule passe. |
+| T5 | 3 j | Moins que prévu : Hudhud en `CustomPainter` a pris une demi-heure, pas besoin de `flutter_svg`. |
+| T6 | 3 j | **Plus** : la transaction unique, la file de jeu avec la nouvelle tentative, la reprise des coups de pouce et le double appui demandent beaucoup de tests (27 rien que pour T6). C'est le cœur du quiz et il est réutilisable tel quel par les autres jeux. |
+| T7 | 2 j | Comme prévu. Les tests de parcours en widgets avec vraie base demandent `runAsync` et une attente active (voir les risques). |
+| T8 | 1 j | Comme prévu, grâce au moteur et au contrat déjà faits. |
+
+### Risques découverts
+
+1. **Textes publiés en retard sur le code** : 38 clés ajoutées le 16/12 ne sont pas en ligne. Tant que `dist/` n'est pas publié dans `wolof_quran_content`, l'app affiche `section.clé`. Prévoir un contrôle (V4) : le code liste les clés qu'il utilise et un test vérifie qu'elles sont toutes dans `textes-quiz.json`.
+2. **SQLite d'Android 7** (minSdk 24, SQLite 3.9) : pas d'`UPSERT`. Contourné (`INSERT OR IGNORE` puis `UPDATE`), mais à garder en tête pour toutes les écritures futures.
+3. **Tests de parcours** en widgets avec vraie base : sensibles au temps sous charge. Corrigé par une attente plus longue (jusqu'à environ 20 s) ; trois passes complètes vertes. À surveiller si la suite grossit.
+4. **Simulateur iOS** : le build doit toujours se faire depuis une copie du dépôt (il modifie `ios/Podfile.lock` et `project.pbxproj`). Le simulateur n'a pas de mode avion : on simule l'absence de réseau avec une URL injoignable.
+5. **Lisibilité** : sur la barre de segments, « avec aide » (or foncé) et « question en cours » (or clair) se distinguent mal à l'écran. À trancher avec la maquette (par exemple, la question en cours en contour seul).
+6. **Textes au pluriel** : le pack utilise « (s) » (« 1 bonne(s) réponse(s) gardée(s) », « 3 manche(s) »). C'est lisible, mais pas joli. Il faudra des clés singulier et pluriel, ou un format ICU, avant la 1.5.0. Même remarque pour `bilans.revision_fin_texte` (« Elles reviendront… » même avec une seule carte).
+7. **Mini-lecteur audio** : les routes du quiz passent par `GlobalMiniPlayerShell` comme les autres. Si une récitation joue, le mini-lecteur peut recouvrir le bas de l'écran (boutons « Continuer »). Non vérifié.
+8. **Fuseau horaire** : impossible à changer pendant un test Dart. La règle (jour enregistré, jamais recalculé) est testée, et les tests de l'horloge passent sous 6 fuseaux, mais un vrai changement de fuseau pendant une partie n'a pas été essayé sur un appareil.
+
+### Réestimation des phases 2 à 6
+
+Mêmes unités que le plan (jours effectifs pour une personne, tests compris). Les briques du prototype (contenu, base, contrat de progression, moteur, kit d'interface) se réutilisent telles quelles.
+
+| Phase | Plan | Réestimé | Pourquoi |
+| --- | --- | --- | --- |
+| 2 · 1.5.0 | 23 j | **19 j** | V1 et V2 sont déjà à moitié faits (installation vérifiée, version de contenu figée dans la partie, retraits). V9 et V10 réutilisent les pages du prototype. V14 est fait pour les routes du prototype. Restent sans changement : V5 (notifications communes), V6 (activité et jour de grâce), V7, V8, V11, V13 (image de partage). |
+| 3 · 1.6.0 | 17,5 j | **17 j** | Le moteur sert à Après l'écoute et à Devine, mais l'audio (coordinateur, cache, CDN de secours) reste le gros risque, non touché par le prototype. |
+| 4 · rappels | 8,5 j | **7,5 j** | Kit d'interface et lecture des packs déjà là. |
+| 5 · 1.7.0 | 13 j | **12 j** | Pack `epreuve` de 1,8 Mo : il faudra mesurer le temps de chargement en mémoire (T1 lit tout le pack d'un coup). Le contrat accepte déjà `epreuve:` et `sourate:`. |
+| 6 · 1.8.0 | 8,5 j | **8 j** | Le Duel n'envoie pas en révision : déjà prévu par `QuizGameParams.sendsToRevision`. |
+| **Total** | 70,5 j | **63,5 j** | Sorties et recettes non comprises, comme dans le plan. |
 
 ## Décisions à valider
 
@@ -67,6 +107,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, T8) Fermer une révision en cours ne demande rien (pas de FunQuitManche) : la partie est gardée et « Commencer la révision » la reprend.
 - (16/12, T8) FunRevFin quand une réponse est ratée : titre `bilans.revision_fin_titre_partiel` (« Tu as retrouvé 1 réponse(s) sur 2 ») et icône « à refaire » ; la maquette ne montre que le cas tout réussi.
 - (16/12, T8) Plafond provisoire de 20 cartes par révision (`StartRevisionUseCase.maxCards`), les plus anciennes d'abord.
+- (16/12, vérif simulateur) Sur FunBilan avec 1 étoile, la grande étoile du milieu est vide (les étoiles se remplissent de gauche à droite). Conforme à la règle, à voir si la maquette veut une autre disposition.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 
@@ -139,3 +180,24 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 **Questions à Saliou.**
 - Les fichiers modifiés hors quiz (`README.md`, `ios/Podfile.lock`, `ios/Runner.xcodeproj/project.pbxproj`) et les fichiers non suivis (`Claude outputs/`, `docs/assistant-vocal-propositions.md`) sont restés tels quels, hors de tout commit. Faut-il les traiter à part ?
 - Les décisions du 15/12 ci-dessus (P0-2 à P0-4), en particulier Poppins ExtraBold et `QuizColors` non enregistré dans le thème.
+
+### Points d'arrêt 2, 3 et 4 · phase 1 terminée (16/12)
+
+Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine avec les suivants ») : T3 et T4 ont été codés selon `PROPOSITION-T3-T4.md`, avec mes réponses à ses 5 questions (section « Décisions à valider »). Rien n'a été poussé.
+
+**Fait.** T1 à T9 sur `feat/quiz`, un commit par tâche (plus un commit de contenu pour les textes). `fvm flutter analyze` : aucun problème. `fvm flutter test` : 523 tests verts (dont environ 150 du quiz), 1 échec, le test AyahPlayButton déjà connu, qui échoue aussi sur `main`. Trois passes complètes identiques.
+
+**Vérifié sur simulateur iOS** (copie du dépôt, contenu local de `dist/` parce que les nouveaux textes ne sont pas encore en ligne) :
+1. FunRecitNew, puis la manche 1 : FunQuestion, FunQVerset, Bravo « Trouvé avec un indice », Presque ! avec la note de révision.
+2. Pause à la question 3 (FunQuitManche), **application tuée**, relancée : la fiche montre « Jouer la manche 1 » et la manche reprend à la question 3 sur 4, avec le même ordre de réponses.
+3. Fin de manche : FunBilan avec 1 étoile, 2 / 1 / 1, médaille 1 manche sur 3, manche 2 débloquée sur la fiche (FunRecit).
+4. « Avancer d'un jour » : « Révision (1 à revoir) », FunRev neutre (« Manquée mercredi »), FunRevQ avec « مراجعة », « RÉVISION » et « Formulée autrement », sans le nom du prophète (la réponse est Musa), puis FunRevFin avec le nom arabe, la bonne réponse, le palier 3 j atteint et « Prochaine révision dans 3 jours ».
+
+**Reste.** Publier `dist/` (version `20261215-b5f96e4e`) dans `wolof_quran_content`. Puis valider les décisions ci-dessus et la réestimation, et ouvrir le brief de la phase 2.
+
+**Questions à Saliou.**
+- Les 5 réponses provisoires de T3/T4 (série avec aide, choix remélangés à la nouvelle tentative, `queue_json`, millisecondes, `indice_meme_palier`).
+- La couleur du segment « avec aide » sur la barre (risque 5).
+- Les 38 textes ajoutés (liste ci-dessus), en particulier `hudhud.manche_finie` et la phrase de FunBilanFin qui annonce une médaille.
+- Les fichiers hors quiz modifiés et non suivis : toujours laissés tels quels.
+
