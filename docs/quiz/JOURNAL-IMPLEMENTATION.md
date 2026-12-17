@@ -135,7 +135,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | En attente de validation (17/12) | | Proposition du bloc A rédigée : coordinateur, reprise du tafsir et schéma v7 (cache, file, passages, records). Aucun code audio ou base commencé. |
+| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | En attente de validation (17/12) | 508e04f (proposition) | Proposition du bloc A rédigée : coordinateur, reprise du tafsir et schéma v7 (cache, file, passages, records). Aucun code audio ou base commencé. |
 | A1 | Client de téléchargement | 1 | À faire | | |
 | A2 | Validation et cache | 1 | À faire | | |
 | A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |

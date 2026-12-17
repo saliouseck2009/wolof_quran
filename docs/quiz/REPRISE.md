@@ -13,8 +13,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 2. Où on en est (17/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
-- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : brief écrit, questions Q1 à Q10 validées par Saliou le 17/12, choix des téléchargements arrêté (fichiers par verset regroupés, brief section 6). **Aucune tâche commencée.**
-- **Prochaine étape** : rédiger `docs/quiz/PROPOSITION-BLOC-A-PHASE-3.md` (coordinateur audio A0 et ses points d'entrée dans `AudioPlayerService`, tables de la base v7 pour le cache et la file, reprise du tafsir) et la faire valider par Saliou **avant d'écrire du code**.
+- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : brief écrit, questions Q1 à Q10 validées par Saliou le 17/12, choix des téléchargements arrêté (fichiers par verset regroupés, brief section 6). La proposition du bloc A (`PROPOSITION-BLOC-A-PHASE-3.md`) est rédigée et attend sa validation. **Aucun code de la phase 3 commencé.**
+- **Prochaine étape** : attendre la validation de Saliou sur la proposition du bloc A (coordinateur audio, schéma v7, reprise du tafsir et commandes du casque), puis commencer A0 dans l'ordre du brief. Aucune modification de l'audio ou de la base avant cet accord.
 - Phases 4 à 6 : pas encore de brief. Quand la phase 3 est finie (point d'arrêt D), rédige `BRIEF-PHASE-4.md` sur le même modèle que `BRIEF-PHASE-3.md` à partir de `plan/plan-implementation.md` et `plan/dossier-implementation-detaillee.md`, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -48,6 +48,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 17/12/2026 · Codex (GPT-6)
+
+- Dernier commit de travail : `508e04f` (`Propose the phase 3 audio coordinator and database schema`) ; la présente passation est commitée juste après.
+- Fait : documents lus dans l'ordre ; branche `feat/quiz`, historique et statut vérifiés sans écart avec la passation précédente ; correctif ANR audio présent ; proposition du bloc A rédigée, journal et `A-FAIRE-SALIOU.md` mis à jour. Aucune clé de texte ajoutée.
+- En cours : rien dans le quiz hors cette passation ; les fichiers hors quiz de la section 3 restent intacts.
+- Prochaine étape : attendre la validation de `PROPOSITION-BLOC-A-PHASE-3.md`, puis implémenter A0 et poursuivre dans l'ordre du brief jusqu'au point d'arrêt A.
+- En attente de Saliou : validation ou corrections du contrat du coordinateur, des cinq tables v7 et de la règle de reprise du tafsir / commandes du casque. Cette validation est bloquante avant tout code audio ou migration.
 
 ### 17/12/2026 · Claude Code (Opus 5.5)
 
