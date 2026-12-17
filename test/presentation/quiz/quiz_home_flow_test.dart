@@ -126,6 +126,23 @@ void main() {
     );
   });
 
+  testWidgets('a story finished: the tile invites to the next one', (
+    tester,
+  ) async {
+    await openHome(
+      tester,
+      before: () async {
+        var game = await h.startManche('m-adam-1');
+        while (game.current != null) {
+          game = (await h.answer(game, correct: true)).session;
+        }
+      },
+    );
+
+    expect(find.text('Continue avec Nuh'), findsOneWidget);
+    expect(find.text('Commence par Adam'), findsNothing);
+  });
+
   test('at midnight the card is the question of the day again', () async {
     final local = await QuizGameHarness.create();
     try {

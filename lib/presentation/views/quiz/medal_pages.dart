@@ -584,11 +584,14 @@ class _MedalTile extends StatelessWidget {
                   color: c.ink,
                 ),
               ),
-              Text(
-                sub,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: QuizTextStyles.poppins(size: 11, color: c.inkMuted),
+              Flexible(
+                child: Text(
+                  sub,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: QuizTextStyles.poppins(size: 11, color: c.inkMuted),
+                ),
               ),
             ],
           ),

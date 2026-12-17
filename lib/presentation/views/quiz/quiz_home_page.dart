@@ -626,7 +626,13 @@ class _RecitsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final current = recits.inProgress;
-    final main = current?.recit ?? recits.recits.first.recit;
+    // No story in progress: the first one not finished yet.
+    final nextUnfinished = recits.recits
+        .where((r) => r.finishedCount < r.manches.length)
+        .firstOrNull;
+    final started = recits.recits.any((r) => r.finishedCount > 0);
+    final main =
+        current?.recit ?? nextUnfinished?.recit ?? recits.recits.first.recit;
     final index = recits.recits.indexWhere((r) => r.recit.id == main.id);
     final following = [
       for (final overview in recits.recits.skip(index + 1).take(2))
@@ -721,7 +727,17 @@ class _RecitsTile extends StatelessWidget {
                     ),
                     Text(
                       current == null
-                          ? texts.of(QuizTextKeys.accueilRecitsSousTitreDebut)
+                          ? started && nextUnfinished != null
+                                ? texts.of(
+                                    QuizTextKeys.accueilRecitsSousTitreSuivant,
+                                    {
+                                      'prophete':
+                                          nextUnfinished.recit.character,
+                                    },
+                                  )
+                                : texts.of(
+                                    QuizTextKeys.accueilRecitsSousTitreDebut,
+                                  )
                           : texts.of(
                               QuizTextKeys.accueilRecitsSousTitreEnCours,
                               {

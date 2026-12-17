@@ -17,6 +17,11 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const accueilRecitsSousTitreSuivant = QuizTextKey(
+    'accueil',
+    'recits_sous_titre_suivant',
+    {'prophete'},
+  );
   static const partageMessageRecit = QuizTextKey('partage', 'message_recit', {
     'prophete',
   });
@@ -679,6 +684,7 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    accueilRecitsSousTitreSuivant,
     partageMessageRecit,
     partageImageBas,
     partageImageDecouvre,

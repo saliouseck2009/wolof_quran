@@ -32,7 +32,8 @@
     "recits_sous_titre_en_cours": "{prophete} · manche {m} sur {total}",
     "jours_un": "1 jour",
     "recits_badge": "{n} RÉCITS",
-    "qdj_faite_titre_erreur": "Jour validé. La prochaine arrive demain"
+    "qdj_faite_titre_erreur": "Jour validé. La prochaine arrive demain",
+    "recits_sous_titre_suivant": "Continue avec {prophete}"
   },
   "jeux": {
     "recits_titre": "Récits du Coran",
