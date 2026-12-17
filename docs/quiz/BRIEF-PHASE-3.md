@@ -128,6 +128,14 @@ L'audio entre dans le quiz : un service de récitation (Basfar, verset par verse
 
 La file reprend au lancement suivant ; elle s'arrête sans Wi-Fi quand le réglage le demande.
 
+**Ménager les CDN (décision du 17/12)** : Saliou voulait éviter de télécharger verset par verset. Vérifié le 17/12 : pour Basfar, EveryAyah ne sert que des fichiers par verset (ou un zip de 456 Mo pour tout le Coran) ; Islamic Network sert des sourates entières seulement à 128 kbit/s (Al-Baqara : 115 Mo, la version 32 kbit/s est refusée) ; aucun repère de temps par verset n'existe pour Basfar, donc on ne peut pas découper un extrait dans un fichier de sourate. On garde donc les fichiers par verset, mais regroupés :
+- on télécharge par extrait ou par lot (jamais au fil de la lecture, sauf « Garder les versets écoutés ») ;
+- une seule connexion réutilisée (HTTP/2, keep-alive), au plus 4 fichiers à la fois, une courte pause entre deux lots en arrière-plan ;
+- un fichier valide du cache n'est jamais redemandé ; un échec attend avant de réessayer (délai croissant, 3 essais au plus) ;
+- ordre de grandeur : environ 17 fichiers pour une série, 582 fichiers (28 Mo) pour tout Devine, une seule fois par téléphone.
+
+Si EveryAyah autorise un jour la redistribution (question à ajouter au mail L3), des paquets par niveau hébergés dans `wolof_quran_content` pourront remplacer cette file sans toucher au reste : le cache garde la même clé.
+
 ## 7. Les tâches
 
 Estimations en jours, tests compris. Total : 17,5 j (réestimation de T9 : 17 j ; +0,5 j pour la révision des cartes Devine et épreuve, Q8).
@@ -143,7 +151,7 @@ Proposition `PROPOSITION-BLOC-A-PHASE-3.md` : le coordinateur (A0) et ses points
 
 #### A1 · Client de téléchargement (1 j)
 
-- Dio dédié (délai de connexion 10 s, de réception 30 s), au plus 4 téléchargements en parallèle, annulation.
+- Dio dédié (délai de connexion 10 s, de réception 30 s), connexion réutilisée, au plus 4 téléchargements en parallèle, nouvel essai avec délai croissant (3 au plus), annulation.
 - **Tests** : faux adaptateur ; parallélisme borné ; annulation.
 
 #### A2 · Validation et cache (1 j)

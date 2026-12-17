@@ -120,7 +120,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | Sources : téléchargement direct depuis les CDN, rien de republié ; mail L3 avant la sortie | Validée (17/12). Taille des téléchargements à trancher : Saliou préfère éviter le verset par verset (moins de requêtes aux CDN) |
+| Q1 | Sources : téléchargement direct depuis les CDN, rien de republié ; mail L3 avant la sortie | Validée (17/12). Téléchargements : fichiers par verset regroupés par extrait et par lot, une connexion, 4 à la fois, jamais redemandés (les CDN ne servent pas Basfar 32 kbit/s par sourate ; choix laissé à Claude, voir brief section 6) |
 | Q2 | Débit 32 kbit/s | Validée (17/12) |
 | Q3 | Niveau suivant de Devine : 2 séries à 8/10 avec au moins 7 extraits nouveaux ; redescente sous 5/10 | Validée (17/12) |
 | Q4 | Exclus en lecture calculés dans le code (lettres isolées, nom de la sourate) | Validée (17/12) |
