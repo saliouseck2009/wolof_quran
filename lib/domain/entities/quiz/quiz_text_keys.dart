@@ -17,6 +17,45 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const audioErreurLire = QuizTextKey('audio', 'erreur_lire');
+  static const audioErreurReessayer = QuizTextKey('audio', 'erreur_reessayer');
+  static const audioErreurTexte = QuizTextKey('audio', 'erreur_texte');
+  static const audioErreurTitre = QuizTextKey('audio', 'erreur_titre');
+  static const audioContinuerLectureAttendre = QuizTextKey(
+    'audio',
+    'continuer_lecture_attendre',
+  );
+  static const audioContinuerLectureBouton = QuizTextKey(
+    'audio',
+    'continuer_lecture_bouton',
+  );
+  static const audioContinuerLectureTexte = QuizTextKey(
+    'audio',
+    'continuer_lecture_texte',
+  );
+  static const audioContinuerLectureTitre = QuizTextKey(
+    'audio',
+    'continuer_lecture_titre',
+  );
+  static const audioPrepLire = QuizTextKey('audio', 'prep_lire');
+  static const audioPrepCommencer = QuizTextKey('audio', 'prep_commencer');
+  static const audioPrepAttente = QuizTextKey('audio', 'prep_attente');
+  static const audioPrepQuitter = QuizTextKey('audio', 'prep_quitter');
+  static const audioPrepRecitation = QuizTextKey('audio', 'prep_recitation', {
+    'recitateur',
+  });
+  static const audioPrepReste = QuizTextKey('audio', 'prep_reste');
+  static const audioPrepWifi = QuizTextKey('audio', 'prep_wifi');
+  static const audioPrepMobile = QuizTextKey('audio', 'prep_mobile');
+  static const audioPrepTaille = QuizTextKey('audio', 'prep_taille', {
+    'fait',
+    'total',
+  });
+  static const audioPrepPartie = QuizTextKey('audio', 'prep_partie', {'n'});
+  static const audioPrepSousTitre = QuizTextKey('audio', 'prep_sous_titre', {
+    'n',
+  });
+  static const audioPrepTitre = QuizTextKey('audio', 'prep_titre');
   static const questionDevineQuestion = QuizTextKey(
     'question',
     'devine_question',
@@ -688,6 +727,26 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    audioErreurLire,
+    audioErreurReessayer,
+    audioErreurTexte,
+    audioErreurTitre,
+    audioContinuerLectureAttendre,
+    audioContinuerLectureBouton,
+    audioContinuerLectureTexte,
+    audioContinuerLectureTitre,
+    audioPrepLire,
+    audioPrepCommencer,
+    audioPrepAttente,
+    audioPrepQuitter,
+    audioPrepRecitation,
+    audioPrepReste,
+    audioPrepWifi,
+    audioPrepMobile,
+    audioPrepTaille,
+    audioPrepPartie,
+    audioPrepSousTitre,
+    audioPrepTitre,
     questionDevineQuestion,
     accueilRecitsSousTitreSuivant,
     partageMessageRecit,

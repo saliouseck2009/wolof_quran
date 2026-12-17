@@ -24,7 +24,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Bloc A** : proposition `PROPOSITION-BLOC-A-PHASE-3.md` validée le 17/12 ; coordinateur, cinq tables v7, reprise du tafsir et commandes du casque.
 - [ ] **Relire les 52 extraits exclus en lecture** de `verification/devine-exclus-lecture.md` (Q4). Non bloquant pour poursuivre D1 ; à confirmer avant la recette.
-- [ ] **Avant la sortie de la 1.6.0** : relire la nouvelle clé `question.devine_question` dans le journal et publier le contenu local reconstruit (`20261217-abb61128`) si les textes de la phase 3 sont finalisés et si tu demandes sa mise en ligne.
+- [ ] **Avant la sortie de la 1.6.0** : relire les clés `question.devine_question` et `audio.*` dans le journal et publier le contenu local reconstruit (`20261217-3b4d8521` pour l'instant) si les textes de la phase 3 sont finalisés et si tu demandes sa mise en ligne.
 - [ ] **Avant la sortie de la 1.6.0** : envoyer le mail sur les conditions d'Islamic Network (L3, déjà rédigé) et vérifier qu'EveryAyah accepte l'usage prévu (téléchargement direct par l'app, rien de republié). Dans le même mail, demander à EveryAyah si l'app peut proposer des paquets par niveau hébergés chez nous (moins de requêtes ; facultatif).
 - [ ] **Maquettes M4** : Devine sans son (« Continuer en lecture » proposé, plus de bascule automatique) et progression séparée écoute / lecture (lignes 4 et 14). Non bloquant : le plan fait foi.
 - [ ] **Après acceptation de la 1.6.0** : activer la vague 2 dans `regles.json` (`vagues_actives` : `[1, 2]`, `jeux.devine.active` : `true`), reconstruire et publier le contenu.

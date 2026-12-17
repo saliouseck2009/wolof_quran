@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
@@ -29,7 +30,13 @@ class QuizRecitationPlayer implements QuizAudioPort {
       initialIndex: 0,
       initialPosition: Duration.zero,
     );
-    await _activePlayer.play();
+    // `play()` completes when playback ends; callers need control as soon as
+    // the excerpt is ready so they can keep the question interactive.
+    unawaited(
+      _activePlayer.play().onError((error, stack) {
+        log('Quiz recitation failed', error: error, stackTrace: stack);
+      }),
+    );
   }
 
   @override

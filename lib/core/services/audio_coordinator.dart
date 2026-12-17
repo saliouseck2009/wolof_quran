@@ -112,13 +112,16 @@ class AudioCoordinator {
     if (_leases == 0) return;
     _leases--;
     if (_leases > 0) return;
-    await quiz.stop();
-    tafsir.setQuizAudioActive(false);
-    final snapshot = _snapshot;
-    _snapshot = null;
-    _owner.add(AudioOwner.tafsir);
-    if (resume && snapshot != null && tafsir.matches(snapshot)) {
-      await tafsir.resume();
+    try {
+      await quiz.stop();
+    } finally {
+      tafsir.setQuizAudioActive(false);
+      final snapshot = _snapshot;
+      _snapshot = null;
+      _owner.add(AudioOwner.tafsir);
+      if (resume && snapshot != null && tafsir.matches(snapshot)) {
+        await tafsir.resume();
+      }
     }
   });
 

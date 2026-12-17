@@ -294,6 +294,28 @@
     "image_progression_une": "Récit terminé · 1 médaille sur {total}",
     "image_decouvre": "Découvre les récits du Coran avec le tafsir en wolof"
   },
+  "audio": {
+    "prep_titre": "Je prépare ta partie…",
+    "prep_sous_titre": "{n} extraits : quelques secondes.",
+    "prep_partie": "Ta première partie · {n} extraits",
+    "prep_taille": "{fait} / {total} Mo",
+    "prep_mobile": "Données mobiles",
+    "prep_wifi": "Wi-Fi",
+    "prep_reste": "Le reste des extraits arrive ensuite, en Wi-Fi.",
+    "prep_recitation": "Récitation : {recitateur}, verset par verset.",
+    "prep_quitter": "Tu peux quitter : le téléchargement continue.",
+    "prep_attente": "Commencer · bientôt prêt",
+    "prep_commencer": "Commencer",
+    "prep_lire": "Jouer en silence en attendant",
+    "continuer_lecture_titre": "Continuer en lecture ?",
+    "continuer_lecture_texte": "Le son n'est pas disponible. Tu peux finir cette série en lisant les extraits, sans perdre ta progression.",
+    "continuer_lecture_bouton": "Continuer en lecture",
+    "continuer_lecture_attendre": "Attendre le son",
+    "erreur_titre": "Le son ne charge pas",
+    "erreur_texte": "Cette question ne compte pas tant que tu n'as pas pu l'entendre ou la lire.",
+    "erreur_reessayer": "Réessayer",
+    "erreur_lire": "Lire le verset"
+  },
   "contenu": {
     "_info": "Écrans affichés avant que ce pack soit installé (FunContenuPrep, FunContenuHorsLigne) : l'app en garde une copie dans son code (quiz_bootstrap_texts.dart), un test vérifie que les deux sont identiques.",
     "titre": "Quiz",
