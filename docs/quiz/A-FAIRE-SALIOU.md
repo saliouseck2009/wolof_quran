@@ -20,6 +20,13 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] Section « Décisions à valider » du journal (V1 à V16) et la question de fin de phase 2.
 - [ ] Refus de la permission des notifications : la feuille explique quoi faire, sans bouton vers les réglages du téléphone (il faudrait une nouvelle dépendance). À décider.
 
+## Phase 3 (1.6.0)
+
+- [ ] **Avant la sortie de la 1.6.0** : envoyer le mail sur les conditions d'Islamic Network (L3, déjà rédigé) et vérifier qu'EveryAyah accepte l'usage prévu (téléchargement direct par l'app, rien de republié).
+- [ ] **Maquettes M4** : Devine sans son (« Continuer en lecture » proposé, plus de bascule automatique) et progression séparée écoute / lecture (lignes 4 et 14). Non bloquant : le plan fait foi.
+- [ ] **Après acceptation de la 1.6.0** : activer la vague 2 dans `regles.json` (`vagues_actives` : `[1, 2]`, `jeux.devine.active` : `true`), reconstruire et publier le contenu.
+- [ ] Décider s'il faut des sons d'interface une fois le coordinateur audio en place (Q6 de la phase 2).
+
 ## Plus tard
 
 - [ ] Vérifier les 432 questions du pack `sourates` (toutes `verifie: false`) avant de les mettre dans la question du jour (Q1).

@@ -26,5 +26,5 @@ Code, names, comments and commit messages are in English.
 
 ## Quiz
 
-Before any quiz task, read `docs/quiz/BRIEF-CLAUDE-CODE.md` and `docs/quiz/JOURNAL-IMPLEMENTATION.md`; for phase 2 tasks, also `docs/quiz/BRIEF-PHASE-2.md`.
+Before any quiz task, read `docs/quiz/BRIEF-CLAUDE-CODE.md` and `docs/quiz/JOURNAL-IMPLEMENTATION.md`; for phase 2 and phase 3 tasks, also `docs/quiz/BRIEF-PHASE-2.md` and `docs/quiz/BRIEF-PHASE-3.md`.
 Quiz code lives in a `quiz/` subfolder of each layer. Quiz UI texts come from the downloaded `textes` pack, never hardcoded.

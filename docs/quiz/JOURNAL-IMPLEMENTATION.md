@@ -1,6 +1,6 @@
 # Journal d'implémentation du quiz
 
-Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ (phases 0 et 1) est `BRIEF-CLAUDE-CODE.md` ; la phase 2 suit `BRIEF-PHASE-2.md`. Ce que Saliou doit faire lui-même est listé dans `A-FAIRE-SALIOU.md`.
+Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche terminée et à chaque point d'arrêt. Le brief de départ (phases 0 et 1) est `BRIEF-CLAUDE-CODE.md` ; la phase 2 suit `BRIEF-PHASE-2.md`, la phase 3 `BRIEF-PHASE-3.md`. Ce que Saliou doit faire lui-même est listé dans `A-FAIRE-SALIOU.md`.
 
 ## Hébergement du contenu
 
@@ -109,6 +109,44 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V13 | Médaille de récit et partage | 2 (+0,5) | Fait (16/12) | 5fbb847 | `LoadMedalsUseCase` : médaille gagnée quand toutes les manches du récit sont finies, datée de la plus récente première fin de manche (`MancheResult.firstCompletedAt`), « nouvelle » tant qu'elle n'est pas vue (préférences). `MedalCoin` (pièce, ruban, rayons, confettis en `CustomPainter`). Écrans : FunBilanFin avec « Recevoir ma médaille », `MedalUnlockPage` (FunMedUnlock, marque la médaille vue), `MedalsPage` (FunMedailles limitée aux 18 récits, Q4), `MedalPage` (FunMedaille : date, étoiles, trouvées seul, sourates ; « Rejouer le récit »), `MedalSharePage` (FunMedShare : image 9:16 `MedalShareImage` rendue par `RepaintBoundary` en 1080 × 1920, partagée avec `share_plus` et `partage.message_recit` ; pas de bouton galerie, Q5). 2 tests de domaine, 1 parcours en widgets, 1 test du message |
 | V15 | Vibrations (sons selon Q6) | 0,5 | Fait (16/12) | 071cccb | `quizAnswerHaptic` : tap léger (`lightImpact`) pour une bonne réponse, plus marqué (`heavyImpact`) pour une erreur, à l'affichage du résultat, dans tous les jeux ; éteint par le réglage « Vibrations » (`QuizQuestionChrome.vibrations`). Pas de sons (Q6). 2 tests |
 | V16 | Recette de la version | 1,5 | Fait (17/12), sauf appareils réels | 46c91c7, 01c183e et suivants | Voir « Recette de la 1.5.0 (V16) » ci-dessous |
+
+## Phase 3 · 1.6.0
+
+Brief : `BRIEF-PHASE-3.md` (17/12). Total estimé 17,5 j (17 j à la réestimation de T9, +0,5 j pour la révision des cartes Devine et épreuve). M4 (maquettes des lignes 4 et 14) revient à Saliou.
+
+### Questions Q1 à Q10 du brief
+
+Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+
+| # | Sujet (recommandation) | Réponse |
+| --- | --- | --- |
+| Q1 | Sources : téléchargement direct depuis les CDN, rien de republié ; mail L3 avant la sortie | |
+| Q2 | Débit 32 kbit/s | |
+| Q3 | Niveau suivant de Devine : 2 séries à 8/10 avec au moins 7 extraits nouveaux ; redescente sous 5/10 | |
+| Q4 | Exclus en lecture calculés dans le code (lettres isolées, nom de la sourate) | |
+| Q5 | Pas de détection du son coupé | |
+| Q6 | Après l'écoute : verset joué jusqu'au bout, 5 versets ou fin de sourate, 30 min entre deux cartes | |
+| Q7 | Juz en phase 5 | |
+| Q8 | Révision des cartes Devine et épreuve | |
+| Q9 | Base v7 pour cache, file, passages, records | |
+| Q10 | « Écouter le tafsir » si la sourate est téléchargée | |
+
+### État des tâches
+
+| ID | Tâche | Jours | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- | --- |
+| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | À faire | | |
+| A1 | Client de téléchargement | 1 | À faire | | |
+| A2 | Validation et cache | 1 | À faire | | |
+| A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |
+| A4 | File de téléchargement et réseau | 1,5 | À faire | | |
+| D1 | Devine : tirage, niveaux, mauvaises réponses | 2 | À faire | | |
+| A5 | Écrans audio (préparation, continuer en lecture, erreur) | 2 | À faire | | |
+| D2 | Écrans de Devine et mode lecture | 1,5 | À faire | | |
+| R3 | Révision des cartes Devine et épreuve | 0,5 | À faire | | |
+| E1 | Après l'écoute (proposition à valider pour le lecteur) | 3 | À faire | | |
+| A6 | Réglages audio et stockage | 0,5 | À faire | | |
+| D3 | Écoute de contrôle, tests réseau, recette | 1 | À faire | | |
 
 ## Décisions à valider
 
