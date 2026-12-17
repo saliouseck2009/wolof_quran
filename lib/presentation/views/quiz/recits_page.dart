@@ -5,6 +5,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'medal_pages.dart';
 import 'quiz_counted_texts.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -103,31 +104,42 @@ class _RecitsView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.star_rounded, size: 18, color: c.goldDeep),
-                          const SizedBox(width: 4),
-                          Text(
-                            texts.of(QuizTextKeys.jeuxEtoilesSur, {
-                              'n': list.stars,
-                              'total': list.maxStars,
-                            }),
-                            style: QuizTextStyles.poppins(
-                              weight: FontWeight.w700,
-                              color: c.onGold,
+                    // The stars open « Mes médailles », the only way back
+                    // to the medals in the 1.5.0.
+                    GestureDetector(
+                      key: const ValueKey('recits-medals'),
+                      onTap: () =>
+                          Navigator.of(context).pushNamed(MedalsPage.routeName),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: c.surface,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.star_rounded,
+                              size: 18,
+                              color: c.goldDeep,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 4),
+                            Text(
+                              texts.of(QuizTextKeys.jeuxEtoilesSur, {
+                                'n': list.stars,
+                                'total': list.maxStars,
+                              }),
+                              style: QuizTextStyles.poppins(
+                                weight: FontWeight.w700,
+                                color: c.onGold,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

@@ -68,6 +68,14 @@ void main() {
 
     await tapAndSettle(
       tester,
+      find.byKey(const ValueKey('recits-medals')),
+      until: find.text('Mes médailles'),
+    );
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tapAndSettle(
+      tester,
       find.text('Adam'),
       until: find.text('Commencer le récit'),
     );
