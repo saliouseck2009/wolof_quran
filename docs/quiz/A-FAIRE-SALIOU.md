@@ -4,7 +4,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## Avant la sortie de la 1.5.0
 
-- [ ] **Publier le contenu** construit dans `docs/quiz/dist/` (dernière version : voir `dist/manifest.json`) dans `wolof_quran_content`. Claude Code peut le faire si tu le demandes (il l'a fait le 16/12 pour `20261215-b5f96e4e`). Sans publication, l'app téléchargée affiche les nouveaux textes sous la forme `section.clé`.
+- [x] **Publier le contenu** (`20261217-e99c68fa` publié par Claude Code le 17/12 ; à refaire si le contenu change encore) construit dans `docs/quiz/dist/` (dernière version : voir `dist/manifest.json`) dans `wolof_quran_content`. Claude Code peut le faire si tu le demandes (il l'a fait le 16/12 pour `20261215-b5f96e4e`). Sans publication, l'app téléchargée affiche les nouveaux textes sous la forme `section.clé`.
 - [ ] **Relire les textes ajoutés** par Claude Code (tableau « Clés de textes ajoutées » du journal) et les décisions de la section « Décisions à valider ».
 - [ ] **Mettre à jour les maquettes** des écarts listés dans le journal (FunRev et FunRevVide sans texte de question, ligne 7).
 

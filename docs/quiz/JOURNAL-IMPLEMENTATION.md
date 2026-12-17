@@ -6,7 +6,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 
 - Repo public : https://github.com/saliouseck2009/wolof_quran_content
 - URL de base (dossier qui contient `manifest.json`) : `https://raw.githubusercontent.com/saliouseck2009/wolof_quran_content/main/`
-- Version en ligne : `20261215-b5f96e4e` (mise en ligne le 16/12 par Claude Code à la demande de Saliou : seul le pack `textes` a changé, commit du pack `78545a0` puis du manifeste `6d8e665` ; les 10 packs vérifiés par SHA-256 via les liens raw). Version précédente : `20261215-291898ac` (15/12), ses packs restent en ligne
+- Version en ligne : `20261217-e99c68fa` (mise en ligne le 17/12 par Claude Code à la demande de Saliou : seul le pack `textes` a changé, commit du pack `830b16f` puis du manifeste `2b3c0c7` ; les 10 packs vérifiés par SHA-256 via les liens raw). Versions précédentes : `20261215-b5f96e4e` (16/12), `20261215-291898ac` (15/12), leurs packs restent en ligne
 - Mise à jour : `build_content.py`, puis copier dans ce repo les nouveaux packs et `manifest.json` (un seul commit suffit : les nouveaux packs ont un nouveau nom) ; ne jamais supprimer les anciens packs. GitHub met les fichiers raw en cache 5 minutes.
 
 ## État des tâches
@@ -407,7 +407,7 @@ Constat en lisant le code : aujourd'hui, un toucher sur une notification qui n'e
 
 **Fait.** V11, V12, V13, V15, V16, un commit par tâche (plus les commits de contenu et de corrections de recette), rien de poussé. Toute la phase 2 est codée : V1 à V16.
 
-**Reste pour la sortie.** Les actions de `A-FAIRE-SALIOU.md` (publier le contenu, recette sur appareils, `quiz_enabled` dans le Gist après acceptation). Dernier contenu construit : voir `dist/manifest.json`, pas publié.
+**Reste pour la sortie.** Les actions de `A-FAIRE-SALIOU.md` (publier le contenu, recette sur appareils, `quiz_enabled` dans le Gist après acceptation). Dernier contenu `20261217-e99c68fa` publié le 17/12.
 
 **Questions à Saliou.** Les décisions du 16 et 17/12 de cette section et de « Décisions à valider » (V11 à V16), en particulier : pas de bouton vers les réglages du téléphone après un refus de permission ; « trouvées seul » de FunMedaille ; la pastille d'étoiles comme chemin vers les médailles ; `jeux.recit_progression` qui garde ses « (s) ».
 
