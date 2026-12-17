@@ -135,7 +135,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | Fait (17/12), validé | COMMIT_A0 | `AudioCoordinator` avec baux sérialisés, instantané du tafsir, pause et restitution ; `QuizRecitationPlayer` séparé ; commandes du casque routées pendant le bail. 4 tests du coordinateur, analyse verte. Suite complète : seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
+| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | Fait (17/12), validé | 4b9d3f3 | `AudioCoordinator` avec baux sérialisés, instantané du tafsir, pause et restitution ; `QuizRecitationPlayer` séparé ; commandes du casque routées pendant le bail. 4 tests du coordinateur, analyse verte. Suite complète : seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
 | A1 | Client de téléchargement | 1 | À faire | | |
 | A2 | Validation et cache | 1 | À faire | | |
 | A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |
