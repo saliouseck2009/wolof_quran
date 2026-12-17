@@ -148,6 +148,13 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | A6 | Réglages audio et stockage | 0,5 | À faire | | |
 | D3 | Écoute de contrôle, tests réseau, recette | 1 | À faire | | |
 
+### Point d'arrêt A (17/12/2026)
+
+- A0 à A4 codés et committés. `fvm flutter analyze` sans avertissement ; tests ciblés verts. Chaque passe complète de `fvm flutter test` a le seul échec déjà connu sur `main` : `AyahPlayButton opens modal and downloads surah when confirmed`.
+- Simulateur iOS **créé pour cette recette** (`codex-quiz-a`), build lancé depuis `/private/tmp/wolof_quiz_a`, jamais depuis le dépôt. Quatre fichiers Basfar 32 kbit/s obtenus par le service depuis le CDN et lus par `just_audio` sur simulateur : 1:1 (24 320 octets, 6,080 s), 2:1 (33 968, 8,492 s), 9:1 et 18:10 (64 640 chacun, 16,160 s). `ffprobe` décode les quatre MP3, tailles conformes au catalogue. Le journal du lecteur montre `ProcessingState.completed` pour 1:1 et le chargement/lecture des trois autres.
+- **Écoute humaine non confirmée** : l'outil d'enregistrement du son système ne fonctionne pas dans cette session (« model that supports audio input »). L'absence de basmala avant 2:1 et 9:1 reste à écouter lors de D3 ou par Saliou. Les durées, l'ordre et l'absence de basmala ajoutée dans le code sont vérifiés ; ne pas présenter cela comme une confirmation auditive.
+- Suite : D1, puisque Saliou a dit « continue ». Aucun changement de contenu ni clé de texte dans le bloc A. La proposition du lecteur pour E1 reste à valider avant E1.
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
