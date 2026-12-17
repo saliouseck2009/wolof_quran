@@ -1,0 +1,58 @@
+# Reprendre l'implémentation du quiz
+
+Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre). Celui qui reprend le lit en premier ; celui qui s'arrête met à jour la section « Passation » avant de rendre la main.
+
+## 1. Lire, dans cet ordre
+
+1. `CLAUDE.md` (racine) : commandes, architecture, règles générales.
+2. Ce fichier, en entier.
+3. `docs/quiz/JOURNAL-IMPLEMENTATION.md` : état des tâches de chaque phase, décisions, clés ajoutées, points d'arrêt. **C'est la source de vérité de l'avancement.**
+4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-3.md`), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5.
+5. `docs/quiz/A-FAIRE-SALIOU.md` : ce que seul Saliou peut faire. Ne le fais pas à sa place.
+
+## 2. Où on en est (17/12/2026)
+
+- Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
+- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : brief écrit, questions Q1 à Q10 validées par Saliou le 17/12, choix des téléchargements arrêté (fichiers par verset regroupés, brief section 6). **Aucune tâche commencée.**
+- **Prochaine étape** : rédiger `docs/quiz/PROPOSITION-BLOC-A-PHASE-3.md` (coordinateur audio A0 et ses points d'entrée dans `AudioPlayerService`, tables de la base v7 pour le cache et la file, reprise du tafsir) et la faire valider par Saliou **avant d'écrire du code**.
+- Phases 4 à 6 : pas encore de brief. Quand la phase 3 est finie (point d'arrêt D), rédige `BRIEF-PHASE-4.md` sur le même modèle que `BRIEF-PHASE-3.md` à partir de `plan/plan-implementation.md` et `plan/dossier-implementation-detaillee.md`, avec ses questions, et fais-le valider.
+
+## 3. Règles qui ne se discutent pas
+
+- Branche `feat/quiz`. Petits commits, messages en anglais. **Jamais de push ni de PR sans que Saliou le demande.**
+- Fichiers hors quiz modifiés ou non suivis (`README.md`, `ios/Podfile.lock`, `ios/Runner.xcodeproj/project.pbxproj`, `Claude outputs/`, `docs/assistant-vocal-propositions.md`, `.claude/`) : ne jamais les annuler, ne jamais les commiter. Utilise `git add <fichiers>`, jamais `git add -A` ni `git commit -a`.
+- `fvm flutter …` toujours. `fvm dart format` **seulement sur les fichiers que tu as touchés** : un formatage large a déjà modifié des widgets hors quiz.
+- Avant de dire qu'une tâche est finie : `fvm flutter analyze` sans nouvel avertissement, `fvm flutter test` vert. Échec connu, présent aussi sur `main`, à ignorer : `AyahPlayButton opens modal…`.
+- Aucune nouvelle dépendance sans accord. Tout changement de schéma de base, de l'audio ou des notifications existants : proposition écrite validée avant de coder.
+- Textes du quiz : jamais en dur. Nouvelle clé dans `docs/quiz/textes/textes-quiz.json`, puis `python3 docs/quiz/tools/build_content.py`, puis `python3 docs/quiz/tools/add_text_keys.py "$PWD" section.cle …` (ajoute la constante à `QuizTextKeys`), puis la clé dans le tableau « Clés de textes ajoutées » du journal.
+- Ne modifie ni le contenu source (autre que `textes-quiz.json`) ni les maquettes.
+- Mettre le contenu en ligne (repo `wolof_quran_content`) : seulement quand Saliou le demande (procédure en tête du journal).
+- S'arrêter à chaque point d'arrêt du brief et attendre Saliou, sauf s'il a dit d'enchaîner.
+
+## 4. Habitudes de journal
+
+- Chaque tâche a une ligne dans « État des tâches » de sa phase : statut, commit, notes courtes.
+- Méthode du commit : la ligne porte `COMMIT_<ID>` ; commit de la tâche ; remplacer `COMMIT_<ID>` par le hash court ; second commit « Fill in the <ID> commit id ».
+- Toute décision prise sans Saliou va dans « Décisions à valider », avec la raison.
+- Toute action que seul Saliou peut faire va dans `A-FAIRE-SALIOU.md` ; une action bloquante lui est signalée tout de suite.
+
+## 5. Voir l'app tourner
+
+- Tests : `QuizGameHarness` (vrai contenu de `docs/quiz/dist` + sqflite ffi) et `test/support/quiz/quiz_page_harness.dart`. Piège connu : ne pas faire d'appel base dans `runAsync` juste après avoir affiché l'accueil du quiz (blocage) ; préparer les données avant d'ouvrir l'écran.
+- Simulateur iOS : **jamais depuis le dépôt** (le build réécrit des fichiers iOS). Copie le dépôt dans un dossier temporaire (rsync sans `build/` ni `.dart_tool/`), puis dans la copie :
+  - dans `lib/service_locator.dart`, remplace `HttpQuizContentSource(…)` par `FileQuizContentSource(Directory('<chemin du dépôt>/docs/quiz/dist'))` pour lire le contenu local ;
+  - `~/fvm/versions/3.47.9/bin/flutter build ios --simulator --debug --dart-define=QUIZ_PROTOTYPE=true`, puis installer le `.app` sur un simulateur créé pour l'occasion (ne touche pas aux simulateurs de Saliou).
+  - Pour suivre les changements : resynchroniser `lib/` de la copie puis repatcher `service_locator.dart`.
+- Android : non vérifié dans ce projet pour le quiz (recette appareil prévue par Saliou).
+
+## 6. Passation
+
+À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 17/12/2026 · Claude Code (Opus 5.5)
+
+- Dernier commit : celui qui ajoute ce fichier sur `feat/quiz`.
+- Fait : phases 0 à 2, recette 1.5.0, contenu `20261217-e99c68fa` en ligne, brief de la phase 3 et réponses de Saliou.
+- En cours : rien, l'arbre est propre (hors fichiers à ne jamais toucher, section 3).
+- Prochaine étape : proposition du bloc A de la phase 3 (section 2).
+- En attente de Saliou : rien de bloquant ; voir `A-FAIRE-SALIOU.md` (mail L3 avant la sortie, maquettes M4, recette sur appareil de la 1.5.0).
