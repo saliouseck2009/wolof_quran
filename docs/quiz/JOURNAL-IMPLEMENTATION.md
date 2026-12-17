@@ -108,7 +108,7 @@ Réponses de Saliou du 16/12 : Q1 à Q8 suivent la recommandation du brief, Q9 e
 | V12 | Réglages du quiz et remise à zéro | 1 | Fait (16/12) | 6bdd9be | `QuizSettingsPage` (FunReglages, `/quiz-reglages`, icône de l'accueil du quiz) : Rappel (interrupteur avec demande de permission, moment → FunRappel), Pendant le jeu (Vibrations, Coups de pouce), Ma progression (Recommencer à zéro). `ResetSheet` (FunReset) avec ce qui sera effacé (médailles, étoiles, questions à revoir) ; `ResetQuizUseCase` : parties, réponses, cartes, étoiles, choix du jour, indicateurs « rappel proposé » et « médailles vues » effacés ; gardés : jours de pratique (`daily_activity` n'est plus touché), réglages, données de l'app. Coups de pouce éteints : la barre d'aide disparaît de tous les jeux (`QuizQuestionChrome.helpsEnabled`). 3 tests |
 | V13 | Médaille de récit et partage | 2 (+0,5) | Fait (16/12) | 5fbb847 | `LoadMedalsUseCase` : médaille gagnée quand toutes les manches du récit sont finies, datée de la plus récente première fin de manche (`MancheResult.firstCompletedAt`), « nouvelle » tant qu'elle n'est pas vue (préférences). `MedalCoin` (pièce, ruban, rayons, confettis en `CustomPainter`). Écrans : FunBilanFin avec « Recevoir ma médaille », `MedalUnlockPage` (FunMedUnlock, marque la médaille vue), `MedalsPage` (FunMedailles limitée aux 18 récits, Q4), `MedalPage` (FunMedaille : date, étoiles, trouvées seul, sourates ; « Rejouer le récit »), `MedalSharePage` (FunMedShare : image 9:16 `MedalShareImage` rendue par `RepaintBoundary` en 1080 × 1920, partagée avec `share_plus` et `partage.message_recit` ; pas de bouton galerie, Q5). 2 tests de domaine, 1 parcours en widgets, 1 test du message |
 | V15 | Vibrations (sons selon Q6) | 0,5 | Fait (16/12) | 071cccb | `quizAnswerHaptic` : tap léger (`lightImpact`) pour une bonne réponse, plus marqué (`heavyImpact`) pour une erreur, à l'affichage du résultat, dans tous les jeux ; éteint par le réglage « Vibrations » (`QuizQuestionChrome.vibrations`). Pas de sons (Q6). 2 tests |
-| V16 | Recette de la version | 1,5 | À faire | | |
+| V16 | Recette de la version | 1,5 | Fait (17/12), sauf appareils réels | 46c91c7, 01c183e et suivants | Voir « Recette de la 1.5.0 (V16) » ci-dessous |
 
 ## Décisions à valider
 
@@ -305,6 +305,8 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `bilans.medailles_titre`, `medailles_groupe`, `medailles_sur`, `medailles_regle`, `medaille_prochaine`, `reprendre`, `medaille_obtenue`, `medaille_en_cours`, `medaille_a_gagner`, `medaille_obtenue_court`, `medaille_manches_faites` / `_une` | Textes de FunMedailles | FunMedailles |
 | `partage.partager`, `partager_ma_medaille`, `ecran_texte` | Partager, Partager ma médaille, Format vertical 9:16… | FunMedUnlock, FunMedaille, FunMedShare |
 | `partage.image_app`, `image_titre`, `image_progression` / `_une`, `image_decouvre` | Coran Wolof, J’AI DÉBLOQUÉ LA MÉDAILLE, Récit terminé · {n} médailles sur {total}, Découvre les récits sur | Image 9:16 |
+| `accueil.recits_sous_titre_suivant` | Continue avec {prophete} | FunHub (récit suivant) |
+| `partage.image_decouvre` (modifiée) | Découvre les récits du Coran avec le tafsir en wolof | Image 9:16 |
 
 ## Manques de contenu constatés
 
@@ -379,6 +381,35 @@ Saliou a demandé d'enchaîner sans attendre (« si ce step se termine enchaine 
 `PROPOSITION-BLOC-B.md` : V6 (page lue = 5 s affichée, avec ou sans objectif ; 3 appels dans le lecteur ; série calculée par une fonction pure), V5 (`AppNotifications` seul propriétaire du plugin, plages d'identifiants et préfixe `quiz:`, la lecture n'annule plus que ses rappels, toucher de lancement gardé pour le premier abonné) et le stockage de la question du jour (table `quiz_daily_picks` en base v6, partie de sorte `qdj`). Rien n'est codé. Questions B1 à B7 dans le document, avec mes recommandations. **Validé par Saliou le 16/12** : les sept recommandations sont retenues.
 
 Constat en lisant le code : aujourd'hui, un toucher sur une notification qui n'est pas celle d'un objectif ouvre la page des objectifs, et le toucher qui lance l'app peut se perdre si personne n'écoute encore. V5 corrige les deux.
+
+## Recette de la 1.5.0 (V16, 17/12)
+
+**Automatique** (`fvm flutter test`, 873 tests dont environ 490 du quiz ; seul échec : AyahPlayButton, déjà connu sur `main`) :
+- temps et dates : minuit pendant une partie, lendemain, fuseau (règle du jour enregistré), jour de grâce, série, question du jour qui change à minuit, rappel planifié au bon jour ;
+- cycle de vie : reprise après fermeture, mise à jour du contenu sans perte, retraits, remise à zéro (progression effacée, jours de pratique et données de l'app gardés) ;
+- affichage : `quiz_small_screen_test.dart` passe 13 écrans à 320 de large avec la police système doublée. Il a trouvé 9 débordements, corrigés (en-têtes qui ne rétrécissaient pas, zones fixes trop hautes devenues défilantes, image de partage soumise à la police du système) ;
+- contenu : chaque clé de texte du code existe dans `textes-quiz.json` avec ses variables ; message de partage avec les deux liens des stores.
+
+**Sur simulateur iOS** (17/12, copie du dépôt, contenu local) : préparation du contenu, FunHubNew, question du jour (en-tête or jusqu'en haut, FunQdjOups), FunHubFait, fiche d'Adam avec « Tu l’as déjà croisé dans ta question du jour », manche complète, FunRappel après la première manche, FunBilanFin avec « Recevoir ma médaille », FunMedUnlock, FunMedailles, FunMedaille, FunMedShare et **feuille de partage iOS avec l'image et le texte**. Le lendemain réel : nouvelle question (Nuh) et « 2 à revoir ».
+
+**Trouvé et corrigé pendant la recette sur simulateur :**
+- le partage échouait sans rien dire : iOS exige `sharePositionOrigin` (position du bouton) ;
+- les rayons de l'image de partage débordaient sur la page ;
+- l'aperçu de FunRappel montrait la notification d'aujourd'hui au lieu de celle de demain ; la bulle de Hudhud était blanche sur fond blanc ;
+- la date de l'en-tête de la question du jour et le nom arabe de la fiche récit étaient poussés au milieu par une largeur partagée ;
+- la tuile « Obtenue le 16 décembre » débordait ;
+- la tuile Récits disait encore « Commence par Adam » une fois Adam fini : elle propose maintenant le récit suivant (« Continue avec Nuh », clé ajoutée) ;
+- aucun chemin ne ramenait aux médailles une fois FunMedUnlock fermé : la pastille d'étoiles de FunRecits ouvre maintenant « Mes médailles ».
+
+**Non vérifié (à faire sur appareils réels, voir `A-FAIRE-SALIOU.md`)** : Android (l'émulateur demande des mises à jour temporaires de Gradle et AGP), notification reçue à l'heure et toucher qui ouvre la question du jour, mini-lecteur audio au-dessus des écrans du quiz, partage vers WhatsApp, vibrations sur un vrai téléphone, lecteur d'écran.
+
+### Point d'arrêt D et fin de la phase 2 (17/12)
+
+**Fait.** V11, V12, V13, V15, V16, un commit par tâche (plus les commits de contenu et de corrections de recette), rien de poussé. Toute la phase 2 est codée : V1 à V16.
+
+**Reste pour la sortie.** Les actions de `A-FAIRE-SALIOU.md` (publier le contenu, recette sur appareils, `quiz_enabled` dans le Gist après acceptation). Dernier contenu construit : voir `dist/manifest.json`, pas publié.
+
+**Questions à Saliou.** Les décisions du 16 et 17/12 de cette section et de « Décisions à valider » (V11 à V16), en particulier : pas de bouton vers les réglages du téléphone après un refus de permission ; « trouvées seul » de FunMedaille ; la pastille d'étoiles comme chemin vers les médailles ; `jeux.recit_progression` qui garde ses « (s) ».
 
 ### Point d'arrêt C · les jeux de la 1.5.0 (16/12)
 

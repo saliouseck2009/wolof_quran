@@ -10,10 +10,15 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## Au moment de la sortie (L5 à L7)
 
-- [ ] **Recette sur appareils réels** (Android et iOS) : en particulier ce que le simulateur n'a pas permis de vérifier (mini-lecteur audio au-dessus des écrans du quiz, notification reçue à l'heure, partage vers WhatsApp).
+- [ ] **Recette sur appareils réels** (Android et iOS) : ce que le simulateur n'a pas permis de vérifier : Android en entier, notification du rappel reçue à l'heure et toucher qui ouvre la question du jour, mini-lecteur audio au-dessus des écrans du quiz, partage de la médaille vers WhatsApp, vibrations, lecteur d'écran (VoiceOver, TalkBack). Liste complète : journal, « Recette de la 1.5.0 (V16) ».
 - [ ] **Numéro de version** et fiches des stores, envoi en revue.
 - [ ] **Activer le quiz** une fois la version acceptée : ajouter `"quiz_enabled": true` dans le Gist lu par `RemoteConfigService` (`support_config.json`). Avant, la tuile « Quiz » n'apparaît qu'en debug.
 - [ ] `app_version_min` : ne pas y toucher pour l'instant (décision Q9) ; le relever quand un contenu publié demandera une version récente de l'app.
+
+## Décisions à relire (non bloquantes)
+
+- [ ] Section « Décisions à valider » du journal (V1 à V16) et la question de fin de phase 2.
+- [ ] Refus de la permission des notifications : la feuille explique quoi faire, sans bouton vers les réglages du téléphone (il faudrait une nouvelle dépendance). À décider.
 
 ## Plus tard
 
