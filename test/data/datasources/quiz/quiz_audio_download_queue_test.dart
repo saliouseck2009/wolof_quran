@@ -1,0 +1,151 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_audio_cache.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_audio_download_queue.dart';
+import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
+
+import '../../../support/quiz/test_database.dart';
+
+const key = QuizAudioKey(
+  reciterId: 'basfar',
+  bitrateKbps: 32,
+  surah: 1,
+  ayah: 1,
+);
+
+class FakeNetwork implements QuizNetworkStatus {
+  List<ConnectivityResult> value = [ConnectivityResult.none];
+  final controller = StreamController<List<ConnectivityResult>>.broadcast();
+
+  @override
+  Future<List<ConnectivityResult>> current() async => value;
+
+  @override
+  Stream<List<ConnectivityResult>> get changes => controller.stream;
+
+  void change(List<ConnectivityResult> next) {
+    value = next;
+    controller.add(next);
+  }
+
+  Future<void> dispose() => controller.close();
+}
+
+void main() {
+  test('restarts running work after a new launch', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork();
+    addTearDown(() async {
+      await db.dispose();
+      await network.dispose();
+    });
+    var calls = 0;
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      downloadVerse: (_) async {
+        calls++;
+        return true;
+      },
+    );
+    await queue.enqueue(
+      key: key,
+      groupId: 'series-1',
+      purpose: 'series',
+      priority: 10,
+      wifiOnly: false,
+    );
+    await db.db.update(QuizSchema.audioDownloadQueue, {'state': 'running'});
+    network.value = [ConnectivityResult.wifi];
+    await queue.start();
+    expect(calls, 1);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
+    await queue.dispose();
+  });
+
+  test('waits for Wi-Fi but allows mobile for a first series', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork()..value = [ConnectivityResult.mobile];
+    addTearDown(() async {
+      await db.dispose();
+      await network.dispose();
+    });
+    final downloaded = <String>[];
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      downloadVerse: (item) async {
+        downloaded.add(item.value);
+        return true;
+      },
+    );
+    await queue.enqueue(
+      key: key,
+      groupId: 'level-1',
+      purpose: 'level',
+      priority: 1,
+      wifiOnly: true,
+    );
+    await queue.enqueue(
+      key: key,
+      groupId: 'series-1',
+      purpose: 'series',
+      priority: 10,
+      wifiOnly: false,
+    );
+    await queue.start();
+    expect(downloaded, [key.value]);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), hasLength(1));
+
+    network.change([ConnectivityResult.wifi]);
+    await queue.runReady();
+    expect(downloaded, [key.value, key.value]);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
+    await queue.dispose();
+  });
+
+  test('keeps failed work with a later retry, at most three tries', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork()..value = [ConnectivityResult.wifi];
+    addTearDown(() async {
+      await db.dispose();
+      await network.dispose();
+    });
+    var now = DateTime.utc(2026, 12, 17);
+    var calls = 0;
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      now: () => now,
+      downloadVerse: (_) async {
+        calls++;
+        return false;
+      },
+    );
+    await queue.enqueue(
+      key: key,
+      groupId: 'series-1',
+      purpose: 'series',
+      priority: 10,
+      wifiOnly: false,
+    );
+    await queue.start();
+    expect(calls, 1);
+    expect(
+      (await db.db.query(QuizSchema.audioDownloadQueue)).single['state'],
+      'waiting',
+    );
+    now = now.add(const Duration(minutes: 10));
+    await queue.runReady();
+    now = now.add(const Duration(minutes: 10));
+    await queue.runReady();
+    expect(calls, 3);
+    expect(
+      (await db.db.query(QuizSchema.audioDownloadQueue)).single['state'],
+      'failed',
+    );
+    await queue.dispose();
+  });
+}

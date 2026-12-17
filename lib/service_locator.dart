@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:get_it/get_it.dart';
@@ -6,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audio_service/audio_service.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 // Data Sources
 import 'data/datasources/reciter_local_data_source.dart';
@@ -63,6 +65,10 @@ import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
 import 'data/datasources/quiz/quiz_content_store.dart';
+import 'data/datasources/quiz/quiz_audio_cache.dart';
+import 'data/datasources/quiz/quiz_audio_download_client.dart';
+import 'data/datasources/quiz/quiz_audio_download_queue.dart';
+import 'data/datasources/quiz/quiz_audio_verse_source.dart';
 import 'data/repositories/quiz/quiz_content_repository_impl.dart';
 import 'data/datasources/quiz/notification_quiz_reminder_sink.dart';
 import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
@@ -380,4 +386,41 @@ Future<void> initializeBackgroundAudio() async {
     ),
   );
   locator.registerSingleton<AudioHandler>(audioHandler);
+  unawaited(initializeQuizAudioDownloads().onError((_, __) {}));
+}
+
+/// Restarts persisted quiz audio work when the audio pack is installed.
+Future<void> initializeQuizAudioDownloads() async {
+  if (locator.isRegistered<QuizAudioDownloadQueue>()) return;
+  final store = locator<QuizContentStore>();
+  final content = await store.readCurrent();
+  if (content == null || !content.packIds.contains('audio')) return;
+  final pack = await store.readPack(content.contentVersion, 'audio');
+  final reciters = (pack['recitateurs'] as List).cast<Map<String, dynamic>>();
+  final basfar = reciters.firstWhere((item) => item['id'] == 'basfar');
+  final lengths = (pack['tailles_basfar_32'] as Map).map(
+    (key, value) => MapEntry('$key', value as int),
+  );
+  final support = await getApplicationSupportDirectory();
+  final cache = QuizAudioCache(
+    database: await locator<DatabaseHelper>().database,
+    directory: Directory(p.join(support.path, 'quiz_audio')),
+  );
+  final source = QuizAudioVerseSource(
+    client: QuizAudioDownloadClient(),
+    cache: cache,
+    reciterId: 'basfar',
+    bitrateKbps: 32,
+    primaryUrl: basfar['modele_url_quiz'] as String,
+    fallbackUrl: basfar['modele_url_secours'] as String,
+    expectedBytes: lengths,
+  );
+  final queue = QuizAudioDownloadQueue(
+    database: await locator<DatabaseHelper>().database,
+    network: DeviceQuizNetworkStatus(Connectivity()),
+    downloadVerse: (key) async =>
+        await source.verse(key.surah, key.ayah) != null,
+  );
+  locator.registerSingleton<QuizAudioDownloadQueue>(queue);
+  await queue.start();
 }
