@@ -136,7 +136,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
 | A0 | Coordinateur audio commun (proposition à valider) | 1,5 | Fait (17/12), validé | 4b9d3f3 | `AudioCoordinator` avec baux sérialisés, instantané du tafsir, pause et restitution ; `QuizRecitationPlayer` séparé ; commandes du casque routées pendant le bail. 4 tests du coordinateur, analyse verte. Suite complète : seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
-| A1 | Client de téléchargement | 1 | Fait (17/12) | COMMIT_A1 | Dio dédié (10 s connexion, 30 s réception), instance réutilisée, parallélisme borné, 3 essais à délai croissant pour erreurs transitoires, annulation des demandes en attente. 3 tests avec faux adaptateur ; analyse verte ; suite complète avec le seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
+| A1 | Client de téléchargement | 1 | Fait (17/12) | a24f722 | Dio dédié (10 s connexion, 30 s réception), instance réutilisée, parallélisme borné, 3 essais à délai croissant pour erreurs transitoires, annulation des demandes en attente. 3 tests avec faux adaptateur ; analyse verte ; suite complète avec le seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
 | A2 | Validation et cache | 1 | À faire | | |
 | A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |
 | A4 | File de téléchargement et réseau | 1,5 | À faire | | |
