@@ -15,7 +15,10 @@ enum QuizSessionKind {
   quickRound('rapide'),
 
   /// The question of the day: one question, ref = its local day.
-  dailyQuestion('qdj');
+  dailyQuestion('qdj'),
+
+  /// Guess the surah from an excerpt, by ear or by reading.
+  devine('devine');
 
   final String storageName;
 
@@ -72,6 +75,13 @@ class QuizGameParams extends Equatable {
 
   /// Same as a round: helps allowed, a mistake goes to the revision.
   static const QuizGameParams dailyQuestion = manche;
+
+  static const QuizGameParams devine = QuizGameParams(
+    helpsAllowed: false,
+    sendsToRevision: true,
+    retryAfterError: false,
+    isRevision: false,
+  );
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,

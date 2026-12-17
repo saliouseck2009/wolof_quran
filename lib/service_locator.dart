@@ -69,6 +69,7 @@ import 'data/datasources/quiz/quiz_audio_cache.dart';
 import 'data/datasources/quiz/quiz_audio_download_client.dart';
 import 'data/datasources/quiz/quiz_audio_download_queue.dart';
 import 'data/datasources/quiz/quiz_audio_verse_source.dart';
+import 'data/datasources/quiz/quiz_devine_local_data_source.dart';
 import 'data/repositories/quiz/quiz_content_repository_impl.dart';
 import 'data/datasources/quiz/notification_quiz_reminder_sink.dart';
 import 'data/repositories/quiz/quiz_progress_repository_impl.dart';
@@ -76,6 +77,7 @@ import 'data/repositories/quiz/quiz_settings_repository_impl.dart';
 import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
+import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
 import 'domain/entities/quiz/quiz_features.dart';
@@ -87,6 +89,7 @@ import 'domain/repositories/quiz/quiz_rules_repository.dart';
 import 'domain/repositories/quiz/quiz_settings_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
+import 'domain/repositories/quiz/devine_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/medal_usecases.dart';
@@ -95,6 +98,7 @@ import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/reset_quiz_usecase.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
+import 'domain/usecases/quiz/start_devine_usecase.dart';
 import 'presentation/views/quiz/quiz_services.dart';
 
 final locator = GetIt.instance;
@@ -276,6 +280,22 @@ void _registerQuiz(SharedPreferences prefs) {
   );
   locator.registerLazySingleton<RecitsRepository>(
     () => RecitsRepositoryImpl(locator<QuizContentStore>()),
+  );
+  locator.registerLazySingleton<DevineRepository>(
+    () => DevineRepositoryImpl(locator<QuizContentStore>()),
+  );
+  locator.registerLazySingletonAsync<QuizDevineLocalDataSource>(
+    () async =>
+        QuizDevineLocalDataSource(await locator<DatabaseHelper>().database),
+  );
+  locator.registerLazySingleton<StartDevineUseCase>(
+    () => StartDevineUseCase(
+      devine: locator<DevineRepository>(),
+      rules: locator<QuizRulesRepository>(),
+      texts: locator<QuizTextsRepository>(),
+      progress: locator<QuizProgressRepository>(),
+      clock: locator<QuizClock>(),
+    ),
   );
   locator.registerLazySingleton<PrepareQuizContentUseCase>(
     () => PrepareQuizContentUseCase(locator<QuizContentRepository>()),

@@ -61,6 +61,9 @@ class QuizRulesModel {
                     questionCount: _intOrNull(
                       (entry.value as Map)['questions'],
                     ),
+                    promotionScore: _intOrNull(
+                      (entry.value as Map)['passage_niveau_suivant'],
+                    ),
                   ),
             }
           : defaults.games,

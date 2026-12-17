@@ -8,11 +8,17 @@ class QuizGameRule extends Equatable {
   /// Questions in one game, when the pack gives a single number
   /// (`manche_rapide.questions`).
   final int? questionCount;
+  final int? promotionScore;
 
-  const QuizGameRule({required this.active, this.wave, this.questionCount});
+  const QuizGameRule({
+    required this.active,
+    this.wave,
+    this.questionCount,
+    this.promotionScore,
+  });
 
   @override
-  List<Object?> get props => [active, wave, questionCount];
+  List<Object?> get props => [active, wave, questionCount, promotionScore];
 }
 
 /// The rules of the `regles` pack used by the app. Every threshold comes
@@ -73,6 +79,12 @@ class QuizRules extends Equatable {
       'recits': QuizGameRule(active: true, wave: 1),
       'manche_rapide': QuizGameRule(active: true, wave: 1, questionCount: 3),
       'revision': QuizGameRule(active: true, wave: 1),
+      'devine': QuizGameRule(
+        active: false,
+        wave: 2,
+        questionCount: 10,
+        promotionScore: 8,
+      ),
     },
     activeWaves: {1},
     gracePerWeek: 1,
@@ -97,6 +109,18 @@ class QuizRules extends Equatable {
     return count != null && count > 0
         ? count
         : defaults.games['manche_rapide']!.questionCount!;
+  }
+
+  int get devineQuestionCount {
+    final count = games['devine']?.questionCount;
+    return count != null && count > 0 ? count : 10;
+  }
+
+  int get devinePromotionScore {
+    final score = games['devine']?.promotionScore;
+    return score != null && score > 0 && score <= devineQuestionCount
+        ? score
+        : 8;
   }
 
   @override
