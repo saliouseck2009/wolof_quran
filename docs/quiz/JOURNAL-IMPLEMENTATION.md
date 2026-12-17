@@ -137,7 +137,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | --- | --- | --- | --- | --- | --- |
 | A0 | Coordinateur audio commun (proposition à valider) | 1,5 | Fait (17/12), validé | 4b9d3f3 | `AudioCoordinator` avec baux sérialisés, instantané du tafsir, pause et restitution ; `QuizRecitationPlayer` séparé ; commandes du casque routées pendant le bail. 4 tests du coordinateur, analyse verte. Suite complète : seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
 | A1 | Client de téléchargement | 1 | Fait (17/12) | a24f722 | Dio dédié (10 s connexion, 30 s réception), instance réutilisée, parallélisme borné, 3 essais à délai croissant pour erreurs transitoires, annulation des demandes en attente. 3 tests avec faux adaptateur ; analyse verte ; suite complète avec le seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
-| A2 | Validation et cache | 1 | À faire | | |
+| A2 | Validation et cache | 1 | Fait (17/12) | COMMIT_A2 | Base v7 additive : cinq tables approuvées (cache, file, passages, stats et confusions), migrations v4/v5/v6 vérifiées. Cache : type audio, taille, en-tête MP3, fichier temporaire puis renommage, index, place utilisée et vidage ; fichier invalide supprimé. 4 tests de cache + schéma ; analyse verte ; suite complète avec seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
 | A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |
 | A4 | File de téléchargement et réseau | 1,5 | À faire | | |
 | D1 | Devine : tirage, niveaux, mauvaises réponses | 2 | À faire | | |
@@ -154,6 +154,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 - (17/12, proposition bloc A phase 3) Validée par Saliou le 17/12 (« si tu penses que c'est bon pour toi vas-y »). Rendu du tafsir en pause par défaut, reprise uniquement explicite ; commande de lecture du casque bloquée pendant que le quiz détient l'audio ; cinq tables additives en base v7. La proposition E1 pour l'événement « verset écouté » reste à faire avant E1.
 - (17/12, A0) Hors `quiz/` : `lib/core/services/audio_coordinator.dart`, `lib/core/services/quiz_recitation_player.dart`, `lib/core/services/audio_player_service.dart`, `lib/core/services/quran_audio_handler.dart`, `lib/service_locator.dart`. Le contrôle des commandes est dans le handler ; `AudioPlayerService.resume()` refuse une reprise pendant le bail. Aucun lecteur de quiz n'est instancié avant une demande de récitation.
+- (17/12, A2) Hors `quiz/` : `lib/data/datasources/database_helper.dart` (version 7). Le schéma se trouve dans `lib/data/datasources/quiz/quiz_schema.dart`. Le cache vérifie à chaque lecture la présence, la taille et l'en-tête du fichier ; pour une source de secours, la taille stockée est celle déclarée par son serveur, pas celle d'EveryAyah.
 
 - (15/12, brief) Nouvelle tentative après une erreur : en révision seulement ; en manche, la liste reste fixe et l'erreur part en révision le lendemain.
 - (15/12, brief) FunRev : lignes neutres, sans texte de question ni nom du prophète (la maquette de la ligne 7 les montre et donne la réponse de FunRevQ). Maquette à mettre à jour.

@@ -18,8 +18,8 @@ class DatabaseHelper {
   static const String readingValidationsTable = 'reading_validations';
   static const String readingSessionsTable = 'reading_sessions';
 
-  /// Current schema version: 5 adds the quiz tables.
-  static const int schemaVersion = 6;
+  /// Current schema version: 7 adds quiz audio and game state.
+  static const int schemaVersion = 7;
 
   DatabaseHelper._internal();
 
@@ -55,10 +55,7 @@ class DatabaseHelper {
   /// Opens the database at [path] with [factory] and the app's schema and
   /// migrations, for tests on a real sqlite (sqflite_common_ffi).
   @visibleForTesting
-  static Future<Database> openForTesting(
-    DatabaseFactory factory,
-    String path,
-  ) {
+  static Future<Database> openForTesting(DatabaseFactory factory, String path) {
     return factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
@@ -92,6 +89,9 @@ class DatabaseHelper {
     }
     if (oldVersion < 6) {
       await QuizSchema.createVersion6(db);
+    }
+    if (oldVersion < 7) {
+      await QuizSchema.createVersion7(db);
     }
   }
 

@@ -19,6 +19,11 @@ class QuizSchema {
 
   /// The question of each day, chosen once (version 6).
   static const String dailyPicks = 'quiz_daily_picks';
+  static const String audioCache = 'quiz_audio_cache';
+  static const String audioDownloadQueue = 'quiz_audio_download_queue';
+  static const String listeningPassages = 'quiz_listening_passages';
+  static const String devineStats = 'quiz_devine_stats';
+  static const String devineConfusions = 'quiz_devine_confusions';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -111,6 +116,7 @@ class QuizSchema {
       )
     ''');
     await createVersion6(db);
+    await createVersion7(db);
   }
 
   /// Added in version 6: the question chosen for each local day, kept so
@@ -122,6 +128,88 @@ class QuizSchema {
         question_id TEXT NOT NULL,
         knowledge_key TEXT NOT NULL,
         created_at INTEGER NOT NULL
+      )
+    ''');
+  }
+
+  static Future<void> createVersion7(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $audioCache (
+        cache_key TEXT PRIMARY KEY,
+        reciter_id TEXT NOT NULL,
+        bitrate_kbps INTEGER NOT NULL,
+        surah INTEGER NOT NULL,
+        ayah INTEGER NOT NULL,
+        relative_path TEXT NOT NULL,
+        bytes INTEGER NOT NULL,
+        source TEXT NOT NULL,
+        verified_at INTEGER NOT NULL,
+        last_used_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_audio_cache_last_used
+      ON $audioCache (last_used_at)
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $audioDownloadQueue (
+        id TEXT PRIMARY KEY,
+        cache_key TEXT NOT NULL,
+        group_id TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        priority INTEGER NOT NULL,
+        wifi_only INTEGER NOT NULL,
+        state TEXT NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        next_attempt_at INTEGER,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        UNIQUE (cache_key, purpose, group_id)
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_audio_queue_ready
+      ON $audioDownloadQueue (state, priority, next_attempt_at)
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $listeningPassages (
+        id TEXT PRIMARY KEY,
+        surah INTEGER NOT NULL,
+        start_ayah INTEGER NOT NULL,
+        end_ayah INTEGER NOT NULL,
+        next_ayah INTEGER,
+        status TEXT NOT NULL,
+        question_ids_json TEXT NOT NULL,
+        content_version TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        completed_at INTEGER
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_quiz_listening_passages_status
+      ON $listeningPassages (status, created_at)
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $devineStats (
+        mode TEXT NOT NULL,
+        level TEXT NOT NULL,
+        best_score INTEGER NOT NULL DEFAULT 0,
+        best_streak INTEGER NOT NULL DEFAULT 0,
+        qualifying_streak INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (mode, level)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $devineConfusions (
+        mode TEXT NOT NULL,
+        excerpt_id TEXT NOT NULL,
+        correct_surah INTEGER NOT NULL,
+        chosen_surah INTEGER NOT NULL,
+        wrong_count INTEGER NOT NULL DEFAULT 1,
+        last_wrong_at INTEGER NOT NULL,
+        PRIMARY KEY (mode, excerpt_id, chosen_surah)
       )
     ''');
   }
