@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
 
 import 'audio_player_service.dart';
+import 'audio_coordinator.dart';
 import '../config/localization/localization_service.dart';
 
 class QuranAudioHandler extends BaseAudioHandler
@@ -16,6 +17,7 @@ class QuranAudioHandler extends BaseAudioHandler
   static const String _appAlbumLabel = 'Wolof Quran';
   Uri? _appArtworkUri;
   final AudioPlayerService _audioPlayerService;
+  final AudioCoordinator? _coordinator;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   String _languageCode = 'fr';
   bool _disposed = false;
@@ -24,7 +26,8 @@ class QuranAudioHandler extends BaseAudioHandler
   int _mediaCount = 0;
   int _stateCount = 0;
 
-  QuranAudioHandler(this._audioPlayerService) {
+  QuranAudioHandler(this._audioPlayerService, {AudioCoordinator? coordinator})
+    : _coordinator = coordinator {
     unawaited(_connect());
   }
 
@@ -70,11 +73,16 @@ class QuranAudioHandler extends BaseAudioHandler
 
   @override
   Future<void> play() async {
+    if (_coordinator?.quizOwnsAudio ?? false) return;
     await _audioPlayerService.resume();
   }
 
   @override
   Future<void> pause() async {
+    if (_coordinator?.quizOwnsAudio ?? false) {
+      await _coordinator!.pauseActiveAudio();
+      return;
+    }
     await _audioPlayerService.pause();
   }
 

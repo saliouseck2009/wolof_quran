@@ -47,6 +47,8 @@ import 'domain/usecases/mark_audio_updates_seen_usecase.dart';
 
 // Services
 import 'core/services/audio_player_service.dart';
+import 'core/services/audio_coordinator.dart';
+import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
 import 'core/services/reading_reminder_service.dart';
@@ -98,6 +100,14 @@ Future<void> setupDependencies() async {
   // Services
   final audioPlayerService = AudioPlayerService();
   locator.registerSingleton<AudioPlayerService>(audioPlayerService);
+  final quizRecitationPlayer = QuizRecitationPlayer();
+  locator.registerSingleton<QuizRecitationPlayer>(quizRecitationPlayer);
+  locator.registerSingleton<AudioCoordinator>(
+    AudioCoordinator(
+      tafsir: AudioPlayerTafsirPort(audioPlayerService),
+      quiz: quizRecitationPlayer,
+    ),
+  );
 
   // Data Sources
   locator.registerLazySingleton<ReciterLocalDataSource>(
@@ -357,7 +367,10 @@ Future<void> initializeBackgroundAudio() async {
   final audioPlayerService = locator<AudioPlayerService>();
   await audioPlayerService.initialize();
   final audioHandler = await AudioService.init(
-    builder: () => QuranAudioHandler(audioPlayerService),
+    builder: () => QuranAudioHandler(
+      audioPlayerService,
+      coordinator: locator<AudioCoordinator>(),
+    ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.saliouseck.wolofquran.audio',
       androidNotificationChannelName: 'Wolof Quran Audio',

@@ -135,7 +135,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Jours | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | En attente de validation (17/12) | 508e04f (proposition) | Proposition du bloc A rédigée : coordinateur, reprise du tafsir et schéma v7 (cache, file, passages, records). Aucun code audio ou base commencé. |
+| A0 | Coordinateur audio commun (proposition à valider) | 1,5 | Fait (17/12), validé | COMMIT_A0 | `AudioCoordinator` avec baux sérialisés, instantané du tafsir, pause et restitution ; `QuizRecitationPlayer` séparé ; commandes du casque routées pendant le bail. 4 tests du coordinateur, analyse verte. Suite complète : seul échec connu `AyahPlayButton opens modal…`. Aucun texte ajouté. |
 | A1 | Client de téléchargement | 1 | À faire | | |
 | A2 | Validation et cache | 1 | À faire | | |
 | A3 | Source de secours et enchaînement des versets | 1,5 | À faire | | |
@@ -152,7 +152,8 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
-- (17/12, proposition bloc A phase 3) À valider avant A0/A2 : `PROPOSITION-BLOC-A-PHASE-3.md`. Rendu du tafsir en pause par défaut, reprise uniquement explicite ; commande de lecture du casque bloquée pendant que le quiz détient l'audio ; cinq tables additives en base v7. La proposition E1 pour l'événement « verset écouté » reste à faire avant E1.
+- (17/12, proposition bloc A phase 3) Validée par Saliou le 17/12 (« si tu penses que c'est bon pour toi vas-y »). Rendu du tafsir en pause par défaut, reprise uniquement explicite ; commande de lecture du casque bloquée pendant que le quiz détient l'audio ; cinq tables additives en base v7. La proposition E1 pour l'événement « verset écouté » reste à faire avant E1.
+- (17/12, A0) Hors `quiz/` : `lib/core/services/audio_coordinator.dart`, `lib/core/services/quiz_recitation_player.dart`, `lib/core/services/audio_player_service.dart`, `lib/core/services/quran_audio_handler.dart`, `lib/service_locator.dart`. Le contrôle des commandes est dans le handler ; `AudioPlayerService.resume()` refuse une reprise pendant le bail. Aucun lecteur de quiz n'est instancié avant une demande de récitation.
 
 - (15/12, brief) Nouvelle tentative après une erreur : en révision seulement ; en manche, la liste reste fixe et l'erreur part en révision le lendemain.
 - (15/12, brief) FunRev : lignes neutres, sans texte de question ni nom du prophète (la maquette de la ligne 7 les montre et donne la réponse de FunRevQ). Maquette à mettre à jour.

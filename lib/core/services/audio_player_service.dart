@@ -209,6 +209,8 @@ class AudioPlayerService {
   Duration _segmentOffset = Duration.zero;
   final _playerSubscriptions = <StreamSubscription<dynamic>>[];
   bool _initialized = false;
+  int _playbackRevision = 0;
+  bool quizAudioActive = false;
   Future<void>? _initializationFuture;
   StreamSubscription<AudioInterruptionEvent>? _interruptionSub;
   StreamSubscription<void>? _becomingNoisySub;
@@ -245,6 +247,7 @@ class AudioPlayerService {
       .positionDiscontinuityStream
       .where((event) => event.reason == PositionDiscontinuityReason.seek);
   bool get nativePlaying => _audioPlayer.playing;
+  int get playbackRevision => _playbackRevision;
   ProcessingState get processingState => _audioPlayer.processingState;
   double get speed => _audioPlayer.speed;
   Duration get notificationPosition => _isPlayingPlaylist
@@ -714,6 +717,7 @@ class AudioPlayerService {
 
   /// Resume playback
   Future<void> resume() async {
+    if (quizAudioActive) return;
     await _audioPlayer.play();
   }
 
@@ -1010,6 +1014,7 @@ class AudioPlayerService {
 
   /// Internal stop method
   Future<void> _stop() async {
+    _playbackRevision++;
     if (_audioPlayer.processingState != ProcessingState.idle ||
         _audioPlayer.playing) {
       await _audioPlayer.stop();
@@ -1018,6 +1023,7 @@ class AudioPlayerService {
   }
 
   Future<void> _replaceCurrentPlayback() async {
+    _playbackRevision++;
     await initialize();
     // Do not call `_audioPlayer.stop()` here. On iOS, just_audio's stop()
     // deactivates the AVAudioSession (via `_setPlatformActive(false)`), which
