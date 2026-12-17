@@ -22,6 +22,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## Phase 3 (1.6.0)
 
+- [ ] **Bloquant avant A0 et la base v7** : valider ou corriger `PROPOSITION-BLOC-A-PHASE-3.md` (coordinateur audio, cinq tables v7, reprise du tafsir et commandes du casque). Aucun code audio ou migration ne commence avant ta réponse.
 - [ ] **Avant la sortie de la 1.6.0** : envoyer le mail sur les conditions d'Islamic Network (L3, déjà rédigé) et vérifier qu'EveryAyah accepte l'usage prévu (téléchargement direct par l'app, rien de republié). Dans le même mail, demander à EveryAyah si l'app peut proposer des paquets par niveau hébergés chez nous (moins de requêtes ; facultatif).
 - [ ] **Maquettes M4** : Devine sans son (« Continuer en lecture » proposé, plus de bascule automatique) et progression séparée écoute / lecture (lignes 4 et 14). Non bloquant : le plan fait foi.
 - [ ] **Après acceptation de la 1.6.0** : activer la vague 2 dans `regles.json` (`vagues_actives` : `[1, 2]`, `jeux.devine.active` : `true`), reconstruire et publier le contenu.
