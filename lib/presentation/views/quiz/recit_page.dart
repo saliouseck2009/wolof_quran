@@ -234,7 +234,8 @@ class _Header extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Flexible(
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 170),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(

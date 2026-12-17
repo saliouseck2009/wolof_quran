@@ -243,7 +243,8 @@ class _Header extends StatelessWidget {
                     tooltip: texts.of(QuizTextKeys.reglagesTitre),
                   ),
                   // Not tappable in 1.5.0 (decision Q3): FunPerf comes later.
-                  Flexible(
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 150),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Container(

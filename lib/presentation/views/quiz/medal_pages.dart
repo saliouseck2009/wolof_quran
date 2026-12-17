@@ -614,7 +614,19 @@ class MedalSharePage extends StatefulWidget {
 
 class _MedalSharePageState extends State<MedalSharePage> {
   final GlobalKey _imageKey = GlobalKey();
+  final GlobalKey _buttonKey = GlobalKey();
   bool _sharing = false;
+
+  /// Where the share sheet comes from: required by iOS (iPad, and iPhone
+  /// on recent versions).
+  Rect _origin() {
+    final box = _buttonKey.currentContext?.findRenderObject();
+    if (box is RenderBox && box.hasSize) {
+      return box.localToGlobal(Offset.zero) & box.size;
+    }
+    final size = MediaQuery.sizeOf(context);
+    return Rect.fromLTWH(size.width / 2, size.height / 2, 1, 1);
+  }
 
   /// The image is 270 × 480 logical pixels, captured at 4× (1080 × 1920).
   static const Size imageSize = Size(270, 480);
@@ -630,7 +642,10 @@ class _MedalSharePageState extends State<MedalSharePage> {
         text: data.texts.of(QuizTextKeys.partageMessageRecit, {
           'prophete': data.medal.recit.character,
         }),
+        sharePositionOrigin: _origin(),
       );
+    } catch (e) {
+      debugPrint('MedalShare: not shared — $e');
     } finally {
       if (mounted) setState(() => _sharing = false);
     }
@@ -709,7 +724,7 @@ class _MedalSharePageState extends State<MedalSharePage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
                   child: QuizPrimaryButton(
-                    key: const ValueKey('share-image'),
+                    key: _buttonKey,
                     label: texts.of(QuizTextKeys.partageBoutonPartager),
                     icon: Icons.ios_share_rounded,
                     onPressed: _sharing ? null : () => _share(data),
@@ -759,93 +774,102 @@ class MedalShareImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    // A picture: its layout never follows the system font size.
-    return MediaQuery.withNoTextScaling(
-      child: SizedBox(
-        width: _MedalSharePageState.imageSize.width,
-        height: _MedalSharePageState.imageSize.height,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [c.background, const Color(0xFFFFF4D6)],
+    // A picture: its layout never follows the system font size, and its
+    // rays stay inside it.
+    return ClipRect(
+      child: MediaQuery.withNoTextScaling(
+        child: SizedBox(
+          width: _MedalSharePageState.imageSize.width,
+          height: _MedalSharePageState.imageSize.height,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [c.background, const Color(0xFFFFF4D6)],
+              ),
             ),
-          ),
-          child: MedalRays(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: Image.asset(
-                          'assets/icon/app_icon.png',
-                          width: 22,
-                          height: 22,
+            child: MedalRays(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 20,
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(6),
+                          child: Image.asset(
+                            'assets/icon/app_icon.png',
+                            width: 22,
+                            height: 22,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        texts.of(QuizTextKeys.partageImageApp),
-                        style: QuizTextStyles.poppins(
-                          size: 13,
-                          weight: FontWeight.w700,
-                          color: c.greenDark,
+                        const SizedBox(width: 6),
+                        Text(
+                          texts.of(QuizTextKeys.partageImageApp),
+                          style: QuizTextStyles.poppins(
+                            size: 13,
+                            weight: FontWeight.w700,
+                            color: c.greenDark,
+                          ),
                         ),
+                      ],
+                    ),
+                    const Spacer(),
+                    MedalCoin(arabic: medal.recit.nameAr, size: 140),
+                    const SizedBox(height: 16),
+                    Text(
+                      texts.of(QuizTextKeys.partageImageTitre),
+                      style: QuizTextStyles.poppins(
+                        size: 10,
+                        weight: FontWeight.w700,
+                        letterSpacing: 1.2,
+                        color: c.onGold,
                       ),
-                    ],
-                  ),
-                  const Spacer(),
-                  MedalCoin(arabic: medal.recit.nameAr, size: 140),
-                  const SizedBox(height: 16),
-                  Text(
-                    texts.of(QuizTextKeys.partageImageTitre),
-                    style: QuizTextStyles.poppins(
-                      size: 10,
-                      weight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: c.onGold,
                     ),
-                  ),
-                  Text(
-                    medal.recit.character,
-                    style: QuizTextStyles.poppins(
-                      size: 28,
-                      weight: FontWeight.w800,
-                      color: c.ink,
+                    Text(
+                      medal.recit.character,
+                      style: QuizTextStyles.poppins(
+                        size: 28,
+                        weight: FontWeight.w800,
+                        color: c.ink,
+                      ),
                     ),
-                  ),
-                  Text(
-                    earnedCount == 1
-                        ? texts.of(QuizTextKeys.partageImageProgressionUne, {
-                            'total': total,
-                          })
-                        : texts.of(QuizTextKeys.partageImageProgression, {
-                            'n': earnedCount,
-                            'total': total,
-                          }),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
-                  ),
-                  const Spacer(),
-                  Text(
-                    texts.of(QuizTextKeys.partageImageDecouvre),
-                    style: QuizTextStyles.poppins(size: 10, color: c.inkMuted),
-                  ),
-                  Text(
-                    texts.of(QuizTextKeys.partageImageBas),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 11,
-                      weight: FontWeight.w700,
-                      color: c.greenDark,
+                    Text(
+                      earnedCount == 1
+                          ? texts.of(QuizTextKeys.partageImageProgressionUne, {
+                              'total': total,
+                            })
+                          : texts.of(QuizTextKeys.partageImageProgression, {
+                              'n': earnedCount,
+                              'total': total,
+                            }),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
                     ),
-                  ),
-                ],
+                    const Spacer(),
+                    Text(
+                      texts.of(QuizTextKeys.partageImageDecouvre),
+                      style: QuizTextStyles.poppins(
+                        size: 10,
+                        color: c.inkMuted,
+                      ),
+                    ),
+                    Text(
+                      texts.of(QuizTextKeys.partageImageBas),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 11,
+                        weight: FontWeight.w700,
+                        color: c.greenDark,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

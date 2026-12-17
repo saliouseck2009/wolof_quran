@@ -32,7 +32,10 @@ Future<void> showReminderSheet(
 }) async {
   final settings = await services.settings.settings();
   final rules = await services.rules.rules();
-  final day = await services.syncReminder.day(services.clock.today());
+  // The preview shows tomorrow's reminder (« Je te fais signe demain »).
+  final day = await services.syncReminder.day(
+    services.clock.today().addDays(1),
+  );
   if (offer) {
     await services.settings.save(settings.copyWith(reminderOffered: true));
   }
@@ -119,7 +122,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: c.surface,
+                    color: c.background,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(18),
                       topRight: Radius.circular(18),

@@ -290,7 +290,7 @@
     "image_titre": "J’AI DÉBLOQUÉ LA MÉDAILLE",
     "image_progression": "Récit terminé · {n} médailles sur {total}",
     "image_progression_une": "Récit terminé · 1 médaille sur {total}",
-    "image_decouvre": "Découvre les récits sur"
+    "image_decouvre": "Découvre les récits du Coran avec le tafsir en wolof"
   },
   "contenu": {
     "_info": "Écrans affichés avant que ce pack soit installé (FunContenuPrep, FunContenuHorsLigne) : l'app en garde une copie dans son code (quiz_bootstrap_texts.dart), un test vérifie que les deux sont identiques.",

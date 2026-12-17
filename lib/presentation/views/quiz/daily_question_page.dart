@@ -254,7 +254,8 @@ class _DailyHeader extends StatelessWidget {
             ),
           ),
           if (days > 0)
-            Flexible(
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 150),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Container(
