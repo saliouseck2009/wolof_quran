@@ -120,16 +120,16 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | Sources : téléchargement direct depuis les CDN, rien de republié ; mail L3 avant la sortie | |
-| Q2 | Débit 32 kbit/s | |
-| Q3 | Niveau suivant de Devine : 2 séries à 8/10 avec au moins 7 extraits nouveaux ; redescente sous 5/10 | |
-| Q4 | Exclus en lecture calculés dans le code (lettres isolées, nom de la sourate) | |
-| Q5 | Pas de détection du son coupé | |
-| Q6 | Après l'écoute : verset joué jusqu'au bout, 5 versets ou fin de sourate, 30 min entre deux cartes | |
-| Q7 | Juz en phase 5 | |
-| Q8 | Révision des cartes Devine et épreuve | |
-| Q9 | Base v7 pour cache, file, passages, records | |
-| Q10 | « Écouter le tafsir » si la sourate est téléchargée | |
+| Q1 | Sources : téléchargement direct depuis les CDN, rien de republié ; mail L3 avant la sortie | Validée (17/12). Taille des téléchargements à trancher : Saliou préfère éviter le verset par verset (moins de requêtes aux CDN) |
+| Q2 | Débit 32 kbit/s | Validée (17/12) |
+| Q3 | Niveau suivant de Devine : 2 séries à 8/10 avec au moins 7 extraits nouveaux ; redescente sous 5/10 | Validée (17/12) |
+| Q4 | Exclus en lecture calculés dans le code (lettres isolées, nom de la sourate) | Validée (17/12) |
+| Q5 | Pas de détection du son coupé | Validée (17/12) |
+| Q6 | Après l'écoute : verset joué jusqu'au bout, 5 versets ou fin de sourate, 30 min entre deux cartes | Validée (17/12) |
+| Q7 | Juz en phase 5 | Validée (17/12) |
+| Q8 | Révision des cartes Devine et épreuve | Validée (17/12) |
+| Q9 | Base v7 pour cache, file, passages, records | Validée (17/12) |
+| Q10 | « Écouter le tafsir » si la sourate est téléchargée | Validée (17/12) |
 
 ### État des tâches
 
