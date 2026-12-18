@@ -54,8 +54,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 18/12/2026 · Codex (GPT-5.6) · R3 en cours
 
-- Dernier commit de travail : `db38923` (`Build the reminder feed`) ; la présente mise à jour est commitée juste après.
-- Fait : R3 commencé avec le fil vertical, onglets Rappels/Invocations, tri daily en tête, exclusion des mises en garde et marquage d'une carte vue après deux secondes ; tests du dépôt et du widget verts.
+- Dernier commit de travail : `e302668` (`Add reminder feed card actions`) ; la présente mise à jour est commitée juste après.
+- Fait : R3 commencé avec le fil vertical, onglets Rappels/Invocations, tri daily en tête, exclusion des mises en garde, marquage d'une carte vue après deux secondes et actions Garder/Partager/Coran ; tests du dépôt et du widget verts.
 - En cours : actions Garder/Partager/Coran, navigation complète et recette du point B.
 - Prochaine étape : compléter R3 puis poursuivre dans l'ordre du brief, sans déclarer le point B avant R3–R6.
 - En attente de Saliou : aucune validation intermédiaire ; le point B sera le prochain arrêt.
