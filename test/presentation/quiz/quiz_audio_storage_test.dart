@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_audio_storage.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_audio_storage_repository.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_audio_storage_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
@@ -171,5 +172,57 @@ void main() {
     expect(storage.cleared, 1);
     await settle(tester);
     expect(find.text('Vider le cache audio (0,0 Mo)'), findsOneWidget);
+  });
+
+  testWidgets('recette D3: FunReglages and FunAudioStockage fit 320 wide '
+      'with a doubled font', (tester) async {
+    await tester.runAsync(() async => h = await QuizGameHarness.create());
+    addTearDown(() => tester.runAsync(h.dispose));
+    storage = FakeAudioStorage();
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(320, 640),
+          textScaler: TextScaler.linear(2),
+        ),
+        child: MaterialApp(
+          home: QuizSettingsPage(
+            services: h.services,
+            audioStorage: (_) async => storage,
+          ),
+        ),
+      ),
+    );
+    final offline = find.byKey(const ValueKey('setting-offline'));
+    await pumpUntilFound(tester, find.text('Réglages du quiz'));
+    await tester.scrollUntilVisible(
+      offline,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(offline);
+    await tester.pumpAndSettle();
+    await tester.tap(offline);
+    await pumpUntilFound(tester, find.text('13,1 Mo sur ce téléphone'));
+    final clear = find.byKey(const ValueKey('storage-clear'));
+    await tester.scrollUntilVisible(
+      clear,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(QuizAudioStoragePage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.ensureVisible(clear);
+    await tester.pumpAndSettle();
+    await tester.tap(clear);
+    await pumpUntilFound(tester, find.text('Vider le cache audio ?'));
+    await tester.pumpAndSettle();
+    // Overflows are reported by the framework and fail the test.
   });
 }

@@ -32,8 +32,8 @@ void main() {
           child: QuizAudioPrepPage(
             texts: texts,
             excerptCount: 10,
-            downloadedBytes: 1024 * 1024,
-            totalBytes: 2 * 1024 * 1024,
+            downloadedBytes: 1000000,
+            totalBytes: 2000000,
             isWifi: true,
             ready: false,
             onStart: () => started = true,
@@ -44,11 +44,11 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     await tester.scrollUntilVisible(
-      find.text('1.0 / 2.0 Mo'),
+      find.text('1,0 / 2,0 Mo'),
       160,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('1.0 / 2.0 Mo'), findsOneWidget);
+    expect(find.text('1,0 / 2,0 Mo'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Commencer · bientôt prêt'),
       160,

@@ -146,4 +146,97 @@ void main() {
     ]);
     client.close();
   });
+
+  group('recette D3, network faults', () {
+    late TestDatabase db;
+    late Directory dir;
+
+    setUp(() async {
+      db = await TestDatabase.open();
+      dir = await Directory.systemTemp.createTemp('quiz_audio_faults');
+    });
+
+    tearDown(() async {
+      await db.dispose();
+      await dir.delete(recursive: true);
+    });
+
+    QuizAudioVerseSource sourceWith(
+      QuizAudioDownloadClient client, {
+      Map<String, int> expected = const {'1:1': 4},
+    }) => QuizAudioVerseSource(
+      client: client,
+      cache: QuizAudioCache(database: db.db, directory: dir),
+      reciterId: 'basfar',
+      bitrateKbps: 32,
+      primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
+      fallbackUrl: 'https://islamic.test/{N}.mp3',
+      expectedBytes: expected,
+    );
+
+    test('EveryAyah down: three tries, then Islamic Network', () async {
+      final urls = <String>[];
+      final dio = Dio()
+        ..httpClientAdapter = _Adapter((options) {
+          urls.add(options.uri.host);
+          if (options.uri.host == 'everyayah.test') {
+            throw DioException.connectionError(
+              requestOptions: options,
+              reason: 'Connection refused',
+            );
+          }
+          return _response(200);
+        });
+      final client = QuizAudioDownloadClient(dio: dio, delay: (_) async {});
+      expect(await sourceWith(client).verse(1, 1), isNotNull);
+      expect(urls, [
+        'everyayah.test',
+        'everyayah.test',
+        'everyayah.test',
+        'islamic.test',
+      ]);
+      client.close();
+    });
+
+    test('a truncated file is refused from both sources and never '
+        'cached', () async {
+      final urls = <String>[];
+      final dio = Dio()
+        ..httpClientAdapter = _Adapter((options) {
+          urls.add(options.uri.host);
+          // Two bytes arrive while the server announces four.
+          return ResponseBody.fromBytes(
+            [0xff, 0xfb],
+            200,
+            headers: {
+              Headers.contentTypeHeader: ['audio/mpeg'],
+              Headers.contentLengthHeader: ['4'],
+            },
+          );
+        });
+      final client = QuizAudioDownloadClient(dio: dio);
+      final source = sourceWith(client);
+      expect(await source.verse(1, 1), isNull);
+      expect(urls, ['everyayah.test', 'islamic.test']);
+      expect(await source.cache.usedBytes(), 0);
+      expect(dir.listSync().whereType<File>(), isEmpty);
+      client.close();
+    });
+
+    test('a truncated cached file is downloaded again', () async {
+      var calls = 0;
+      final dio = Dio()
+        ..httpClientAdapter = _Adapter((_) {
+          calls++;
+          return _response(200);
+        });
+      final client = QuizAudioDownloadClient(dio: dio);
+      final source = sourceWith(client);
+      final file = await source.verse(1, 1);
+      await file!.writeAsBytes([0xff, 0xfb]);
+      expect((await source.verse(1, 1))!.lengthSync(), 4);
+      expect(calls, 2);
+      client.close();
+    });
+  });
 }

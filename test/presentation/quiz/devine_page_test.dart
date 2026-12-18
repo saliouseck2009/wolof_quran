@@ -81,4 +81,69 @@ void main() {
     );
     expect(stats!.level, 'facile');
   });
+
+  testWidgets('recette D3: choice, question and result fit 320 wide with a '
+      'doubled font', (tester) async {
+    late QuizGameHarness harness;
+    await tester.runAsync(() async {
+      harness = await QuizGameHarness.create(
+        packIds: ['regles', 'textes', 'recits', 'devine', 'audio'],
+      );
+    });
+    addTearDown(() => tester.runAsync(harness.dispose));
+    await locator.reset();
+    addTearDown(locator.reset);
+    locator.registerSingletonAsync<QuizDevineLocalDataSource>(
+      () async => QuizDevineLocalDataSource(harness.database.db),
+    );
+    locator.registerSingleton<StartDevineUseCase>(
+      StartDevineUseCase(
+        devine: DevineRepositoryImpl(harness.dist.store),
+        rules: harness.rules,
+        texts: harness.services.textsRepository,
+        progress: harness.progress,
+        clock: harness.clock,
+        random: Random(5),
+      ),
+    );
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(320, 640),
+          textScaler: TextScaler.linear(2),
+        ),
+        child: MaterialApp(home: DevinePage(services: harness.services)),
+      ),
+    );
+    await pumpUntilFound(tester, find.text('Lire en silence'));
+    await tester.ensureVisible(find.text('Lire en silence'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lire en silence'));
+    await pumpUntilFound(tester, find.text('1 / 10'));
+    final choice = find.byKey(const ValueKey('devine-choice-0'));
+    await tester.scrollUntilVisible(
+      choice,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(choice);
+    await tester.pumpAndSettle();
+    await tester.tap(choice);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+    await pumpUntilFound(
+      tester,
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Text &&
+            (widget.data?.startsWith('Bravo !') == true ||
+                widget.data?.startsWith("C'était") == true),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    // Overflows are reported by the framework and fail the test.
+  });
 }

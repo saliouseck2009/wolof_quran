@@ -148,4 +148,43 @@ void main() {
     );
     await queue.dispose();
   });
+
+  test('airplane mode: nothing is fetched, work resumes with the '
+      'network', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork();
+    addTearDown(() async {
+      await db.dispose();
+      await network.dispose();
+    });
+    final downloaded = <String>[];
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      downloadVerse: (item) async {
+        downloaded.add(item.value);
+        return true;
+      },
+    );
+    await queue.start();
+    await queue.enqueue(
+      key: key,
+      groupId: 'series-1',
+      purpose: 'series',
+      priority: 100,
+      wifiOnly: false,
+    );
+    await queue.runReady();
+    expect(downloaded, isEmpty);
+    final row = (await db.db.query(QuizSchema.audioDownloadQueue)).single;
+    expect(row['state'], 'queued');
+    expect(row['attempts'], 0, reason: 'no try is spent offline');
+
+    network.change([ConnectivityResult.mobile]);
+    await Future<void>.delayed(Duration.zero);
+    await queue.runReady();
+    expect(downloaded, [key.value]);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
+    await queue.dispose();
+  });
 }

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
@@ -52,6 +51,7 @@ class _DevinePageState extends State<DevinePage> {
   bool preparing = false;
   bool audioReady = false;
   bool wifi = false;
+  bool online = true;
   bool loading = false;
   bool recordStarted = false;
   String? error;
@@ -108,10 +108,8 @@ class _DevinePageState extends State<DevinePage> {
             wifiOnly: settings.wifiOnly(rules.audioWifiOnlyByDefault),
           ),
         );
-        final connection = await Connectivity().checkConnectivity();
-        wifi =
-            connection.contains(ConnectivityResult.wifi) ||
-            connection.contains(ConnectivityResult.ethernet);
+        wifi = await controller.queue.hasWifi();
+        online = await controller.queue.isOnline();
       }
       if (!mounted) {
         await cubit.close();
@@ -125,16 +123,26 @@ class _DevinePageState extends State<DevinePage> {
         loading = false;
       });
       if (nextListening) {
+        final checked = Completer<void>();
         preparationSubscription = controller!.preparation(session).listen((p) {
+          final first = !checked.isCompleted;
           if (mounted) setState(() => progress = p);
+          if (first) checked.complete();
+          // The whole series already cached: straight to the question.
+          if (first && p.ready && mounted) _beginListening();
         });
-        unawaited(
-          Future<void>.delayed(const Duration(seconds: 10), () async {
-            if (!mounted || !preparing || progress.ready) return;
-            final switchMode = await showContinueReadingOffer(context, texts!);
-            if (switchMode && mounted) unawaited(_start(false));
-          }),
-        );
+        unawaited(() async {
+          // Offline, nothing more can arrive: once the cache is checked,
+          // reading is offered at once instead of after 10 s.
+          if (online) {
+            await Future<void>.delayed(const Duration(seconds: 10));
+          } else {
+            await checked.future;
+          }
+          if (!mounted || !preparing || progress.ready) return;
+          final switchMode = await showContinueReadingOffer(context, texts!);
+          if (switchMode && mounted) unawaited(_start(false));
+        }());
       }
     } catch (e) {
       if (mounted) {
@@ -313,43 +321,58 @@ class _DevinePageState extends State<DevinePage> {
     return Scaffold(
       backgroundColor: c.background,
       appBar: AppBar(backgroundColor: c.background),
+      // Centred when there is room, scrolls with a large font.
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Center(child: Hudhud(size: 96)),
-              const SizedBox(height: 24),
-              Text(
-                copy.of(QuizTextKeys.devineTitre),
-                textAlign: TextAlign.center,
-                style: QuizTextStyles.poppins(
-                  size: 26,
-                  weight: FontWeight.w700,
-                  color: c.ink,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (constraints.maxHeight - 48).clamp(
+                  0,
+                  double.infinity,
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                copy.of(QuizTextKeys.devineChoisirMode),
-                textAlign: TextAlign.center,
-                style: QuizTextStyles.poppins(size: 15, color: c.inkSecondary),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(child: Hudhud(size: 96)),
+                  const SizedBox(height: 24),
+                  Text(
+                    copy.of(QuizTextKeys.devineTitre),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 26,
+                      weight: FontWeight.w700,
+                      color: c.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    copy.of(QuizTextKeys.devineChoisirMode),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 15,
+                      color: c.inkSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  QuizPrimaryButton(
+                    label: copy.of(QuizTextKeys.devineModeEcoute),
+                    icon: Icons.headphones_rounded,
+                    onPressed: () => unawaited(_start(true)),
+                  ),
+                  const SizedBox(height: 14),
+                  QuizTextButton(
+                    label: copy.of(QuizTextKeys.devineModeLecture),
+                    onPressed: () => unawaited(_start(false)),
+                  ),
+                  if (error != null)
+                    Text(error!, style: TextStyle(color: c.error)),
+                ],
               ),
-              const SizedBox(height: 28),
-              QuizPrimaryButton(
-                label: copy.of(QuizTextKeys.devineModeEcoute),
-                icon: Icons.headphones_rounded,
-                onPressed: () => unawaited(_start(true)),
-              ),
-              const SizedBox(height: 14),
-              QuizTextButton(
-                label: copy.of(QuizTextKeys.devineModeLecture),
-                onPressed: () => unawaited(_start(false)),
-              ),
-              if (error != null) Text(error!, style: TextStyle(color: c.error)),
-            ],
+            ),
           ),
         ),
       ),
@@ -576,6 +599,7 @@ class _DevinePageState extends State<DevinePage> {
           child: Row(
             children: [
               Expanded(
+                flex: 3,
                 child: Text(
                   choice.text,
                   style: QuizTextStyles.poppins(
@@ -585,10 +609,17 @@ class _DevinePageState extends State<DevinePage> {
                   ),
                 ),
               ),
-              Text(
-                quran.getSurahNameArabic(surah),
-                textDirection: TextDirection.rtl,
-                style: TextStyle(fontSize: 18, color: c.inkSecondary),
+              const SizedBox(width: 8),
+              // Right-aligned; wraps instead of overflowing with a large
+              // font.
+              Expanded(
+                flex: 2,
+                child: Text(
+                  quran.getSurahNameArabic(surah),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
+                  style: TextStyle(fontSize: 18, color: c.inkSecondary),
+                ),
               ),
             ],
           ),

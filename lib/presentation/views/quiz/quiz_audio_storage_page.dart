@@ -38,9 +38,9 @@ Future<QuizAudioStorageRepository?> registeredQuizAudioStorage(
 
 /// « 9,4 Mo »: decimal megabytes, one decimal, French comma.
 String quizMegabytes(QuizTexts texts, int bytes) =>
-    texts.of(QuizTextKeys.audioMo, {'n': _megabytes(bytes)});
+    texts.of(QuizTextKeys.audioMo, {'n': quizMegabyteNumber(bytes)});
 
-String _megabytes(int bytes) =>
+String quizMegabyteNumber(int bytes) =>
     (bytes / 1000000).toStringAsFixed(1).replaceAll('.', ',');
 
 /// FunAudioStockage without the juz section (phase 5): place used, the
@@ -148,7 +148,7 @@ class _StorageView extends StatelessWidget {
           'taille': quizMegabytes(texts, lot.totalBytes),
         })
       : texts.of(QuizTextKeys.audioStockageTaillePartielle, {
-          'fait': _megabytes(lot.cachedBytes),
+          'fait': quizMegabyteNumber(lot.cachedBytes),
           'total': quizMegabytes(texts, lot.totalBytes),
         });
 

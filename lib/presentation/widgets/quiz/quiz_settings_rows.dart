@@ -150,25 +150,35 @@ class QuizActionRow extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 60),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: QuizSettingsRowText(title: title, subtitle: subtitle),
-              ),
-              if (action != null) ...[
-                const SizedBox(width: 12),
-                Text(
-                  action!,
-                  style: QuizTextStyles.poppins(
-                    size: 14,
-                    weight: FontWeight.w700,
-                    color: actionColor ?? c.green,
-                  ),
+          child: LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Expanded(
+                  child: QuizSettingsRowText(title: title, subtitle: subtitle),
                 ),
+                if (action != null) ...[
+                  const SizedBox(width: 12),
+                  // A long action (« 3,7 / 9,2 Mo ») wraps with a large font
+                  // instead of pushing the row out of the screen.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: constraints.maxWidth * 0.4,
+                    ),
+                    child: Text(
+                      action!,
+                      textAlign: TextAlign.end,
+                      style: QuizTextStyles.poppins(
+                        size: 14,
+                        weight: FontWeight.w700,
+                        color: actionColor ?? c.green,
+                      ),
+                    ),
+                  ),
+                ],
+                if (onTap != null)
+                  Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
               ],
-              if (onTap != null)
-                Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
-            ],
+            ),
           ),
         ),
       ),

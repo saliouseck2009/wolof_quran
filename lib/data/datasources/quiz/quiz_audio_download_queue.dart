@@ -105,6 +105,11 @@ class QuizAudioDownloadQueue {
     };
   }
 
+  /// True when the device has any network.
+  Future<bool> isOnline() async => (await network.current()).any(
+    (result) => result != ConnectivityResult.none,
+  );
+
   /// True when the device has Wi-Fi (or a wired network).
   Future<bool> hasWifi() async {
     final connection = await network.current();

@@ -186,4 +186,78 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home-after-listening')));
     expect(opened, [AfterListeningPage.routeName]);
   });
+
+  testWidgets('recette D3: card, questions and end fit 320 wide with a '
+      'doubled font', (tester) async {
+    await setUpServices(tester);
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final texts = await tester.runAsync(quiz.textsRepository.texts);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(320, 640),
+          textScaler: TextScaler.linear(2),
+        ),
+        child: MaterialApp(
+          onGenerateRoute: routes,
+          home: Scaffold(
+            body: ListView(
+              children: [
+                const Text('Lecteur'),
+                AfterListeningTile(
+                  texts: texts!,
+                  services: services,
+                  open: (route, [arguments]) async {},
+                ),
+                AfterListeningCard(services: services, quiz: quiz),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final answerCard = find.byKey(const ValueKey('after-listening-answer'));
+    await pumpUntilFound(tester, answerCard);
+    await tester.ensureVisible(answerCard);
+    await tester.pumpAndSettle();
+    await tapAndSettle(
+      tester,
+      answerCard,
+      until: find.textContaining('VERSETS 9 À 13'),
+    );
+    for (var question = 0; question < 2; question++) {
+      final answer = find.byKey(const ValueKey('answer-0'));
+      await tester.ensureVisible(answer);
+      await tester.pumpAndSettle();
+      // A choice can be a whole Arabic verse, taller than the screen.
+      await tester.tapAt(
+        tester.getRect(answer).topCenter + const Offset(0, 24),
+      );
+      await pumpUntilFound(tester, find.text('Continuer'));
+      await tester.ensureVisible(find.text('Continuer'));
+      await tester.pumpAndSettle();
+      await tapAndSettle(
+        tester,
+        find.text('Continuer'),
+        until: question == 0
+            ? find.text('2 / 2')
+            : find.byType(AfterListeningEndPage),
+      );
+    }
+    await pumpUntilFound(tester, find.text("Reprendre l'écoute au verset 14"));
+    // The end page scrolls its score and verses to the last line.
+    await tester.drag(
+      find
+          .descendant(
+            of: find.byType(AfterListeningEndPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      const Offset(0, -3000),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    // Overflows are reported by the framework and fail the test.
+  });
 }
