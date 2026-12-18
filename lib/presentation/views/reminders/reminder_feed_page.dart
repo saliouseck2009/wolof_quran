@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../domain/repositories/reminder_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../service_locator.dart';
+import '../../../core/navigation/surah_detail_arguments.dart';
 
 class ReminderFeedPage extends StatefulWidget {
   static const routeName = '/reminder-feed';
@@ -101,6 +103,7 @@ class _Card extends StatefulWidget {
 
 class _CardState extends State<_Card> {
   Timer? _timer;
+  bool _kept = false;
   @override
   void initState() {
     super.initState();
@@ -166,6 +169,46 @@ class _CardState extends State<_Card> {
             color: Color(0xFFF2D27A),
             fontWeight: FontWeight.w700,
           ),
+        ),
+        const SizedBox(height: 24),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              onPressed: () async {
+                setState(() => _kept = !_kept);
+                await locator<ReminderRepository>().setKept(
+                  widget.card.id,
+                  _kept ? DateTime.now() : null,
+                );
+              },
+              icon: Icon(
+                _kept ? Icons.favorite : Icons.favorite_border,
+                color: const Color(0xFFF2D27A),
+              ),
+              tooltip: _kept
+                  ? AppLocalizations.of(context)!.bookmarked
+                  : AppLocalizations.of(context)!.bookmark,
+            ),
+            IconButton(
+              onPressed: () => Share.share(
+                '${widget.card.title}\n${widget.card.translation}\n${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
+              ),
+              icon: const Icon(Icons.share, color: Colors.white),
+              tooltip: AppLocalizations.of(context)!.shareAyah,
+            ),
+            IconButton(
+              onPressed: () => Navigator.of(context).pushNamed(
+                '/surah-detail',
+                arguments: SurahDetailArguments(
+                  surahNumber: widget.card.surah,
+                  initialAyahNumber: widget.card.startAyah,
+                ),
+              ),
+              icon: const Icon(Icons.menu_book, color: Colors.white),
+              tooltip: AppLocalizations.of(context)!.openSurah,
+            ),
+          ],
         ),
       ],
     ),
