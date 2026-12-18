@@ -219,6 +219,12 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 ### Point d'arrêt B · phase 4 (18/12/2026)
 
+### Revue R1-R6 · corrections en cours (18/12/2026)
+
+- Points 1 et 2 corrigés : `ec5973b`. La table v8 `reminder_daily` conserve l'historique des choix par date ; les états sont enregistrés par upsert pour les deux types de cartes.
+- Point 3 (packs) reste rouge dans la suite complète et doit être corrigé avant validation.
+- La suite complète a été lancée : deux échecs observés (`quiz_content_installer_test.dart` et l'échec connu `AyahPlayButton`), sans conclusion de tests verts.
+
 - R3, R4, R5 et R6 sont faits. Le fil, l'écoute récitation, le tafsir verset par verset, les invocations filtrées et les favoris persistants sont couverts par les tests ciblés.
 - `fvm flutter analyze` est vert. Les tests dépôt/accueil sont verts ; la recette interactive et les captures ne sont pas disponibles dans cette session.
 - Suite complète à lancer à la prochaine reprise ; l'échec connu `AyahPlayButton opens modal…` reste accepté.
