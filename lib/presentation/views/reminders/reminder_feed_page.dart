@@ -205,115 +205,117 @@ class _CardState extends State<_Card> {
   Widget build(BuildContext context) => Container(
     color: const Color(0xFF00695F),
     padding: const EdgeInsets.fromLTRB(28, 36, 72, 28),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Chip(label: Text(widget.card.theme)),
-        const SizedBox(height: 16),
-        Text(
-          widget.card.title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 28),
-        Text(
-          widget.card.arabic,
-          textAlign: TextAlign.center,
-          textDirection: TextDirection.rtl,
-          style: const TextStyle(
-            color: Color(0xFFF2D27A),
-            fontSize: 27,
-            height: 1.7,
-          ),
-        ),
-        const SizedBox(height: 20),
-        if (widget.card.translation.isNotEmpty)
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Chip(label: Text(widget.card.theme)),
+          const SizedBox(height: 16),
           Text(
-            widget.card.translation,
+            widget.card.title,
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 16,
-              height: 1.5,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
             ),
           ),
-        const SizedBox(height: 18),
-        Text(
-          '${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
-          style: const TextStyle(
-            color: Color(0xFFF2D27A),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 24),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () => Navigator.of(
-                context,
-              ).pushNamed('/reminder-tafsir', arguments: widget.card),
-              icon: const Icon(Icons.headphones, color: Color(0xFFF2D27A)),
-              tooltip: AppLocalizations.of(context)!.tafsirAudioSourceTitle,
+          const SizedBox(height: 28),
+          Text(
+            widget.card.arabic,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.rtl,
+            style: const TextStyle(
+              color: Color(0xFFF2D27A),
+              fontSize: 27,
+              height: 1.7,
             ),
-            IconButton(
-              onPressed: () async {
-                final files = await locator<QuizAudioVerseSource>().excerpt(
-                  widget.card.surah,
-                  widget.card.startAyah,
-                  widget.card.endAyah,
-                );
-                if (files != null && context.mounted) {
-                  await locator<QuizRecitationPlayer>().playFiles(
-                    files.map((file) => file.path).toList(),
+          ),
+          const SizedBox(height: 20),
+          if (widget.card.translation.isNotEmpty)
+            Text(
+              widget.card.translation,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                height: 1.5,
+              ),
+            ),
+          const SizedBox(height: 18),
+          Text(
+            '${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
+            style: const TextStyle(
+              color: Color(0xFFF2D27A),
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: () => Navigator.of(
+                  context,
+                ).pushNamed('/reminder-tafsir', arguments: widget.card),
+                icon: const Icon(Icons.headphones, color: Color(0xFFF2D27A)),
+                tooltip: AppLocalizations.of(context)!.tafsirAudioSourceTitle,
+              ),
+              IconButton(
+                onPressed: () async {
+                  final files = await locator<QuizAudioVerseSource>().excerpt(
+                    widget.card.surah,
+                    widget.card.startAyah,
+                    widget.card.endAyah,
                   );
-                }
-              },
-              icon: const Icon(Icons.play_arrow, color: Color(0xFFF2D27A)),
-              tooltip: AppLocalizations.of(context)!.listenAction,
-            ),
-            IconButton(
-              onPressed: () async {
-                setState(() => _kept = !_kept);
-                await locator<ReminderRepository>().setKept(
-                  widget.card.id,
-                  _kept ? DateTime.now() : null,
-                  kind: widget.card.kind,
-                );
-              },
-              icon: Icon(
-                _kept ? Icons.favorite : Icons.favorite_border,
-                color: const Color(0xFFF2D27A),
+                  if (files != null && context.mounted) {
+                    await locator<QuizRecitationPlayer>().playFiles(
+                      files.map((file) => file.path).toList(),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.play_arrow, color: Color(0xFFF2D27A)),
+                tooltip: AppLocalizations.of(context)!.listenAction,
               ),
-              tooltip: _kept
-                  ? AppLocalizations.of(context)!.bookmarked
-                  : AppLocalizations.of(context)!.bookmark,
-            ),
-            IconButton(
-              onPressed: () => Share.share(
-                '${widget.card.title}\n${widget.card.translation}\n${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
-              ),
-              icon: const Icon(Icons.share, color: Colors.white),
-              tooltip: AppLocalizations.of(context)!.shareAyah,
-            ),
-            IconButton(
-              onPressed: () => Navigator.of(context).pushNamed(
-                '/surah-detail',
-                arguments: SurahDetailArguments(
-                  surahNumber: widget.card.surah,
-                  initialAyahNumber: widget.card.startAyah,
+              IconButton(
+                onPressed: () async {
+                  setState(() => _kept = !_kept);
+                  await locator<ReminderRepository>().setKept(
+                    widget.card.id,
+                    _kept ? DateTime.now() : null,
+                    kind: widget.card.kind,
+                  );
+                },
+                icon: Icon(
+                  _kept ? Icons.favorite : Icons.favorite_border,
+                  color: const Color(0xFFF2D27A),
                 ),
+                tooltip: _kept
+                    ? AppLocalizations.of(context)!.bookmarked
+                    : AppLocalizations.of(context)!.bookmark,
               ),
-              icon: const Icon(Icons.menu_book, color: Colors.white),
-              tooltip: AppLocalizations.of(context)!.openSurah,
-            ),
-          ],
-        ),
-      ],
+              IconButton(
+                onPressed: () => Share.share(
+                  '${widget.card.title}\n${widget.card.translation}\n${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
+                ),
+                icon: const Icon(Icons.share, color: Colors.white),
+                tooltip: AppLocalizations.of(context)!.shareAyah,
+              ),
+              IconButton(
+                onPressed: () => Navigator.of(context).pushNamed(
+                  '/surah-detail',
+                  arguments: SurahDetailArguments(
+                    surahNumber: widget.card.surah,
+                    initialAyahNumber: widget.card.startAyah,
+                  ),
+                ),
+                icon: const Icon(Icons.menu_book, color: Colors.white),
+                tooltip: AppLocalizations.of(context)!.openSurah,
+              ),
+            ],
+          ),
+        ],
+      ),
     ),
   );
 }

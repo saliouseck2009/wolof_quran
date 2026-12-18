@@ -142,7 +142,7 @@ void main() {
     },
   );
 
-  test('feed puts the daily card first and excludes warnings', () async {
+  test('feed puts the daily card first and keeps warnings', () async {
     final daily = await repository.dailyReminder(
       localDate: '2026-12-18',
       locale: 'fr',
@@ -153,7 +153,7 @@ void main() {
       kind: ReminderKind.reminder,
     );
     expect(feed.first.id, daily!.id);
-    expect(feed.any((card) => card.id == 'c'), isFalse);
+    expect(feed.any((card) => card.id == 'c'), isTrue);
   });
 
   test(

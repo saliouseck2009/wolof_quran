@@ -124,13 +124,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
     final packId = kind == ReminderKind.invocation ? 'invocations' : 'rappels';
     final pack = await contentStore.readPack(version, packId);
     final rows = (pack[packId] as List? ?? const []).whereType<Map>().toList();
-    final cards = rows
-        .where(
-          (row) =>
-              kind == ReminderKind.invocation || row['type'] != 'mise_en_garde',
-        )
-        .map((row) => _parse(row, locale, kind))
-        .toList();
+    final cards = rows.map((row) => _parse(row, locale, kind)).toList();
     final daily = kind == ReminderKind.reminder
         ? await dailyReminder(localDate: localDate, locale: locale)
         : null;
