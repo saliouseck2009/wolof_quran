@@ -35,6 +35,7 @@ import 'package:wolof_quran/presentation/views/quiz/revision_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_feed_page.dart';
+import 'package:wolof_quran/presentation/views/reminders/reminder_favorites_page.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/widgets/audio/global_mini_player_shell.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
@@ -58,6 +59,11 @@ class AppRoutes {
       case ReminderFeedPage.routeName:
         return _materialRoute(
           view: const ReminderFeedPage(),
+          settings: settings,
+        );
+      case ReminderFavoritesPage.routeName:
+        return _materialRoute(
+          view: const ReminderFavoritesPage(),
           settings: settings,
         );
       case '/settings':

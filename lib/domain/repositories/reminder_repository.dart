@@ -10,6 +10,7 @@ abstract class ReminderRepository {
     required String locale,
     required ReminderKind kind,
   });
+  Future<List<ReminderCard>> favorites({required String locale});
   Future<void> markViewed(String id, DateTime at);
   Future<void> setKept(String id, DateTime? at);
 }

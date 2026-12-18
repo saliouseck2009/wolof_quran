@@ -7,6 +7,8 @@ import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../service_locator.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
+import '../../../data/datasources/quiz/quiz_audio_verse_source.dart';
+import '../../../core/services/quiz_recitation_player.dart';
 
 class ReminderFeedPage extends StatefulWidget {
   static const routeName = '/reminder-feed';
@@ -62,6 +64,14 @@ class _ReminderFeedPageState extends State<ReminderFeedPage>
         return Scaffold(
           appBar: AppBar(
             title: Text(l.dailyReminderTitle),
+            actions: [
+              IconButton(
+                onPressed: () =>
+                    Navigator.of(context).pushNamed('/reminder-favorites'),
+                icon: const Icon(Icons.favorite_border),
+                tooltip: l.bookmarks,
+              ),
+            ],
             bottom: enabled
                 ? TabBar(
                     controller: _tabs,
@@ -189,6 +199,22 @@ class _CardState extends State<_Card> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            IconButton(
+              onPressed: () async {
+                final files = await locator<QuizAudioVerseSource>().excerpt(
+                  widget.card.surah,
+                  widget.card.startAyah,
+                  widget.card.endAyah,
+                );
+                if (files != null && context.mounted) {
+                  await locator<QuizRecitationPlayer>().playFiles(
+                    files.map((file) => file.path).toList(),
+                  );
+                }
+              },
+              icon: const Icon(Icons.play_arrow, color: Color(0xFFF2D27A)),
+              tooltip: AppLocalizations.of(context)!.listenAction,
+            ),
             IconButton(
               onPressed: () async {
                 setState(() => _kept = !_kept);

@@ -133,6 +133,35 @@ class ReminderRepositoryImpl implements ReminderRepository {
     return cards;
   }
 
+  @override
+  Future<List<ReminderCard>> favorites({required String locale}) async {
+    final version = await installedVersion();
+    if (version == null) return const [];
+    final db = await databaseProvider();
+    final rows = await db.query(
+      'reminder_cards',
+      where: 'kept_at IS NOT NULL',
+      orderBy: 'kept_at DESC',
+    );
+    final result = <ReminderCard>[];
+    for (final row in rows) {
+      final kind = row['kind'] == 'invocation'
+          ? ReminderKind.invocation
+          : ReminderKind.reminder;
+      final packId = kind == ReminderKind.invocation
+          ? 'invocations'
+          : 'rappels';
+      final pack = await contentStore.readPack(version, packId);
+      final values = (pack[packId] as List? ?? const []).whereType<Map>();
+      for (final value in values) {
+        if ('${value['id']}' == row['id']) {
+          result.add(_parse(value, locale, kind));
+        }
+      }
+    }
+    return result;
+  }
+
   ReminderCard _parse(
     Map row,
     String locale, [

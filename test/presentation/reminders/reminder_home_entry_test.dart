@@ -31,6 +31,9 @@ class _Reminders implements ReminderRepository {
     required ReminderKind kind,
   }) async => value == null ? const [] : [value!];
   @override
+  Future<List<ReminderCard>> favorites({required String locale}) async =>
+      value == null ? const [] : [value!];
+  @override
   Future<void> markViewed(String id, DateTime at) async {}
   @override
   Future<void> setKept(String id, DateTime? at) async {}
