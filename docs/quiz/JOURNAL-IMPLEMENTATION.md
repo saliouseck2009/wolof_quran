@@ -208,7 +208,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
-| R1 | Entrée du rappel du jour | En cours | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 27fd49c | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, et route minimale `/reminder-feed`. Tests ciblés de capacités/retraits verts ; tests d'accueil et recette français/anglais/Ramadan restent à faire avant le point A. |
+| R1 | Entrée du rappel du jour | Fait (18/12), point A recetté par tests | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 9f58bcb | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, Ramadan avec deux cartes et route minimale `/reminder-feed`. Tests dépôt/cubit/widget, petit écran et ouverture verts ; analyse verte ; suite complète avec seul échec connu `AyahPlayButton`. Interface du simulateur inaccessible, recette remplacée par tests widget comme prévu. |
 | R3 | Fil plein écran | À faire | | |
 | R4 | Écouter et tafsir | À faire | | |
 | R6 | Invocations | À faire | | |
@@ -216,6 +216,12 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | R7 | Image de partage | À faire | | |
 | R9 | Contenu en anglais et en arabe | À faire | | Ajoutée le 18/12 (Q3) |
 | R8 | Recette | À faire | | |
+
+### Point d'arrêt A · phase 4 (18/12/2026)
+
+- R1 est terminé et la proposition validée est implémentée. La recette interactive sur simulateur n'a pas pu être menée : l'interface du simulateur reste inaccessible dans cette session. Elle est remplacée par les tests widget français, règle coupée, langue non activée, contenu absent, Ramadan à deux cartes, ouverture du fil, largeur 320 et police ×2.
+- `fvm flutter analyze` est vert. `fvm flutter test` est vert à l'exception du test connu `AyahPlayButton opens modal and downloads surah when confirmed`, présent avant R1.
+- Suite : attendre la demande de Saliou avant R3, conformément au point d'arrêt A.
 
 ## Décisions à valider
 
