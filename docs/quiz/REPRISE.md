@@ -62,7 +62,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 18/12/2026 · Codex (GPT-5.6) · validation R1 reçue
 
-- Dernier commit de travail : `873aacf` (`Refine daily reminder selection`).
+- Dernier commit de travail : `27fd49c` (`Update reminder pack expectations`).
 - Fait : validation de Saliou reçue ; migration additive v8, dépôt de pack et sélection Q5 (variation des thèmes récents, jamais vues puis plus anciennes), capacités `reminders` / `invocations`, cubit, entrée conditionnelle `HomePage` et route minimale `/reminder-feed`. Analyse Flutter complète verte ; tests de la carte actuelle et du thème Ramadan verts. Aucun fichier hors quiz touché.
 - En cours : la recette visuelle française/anglaise/Ramadan n'est pas encore faite ; le point d'arrêt A n'est pas déclaré atteint. Le fil complet, les onglets, Q6 et les favoris restent R3/R5.
 - Prochaine étape : recette sur copie temporaire avec règles et contenu installés, compléter les tests d'accueil, puis arrêter au point A ou corriger les écarts.

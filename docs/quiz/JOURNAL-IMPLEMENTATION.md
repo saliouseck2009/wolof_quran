@@ -208,7 +208,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
-| R1 | Entrée du rappel du jour | En cours | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, à compléter | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, et route minimale `/reminder-feed`. Tests ciblés de capacités/retraits verts ; tests d'accueil et recette français/anglais/Ramadan restent à faire avant le point A. |
+| R1 | Entrée du rappel du jour | En cours | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 27fd49c | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, et route minimale `/reminder-feed`. Tests ciblés de capacités/retraits verts ; tests d'accueil et recette français/anglais/Ramadan restent à faire avant le point A. |
 | R3 | Fil plein écran | À faire | | |
 | R4 | Écouter et tafsir | À faire | | |
 | R6 | Invocations | À faire | | |
