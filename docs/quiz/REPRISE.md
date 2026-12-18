@@ -62,10 +62,10 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 18/12/2026 · Codex (GPT-5.6) · validation R1 reçue
 
-- Dernier commit de travail : `41811f6` (`Record reminder schema implementation progress`).
-- Fait : validation de Saliou reçue ; migration additive v8 avec `reminder_cards`, capacités `reminders` et `invocations`, chargement des packs déclaré ; test ciblé du schéma vert. Aucun fichier hors quiz touché.
-- En cours : dépôt des packs, algorithme du rappel du jour et entrée `HomePage` ; le point d'arrêt A n'est pas atteint.
-- Prochaine étape : implémenter et tester le dépôt, Q5, les conditions de langue/règle/contenu et le cas Ramadan, puis recette de l'accueil.
+- Dernier commit de travail : `ef47a79` (`Show reminder entry on the home page`).
+- Fait : validation de Saliou reçue ; migration additive v8, dépôt de pack et sélection Q5, capacités `reminders` / `invocations`, cubit et entrée conditionnelle `HomePage`. Analyse Flutter complète verte ; tests de la carte actuelle et du thème Ramadan verts. Aucun fichier hors quiz touché.
+- En cours : la route `/reminder-feed` sera fournie par R3 ; la recette visuelle française/anglaise/Ramadan n'est donc pas encore possible. Le point d'arrêt A n'est pas déclaré atteint.
+- Prochaine étape : ajouter la route minimale du fil avec R3, compléter les tests d'accueil et faire la recette sur copie temporaire avant le point A.
 - En attente : aucune validation supplémentaire pour R1 ; la relecture des rappels reste requise avant publication.
 
 ### 18/12/2026 (nuit) · Claude Code (Opus 5.5)
