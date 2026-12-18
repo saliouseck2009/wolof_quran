@@ -77,3 +77,23 @@ Commits relus : `ec5973b` et `fb705bc`. **Toujours pas validé.** L'agent s'est 
 - **Schéma** : `reminder_daily` a été ajoutée à `createVersion8` sans changer de version. Une base déjà passée en v8 (simulateur, téléphone de test) n'aura jamais cette table, et le rappel du jour plantera. Rien n'est sorti, donc la solution simple est de créer la table au démarrage (`CREATE TABLE IF NOT EXISTS` dans `onOpen`, ou une v9). À noter dans « Décisions à valider ».
 - **Point 3** : toujours rouge, d'après l'agent lui-même.
 - **Points 4 à 14** : rien de fait.
+
+## Troisième passage (18/12/2026, Claude Code)
+
+Commits relus : `8b0fab7` à `ef40924`. Suite complète : seul l'échec connu `AyahPlayButton` reste (point 3 corrigé), `analyze` propre.
+
+- Corrigés et vérifiés :
+  - point 1 : `kind` passé depuis le fil et Mes rappels ;
+  - schéma : `reminder_daily` recréée à l'ouverture ;
+  - point 3 ;
+  - point 4 : mises en garde gardées dans le fil ;
+  - `qui` des invocations ;
+  - retrait depuis Mes rappels ;
+  - carte défilable.
+- **Point 2 toujours pas corrigé**, alors que la passation dit « points 1 à 4 faits » : `recentThemes` prend encore les thèmes de tous les jours passés (`reminder_repository_impl.dart`, ligne 64).
+- Points 5 à 14 : à faire, d'après la passation de l'agent.
+- **Tests d'acceptation du relecteur** : `test/data/repositories/reminder_acceptance_test.dart` (9 tests, écrits par Claude Code). 7 passent ; 2 échouent sur les règles encore fausses :
+  - Q5 : un thème revient dans les 3 jours ;
+  - Q6 : le fil n'alterne pas les thèmes.
+
+  On fait passer ces tests en corrigeant le code, **jamais en modifiant le test**. Un désaccord sur un test va dans « Décisions à valider », sans toucher au fichier.

@@ -16,7 +16,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
-- **Prochaine étape** : finir les corrections de `docs/quiz/REVUE-PHASE-4-R1-R6.md`, en commençant par la section « Deuxième passage » (points 1 et 2 encore incomplets, schéma), puis les points 3 à 14. R7, R9 et R8 attendent.
+- **Prochaine étape** : finir la phase 4 jusqu'au point d'arrêt C : point 2 et points 5 à 14 de `docs/quiz/REVUE-PHASE-4-R1-R6.md` (tests d'acceptation `test/data/repositories/reminder_acceptance_test.dart` à faire passer sans les modifier), puis R7, R9 et R8.
 - Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
