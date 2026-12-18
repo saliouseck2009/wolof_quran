@@ -210,12 +210,18 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
 | R1 | Entrée du rappel du jour | Fait (18/12), point A recetté par tests | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 9f58bcb | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, Ramadan avec deux cartes et route minimale `/reminder-feed`. Tests dépôt/cubit/widget, petit écran et ouverture verts ; analyse verte ; suite complète avec seul échec connu `AyahPlayButton`. Interface du simulateur inaccessible, recette remplacée par tests widget comme prévu. |
 | R3 | Fil plein écran | Fait | db38923, e302668, d7d12cb | `ReminderFeedPage` avec PageView vertical, ordre Q6 (daily, jamais vues, anciennes), onglets Invocations selon la règle distante, exclusion des mises en garde, marquage vue après 2 s et actions Garder/Partager/Coran. Tests du dépôt, du filtre et de l'entrée verts ; recette du point B reste à faire après R4, R6 et R5. |
-| R4 | Écouter et tafsir | En cours | 9dd89b6 | Récitation des versets via `QuizAudioVerseSource` et `QuizRecitationPlayer`, sans basmala ajoutée ; le panneau tafsir verset par verset et le repli de téléchargement restent à faire. |
+| R4 | Écouter et tafsir | Fait | 9dd89b6, e7ff292 | Récitation via `QuizAudioVerseSource` et `QuizRecitationPlayer`, panneau tafsir verset par verset routé vers `TafsirVersePlayer`, avec repli indisponible localisé. |
 | R6 | Invocations | Fait | 5645ea9 | Onglet conditionnel, chargement des 71 invocations, filtres par thème et affichage de la carte avec texte d'invocation. Tests ciblés verts. |
 | R5 | Favoris et Mes rappels | Fait | 9dd89b6 | Garder/ne plus garder, lecture persistante de `reminder_cards` et route `/reminder-favorites`. Tests de persistance du favori verts. |
 | R7 | Image de partage | À faire | | |
 | R9 | Contenu en anglais et en arabe | À faire | | Ajoutée le 18/12 (Q3) |
 | R8 | Recette | À faire | | |
+
+### Point d'arrêt B · phase 4 (18/12/2026)
+
+- R3, R4, R5 et R6 sont faits. Le fil, l'écoute récitation, le tafsir verset par verset, les invocations filtrées et les favoris persistants sont couverts par les tests ciblés.
+- `fvm flutter analyze` est vert. Les tests dépôt/accueil sont verts ; la recette interactive et les captures ne sont pas disponibles dans cette session.
+- Suite complète à lancer à la prochaine reprise ; l'échec connu `AyahPlayButton opens modal…` reste accepté.
 
 ### Point d'arrêt A · phase 4 (18/12/2026)
 
