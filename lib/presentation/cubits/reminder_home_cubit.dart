@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/reading/local_date.dart';
 import '../../domain/entities/reminders/reminder_card.dart';
 import '../../domain/repositories/reminder_repository.dart';
+import '../../domain/repositories/quiz/quiz_rules_repository.dart';
 
 sealed class ReminderHomeState {}
 
@@ -16,8 +17,14 @@ class ReminderHomeLoaded extends ReminderHomeState {
 
 class ReminderHomeCubit extends Cubit<ReminderHomeState> {
   final ReminderRepository repository;
-  ReminderHomeCubit(this.repository) : super(ReminderHomeLoading());
+  final QuizRulesRepository rulesRepository;
+  ReminderHomeCubit(this.repository, this.rulesRepository)
+    : super(ReminderHomeLoading());
   Future<void> load(String locale) async {
+    if (!(await rulesRepository.rules()).isGameEnabled('rappels')) {
+      emit(ReminderHomeUnavailable());
+      return;
+    }
     final card = await repository.dailyReminder(
       localDate: LocalDate.today().toIso(),
       locale: locale,
