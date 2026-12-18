@@ -60,3 +60,20 @@ Vérifications faites :
 ## Pour la suite
 
 Le dessin du fil reste loin de FunRappelFeed : actions latérales, gros boutons Écouter et Tafsir wolof, aperçu de la carte suivante. Ce n'est pas bloquant pour la logique ; à reprendre après les corrections, avant la recette R8. La recette visuelle sur simulateur reste à faire. Si l'agent ne peut pas lancer de simulateur, Claude Code la fera après les corrections.
+
+## Deuxième passage (18/12/2026, Claude Code)
+
+Commits relus : `ec5973b` et `fb705bc`. **Toujours pas validé.** L'agent s'est arrêté après les points 1 et 2 ; les points 3 à 14 ne sont pas commencés, et sa passation dit « corrections en cours ».
+
+- **Point 1, à moitié corrigé.** Les upserts marchent dans le dépôt. Mais `reminder_feed_page.dart` appelle `setKept` et `markViewed` sans `kind` : une invocation gardée depuis l'écran est enregistrée comme `rappel`. `favorites()` la cherche alors dans le pack `rappels` et ne la trouve pas. Il faut passer `card.kind` partout, avec un test de widget : garder une invocation, ouvrir Mes rappels, la voir.
+- **Point 2, encore faux.** `recentThemes` prend les thèmes de **tous** les jours passés, pas des 3 précédents. Une fois chaque thème sorti une fois, la liste des jamais vues est vide et on tombe dans le repli. Le repli prend une seule carte, dans l'ordre alphabétique des id, sans tirage. Mesuré avec 40 cartes et 4 thèmes sur 12 jours : `k13/t1, k14/t2, k20/t0, k31/t3, k0/t0, k1/t1, k10/t2, k11/t3, k12/t0…`. Au jour 5, le thème `t0` revient deux jours après le jour 3, et l'ordre devient alphabétique. Attendu :
+  - thèmes des 3 dernières dates de `reminder_daily` seulement (`orderBy local_date DESC, limit 3`) ;
+  - jamais vues et jamais tirées, hors de ces thèmes ;
+  - sinon jamais vues de tout thème ;
+  - sinon les plus anciennes, en évitant les 3 thèmes récents quand c'est possible ;
+  - tirage au hasard à chaque étape.
+
+  Le test des 30 jours demandé n'existe pas : il doit vérifier qu'aucun thème ne revient dans les 3 jours suivants tant qu'il reste des cartes d'autres thèmes.
+- **Schéma** : `reminder_daily` a été ajoutée à `createVersion8` sans changer de version. Une base déjà passée en v8 (simulateur, téléphone de test) n'aura jamais cette table, et le rappel du jour plantera. Rien n'est sorti, donc la solution simple est de créer la table au démarrage (`CREATE TABLE IF NOT EXISTS` dans `onOpen`, ou une v9). À noter dans « Décisions à valider ».
+- **Point 3** : toujours rouge, d'après l'agent lui-même.
+- **Points 4 à 14** : rien de fait.
