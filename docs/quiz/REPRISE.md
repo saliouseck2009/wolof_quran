@@ -16,7 +16,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
-- **Prochaine étape** : rédiger `docs/quiz/PROPOSITION-BLOC-R.md` (section 7 du brief, bloc R1), sur le modèle de `PROPOSITION-BLOC-A-PHASE-3.md`, avec une capture de la carte actuelle de l'accueil prise sur simulateur. **Aucun code avant la validation de Saliou** (base v8, accueil hors quiz). Puis s'arrêter et lui demander de valider.
+- **Prochaine étape** : attendre la validation de Saliou sur `docs/quiz/PROPOSITION-BLOC-R.md` (base v8, rappels/invocations, algorithme Q5/Q6, accueil, Ramadan, dessin et multilingue), puis seulement implémenter R1. Aucun code avant cette validation.
 - Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -51,6 +51,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 18/12/2026 · Codex (GPT-5.6)
+
+- Dernier commit de travail : `1f9c82a` (`Propose phase 4 reminder storage and home entry`) ; la présente passation est commitée juste après.
+- Fait : lecture des cinq sources demandées ; `PROPOSITION-BLOC-R.md` rédigée et commitée ; décisions Q3 bis, Q6, Q7, Q8 et Q10 ajoutées dans le journal. La carte actuelle est référencée par la capture existante `store_screenshots/app-store-iphone-6.9/iPhone-01-Accueil.png` ; aucun build lancé depuis le dépôt.
+- En cours : rien dans le code ; les fichiers hors quiz de la section 3 restent intacts.
+- Prochaine étape : attendre la validation ou les corrections de Saliou sur la proposition R, puis coder R1 et s'arrêter au point d'arrêt A.
+- En attente de Saliou : validation de la table v8 et de la remise à zéro, des capacités et packs, de Q5/Q6, de HomePage/Ramadan, du dessin et du multilingue. La relecture des rappels reste également à faire avant publication.
 
 ### 18/12/2026 (nuit) · Claude Code (Opus 5.5)
 
