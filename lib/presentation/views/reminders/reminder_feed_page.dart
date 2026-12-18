@@ -87,7 +87,7 @@ class _ReminderFeedPageState extends State<ReminderFeedPage>
                   controller: _tabs,
                   children: [
                     _Feed(future: _reminders),
-                    _Feed(future: _invocations),
+                    _InvocationFeed(future: _invocations),
                   ],
                 )
               : _Feed(future: _reminders),
@@ -114,6 +114,59 @@ class _Feed extends StatelessWidget {
         scrollDirection: Axis.vertical,
         itemCount: snapshot.data!.length,
         itemBuilder: (context, index) => _Card(card: snapshot.data![index]),
+      );
+    },
+  );
+}
+
+class _InvocationFeed extends StatefulWidget {
+  final Future<List<ReminderCard>> future;
+  const _InvocationFeed({required this.future});
+  @override
+  State<_InvocationFeed> createState() => _InvocationFeedState();
+}
+
+class _InvocationFeedState extends State<_InvocationFeed> {
+  String? _theme;
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<ReminderCard>>(
+    future: widget.future,
+    builder: (context, snapshot) {
+      if (!snapshot.hasData) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      final cards = snapshot.data!;
+      final themes = cards.map((card) => card.theme).toSet().toList()..sort();
+      final visible = _theme == null
+          ? cards
+          : cards.where((card) => card.theme == _theme).toList();
+      return Column(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                ChoiceChip(
+                  label: const Text('Toutes'),
+                  selected: _theme == null,
+                  onSelected: (_) => setState(() => _theme = null),
+                ),
+                ...themes.map(
+                  (theme) => Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: ChoiceChip(
+                      label: Text(theme),
+                      selected: _theme == theme,
+                      onSelected: (_) => setState(() => _theme = theme),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: _Feed(future: Future.value(visible))),
+        ],
       );
     },
   );
