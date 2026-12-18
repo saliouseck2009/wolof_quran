@@ -18,10 +18,16 @@ class ReminderHomeLoaded extends ReminderHomeState {
 class ReminderHomeCubit extends Cubit<ReminderHomeState> {
   final ReminderRepository repository;
   final QuizRulesRepository rulesRepository;
-  ReminderHomeCubit(this.repository, this.rulesRepository)
-    : super(ReminderHomeLoading());
+  final bool Function(String locale) localeEnabled;
+  ReminderHomeCubit(
+    this.repository,
+    this.rulesRepository, {
+    this.localeEnabled = _allLocales,
+  }) : super(ReminderHomeLoading());
+  static bool _allLocales(String locale) => true;
   Future<void> load(String locale) async {
-    if (!(await rulesRepository.rules()).isGameEnabled('rappels')) {
+    if (!localeEnabled(locale) ||
+        !(await rulesRepository.rules()).isGameEnabled('rappels')) {
       emit(ReminderHomeUnavailable());
       return;
     }

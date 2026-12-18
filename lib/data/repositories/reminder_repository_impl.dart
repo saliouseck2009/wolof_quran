@@ -10,13 +10,16 @@ class ReminderRepositoryImpl implements ReminderRepository {
   final QuizContentStore contentStore;
   final Random random;
   final Future<String?> Function() installedVersion;
+  final Future<Database> Function() databaseProvider;
 
   ReminderRepositoryImpl({
     required this.databaseHelper,
     required this.contentStore,
     required this.installedVersion,
+    Future<Database> Function()? databaseProvider,
     Random? random,
-  }) : random = random ?? Random();
+  }) : databaseProvider = databaseProvider ?? (() => databaseHelper.database),
+       random = random ?? Random();
 
   @override
   Future<ReminderCard?> dailyReminder({
@@ -30,7 +33,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
         .whereType<Map>()
         .toList();
     if (rows.isEmpty) return null;
-    final db = await databaseHelper.database;
+    final db = await databaseProvider();
     final existing = await db.query(
       'reminder_cards',
       where: 'daily_date = ?',
@@ -59,8 +62,8 @@ class ReminderRepositoryImpl implements ReminderRepository {
     final recentIds = viewedAt.keys.take(3).toSet();
     final recentThemes = rows
         .where((r) => recentIds.contains('${r['id']}'))
-        .map((r) => '${r['theme'] ?? ''}')
-        .where((theme) => theme.isNotEmpty)
+        .map<String>((r) => '${r['theme'] ?? ''}')
+        .where((String theme) => theme.isNotEmpty)
         .toSet();
     final eligible = rows.where((r) => r['type'] != 'mise_en_garde').toList();
     final unseen = eligible
@@ -105,7 +108,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
 
   @override
   Future<void> markViewed(String id, DateTime at) async =>
-      (await databaseHelper.database).update(
+      (await databaseProvider()).update(
         'reminder_cards',
         {
           'viewed_at': at.toUtc().millisecondsSinceEpoch,
@@ -117,7 +120,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
 
   @override
   Future<void> setKept(String id, DateTime? at) async =>
-      (await databaseHelper.database).update(
+      (await databaseProvider()).update(
         'reminder_cards',
         {
           'kept_at': at?.toUtc().millisecondsSinceEpoch,

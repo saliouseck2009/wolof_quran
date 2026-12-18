@@ -95,6 +95,8 @@ void main() {
       'epreuve',
       'devine',
       'audio',
+      'rappels',
+      'invocations',
     ]);
     expect(content.withdrawals, contains('musa-MS13-v2'));
     expect(content.withdrawals, hasLength(5));
@@ -295,6 +297,8 @@ void main() {
           'epreuve',
           'devine',
           'audio',
+          'rappels',
+          'invocations',
         ]);
         for (final id in content.packIds) {
           expect(

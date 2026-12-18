@@ -169,9 +169,20 @@ class _ReminderOrDailyCard extends StatelessWidget {
     return BlocBuilder<ReminderHomeCubit, ReminderHomeState>(
       builder: (context, state) {
         if (state is ReminderHomeLoaded) {
-          return ReminderHomeEntry(
+          final entry = ReminderHomeEntry(
             onOpen: () => Navigator.of(context).pushNamed('/reminder-feed'),
           );
+          if (SeasonalTheme.of(context) == SeasonalTheme.ramadan) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const DailyInspirationCard(),
+                const SizedBox(height: 16),
+                entry,
+              ],
+            );
+          }
+          return entry;
         }
         return const DailyInspirationCard();
       },
