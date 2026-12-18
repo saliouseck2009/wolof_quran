@@ -208,7 +208,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
-| R1 | Entrée du rappel du jour | À faire | | Proposition `PROPOSITION-BLOC-R.md` d'abord |
+| R1 | Entrée du rappel du jour | Proposition écrite (18/12), validation bloquante avant code | | PROPOSITION-BLOC-R.md couvre la base v8, les packs et capacités, Q5, Q6, HomePage, Ramadan, dessin et multilingue. Aucun code R1. |
 | R3 | Fil plein écran | À faire | | |
 | R4 | Écouter et tafsir | À faire | | |
 | R6 | Invocations | À faire | | |
@@ -242,6 +242,11 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (18/12, D3) Défauts trouvés par le test à 320 de large et police ×2, corrigés : le choix du mode de Devine (Écouter / Lire en silence) débordait de 267 px (il défile maintenant) ; le nom arabe des réponses de Devine débordait à droite (il passe à la ligne) ; la taille d'un lot (« 3,7 / 9,2 Mo ») débordait dans FunAudioStockage (l'action est limitée à 40 % de la ligne).
 - (18/12, D3) FunAudioPrep affiche maintenant les Mo comme FunAudioStockage (« 0,8 / 0,8 Mo », décimaux avec virgule).
 - (18/12, D3) Écoute de contrôle faite par mesure, pas à l'oreille : tailles et durées identiques entre EveryAyah et Islamic Network sur 8 versets, détection des silences. L'absence de basmala avant 2:1 et l'enchaînement sans blanc entre deux versets d'un extrait restent à écouter (A-FAIRE).
+- (18/12, R1, Q3 bis sans réponse) Appliquer la recommandation du brief : chaque langue est activée séparément par jeux.rappels.langues après relecture ; une langue non relue peut être activée à distance plus tard, sans nouvelle version. À valider avant R1.
+- (18/12, R1, Q6 sans réponse) Appliquer la recommandation : le fil commence par le rappel du jour, puis les cartes jamais vues en variant les thèmes, puis les plus anciennes ; une carte devient vue après deux secondes d'affichage continu. À valider avant R1.
+- (18/12, R1, Q7 sans réponse) Appliquer la recommandation : table additive reminder_cards en version 8 avec identifiant, type, vue, favori et date du rappel du jour ; la remise à zéro du quiz ne touche pas cette table. À valider avant R1.
+- (18/12, R1, Q8 sans réponse) Appliquer la recommandation : Écouter réutilise le service audio du quiz et le cache ; Tafsir utilise la fenêtre de téléchargement habituelle si la sourate manque. À valider avant R4.
+- (18/12, R1, Q10 sans réponse) Appliquer la recommandation : ajouter QuizFeature.reminders et QuizFeature.invocations, charger les packs selon les capacités compilées, puis laisser les règles distantes décider de l'affichage. À valider avant R1.
 - (17/12, A2) Hors `quiz/` : `lib/data/datasources/database_helper.dart` (version 7). Le schéma se trouve dans `lib/data/datasources/quiz/quiz_schema.dart`. Le cache vérifie à chaque lecture la présence, la taille et l'en-tête du fichier ; pour une source de secours, la taille stockée est celle déclarée par son serveur, pas celle d'EveryAyah.
 - (17/12, A4) Hors `quiz/` : `lib/service_locator.dart` initialise la file au démarrage si le pack `audio` est installé. Sans ce pack (état actuel de l'app 1.5.0), il n'y a ni file active ni téléchargement. D2 appellera aussi l'initialisation après installation du pack audio.
 - (17/12, D1) La source de vérité du niveau courant est la ligne `quiz_devine_stats` du mode avec `updated_at` le plus récent ; les meilleurs scores des autres niveaux restent conservés. Le tirage compte comme « nouveau » un extrait jamais répondu dans ce mode. Les mauvaises réponses candidates partagent le juz du premier verset ou ont une longueur à ± un tiers (au moins 5 versets), puis le tirage complète avec les autres sourates. Devine n'utilise pas de coup de pouce en D1 (`QuizGameParams.devine`) ; à relire si la maquette D2 en exige un. Les records sont enregistrés par D2 à la fin de la série, en même temps que l'affichage du bilan.
