@@ -2043,4 +2043,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareVideoCreate => 'Créer la vidéo';
+
+  @override
+  String get dailyReminderTitle => 'Ton rappel du jour';
+
+  @override
+  String get dailyReminderOpen => 'Ouvrir';
 }

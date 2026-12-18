@@ -98,6 +98,8 @@ import 'domain/repositories/quiz/quiz_progress_repository.dart';
 import 'domain/repositories/quiz/quiz_rules_repository.dart';
 import 'domain/repositories/quiz/quiz_settings_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
+import 'domain/repositories/reminder_repository.dart';
+import 'data/repositories/reminder_repository_impl.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/repositories/quiz/devine_repository.dart';
 import 'domain/repositories/quiz/quiz_audio_storage_repository.dart';
@@ -282,6 +284,14 @@ void _registerQuiz(SharedPreferences prefs) {
       ),
       store: locator<QuizContentStore>(),
       today: locator<QuizClock>().today,
+    ),
+  );
+  locator.registerLazySingleton<ReminderRepository>(
+    () => ReminderRepositoryImpl(
+      databaseHelper: locator<DatabaseHelper>(),
+      contentStore: locator<QuizContentStore>(),
+      installedVersion: () async =>
+          (await locator<QuizContentRepository>().installed())?.contentVersion,
     ),
   );
   locator.registerLazySingleton<QuizRulesRepository>(

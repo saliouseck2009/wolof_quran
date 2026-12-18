@@ -2204,5 +2204,7 @@
   "shareVideoNeedsAudio": "The video needs the recitation of this surah, which is not downloaded yet. Download it now to create the video.",
   "@shareVideoNeedsAudio": {"description": "Download prompt shown when sharing a verse video without the surah audio on the device"},
   "shareVideoCreate": "Create the video",
-  "@shareVideoCreate": {"description": "Button once the surah audio is downloaded: goes on to build the verse video"}
+  "@shareVideoCreate": {"description": "Button once the surah audio is downloaded: goes on to build the verse video"},
+  "dailyReminderTitle": "Your daily reminder",
+  "dailyReminderOpen": "Open"
 }

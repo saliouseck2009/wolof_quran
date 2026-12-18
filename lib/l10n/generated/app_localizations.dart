@@ -3381,6 +3381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create the video'**
   String get shareVideoCreate;
+
+  /// No description provided for @dailyReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily reminder'**
+  String get dailyReminderTitle;
+
+  /// No description provided for @dailyReminderOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get dailyReminderOpen;
 }
 
 class _AppLocalizationsDelegate

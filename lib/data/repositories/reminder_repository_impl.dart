@@ -1,0 +1,114 @@
+import 'dart:math';
+import 'package:sqflite/sqflite.dart';
+import '../../domain/entities/reminders/reminder_card.dart';
+import '../../domain/repositories/reminder_repository.dart';
+import '../datasources/database_helper.dart';
+import '../datasources/quiz/quiz_content_store.dart';
+
+class ReminderRepositoryImpl implements ReminderRepository {
+  final DatabaseHelper databaseHelper;
+  final QuizContentStore contentStore;
+  final Random random;
+  final Future<String?> Function() installedVersion;
+
+  ReminderRepositoryImpl({
+    required this.databaseHelper,
+    required this.contentStore,
+    required this.installedVersion,
+    Random? random,
+  }) : random = random ?? Random();
+
+  @override
+  Future<ReminderCard?> dailyReminder({
+    required String localDate,
+    required String locale,
+  }) async {
+    final version = await installedVersion();
+    if (version == null) return null;
+    final pack = await contentStore.readPack(version, 'rappels');
+    final rows = (pack['cards'] ?? pack['rappels'] ?? const <dynamic>[])
+        .whereType<Map>()
+        .toList();
+    if (rows.isEmpty) return null;
+    final db = await databaseHelper.database;
+    final existing = await db.query(
+      'reminder_cards',
+      where: 'daily_date = ?',
+      whereArgs: [localDate],
+      limit: 1,
+    );
+    if (existing.isNotEmpty) {
+      final id = existing.first['id'] as String;
+      final row = rows.firstWhere(
+        (r) => '${r['id']}' == id,
+        orElse: () => <String, dynamic>{},
+      );
+      return row.isEmpty ? null : _parse(row, locale);
+    }
+    final recent = await db.query(
+      'reminder_cards',
+      columns: ['id'],
+      where: 'viewed_at IS NOT NULL',
+      orderBy: 'viewed_at DESC',
+      limit: 3,
+    );
+    final excluded = recent.map((r) => r['id']).whereType<String>().toSet();
+    final candidates = rows
+        .where(
+          (r) =>
+              r['type'] != 'mise_en_garde' && !excluded.contains('${r['id']}'),
+        )
+        .toList();
+    final selected = (candidates.isEmpty ? rows : candidates)..shuffle(random);
+    if (selected.isEmpty) return null;
+    final card = _parse(selected.first, locale);
+    await db.insert('reminder_cards', {
+      'id': card.id,
+      'kind': 'rappel',
+      'daily_date': localDate,
+      'updated_at': DateTime.now().toUtc().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
+    return card;
+  }
+
+  ReminderCard _parse(Map row, String locale) {
+    String text(String key, String fallback) =>
+        '${row[key] ?? row['${key}_$locale'] ?? row['${key}_fr'] ?? fallback}';
+    return ReminderCard(
+      id: '${row['id']}',
+      kind: ReminderKind.reminder,
+      surah: row['sourate'] as int,
+      startAyah: row['verset_debut'] as int,
+      endAyah: (row['verset_fin'] as int?) ?? (row['verset_debut'] as int),
+      theme: text('theme', ''),
+      title: text('titre', ''),
+      arabic: text('ar', ''),
+      translation: locale == 'ar' ? '' : text(locale == 'en' ? 'en' : 'fr', ''),
+      context: row['contexte']?.toString(),
+    );
+  }
+
+  @override
+  Future<void> markViewed(String id, DateTime at) async =>
+      (await databaseHelper.database).update(
+        'reminder_cards',
+        {
+          'viewed_at': at.toUtc().millisecondsSinceEpoch,
+          'updated_at': at.toUtc().millisecondsSinceEpoch,
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+
+  @override
+  Future<void> setKept(String id, DateTime? at) async =>
+      (await databaseHelper.database).update(
+        'reminder_cards',
+        {
+          'kept_at': at?.toUtc().millisecondsSinceEpoch,
+          'updated_at': DateTime.now().toUtc().millisecondsSinceEpoch,
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+}

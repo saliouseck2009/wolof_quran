@@ -2047,4 +2047,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareVideoCreate => 'إنشاء الفيديو';
+
+  @override
+  String get dailyReminderTitle => 'تذكيرك اليومي';
+
+  @override
+  String get dailyReminderOpen => 'فتح';
 }
