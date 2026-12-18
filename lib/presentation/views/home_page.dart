@@ -12,6 +12,10 @@ import '../cubits/bookmark_cubit.dart';
 import '../cubits/reading_goals_cubit.dart';
 import '../../domain/repositories/bookmark_repository.dart';
 import '../../service_locator.dart';
+import '../../domain/repositories/reminder_repository.dart';
+import '../../domain/repositories/quiz/quiz_rules_repository.dart';
+import '../cubits/reminder_home_cubit.dart';
+import '../widgets/reminder_home_entry.dart';
 import '../widgets/home_header.dart';
 import '../widgets/daily_inspiration_card.dart';
 import '../widgets/home_actions_grid.dart';
@@ -36,6 +40,12 @@ class HomePage extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               BookmarkCubit(locator<BookmarkRepository>())..loadBookmarks(),
+        ),
+        BlocProvider(
+          create: (context) => ReminderHomeCubit(
+            locator<ReminderRepository>(),
+            locator<QuizRulesRepository>(),
+          )..load(Localizations.localeOf(context).languageCode),
         ),
         BlocProvider(
           create: (context) => DailyInspirationCubit(
@@ -119,7 +129,7 @@ class _HomeBody extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      DailyInspirationCard(),
+                      _ReminderOrDailyCard(),
                       SizedBox(height: 16),
                       HomeReadingCard(),
                     ],
@@ -131,7 +141,7 @@ class _HomeBody extends StatelessWidget {
             ),
           )
         else ...[
-          _section(top: 24, child: const DailyInspirationCard()),
+          _section(top: 24, child: const _ReminderOrDailyCard()),
           _section(top: 16, child: const HomeReadingCard()),
           _section(top: 24, child: menu),
         ],
@@ -147,6 +157,24 @@ class _HomeBody extends StatelessWidget {
         padding: EdgeInsets.only(top: top),
         sliver: SliverToBoxAdapter(child: child),
       ),
+    );
+  }
+}
+
+class _ReminderOrDailyCard extends StatelessWidget {
+  const _ReminderOrDailyCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ReminderHomeCubit, ReminderHomeState>(
+      builder: (context, state) {
+        if (state is ReminderHomeLoaded) {
+          return ReminderHomeEntry(
+            onOpen: () => Navigator.of(context).pushNamed('/reminder-feed'),
+          );
+        }
+        return const DailyInspirationCard();
+      },
     );
   }
 }
