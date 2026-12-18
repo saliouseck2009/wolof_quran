@@ -110,13 +110,26 @@ class ReminderRepositoryImpl implements ReminderRepository {
     final daily = kind == ReminderKind.reminder
         ? await dailyReminder(localDate: localDate, locale: locale)
         : null;
-    cards.sort(
-      (a, b) => a.id == daily?.id
-          ? -1
-          : b.id == daily?.id
-          ? 1
-          : a.id.compareTo(b.id),
+    final db = await databaseProvider();
+    final history = await db.query(
+      'reminder_cards',
+      columns: ['id', 'viewed_at'],
     );
+    final viewedAt = <String, int>{
+      for (final row in history)
+        if (row['id'] is String && row['viewed_at'] is int)
+          row['id'] as String: row['viewed_at'] as int,
+    };
+    cards.sort((a, b) {
+      if (a.id == daily?.id) return -1;
+      if (b.id == daily?.id) return 1;
+      final aViewed = viewedAt[a.id];
+      final bViewed = viewedAt[b.id];
+      if (aViewed == null && bViewed != null) return -1;
+      if (aViewed != null && bViewed == null) return 1;
+      if (aViewed != null && bViewed != null) return aViewed.compareTo(bViewed);
+      return a.theme.compareTo(b.theme);
+    });
     return cards;
   }
 

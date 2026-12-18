@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../domain/repositories/reminder_repository.dart';
+import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../service_locator.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
@@ -19,6 +20,7 @@ class _ReminderFeedPageState extends State<ReminderFeedPage>
   late final TabController _tabs = TabController(length: 2, vsync: this);
   late final Future<List<ReminderCard>> _reminders;
   late final Future<List<ReminderCard>> _invocations;
+  late final Future<bool> _invocationsEnabled;
   bool _loaded = false;
 
   @override
@@ -27,6 +29,9 @@ class _ReminderFeedPageState extends State<ReminderFeedPage>
     if (_loaded) return;
     _loaded = true;
     final repository = locator<ReminderRepository>();
+    _invocationsEnabled = locator<QuizRulesRepository>().rules().then(
+      (rules) => rules.isGameEnabled('invocations'),
+    );
     final date = DateTime.now().toIso8601String().substring(0, 10);
     final locale = Localizations.localeOf(context).languageCode;
     _reminders = repository.feed(
@@ -50,24 +55,34 @@ class _ReminderFeedPageState extends State<ReminderFeedPage>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.dailyReminderTitle),
-        bottom: TabBar(
-          controller: _tabs,
-          tabs: [
-            Tab(text: l.dailyReminderTitle),
-            Tab(text: l.dailyReminderInvocationsTab),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabs,
-        children: [
-          _Feed(future: _reminders),
-          _Feed(future: _invocations),
-        ],
-      ),
+    return FutureBuilder<bool>(
+      future: _invocationsEnabled,
+      builder: (context, snapshot) {
+        final enabled = snapshot.data ?? false;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(l.dailyReminderTitle),
+            bottom: enabled
+                ? TabBar(
+                    controller: _tabs,
+                    tabs: [
+                      Tab(text: l.dailyReminderTitle),
+                      Tab(text: l.dailyReminderInvocationsTab),
+                    ],
+                  )
+                : null,
+          ),
+          body: enabled
+              ? TabBarView(
+                  controller: _tabs,
+                  children: [
+                    _Feed(future: _reminders),
+                    _Feed(future: _invocations),
+                  ],
+                )
+              : _Feed(future: _reminders),
+        );
+      },
     );
   }
 }
