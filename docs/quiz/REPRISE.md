@@ -16,7 +16,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
-- **Prochaine étape** : attendre la validation de Saliou sur `docs/quiz/PROPOSITION-BLOC-R.md` (base v8, rappels/invocations, algorithme Q5/Q6, accueil, Ramadan, dessin et multilingue), puis seulement implémenter R1. Aucun code avant cette validation.
+- **Prochaine étape** : poursuivre R1 après validation reçue : dépôt des packs, sélection Q5, entrée conditionnelle de `HomePage`, tests, puis arrêt au point A. La base v8 et les capacités sont déjà committées ; l'entrée d'accueil reste à implémenter.
 - Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -59,6 +59,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - En cours : rien dans le code ; les fichiers hors quiz de la section 3 restent intacts.
 - Prochaine étape : attendre la validation ou les corrections de Saliou sur la proposition R, puis coder R1 et s'arrêter au point d'arrêt A.
 - En attente de Saliou : validation de la table v8 et de la remise à zéro, des capacités et packs, de Q5/Q6, de HomePage/Ramadan, du dessin et du multilingue. La relecture des rappels reste également à faire avant publication.
+
+### 18/12/2026 · Codex (GPT-5.6) · validation R1 reçue
+
+- Dernier commit de travail : `41811f6` (`Record reminder schema implementation progress`).
+- Fait : validation de Saliou reçue ; migration additive v8 avec `reminder_cards`, capacités `reminders` et `invocations`, chargement des packs déclaré ; test ciblé du schéma vert. Aucun fichier hors quiz touché.
+- En cours : dépôt des packs, algorithme du rappel du jour et entrée `HomePage` ; le point d'arrêt A n'est pas atteint.
+- Prochaine étape : implémenter et tester le dépôt, Q5, les conditions de langue/règle/contenu et le cas Ramadan, puis recette de l'accueil.
+- En attente : aucune validation supplémentaire pour R1 ; la relecture des rappels reste requise avant publication.
 
 ### 18/12/2026 (nuit) · Claude Code (Opus 5.5)
 
