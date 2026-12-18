@@ -52,12 +52,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
-### 18/12/2026 · Codex (GPT-5.6) · corrections revue en cours
+### 18/12/2026 · Codex (GPT-5.6) · points 1 à 3 corrigés
 
-- Dernier commit : `ec5973b` (`Fix reminder persistence and daily rotation`).
-- Fait : tests régressifs puis correction des points 1 et 2 ; historique quotidien v8 et upserts rappel/invocation.
-- En cours : point 3 (attentes des packs), puis points 4 à 14.
-- Prochaine étape : corriger `quiz_content_installer_test.dart`, relancer ce test seul puis poursuivre les écarts de la revue.
+- Dernier commit : `8b0fab7` (`Complete reminder persistence migration`).
+- Fait : kind transmis depuis le fil, table `reminder_daily` créée à chaque ouverture y compris sur une v8 existante, attentes des packs corrigées ; analyse et tests ciblés verts.
+- En cours : points 4 à 14 de la revue (fil, textes ARB, invocations, favoris, tafsir et tests manquants).
+- Prochaine étape : corriger le point 4 puis poursuivre dans l'ordre jusqu'au point 14 ; la suite complète doit encore être relancée.
 - En attente : aucune validation intermédiaire ; revue complète après la suite Flutter.
 
 ### 18/12/2026 · Claude Code (Opus 5.5) · revue de R1 et R3 à R6
