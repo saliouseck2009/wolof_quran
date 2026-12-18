@@ -9,7 +9,9 @@ class ReminderFavoritesPage extends StatelessWidget {
   const ReminderFavoritesPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(AppLocalizations.of(context)!.bookmarks)),
+    appBar: AppBar(
+      title: Text(AppLocalizations.of(context)!.dailyReminderTitle),
+    ),
     body: FutureBuilder<List<ReminderCard>>(
       future: locator<ReminderRepository>().favorites(
         locale: Localizations.localeOf(context).languageCode,
@@ -28,6 +30,18 @@ class ReminderFavoritesPage extends StatelessWidget {
                   subtitle: Text(
                     '${card.surah}:${card.startAyah}-${card.endAyah}',
                   ),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    tooltip: AppLocalizations.of(context)!.bookmark,
+                    onPressed: () => locator<ReminderRepository>().setKept(
+                      card.id,
+                      null,
+                      kind: card.kind,
+                    ),
+                  ),
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pushNamed('/reminder-feed', arguments: card),
                 ),
               ),
           ],

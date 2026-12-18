@@ -204,6 +204,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
           ? text('fr_invocation', '')
           : text(locale == 'en' ? 'en' : 'fr', ''),
       context: row['contexte']?.toString(),
+      who: row['qui']?.toString(),
     );
   }
 
