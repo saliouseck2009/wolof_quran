@@ -13,9 +13,9 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 2. Où on en est (18/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
-- Phase 3 (1.6.0) : A0 à A5, D1, D2, R3 et **E1 (Après l'écoute, proposition validée le 18/12)** codés et commités. `fvm flutter analyze` vert ; 982 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-87436cec`, pas encore publié.
-- **Point d'arrêt C recetté sur simulateur le 18/12** (journal) : passage, carte, questions pendant l'écoute, reprise au verset suivant. Deux défauts corrigés au passage (mini-lecteur sur les écrans du quiz, fermeture du quiz par le lecteur plein écran).
-- **Prochaine étape** : A6 (réglages audio et stockage) et D3 (écoute de contrôle, tests réseau, recette), jusqu'au point d'arrêt D.
+- Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
+- Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
+- **Prochaine étape** : attendre Saliou (décisions A6 et D3, puis demande du brief de la phase 4).
 - Phases 4 à 6 : pas encore de brief. Quand la phase 3 est finie (point d'arrêt D), rédige `BRIEF-PHASE-4.md` sur le même modèle que `BRIEF-PHASE-3.md` à partir de `plan/plan-implementation.md` et `plan/dossier-implementation-detaillee.md`, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -40,6 +40,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 5. Voir l'app tourner
 
 - Tests : `QuizGameHarness` (vrai contenu de `docs/quiz/dist` + sqflite ffi) et `test/support/quiz/quiz_page_harness.dart`. Piège connu : ne pas faire d'appel base dans `runAsync` juste après avoir affiché l'accueil du quiz (blocage) ; préparer les données avant d'ouvrir l'écran.
+- Pour voir Devine (vague 2 fermée dans le dépôt) : copier `docs/quiz/dist` dans un dossier temporaire, y passer `vagues_actives` à `[1, 2]` et `jeux.devine.active` à `true` dans le pack `regles` (nouveau SHA-256, nouveau nom de fichier, nouvelle `version_contenu` dans le manifeste), et pointer la copie de l'app dessus. Si l'app ne prend pas le nouveau contenu, supprimer `quiz_content/update_state.json` dans son conteneur (vérification une fois par jour).
 - Simulateur iOS : **jamais depuis le dépôt** (le build réécrit des fichiers iOS). Copie le dépôt dans un dossier temporaire (rsync sans `build/` ni `.dart_tool/`), puis dans la copie :
   - dans `lib/service_locator.dart`, remplace `HttpQuizContentSource(…)` par `FileQuizContentSource(Directory('<chemin du dépôt>/docs/quiz/dist'))` pour lire le contenu local ;
   - `~/fvm/versions/3.47.9/bin/flutter build ios --simulator --debug --dart-define=QUIZ_PROTOTYPE=true`, puis installer le `.app` sur un simulateur créé pour l'occasion (ne touche pas aux simulateurs de Saliou).
@@ -49,6 +50,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 18/12/2026 (soir) · Claude Code (Opus 5.5)
+
+- Dernier commit de travail : `bae30c1` (`Fill in the D3 commit id`) ; le point D et cette passation sont commités juste après.
+- Fait : A6 (groupe « Récitation » de FunReglages, FunAudioStockage sans juz, « Seulement en Wi-Fi » et « Garder les versets écoutés »), D3 (écoute de contrôle par mesure, tests réseau avec faux clients, petits écrans étendus, trois débordements corrigés, lecture proposée tout de suite en mode avion, série en cache ouverte directement), recette sur simulateur et point d'arrêt D.
+- En cours : rien ; les fichiers hors quiz de la section 3 restent intacts.
+- Prochaine étape : réponses de Saliou sur les décisions A6 et D3, puis `BRIEF-PHASE-4.md` quand il le demande.
+- En attente de Saliou : écoute sur appareil (basmala, blancs, casque, Android), mail L3, publication du contenu, M4.
 
 ### 18/12/2026 · Claude Code (Opus 5.5)
 

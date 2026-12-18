@@ -162,6 +162,26 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 - **iOS** : build et hot restart depuis `/private/tmp/wolof_quiz_d2`, jamais depuis le dépôt. La copie active la vague 2 dans son contenu temporaire ; le contenu du dépôt garde la vague 2 fermée. Aucun erreur d'exécution détectée au redémarrage. L'interface du simulateur n'est pas disponible dans cette session (CoreSimulator démarre l'app, mais `Simulator.app` n'est pas présent pour la piloter) ; une série en écoute, le son et le repli vers la lecture n'ont donc pas été vérifiés en interaction. À reprendre au point D3 ou par Saliou sur appareil.
 - **Suite** : proposition E1 (`PROPOSITION-E1-PHASE-3.md`) rédigée avant tout changement du lecteur existant. Son approbation reste bloquante pour E1 malgré la demande de poursuivre les points d'arrêt.
 
+### Point d'arrêt D et fin de la phase 3 (18/12/2026)
+
+- **Fait.** Toute la phase 3 est codée : A0 à A6, D1 à D3, R3 et E1, un commit par tâche, rien de poussé. `fvm flutter analyze` sans avertissement ; 1030 tests réussis, seul échec connu `AyahPlayButton` (aussi sur `main`). Contenu local `20261218-1f468c6d`, pas publié.
+- **Recette sur simulateur** (copie du dépôt, vague 2 activée dans une copie du contenu, jamais dans le dépôt) : groupe « Récitation » et FunAudioStockage avec de vraies données (lot Facile de 216 versets, 9,4 Mo, téléchargé en arrière-plan en une minute environ), « Vider le cache audio » vérifié sur disque et en base, série Devine en écoute prête en moins de 10 s puis jouée, série en cache ouverte directement. Le point B laissait la série en écoute non vérifiée : c'est fait.
+- **Écoute de contrôle** par mesure : 8 versets identiques en taille et en durée sur les deux CDN, aucune pause interne dans 2:1. L'oreille reste nécessaire pour la basmala et les blancs entre versets (A-FAIRE).
+- **Non vérifié** : Android, appareil réel, casque, vrai mode avion et vrai réseau lent (couverts par des tests avec faux réseau), interruption par un appel.
+- **Bilan.** La phase était estimée à 17 jours-personne ; le code est fait en deux jours d'agents. Ce qui a coûté : les cas réels de l'audio (fichier d'introduction `SSS-000` du tafsir, mini-lecteur au-dessus du quiz, lecteur plein écran qui fermait le quiz), que seuls le simulateur et le test à 320 de large ont trouvés. Ce qui a peu coûté : le moteur de partie, le kit d'interface et le contenu en packs, réutilisés tels quels.
+- **Risques pour la sortie 1.6.0** : conditions d'utilisation d'EveryAyah et d'Islamic Network (mail L3 pas encore envoyé) ; téléchargement des lots verset par verset (216 requêtes pour un niveau, 4 à la fois) à surveiller sur un vrai réseau mobile ; Android jamais lancé avec le quiz.
+
+#### Réestimation des phases 4 à 6
+
+| Phase | Plan | Réestimé au T9 | Réestimé au point D | Pourquoi |
+| --- | --- | --- | --- | --- |
+| 4 · rappels | 8,5 j | 7,5 j | **6,5 j** | R4 (écouter la récitation et le tafsir d'un verset) réutilise `QuizAudioVerseSource` (cache et CDN de secours) et `TafsirVersePlayer` ; restent le fil, les favoris et le partage. |
+| 5 · 1.7.0 | 13 j | 12 j | **11 j** | Pack `epreuve` chargé en 16 à 36 ms, `epreuveItem` et cartes `epreuve:` déjà jouées en révision. À ajouter au plan : téléchargement par juz reporté de la phase 3 (Q7) : section juz de FunAudioStockage et FunAudioJuz sur la file existante, environ 1 j compris dans l'estimation. |
+| 6 · 1.8.0 | 8,5 j | 8 j | **8 j** | Rien de nouveau ne l'accélère. |
+| **Total** | 30 j | 27,5 j | **25,5 j** | Sorties et recettes non comprises, comme dans le plan. |
+
+- **Questions à Saliou.** Les décisions A6 et D3 de « Décisions à valider » (en particulier l'effet de « Garder les versets écoutés » en phase 3, le nom du groupe « RÉCITATION (DEVINE LA SOURATE) », la proposition de lecture immédiate en mode avion) ; la suite : `BRIEF-PHASE-4.md` à rédiger quand tu le demandes.
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
