@@ -235,5 +235,14 @@ class QuizSchema {
       CREATE UNIQUE INDEX IF NOT EXISTS idx_reminder_cards_daily
       ON $reminderCards (daily_date) WHERE daily_date IS NOT NULL
     ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS reminder_daily (
+        local_date TEXT PRIMARY KEY,
+        card_id TEXT NOT NULL,
+        theme TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
   }
 }

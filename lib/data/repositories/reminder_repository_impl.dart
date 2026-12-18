@@ -35,13 +35,13 @@ class ReminderRepositoryImpl implements ReminderRepository {
     if (rows.isEmpty) return null;
     final db = await databaseProvider();
     final existing = await db.query(
-      'reminder_cards',
-      where: 'daily_date = ?',
+      'reminder_daily',
+      where: 'local_date = ?',
       whereArgs: [localDate],
       limit: 1,
     );
     if (existing.isNotEmpty) {
-      final id = existing.first['id'] as String;
+      final id = existing.first['card_id'] as String;
       final row = rows.firstWhere(
         (r) => '${r['id']}' == id,
         orElse: () => <String, dynamic>{},
@@ -51,39 +51,63 @@ class ReminderRepositoryImpl implements ReminderRepository {
     final history = await db.query(
       'reminder_cards',
       columns: ['id', 'viewed_at'],
-      where: 'viewed_at IS NOT NULL',
-      orderBy: 'viewed_at DESC',
     );
     final viewedAt = <String, int>{
       for (final row in history)
         if (row['id'] is String && row['viewed_at'] is int)
           row['id'] as String: row['viewed_at'] as int,
     };
-    final recentIds = viewedAt.keys.take(3).toSet();
-    final recentThemes = rows
-        .where((r) => recentIds.contains('${r['id']}'))
-        .map<String>((r) => '${r['theme'] ?? ''}')
-        .where((String theme) => theme.isNotEmpty)
-        .toSet();
+    final dailyHistory = await db.query(
+      'reminder_daily',
+      orderBy: 'local_date DESC',
+    );
+    final recentThemes = dailyHistory.map((r) => '${r['theme']}').toSet();
+    final dailyIds = (await db.query(
+      'reminder_daily',
+      columns: ['card_id'],
+    )).map((r) => '${r['card_id']}').toSet();
     final eligible = rows.where((r) => r['type'] != 'mise_en_garde').toList();
     final unseen = eligible
-        .where((r) => !viewedAt.containsKey('${r['id']}'))
+        .where(
+          (r) =>
+              !viewedAt.containsKey('${r['id']}') &&
+              !dailyIds.contains('${r['id']}'),
+        )
         .where((r) => !recentThemes.contains('${r['theme'] ?? ''}'))
         .toList();
+    final lastDaily = <String, int>{
+      for (final row in dailyHistory)
+        if (row['card_id'] is String && row['created_at'] is int)
+          row['card_id'] as String: row['created_at'] as int,
+    };
     final oldest = eligible
       ..sort(
         (a, b) => (viewedAt['${a['id']}'] ?? 0).compareTo(
           viewedAt['${b['id']}'] ?? 0,
         ),
       );
+    if (unseen.isEmpty) {
+      oldest.sort((a, b) {
+        final result = (lastDaily['${a['id']}'] ?? 0).compareTo(
+          lastDaily['${b['id']}'] ?? 0,
+        );
+        return result == 0 ? '${a['id']}'.compareTo('${b['id']}') : result;
+      });
+    }
     final selected = (unseen.isNotEmpty ? unseen : oldest.take(1).toList())
       ..shuffle(random);
     if (selected.isEmpty) return null;
     final card = _parse(selected.first, locale);
+    await db.insert('reminder_daily', {
+      'local_date': localDate,
+      'card_id': card.id,
+      'theme': card.theme,
+      'kind': 'rappel',
+      'created_at': DateTime.parse(localDate).millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
     await db.insert('reminder_cards', {
       'id': card.id,
       'kind': 'rappel',
-      'daily_date': localDate,
       'updated_at': DateTime.now().toUtc().millisecondsSinceEpoch,
     }, conflictAlgorithm: ConflictAlgorithm.ignore);
     return card;
@@ -190,26 +214,38 @@ class ReminderRepositoryImpl implements ReminderRepository {
   }
 
   @override
-  Future<void> markViewed(String id, DateTime at) async =>
-      (await databaseProvider()).update(
-        'reminder_cards',
-        {
-          'viewed_at': at.toUtc().millisecondsSinceEpoch,
-          'updated_at': at.toUtc().millisecondsSinceEpoch,
-        },
-        where: 'id = ?',
-        whereArgs: [id],
-      );
+  Future<void> markViewed(
+    String id,
+    DateTime at, {
+    ReminderKind kind = ReminderKind.reminder,
+  }) async {
+    final db = await databaseProvider();
+    await db.rawInsert(
+      'INSERT INTO reminder_cards (id, kind, viewed_at, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET viewed_at = excluded.viewed_at, updated_at = excluded.updated_at',
+      [
+        id,
+        kind == ReminderKind.invocation ? 'invocation' : 'rappel',
+        at.toUtc().millisecondsSinceEpoch,
+        at.toUtc().millisecondsSinceEpoch,
+      ],
+    );
+  }
 
   @override
-  Future<void> setKept(String id, DateTime? at) async =>
-      (await databaseProvider()).update(
-        'reminder_cards',
-        {
-          'kept_at': at?.toUtc().millisecondsSinceEpoch,
-          'updated_at': DateTime.now().toUtc().millisecondsSinceEpoch,
-        },
-        where: 'id = ?',
-        whereArgs: [id],
-      );
+  Future<void> setKept(
+    String id,
+    DateTime? at, {
+    ReminderKind kind = ReminderKind.reminder,
+  }) async {
+    final db = await databaseProvider();
+    await db.rawInsert(
+      'INSERT INTO reminder_cards (id, kind, kept_at, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET kept_at = excluded.kept_at, updated_at = excluded.updated_at',
+      [
+        id,
+        kind == ReminderKind.invocation ? 'invocation' : 'rappel',
+        at?.toUtc().millisecondsSinceEpoch,
+        DateTime.now().toUtc().millisecondsSinceEpoch,
+      ],
+    );
+  }
 }

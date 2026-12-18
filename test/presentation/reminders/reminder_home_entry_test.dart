@@ -34,9 +34,17 @@ class _Reminders implements ReminderRepository {
   Future<List<ReminderCard>> favorites({required String locale}) async =>
       value == null ? const [] : [value!];
   @override
-  Future<void> markViewed(String id, DateTime at) async {}
+  Future<void> markViewed(
+    String id,
+    DateTime at, {
+    ReminderKind kind = ReminderKind.reminder,
+  }) async {}
   @override
-  Future<void> setKept(String id, DateTime? at) async {}
+  Future<void> setKept(
+    String id,
+    DateTime? at, {
+    ReminderKind kind = ReminderKind.reminder,
+  }) async {}
 }
 
 QuizRules _enabledRules() => QuizRules(

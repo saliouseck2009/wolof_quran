@@ -25,7 +25,7 @@ void main() {
       InstalledQuizContent(
         contentVersion: version,
         withdrawals: {},
-        packIds: ['rappels'],
+        packIds: ['rappels', 'invocations'],
         installedAt: DateTime.utc(2026, 12, 18),
       ),
     );
@@ -66,6 +66,24 @@ void main() {
             'titre': 'C',
             'ar': 'C',
             'fr': 'C',
+          },
+        ],
+      }),
+    );
+    final invocationFile = await store.packFile(version, 'invocations');
+    await invocationFile.writeAsString(
+      jsonEncode({
+        'invocations': [
+          {
+            'id': 'dua-1',
+            'sourate': 1,
+            'verset_debut': 1,
+            'verset_fin': 1,
+            'theme': 'espoir',
+            'titre': 'Dua',
+            'ar_invocation': 'D',
+            'fr_invocation': 'D',
+            'qui': 'Adam',
           },
         ],
       }),
@@ -137,4 +155,50 @@ void main() {
     expect(feed.first.id, daily!.id);
     expect(feed.any((card) => card.id == 'c'), isFalse);
   });
+
+  test(
+    'persists viewed and kept state for non-daily reminders and invocations',
+    () async {
+      await repository.markViewed('b', DateTime.utc(2026, 12, 18));
+      await repository.setKept('b', DateTime.utc(2026, 12, 18));
+      await repository.markViewed(
+        'dua-1',
+        DateTime.utc(2026, 12, 18),
+        kind: ReminderKind.invocation,
+      );
+      await repository.setKept(
+        'dua-1',
+        DateTime.utc(2026, 12, 18),
+        kind: ReminderKind.invocation,
+      );
+      final rows = await database.db.query(
+        'reminder_cards',
+        where: 'kept_at IS NOT NULL',
+      );
+      expect(rows.map((r) => r['id']), containsAll(<String>['b', 'dua-1']));
+      expect(rows.firstWhere((r) => r['id'] == 'dua-1')['kind'], 'invocation');
+    },
+  );
+
+  test(
+    'daily selection does not repeat across a month and is stable per date',
+    () async {
+      final seen = <String>[];
+      for (var day = 18; day < 30; day++) {
+        final date = '2026-12-${day.toString().padLeft(2, '0')}';
+        final first = await repository.dailyReminder(
+          localDate: date,
+          locale: 'fr',
+        );
+        final second = await repository.dailyReminder(
+          localDate: date,
+          locale: 'fr',
+        );
+        expect(second?.id, first?.id);
+        expect(first?.id, isNot('c'));
+        if (first != null) seen.add(first.id);
+      }
+      expect(seen.toSet().length, greaterThan(1));
+    },
+  );
 }
