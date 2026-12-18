@@ -3393,6 +3393,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get dailyReminderOpen;
+
+  /// No description provided for @dailyReminderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder unavailable'**
+  String get dailyReminderUnavailable;
 }
 
 class _AppLocalizationsDelegate

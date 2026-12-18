@@ -558,5 +558,6 @@
   "shareVideoNeedsAudio": "La vidéo a besoin de la récitation de cette sourate, qui n'est pas encore téléchargée. Téléchargez-la maintenant pour créer la vidéo.",
   "shareVideoCreate": "Créer la vidéo",
   "dailyReminderTitle": "Ton rappel du jour",
-  "dailyReminderOpen": "Ouvrir"
+  "dailyReminderOpen": "Ouvrir",
+  "dailyReminderUnavailable": "Rappel indisponible"
 }

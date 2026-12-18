@@ -2206,5 +2206,6 @@
   "shareVideoCreate": "Create the video",
   "@shareVideoCreate": {"description": "Button once the surah audio is downloaded: goes on to build the verse video"},
   "dailyReminderTitle": "Your daily reminder",
-  "dailyReminderOpen": "Open"
+  "dailyReminderOpen": "Open",
+  "dailyReminderUnavailable": "Reminder unavailable"
 }

@@ -2053,4 +2053,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyReminderOpen => 'فتح';
+
+  @override
+  String get dailyReminderUnavailable => 'التذكير غير متاح';
 }

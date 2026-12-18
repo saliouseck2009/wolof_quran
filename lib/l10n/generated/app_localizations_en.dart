@@ -2030,4 +2030,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyReminderOpen => 'Open';
+
+  @override
+  String get dailyReminderUnavailable => 'Reminder unavailable';
 }

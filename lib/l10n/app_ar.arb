@@ -567,5 +567,6 @@
   "shareVideoNeedsAudio": "يحتاج الفيديو إلى تلاوة هذه السورة، وهي غير محمّلة بعد. حمّلها الآن لإنشاء الفيديو.",
   "shareVideoCreate": "إنشاء الفيديو",
   "dailyReminderTitle": "تذكيرك اليومي",
-  "dailyReminderOpen": "فتح"
+  "dailyReminderOpen": "فتح",
+  "dailyReminderUnavailable": "التذكير غير متاح"
 }
