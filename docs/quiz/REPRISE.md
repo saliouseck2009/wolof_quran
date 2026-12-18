@@ -62,7 +62,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 18/12/2026 · Codex (GPT-5.6) · validation R1 reçue
 
-- Dernier commit de travail : `ef47a79` (`Show reminder entry on the home page`).
+- Dernier commit de travail : `f9b63cd` (`Gate reminder entry by remote rules`).
 - Fait : validation de Saliou reçue ; migration additive v8, dépôt de pack et sélection Q5, capacités `reminders` / `invocations`, cubit et entrée conditionnelle `HomePage`. Analyse Flutter complète verte ; tests de la carte actuelle et du thème Ramadan verts. Aucun fichier hors quiz touché.
 - En cours : la route `/reminder-feed` sera fournie par R3 ; la recette visuelle française/anglaise/Ramadan n'est donc pas encore possible. Le point d'arrêt A n'est pas déclaré atteint.
 - Prochaine étape : ajouter la route minimale du fil avec R3, compléter les tests d'accueil et faire la recette sur copie temporaire avant le point A.
