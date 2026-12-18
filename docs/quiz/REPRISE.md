@@ -13,8 +13,9 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 2. Où on en est (18/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
-- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : bloc A validé par Saliou, A0 à A5, D1, D2 et R3 codés et committés. Le journal détaille les tâches et les décisions. Le point B a une recette de série complète en lecture et un build iOS avec hot restart sur copie temporaire ; l'interface du simulateur n'était pas accessible pour écouter la série et vérifier le son. `fvm flutter analyze` est vert ; la suite complète compte 947 réussites et le seul échec `AyahPlayButton` déjà connu sur `main`. Contenu local `20261218-02565136`, pas encore publié.
-- **Prochaine étape** : faire valider `PROPOSITION-E1-PHASE-3.md` par Saliou, puis implémenter E1 et poursuivre jusqu'au point d'arrêt C. Cette validation distincte est obligatoire avant de modifier le lecteur audio existant. La demande d'enchaîner les points d'arrêt A et B ne valide pas encore cette proposition.
+- Phase 3 (1.6.0) : A0 à A5, D1, D2, R3 et **E1 (Après l'écoute, proposition validée le 18/12)** codés et commités. `fvm flutter analyze` vert ; 982 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-87436cec`, pas encore publié.
+- **Point d'arrêt C** : les tests couvrent la carte, les 2 questions, le bilan et l'appel de reprise ; le parcours réel (tafsir écouté sur appareil ou simulateur, carte au 5e verset, reprise au verset suivant) n'est pas encore vérifié. Sur simulateur, le téléchargement d'une sourate de tafsir restait bloqué à 0 % le 17/12.
+- **Prochaine étape** : recette du point C par Saliou (ou sur simulateur si le téléchargement passe), puis A6 (réglages audio et stockage) et D3 (écoute de contrôle, tests réseau, recette), jusqu'au point d'arrêt D.
 - Phases 4 à 6 : pas encore de brief. Quand la phase 3 est finie (point d'arrêt D), rédige `BRIEF-PHASE-4.md` sur le même modèle que `BRIEF-PHASE-3.md` à partir de `plan/plan-implementation.md` et `plan/dossier-implementation-detaillee.md`, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -48,6 +49,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 18/12/2026 · Claude Code (Opus 5.5)
+
+- Dernier commit de travail : `55766c3` (`Fill in the E1 commit id`) ; la présente passation est commitée juste après.
+- Fait : E1 complet (signal `verseCompleted` du lecteur, suivi des passages, FunLecteur dans le lecteur plein écran, FunEcoute, FunEcouteFin, tuile de l'accueil, puce « Écouter l'explication en wolof »). 14 tests nouveaux, journal à jour (fichiers hors quiz, décisions, 18 clés `ecoute.*`).
+- En cours : rien ; les fichiers hors quiz de la section 3 restent intacts.
+- Prochaine étape : recette du point C, puis A6 et D3.
+- En attente de Saliou : recette du point C sur appareil ; décisions E1 du journal (carte seulement dans le lecteur plein écran, carte qui suit l'écoute jusqu'à « Répondre », réécoute comptée comme coup de pouce).
 
 ### 18/12/2026 · Codex (GPT-6)
 
