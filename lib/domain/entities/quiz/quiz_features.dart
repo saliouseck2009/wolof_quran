@@ -9,6 +9,8 @@ enum QuizFeature {
   revision('revision', {'recits'}),
   afterListening('apres_ecoute', {'epreuve'}),
   guessSurah('devine', {'devine', 'audio'}),
+  reminders('rappels', {'rappels', 'invocations'}),
+  invocations('invocations', {'invocations'}),
   collection('collection', {'sourates'}),
   surahTest('epreuve', {'epreuve'}),
   memorisation('memorisation', {'memorisation', 'audio'}),
@@ -38,6 +40,8 @@ class QuizFeatures {
     QuizFeature.revision,
     QuizFeature.afterListening,
     QuizFeature.guessSurah,
+    QuizFeature.reminders,
+    QuizFeature.invocations,
   };
 
   /// Packs every build needs, whatever the features.

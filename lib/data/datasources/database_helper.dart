@@ -19,7 +19,7 @@ class DatabaseHelper {
   static const String readingSessionsTable = 'reading_sessions';
 
   /// Current schema version: 7 adds quiz audio and game state.
-  static const int schemaVersion = 7;
+  static const int schemaVersion = 8;
 
   DatabaseHelper._internal();
 
@@ -92,6 +92,9 @@ class DatabaseHelper {
     }
     if (oldVersion < 7) {
       await QuizSchema.createVersion7(db);
+    }
+    if (oldVersion < 8) {
+      await QuizSchema.createVersion8(db);
     }
   }
 

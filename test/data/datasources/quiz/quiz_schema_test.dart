@@ -20,6 +20,7 @@ const _quizTables = {
   'quiz_listening_passages',
   'quiz_devine_stats',
   'quiz_devine_confusions',
+  'reminder_cards',
 };
 
 Future<Set<String>> _names(Database db, String type) async => {
@@ -49,12 +50,12 @@ Map<String, Object?> _session(String id, {String status = 'in_progress'}) => {
 void main() {
   setUpAll(sqfliteFfiInit);
 
-  test('a new install creates the quiz tables at version 7', () async {
+  test('a new install creates the quiz tables at version 8', () async {
     final database = await TestDatabase.open();
     addTearDown(database.dispose);
 
-    expect(await database.db.getVersion(), 7);
-    expect(DatabaseHelper.schemaVersion, 7);
+    expect(await database.db.getVersion(), 8);
+    expect(DatabaseHelper.schemaVersion, 8);
     final tables = await _names(database.db, 'table');
     expect(tables, containsAll(_quizTables));
     expect(tables, containsAll(['reading_goals', 'bookmarks']));
@@ -65,6 +66,7 @@ void main() {
         'idx_quiz_answers_knowledge',
         'idx_quiz_answers_date',
         'idx_quiz_review_cards_due',
+        'idx_reminder_cards_viewed',
       ]),
     );
   });
@@ -117,7 +119,7 @@ void main() {
     final v5 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v5.close);
 
-    expect(await v5.getVersion(), 7);
+    expect(await v5.getVersion(), 8);
     expect(await _names(v5, 'table'), containsAll(_quizTables));
     final goals = await v5.query('reading_goals');
     expect(goals, hasLength(1));
@@ -147,7 +149,7 @@ void main() {
     final v6 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v6.close);
 
-    expect(await v6.getVersion(), 7);
+    expect(await v6.getVersion(), 8);
     expect(await _names(v6, 'table'), contains('quiz_daily_picks'));
     expect(await v6.query('quiz_sessions'), hasLength(1));
   });
@@ -184,7 +186,7 @@ void main() {
 
     final v7 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v7.close);
-    expect(await v7.getVersion(), 7);
+    expect(await v7.getVersion(), 8);
     expect(await _names(v7, 'table'), containsAll(_quizTables));
     expect(await v7.query(QuizSchema.dailyPicks), hasLength(1));
   });

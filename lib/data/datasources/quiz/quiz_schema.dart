@@ -24,6 +24,7 @@ class QuizSchema {
   static const String listeningPassages = 'quiz_listening_passages';
   static const String devineStats = 'quiz_devine_stats';
   static const String devineConfusions = 'quiz_devine_confusions';
+  static const String reminderCards = 'reminder_cards';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -117,6 +118,7 @@ class QuizSchema {
     ''');
     await createVersion6(db);
     await createVersion7(db);
+    await createVersion8(db);
   }
 
   /// Added in version 6: the question chosen for each local day, kept so
@@ -211,6 +213,27 @@ class QuizSchema {
         last_wrong_at INTEGER NOT NULL,
         PRIMARY KEY (mode, excerpt_id, chosen_surah)
       )
+    ''');
+  }
+
+  static Future<void> createVersion8(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $reminderCards (
+        id TEXT PRIMARY KEY,
+        kind TEXT NOT NULL,
+        viewed_at INTEGER,
+        kept_at INTEGER,
+        daily_date TEXT,
+        updated_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_reminder_cards_viewed
+      ON $reminderCards (kind, viewed_at)
+    ''');
+    await db.execute('''
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_reminder_cards_daily
+      ON $reminderCards (daily_date) WHERE daily_date IS NOT NULL
     ''');
   }
 }
