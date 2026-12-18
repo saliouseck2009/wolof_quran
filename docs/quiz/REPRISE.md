@@ -52,12 +52,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
-### 18/12/2026 · Codex (GPT-5.6) · points 1 à 4 corrigés
+### 18/12/2026 · Codex (GPT-5.6) · corrections supplémentaires du fil et favoris
 
-- Dernier commit : `67666f2` (`Keep warnings in reminder feed`).
-- Fait : points 1 à 4 ; les mises en garde restent désormais dans le fil et le test a été ajusté au brief.
-- En cours : points 5 à 14 (alternance Q6, textes ARB, favoris, références, écoute/tafsir, invocations, Mes rappels et tests manquants).
-- Prochaine étape : corriger le point 5 puis poursuivre dans l'ordre ; la suite complète doit encore être relancée.
+- Dernier commit : `bde8bbc` (`Improve reminder favorites and invocation metadata`).
+- Fait : points 1 à 4, champ `qui` des invocations, retrait depuis Mes rappels et carte rendue défilable.
+- En cours : points 5 à 14 (alternance Q6, textes ARB, état favori initial, références, écoute/tafsir complets, invocations détaillées et tests manquants).
+- Prochaine étape : poursuivre avec l'alternance Q6 et les textes ARB, puis relancer la suite complète.
 - En attente : aucune validation intermédiaire ; revue complète après la suite Flutter.
 
 ### 18/12/2026 · Claude Code (Opus 5.5) · revue de R1 et R3 à R6
