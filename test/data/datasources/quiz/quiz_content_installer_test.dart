@@ -130,6 +130,8 @@ void main() {
         'epreuve.json',
         'devine.json',
         'audio.json',
+        'rappels.json',
+        'invocations.json',
       ]),
     );
   });

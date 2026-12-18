@@ -40,6 +40,7 @@ class DatabaseHelper {
         version: schemaVersion,
         onCreate: _createTables,
         onUpgrade: _onUpgrade,
+        onOpen: (db) async => QuizSchema.createVersion8(db),
       );
     } catch (e) {
       // If sqflite is not available, throw a more descriptive error
@@ -62,6 +63,7 @@ class DatabaseHelper {
         version: schemaVersion,
         onCreate: _instance._createTables,
         onUpgrade: _instance._onUpgrade,
+        onOpen: (db) async => QuizSchema.createVersion8(db),
       ),
     );
   }

@@ -190,6 +190,7 @@ class _CardState extends State<_Card> {
       () => locator<ReminderRepository>().markViewed(
         widget.card.id,
         DateTime.now(),
+        kind: widget.card.kind,
       ),
     );
   }
@@ -281,6 +282,7 @@ class _CardState extends State<_Card> {
                 await locator<ReminderRepository>().setKept(
                   widget.card.id,
                   _kept ? DateTime.now() : null,
+                  kind: widget.card.kind,
                 );
               },
               icon: Icon(
