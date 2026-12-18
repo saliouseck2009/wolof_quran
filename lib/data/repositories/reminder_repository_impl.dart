@@ -45,21 +45,36 @@ class ReminderRepositoryImpl implements ReminderRepository {
       );
       return row.isEmpty ? null : _parse(row, locale);
     }
-    final recent = await db.query(
+    final history = await db.query(
       'reminder_cards',
-      columns: ['id'],
+      columns: ['id', 'viewed_at'],
       where: 'viewed_at IS NOT NULL',
       orderBy: 'viewed_at DESC',
-      limit: 3,
     );
-    final excluded = recent.map((r) => r['id']).whereType<String>().toSet();
-    final candidates = rows
-        .where(
-          (r) =>
-              r['type'] != 'mise_en_garde' && !excluded.contains('${r['id']}'),
-        )
+    final viewedAt = <String, int>{
+      for (final row in history)
+        if (row['id'] is String && row['viewed_at'] is int)
+          row['id'] as String: row['viewed_at'] as int,
+    };
+    final recentIds = viewedAt.keys.take(3).toSet();
+    final recentThemes = rows
+        .where((r) => recentIds.contains('${r['id']}'))
+        .map((r) => '${r['theme'] ?? ''}')
+        .where((theme) => theme.isNotEmpty)
+        .toSet();
+    final eligible = rows.where((r) => r['type'] != 'mise_en_garde').toList();
+    final unseen = eligible
+        .where((r) => !viewedAt.containsKey('${r['id']}'))
+        .where((r) => !recentThemes.contains('${r['theme'] ?? ''}'))
         .toList();
-    final selected = (candidates.isEmpty ? rows : candidates)..shuffle(random);
+    final oldest = eligible
+      ..sort(
+        (a, b) => (viewedAt['${a['id']}'] ?? 0).compareTo(
+          viewedAt['${b['id']}'] ?? 0,
+        ),
+      );
+    final selected = (unseen.isNotEmpty ? unseen : oldest.take(1).toList())
+      ..shuffle(random);
     if (selected.isEmpty) return null;
     final card = _parse(selected.first, locale);
     await db.insert('reminder_cards', {
