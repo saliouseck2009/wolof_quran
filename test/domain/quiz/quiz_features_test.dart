@@ -74,6 +74,8 @@ void main() {
         'epreuve',
         'devine',
         'audio',
+        'rappels',
+        'invocations',
       ]);
       expect(
         QuizFeatures.requiredPackIds(
