@@ -435,6 +435,8 @@ Future<void> initializeQuizAudioDownloads() async {
     fallbackUrl: basfar['modele_url_secours'] as String,
     expectedBytes: lengths,
   );
+  locator.registerSingleton<QuizAudioCache>(cache);
+  locator.registerSingleton<QuizAudioVerseSource>(source);
   final queue = QuizAudioDownloadQueue(
     database: await locator<DatabaseHelper>().database,
     network: DeviceQuizNetworkStatus(Connectivity()),

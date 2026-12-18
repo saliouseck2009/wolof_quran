@@ -88,7 +88,7 @@ void main() {
 
     expect(isNew, isTrue);
     expect(content.contentVersion, version);
-    expect(content.packIds, ['regles', 'textes', 'recits']);
+    expect(content.packIds, ['regles', 'textes', 'recits', 'devine', 'audio']);
     expect(content.withdrawals, contains('musa-MS13-v2'));
     expect(content.withdrawals, hasLength(5));
     expect(await store.readCurrent(), content);
@@ -103,7 +103,7 @@ void main() {
           pack['sha256_json'],
         );
       } else {
-        // Only the prototype packs are downloaded (not the 1.8 MB epreuve).
+        // Only packs required by the app are downloaded.
         expect(await file.exists(), isFalse, reason: id);
         expect(source.reads, isNot(contains(pack['fichier'])));
       }
@@ -114,7 +114,13 @@ void main() {
     ).listSync().map((e) => p.basename(e.path));
     expect(
       names,
-      unorderedEquals(['regles.json', 'textes.json', 'recits.json']),
+      unorderedEquals([
+        'regles.json',
+        'textes.json',
+        'recits.json',
+        'devine.json',
+        'audio.json',
+      ]),
     );
   });
 
@@ -274,7 +280,13 @@ void main() {
 
         expect(isNew, isTrue);
         expect(source.reads, ['manifest.json']);
-        expect(content.packHashes.keys, ['regles', 'textes', 'recits']);
+        expect(content.packHashes.keys, [
+          'regles',
+          'textes',
+          'recits',
+          'devine',
+          'audio',
+        ]);
         for (final id in content.packIds) {
           expect(
             await (await store.packFile('next-version', id)).exists(),

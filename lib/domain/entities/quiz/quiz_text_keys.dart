@@ -17,6 +17,42 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const devineErreurLecture = QuizTextKey('devine', 'erreur_lecture');
+  static const devineChoisirMode = QuizTextKey('devine', 'choisir_mode');
+  static const devineQuitter = QuizTextKey('devine', 'quitter');
+  static const devineFinTerminer = QuizTextKey('devine', 'fin_terminer');
+  static const devineFinRevoir = QuizTextKey('devine', 'fin_revoir');
+  static const devineFinSerie = QuizTextKey('devine', 'fin_serie', {'n'});
+  static const devineFinRecord = QuizTextKey('devine', 'fin_record', {
+    'score',
+    'total',
+  });
+  static const devineFinScore = QuizTextKey('devine', 'fin_score', {
+    'score',
+    'total',
+  });
+  static const devineFinTitre = QuizTextKey('devine', 'fin_titre');
+  static const devineContinuer = QuizTextKey('devine', 'continuer');
+  static const devineARevoir = QuizTextKey('devine', 'a_revoir');
+  static const devineMauvaiseReponse = QuizTextKey(
+    'devine',
+    'mauvaise_reponse',
+    {'sourate'},
+  );
+  static const devineBonneReponse = QuizTextKey('devine', 'bonne_reponse', {
+    'sourate',
+  });
+  static const devineChargement = QuizTextKey('devine', 'chargement');
+  static const devineJouer = QuizTextKey('devine', 'jouer');
+  static const devineRejouer = QuizTextKey('devine', 'rejouer');
+  static const devineCompteur = QuizTextKey('devine', 'compteur', {
+    'n',
+    'total',
+  });
+  static const devineNiveau = QuizTextKey('devine', 'niveau', {'niveau'});
+  static const devineModeLecture = QuizTextKey('devine', 'mode_lecture');
+  static const devineModeEcoute = QuizTextKey('devine', 'mode_ecoute');
+  static const devineTitre = QuizTextKey('devine', 'titre');
   static const audioErreurLire = QuizTextKey('audio', 'erreur_lire');
   static const audioErreurReessayer = QuizTextKey('audio', 'erreur_reessayer');
   static const audioErreurTexte = QuizTextKey('audio', 'erreur_texte');
@@ -727,6 +763,27 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    devineErreurLecture,
+    devineChoisirMode,
+    devineQuitter,
+    devineFinTerminer,
+    devineFinRevoir,
+    devineFinSerie,
+    devineFinRecord,
+    devineFinScore,
+    devineFinTitre,
+    devineContinuer,
+    devineARevoir,
+    devineMauvaiseReponse,
+    devineBonneReponse,
+    devineChargement,
+    devineJouer,
+    devineRejouer,
+    devineCompteur,
+    devineNiveau,
+    devineModeLecture,
+    devineModeEcoute,
+    devineTitre,
     audioErreurLire,
     audioErreurReessayer,
     audioErreurTexte,

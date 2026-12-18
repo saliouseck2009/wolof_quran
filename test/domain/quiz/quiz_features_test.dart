@@ -28,7 +28,7 @@ void main() {
       });
     });
 
-    test('a game switched on remotely stays hidden without the capability', () {
+    test('Devine follows the wave; After Listening still lacks capability', () {
       final features = QuizFeatures(
         _rules(
           {
@@ -39,7 +39,7 @@ void main() {
           waves: {1, 2},
         ),
       );
-      expect(features.isAvailable(QuizFeature.guessSurah), isFalse);
+      expect(features.isAvailable(QuizFeature.guessSurah), isTrue);
       expect(features.isAvailable(QuizFeature.afterListening), isFalse);
       expect(features.isAvailable(QuizFeature.recits), isTrue);
     });
@@ -66,8 +66,14 @@ void main() {
       expect(features.isAvailable(QuizFeature.guessSurah), isTrue);
     });
 
-    test('packs to install: base packs and the stories, not the test bank', () {
-      expect(QuizFeatures.requiredPackIds(), ['regles', 'textes', 'recits']);
+    test('packs to install include Devine and audio', () {
+      expect(QuizFeatures.requiredPackIds(), [
+        'regles',
+        'textes',
+        'recits',
+        'devine',
+        'audio',
+      ]);
       expect(
         QuizFeatures.requiredPackIds(
           capabilities: {QuizFeature.recits, QuizFeature.guessSurah},

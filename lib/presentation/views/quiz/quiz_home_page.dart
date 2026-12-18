@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
+import 'devine_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
 import 'quiz_prototype_page.dart';
@@ -167,6 +168,13 @@ class _HomeView extends StatelessWidget {
                   _QuickRoundTile(
                     texts: texts,
                     onTap: () => open(QuickRoundPage.routeName),
+                  ),
+                ],
+                if (features.isAvailable(QuizFeature.guessSurah)) ...[
+                  const SizedBox(height: 14),
+                  _DevineTile(
+                    texts: texts,
+                    onTap: () => open(DevinePage.routeName),
                   ),
                 ],
                 if (kDebugMode || quizPrototypeEnabled) ...[
@@ -806,6 +814,61 @@ class _QuickRoundTile extends StatelessWidget {
                     ),
                     Text(
                       texts.of(QuizTextKeys.jeuxMancheRapideSousTitre),
+                      style: QuizTextStyles.poppins(
+                        size: 12.5,
+                        color: c.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DevineTile extends StatelessWidget {
+  final QuizTexts texts;
+  final VoidCallback onTap;
+
+  const _DevineTile({required this.texts, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('home-devine'),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: c.warmBorder, width: 2),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.headphones_rounded, color: c.green, size: 30),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      texts.of(QuizTextKeys.devineTitre),
+                      style: QuizTextStyles.poppins(
+                        weight: FontWeight.w700,
+                        color: c.green,
+                      ),
+                    ),
+                    Text(
+                      texts.of(QuizTextKeys.devineChoisirMode),
                       style: QuizTextStyles.poppins(
                         size: 12.5,
                         color: c.inkSecondary,

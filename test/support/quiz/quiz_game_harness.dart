@@ -104,8 +104,10 @@ class QuizGameHarness {
   QuizGameHarness._(this.dist, this.database, this.now);
 
   /// Monday 14 December 2026, 10:00 local time.
-  static Future<QuizGameHarness> create() async => QuizGameHarness._(
-    await InstalledDist.create(),
+  static Future<QuizGameHarness> create({
+    List<String> packIds = const ['regles', 'textes', 'recits'],
+  }) async => QuizGameHarness._(
+    await InstalledDist.create(packIds: packIds),
     await TestDatabase.open(),
     DateTime(2026, 12, 14, 10),
   );
