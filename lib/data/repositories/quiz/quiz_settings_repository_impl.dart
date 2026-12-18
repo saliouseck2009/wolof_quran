@@ -11,6 +11,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _vibrations = 'quiz_vibrations';
   static const _helps = 'quiz_helps';
   static const _medalsSeen = 'quiz_medals_seen';
+  static const _audioWifiOnly = 'quiz_audio_wifi_only';
+  static const _keepListened = 'quiz_audio_keep_listened';
 
   static const _keys = [
     _reminderEnabled,
@@ -19,6 +21,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     _vibrations,
     _helps,
     _medalsSeen,
+    _audioWifiOnly,
+    _keepListened,
   ];
 
   final SharedPreferences _prefs;
@@ -35,6 +39,9 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
       vibrations: _prefs.getBool(_vibrations) ?? defaults.vibrations,
       helps: _prefs.getBool(_helps) ?? defaults.helps,
       medalsSeen: (_prefs.getStringList(_medalsSeen) ?? const []).toSet(),
+      audioWifiOnly: _prefs.getBool(_audioWifiOnly),
+      keepListenedVerses:
+          _prefs.getBool(_keepListened) ?? defaults.keepListenedVerses,
     );
   }
 
@@ -49,6 +56,9 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
       _medalsSeen,
       settings.medalsSeen.toList()..sort(),
     );
+    final wifiOnly = settings.audioWifiOnly;
+    if (wifiOnly != null) await _prefs.setBool(_audioWifiOnly, wifiOnly);
+    await _prefs.setBool(_keepListened, settings.keepListenedVerses);
   }
 
   @override

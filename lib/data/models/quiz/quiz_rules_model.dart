@@ -39,6 +39,10 @@ class QuizRulesModel {
     final validGrace = grace is int && grace >= 0 && grace <= 7;
     if (!validGrace) _warn('jours_de_pratique.grace_par_semaine', grace);
 
+    final audio = json['audio'];
+    final wifiOnly = audio is Map ? audio['wifi_seulement_par_defaut'] : null;
+    if (wifiOnly is! bool) _warn('audio.wifi_seulement_par_defaut', wifiOnly);
+
     return QuizRules(
       reviewStepsDays: reviewSteps,
       errorReturnStep: validErrorStep ? errorStep : defaults.errorReturnStep,
@@ -73,6 +77,9 @@ class QuizRulesModel {
           : defaults.activeWaves,
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
       reminderMinutes: _reminderMinutes(json['rappel_heures']),
+      audioWifiOnlyByDefault: wifiOnly is bool
+          ? wifiOnly
+          : defaults.audioWifiOnlyByDefault,
     );
   }
 

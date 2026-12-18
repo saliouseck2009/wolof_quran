@@ -72,7 +72,13 @@ class DevineAudioController {
     unawaited(queue.runReady());
   }
 
-  Future<void> queueRemainingLevel(DevineCatalog catalog, String level) async {
+  /// Queues the rest of [level] in the background, on Wi-Fi only when
+  /// [wifiOnly] (« Seulement en Wi-Fi »).
+  Future<void> queueRemainingLevel(
+    DevineCatalog catalog,
+    String level, {
+    required bool wifiOnly,
+  }) async {
     for (final excerpt in catalog.excerpts.where((e) => e.level == level)) {
       for (var ayah = excerpt.startAyah; ayah <= excerpt.endAyah; ayah++) {
         final key = _key(excerpt.surah, ayah);
@@ -81,7 +87,7 @@ class DevineAudioController {
           groupId: level,
           purpose: 'level',
           priority: 10,
-          wifiOnly: true,
+          wifiOnly: wifiOnly,
         );
       }
     }

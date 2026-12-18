@@ -4,37 +4,51 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_settings_rows.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'quiz_audio_storage_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'reminder_sheet.dart';
 
-/// FunReglages for the 1.5.0: the reminder, vibrations and helps, and
-/// « Recommencer à zéro » (FunReset). The recitation group and the
-/// challenge timer come with their games.
+/// FunReglages: the reminder, the recitation (when Devine is there),
+/// vibrations and helps, and « Recommencer à zéro » (FunReset). The
+/// sounds and the challenge timer come with their decision and game.
 class QuizSettingsPage extends StatelessWidget {
   static const String routeName = '/quiz-reglages';
 
   final QuizServices? services;
 
-  const QuizSettingsPage({super.key, this.services});
+  /// The recitation files, or null to hide the « Récitation » group.
+  final QuizAudioStorageLoader? audioStorage;
+
+  const QuizSettingsPage({super.key, this.services, this.audioStorage});
 
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(QuizSettings, QuizTexts, QuizRules)>(
-      load: () async => (
-        await services.settings.settings(),
-        await services.textsRepository.texts(),
-        await services.rules.rules(),
-      ),
+    final loadStorage = audioStorage ?? registeredQuizAudioStorage;
+    return QuizLoading<
+      (QuizSettings, QuizTexts, QuizRules, QuizAudioStorageRepository?)
+    >(
+      load: () async {
+        final rules = await services.rules.rules();
+        return (
+          await services.settings.settings(),
+          await services.textsRepository.texts(),
+          rules,
+          await loadStorage(rules),
+        );
+      },
       builder: (context, value, reload) => _SettingsView(
         services: services,
         settings: value.$1,
         texts: value.$2,
         rules: value.$3,
+        audioStorage: value.$4,
         reload: reload,
       ),
     );
@@ -46,6 +60,7 @@ class _SettingsView extends StatelessWidget {
   final QuizSettings settings;
   final QuizTexts texts;
   final QuizRules rules;
+  final QuizAudioStorageRepository? audioStorage;
   final VoidCallback reload;
 
   const _SettingsView({
@@ -53,6 +68,7 @@ class _SettingsView extends StatelessWidget {
     required this.settings,
     required this.texts,
     required this.rules,
+    required this.audioStorage,
     required this.reload,
   });
 
@@ -134,17 +150,17 @@ class _SettingsView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Group(
+                  QuizSettingsGroup(
                     title: texts.of(QuizTextKeys.reglagesGroupeRappel),
                     rows: [
-                      _SwitchRow(
+                      QuizSwitchRow(
                         key: const ValueKey('setting-reminder'),
                         title: texts.of(QuizTextKeys.reglagesRappel),
                         subtitle: texts.of(QuizTextKeys.reglagesRappelTexte),
                         value: settings.reminderEnabled,
                         onChanged: _toggleReminder,
                       ),
-                      _ActionRow(
+                      QuizActionRow(
                         key: const ValueKey('setting-moment'),
                         title: texts.of(QuizTextKeys.reglagesMoment),
                         subtitle: texts.of(QuizTextKeys.reglagesMomentTexte, {
@@ -159,17 +175,56 @@ class _SettingsView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  _Group(
+                  if (audioStorage case final storage?)
+                    QuizSettingsGroup(
+                      title: texts.of(QuizTextKeys.reglagesGroupeRecitation),
+                      rows: [
+                        QuizActionRow(
+                          key: const ValueKey('setting-reciter'),
+                          title: texts.of(QuizTextKeys.reglagesRecitateur),
+                          subtitle: texts
+                              .of(QuizTextKeys.reglagesRecitateurBientot, {
+                                'recitateur': texts.of(
+                                  QuizTextKeys.reglagesRecitateurDefaut,
+                                ),
+                              }),
+                        ),
+                        QuizActionRow(
+                          key: const ValueKey('setting-offline'),
+                          title: texts.of(QuizTextKeys.reglagesHorsConnexion),
+                          subtitle: texts.of(
+                            QuizTextKeys.reglagesHorsConnexionTexteLots,
+                          ),
+                          action: texts.of(QuizTextKeys.reglagesGerer),
+                          actionColor: c.green,
+                          onTap: () async {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                settings: const RouteSettings(
+                                  name: QuizAudioStoragePage.routeName,
+                                ),
+                                builder: (_) => QuizAudioStoragePage(
+                                  services: services,
+                                  storage: storage,
+                                ),
+                              ),
+                            );
+                            reload();
+                          },
+                        ),
+                      ],
+                    ),
+                  QuizSettingsGroup(
                     title: texts.of(QuizTextKeys.reglagesGroupeJeu),
                     rows: [
-                      _SwitchRow(
+                      QuizSwitchRow(
                         key: const ValueKey('setting-vibrations'),
                         title: texts.of(QuizTextKeys.reglagesVibrations),
                         value: settings.vibrations,
                         onChanged: (on) =>
                             _save(settings.copyWith(vibrations: on)),
                       ),
-                      _SwitchRow(
+                      QuizSwitchRow(
                         key: const ValueKey('setting-helps'),
                         title: texts.of(QuizTextKeys.reglagesCoupsDePouce),
                         subtitle: texts.of(
@@ -180,10 +235,10 @@ class _SettingsView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  _Group(
+                  QuizSettingsGroup(
                     title: texts.of(QuizTextKeys.reglagesGroupeProgression),
                     rows: [
-                      _ActionRow(
+                      QuizActionRow(
                         key: const ValueKey('setting-reset'),
                         title: texts.of(QuizTextKeys.reglagesRecommencer),
                         subtitle: texts.of(
@@ -199,174 +254,6 @@ class _SettingsView extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Group extends StatelessWidget {
-  final String title;
-  final List<Widget> rows;
-
-  const _Group({required this.title, required this.rows});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 8),
-            child: Text(
-              title,
-              style: QuizTextStyles.poppins(
-                size: 12,
-                weight: FontWeight.w700,
-                letterSpacing: 0.9,
-                color: c.onGold,
-              ),
-            ),
-          ),
-          Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < rows.length; i++) ...[
-                  if (i > 0) Divider(height: 1, color: c.border),
-                  rows[i],
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RowText extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-
-  const _RowText({required this.title, this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: QuizTextStyles.poppins(
-            size: 15,
-            weight: FontWeight.w600,
-            color: c.ink,
-          ),
-        ),
-        if (subtitle != null)
-          Text(
-            subtitle!,
-            style: QuizTextStyles.poppins(
-              size: 12.5,
-              height: 1.35,
-              color: c.inkMuted,
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _SwitchRow extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  const _SwitchRow({
-    super.key,
-    required this.title,
-    required this.value,
-    required this.onChanged,
-    this.subtitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            Expanded(
-              child: _RowText(title: title, subtitle: subtitle),
-            ),
-            const SizedBox(width: 12),
-            Switch(
-              value: value,
-              onChanged: onChanged,
-              activeThumbColor: c.surface,
-              activeTrackColor: c.green,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ActionRow extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String action;
-  final Color actionColor;
-  final VoidCallback onTap;
-
-  const _ActionRow({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.action,
-    required this.actionColor,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 60),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: _RowText(title: title, subtitle: subtitle),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                action,
-                style: QuizTextStyles.poppins(
-                  size: 14,
-                  weight: FontWeight.w700,
-                  color: actionColor,
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
-            ],
-          ),
         ),
       ),
     );

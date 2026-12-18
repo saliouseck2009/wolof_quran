@@ -106,6 +106,51 @@ class QuizAudioCache {
     return rows.single['total'] as int;
   }
 
+  /// Bytes of every cached verse of [reciterId] at [bitrateKbps], by
+  /// `surah:ayah`, as recorded when it was verified.
+  Future<Map<String, int>> entries({
+    required String reciterId,
+    required int bitrateKbps,
+  }) async {
+    final rows = await database.query(
+      QuizSchema.audioCache,
+      columns: ['surah', 'ayah', 'bytes'],
+      where: 'reciter_id = ? AND bitrate_kbps = ?',
+      whereArgs: [reciterId, bitrateKbps],
+    );
+    return {
+      for (final row in rows)
+        '${row['surah']}:${row['ayah']}': row['bytes'] as int,
+    };
+  }
+
+  /// Deletes the cached verses of [reciterId] at [bitrateKbps] that are
+  /// not in [keep] (`surah:ayah`).
+  Future<int> removeExcept(
+    Set<String> keep, {
+    required String reciterId,
+    required int bitrateKbps,
+  }) async {
+    final cached = await entries(
+      reciterId: reciterId,
+      bitrateKbps: bitrateKbps,
+    );
+    var removed = 0;
+    for (final ref in cached.keys) {
+      if (keep.contains(ref)) continue;
+      final parts = ref.split(':');
+      final key = QuizAudioKey(
+        reciterId: reciterId,
+        bitrateKbps: bitrateKbps,
+        surah: int.parse(parts[0]),
+        ayah: int.parse(parts[1]),
+      );
+      await _remove(key, File(p.join(directory.path, key.fileName)));
+      removed++;
+    }
+    return removed;
+  }
+
   Future<void> clear() async {
     await database.delete(QuizSchema.audioDownloadQueue);
     await database.delete(QuizSchema.audioCache);

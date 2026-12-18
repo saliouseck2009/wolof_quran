@@ -99,7 +99,15 @@ class _DevinePageState extends State<DevinePage> {
         controller = await DevineAudioController.registered();
         await controller.queueSeries(session);
         final catalog = await locator<StartDevineUseCase>().devine.catalog();
-        unawaited(controller.queueRemainingLevel(catalog, stats.level));
+        final settings = await services.settings.settings();
+        final rules = await services.rules.rules();
+        unawaited(
+          controller.queueRemainingLevel(
+            catalog,
+            stats.level,
+            wifiOnly: settings.wifiOnly(rules.audioWifiOnlyByDefault),
+          ),
+        );
         final connection = await Connectivity().checkConnectivity();
         wifi =
             connection.contains(ConnectivityResult.wifi) ||

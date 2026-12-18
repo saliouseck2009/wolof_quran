@@ -17,26 +17,146 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
-  static const questionEcouterTafsir = QuizTextKey('question', 'ecouter_tafsir');
-  static const jeuxApresEcouteSousTitre = QuizTextKey('jeux', 'apres_ecoute_sous_titre');
+  static const audioMo = QuizTextKey('audio', 'mo', {'n'});
+  static const audioViderGarder = QuizTextKey('audio', 'vider_garder');
+  static const audioViderConfirmer = QuizTextKey('audio', 'vider_confirmer');
+  static const audioViderTexte = QuizTextKey('audio', 'vider_texte', {
+    'taille',
+  });
+  static const audioViderTitre = QuizTextKey('audio', 'vider_titre');
+  static const audioStockageVider = QuizTextKey('audio', 'stockage_vider', {
+    'taille',
+  });
+  static const audioStockageGarderTexte = QuizTextKey(
+    'audio',
+    'stockage_garder_texte',
+  );
+  static const audioStockageGarder = QuizTextKey('audio', 'stockage_garder');
+  static const audioStockageWifiTexte = QuizTextKey(
+    'audio',
+    'stockage_wifi_texte',
+  );
+  static const audioStockageWifi = QuizTextKey('audio', 'stockage_wifi');
+  static const audioStockageGroupeOptions = QuizTextKey(
+    'audio',
+    'stockage_groupe_options',
+  );
+  static const audioStockageTaillePartielle = QuizTextKey(
+    'audio',
+    'stockage_taille_partielle',
+    {'fait', 'total'},
+  );
+  static const audioStockageTaille = QuizTextKey('audio', 'stockage_taille', {
+    'taille',
+  });
+  static const audioStockageVersetsAVenir = QuizTextKey(
+    'audio',
+    'stockage_versets_a_venir',
+    {'n'},
+  );
+  static const audioStockageVersetsEnCours = QuizTextKey(
+    'audio',
+    'stockage_versets_en_cours',
+    {'n'},
+  );
+  static const audioStockageVersetsAttenteWifi = QuizTextKey(
+    'audio',
+    'stockage_versets_attente_wifi',
+    {'n'},
+  );
+  static const audioStockageVersets = QuizTextKey('audio', 'stockage_versets', {
+    'n',
+  });
+  static const audioStockageDifficile = QuizTextKey(
+    'audio',
+    'stockage_difficile',
+  );
+  static const audioStockageMoyen = QuizTextKey('audio', 'stockage_moyen');
+  static const audioStockageFacile = QuizTextKey('audio', 'stockage_facile');
+  static const audioStockageGroupeDevine = QuizTextKey(
+    'audio',
+    'stockage_groupe_devine',
+  );
+  static const audioStockagePlace = QuizTextKey('audio', 'stockage_place', {
+    'taille',
+  });
+  static const reglagesGerer = QuizTextKey('reglages', 'gerer');
+  static const reglagesHorsConnexionTexteLots = QuizTextKey(
+    'reglages',
+    'hors_connexion_texte_lots',
+  );
+  static const reglagesHorsConnexion = QuizTextKey(
+    'reglages',
+    'hors_connexion',
+  );
+  static const reglagesRecitateurDefaut = QuizTextKey(
+    'reglages',
+    'recitateur_defaut',
+  );
+  static const reglagesRecitateurBientot = QuizTextKey(
+    'reglages',
+    'recitateur_bientot',
+    {'recitateur'},
+  );
+  static const reglagesRecitateur = QuizTextKey('reglages', 'recitateur');
+  static const reglagesGroupeRecitation = QuizTextKey(
+    'reglages',
+    'groupe_recitation',
+  );
+  static const questionEcouterTafsir = QuizTextKey(
+    'question',
+    'ecouter_tafsir',
+  );
+  static const jeuxApresEcouteSousTitre = QuizTextKey(
+    'jeux',
+    'apres_ecoute_sous_titre',
+  );
   static const jeuxApresEcouteTitre = QuizTextKey('jeux', 'apres_ecoute_titre');
-  static const ecouteTafsirIndisponible = QuizTextKey('ecoute', 'tafsir_indisponible');
+  static const ecouteTafsirIndisponible = QuizTextKey(
+    'ecoute',
+    'tafsir_indisponible',
+  );
   static const ecouteIndisponible = QuizTextKey('ecoute', 'indisponible');
-  static const ecouteTuileVideBouton = QuizTextKey('ecoute', 'tuile_vide_bouton');
+  static const ecouteTuileVideBouton = QuizTextKey(
+    'ecoute',
+    'tuile_vide_bouton',
+  );
   static const ecouteTuileVide = QuizTextKey('ecoute', 'tuile_vide');
-  static const ecouteTuileAttente = QuizTextKey('ecoute', 'tuile_attente', {'debut', 'fin', 'sourate'});
-  static const ecouteVoirRecit = QuizTextKey('ecoute', 'voir_recit', {'prophete'});
+  static const ecouteTuileAttente = QuizTextKey('ecoute', 'tuile_attente', {
+    'debut',
+    'fin',
+    'sourate',
+  });
+  static const ecouteVoirRecit = QuizTextKey('ecoute', 'voir_recit', {
+    'prophete',
+  });
   static const ecouteReprendre = QuizTextKey('ecoute', 'reprendre', {'n'});
-  static const ecouteFinTexteErreurs = QuizTextKey('ecoute', 'fin_texte_erreurs');
-  static const ecouteFinTexte = QuizTextKey('ecoute', 'fin_texte', {'debut', 'fin', 'sourate'});
-  static const ecouteFinScore = QuizTextKey('ecoute', 'fin_score', {'n', 'total'});
+  static const ecouteFinTexteErreurs = QuizTextKey(
+    'ecoute',
+    'fin_texte_erreurs',
+  );
+  static const ecouteFinTexte = QuizTextKey('ecoute', 'fin_texte', {
+    'debut',
+    'fin',
+    'sourate',
+  });
+  static const ecouteFinScore = QuizTextKey('ecoute', 'fin_score', {
+    'n',
+    'total',
+  });
   static const ecouteFinTitre = QuizTextKey('ecoute', 'fin_titre');
   static const ecouteReecouter = QuizTextKey('ecoute', 'reecouter', {'n'});
-  static const ecouteQuestionCarte = QuizTextKey('ecoute', 'question_carte', {'debut', 'fin'});
+  static const ecouteQuestionCarte = QuizTextKey('ecoute', 'question_carte', {
+    'debut',
+    'fin',
+  });
   static const ecoutePlusTard = QuizTextKey('ecoute', 'plus_tard');
   static const ecouteRepondre = QuizTextKey('ecoute', 'repondre');
   static const ecouteCarteInfo = QuizTextKey('ecoute', 'carte_info');
-  static const ecouteCarteQuestion = QuizTextKey('ecoute', 'carte_question', {'debut', 'fin'});
+  static const ecouteCarteQuestion = QuizTextKey('ecoute', 'carte_question', {
+    'debut',
+    'fin',
+  });
   static const ecouteCarteLabel = QuizTextKey('ecoute', 'carte_label', {'n'});
   static const epreuveVersetQuestion = QuizTextKey(
     'epreuve',
@@ -792,6 +912,35 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    audioMo,
+    audioViderGarder,
+    audioViderConfirmer,
+    audioViderTexte,
+    audioViderTitre,
+    audioStockageVider,
+    audioStockageGarderTexte,
+    audioStockageGarder,
+    audioStockageWifiTexte,
+    audioStockageWifi,
+    audioStockageGroupeOptions,
+    audioStockageTaillePartielle,
+    audioStockageTaille,
+    audioStockageVersetsAVenir,
+    audioStockageVersetsEnCours,
+    audioStockageVersetsAttenteWifi,
+    audioStockageVersets,
+    audioStockageDifficile,
+    audioStockageMoyen,
+    audioStockageFacile,
+    audioStockageGroupeDevine,
+    audioStockagePlace,
+    reglagesGerer,
+    reglagesHorsConnexionTexteLots,
+    reglagesHorsConnexion,
+    reglagesRecitateurDefaut,
+    reglagesRecitateurBientot,
+    reglagesRecitateur,
+    reglagesGroupeRecitation,
     questionEcouterTafsir,
     jeuxApresEcouteSousTitre,
     jeuxApresEcouteTitre,

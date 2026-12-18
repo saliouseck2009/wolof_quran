@@ -29,6 +29,22 @@ void main() {
       expect(rules.isGameEnabled('question_du_jour'), isTrue);
       expect(rules.isGameEnabled('manche_rapide'), isTrue);
       expect(rules.quickRoundQuestionCount, 3);
+      expect(rules.audioWifiOnlyByDefault, isTrue);
+    });
+
+    test('« Seulement en Wi-Fi » by default comes from regles.audio', () {
+      expect(
+        QuizRulesModel.fromJson({
+          'audio': {'wifi_seulement_par_defaut': false},
+        }).audioWifiOnlyByDefault,
+        isFalse,
+      );
+      expect(
+        QuizRulesModel.fromJson({
+          'audio': {'wifi_seulement_par_defaut': 'oui'},
+        }).audioWifiOnlyByDefault,
+        isTrue,
+      );
     });
 
     test('the defaults match the published pack', () async {

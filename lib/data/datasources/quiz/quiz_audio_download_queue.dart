@@ -75,6 +75,43 @@ class QuizAudioDownloadQueue {
     if (_networkSubscription != null) unawaited(runReady());
   }
 
+  /// Applies « Seulement en Wi-Fi » to the queued work of [purpose]. The
+  /// excerpts of the series being played keep the mobile network.
+  Future<void> setWifiOnly(bool wifiOnly, {String purpose = 'level'}) async {
+    await database.update(
+      QuizSchema.audioDownloadQueue,
+      {
+        'wifi_only': wifiOnly ? 1 : 0,
+        'updated_at': _now().millisecondsSinceEpoch,
+      },
+      where: "purpose = ? AND state != 'failed'",
+      whereArgs: [purpose],
+    );
+    if (_networkSubscription != null) unawaited(runReady());
+  }
+
+  /// Groups of [purpose] with work left, and whether all of it waits for
+  /// Wi-Fi.
+  Future<Map<String, bool>> pendingGroups({String purpose = 'level'}) async {
+    final rows = await database.rawQuery(
+      'SELECT group_id, MIN(wifi_only) AS wifi_only '
+      'FROM ${QuizSchema.audioDownloadQueue} '
+      "WHERE purpose = ? AND state != 'failed' GROUP BY group_id",
+      [purpose],
+    );
+    return {
+      for (final row in rows)
+        row['group_id'] as String: (row['wifi_only'] as int) == 1,
+    };
+  }
+
+  /// True when the device has Wi-Fi (or a wired network).
+  Future<bool> hasWifi() async {
+    final connection = await network.current();
+    return connection.contains(ConnectivityResult.wifi) ||
+        connection.contains(ConnectivityResult.ethernet);
+  }
+
   Future<void> runReady() => _running ??= _drain().whenComplete(() {
     _running = null;
   });

@@ -33,6 +33,14 @@ class QuizSettings extends Equatable {
   /// Stories whose « Nouvelle médaille » was shown.
   final Set<String> medalsSeen;
 
+  /// « Seulement en Wi-Fi » for the Devine lots; null until the user
+  /// chooses, then `regles.audio.wifi_seulement_par_defaut` applies.
+  final bool? audioWifiOnly;
+
+  /// « Garder les versets écoutés »: off removes the cached verses that
+  /// belong to no Devine lot.
+  final bool keepListenedVerses;
+
   const QuizSettings({
     this.reminderEnabled = false,
     this.reminderMoment = ReminderMoment.fajr,
@@ -40,7 +48,12 @@ class QuizSettings extends Equatable {
     this.vibrations = true,
     this.helps = true,
     this.medalsSeen = const {},
+    this.audioWifiOnly,
+    this.keepListenedVerses = true,
   });
+
+  /// « Seulement en Wi-Fi » as it applies, with the rules' default.
+  bool wifiOnly(bool byDefault) => audioWifiOnly ?? byDefault;
 
   QuizSettings copyWith({
     bool? reminderEnabled,
@@ -49,6 +62,8 @@ class QuizSettings extends Equatable {
     bool? vibrations,
     bool? helps,
     Set<String>? medalsSeen,
+    bool? audioWifiOnly,
+    bool? keepListenedVerses,
   }) => QuizSettings(
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMoment: reminderMoment ?? this.reminderMoment,
@@ -56,6 +71,8 @@ class QuizSettings extends Equatable {
     vibrations: vibrations ?? this.vibrations,
     helps: helps ?? this.helps,
     medalsSeen: medalsSeen ?? this.medalsSeen,
+    audioWifiOnly: audioWifiOnly ?? this.audioWifiOnly,
+    keepListenedVerses: keepListenedVerses ?? this.keepListenedVerses,
   );
 
   @override
@@ -66,5 +83,7 @@ class QuizSettings extends Equatable {
     vibrations,
     helps,
     medalsSeen,
+    audioWifiOnly,
+    keepListenedVerses,
   ];
 }

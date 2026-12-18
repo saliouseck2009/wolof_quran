@@ -58,6 +58,10 @@ class QuizRules extends Equatable {
   /// midnight, by `fajr`, `midi`, `soir`.
   final Map<String, int> reminderMinutes;
 
+  /// Devine lots wait for Wi-Fi until the user says otherwise
+  /// (`audio.wifi_seulement_par_defaut`).
+  final bool audioWifiOnlyByDefault;
+
   const QuizRules({
     required this.reviewStepsDays,
     required this.errorReturnStep,
@@ -67,6 +71,7 @@ class QuizRules extends Equatable {
     required this.activeWaves,
     this.gracePerWeek = 1,
     this.reminderMinutes = _defaultReminderMinutes,
+    this.audioWifiOnlyByDefault = true,
   });
 
   static const Map<String, int> _defaultReminderMinutes = {
@@ -156,5 +161,6 @@ class QuizRules extends Equatable {
     activeWaves,
     gracePerWeek,
     reminderMinutes,
+    audioWifiOnlyByDefault,
   ];
 }

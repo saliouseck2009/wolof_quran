@@ -1,0 +1,30 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wolof_quran/data/repositories/quiz/quiz_settings_repository_impl.dart';
+
+void main() {
+  test('audio options: Wi-Fi follows the rules until chosen, reset', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = QuizSettingsRepositoryImpl(
+      await SharedPreferences.getInstance(),
+    );
+
+    var settings = await repository.settings();
+    expect(settings.audioWifiOnly, isNull);
+    expect(settings.wifiOnly(true), isTrue);
+    expect(settings.wifiOnly(false), isFalse);
+    expect(settings.keepListenedVerses, isTrue);
+
+    await repository.save(
+      settings.copyWith(audioWifiOnly: false, keepListenedVerses: false),
+    );
+    settings = await repository.settings();
+    expect(settings.wifiOnly(true), isFalse);
+    expect(settings.keepListenedVerses, isFalse);
+
+    await repository.reset();
+    settings = await repository.settings();
+    expect(settings.audioWifiOnly, isNull);
+    expect(settings.keepListenedVerses, isTrue);
+  });
+}

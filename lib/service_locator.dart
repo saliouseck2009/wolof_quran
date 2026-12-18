@@ -88,6 +88,7 @@ import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/repositories/quiz/epreuve_repository_impl.dart';
+import 'data/repositories/quiz/quiz_audio_storage_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
 import 'domain/repositories/practice_activity_repository.dart';
@@ -99,6 +100,7 @@ import 'domain/repositories/quiz/quiz_settings_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/repositories/quiz/devine_repository.dart';
+import 'domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import 'domain/repositories/quiz/epreuve_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
@@ -563,5 +565,16 @@ Future<void> initializeQuizAudioDownloads() async {
         await source.verse(key.surah, key.ayah) != null,
   );
   locator.registerSingleton<QuizAudioDownloadQueue>(queue);
+  final storage = QuizAudioStorageRepositoryImpl(
+    cache: cache,
+    queue: queue,
+    lots: QuizAudioLotRefs.devineLots(pack),
+    expectedBytes: lengths,
+    reciterId: 'basfar',
+    bitrateKbps: 32,
+  );
+  locator.registerSingleton<QuizAudioStorageRepository>(storage);
+  final settings = await locator<QuizSettingsRepository>().settings();
+  if (!settings.keepListenedVerses) await storage.removeListenedVerses();
   await queue.start();
 }

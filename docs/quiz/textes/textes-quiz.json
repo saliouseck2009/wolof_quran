@@ -275,7 +275,10 @@
     "groupe_jeu": "PENDANT LE JEU",
     "groupe_progression": "MA PROGRESSION",
     "changer": "Changer",
-    "moment_texte": "{moment} · {heure}"
+    "moment_texte": "{moment} · {heure}",
+    "groupe_recitation": "RÉCITATION (DEVINE LA SOURATE)",
+    "recitateur_bientot": "{recitateur} · d'autres récitateurs bientôt",
+    "hors_connexion_texte_lots": "Les extraits de Devine restent sur le téléphone"
   },
   "partage": {
     "_info": "L'image 9:16 est générée par l'app : icône de l'app, médaille, nom « Coran Wolof », mention des stores ou QR code. Les liens complets vont dans le message de partage.",
@@ -314,7 +317,29 @@
     "erreur_titre": "Le son ne charge pas",
     "erreur_texte": "Cette question ne compte pas tant que tu n'as pas pu l'entendre ou la lire.",
     "erreur_reessayer": "Réessayer",
-    "erreur_lire": "Lire le verset"
+    "erreur_lire": "Lire le verset",
+    "stockage_place": "{taille} sur ce téléphone",
+    "stockage_groupe_devine": "DEVINE LA SOURATE",
+    "stockage_facile": "Facile",
+    "stockage_moyen": "Moyen",
+    "stockage_difficile": "Difficile",
+    "stockage_versets": "{n} versets",
+    "stockage_versets_attente_wifi": "{n} versets · attend le Wi-Fi",
+    "stockage_versets_en_cours": "{n} versets · en cours",
+    "stockage_versets_a_venir": "{n} versets · arrive quand tu joues ce niveau",
+    "stockage_taille": "{taille}",
+    "stockage_taille_partielle": "{fait} / {total}",
+    "stockage_groupe_options": "OPTIONS",
+    "stockage_wifi": "Seulement en Wi-Fi",
+    "stockage_wifi_texte": "Sauf les extraits de la partie en cours (environ 1 Mo)",
+    "stockage_garder": "Garder les versets écoutés",
+    "stockage_garder_texte": "Ils restent à écouter sans connexion",
+    "stockage_vider": "Vider le cache audio ({taille})",
+    "vider_titre": "Vider le cache audio ?",
+    "vider_texte": "Les récitations enregistrées ({taille}) seront supprimées. Elles se téléchargeront de nouveau quand tu joueras.",
+    "vider_confirmer": "Oui, vider le cache",
+    "vider_garder": "Garder les récitations",
+    "mo": "{n} Mo"
   },
   "devine": {
     "titre": "Devine la sourate",
