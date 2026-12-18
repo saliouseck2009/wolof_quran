@@ -126,6 +126,8 @@ class AfterListeningTracker {
   }
 
   Future<void> _onVerse(VerseCompletedEvent event) async {
+    // The introduction of a surah (file 000) is not a verse.
+    if (event.ayah < 1) return;
     final run = _run;
     if (run != null &&
         run.surah == event.surah &&

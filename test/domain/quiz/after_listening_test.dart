@@ -81,6 +81,36 @@ void main() {
       expect(verseAtGlobalIndex(spans, 3)?.ayah, 1);
       expect(verseAtGlobalIndex(spans, 101), isNull);
     });
+
+    test('a full surah starts with its introduction, file 000', () {
+      const spans = [
+        PlaylistSpan(
+          surah: 112,
+          reciterId: 'imam',
+          startIndex: 0,
+          length: 5,
+          firstAyah: 1,
+          filePaths: [
+            '/a/112/112-000.mp3',
+            '/a/112/112-001.mp3',
+            '/a/112/112-002.mp3',
+            '/a/112/112-003.mp3',
+            '/a/112/112-004.mp3',
+          ],
+        ),
+      ];
+      expect(verseAtGlobalIndex(spans, 0)?.ayah, 0);
+      expect(verseAtGlobalIndex(spans, 1)?.ayah, 1);
+      expect(verseAtGlobalIndex(spans, 4)?.ayah, 4);
+    });
+
+    test('the introduction never counts in a passage', () async {
+      final t = tracker();
+      await listen(t, 18, [0, 1, 2, 3, 4]);
+      expect(await passages.latestPending(), isNull);
+      await listen(t, 18, [5]);
+      expect((await passages.latestPending())!.startAyah, 1);
+    });
   });
 
   group('passages', () {

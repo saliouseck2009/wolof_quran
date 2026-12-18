@@ -389,6 +389,7 @@ class AudioPlayerService {
         startIndex: segment.startIndex,
         length: segment.length,
         firstAyah: segment.firstAyahNumber,
+        filePaths: segment.filePaths,
       ),
   ];
 
@@ -427,12 +428,15 @@ class AudioPlayerService {
   Future<bool> playFromAyah({required int surah, required int ayah}) async {
     if (!_isPlayingPlaylist || quizAudioActive) return false;
     for (final segment in _segments) {
-      final local = ayah - segment.firstAyahNumber;
-      if (segment.surahNumber != surah ||
-          local < 0 ||
-          local >= segment.length) {
-        continue;
+      if (segment.surahNumber != surah) continue;
+      var local = segment.filePaths.indexWhere(
+        (path) => ayahOfTafsirFile(path) == ayah,
+      );
+      if (local < 0 &&
+          segment.filePaths.every((path) => ayahOfTafsirFile(path) == null)) {
+        local = ayah - segment.firstAyahNumber;
       }
+      if (local < 0 || local >= segment.length) continue;
       await _audioPlayer.seek(Duration.zero, index: segment.startIndex + local);
       // `play()` completes when playback stops; do not wait for it.
       unawaited(_audioPlayer.play());

@@ -27,7 +27,14 @@ class SurahFullscreenPlayer extends StatelessWidget {
         if ((state.uiState == SurahMiniPlayerUiState.hidden ||
                 !state.hasActiveSurah) &&
             Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
+          // A quiz screen opened from the player (« Après l'écoute ») can be
+          // on top: remove this route only, never the screen above it.
+          final route = ModalRoute.of(context);
+          if (route != null && !route.isCurrent) {
+            Navigator.of(context).removeRoute(route);
+          } else {
+            Navigator.of(context).pop();
+          }
         }
       },
       builder: (context, state) {

@@ -42,6 +42,7 @@ class PlaylistSpan {
     required this.startIndex,
     required this.length,
     required this.firstAyah,
+    this.filePaths = const [],
   });
 
   final int surah;
@@ -49,6 +50,20 @@ class PlaylistSpan {
   final int startIndex;
   final int length;
   final int firstAyah;
+
+  /// The tafsir files, named `SSS-AAA.mp3`. A full surah starts with its
+  /// introduction, `SSS-000.mp3`, so the verse comes from the name when it
+  /// can be read.
+  final List<String> filePaths;
+}
+
+final _ayahFileName = RegExp(r'(\d{3})-(\d{3})\.[a-zA-Z0-9]+$');
+
+/// The verse of a tafsir file named `SSS-AAA.mp3` (0 for the
+/// introduction), or null for another name.
+int? ayahOfTafsirFile(String path) {
+  final match = _ayahFileName.firstMatch(path);
+  return match == null ? null : int.parse(match.group(2)!);
 }
 
 /// The verse held by the track at [globalIndex] of a queue made of [spans]
@@ -60,9 +75,13 @@ class PlaylistSpan {
   for (final span in spans) {
     if (globalIndex >= span.startIndex &&
         globalIndex < span.startIndex + span.length) {
+      final local = globalIndex - span.startIndex;
+      final named = local < span.filePaths.length
+          ? ayahOfTafsirFile(span.filePaths[local])
+          : null;
       return (
         surah: span.surah,
-        ayah: span.firstAyah + globalIndex - span.startIndex,
+        ayah: named ?? span.firstAyah + local,
         reciterId: span.reciterId,
       );
     }

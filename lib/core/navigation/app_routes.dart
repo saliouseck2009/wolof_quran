@@ -271,9 +271,12 @@ class AppRoutes {
     required Widget view,
     required RouteSettings settings,
   }) {
+    // The quiz screens keep their bottom (answers, helps, « Continuer »):
+    // the tafsir mini-player is not drawn over them, the tafsir goes on.
+    final quiz = settings.name?.startsWith('/quiz') ?? false;
     return MaterialPageRoute(
       settings: settings,
-      builder: (_) => GlobalMiniPlayerShell(child: view),
+      builder: (_) => quiz ? view : GlobalMiniPlayerShell(child: view),
     );
   }
 
