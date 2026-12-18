@@ -14,7 +14,11 @@ import '../../entities/quiz/recits_catalog.dart';
 import '../../entities/quiz/session/quiz_session.dart';
 import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
+import '../../repositories/quiz/quiz_texts_repository.dart';
+import '../../repositories/quiz/devine_repository.dart';
+import '../../repositories/quiz/epreuve_repository.dart';
 import '../../repositories/quiz/recits_repository.dart';
+import 'quiz_review_variants.dart';
 
 /// Builds the frozen snapshot of a story question, choices shuffled.
 QuizItem recitItem(
@@ -68,7 +72,9 @@ Future<QuizSession> dropWithdrawnItems(
 ) async {
   final withdrawn = {
     for (var i = 0; i < session.items.length; i++)
-      if (catalog.question(session.items[i].questionId) == null) i,
+      if (session.items[i].game == 'recits' &&
+          catalog.question(session.items[i].questionId) == null)
+        i,
   };
   if (withdrawn.isEmpty) return session;
   log(
@@ -180,6 +186,9 @@ class StartRevisionUseCase {
   final QuizRulesRepository _rules;
   final QuizProgressRepository _progress;
   final QuizClock _clock;
+  final DevineRepository? _devine;
+  final EpreuveRepository? _epreuve;
+  final QuizTextsRepository? _texts;
   final Random _random;
   final Uuid _uuid;
 
@@ -188,9 +197,15 @@ class StartRevisionUseCase {
     this._rules,
     this._progress,
     this._clock, {
+    DevineRepository? devine,
+    EpreuveRepository? epreuve,
+    QuizTextsRepository? texts,
     Random? random,
     Uuid uuid = const Uuid(),
-  }) : _random = random ?? Random(),
+  }) : _devine = devine,
+       _epreuve = epreuve,
+       _texts = texts,
+       _random = random ?? Random(),
        _uuid = uuid;
 
   static const String ref = 'revision';
@@ -213,6 +228,30 @@ class StartRevisionUseCase {
     final items = <QuizItem>[];
     for (final card in cards) {
       final value = card.key.value;
+      if (value.startsWith('devine:') && _devine != null && _texts != null) {
+        final item = devineReviewItem(
+          card,
+          await _devine.catalog(),
+          await _texts.texts(),
+          _random,
+        );
+        if (item != null) items.add(item);
+        continue;
+      }
+      if (value.startsWith('epreuve:') && _epreuve != null && _texts != null) {
+        try {
+          final item = epreuveReviewItem(
+            card,
+            await _epreuve.catalog(),
+            await _texts.texts(),
+            _random,
+          );
+          if (item != null) items.add(item);
+        } on StateError {
+          // The Epreuve pack is installed only when its feature opens.
+        }
+        continue;
+      }
       if (!value.startsWith('recit:')) {
         log('StartRevision: no revision yet for $value');
         continue;

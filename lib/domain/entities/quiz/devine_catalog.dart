@@ -130,28 +130,40 @@ List<DevinePick> drawDevineSeries({
   final result = <DevinePick>[];
   var previousWrong = <int>{};
   for (final excerpt in chosen) {
-    final surahLength = quran.getVerseCount(excerpt.surah);
-    final juz = quran.getJuzNumber(excerpt.surah, excerpt.startAyah);
-    final related = [
-      for (var surah = 1; surah <= 114; surah++)
-        if (surah != excerpt.surah &&
-            (quran.getJuzNumber(surah, 1) == juz ||
-                (quran.getVerseCount(surah) - surahLength).abs() <=
-                    max(5, surahLength ~/ 3)))
-          surah,
-    ]..shuffle(random);
-    final alternatives = [
-      ...related.where((surah) => !previousWrong.contains(surah)),
-      ...related.where(previousWrong.contains),
-      for (var surah = 1; surah <= 114; surah++)
-        if (surah != excerpt.surah && !related.contains(surah)) surah,
-    ];
-    final wrong = alternatives.take(2).toList();
-    previousWrong = wrong.toSet();
-    final choices = [excerpt.surah, ...wrong]..shuffle(random);
+    final choices = devineChoicesFor(
+      excerpt,
+      random,
+      previousWrong: previousWrong,
+    );
+    previousWrong = choices.where((surah) => surah != excerpt.surah).toSet();
     result.add(DevinePick(excerpt, choices));
   }
   return result;
+}
+
+/// Reuses the same plausible distractors in a game and in revision.
+List<int> devineChoicesFor(
+  DevineExcerpt excerpt,
+  Random random, {
+  Set<int> previousWrong = const {},
+}) {
+  final surahLength = quran.getVerseCount(excerpt.surah);
+  final juz = quran.getJuzNumber(excerpt.surah, excerpt.startAyah);
+  final related = [
+    for (var surah = 1; surah <= 114; surah++)
+      if (surah != excerpt.surah &&
+          (quran.getJuzNumber(surah, 1) == juz ||
+              (quran.getVerseCount(surah) - surahLength).abs() <=
+                  max(5, surahLength ~/ 3)))
+        surah,
+  ]..shuffle(random);
+  final alternatives = [
+    ...related.where((surah) => !previousWrong.contains(surah)),
+    ...related.where(previousWrong.contains),
+    for (var surah = 1; surah <= 114; surah++)
+      if (surah != excerpt.surah && !related.contains(surah)) surah,
+  ];
+  return [excerpt.surah, ...alternatives.take(2)]..shuffle(random);
 }
 
 const devineLevels = ['facile', 'moyen', 'difficile'];

@@ -10,6 +10,7 @@ import 'quiz_loading.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
 import 'revision_end_page.dart';
+import 'revision_cue.dart';
 
 /// FunRevQ: the revision played with the question engine, under a neutral
 /// band (« مراجعة », « RÉVISION »). Closing keeps the revision for later.
@@ -34,7 +35,6 @@ class RevisionGamePage extends StatelessWidget {
           });
           return const SizedBox.shrink();
         }
-        final texts = resources.texts;
         return BlocProvider(
           create: (_) => QuizGameCubit(
             session,
@@ -51,22 +51,59 @@ class RevisionGamePage extends StatelessWidget {
                   RevisionEndPage.routeName,
                   arguments: RevisionEndArguments(state.session),
                 ),
-            child: QuizQuestionView(
-              texts: texts,
-              verses: resources.verses,
-              chrome: QuizQuestionChrome(
-                helpsEnabled: resources.helpsEnabled,
-                vibrations: resources.vibrations,
-                cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
-                cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),
-                tone: QuizCardTone.revision,
-                segmented: false,
-              ),
-              onClose: () => Navigator.of(context).pop(),
-            ),
+            child: _RevisionQuestion(resources: resources),
           ),
         );
       },
+    );
+  }
+}
+
+class _RevisionQuestion extends StatefulWidget {
+  const _RevisionQuestion({required this.resources});
+
+  final QuizResources resources;
+
+  @override
+  State<_RevisionQuestion> createState() => _RevisionQuestionState();
+}
+
+class _RevisionQuestionState extends State<_RevisionQuestion> {
+  final ValueNotifier<bool> answerReady = ValueNotifier(true);
+
+  @override
+  void dispose() {
+    answerReady.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final resources = widget.resources;
+    final texts = resources.texts;
+    return QuizQuestionView(
+      texts: texts,
+      verses: resources.verses,
+      chrome: QuizQuestionChrome(
+        helpsEnabled: resources.helpsEnabled,
+        vibrations: resources.vibrations,
+        answerEnabled: answerReady,
+        cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
+        cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),
+        questionLead: (_, item) => item.game == 'recits'
+            ? null
+            : RevisionCue(
+                key: ValueKey('revision-cue-${item.questionId}'),
+                item: item,
+                texts: texts,
+                onAnswerReady: (ready) {
+                  if (mounted) answerReady.value = ready;
+                },
+              ),
+        tone: QuizCardTone.revision,
+        segmented: false,
+      ),
+      onClose: () => Navigator.of(context).pop(),
     );
   }
 }

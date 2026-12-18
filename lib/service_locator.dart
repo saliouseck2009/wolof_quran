@@ -78,6 +78,7 @@ import 'data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'data/repositories/quiz/devine_repository_impl.dart';
+import 'data/repositories/quiz/epreuve_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
 import 'domain/entities/quiz/quiz_features.dart';
@@ -90,6 +91,7 @@ import 'domain/repositories/quiz/quiz_settings_repository.dart';
 import 'domain/repositories/quiz/quiz_texts_repository.dart';
 import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/repositories/quiz/devine_repository.dart';
+import 'domain/repositories/quiz/epreuve_repository.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/medal_usecases.dart';
@@ -284,6 +286,9 @@ void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<DevineRepository>(
     () => DevineRepositoryImpl(locator<QuizContentStore>()),
   );
+  locator.registerLazySingleton<EpreuveRepository>(
+    () => EpreuveRepositoryImpl(locator<QuizContentStore>()),
+  );
   locator.registerLazySingletonAsync<QuizDevineLocalDataSource>(
     () async =>
         QuizDevineLocalDataSource(await locator<DatabaseHelper>().database),
@@ -353,7 +358,15 @@ void _registerQuiz(SharedPreferences prefs) {
       progress: progress,
       clock: clock,
       startManche: StartMancheUseCase(recits, rules, progress, clock),
-      startRevision: StartRevisionUseCase(recits, rules, progress, clock),
+      startRevision: StartRevisionUseCase(
+        recits,
+        rules,
+        progress,
+        clock,
+        devine: locator<DevineRepository>(),
+        epreuve: locator<EpreuveRepository>(),
+        texts: locator<QuizTextsRepository>(),
+      ),
       startQuickRound: StartQuickRoundUseCase(recits, rules, progress, clock),
       startDailyQuestion: StartDailyQuestionUseCase(
         recits,

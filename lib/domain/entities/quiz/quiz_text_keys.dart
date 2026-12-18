@@ -17,6 +17,14 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const epreuveVersetQuestion = QuizTextKey(
+    'epreuve',
+    'verset_question',
+  );
+  static const epreuveTraductionQuestion = QuizTextKey(
+    'epreuve',
+    'traduction_question',
+  );
   static const devineErreurLecture = QuizTextKey('devine', 'erreur_lecture');
   static const devineChoisirMode = QuizTextKey('devine', 'choisir_mode');
   static const devineQuitter = QuizTextKey('devine', 'quitter');
@@ -763,6 +771,8 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    epreuveVersetQuestion,
+    epreuveTraductionQuestion,
     devineErreurLecture,
     devineChoisirMode,
     devineQuitter,

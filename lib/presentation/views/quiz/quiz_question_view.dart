@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,6 +36,12 @@ class QuizQuestionChrome {
   /// question of the day has a header of its own).
   final Widget Function(BuildContext context, QuizGameState state)? header;
 
+  /// A verse or playback cue before the prompt, used by mixed revisions.
+  final Widget? Function(BuildContext context, QuizItem item)? questionLead;
+
+  /// The cue can hold answers until an excerpt is heard or reading chosen.
+  final ValueListenable<bool>? answerEnabled;
+
   /// Replaces the result panel (the question of the day has its own
   /// actions after the answer).
   final Widget Function(
@@ -56,6 +63,8 @@ class QuizQuestionChrome {
     this.tone = QuizCardTone.story,
     this.segmented = true,
     this.header,
+    this.questionLead,
+    this.answerEnabled,
     this.resultPanel,
     this.helpsEnabled = true,
     this.vibrations = true,
@@ -106,6 +115,9 @@ class QuizQuestionView extends StatelessWidget {
           final item = state.item;
           if (item == null) return Scaffold(backgroundColor: c.background);
           final showingResult = state.phase == QuizGamePhase.result;
+          final lead = showingResult
+              ? null
+              : chrome.questionLead?.call(context, item);
           return Scaffold(
             backgroundColor: c.background,
             body: SafeArea(
@@ -142,6 +154,10 @@ class QuizQuestionView extends StatelessWidget {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
+                                    if (lead != null) ...[
+                                      lead,
+                                      const SizedBox(height: 16),
+                                    ],
                                     if (showingResult)
                                       Text(
                                         item.question,
@@ -165,20 +181,27 @@ class QuizQuestionView extends StatelessWidget {
                                       i++
                                     ) ...[
                                       if (i > 0) const SizedBox(height: 12),
-                                      QuizAnswerButton(
-                                        key: ValueKey('answer-$i'),
-                                        letter: _letters[i],
-                                        text: item.choices[i].text,
-                                        state: _answerState(state, item, i),
-                                        onTap:
-                                            state.phase ==
-                                                    QuizGamePhase.answering &&
-                                                state.help.removedChoice != i
-                                            ? () => context
-                                                  .read<QuizGameCubit>()
-                                                  .answer(i)
-                                            : null,
-                                      ),
+                                      if (chrome.answerEnabled == null)
+                                        _answerButton(
+                                          context,
+                                          state,
+                                          item,
+                                          i,
+                                          enabled: true,
+                                        )
+                                      else
+                                        ValueListenableBuilder<bool>(
+                                          valueListenable:
+                                              chrome.answerEnabled!,
+                                          builder: (context, enabled, _) =>
+                                              _answerButton(
+                                                context,
+                                                state,
+                                                item,
+                                                i,
+                                                enabled: enabled,
+                                              ),
+                                        ),
                                     ],
                                     if (state.error != null) ...[
                                       const SizedBox(height: 12),
@@ -221,6 +244,25 @@ class QuizQuestionView extends StatelessWidget {
       ),
     );
   }
+
+  Widget _answerButton(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+    int i, {
+    required bool enabled,
+  }) => QuizAnswerButton(
+    key: ValueKey('answer-$i'),
+    letter: _letters[i],
+    text: item.choices[i].text,
+    state: _answerState(state, item, i),
+    onTap:
+        enabled &&
+            state.phase == QuizGamePhase.answering &&
+            state.help.removedChoice != i
+        ? () => context.read<QuizGameCubit>().answer(i)
+        : null,
+  );
 
   static QuizAnswerState _answerState(
     QuizGameState state,

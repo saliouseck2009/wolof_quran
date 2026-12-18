@@ -24,10 +24,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Bloc A** : proposition `PROPOSITION-BLOC-A-PHASE-3.md` validée le 17/12 ; coordinateur, cinq tables v7, reprise du tafsir et commandes du casque.
 - [ ] **Relire les 52 extraits exclus en lecture** de `verification/devine-exclus-lecture.md` (Q4). Non bloquant pour poursuivre D1 ; à confirmer avant la recette.
-- [ ] **Avant la sortie de la 1.6.0** : relire les clés `question.devine_question`, `audio.*` et `devine.*` dans le journal et publier le contenu local reconstruit (`20261217-7c5948a0` pour l'instant) si les textes de la phase 3 sont finalisés et si tu demandes sa mise en ligne.
+- [ ] **Avant la sortie de la 1.6.0** : relire les clés `question.devine_question`, `audio.*`, `devine.*` et `epreuve.*` dans le journal et publier le contenu local reconstruit (`20261218-02565136` pour l'instant) si les textes de la phase 3 sont finalisés et si tu demandes sa mise en ligne.
 - [ ] **Avant la sortie de la 1.6.0** : envoyer le mail sur les conditions d'Islamic Network (L3, déjà rédigé) et vérifier qu'EveryAyah accepte l'usage prévu (téléchargement direct par l'app, rien de republié). Dans le même mail, demander à EveryAyah si l'app peut proposer des paquets par niveau hébergés chez nous (moins de requêtes ; facultatif).
 - [ ] **Maquettes M4** : Devine sans son (« Continuer en lecture » proposé, plus de bascule automatique) et progression séparée écoute / lecture (lignes 4 et 14). Non bloquant : le plan fait foi.
 - [ ] **Point B, à vérifier sur appareil ou simulateur contrôlable** : jouer une série Devine en écoute ; contrôler le son et la basmala, puis le passage proposé vers la lecture. Le build iOS et le hot restart passent, mais la fenêtre du simulateur n'est pas accessible dans cette session.
+- [ ] **Relire la règle de repli de la révision Devine** : si un extrait n'est pas déjà en cache, FunRevQ propose « Lire le verset » et attend ce choix avant d'autoriser la réponse, même pour une carte créée en écoute ; à confirmer pour les extraits exclus du mode lecture.
 - [ ] **Après acceptation de la 1.6.0** : activer la vague 2 dans `regles.json` (`vagues_actives` : `[1, 2]`, `jeux.devine.active` : `true`), reconstruire et publier le contenu.
 - [ ] Décider s'il faut des sons d'interface une fois le coordinateur audio en place (Q6 de la phase 2).
 

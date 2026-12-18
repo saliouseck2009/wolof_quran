@@ -339,6 +339,10 @@
     "choisir_mode": "Choisis comment jouer",
     "erreur_lecture": "Ce passage n'est pas disponible en lecture. Essaie l'écoute."
   },
+  "epreuve": {
+    "traduction_question": "Quelle est sa traduction ?",
+    "verset_question": "Quel est ce verset en arabe ?"
+  },
   "contenu": {
     "_info": "Écrans affichés avant que ce pack soit installé (FunContenuPrep, FunContenuHorsLigne) : l'app en garde une copie dans son code (quiz_bootstrap_texts.dart), un test vérifie que les deux sont identiques.",
     "titre": "Quiz",
