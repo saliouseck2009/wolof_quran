@@ -16,7 +16,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
-- **Prochaine étape** : R1 et le point d'arrêt A sont terminés. Attendre la demande de Saliou avant de commencer R3 (fil), conformément au brief.
+- **Prochaine étape** : poursuivre R3 : actions de carte, marquage vue vérifié dans le fil, tests de navigation et recette ; puis enchaîner R4, R6 et R5 jusqu'au point B.
 - Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -51,6 +51,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 18/12/2026 · Codex (GPT-5.6) · R3 en cours
+
+- Dernier commit de travail : `db38923` (`Build the reminder feed`) ; la présente mise à jour est commitée juste après.
+- Fait : R3 commencé avec le fil vertical, onglets Rappels/Invocations, tri daily en tête, exclusion des mises en garde et marquage d'une carte vue après deux secondes ; tests du dépôt et du widget verts.
+- En cours : actions Garder/Partager/Coran, navigation complète et recette du point B.
+- Prochaine étape : compléter R3 puis poursuivre dans l'ordre du brief, sans déclarer le point B avant R3–R6.
+- En attente de Saliou : aucune validation intermédiaire ; le point B sera le prochain arrêt.
 
 ### 18/12/2026 · Codex (GPT-5.6) · point d'arrêt A
 

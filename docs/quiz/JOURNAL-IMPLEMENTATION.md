@@ -209,7 +209,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
 | R1 | Entrée du rappel du jour | Fait (18/12), point A recetté par tests | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 9f58bcb | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, Ramadan avec deux cartes et route minimale `/reminder-feed`. Tests dépôt/cubit/widget, petit écran et ouverture verts ; analyse verte ; suite complète avec seul échec connu `AyahPlayButton`. Interface du simulateur inaccessible, recette remplacée par tests widget comme prévu. |
-| R3 | Fil plein écran | À faire | | |
+| R3 | Fil plein écran | En cours | db38923 | `ReminderFeedPage` avec PageView vertical, onglets Rappels/Invocations, carte daily en tête, exclusion des mises en garde et marquage vue après 2 s. Tests de l'ordre et du filtre verts ; actions Garder/Partager/Coran et recette du point B restent à faire. |
 | R4 | Écouter et tafsir | À faire | | |
 | R6 | Invocations | À faire | | |
 | R5 | Favoris et Mes rappels | À faire | | |
