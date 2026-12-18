@@ -568,5 +568,6 @@
   "shareVideoCreate": "إنشاء الفيديو",
   "dailyReminderTitle": "تذكيرك اليومي",
   "dailyReminderOpen": "فتح",
-  "dailyReminderUnavailable": "التذكير غير متاح"
+  "dailyReminderUnavailable": "التذكير غير متاح",
+  "dailyReminderInvocationsTab": "أدعية قرآنية"
 }

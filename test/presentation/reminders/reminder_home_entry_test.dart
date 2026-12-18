@@ -25,6 +25,12 @@ class _Reminders implements ReminderRepository {
     required String locale,
   }) async => value;
   @override
+  Future<List<ReminderCard>> feed({
+    required String localDate,
+    required String locale,
+    required ReminderKind kind,
+  }) async => value == null ? const [] : [value!];
+  @override
   Future<void> markViewed(String id, DateTime at) async {}
   @override
   Future<void> setKept(String id, DateTime? at) async {}
@@ -125,16 +131,33 @@ void main() {
   testWidgets('tapping the entry calls its open action', (tester) async {
     var opened = false;
     final cubit = ReminderHomeCubit(
-      _Reminders(const ReminderCard(id: 'r', kind: ReminderKind.reminder, surah: 1, startAyah: 1, endAyah: 1, theme: 'Foi', title: 'Titre', arabic: 'آية', translation: 'Verse')),
+      _Reminders(
+        const ReminderCard(
+          id: 'r',
+          kind: ReminderKind.reminder,
+          surah: 1,
+          startAyah: 1,
+          endAyah: 1,
+          theme: 'Foi',
+          title: 'Titre',
+          arabic: 'آية',
+          translation: 'Verse',
+        ),
+      ),
       _Rules(_enabledRules()),
     );
     await cubit.load('fr');
-    await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: BlocProvider.value(value: cubit, child: ReminderHomeEntry(onOpen: () => opened = true)),
-    ));
-    await tester.tap(find.text('Ouvrir'));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: BlocProvider.value(
+          value: cubit,
+          child: ReminderHomeEntry(onOpen: () => opened = true),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
     expect(opened, isTrue);
   });
 }

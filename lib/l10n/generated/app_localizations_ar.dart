@@ -2056,4 +2056,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyReminderUnavailable => 'التذكير غير متاح';
+
+  @override
+  String get dailyReminderInvocationsTab => 'أدعية قرآنية';
 }

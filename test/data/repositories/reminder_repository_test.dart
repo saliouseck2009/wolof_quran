@@ -6,6 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:wolof_quran/data/datasources/database_helper.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_store.dart';
 import 'package:wolof_quran/data/repositories/reminder_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/reminders/reminder_card.dart';
 import 'package:wolof_quran/domain/entities/quiz/installed_quiz_content.dart';
 import '../../support/quiz/test_database.dart';
 
@@ -122,4 +123,18 @@ void main() {
       expect(row['kept_at'], isNotNull);
     },
   );
+
+  test('feed puts the daily card first and excludes warnings', () async {
+    final daily = await repository.dailyReminder(
+      localDate: '2026-12-18',
+      locale: 'fr',
+    );
+    final feed = await repository.feed(
+      localDate: '2026-12-18',
+      locale: 'fr',
+      kind: ReminderKind.reminder,
+    );
+    expect(feed.first.id, daily!.id);
+    expect(feed.any((card) => card.id == 'c'), isFalse);
+  });
 }

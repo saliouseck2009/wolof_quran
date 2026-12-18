@@ -2052,4 +2052,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyReminderUnavailable => 'Rappel indisponible';
+
+  @override
+  String get dailyReminderInvocationsTab => 'Invocations';
 }

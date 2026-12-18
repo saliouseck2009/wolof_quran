@@ -559,5 +559,6 @@
   "shareVideoCreate": "Créer la vidéo",
   "dailyReminderTitle": "Ton rappel du jour",
   "dailyReminderOpen": "Ouvrir",
-  "dailyReminderUnavailable": "Rappel indisponible"
+  "dailyReminderUnavailable": "Rappel indisponible",
+  "dailyReminderInvocationsTab": "Invocations"
 }

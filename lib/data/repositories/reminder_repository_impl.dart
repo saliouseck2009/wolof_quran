@@ -89,19 +89,60 @@ class ReminderRepositoryImpl implements ReminderRepository {
     return card;
   }
 
-  ReminderCard _parse(Map row, String locale) {
+  @override
+  Future<List<ReminderCard>> feed({
+    required String localDate,
+    required String locale,
+    required ReminderKind kind,
+  }) async {
+    final version = await installedVersion();
+    if (version == null) return const [];
+    final packId = kind == ReminderKind.invocation ? 'invocations' : 'rappels';
+    final pack = await contentStore.readPack(version, packId);
+    final rows = (pack[packId] as List? ?? const []).whereType<Map>().toList();
+    final cards = rows
+        .where(
+          (row) =>
+              kind == ReminderKind.invocation || row['type'] != 'mise_en_garde',
+        )
+        .map((row) => _parse(row, locale, kind))
+        .toList();
+    final daily = kind == ReminderKind.reminder
+        ? await dailyReminder(localDate: localDate, locale: locale)
+        : null;
+    cards.sort(
+      (a, b) => a.id == daily?.id
+          ? -1
+          : b.id == daily?.id
+          ? 1
+          : a.id.compareTo(b.id),
+    );
+    return cards;
+  }
+
+  ReminderCard _parse(
+    Map row,
+    String locale, [
+    ReminderKind kind = ReminderKind.reminder,
+  ]) {
     String text(String key, String fallback) =>
         '${row[key] ?? row['${key}_$locale'] ?? row['${key}_fr'] ?? fallback}';
     return ReminderCard(
       id: '${row['id']}',
-      kind: ReminderKind.reminder,
+      kind: kind,
       surah: row['sourate'] as int,
       startAyah: row['verset_debut'] as int,
       endAyah: (row['verset_fin'] as int?) ?? (row['verset_debut'] as int),
       theme: text('theme', ''),
       title: text('titre', ''),
-      arabic: text('ar', ''),
-      translation: locale == 'ar' ? '' : text(locale == 'en' ? 'en' : 'fr', ''),
+      arabic: kind == ReminderKind.invocation
+          ? text('ar_invocation', text('ar_verset', ''))
+          : text('ar', ''),
+      translation: locale == 'ar'
+          ? ''
+          : kind == ReminderKind.invocation
+          ? text('fr_invocation', '')
+          : text(locale == 'en' ? 'en' : 'fr', ''),
       context: row['contexte']?.toString(),
     );
   }

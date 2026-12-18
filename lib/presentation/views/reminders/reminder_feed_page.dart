@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../domain/repositories/reminder_repository.dart';
@@ -11,63 +12,162 @@ class ReminderFeedPage extends StatefulWidget {
   State<ReminderFeedPage> createState() => _ReminderFeedPageState();
 }
 
-class _ReminderFeedPageState extends State<ReminderFeedPage> {
-  late final Future<ReminderCard?> _card;
+class _ReminderFeedPageState extends State<ReminderFeedPage>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final Future<List<ReminderCard>> _reminders;
+  late final Future<List<ReminderCard>> _invocations;
+  bool _loaded = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (mounted && !_loaded) {
-      _loaded = true;
-      _card = locator<ReminderRepository>().dailyReminder(
-        localDate: DateTime.now().toIso8601String().substring(0, 10),
-        locale: Localizations.localeOf(context).languageCode,
-      );
-    }
+    if (_loaded) return;
+    _loaded = true;
+    final repository = locator<ReminderRepository>();
+    final date = DateTime.now().toIso8601String().substring(0, 10);
+    final locale = Localizations.localeOf(context).languageCode;
+    _reminders = repository.feed(
+      localDate: date,
+      locale: locale,
+      kind: ReminderKind.reminder,
+    );
+    _invocations = repository.feed(
+      localDate: date,
+      locale: locale,
+      kind: ReminderKind.invocation,
+    );
   }
 
-  bool _loaded = false;
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(l.dailyReminderTitle)),
-      body: FutureBuilder<ReminderCard?>(
-        future: _card,
-        builder: (context, snapshot) {
-          final card = snapshot.data;
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (card == null) {
-            return Center(child: Text(l.dailyReminderUnavailable));
-          }
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              Text(card.theme, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Text(
-                card.title,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                card.arabic,
-                textDirection: TextDirection.rtl,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              if (card.translation.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Text(card.translation),
-              ],
-              const SizedBox(height: 20),
-              Text('${card.surah}:${card.startAyah}-${card.endAyah}'),
-            ],
-          );
-        },
+      appBar: AppBar(
+        title: Text(l.dailyReminderTitle),
+        bottom: TabBar(
+          controller: _tabs,
+          tabs: [
+            Tab(text: l.dailyReminderTitle),
+            Tab(text: l.dailyReminderInvocationsTab),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _Feed(future: _reminders),
+          _Feed(future: _invocations),
+        ],
       ),
     );
   }
+}
+
+class _Feed extends StatelessWidget {
+  final Future<List<ReminderCard>> future;
+  const _Feed({required this.future});
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<ReminderCard>>(
+    future: future,
+    builder: (context, snapshot) {
+      if (!snapshot.hasData) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      if (snapshot.data!.isEmpty) {
+        return const Center(child: Text('—'));
+      }
+      return PageView.builder(
+        scrollDirection: Axis.vertical,
+        itemCount: snapshot.data!.length,
+        itemBuilder: (context, index) => _Card(card: snapshot.data![index]),
+      );
+    },
+  );
+}
+
+class _Card extends StatefulWidget {
+  final ReminderCard card;
+  const _Card({required this.card});
+  @override
+  State<_Card> createState() => _CardState();
+}
+
+class _CardState extends State<_Card> {
+  Timer? _timer;
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(
+      const Duration(seconds: 2),
+      () => locator<ReminderRepository>().markViewed(
+        widget.card.id,
+        DateTime.now(),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+    color: const Color(0xFF00695F),
+    padding: const EdgeInsets.fromLTRB(28, 36, 72, 28),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Chip(label: Text(widget.card.theme)),
+        const SizedBox(height: 16),
+        Text(
+          widget.card.title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 28),
+        Text(
+          widget.card.arabic,
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
+          style: const TextStyle(
+            color: Color(0xFFF2D27A),
+            fontSize: 27,
+            height: 1.7,
+          ),
+        ),
+        const SizedBox(height: 20),
+        if (widget.card.translation.isNotEmpty)
+          Text(
+            widget.card.translation,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              height: 1.5,
+            ),
+          ),
+        const SizedBox(height: 18),
+        Text(
+          '${widget.card.surah}:${widget.card.startAyah}-${widget.card.endAyah}',
+          style: const TextStyle(
+            color: Color(0xFFF2D27A),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
 }
