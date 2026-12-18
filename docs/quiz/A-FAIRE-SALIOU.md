@@ -38,7 +38,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 ## Phase 4 (rappels et invocations)
 
 - [x] Questions Q2, Q4, Q5 et Q9 validées, Q3 changée (anglais et arabe à prévoir) le 18/12.
-- [ ] **Choisir la version de l'entrée de l'accueil** (Q1) dans le canevas https://claude.ai/artifact/EfEib2cuEg5WXH6qhDAsEH, et répondre à Q3 bis, Q6, Q7, Q8 et Q10 (bloquant pour commencer R1).
+- [ ] **Valider `PROPOSITION-BLOC-R.md`** quand elle sera rédigée (bloquant pour coder R1). Q3 bis, Q6, Q7, Q8 et Q10 sans réponse : leurs recommandations s'appliquent, à relire dans « Décisions à valider ».
 - [ ] **Avant la sortie des rappels** : relire les 495 rappels marqués `verifie: false` dans `rappels/rappels_v2.json` (les 71 invocations sont relues).
 - [ ] **Après acceptation de la version** : passer `jeux.rappels.active` et `jeux.invocations.active` à `true`, reconstruire et publier le contenu.
 

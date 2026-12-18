@@ -15,8 +15,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
-- Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12, **en attente des réponses de Saliou aux questions Q1 à Q10**. Ne commence pas R1 avant ; la proposition `PROPOSITION-BLOC-R.md` (base v8, accueil de l'app) se fait valider avant de coder.
-- **Prochaine étape** : réponses de Saliou sur le brief de la phase 4 (et sur les décisions A6 et D3).
+- Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
+- **Prochaine étape** : rédiger `docs/quiz/PROPOSITION-BLOC-R.md` (section 7 du brief, bloc R1), sur le modèle de `PROPOSITION-BLOC-A-PHASE-3.md`, avec une capture de la carte actuelle de l'accueil prise sur simulateur. **Aucun code avant la validation de Saliou** (base v8, accueil hors quiz). Puis s'arrêter et lui demander de valider.
 - Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -54,10 +54,10 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 18/12/2026 (nuit) · Claude Code (Opus 5.5)
 
-- Fait : `BRIEF-PHASE-4.md` (R1, R3 à R8 ; R0 proposée comme remplacée par le brief), à la demande de Saliou.
-- En cours : rien.
-- Prochaine étape : réponses de Saliou aux questions Q1 à Q10 du brief, puis `PROPOSITION-BLOC-R.md`.
-- En attente de Saliou : les mêmes points que la passation précédente, plus la relecture des 495 rappels non vérifiés (Q2).
+- Fait : `BRIEF-PHASE-4.md` (R1, R3 à R9), réponses de Saliou notées, R0 abandonnée (pas de nouvelle maquette).
+- En cours : rien ; aucun code de la phase 4.
+- Prochaine étape : `PROPOSITION-BLOC-R.md`, puis attendre la validation de Saliou.
+- En attente de Saliou : la validation de cette proposition, la relecture des 495 rappels non vérifiés (Q2), et les points de la passation précédente.
 
 ### 18/12/2026 (soir) · Claude Code (Opus 5.5)
 

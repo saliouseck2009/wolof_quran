@@ -1,6 +1,6 @@
 # Brief Claude Code : rappels et invocations, phase 4 (évolution à part)
 
-Rédigé le 18/12/2026, après la phase 3 (`BRIEF-PHASE-3.md`, journal : « Point d'arrêt D et fin de la phase 3 »). Ce brief prend la suite des trois précédents : les règles de travail de `BRIEF-CLAUDE-CODE.md` (section 3), de `BRIEF-PHASE-2.md` (section 5) et de `BRIEF-PHASE-3.md` (section 5) restent valables, sauf ce qui est écrit ici. Il couvre les tâches R1 et R3 à R8 du plan (il n'y a pas de R2 : l'ouverture automatique a été retirée le 15/12). R0 (mise à jour de la maquette) revient à Saliou, voir Q1.
+Rédigé le 18/12/2026, après la phase 3 (`BRIEF-PHASE-3.md`, journal : « Point d'arrêt D et fin de la phase 3 »). Ce brief prend la suite des trois précédents : les règles de travail de `BRIEF-CLAUDE-CODE.md` (section 3), de `BRIEF-PHASE-2.md` (section 5) et de `BRIEF-PHASE-3.md` (section 5) restent valables, sauf ce qui est écrit ici. Il couvre les tâches R1 et R3 à R8 du plan (il n'y a pas de R2 : l'ouverture automatique a été retirée le 15/12). R0 (mise à jour de la maquette) est abandonnée, voir Q1.
 
 ## 0. Comment travailler avec ce brief
 
@@ -37,7 +37,7 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 
 | # | Question | Recommandation |
 | --- | --- | --- |
-| Q1 | R0 : faut-il refaire la maquette avant de coder ? FunAppHome montre déjà l'entrée compacte ; seule la note sur l'ouverture automatique et FunRappelModal sont périmées. | Pas de nouvelle maquette : FunAppHome sert de référence, sans la note ; FunRappelModal est abandonnée. R0 est marquée « remplacée par ce brief ». |
+| Q1 | R0 : faut-il refaire la maquette avant de coder ? **Réponse du 18/12 : laisser les maquettes de côté ; partir de l'existant.** | Pas de nouvelle maquette ni de R0. L'entrée du rappel part de la carte actuelle de l'app (`DailyInspirationCard`, `lib/presentation/widgets/daily_inspiration_card.dart`) : mêmes couleurs, rayons et typographie, contenu remplacé par le rappel (thème, titre, référence, « Ouvrir »). Le dessin est décrit, avec une capture de la carte actuelle, dans `PROPOSITION-BLOC-R.md` et validé avec elle. FunRappelModal est abandonnée ; FunRappelFeed, FunDuaList, FunDuaCard, FunRappelFavoris, FunRappelTafsir et FunRappelShare restent les références des autres écrans. |
 | Q2 | Le contenu n'est pas relu : 495 rappels sur 499 ont `verifie: false` (les 71 invocations sont `ok`). | On code avec les 499 ; aucun filtre sur `verifie` dans l'app. La relecture des rappels est ajoutée à `A-FAIRE-SALIOU.md`, avant la sortie. Le script de contenu peut sortir une liste à relire par thème. |
 | Q3 | Langue : les rappels n'existent qu'en français, l'app est aussi en anglais et en arabe. **Réponse du 18/12 : prévoir les langues manquantes.** | Le code est multilingue dès R1 : textes de l'interface des rappels dans les fichiers ARB de l'app (fr, en, ar), puisque c'est un écran de l'app et non du quiz ; contenu par langue avec repli sur l'ancienne carte quand une langue manque. Traduction des versets en anglais : celle du package `quran` choisie dans les réglages, pas de nouveau texte. À produire (tâche R9) : titres, thèmes, `qui`, `contexte` et invocations partielles en anglais et en arabe ; en arabe, la carte montre le texte du Coran sans traduction. |
 | Q3 bis | Sortie : attendre l'anglais et l'arabe, ou sortir en français d'abord ? | Une règle par langue (`jeux.rappels.langues`) : on sort avec les langues relues, les autres s'activent à distance plus tard, sans nouvelle version. |
@@ -110,11 +110,11 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 
 ## 7. Les tâches
 
-Estimations en jours, tests compris. Total : 7,5 j de code (6,5 j de la réestimation du point D, plus 1 j pour l'anglais et l'arabe, R9), plus R0 et les relectures pour Saliou.
+Estimations en jours, tests compris. Total : 7,5 j de code (6,5 j de la réestimation du point D, plus 1 j pour l'anglais et l'arabe, R9), plus les relectures pour Saliou.
 
 ### Bloc R1 · Accueil (proposition à faire valider avant de coder)
 
-Proposition `PROPOSITION-BLOC-R.md` : la table v8, le dépôt des rappels, le choix du rappel du jour (Q5), l'intégration dans `HomePage` (avec Ramadan, Q4, et langue, Q3).
+Proposition `PROPOSITION-BLOC-R.md` : la table v8, le dépôt des rappels, le choix du rappel du jour (Q5), l'intégration dans `HomePage` (avec Ramadan, Q4, et langue, Q3), le dessin de l'entrée tiré de la carte actuelle (Q1, capture avant / après sur simulateur), le format des packs par langue (R9).
 
 #### R1 · Entrée du rappel du jour (1 j)
 

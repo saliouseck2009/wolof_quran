@@ -192,7 +192,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | R0 : pas de nouvelle maquette, FunAppHome sans sa note, FunRappelModal abandonnée | Saliou veut voir d'autres versions de l'entrée de l'accueil (18/12) : quatre versions (A bandeau, B carte avec le verset, C titre en avant, D trois entrées) et l'état Ramadan dans le canevas https://claude.ai/artifact/EfEib2cuEg5WXH6qhDAsEH ; choix en attente |
+| Q1 | R0 : pas de nouvelle maquette, FunAppHome sans sa note, FunRappelModal abandonnée | Changée (18/12) : maquettes laissées de côté ; l'entrée part de la carte actuelle de l'app, dessin proposé dans `PROPOSITION-BLOC-R.md` |
 | Q2 | On code avec les 499 rappels, sans filtre sur `verifie` ; relecture par Saliou avant la sortie | Validée (18/12) |
 | Q3 | Carte du rappel en français seulement ; ancienne carte en anglais et en arabe | Changée (18/12) : prévoir l'anglais et l'arabe. Nouvelle recommandation dans le brief (Q3 révisée, Q3 bis en attente) |
 | Q4 | Ramadan daté : carte du Ramadan en haut, entrée du rappel juste en dessous | Validée (18/12) |
@@ -207,7 +207,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| R0 | Maquette de l'accueil | Remplacée par le brief si Q1 validée | | Saliou |
+| R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
 | R1 | Entrée du rappel du jour | À faire | | Proposition `PROPOSITION-BLOC-R.md` d'abord |
 | R3 | Fil plein écran | À faire | | |
 | R4 | Écouter et tafsir | À faire | | |
