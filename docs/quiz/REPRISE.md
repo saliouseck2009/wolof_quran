@@ -10,11 +10,11 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-3.md`), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5.
 5. `docs/quiz/A-FAIRE-SALIOU.md` : ce que seul Saliou peut faire. Ne le fais pas à sa place.
 
-## 2. Où on en est (17/12/2026)
+## 2. Où on en est (18/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
-- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : brief écrit, questions Q1 à Q10 validées par Saliou le 17/12, choix des téléchargements arrêté (fichiers par verset regroupés, brief section 6). La proposition du bloc A (`PROPOSITION-BLOC-A-PHASE-3.md`) est rédigée et attend sa validation. **Aucun code de la phase 3 commencé.**
-- **Prochaine étape** : attendre la validation de Saliou sur la proposition du bloc A (coordinateur audio, schéma v7, reprise du tafsir et commandes du casque), puis commencer A0 dans l'ordre du brief. Aucune modification de l'audio ou de la base avant cet accord.
+- Phase 3 (1.6.0 : audio, Devine la sourate, Après l'écoute) : bloc A validé par Saliou, A0 à A5, D1, D2 et R3 codés et committés. Le journal détaille les tâches et les décisions. Le point B a une recette de série complète en lecture et un build iOS avec hot restart sur copie temporaire ; l'interface du simulateur n'était pas accessible pour écouter la série et vérifier le son. `fvm flutter analyze` est vert ; la suite complète compte 947 réussites et le seul échec `AyahPlayButton` déjà connu sur `main`. Contenu local `20261218-02565136`, pas encore publié.
+- **Prochaine étape** : faire valider `PROPOSITION-E1-PHASE-3.md` par Saliou, puis implémenter E1 et poursuivre jusqu'au point d'arrêt C. Cette validation distincte est obligatoire avant de modifier le lecteur audio existant. La demande d'enchaîner les points d'arrêt A et B ne valide pas encore cette proposition.
 - Phases 4 à 6 : pas encore de brief. Quand la phase 3 est finie (point d'arrêt D), rédige `BRIEF-PHASE-4.md` sur le même modèle que `BRIEF-PHASE-3.md` à partir de `plan/plan-implementation.md` et `plan/dossier-implementation-detaillee.md`, avec ses questions, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
@@ -48,6 +48,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 18/12/2026 · Codex (GPT-6)
+
+- Dernier commit de travail : `dd5bd2b` (`Propose After Listening reader event`) ; la présente passation est commitée juste après.
+- Fait : A5 (préparation audio et repli en lecture), D2 (Devine en écoute et en lecture), R3 (révision Devine et Épreuve), journal et actions de Saliou mis à jour. Proposition E1 écrite au point B sans changement E1 du lecteur. Analyse verte ; 947 tests réussis et seul l'échec `AyahPlayButton` connu sur `main`. Build iOS et hot restart sur copie temporaire réussis ; contrôle humain du son impossible dans cette session.
+- En cours : rien dans le quiz hors cette passation. Les fichiers hors quiz de la section 3 restent intacts ; le contenu local `20261218-02565136` n'est pas publié.
+- Prochaine étape : attendre l'accord ou les corrections de Saliou sur `PROPOSITION-E1-PHASE-3.md`, puis coder E1, vérifier et s'arrêter au point C. Aucune modification du lecteur existant avant cet accord.
+- En attente de Saliou : validation du signal de fin de verset, de la carte dans le lecteur et de la reprise du tafsir (bloquante E1) ; contrôle du son Devine sur appareil ou simulateur contrôlable ; revue des décisions D2/R3, des textes et maquettes M4 dans `A-FAIRE-SALIOU.md`.
 
 ### 17/12/2026 · Codex (GPT-6)
 
