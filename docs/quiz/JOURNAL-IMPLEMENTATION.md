@@ -208,7 +208,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
-| R1 | Entrée du rappel du jour | Proposition écrite (18/12), validation bloquante avant code | | PROPOSITION-BLOC-R.md couvre la base v8, les packs et capacités, Q5, Q6, HomePage, Ramadan, dessin et multilingue. Aucun code R1. |
+| R1 | Entrée du rappel du jour | En cours | 5fc92c5 | Base v8 additive (`reminder_cards`), capacités `reminders` / `invocations` et packs déclarés ; tests de migration verts. Dépôt, sélection du rappel et entrée HomePage restent à faire avant le point A. |
 | R3 | Fil plein écran | À faire | | |
 | R4 | Écouter et tafsir | À faire | | |
 | R6 | Invocations | À faire | | |
