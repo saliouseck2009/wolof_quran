@@ -253,6 +253,13 @@ class _CardState extends State<_Card> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
+              onPressed: () => Navigator.of(
+                context,
+              ).pushNamed('/reminder-tafsir', arguments: widget.card),
+              icon: const Icon(Icons.headphones, color: Color(0xFFF2D27A)),
+              tooltip: AppLocalizations.of(context)!.tafsirAudioSourceTitle,
+            ),
+            IconButton(
               onPressed: () async {
                 final files = await locator<QuizAudioVerseSource>().excerpt(
                   widget.card.surah,
