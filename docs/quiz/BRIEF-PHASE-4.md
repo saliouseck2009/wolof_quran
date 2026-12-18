@@ -39,7 +39,8 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 | --- | --- | --- |
 | Q1 | R0 : faut-il refaire la maquette avant de coder ? FunAppHome montre déjà l'entrée compacte ; seule la note sur l'ouverture automatique et FunRappelModal sont périmées. | Pas de nouvelle maquette : FunAppHome sert de référence, sans la note ; FunRappelModal est abandonnée. R0 est marquée « remplacée par ce brief ». |
 | Q2 | Le contenu n'est pas relu : 495 rappels sur 499 ont `verifie: false` (les 71 invocations sont `ok`). | On code avec les 499 ; aucun filtre sur `verifie` dans l'app. La relecture des rappels est ajoutée à `A-FAIRE-SALIOU.md`, avant la sortie. Le script de contenu peut sortir une liste à relire par thème. |
-| Q3 | Langue : les rappels n'existent qu'en français, l'app est aussi en anglais et en arabe. | Carte du rappel quand la langue de l'app est le français ; en anglais et en arabe, l'ancienne carte « Verset du jour » reste. Les textes de l'interface viennent du pack `textes` (section `rappels`), comme le quiz. |
+| Q3 | Langue : les rappels n'existent qu'en français, l'app est aussi en anglais et en arabe. **Réponse du 18/12 : prévoir les langues manquantes.** | Le code est multilingue dès R1 : textes de l'interface des rappels dans les fichiers ARB de l'app (fr, en, ar), puisque c'est un écran de l'app et non du quiz ; contenu par langue avec repli sur l'ancienne carte quand une langue manque. Traduction des versets en anglais : celle du package `quran` choisie dans les réglages, pas de nouveau texte. À produire (tâche R9) : titres, thèmes, `qui`, `contexte` et invocations partielles en anglais et en arabe ; en arabe, la carte montre le texte du Coran sans traduction. |
+| Q3 bis | Sortie : attendre l'anglais et l'arabe, ou sortir en français d'abord ? | Une règle par langue (`jeux.rappels.langues`) : on sort avec les langues relues, les autres s'activent à distance plus tard, sans nouvelle version. |
 | Q4 | Ramadan : pendant le thème saisonnier, la carte « Verset du jour » montre le verset du jour du mois (`SeasonalThemeCubit.pickVerse`). | Pendant un Ramadan daté, la carte du Ramadan garde la place du haut ; l'entrée du rappel du jour s'affiche juste en dessous. Hors Ramadan, l'entrée remplace la carte. |
 | Q5 | Choix du rappel du jour. | Le premier affichage de la journée tire un rappel jamais vu, d'un autre thème que les 3 jours précédents, hors type `mise_en_garde` (24 cartes, gardées dans le fil). Il est enregistré avec la date locale : même rappel toute la journée, et au changement de jour un nouveau. Tous vus : on recommence par les plus anciennement vus. |
 | Q6 | Ordre du fil et carte « vue ». | Le fil commence par le rappel du jour, puis les cartes jamais vues mélangées en variant les thèmes, puis les plus anciennement vues. Une carte compte comme vue quand elle reste affichée 2 secondes. |
@@ -71,7 +72,7 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 
 - **Code** : la fonctionnalité est hors quiz pour l'utilisateur, mais dépend du contenu du quiz. Elle vit dans un sous-dossier `reminders/` de chaque couche (`domain/entities/reminders/`, `presentation/views/reminders/`…), et réutilise les services du quiz sans les copier.
 - **Périmètre hors `quiz/` et `reminders/`**, et seulement : `home_page.dart` (l'entrée du rappel, R1), `DatabaseHelper` (version 8 si elle est validée), `service_locator.dart`, `AppRoutes`. Chaque modification est listée dans le journal. Les tests de l'accueil et de la carte « Verset du jour » restent verts sans être modifiés.
-- **Textes** : section `rappels` de `textes-quiz.json`, même méthode que le quiz ; noms des thèmes en clés (`rappels.theme.<id>`, `invocations.theme.<id>`).
+- **Textes** : interface des rappels dans les ARB de l'app (`app_fr.arb`, `app_en.arb`, `app_ar.arb`, Q3), pas dans `textes-quiz.json` ; noms des thèmes en clés ARB. Contenu traduit dans les packs, produit par le script de contenu.
 - **Contenu** : aucune modification de `rappels_v2.json` ni de `duaas_v2.json` ; une erreur trouvée va dans le journal pour Saliou.
 
 ## 6. Règles métier nouvelles
@@ -79,7 +80,7 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 ### Entrée de l'accueil (R1)
 
 - « Ton rappel du jour · <thème> · <Sourate> <s>:<début>-<fin> · Ouvrir » (FunAppHome). Toucher l'entrée ouvre le fil sur le rappel du jour.
-- Affichée si : langue française (Q3), règle `rappels` active, pack installé. Sinon l'ancienne carte, inchangée.
+- Affichée si : la langue de l'app est dans `jeux.rappels.langues` et son contenu est installé (Q3), règle `rappels` active. Sinon l'ancienne carte, inchangée.
 - Le rappel du jour (Q5) est calculé à l'affichage, jamais par une notification ni une ouverture automatique.
 
 ### Fil (R3)
@@ -109,7 +110,7 @@ Une évolution distincte du quiz, publiée seule après la 1.6.0. La carte « Ve
 
 ## 7. Les tâches
 
-Estimations en jours, tests compris. Total : 6,5 j de code (réestimation du point D), plus R0 pour Saliou.
+Estimations en jours, tests compris. Total : 7,5 j de code (6,5 j de la réestimation du point D, plus 1 j pour l'anglais et l'arabe, R9), plus R0 et les relectures pour Saliou.
 
 ### Bloc R1 · Accueil (proposition à faire valider avant de coder)
 
@@ -153,19 +154,24 @@ Proposition `PROPOSITION-BLOC-R.md` : la table v8, le dépôt des rappels, le ch
 - FunRappelShare à partir du partage des médailles ; rappel et invocation.
 - **Tests** : image rendue à 1080 × 1920 ; passage le plus long du contenu sans débordement.
 
+#### R9 · Contenu en anglais et en arabe (1 j de code et de script, plus la relecture)
+
+- Format des packs par langue (proposé dans `PROPOSITION-BLOC-R.md`), traduction des titres, thèmes, `qui`, `contexte` et invocations partielles par Claude, marquée « à relire » ; liste à relire pour Saliou (et un relecteur arabophone pour l'arabe).
+- **Tests** : carte et fil en anglais et en arabe (droite à gauche) ; langue non activée = ancienne carte.
+
 #### R8 · Recette (1 j)
 
 - `quiz_small_screen_test.dart` étendu (ou un équivalent `reminders`) : entrée de l'accueil, fil, carte d'invocation, Mes rappels, à 320 de large et police ×2.
 - Recette sur simulateur : changement de jour (date du simulateur), écoute hors connexion, favoris après redémarrage, partage.
 
-→ **Point d'arrêt C** : bilan, captures, réestimation des phases 5 et 6.
+→ **Point d'arrêt C** : bilan, captures en français, anglais et arabe, réestimation des phases 5 et 6.
 
 ## 8. Tests attendus (récapitulatif)
 
 | Domaine | Cas |
 | --- | --- |
 | Rappel du jour | Même rappel toute la journée ; nouveau le lendemain ; jamais vu d'abord ; thèmes variés ; pas de mise en garde ; tous vus = les plus anciens |
-| Accueil | Règle coupée, langue non française = ancienne carte ; Ramadan = deux cartes ; jamais d'ouverture automatique |
+| Accueil | Règle coupée, langue non activée = ancienne carte ; anglais et arabe ; Ramadan = deux cartes ; jamais d'ouverture automatique |
 | Fil | Ordre ; carte vue après 2 s ; onglet Invocations selon sa règle |
 | Écoute | Passage enchaîné ; hors connexion depuis le cache ; échec non bloquant ; tafsir rendu à la sortie |
 | Invocations | Filtres ; verset complet ; autres références |
@@ -177,8 +183,8 @@ Proposition `PROPOSITION-BLOC-R.md` : la table v8, le dépôt des rappels, le ch
 
 - **A**, après R1 (proposition validée avant de coder) : accueil sur simulateur.
 - **B**, après R3 à R6 : fil, écoute, invocations et favoris sur simulateur.
-- **C**, après R7 et R8 : bilan et réestimation.
+- **C**, après R7, R9 et R8 : bilan et réestimation.
 
 ## 10. Hors périmètre de la phase 4
 
-Notification du rappel du jour (le rappel quotidien reste celui du quiz), ouverture automatique (abandonnée le 15/12), enregistrement dans la galerie (Q9), autres récitateurs que Basfar, autres langues que le français pour les rappels, collection, épreuve et mémorisation (phase 5), Défi, Duel, badges (phase 6), sortie sur les stores.
+Notification du rappel du jour (le rappel quotidien reste celui du quiz), ouverture automatique (abandonnée le 15/12), enregistrement dans la galerie (Q9), autres récitateurs que Basfar, langues autres que le français, l'anglais et l'arabe, collection, épreuve et mémorisation (phase 5), Défi, Duel, badges (phase 6), sortie sur les stores.

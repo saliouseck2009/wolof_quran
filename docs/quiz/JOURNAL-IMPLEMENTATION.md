@@ -184,7 +184,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 ## Phase 4 · Rappels et invocations (évolution à part)
 
-Brief : `BRIEF-PHASE-4.md` (18/12). Total estimé 6,5 j de code (réestimation du point D), plus R0 pour Saliou. Pas de R2 dans le plan (ouverture automatique retirée le 15/12).
+Brief : `BRIEF-PHASE-4.md` (18/12). Total estimé 7,5 j de code (dont 1 j pour l'anglais et l'arabe, R9) (réestimation du point D), plus R0 pour Saliou. Pas de R2 dans le plan (ouverture automatique retirée le 15/12).
 
 ### Questions Q1 à Q10 du brief
 
@@ -192,15 +192,15 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | R0 : pas de nouvelle maquette, FunAppHome sans sa note, FunRappelModal abandonnée | |
-| Q2 | On code avec les 499 rappels, sans filtre sur `verifie` ; relecture par Saliou avant la sortie | |
-| Q3 | Carte du rappel en français seulement ; ancienne carte en anglais et en arabe | |
-| Q4 | Ramadan daté : carte du Ramadan en haut, entrée du rappel juste en dessous | |
-| Q5 | Rappel du jour : jamais vu, autre thème que les 3 jours précédents, sans mise en garde, fixé pour la journée | |
+| Q1 | R0 : pas de nouvelle maquette, FunAppHome sans sa note, FunRappelModal abandonnée | Saliou veut voir d'autres versions de l'entrée de l'accueil (18/12) : quatre versions (A bandeau, B carte avec le verset, C titre en avant, D trois entrées) et l'état Ramadan dans le canevas https://claude.ai/artifact/EfEib2cuEg5WXH6qhDAsEH ; choix en attente |
+| Q2 | On code avec les 499 rappels, sans filtre sur `verifie` ; relecture par Saliou avant la sortie | Validée (18/12) |
+| Q3 | Carte du rappel en français seulement ; ancienne carte en anglais et en arabe | Changée (18/12) : prévoir l'anglais et l'arabe. Nouvelle recommandation dans le brief (Q3 révisée, Q3 bis en attente) |
+| Q4 | Ramadan daté : carte du Ramadan en haut, entrée du rappel juste en dessous | Validée (18/12) |
+| Q5 | Rappel du jour : jamais vu, autre thème que les 3 jours précédents, sans mise en garde, fixé pour la journée | Validée (18/12) |
 | Q6 | Fil : rappel du jour, jamais vues en variant les thèmes, puis les plus anciennes ; vue après 2 s | |
 | Q7 | Base v8, table `reminder_cards`, épargnée par la remise à zéro du quiz | |
 | Q8 | Écouter : service audio du quiz ; Tafsir : fenêtre de téléchargement habituelle si la sourate manque | |
-| Q9 | Pas d'enregistrement dans la galerie (pas de nouvelle dépendance) | |
+| Q9 | Pas d'enregistrement dans la galerie (pas de nouvelle dépendance) | Validée (18/12) : seulement « Partager l'image » |
 | Q10 | `QuizFeature.reminders` et `QuizFeature.invocations`, activés à distance après acceptation | |
 
 ### État des tâches
@@ -214,6 +214,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | R6 | Invocations | À faire | | |
 | R5 | Favoris et Mes rappels | À faire | | |
 | R7 | Image de partage | À faire | | |
+| R9 | Contenu en anglais et en arabe | À faire | | Ajoutée le 18/12 (Q3) |
 | R8 | Recette | À faire | | |
 
 ## Décisions à valider
