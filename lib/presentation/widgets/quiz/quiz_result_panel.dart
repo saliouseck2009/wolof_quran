@@ -44,6 +44,9 @@ class QuizResultPanel extends StatelessWidget {
   /// An icon before [continueLabel].
   final IconData? continueIcon;
 
+  /// « Écouter l'explication en wolof », above the reference.
+  final Widget? tafsir;
+
   const QuizResultPanel({
     super.key,
     required this.success,
@@ -58,6 +61,7 @@ class QuizResultPanel extends StatelessWidget {
     this.subtitleIcon,
     this.hudhudText,
     this.secondaryLabel,
+    this.tafsir,
     this.onSecondary,
     this.continueIcon,
   });
@@ -189,8 +193,7 @@ class QuizResultPanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              // TODO(A0): « Écouter le tafsir » chip once the audio
-              // coordinator exists (phase 3).
+              ?tafsir,
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,

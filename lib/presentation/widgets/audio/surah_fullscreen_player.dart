@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
 import '../seasonal/night_sky.dart';
+import '../../views/quiz/after_listening_pages.dart';
 
 /// Full-screen audio player page.
 /// Opened via [buildFullscreenRoute] — a slide-up PageRoute.
@@ -190,6 +191,7 @@ class _FullscreenContent extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const AfterListeningCard(),
                     ],
                   );
                 }
@@ -200,6 +202,8 @@ class _FullscreenContent extends StatelessWidget {
                     Expanded(child: nowPlaying),
                     controls,
                     const SizedBox(height: 8),
+                    // Quiz « Après l'écoute »: nothing unless a passage waits.
+                    const AfterListeningCard(),
                   ],
                 );
               },

@@ -88,7 +88,14 @@ void main() {
 
     expect(isNew, isTrue);
     expect(content.contentVersion, version);
-    expect(content.packIds, ['regles', 'textes', 'recits', 'devine', 'audio']);
+    expect(content.packIds, [
+      'regles',
+      'textes',
+      'recits',
+      'epreuve',
+      'devine',
+      'audio',
+    ]);
     expect(content.withdrawals, contains('musa-MS13-v2'));
     expect(content.withdrawals, hasLength(5));
     expect(await store.readCurrent(), content);
@@ -118,6 +125,7 @@ void main() {
         'regles.json',
         'textes.json',
         'recits.json',
+        'epreuve.json',
         'devine.json',
         'audio.json',
       ]),
@@ -284,6 +292,7 @@ void main() {
           'regles',
           'textes',
           'recits',
+          'epreuve',
           'devine',
           'audio',
         ]);

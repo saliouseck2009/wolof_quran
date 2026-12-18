@@ -27,6 +27,25 @@ class EpreuveCatalog {
   final List<EpreuveReviewQuestion> questions;
   final Map<String, String> frenchVerses;
 
+  static final _bySurah = Expando<Map<int, List<EpreuveReviewQuestion>>>();
+  static final _byId = Expando<Map<String, EpreuveReviewQuestion>>();
+
+  /// The questions of [surah], indexed once per catalog.
+  List<EpreuveReviewQuestion> ofSurah(int surah) {
+    final index = _bySurah[this] ??= () {
+      final map = <int, List<EpreuveReviewQuestion>>{};
+      for (final question in questions) {
+        (map[question.surah] ??= []).add(question);
+      }
+      return map;
+    }();
+    return index[surah] ?? const [];
+  }
+
+  EpreuveReviewQuestion? byId(String id) => (_byId[this] ??= {
+    for (final question in questions) question.id: question,
+  })[id];
+
   EpreuveReviewQuestion? byKey(int surah, int ayah, String format) {
     for (final question in questions) {
       if (question.surah == surah &&

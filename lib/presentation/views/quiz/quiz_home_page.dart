@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
+import 'after_listening_pages.dart';
 import 'devine_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
@@ -163,6 +164,10 @@ class _HomeView extends StatelessWidget {
                     texts: texts,
                     onTap: () => open(RecitsPage.routeName),
                   ),
+                if (features.isAvailable(QuizFeature.afterListening)) ...[
+                  const SizedBox(height: 14),
+                  AfterListeningTile(texts: texts, open: open),
+                ],
                 if (features.isAvailable(QuizFeature.quickRound)) ...[
                   const SizedBox(height: 14),
                   _QuickRoundTile(

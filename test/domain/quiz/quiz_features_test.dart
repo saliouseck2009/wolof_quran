@@ -28,7 +28,7 @@ void main() {
       });
     });
 
-    test('Devine follows the wave; After Listening still lacks capability', () {
+    test('Devine follows the wave; After Listening follows its own', () {
       final features = QuizFeatures(
         _rules(
           {
@@ -40,7 +40,7 @@ void main() {
         ),
       );
       expect(features.isAvailable(QuizFeature.guessSurah), isTrue);
-      expect(features.isAvailable(QuizFeature.afterListening), isFalse);
+      expect(features.isAvailable(QuizFeature.afterListening), isTrue);
       expect(features.isAvailable(QuizFeature.recits), isTrue);
     });
 
@@ -66,11 +66,12 @@ void main() {
       expect(features.isAvailable(QuizFeature.guessSurah), isTrue);
     });
 
-    test('packs to install include Devine and audio', () {
+    test('packs to install include Epreuve, Devine and audio', () {
       expect(QuizFeatures.requiredPackIds(), [
         'regles',
         'textes',
         'recits',
+        'epreuve',
         'devine',
         'audio',
       ]);

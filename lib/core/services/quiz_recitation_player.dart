@@ -17,6 +17,7 @@ class QuizRecitationPlayer implements QuizAudioPort {
   AudioPlayer get _activePlayer => _player ??= AudioPlayer();
 
   Stream<Duration> get positionStream => _activePlayer.positionStream;
+  Stream<PlayerState> get playerStateStream => _activePlayer.playerStateStream;
   Duration? get duration => _player?.duration;
 
   Future<void> playFiles(List<String> paths) async {

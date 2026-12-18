@@ -17,6 +17,27 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const questionEcouterTafsir = QuizTextKey('question', 'ecouter_tafsir');
+  static const jeuxApresEcouteSousTitre = QuizTextKey('jeux', 'apres_ecoute_sous_titre');
+  static const jeuxApresEcouteTitre = QuizTextKey('jeux', 'apres_ecoute_titre');
+  static const ecouteTafsirIndisponible = QuizTextKey('ecoute', 'tafsir_indisponible');
+  static const ecouteIndisponible = QuizTextKey('ecoute', 'indisponible');
+  static const ecouteTuileVideBouton = QuizTextKey('ecoute', 'tuile_vide_bouton');
+  static const ecouteTuileVide = QuizTextKey('ecoute', 'tuile_vide');
+  static const ecouteTuileAttente = QuizTextKey('ecoute', 'tuile_attente', {'debut', 'fin', 'sourate'});
+  static const ecouteVoirRecit = QuizTextKey('ecoute', 'voir_recit', {'prophete'});
+  static const ecouteReprendre = QuizTextKey('ecoute', 'reprendre', {'n'});
+  static const ecouteFinTexteErreurs = QuizTextKey('ecoute', 'fin_texte_erreurs');
+  static const ecouteFinTexte = QuizTextKey('ecoute', 'fin_texte', {'debut', 'fin', 'sourate'});
+  static const ecouteFinScore = QuizTextKey('ecoute', 'fin_score', {'n', 'total'});
+  static const ecouteFinTitre = QuizTextKey('ecoute', 'fin_titre');
+  static const ecouteReecouter = QuizTextKey('ecoute', 'reecouter', {'n'});
+  static const ecouteQuestionCarte = QuizTextKey('ecoute', 'question_carte', {'debut', 'fin'});
+  static const ecoutePlusTard = QuizTextKey('ecoute', 'plus_tard');
+  static const ecouteRepondre = QuizTextKey('ecoute', 'repondre');
+  static const ecouteCarteInfo = QuizTextKey('ecoute', 'carte_info');
+  static const ecouteCarteQuestion = QuizTextKey('ecoute', 'carte_question', {'debut', 'fin'});
+  static const ecouteCarteLabel = QuizTextKey('ecoute', 'carte_label', {'n'});
   static const epreuveVersetQuestion = QuizTextKey(
     'epreuve',
     'verset_question',
@@ -771,6 +792,27 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    questionEcouterTafsir,
+    jeuxApresEcouteSousTitre,
+    jeuxApresEcouteTitre,
+    ecouteTafsirIndisponible,
+    ecouteIndisponible,
+    ecouteTuileVideBouton,
+    ecouteTuileVide,
+    ecouteTuileAttente,
+    ecouteVoirRecit,
+    ecouteReprendre,
+    ecouteFinTexteErreurs,
+    ecouteFinTexte,
+    ecouteFinScore,
+    ecouteFinTitre,
+    ecouteReecouter,
+    ecouteQuestionCarte,
+    ecoutePlusTard,
+    ecouteRepondre,
+    ecouteCarteInfo,
+    ecouteCarteQuestion,
+    ecouteCarteLabel,
     epreuveVersetQuestion,
     epreuveTraductionQuestion,
     devineErreurLecture,

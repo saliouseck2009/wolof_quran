@@ -19,6 +19,7 @@ import 'package:wolof_quran/presentation/views/create_reading_goal_page.dart';
 import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/after_listening_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
@@ -173,6 +174,18 @@ class AppRoutes {
         );
       case DevinePage.routeName:
         return _materialRoute(view: const DevinePage(), settings: settings);
+      case AfterListeningPage.routeName:
+        if (args is! String) return _errorRoute(settings);
+        return _materialRoute(
+          view: AfterListeningPage(passageId: args),
+          settings: settings,
+        );
+      case AfterListeningEndPage.routeName:
+        if (args is! AfterListeningEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: AfterListeningEndPage(arguments: args),
+          settings: settings,
+        );
       case QuickRoundEndPage.routeName:
         if (args is! QuickRoundEndArguments) return _errorRoute(settings);
         return _materialRoute(

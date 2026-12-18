@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -50,6 +52,13 @@ import 'domain/usecases/mark_audio_updates_seen_usecase.dart';
 // Services
 import 'core/services/audio_player_service.dart';
 import 'core/services/audio_coordinator.dart';
+import 'core/services/tafsir_verse_player.dart';
+import 'data/datasources/quiz/quiz_listening_local_data_source.dart';
+import 'domain/entities/quiz/listening_passage.dart';
+import 'domain/entities/quiz/quiz_features.dart';
+import 'domain/repositories/quiz/listening_passage_repository.dart';
+import 'domain/usecases/quiz/after_listening_usecases.dart';
+import 'presentation/views/quiz/after_listening_services.dart';
 import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
@@ -81,7 +90,6 @@ import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/repositories/quiz/epreuve_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
-import 'domain/entities/quiz/quiz_features.dart';
 import 'domain/repositories/practice_activity_repository.dart';
 import 'domain/usecases/practice_activity_usecases.dart';
 import 'domain/repositories/quiz/quiz_content_repository.dart';
@@ -400,6 +408,104 @@ void _registerQuiz(SharedPreferences prefs) {
       recitOverview: LoadRecitOverviewUseCase(recits, progress),
     );
   });
+  _registerAfterListening();
+}
+
+/// « Après l'écoute »: follows the verses the tafsir plays to their end.
+void _registerAfterListening() {
+  final passages = QuizListeningLocalDataSource.lazy(
+    () => locator<DatabaseHelper>().database,
+  );
+  locator.registerSingleton<ListeningPassageRepository>(passages);
+  final tracker = AfterListeningTracker(
+    passages: passages,
+    epreuve: locator<EpreuveRepository>(),
+    rules: locator<QuizRulesRepository>(),
+    clock: locator<QuizClock>(),
+    isEnabled: () async {
+      final switchedOn =
+          kDebugMode ||
+          quizPrototypeEnabled ||
+          locator<RemoteConfigService>().quizEnabled;
+      if (!switchedOn) return false;
+      final rules = await locator<QuizRulesRepository>().rules();
+      return QuizFeatures(rules).isAvailable(QuizFeature.afterListening);
+    },
+  );
+  final audio = locator<AudioPlayerService>();
+  final verses = TafsirVersePlayer(
+    findFile: (surah, ayah, reciterId) async {
+      final id =
+          reciterId ??
+          await locator<ReciterLocalDataSource>().getSelectedReciterId();
+      if (id == null) return null;
+      final ayahs = await locator<AudioRepository>().getAyahAudios(id, surah);
+      for (final audio in ayahs) {
+        if (audio.ayahNumber == ayah && File(audio.localPath).existsSync()) {
+          return (path: audio.localPath, duration: audio.duration);
+        }
+      }
+      return null;
+    },
+    coordinator: locator<AudioCoordinator>(),
+    player: locator<QuizRecitationPlayer>(),
+  );
+  locator.registerSingleton<TafsirVersePlayer>(verses);
+  locator.registerSingleton<AfterListeningServices>(
+    AfterListeningServices(
+      tracker: tracker,
+      passages: passages,
+      start: StartAfterListeningUseCase(
+        passages: passages,
+        epreuve: locator<EpreuveRepository>(),
+        rules: locator<QuizRulesRepository>(),
+        texts: locator<QuizTextsRepository>(),
+        progress: locator<QuizProgressRepository>(),
+        clock: locator<QuizClock>(),
+      ),
+      complete: CompleteAfterListeningUseCase(
+        passages: passages,
+        clock: locator<QuizClock>(),
+        tracker: tracker,
+      ),
+      resumeTafsir: (passage) => resumeTafsirAfterPassage(audio, passage),
+      verses: verses,
+    ),
+  );
+  unawaited(tracker.start(audio.verseCompleted));
+}
+
+/// Plays the tafsir from the verse after [passage]: in the queue still
+/// loaded, else by loading the surah again with the passage's reciter.
+Future<bool> resumeTafsirAfterPassage(
+  AudioPlayerService audio,
+  ListeningPassage passage,
+) async {
+  final next = passage.nextAyah;
+  if (next == null) return false;
+  if (await audio.playFromAyah(surah: passage.surah, ayah: next)) return true;
+  final reciterId =
+      passage.reciterId ??
+      await locator<ReciterLocalDataSource>().getSelectedReciterId();
+  if (reciterId == null) return false;
+  try {
+    final ayahs = await locator<AudioRepository>().getAyahAudios(
+      reciterId,
+      passage.surah,
+    );
+    final start = ayahs.indexWhere((audio) => audio.ayahNumber == next);
+    if (start < 0) return false;
+    await audio.playSurahPlaylist(
+      filePaths: [for (final audio in ayahs) audio.localPath],
+      surahNumber: passage.surah,
+      reciterId: reciterId,
+      ayahDurations: [for (final audio in ayahs) audio.duration],
+      startIndex: start,
+    );
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 Future<void> initializeBackgroundAudio() async {

@@ -10,15 +10,25 @@ class QuizGameRule extends Equatable {
   final int? questionCount;
   final int? promotionScore;
 
+  /// Verses to hear before questions (`apres_ecoute.versets_min`).
+  final int? minVerses;
+
   const QuizGameRule({
     required this.active,
     this.wave,
     this.questionCount,
     this.promotionScore,
+    this.minVerses,
   });
 
   @override
-  List<Object?> get props => [active, wave, questionCount, promotionScore];
+  List<Object?> get props => [
+    active,
+    wave,
+    questionCount,
+    promotionScore,
+    minVerses,
+  ];
 }
 
 /// The rules of the `regles` pack used by the app. Every threshold comes
@@ -121,6 +131,19 @@ class QuizRules extends Equatable {
     return score != null && score > 0 && score <= devineQuestionCount
         ? score
         : 8;
+  }
+
+  /// Questions after a listened passage (`jeux.apres_ecoute.questions`).
+  int get afterListeningQuestionCount {
+    final count = games['apres_ecoute']?.questionCount;
+    return count != null && count > 0 ? count : 2;
+  }
+
+  /// Consecutive verses heard before the questions
+  /// (`jeux.apres_ecoute.versets_min`).
+  int get afterListeningMinVerses {
+    final count = games['apres_ecoute']?.minVerses;
+    return count != null && count > 0 ? count : 5;
   }
 
   @override

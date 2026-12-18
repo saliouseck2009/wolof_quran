@@ -17,6 +17,7 @@ import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/tafsir_verse_chip.dart';
 
 /// What a game shows around the shared question engine.
 class QuizQuestionChrome {
@@ -57,6 +58,14 @@ class QuizQuestionChrome {
   /// A haptic tap on each answer (« Vibrations » of the quiz settings).
   final bool vibrations;
 
+  /// Replaces « Voir le verset » (« Réécouter le verset N en wolof »).
+  final Widget Function(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+  )?
+  secondHelp;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
@@ -68,6 +77,7 @@ class QuizQuestionChrome {
     this.resultPanel,
     this.helpsEnabled = true,
     this.vibrations = true,
+    this.secondHelp,
   });
 }
 
@@ -225,6 +235,11 @@ class QuizQuestionView extends StatelessWidget {
                                   item: item,
                                   texts: texts,
                                   verses: verses,
+                                  secondHelp: chrome.secondHelp?.call(
+                                    context,
+                                    state,
+                                    item,
+                                  ),
                                 ),
                               ],
                             ],
@@ -323,6 +338,12 @@ class QuizQuestionView extends StatelessWidget {
       subtitle: subtitle,
       explanation: item.explanation,
       reference: reference,
+      tafsir: TafsirVerseChip(
+        key: ValueKey('tafsir-${link.surah}-${link.ayah}'),
+        surah: link.surah,
+        ayah: link.ayah,
+        label: texts.of(QuizTextKeys.questionEcouterTafsir),
+      ),
       note: !outcome.isCorrect && state.session.params.sendsToRevision
           ? texts.of(QuizTextKeys.questionRevientRevision)
           : null,
@@ -466,11 +487,14 @@ class _HelpBar extends StatelessWidget {
   final QuizTexts texts;
   final VerseTextService verses;
 
+  final Widget? secondHelp;
+
   const _HelpBar({
     required this.state,
     required this.item,
     required this.texts,
     required this.verses,
+    this.secondHelp,
   });
 
   @override
@@ -516,6 +540,10 @@ class _HelpBar extends StatelessWidget {
                       : null,
                 ),
               ),
+              if (secondHelp != null) ...[
+                const SizedBox(width: 12),
+                Expanded(child: secondHelp!),
+              ] else
               // Hidden when the question has no hint verse.
               if (hint != null) ...[
                 const SizedBox(width: 12),
@@ -619,9 +647,12 @@ class QuizVerseSheet extends StatelessWidget {
             ],
           ),
         ),
-        // TODO(A0): « Écouter l'explication en wolof » (audio coordinator,
-        // phase 3).
         const SizedBox(height: 14),
+        TafsirVerseChip(
+          surah: surah,
+          ayah: ayah,
+          label: texts.of(QuizTextKeys.questionEcouterTafsir),
+        ),
         Text(
           texts.of(QuizTextKeys.questionAvecIndiceInfo),
           textAlign: TextAlign.center,

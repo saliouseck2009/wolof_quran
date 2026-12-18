@@ -4,6 +4,7 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../entities/quiz/devine_catalog.dart';
 import '../../entities/quiz/epreuve_catalog.dart';
+import '../../entities/quiz/progress/knowledge_key.dart';
 import '../../entities/quiz/progress/review_card.dart';
 import '../../entities/quiz/quiz_texts.dart';
 import '../../entities/quiz/quiz_verse.dart';
@@ -74,6 +75,21 @@ QuizItem? epreuveReviewItem(
   if (surah == null || ayah == null) return null;
   final question = catalog.byKey(surah, ayah, parts[3]);
   if (question == null) return null;
+  return epreuveItem(question, catalog, texts, random, key: card.key);
+}
+
+/// An `epreuve` question with its choices shuffled: format A shows the
+/// Arabic verse and asks its translation, format B the reverse.
+QuizItem epreuveItem(
+  EpreuveReviewQuestion question,
+  EpreuveCatalog catalog,
+  QuizTexts texts,
+  Random random, {
+  KnowledgeKey? key,
+  QuizVerseHint? hint,
+}) {
+  final surah = question.surah;
+  final ayah = question.ayah;
   final formatA = question.format == 'A';
   final order = List<int>.generate(question.choices.length, (i) => i)
     ..shuffle(random);
@@ -88,7 +104,7 @@ QuizItem? epreuveReviewItem(
 
   return QuizItem(
     questionId: question.id,
-    knowledgeKey: card.key,
+    knowledgeKey: key ?? KnowledgeKey.epreuve(surah, ayah, question.format),
     game: 'epreuve',
     reformulated: false,
     question: texts.of(
@@ -105,7 +121,7 @@ QuizItem? epreuveReviewItem(
     ],
     explanation: catalog.frenchVerses['$surah:$ayah'] ?? '',
     link: QuizVerseRange(surah: surah, ayah: ayah, ayahEnd: ayah),
-    hint: null,
+    hint: hint,
     context: {
       'format': question.format,
       'revision_lead': formatA

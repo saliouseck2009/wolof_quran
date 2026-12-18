@@ -4,6 +4,8 @@ import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
+import 'verse_completion.dart';
+
 /// Enum for audio player state
 enum AudioPlayerState { idle, loading, playing, paused, stopped, error }
 
@@ -192,6 +194,12 @@ class AudioPlayerService {
       BehaviorSubject<PlaybackMode>.seeded(PlaybackMode.off);
   final PublishSubject<PlaybackCompletedEvent> _playbackCompletedSubject =
       PublishSubject<PlaybackCompletedEvent>();
+  final PublishSubject<VerseCompletedEvent> _verseCompletedSubject =
+      PublishSubject<VerseCompletedEvent>();
+
+  /// Guards against a second `completed` state for the same track; cleared
+  /// by any position discontinuity (seek, loop, auto advance).
+  (int, int)? _lastCompletionEmitted;
 
   // Playlist management. _currentPlaylist / _currentPlaylistIndex /
   // _playlistCachedDurations are LOCAL to the currently-playing segment; they
@@ -234,6 +242,12 @@ class AudioPlayerService {
   Stream<PlaybackMode> get playbackMode => _playbackModeSubject.stream;
   Stream<PlaybackCompletedEvent> get playbackCompleted =>
       _playbackCompletedSubject.stream;
+
+  /// A verse played to its end: the player moved on by itself to the next
+  /// track, or finished the last one. Seeks, skips, pauses and errors emit
+  /// nothing. The same verse can come again after a repeat.
+  Stream<VerseCompletedEvent> get verseCompleted =>
+      _verseCompletedSubject.stream;
 
   /// Emits when the player crosses into a new surah segment that was
   /// previously queued via [appendSurahToQueue]. Consumers should use this
@@ -316,6 +330,8 @@ class AudioPlayerService {
             }
             break;
           case ProcessingState.completed:
+            // Published before the completion handler resets the session.
+            _emitVerseCompleted(_audioPlayer.currentIndex ?? 0);
             _handlePlaybackCompleted();
             break;
         }
@@ -352,6 +368,77 @@ class AudioPlayerService {
         _emitSurahTimeline();
       }),
     );
+
+    _playerSubscriptions.add(
+      _audioPlayer.positionDiscontinuityStream.listen((discontinuity) {
+        _lastCompletionEmitted = null;
+        if (discontinuity.reason != PositionDiscontinuityReason.autoAdvance) {
+          return;
+        }
+        final finished = discontinuity.previousEvent.currentIndex;
+        if (finished != null) _emitVerseCompleted(finished);
+      }),
+    );
+  }
+
+  List<PlaylistSpan> get _playlistSpans => [
+    for (final segment in _segments)
+      PlaylistSpan(
+        surah: segment.surahNumber,
+        reciterId: segment.reciterId,
+        startIndex: segment.startIndex,
+        length: segment.length,
+        firstAyah: segment.firstAyahNumber,
+      ),
+  ];
+
+  void _emitVerseCompleted(int globalIndex) {
+    final key = (_playbackRevision, globalIndex);
+    if (_lastCompletionEmitted == key) return;
+    final current = _currentAudioSubject.value;
+    ({int surah, int ayah, String reciterId})? verse;
+    if (_isPlayingPlaylist && _segments.isNotEmpty) {
+      verse = verseAtGlobalIndex(_playlistSpans, globalIndex);
+    } else if (current != null && !current.isPlaylist) {
+      final ayah = current.ayahNumber;
+      if (ayah != null) {
+        verse = (
+          surah: current.surahNumber,
+          ayah: ayah,
+          reciterId: current.reciterId,
+        );
+      }
+    }
+    if (verse == null || _verseCompletedSubject.isClosed) return;
+    _lastCompletionEmitted = key;
+    _verseCompletedSubject.add(
+      VerseCompletedEvent(
+        surah: verse.surah,
+        ayah: verse.ayah,
+        reciterId: verse.reciterId,
+        playbackRevision: _playbackRevision,
+      ),
+    );
+  }
+
+  /// Plays the loaded tafsir queue from [ayah] of [surah]. False when that
+  /// verse is not in the queue (another surah was loaded since), so the
+  /// caller can load the surah again.
+  Future<bool> playFromAyah({required int surah, required int ayah}) async {
+    if (!_isPlayingPlaylist || quizAudioActive) return false;
+    for (final segment in _segments) {
+      final local = ayah - segment.firstAyahNumber;
+      if (segment.surahNumber != surah ||
+          local < 0 ||
+          local >= segment.length) {
+        continue;
+      }
+      await _audioPlayer.seek(Duration.zero, index: segment.startIndex + local);
+      // `play()` completes when playback stops; do not wait for it.
+      unawaited(_audioPlayer.play());
+      return true;
+    }
+    return false;
   }
 
   /// Play a single ayah
@@ -933,6 +1020,7 @@ class AudioPlayerService {
     await _surahSeekReadySubject.close();
     await _playbackModeSubject.close();
     await _playbackCompletedSubject.close();
+    await _verseCompletedSubject.close();
     await _queuedSurahPlayingSubject.close();
   }
 

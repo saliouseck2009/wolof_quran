@@ -18,7 +18,10 @@ enum QuizSessionKind {
   dailyQuestion('qdj'),
 
   /// Guess the surah from an excerpt, by ear or by reading.
-  devine('devine');
+  devine('devine'),
+
+  /// Questions on the tafsir verses just heard; ref = the passage id.
+  afterListening('ecoute');
 
   final String storageName;
 
@@ -75,6 +78,10 @@ class QuizGameParams extends Equatable {
 
   /// Same as a round: helps allowed, a mistake goes to the revision.
   static const QuizGameParams dailyQuestion = manche;
+
+  /// Helps allowed (the second one replays the verse in Wolof), a mistake
+  /// goes to the revision.
+  static const QuizGameParams afterListening = manche;
 
   static const QuizGameParams devine = QuizGameParams(
     helpsAllowed: false,

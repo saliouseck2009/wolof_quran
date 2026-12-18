@@ -362,5 +362,25 @@
     "maj_titre": "Une mise à jour de l’app est nécessaire",
     "maj_texte": "Les questions du quiz demandent la version {version} de Coran Wolof. Mets l’app à jour pour continuer.",
     "maj_bouton": "Mettre à jour l’app"
+  },
+  "ecoute": {
+    "carte_label": "Après l'écoute · {n} questions",
+    "carte_question": "Qu'as-tu retenu des versets {debut} à {fin} ?",
+    "carte_info": "L'écoute continue pendant que tu réponds.",
+    "repondre": "Répondre",
+    "plus_tard": "Plus tard",
+    "question_carte": "Après l'écoute · versets {debut} à {fin}",
+    "reecouter": "Réécouter le verset {n} en wolof",
+    "fin_titre": "Après l'écoute",
+    "fin_score": "{n} sur {total} !",
+    "fin_texte": "Tu as bien suivi les versets {debut} à {fin} de la sourate {sourate}.",
+    "fin_texte_erreurs": "Les versets manqués reviendront dans ta révision.",
+    "reprendre": "Reprendre l'écoute au verset {n}",
+    "voir_recit": "Voir le récit de {prophete}",
+    "tuile_attente": "Versets {debut} à {fin} · {sourate}",
+    "tuile_vide": "Écoute un passage, les questions arrivent ensuite.",
+    "tuile_vide_bouton": "Écouter le tafsir",
+    "indisponible": "Ce passage n'est plus disponible.",
+    "tafsir_indisponible": "Télécharge la sourate pour écouter l'explication en wolof."
   }
 }

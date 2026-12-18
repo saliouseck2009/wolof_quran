@@ -36,6 +36,7 @@ class QuizFeatures {
     QuizFeature.recits,
     QuizFeature.quickRound,
     QuizFeature.revision,
+    QuizFeature.afterListening,
     QuizFeature.guessSurah,
   };
 

@@ -64,6 +64,7 @@ class QuizRulesModel {
                     promotionScore: _intOrNull(
                       (entry.value as Map)['passage_niveau_suivant'],
                     ),
+                    minVerses: _intOrNull((entry.value as Map)['versets_min']),
                   ),
             }
           : defaults.games,
