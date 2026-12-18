@@ -182,6 +182,40 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 - **Questions à Saliou.** Les décisions A6 et D3 de « Décisions à valider » (en particulier l'effet de « Garder les versets écoutés » en phase 3, le nom du groupe « RÉCITATION (DEVINE LA SOURATE) », la proposition de lecture immédiate en mode avion) ; la suite : `BRIEF-PHASE-4.md` à rédiger quand tu le demandes.
 
+## Phase 4 · Rappels et invocations (évolution à part)
+
+Brief : `BRIEF-PHASE-4.md` (18/12). Total estimé 6,5 j de code (réestimation du point D), plus R0 pour Saliou. Pas de R2 dans le plan (ouverture automatique retirée le 15/12).
+
+### Questions Q1 à Q10 du brief
+
+Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+
+| # | Sujet (recommandation) | Réponse |
+| --- | --- | --- |
+| Q1 | R0 : pas de nouvelle maquette, FunAppHome sans sa note, FunRappelModal abandonnée | |
+| Q2 | On code avec les 499 rappels, sans filtre sur `verifie` ; relecture par Saliou avant la sortie | |
+| Q3 | Carte du rappel en français seulement ; ancienne carte en anglais et en arabe | |
+| Q4 | Ramadan daté : carte du Ramadan en haut, entrée du rappel juste en dessous | |
+| Q5 | Rappel du jour : jamais vu, autre thème que les 3 jours précédents, sans mise en garde, fixé pour la journée | |
+| Q6 | Fil : rappel du jour, jamais vues en variant les thèmes, puis les plus anciennes ; vue après 2 s | |
+| Q7 | Base v8, table `reminder_cards`, épargnée par la remise à zéro du quiz | |
+| Q8 | Écouter : service audio du quiz ; Tafsir : fenêtre de téléchargement habituelle si la sourate manque | |
+| Q9 | Pas d'enregistrement dans la galerie (pas de nouvelle dépendance) | |
+| Q10 | `QuizFeature.reminders` et `QuizFeature.invocations`, activés à distance après acceptation | |
+
+### État des tâches
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| R0 | Maquette de l'accueil | Remplacée par le brief si Q1 validée | | Saliou |
+| R1 | Entrée du rappel du jour | À faire | | Proposition `PROPOSITION-BLOC-R.md` d'abord |
+| R3 | Fil plein écran | À faire | | |
+| R4 | Écouter et tafsir | À faire | | |
+| R6 | Invocations | À faire | | |
+| R5 | Favoris et Mes rappels | À faire | | |
+| R7 | Image de partage | À faire | | |
+| R8 | Recette | À faire | | |
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.

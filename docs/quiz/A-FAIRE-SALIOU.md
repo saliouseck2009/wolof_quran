@@ -35,6 +35,12 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Après acceptation de la 1.6.0** : activer la vague 2 dans `regles.json` (`vagues_actives` : `[1, 2]`, `jeux.devine.active` : `true`), reconstruire et publier le contenu.
 - [ ] Décider s'il faut des sons d'interface une fois le coordinateur audio en place (Q6 de la phase 2).
 
+## Phase 4 (rappels et invocations)
+
+- [ ] **Répondre aux questions Q1 à Q10** de `BRIEF-PHASE-4.md` (bloquant pour commencer R1).
+- [ ] **Avant la sortie des rappels** : relire les 495 rappels marqués `verifie: false` dans `rappels/rappels_v2.json` (les 71 invocations sont relues).
+- [ ] **Après acceptation de la version** : passer `jeux.rappels.active` et `jeux.invocations.active` à `true`, reconstruire et publier le contenu.
+
 ## Plus tard
 
 - [ ] Vérifier les 432 questions du pack `sourates` (toutes `verifie: false`) avant de les mettre dans la question du jour (Q1).
