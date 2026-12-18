@@ -1,0 +1,62 @@
+# Revue de R1 et R3 à R6 (phase 4)
+
+Revue faite le 18/12/2026 par Claude Code (Opus 5.5), à la demande de Saliou, sur les commits `1f9c82a` à `c85a698` (Codex). **Verdict : pas validé.** La base est là (table v8, dépôt, entrée de l'accueil, fil, onglets, favoris, tafsir), mais deux bugs cassent les fonctions centrales, un test est rouge, et plusieurs règles du brief manquent. Les points B et A ne sont pas atteints tant que les corrections ci-dessous ne sont pas faites.
+
+Vérifications faites :
+- `fvm flutter analyze` : propre.
+- `fvm flutter test` : **deux échecs**. L'échec connu `AyahPlayButton`, et `quiz_content_installer_test.dart` « installs the prototype packs from the manifest, verified » (8 packs installés, 6 attendus). Il échoue aussi lancé seul.
+- Un test temporaire, supprimé ensuite, a confirmé les bugs 1 et 2 sur le vrai dépôt.
+
+## Bloquant
+
+1. **Vues et favoris ne s'enregistrent que pour le rappel du jour.** `markViewed` et `setKept` (`reminder_repository_impl.dart`) font un `UPDATE` ; or une ligne n'existe dans `reminder_cards` que pour le rappel du jour. Pour toute autre carte, l'`UPDATE` ne touche aucune ligne. Mesuré : `setKept('b')` puis `favorites()` donnent 0 ligne et 0 favori. Il faut un upsert (`INSERT … ON CONFLICT(id) DO UPDATE`), avec la bonne `kind` (`rappel` ou `invocation`). Le test actuel ne le voit pas, parce qu'il n'utilise que le rappel du jour.
+2. **Le rappel du jour se répète et change dans la journée.** Mesuré sur 6 jours : `b, a, a, a, a, a`, puis un second appel le 15 rend `b` au lieu de `a`. Deux causes :
+   - un rappel du jour non ouvert n'est pas « vu », donc il reste tirable les jours suivants ;
+   - quand il est retiré, l'`INSERT … ignore` bute sur la clé `id` déjà présente : `daily_date` n'est pas écrit, et chaque appel retire une nouvelle carte.
+
+   Attendu (Q5) :
+   - exclure les rappels du jour passés ;
+   - prendre les thèmes des 3 jours précédents (lignes `daily_date`), pas des 3 dernières cartes vues ;
+   - écrire `daily_date` par upsert ;
+   - tous vus : les plus anciennement vus ;
+   - si le filtre des thèmes vide la liste des jamais vues, revenir aux jamais vues de tout thème avant les anciennes.
+3. **Test rouge** : `quiz_content_installer_test.dart`, attentes des packs à mettre à jour (`rappels`, `invocations`).
+
+## Écarts au brief à corriger
+
+4. **Mises en garde retirées du fil.** Q5 : exclues du rappel du jour seulement, « gardées dans le fil ». `feed()` les retire.
+5. **Ordre du fil** : les jamais vues sont triées par thème, donc tout un thème d'abord. Q6 demande de les mélanger en variant les thèmes, par exemple un tour de rôle entre thèmes à partir d'un mélange stable pour la journée.
+6. **Texte coupé** : la carte du fil est une `Column` fixe. Un passage long (jusqu'à 63 mots arabes) déborde. Le brief (section 6) demande que le texte défile dans la carte et ne soit jamais coupé. Test à 320 de large et police ×2 avec le passage le plus long.
+7. **Textes en dur et identifiants affichés** :
+   - `'Toutes'` et `'—'` sont écrits en dur dans `reminder_feed_page.dart` ;
+   - les thèmes s'affichent sous leur identifiant (`esperance_et_reconfort`).
+
+   Il faut des clés ARB pour chaque thème (16 pour les rappels, 12 pour les invocations), « Toutes · N » et l'état vide.
+8. **Cœur faux à l'ouverture** : `_kept` part toujours de `false`. Une carte gardée s'affiche non gardée, et la toucher la retire. L'état doit venir du dépôt.
+9. **Référence** : « 94:5-6 » au lieu de « Al-Inshirah 94:5-6 » (nom de la sourate, comme dans l'entrée de l'accueil).
+10. **Écoute (R4)** :
+    - verset indisponible : rien ne s'affiche, il faut un message court ;
+    - quitter le fil n'arrête pas la récitation (section 6 : « quitter le fil arrête la récitation et rend la main au tafsir ») ;
+    - vérifier que `QuizRecitationPlayer` passe bien par `AudioCoordinator` pour ce cas.
+11. **Tafsir (Q8)** : sourate non téléchargée, la fenêtre de téléchargement habituelle de l'app doit s'ouvrir, pas un message « indisponible ». Ajouter aussi la durée par verset (« Verset 5 · 1:04 ») si `TafsirVersePlayer` la donne, et « Ouvrir dans le Coran ».
+12. **Invocations (R6)** : il manque, par rapport au brief :
+    - « qui » (le champ `qui` n'est pas lu, `who` reste vide) ;
+    - « Voir le verset complet » quand l'invocation n'est qu'une partie du verset (59 cas) ;
+    - `autres_references` ;
+    - le compteur « 1 / 16 · Pardon » ;
+    - la liste groupée par thème (FunDuaList).
+13. **Mes rappels (R5)** :
+    - le titre est « Marque-pages » (`l.bookmarks`) au lieu de « Mes rappels » ;
+    - pas de compteur « N versets gardés » ;
+    - toucher une carte ne fait rien, alors qu'elle doit ouvrir le fil sur elle ;
+    - pas de quoi retirer un favori depuis la liste.
+14. **Tests manquants** : aucun test du fil, de Mes rappels, du tafsir ni des invocations, alors que le journal dit « tests ciblés verts ». Le test « after reopening the database » ne rouvre pas la base. Le cas Ramadan à deux cartes n'a pas de test.
+
+## Plus tard (R9, ne pas faire maintenant)
+
+- `_parse` lit `row[key]` avant `row['${key}_$locale']` : une langue ne sera jamais prise. En anglais, la traduction cherche un champ `en` qui n'existe pas ; le brief prévoit celle du package `quran`. À reprendre dans R9 avec le format par langue.
+- Le dépôt est dans `data/repositories/` et non dans un sous-dossier `reminders/` comme le dit le brief (section 5). À déplacer si c'est simple, sinon à noter.
+
+## Pour la suite
+
+Le dessin du fil reste loin de FunRappelFeed : actions latérales, gros boutons Écouter et Tafsir wolof, aperçu de la carte suivante. Ce n'est pas bloquant pour la logique ; à reprendre après les corrections, avant la recette R8. La recette visuelle sur simulateur reste à faire. Si l'agent ne peut pas lancer de simulateur, Claude Code la fera après les corrections.
