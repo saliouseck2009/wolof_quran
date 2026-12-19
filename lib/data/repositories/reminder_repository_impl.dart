@@ -268,4 +268,16 @@ class ReminderRepositoryImpl implements ReminderRepository {
       ],
     );
   }
+
+  @override
+  Future<bool> isKept(String id) async {
+    final rows = await (await databaseProvider()).query(
+      'reminder_cards',
+      columns: ['id'],
+      where: 'id = ? AND kept_at IS NOT NULL',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
 }

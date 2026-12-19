@@ -21,4 +21,5 @@ abstract class ReminderRepository {
     DateTime? at, {
     ReminderKind kind = ReminderKind.reminder,
   });
+  Future<bool> isKept(String id);
 }

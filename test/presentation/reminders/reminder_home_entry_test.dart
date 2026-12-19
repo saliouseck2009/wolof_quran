@@ -40,6 +40,8 @@ class _Reminders implements ReminderRepository {
     ReminderKind kind = ReminderKind.reminder,
   }) async {}
   @override
+  Future<bool> isKept(String id) async => false;
+  @override
   Future<void> setKept(
     String id,
     DateTime? at, {

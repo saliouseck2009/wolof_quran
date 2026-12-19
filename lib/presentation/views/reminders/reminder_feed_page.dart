@@ -185,6 +185,9 @@ class _CardState extends State<_Card> {
   @override
   void initState() {
     super.initState();
+    locator<ReminderRepository>().isKept(widget.card.id).then((kept) {
+      if (mounted) setState(() => _kept = kept);
+    });
     _timer = Timer(
       const Duration(seconds: 2),
       () => locator<ReminderRepository>().markViewed(
@@ -250,6 +253,12 @@ class _CardState extends State<_Card> {
               fontWeight: FontWeight.w700,
             ),
           ),
+          if (widget.card.who != null && widget.card.who!.isNotEmpty)
+            Text(
+              widget.card.who!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            ),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
