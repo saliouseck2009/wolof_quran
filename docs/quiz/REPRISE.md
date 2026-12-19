@@ -52,12 +52,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
-### 18/12/2026 · Codex (GPT-5.6) · corrections supplémentaires du fil et favoris
+### 19/12/2026 · Codex (GPT-5.6) · Q5/Q6 acceptation corrigés
 
-- Dernier commit : `bde8bbc` (`Improve reminder favorites and invocation metadata`).
-- Fait : points 1 à 4, champ `qui` des invocations, retrait depuis Mes rappels et carte rendue défilable.
-- En cours : points 5 à 14 (alternance Q6, textes ARB, état favori initial, références, écoute/tafsir complets, invocations détaillées et tests manquants).
-- Prochaine étape : poursuivre avec l'alternance Q6 et les textes ARB, puis relancer la suite complète.
+- Dernier commit : `590239d` (`Fix reminder Q5 and Q6 acceptance rules`).
+- Fait : les 9 tests de `reminder_acceptance_test.dart` passent ; Q5 utilise les 3 dernières dates et Q6 alterne les thèmes.
+- En cours : R7, R9, R8 et les points de revue 5 à 14 restants.
+- Prochaine étape : implémenter les textes ARB, les invocations complètes, le partage et les tests de petits écrans ; la suite complète est en cours d'exécution et doit être relue avant conclusion.
 - En attente : aucune validation intermédiaire ; revue complète après la suite Flutter.
 
 ### 18/12/2026 · Claude Code (Opus 5.5) · revue de R1 et R3 à R6
