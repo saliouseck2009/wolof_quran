@@ -97,3 +97,21 @@ Commits relus : `8b0fab7` à `ef40924`. Suite complète : seul l'échec connu `A
   - Q6 : le fil n'alterne pas les thèmes.
 
   On fait passer ces tests en corrigeant le code, **jamais en modifiant le test**. Un désaccord sur un test va dans « Décisions à valider », sans toucher au fichier.
+
+## Quatrième passage (19/12/2026, Claude Code)
+
+Commits relus : `590239d` à `41ed69f`. `analyze` propre. Suite complète : 1048 réussis, seul l'échec connu `AyahPlayButton`. **Les 9 tests d'acceptation passent**, et le fichier n'a pas été modifié.
+
+- Corrigés et vérifiés :
+  - point 2 : thèmes des 3 dernières dates ;
+  - point 5 : le fil alterne les thèmes, à partir d'un ordre de thèmes tiré au hasard ;
+  - point 8 : l'état « gardé » est relu à l'ouverture d'une carte.
+
+  Avec les passages précédents, les points 1 à 5 et 8 sont faits.
+- Pas faits :
+  - points 7, 9, 10, 11, 12 et 13 en partie ;
+  - point 14 : tests du fil, des invocations, de Mes rappels et du tafsir, petits écrans ;
+  - R7, R9 et R8.
+
+  La passation de l'agent le reconnaît (« En cours : R7, R9, R8 et les points de revue 5 à 14 restants »), même s'il a annoncé avoir fini.
+- Recette sur simulateur : reportée. L'interface n'a pas changé depuis la première revue (thèmes affichés sous leur identifiant, référence sans nom de sourate, invocations incomplètes) ; la recette ne ferait que constater ces points connus.
