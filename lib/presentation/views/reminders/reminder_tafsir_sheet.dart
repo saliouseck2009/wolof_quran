@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../core/services/tafsir_verse_player.dart';
+import '../../utils/home_card_colors.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'reminder_services.dart';
@@ -88,7 +89,7 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
           children: [
             Row(
               children: [
-                Icon(Icons.headphones, color: colors.primary),
+                Icon(Icons.headphones, color: homeAccentColor(colors)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -106,13 +107,16 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: colors.primaryContainer,
+                    color: homeAccentColor(colors).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    reminderVerses(card),
+                    reminderVerses(
+                      card,
+                      Localizations.localeOf(context).languageCode,
+                    ),
                     style: TextStyle(
-                      color: colors.onPrimaryContainer,
+                      color: homeAccentInk(colors),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -196,7 +200,9 @@ class _VerseRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: playing ? colors.primaryContainer : colors.surfaceContainerLow,
+        color: playing
+            ? homeAccentColor(colors).withValues(alpha: 0.14)
+            : colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
@@ -207,8 +213,8 @@ class _VerseRow extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 20,
-                  backgroundColor: colors.primary,
-                  foregroundColor: colors.onPrimary,
+                  backgroundColor: homeAccentColor(colors),
+                  foregroundColor: Colors.white,
                   child: Icon(playing ? Icons.stop_rounded : Icons.play_arrow),
                 ),
                 const SizedBox(width: 14),

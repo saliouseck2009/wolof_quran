@@ -2081,7 +2081,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderStop => 'إيقاف';
 
   @override
-  String get reminderTafsir => 'التفسير بالولوفية';
+  String get reminderTafsir => 'تفسير ولوفي';
 
   @override
   String get reminderKeep => 'احفظ';

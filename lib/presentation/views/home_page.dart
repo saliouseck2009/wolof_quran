@@ -33,6 +33,9 @@ class HomePage extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final settingsCubit = context.read<QuranSettingsCubit>();
     final currentTranslation = settingsCubit.state.selectedTranslation;
+    // Read here, not in a provider's create: the reminder follows the app
+    // language, and a new language makes a new cubit.
+    final locale = Localizations.localeOf(context).languageCode;
 
     return MultiBlocProvider(
       providers: [
@@ -41,10 +44,11 @@ class HomePage extends StatelessWidget {
               BookmarkCubit(locator<BookmarkRepository>())..loadBookmarks(),
         ),
         BlocProvider(
+          key: ValueKey('reminder-$locale'),
           create: (context) => ReminderHomeCubit(
             locator<ReminderRepository>(),
             locator<QuizRulesRepository>(),
-          )..load(Localizations.localeOf(context).languageCode),
+          )..load(locale),
         ),
         BlocProvider(
           create: (context) => DailyInspirationCubit(

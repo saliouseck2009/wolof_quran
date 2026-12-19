@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/home_card_colors.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'reminder_feed_page.dart';
@@ -136,7 +137,7 @@ class _FavoriteTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Material(
-        color: colors.surfaceContainerLowest,
+        color: homeCardColor(colors),
         borderRadius: BorderRadius.circular(24),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
@@ -155,7 +156,7 @@ class _FavoriteTile extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: colors.secondaryContainer,
+                          color: homeGoldInk(colors).withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
@@ -163,23 +164,26 @@ class _FavoriteTile extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: colors.onSecondaryContainer,
+                            color: homeGoldInk(colors),
                           ),
                         ),
                       ),
                     ),
                     const Spacer(),
                     Text(
-                      reminderVerses(card),
+                      reminderVerses(
+                        card,
+                        Localizations.localeOf(context).languageCode,
+                      ),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: colors.secondary,
+                        color: homeGoldInk(colors),
                       ),
                     ),
                     IconButton(
                       onPressed: onRemove,
                       icon: const Icon(Icons.favorite),
-                      color: colors.primary,
+                      color: homeAccentColor(colors),
                       tooltip: l.reminderRemove,
                     ),
                   ],
@@ -207,7 +211,7 @@ class _FavoriteTile extends StatelessWidget {
                           fontFamily: 'Hafs',
                           fontSize: 22,
                           height: 1.7,
-                          color: colors.primary,
+                          color: homeAccentInk(colors),
                         ),
                       ),
                       if (card.translation.isNotEmpty) ...[

@@ -42,11 +42,15 @@ String reminderSurahName(int surah, String locale) => locale == 'ar'
     ? quran.getSurahNameArabic(surah)
     : quran.getSurahName(surah);
 
-/// « 94:5-6 », or « 94:5 » for one verse.
-String reminderVerses(ReminderCard card) => card.startAyah == card.endAyah
-    ? '${card.surah}:${card.startAyah}'
-    : '${card.surah}:${card.startAyah}-${card.endAyah}';
+/// « 94:5-6 », or « 94:5 » for one verse. In Arabic the numbers are
+/// isolated left to right, or « 32:16-17 » would read « 17-32:16 ».
+String reminderVerses(ReminderCard card, [String locale = 'fr']) {
+  final verses = card.startAyah == card.endAyah
+      ? '${card.surah}:${card.startAyah}'
+      : '${card.surah}:${card.startAyah}-${card.endAyah}';
+  return locale == 'ar' ? '\u2066$verses\u2069' : verses;
+}
 
 /// « Al-Inshirah 94:5-6 ».
 String reminderReference(ReminderCard card, String locale) =>
-    '${reminderSurahName(card.surah, locale)} ${reminderVerses(card)}';
+    '${reminderSurahName(card.surah, locale)} ${reminderVerses(card, locale)}';

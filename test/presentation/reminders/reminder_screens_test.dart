@@ -435,6 +435,26 @@ void main() {
     });
   });
 
+  testWidgets('while loading, neither card flashes', (tester) async {
+    final cubit = ReminderHomeCubit(
+      FakeReminderRepository(reminders: const [reminder945]),
+      FakeReminderRules(),
+    );
+    await tester.pumpWidget(
+      reminderApp(
+        BlocProvider.value(
+          value: cubit,
+          child: ReminderOrDailyCard(
+            dailyCard: const Text('verse of day'),
+            ramadan: false,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('verse of day'), findsNothing);
+    expect(find.byType(ReminderHomeEntry), findsNothing);
+  });
+
   testWidgets('Ramadan: verse of the day on top, entry right under it', (
     tester,
   ) async {

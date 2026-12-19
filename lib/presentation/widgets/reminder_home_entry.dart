@@ -121,6 +121,9 @@ class ReminderOrDailyCard extends StatelessWidget {
     final daily = dailyCard ?? const DailyInspirationCard();
     return BlocBuilder<ReminderHomeCubit, ReminderHomeState>(
       builder: (context, state) {
+        // A short wait rather than the verse of the day flashing before
+        // the reminder replaces it.
+        if (state is ReminderHomeLoading) return const SizedBox.shrink();
         if (state is! ReminderHomeLoaded) return daily;
         final entry = ReminderHomeEntry(
           onOpen: () => Navigator.of(context).pushNamed('/reminder-feed'),

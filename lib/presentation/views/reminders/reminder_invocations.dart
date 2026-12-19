@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../utils/home_card_colors.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'reminder_services.dart';
@@ -144,6 +146,11 @@ class _Filter extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
+      selectedColor: homeAccentColor(Theme.of(context).colorScheme),
+      labelStyle: TextStyle(
+        color: selected ? Colors.white : null,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 }
@@ -160,7 +167,7 @@ class _InvocationTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Material(
-        color: colors.surfaceContainerLowest,
+        color: homeCardColor(colors),
         borderRadius: BorderRadius.circular(22),
         child: InkWell(
           borderRadius: BorderRadius.circular(22),
@@ -184,9 +191,12 @@ class _InvocationTile extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      reminderVerses(card),
+                      reminderVerses(
+                        card,
+                        Localizations.localeOf(context).languageCode,
+                      ),
                       style: TextStyle(
-                        color: colors.secondary,
+                        color: homeGoldInk(colors),
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -202,7 +212,7 @@ class _InvocationTile extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Hafs',
                     fontSize: 21,
-                    color: colors.primary,
+                    color: homeAccentInk(colors),
                   ),
                 ),
                 if (card.who != null) ...[
@@ -215,7 +225,7 @@ class _InvocationTile extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: colors.primaryContainer,
+                        color: homeAccentColor(colors).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
@@ -223,7 +233,7 @@ class _InvocationTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: colors.onPrimaryContainer,
+                          color: homeAccentInk(colors),
                         ),
                       ),
                     ),
@@ -275,8 +285,15 @@ class _ReminderInvocationPageState extends State<ReminderInvocationPage> {
     return Scaffold(
       backgroundColor: ReminderColors.deep,
       appBar: AppBar(
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         backgroundColor: ReminderColors.green,
         foregroundColor: ReminderColors.text,
+        iconTheme: const IconThemeData(color: ReminderColors.text),
+        titleTextStyle: const TextStyle(
+          color: ReminderColors.text,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

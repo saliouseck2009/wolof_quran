@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -68,84 +69,88 @@ class _ReminderFeedPageState extends State<ReminderFeedPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      backgroundColor: ReminderColors.deep,
-      body: DecoratedBox(
-        decoration: ReminderColors.background,
-        child: SafeArea(
-          bottom: false,
-          child: FutureBuilder<bool>(
-            future: _invocationsEnabled,
-            builder: (context, snapshot) {
-              final invocations = snapshot.data ?? false;
-              return Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-                    child: Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.of(context).maybePop(),
-                          icon: const Icon(Icons.close),
-                          color: ReminderColors.text,
-                          tooltip: l.reminderClose,
-                        ),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                _Tab(
-                                  label: l.reminderTabReminders,
-                                  selected: _tab == 0,
-                                  onTap: () => _select(0),
-                                ),
-                                if (invocations)
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: ReminderColors.deep,
+        body: DecoratedBox(
+          decoration: ReminderColors.background,
+          child: SafeArea(
+            bottom: false,
+            child: FutureBuilder<bool>(
+              future: _invocationsEnabled,
+              builder: (context, snapshot) {
+                final invocations = snapshot.data ?? false;
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            onPressed: () => Navigator.of(context).maybePop(),
+                            icon: const Icon(Icons.close),
+                            color: ReminderColors.text,
+                            tooltip: l.reminderClose,
+                          ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
                                   _Tab(
-                                    label: l.dailyReminderInvocationsTab,
-                                    selected: _tab == 1,
-                                    onTap: () => _select(1),
+                                    label: l.reminderTabReminders,
+                                    selected: _tab == 0,
+                                    onTap: () => _select(0),
                                   ),
-                              ],
+                                  if (invocations)
+                                    _Tab(
+                                      label: l.dailyReminderInvocationsTab,
+                                      selected: _tab == 1,
+                                      onTap: () => _select(1),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        IconButton.filled(
-                          onPressed: () async {
-                            await _services.audio.stop();
-                            if (!context.mounted) return;
-                            await Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    ReminderFavoritesPage(services: _services),
-                              ),
-                            );
-                          },
-                          icon: const Icon(Icons.favorite_border),
-                          color: ReminderColors.text,
-                          style: IconButton.styleFrom(
-                            backgroundColor: ReminderColors.round,
+                          IconButton.filled(
+                            onPressed: () async {
+                              await _services.audio.stop();
+                              if (!context.mounted) return;
+                              await Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ReminderFavoritesPage(
+                                    services: _services,
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.favorite_border),
+                            color: ReminderColors.text,
+                            style: IconButton.styleFrom(
+                              backgroundColor: ReminderColors.round,
+                            ),
+                            tooltip: l.reminderMine,
                           ),
-                          tooltip: l.reminderMine,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: _tab == 1 && invocations
-                        ? ReminderInvocationList(
-                            future: _invocations!,
-                            services: _services,
-                          )
-                        : _ReminderPager(
-                            future: _reminders!,
-                            startCardId: widget.startCardId,
-                            services: _services,
-                          ),
-                  ),
-                ],
-              );
-            },
+                    Expanded(
+                      child: _tab == 1 && invocations
+                          ? ReminderInvocationList(
+                              future: _invocations!,
+                              services: _services,
+                            )
+                          : _ReminderPager(
+                              future: _reminders!,
+                              startCardId: widget.startCardId,
+                              services: _services,
+                            ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
