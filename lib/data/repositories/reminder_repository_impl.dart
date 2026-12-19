@@ -60,6 +60,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
     final dailyHistory = await db.query(
       'reminder_daily',
       orderBy: 'local_date DESC',
+      limit: 3,
     );
     final recentThemes = dailyHistory.map((r) => '${r['theme']}').toSet();
     final dailyIds = (await db.query(
@@ -148,6 +149,30 @@ class ReminderRepositoryImpl implements ReminderRepository {
       if (aViewed != null && bViewed != null) return aViewed.compareTo(bViewed);
       return a.theme.compareTo(b.theme);
     });
+    if (kind == ReminderKind.reminder) {
+      final unseen = cards
+          .where((c) => !viewedAt.containsKey(c.id) && c.id != daily?.id)
+          .toList();
+      final rest = cards
+          .where((c) => viewedAt.containsKey(c.id) && c.id != daily?.id)
+          .toList();
+      final byTheme = <String, List<ReminderCard>>{};
+      for (final card in unseen) {
+        (byTheme[card.theme] ??= []).add(card);
+      }
+      final themes = byTheme.keys.toList()..shuffle(random);
+      final alternating = <ReminderCard>[];
+      while (themes.isNotEmpty) {
+        for (final theme in List<String>.from(themes)) {
+          final bucket = byTheme[theme]!;
+          alternating.add(bucket.removeAt(0));
+          if (bucket.isEmpty) themes.remove(theme);
+        }
+      }
+      cards
+        ..clear()
+        ..addAll([if (daily != null) daily, ...alternating, ...rest]);
+    }
     return cards;
   }
 
