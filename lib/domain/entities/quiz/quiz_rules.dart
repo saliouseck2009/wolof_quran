@@ -13,12 +13,17 @@ class QuizGameRule extends Equatable {
   /// Verses to hear before questions (`apres_ecoute.versets_min`).
   final int? minVerses;
 
+  /// App languages the feature is shown in (`rappels.langues`); null when
+  /// the pack gives none.
+  final List<String>? languages;
+
   const QuizGameRule({
     required this.active,
     this.wave,
     this.questionCount,
     this.promotionScore,
     this.minVerses,
+    this.languages,
   });
 
   @override
@@ -28,6 +33,7 @@ class QuizGameRule extends Equatable {
     questionCount,
     promotionScore,
     minVerses,
+    languages,
   ];
 }
 
@@ -111,6 +117,11 @@ class QuizRules extends Equatable {
       reminderMinutes[moment] ?? _defaultReminderMinutes[moment] ?? 6 * 60;
 
   /// True when [gameId] is active and its wave is open.
+  /// App languages the reminders are shown in: `jeux.rappels.langues`,
+  /// French only when the pack gives none.
+  Set<String> get reminderLanguages =>
+      (games['rappels']?.languages ?? const ['fr']).toSet();
+
   bool isGameEnabled(String gameId) {
     final game = games[gameId];
     if (game == null || !game.active) return false;

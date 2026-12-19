@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'package:get_it/get_it.dart';
+import 'package:quran/quran.dart' as quran;
+import 'core/services/reminder_audio.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
@@ -292,6 +294,14 @@ void _registerQuiz(SharedPreferences prefs) {
       contentStore: locator<QuizContentStore>(),
       installedVersion: () async =>
           (await locator<QuizContentRepository>().installed())?.contentVersion,
+      englishVerses: (surah, start, end) => [
+        for (var ayah = start; ayah <= end; ayah++)
+          quran.getVerseTranslation(
+            surah,
+            ayah,
+            translation: quran.Translation.enSaheeh,
+          ),
+      ].join(' '),
     ),
   );
   locator.registerLazySingleton<QuizRulesRepository>(
@@ -463,6 +473,16 @@ void _registerAfterListening() {
     player: locator<QuizRecitationPlayer>(),
   );
   locator.registerSingleton<TafsirVersePlayer>(verses);
+  locator.registerLazySingleton<ReminderAudio>(
+    () => DefaultReminderAudio(
+      verses: () => locator.isRegistered<QuizAudioVerseSource>()
+          ? locator<QuizAudioVerseSource>().excerpt
+          : null,
+      coordinator: locator<AudioCoordinator>(),
+      player: locator<QuizRecitationPlayer>(),
+      tafsir: verses,
+    ),
+  );
   locator.registerSingleton<AfterListeningServices>(
     AfterListeningServices(
       tracker: tracker,

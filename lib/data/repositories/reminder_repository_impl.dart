@@ -12,12 +12,16 @@ class ReminderRepositoryImpl implements ReminderRepository {
   final Future<String?> Function() installedVersion;
   final Future<Database> Function() databaseProvider;
 
+  /// English translation of verses `start` to `end` of a surah, joined.
+  final String Function(int surah, int start, int end)? englishVerses;
+
   ReminderRepositoryImpl({
     required this.databaseHelper,
     required this.contentStore,
     required this.installedVersion,
     Future<Database> Function()? databaseProvider,
     Random? random,
+    this.englishVerses,
   }) : databaseProvider = databaseProvider ?? (() => databaseHelper.database),
        random = random ?? Random();
 
@@ -205,31 +209,60 @@ class ReminderRepositoryImpl implements ReminderRepository {
     return result;
   }
 
+  /// The card in [locale]. Translated fields come as `<field>_<locale>`
+  /// (`titre_en`); French is the source. In English the verses come from
+  /// [englishVerses]; in Arabic the Quranic text stands alone.
   ReminderCard _parse(
     Map row,
     String locale, [
     ReminderKind kind = ReminderKind.reminder,
   ]) {
-    String text(String key, String fallback) =>
-        '${row[key] ?? row['${key}_$locale'] ?? row['${key}_fr'] ?? fallback}';
+    String? field(String key) {
+      final value = locale == 'fr' ? row[key] : row['${key}_$locale'];
+      if (value is String && value.isNotEmpty) return value;
+      return null;
+    }
+
+    final surah = row['sourate'] as int;
+    final start = row['verset_debut'] as int;
+    final end = (row['verset_fin'] as int?) ?? start;
+    String verses() => switch (locale) {
+      'ar' => '',
+      'en' => englishVerses?.call(surah, start, end) ?? '',
+      _ => '${row[kind == ReminderKind.invocation ? 'fr_verset' : 'fr'] ?? ''}',
+    };
+    final invocation = kind == ReminderKind.invocation;
+    final arabic = invocation
+        ? '${row['ar_invocation'] ?? row['ar_verset'] ?? ''}'
+        : '${row['ar'] ?? ''}';
+    final fullArabic = invocation ? '${row['ar_verset'] ?? arabic}' : null;
+    final partial = invocation && fullArabic != arabic;
+    final translation = !invocation
+        ? verses()
+        : switch (locale) {
+            'ar' => '',
+            'fr' => '${row['fr_invocation'] ?? row['fr_verset'] ?? ''}',
+            _ => partial ? (field('invocation') ?? '') : verses(),
+          };
     return ReminderCard(
       id: '${row['id']}',
       kind: kind,
-      surah: row['sourate'] as int,
-      startAyah: row['verset_debut'] as int,
-      endAyah: (row['verset_fin'] as int?) ?? (row['verset_debut'] as int),
-      theme: text('theme', ''),
-      title: text('titre', ''),
-      arabic: kind == ReminderKind.invocation
-          ? text('ar_invocation', text('ar_verset', ''))
-          : text('ar', ''),
-      translation: locale == 'ar'
-          ? ''
-          : kind == ReminderKind.invocation
-          ? text('fr_invocation', '')
-          : text(locale == 'en' ? 'en' : 'fr', ''),
-      context: row['contexte']?.toString(),
-      who: row['qui']?.toString(),
+      surah: surah,
+      startAyah: start,
+      endAyah: end,
+      theme: '${row['theme'] ?? ''}',
+      type: '${row['type'] ?? ''}',
+      title: field('titre') ?? '${row['titre'] ?? ''}',
+      arabic: arabic,
+      translation: translation,
+      context: field('contexte'),
+      who: field('qui'),
+      fullArabic: fullArabic,
+      fullTranslation: invocation ? verses() : null,
+      otherReferences: [
+        for (final ref in (row['autres_references'] as List? ?? const []))
+          '$ref',
+      ],
     );
   }
 

@@ -18,16 +18,15 @@ class ReminderHomeLoaded extends ReminderHomeState {
 class ReminderHomeCubit extends Cubit<ReminderHomeState> {
   final ReminderRepository repository;
   final QuizRulesRepository rulesRepository;
-  final bool Function(String locale) localeEnabled;
-  ReminderHomeCubit(
-    this.repository,
-    this.rulesRepository, {
-    this.localeEnabled = _allLocales,
-  }) : super(ReminderHomeLoading());
-  static bool _allLocales(String locale) => true;
+  ReminderHomeCubit(this.repository, this.rulesRepository)
+    : super(ReminderHomeLoading());
+
+  /// Shows the reminder only when the rule is on and the app language is
+  /// one of `jeux.rappels.langues` (French alone by default).
   Future<void> load(String locale) async {
-    if (!localeEnabled(locale) ||
-        !(await rulesRepository.rules()).isGameEnabled('rappels')) {
+    final rules = await rulesRepository.rules();
+    if (!rules.isGameEnabled('rappels') ||
+        !rules.reminderLanguages.contains(locale)) {
       emit(ReminderHomeUnavailable());
       return;
     }

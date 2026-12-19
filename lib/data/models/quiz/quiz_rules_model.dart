@@ -69,6 +69,11 @@ class QuizRulesModel {
                       (entry.value as Map)['passage_niveau_suivant'],
                     ),
                     minVerses: _intOrNull((entry.value as Map)['versets_min']),
+                    languages: (entry.value as Map)['langues'] is List
+                        ? ((entry.value as Map)['langues'] as List)
+                              .whereType<String>()
+                              .toList()
+                        : null,
                   ),
             }
           : defaults.games,
