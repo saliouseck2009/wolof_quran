@@ -1,0 +1,1506 @@
+{
+ "_info": "English translations of rappels_v2.json, written by Claude on 19/12/2026, to be reviewed.",
+ "rappels": {
+  "r-001-005": {
+   "titre": "Guide us to the straight path"
+  },
+  "r-002-037": {
+   "titre": "Adam’s repentance"
+  },
+  "r-002-128": {
+   "titre": "Offspring submitting to Allah"
+  },
+  "r-002-153": {
+   "titre": "Seek help through prayer and patience"
+  },
+  "r-002-186": {
+   "titre": "Allah answers the supplication"
+  },
+  "r-002-188": {
+   "titre": "Do not corrupt the judges"
+  },
+  "r-002-201": {
+   "titre": "Ask for good in both lives"
+  },
+  "r-002-215": {
+   "titre": "Give to parents and relatives"
+  },
+  "r-002-255": {
+   "titre": "Neither drowsiness nor sleep"
+  },
+  "r-002-263": {
+   "titre": "Better than hurtful charity"
+  },
+  "r-002-286": {
+   "titre": "Allah burdens no soul beyond its capacity"
+  },
+  "r-003-008": {
+   "titre": "Ask for steadfast hearts"
+  },
+  "r-003-026": {
+   "titre": "Allah gives and takes away power"
+  },
+  "r-003-031": {
+   "titre": "Follow the Messenger out of love"
+  },
+  "r-003-092": {
+   "titre": "Give from what you love"
+  },
+  "r-003-103": {
+   "titre": "Unite around the rope of Allah"
+  },
+  "r-003-145": {
+   "titre": "Death at its appointed term"
+  },
+  "r-003-185": {
+   "titre": "Every soul will taste death"
+  },
+  "r-003-186": {
+   "titre": "Endure trials and insults"
+  },
+  "r-003-193": {
+   "titre": "We heard the call to believe"
+  },
+  "r-003-200": {
+   "titre": "Persevere and remain patient"
+  },
+  "r-004-017": {
+   "titre": "Repent after doing wrong"
+  },
+  "r-004-027": {
+   "titre": "Allah wants to accept your repentance"
+  },
+  "r-004-031": {
+   "titre": "Avoid the gravest sins"
+  },
+  "r-004-036": {
+   "titre": "Be kind to everyone"
+  },
+  "r-004-086": {
+   "titre": "Return a greeting with a better one"
+  },
+  "r-004-110": {
+   "titre": "Find forgiveness after a sin"
+  },
+  "r-004-114": {
+   "titre": "Speak in private to reconcile"
+  },
+  "r-004-125": {
+   "titre": "Follow the way of Ibrahim"
+  },
+  "r-004-148": {
+   "titre": "The words of the one wronged"
+  },
+  "r-004-149": {
+   "titre": "Do good or forgive"
+  },
+  "r-005-008": {
+   "titre": "Stay just despite hatred"
+  },
+  "r-005-009": {
+   "titre": "Forgiveness promised to those who do good"
+  },
+  "r-005-074": {
+   "titre": "Ask forgiveness and repent"
+  },
+  "r-005-087": {
+   "titre": "Respect the good things made lawful"
+  },
+  "r-005-090": {
+   "titre": "Turn away from wine and gambling"
+  },
+  "r-005-098": {
+   "titre": "Allah punishes and forgives"
+  },
+  "r-005-100": {
+   "titre": "Abundance does not make good"
+  },
+  "r-006-012": {
+   "titre": "Allah has decreed mercy upon Himself"
+  },
+  "r-006-017": {
+   "titre": "Allah alone removes harm"
+  },
+  "r-006-034": {
+   "titre": "The patience of the earlier messengers"
+  },
+  "r-006-054": {
+   "titre": "Welcome the believers with peace"
+  },
+  "r-006-141": {
+   "titre": "Share on the day of harvest"
+  },
+  "r-006-151": {
+   "titre": "Do not kill your children"
+  },
+  "r-006-152": {
+   "titre": "Weigh and speak with justice"
+  },
+  "r-006-160": {
+   "titre": "Ten times the good deed"
+  },
+  "r-006-162": {
+   "titre": "My prayer and my life"
+  },
+  "r-006-165": {
+   "titre": "Tested by what is given"
+  },
+  "r-007-023": {
+   "titre": "Acknowledge the wrong done"
+  },
+  "r-007-026": {
+   "titre": "The garment of piety"
+  },
+  "r-007-031": {
+   "titre": "Eat and drink without excess"
+  },
+  "r-007-054": {
+   "titre": "The creation and the command"
+  },
+  "r-007-055": {
+   "titre": "Supplicate with humility"
+  },
+  "r-007-153": {
+   "titre": "Returning after bad deeds"
+  },
+  "r-007-180": {
+   "titre": "Call upon Him by the most beautiful names"
+  },
+  "r-007-199": {
+   "titre": "Turn away from the ignorant"
+  },
+  "r-007-200": {
+   "titre": "Seek refuge from temptation"
+  },
+  "r-007-205": {
+   "titre": "Supplicate in a low voice"
+  },
+  "r-008-002": {
+   "titre": "When the heart hears the reminder"
+  },
+  "r-008-027": {
+   "titre": "Honour the trust given"
+  },
+  "r-008-028": {
+   "titre": "Wealth and children test us"
+  },
+  "r-008-029": {
+   "titre": "Telling right from wrong"
+  },
+  "r-009-071": {
+   "titre": "Believing men and women support one another"
+  },
+  "r-009-072": {
+   "titre": "Allah’s pleasure above the gardens"
+  },
+  "r-009-104": {
+   "titre": "Allah accepts repentance"
+  },
+  "r-009-119": {
+   "titre": "Stay with the truthful"
+  },
+  "r-010-005": {
+   "titre": "The phases of the moon"
+  },
+  "r-010-012": {
+   "titre": "Forgetting once rescued"
+  },
+  "r-010-024": {
+   "titre": "Life like a passing harvest"
+  },
+  "r-010-025": {
+   "titre": "The call to the home of peace"
+  },
+  "r-010-026": {
+   "titre": "No humiliation for those who do good"
+  },
+  "r-010-044": {
+   "titre": "The wrong we do to ourselves"
+  },
+  "r-010-056": {
+   "titre": "Allah gives life and death"
+  },
+  "r-010-057": {
+   "titre": "A healing for the hearts"
+  },
+  "r-010-058": {
+   "titre": "Rejoice in His mercy"
+  },
+  "r-010-107": {
+   "titre": "None can repel His bounty"
+  },
+  "r-011-003": {
+   "titre": "Ask forgiveness and turn back"
+  },
+  "r-011-006": {
+   "titre": "Every creature’s provision"
+  },
+  "r-011-009": {
+   "titre": "Stay steadfast through setbacks"
+  },
+  "r-011-015": {
+   "titre": "Wanting only this present life"
+  },
+  "r-011-023": {
+   "titre": "Believe and humble oneself before Allah"
+  },
+  "r-011-049": {
+   "titre": "The happy end of the pious"
+  },
+  "r-011-090": {
+   "titre": "A Lord full of love"
+  },
+  "r-011-114": {
+   "titre": "Pray at both ends of the day"
+  },
+  "r-011-115": {
+   "titre": "The reward of those who do good"
+  },
+  "r-011-123": {
+   "titre": "Worship Allah and trust in Him"
+  },
+  "r-012-101": {
+   "titre": "Entrust one’s end to Allah"
+  },
+  "r-012-108": {
+   "titre": "Call to Allah with insight"
+  },
+  "r-013-002": {
+   "titre": "Heavens without visible pillars"
+  },
+  "r-013-003": {
+   "titre": "Mountains, rivers and fruits"
+  },
+  "r-013-015": {
+   "titre": "Even the shadows prostrate"
+  },
+  "r-013-017": {
+   "titre": "The foam passes, what benefits remains"
+  },
+  "r-013-018": {
+   "titre": "Answer the call of the Lord"
+  },
+  "r-013-026": {
+   "titre": "Gifts vary, the hereafter remains"
+  },
+  "r-013-027": {
+   "titre": "Remembering Allah brings hearts peace"
+  },
+  "r-014-007": {
+   "titre": "Blessings grow through gratitude"
+  },
+  "r-014-024": {
+   "titre": "The good word, firmly rooted"
+  },
+  "r-014-026": {
+   "titre": "A word like an uprooted tree"
+  },
+  "r-014-027": {
+   "titre": "A word that makes firm"
+  },
+  "r-014-031": {
+   "titre": "Give in secret and in public"
+  },
+  "r-014-032": {
+   "titre": "Fruits to nourish you"
+  },
+  "r-014-038": {
+   "titre": "Nothing is hidden from Allah"
+  },
+  "r-014-040": {
+   "titre": "Pray for yourself and your offspring"
+  },
+  "r-014-042": {
+   "titre": "Allah knows the injustices"
+  },
+  "r-014-052": {
+   "titre": "A message for all people"
+  },
+  "r-015-009": {
+   "titre": "Allah preserves the Quran"
+  },
+  "r-015-023": {
+   "titre": "Allah remains when all ends"
+  },
+  "r-015-045": {
+   "titre": "Enter in peace and safety"
+  },
+  "r-015-049": {
+   "titre": "The Forgiving also warns"
+  },
+  "r-015-085": {
+   "titre": "Forgive with a gracious forgiveness"
+  },
+  "r-015-097": {
+   "titre": "Prostrate in times of distress"
+  },
+  "r-016-014": {
+   "titre": "What the sea offers us"
+  },
+  "r-016-070": {
+   "titre": "Growing old and losing one’s knowledge"
+  },
+  "r-016-072": {
+   "titre": "Spouses, children and grandchildren"
+  },
+  "r-016-079": {
+   "titre": "Who holds up the birds in flight"
+  },
+  "r-016-090": {
+   "titre": "Justice and kindness"
+  },
+  "r-016-096": {
+   "titre": "What is with Allah endures"
+  },
+  "r-016-114": {
+   "titre": "Eat what is lawful and thank Allah"
+  },
+  "r-016-119": {
+   "titre": "Repent and mend one’s ways"
+  },
+  "r-016-125": {
+   "titre": "Invite with wisdom"
+  },
+  "r-017-012": {
+   "titre": "The night and the day"
+  },
+  "r-017-013": {
+   "titre": "Reading the record of one’s deeds"
+  },
+  "r-017-015": {
+   "titre": "Each carries their own burden"
+  },
+  "r-017-019": {
+   "titre": "Efforts directed towards the hereafter"
+  },
+  "r-017-023": {
+   "titre": "Honouring one’s parents"
+  },
+  "r-017-025": {
+   "titre": "Allah knows what is deep in the souls"
+  },
+  "r-017-026": {
+   "titre": "Give to relatives and the poor"
+  },
+  "r-017-029": {
+   "titre": "Spend without excess"
+  },
+  "r-017-030": {
+   "titre": "Allah measures each one’s provision"
+  },
+  "r-017-031": {
+   "titre": "The provision of children"
+  },
+  "r-017-032": {
+   "titre": "Do not approach unlawful intimacy"
+  },
+  "r-017-034": {
+   "titre": "Respect the property entrusted"
+  },
+  "r-017-036": {
+   "titre": "Do not follow without knowledge"
+  },
+  "r-017-037": {
+   "titre": "Walk without thinking yourself great"
+  },
+  "r-017-039": {
+   "titre": "Associate nothing with Allah"
+  },
+  "r-017-053": {
+   "titre": "Choose the best words"
+  },
+  "r-017-070": {
+   "titre": "The honour given to the children of Adam"
+  },
+  "r-017-078": {
+   "titre": "The recitation at dawn"
+  },
+  "r-017-080": {
+   "titre": "Ask for an entrance of truth"
+  },
+  "r-017-081": {
+   "titre": "Truth makes falsehood recede"
+  },
+  "r-017-082": {
+   "titre": "The Quran’s healing and mercy"
+  },
+  "r-017-110": {
+   "titre": "Call upon Allah by His names"
+  },
+  "r-018-007": {
+   "titre": "The adornments of the earth"
+  },
+  "r-018-010": {
+   "titre": "Ask for mercy and right guidance"
+  },
+  "r-018-023": {
+   "titre": "Remember Allah’s will"
+  },
+  "r-018-030": {
+   "titre": "Good done is never lost"
+  },
+  "r-018-045": {
+   "titre": "A life that withers"
+  },
+  "r-018-054": {
+   "titre": "Examples despite the disputes"
+  },
+  "r-018-107": {
+   "titre": "Firdaws promised to the believers"
+  },
+  "r-018-109": {
+   "titre": "The sea, not enough as ink"
+  },
+  "r-018-110": {
+   "titre": "Do good without associating anything"
+  },
+  "r-019-012": {
+   "titre": "Yahya, tender and devoted"
+  },
+  "r-019-054": {
+   "titre": "Ismaël calls his family to prayer"
+  },
+  "r-019-062": {
+   "titre": "In Paradise, words of peace"
+  },
+  "r-019-063": {
+   "titre": "The inheritance promised to the pious"
+  },
+  "r-019-065": {
+   "titre": "Stay constant in worship"
+  },
+  "r-019-076": {
+   "titre": "The good deeds that last"
+  },
+  "r-019-096": {
+   "titre": "Love granted to those who do good"
+  },
+  "r-020-007": {
+   "titre": "Allah knows even hidden secrets"
+  },
+  "r-020-014": {
+   "titre": "Pray in order to remember"
+  },
+  "r-020-015": {
+   "titre": "The Hour and the recompense"
+  },
+  "r-020-055": {
+   "titre": "Created from earth, returned to it"
+  },
+  "r-020-082": {
+   "titre": "Forgiveness and return to good"
+  },
+  "r-020-098": {
+   "titre": "His knowledge encompasses all things"
+  },
+  "r-020-111": {
+   "titre": "Faces are humbled before Allah"
+  },
+  "r-020-112": {
+   "titre": "Without fear of being wronged"
+  },
+  "r-020-130": {
+   "titre": "Praise Allah while bearing their words"
+  },
+  "r-020-132": {
+   "titre": "Persevere in prayer as a family"
+  },
+  "r-021-022": {
+   "titre": "The order of heaven and earth"
+  },
+  "r-021-025": {
+   "titre": "The same call from all messengers"
+  },
+  "r-021-030": {
+   "titre": "All life comes from water"
+  },
+  "r-021-035": {
+   "titre": "Life is a test"
+  },
+  "r-021-047": {
+   "titre": "Scales for justice"
+  },
+  "r-021-083": {
+   "titre": "Ayyub’s supplication in hardship"
+  },
+  "r-021-087": {
+   "titre": "Yunus calls on Allah in the darkness"
+  },
+  "r-021-089": {
+   "titre": "Zakariya’s request"
+  },
+  "r-021-092": {
+   "titre": "One community, one Lord"
+  },
+  "r-021-101": {
+   "titre": "Far from the terror of the Fire"
+  },
+  "r-022-001": {
+   "titre": "The earthquake before the Hour"
+  },
+  "r-022-023": {
+   "titre": "Gardens with flowing streams"
+  },
+  "r-022-032": {
+   "titre": "Honour the rites with piety"
+  },
+  "r-022-046": {
+   "titre": "Understanding with the heart"
+  },
+  "r-022-063": {
+   "titre": "Rain turns the earth green"
+  },
+  "r-022-064": {
+   "titre": "Allah is free of all needs"
+  },
+  "r-022-066": {
+   "titre": "Allah will bring you back to life"
+  },
+  "r-022-073": {
+   "titre": "Unable to create a fly"
+  },
+  "r-022-077": {
+   "titre": "Prostrate and do good"
+  },
+  "r-022-078": {
+   "titre": "No hardship imposed in religion"
+  },
+  "r-023-017": {
+   "titre": "Water sent down in due measure"
+  },
+  "r-023-019": {
+   "titre": "Palm trees and vines"
+  },
+  "r-023-021": {
+   "titre": "Reflect on the gifts of livestock"
+  },
+  "r-023-062": {
+   "titre": "To each according to their capacity"
+  },
+  "r-023-079": {
+   "titre": "Spread on earth, then gathered"
+  },
+  "r-023-091": {
+   "titre": "Allah has no child and no partner"
+  },
+  "r-023-096": {
+   "titre": "Repel offence with what is best"
+  },
+  "r-023-097": {
+   "titre": "Ask protection from evil"
+  },
+  "r-023-115": {
+   "titre": "Created for a purpose"
+  },
+  "r-023-118": {
+   "titre": "Ask forgiveness and mercy"
+  },
+  "r-024-027": {
+   "titre": "Respect other people’s homes"
+  },
+  "r-024-030": {
+   "titre": "Lowering the gaze and modesty"
+  },
+  "r-024-035": {
+   "titre": "The lamp in the niche"
+  },
+  "r-024-041": {
+   "titre": "The birds glorify Allah in flight"
+  },
+  "r-024-042": {
+   "titre": "Dominion and the return"
+  },
+  "r-024-043": {
+   "titre": "Observe the clouds and the hail"
+  },
+  "r-024-045": {
+   "titre": "Every creature made from water"
+  },
+  "r-024-056": {
+   "titre": "Prayer, charity and obeying the Messenger"
+  },
+  "r-025-015": {
+   "titre": "Paradise as an eternal home"
+  },
+  "r-025-045": {
+   "titre": "The shadow follows the sun"
+  },
+  "r-025-047": {
+   "titre": "The night as a garment"
+  },
+  "r-025-048": {
+   "titre": "Pure water to revive"
+  },
+  "r-025-053": {
+   "titre": "Between fresh and salt water"
+  },
+  "r-025-054": {
+   "titre": "The ties of kinship"
+  },
+  "r-025-058": {
+   "titre": "Rely on the Ever-Living"
+  },
+  "r-025-061": {
+   "titre": "Constellations in the sky"
+  },
+  "r-026-213": {
+   "titre": "Invoke no other deity"
+  },
+  "r-027-006": {
+   "titre": "The Quran comes from the Wise"
+  },
+  "r-027-059": {
+   "titre": "Who makes the gardens grow"
+  },
+  "r-027-062": {
+   "titre": "Who answers the one in distress"
+  },
+  "r-027-089": {
+   "titre": "Safe from terror on that Day"
+  },
+  "r-028-060": {
+   "titre": "Adornments that do not last"
+  },
+  "r-028-067": {
+   "titre": "Repentance and good deeds"
+  },
+  "r-028-069": {
+   "titre": "What their breasts conceal"
+  },
+  "r-028-070": {
+   "titre": "Judgement belongs to Allah"
+  },
+  "r-028-071": {
+   "titre": "If the night never ended"
+  },
+  "r-028-083": {
+   "titre": "Live without seeking greatness"
+  },
+  "r-028-084": {
+   "titre": "Good rewarded beyond what is due"
+  },
+  "r-028-088": {
+   "titre": "Everything perishes except His Face"
+  },
+  "r-029-002": {
+   "titre": "Faith put to the test"
+  },
+  "r-029-006": {
+   "titre": "Striving benefits the one who strives"
+  },
+  "r-029-007": {
+   "titre": "Misdeeds erased by Allah"
+  },
+  "r-029-008": {
+   "titre": "Treat your parents well"
+  },
+  "r-029-017": {
+   "titre": "Seek your provision from Allah"
+  },
+  "r-029-041": {
+   "titre": "The fragile house of the spider"
+  },
+  "r-029-045": {
+   "titre": "Prayer keeps away from wrongdoing"
+  },
+  "r-029-057": {
+   "titre": "Dying, then returning to Allah"
+  },
+  "r-029-058": {
+   "titre": "Patience and its reward"
+  },
+  "r-029-060": {
+   "titre": "Allah feeds the animals too"
+  },
+  "r-030-011": {
+   "titre": "Allah creates, then creates again"
+  },
+  "r-030-017": {
+   "titre": "Praise Allah evening and morning"
+  },
+  "r-030-021": {
+   "titre": "Affection between spouses"
+  },
+  "r-030-023": {
+   "titre": "Sleep and seeking His bounty"
+  },
+  "r-030-025": {
+   "titre": "The earth will give back its people"
+  },
+  "r-030-036": {
+   "titre": "Joy in blessing, despair in misfortune"
+  },
+  "r-030-038": {
+   "titre": "Give the relative their share"
+  },
+  "r-030-043": {
+   "titre": "The Day that cannot be pushed back"
+  },
+  "r-030-046": {
+   "titre": "The winds drive the ships"
+  },
+  "r-030-060": {
+   "titre": "Be patient and stay unshaken"
+  },
+  "r-031-008": {
+   "titre": "The promise of eternal gardens"
+  },
+  "r-031-011": {
+   "titre": "What have the other deities created"
+  },
+  "r-031-012": {
+   "titre": "Wisdom and gratitude"
+  },
+  "r-031-013": {
+   "titre": "Luqman’s advice on Allah’s oneness"
+  },
+  "r-031-014": {
+   "titre": "Thank Allah and your parents"
+  },
+  "r-031-016": {
+   "titre": "Even a mustard seed"
+  },
+  "r-031-017": {
+   "titre": "Pray, enjoin good and be patient"
+  },
+  "r-031-018": {
+   "titre": "Walk modestly and speak softly"
+  },
+  "r-031-020": {
+   "titre": "Blessings seen and unseen"
+  },
+  "r-031-022": {
+   "titre": "Grasp the firmest handhold"
+  },
+  "r-031-025": {
+   "titre": "Recognise who created the heavens"
+  },
+  "r-031-026": {
+   "titre": "All in the heavens belongs to Him"
+  },
+  "r-031-027": {
+   "titre": "All the trees as pens"
+  },
+  "r-031-028": {
+   "titre": "Resurrected like a single soul"
+  },
+  "r-031-029": {
+   "titre": "The night merges into the day"
+  },
+  "r-031-030": {
+   "titre": "Allah is the Truth"
+  },
+  "r-031-033": {
+   "titre": "Father and child at the Judgement"
+  },
+  "r-031-034": {
+   "titre": "No one knows where they will die"
+  },
+  "r-032-004": {
+   "titre": "Creation in six days"
+  },
+  "r-032-010": {
+   "titre": "The angel charged with taking you"
+  },
+  "r-032-015": {
+   "titre": "Prostrate without arrogance"
+  },
+  "r-032-016": {
+   "titre": "Leaving one’s bed to supplicate"
+  },
+  "r-032-019": {
+   "titre": "Gardens as a refuge"
+  },
+  "r-033-003": {
+   "titre": "Allah suffices as a guardian"
+  },
+  "r-033-035": {
+   "titre": "Forgiveness for women and men"
+  },
+  "r-033-041": {
+   "titre": "Remember Allah abundantly"
+  },
+  "r-033-043": {
+   "titre": "From darkness into light"
+  },
+  "r-033-047": {
+   "titre": "A great bounty announced"
+  },
+  "r-033-056": {
+   "titre": "Pray for and greet the Prophet"
+  },
+  "r-033-070": {
+   "titre": "Speak with uprightness"
+  },
+  "r-033-072": {
+   "titre": "The trust given to mankind"
+  },
+  "r-034-001": {
+   "titre": "Praise Allah in this life and the next"
+  },
+  "r-034-006": {
+   "titre": "Knowledge recognises the revelation"
+  },
+  "r-034-027": {
+   "titre": "Partners that cannot be shown"
+  },
+  "r-034-039": {
+   "titre": "Allah replaces what you give"
+  },
+  "r-034-050": {
+   "titre": "Revelation guides, Allah hears"
+  },
+  "r-035-002": {
+   "titre": "None can withhold His mercy"
+  },
+  "r-035-003": {
+   "titre": "Who grants you your provision"
+  },
+  "r-035-005": {
+   "titre": "Do not let yourself be deceived"
+  },
+  "r-035-007": {
+   "titre": "Forgiveness for believers who do good"
+  },
+  "r-035-010": {
+   "titre": "Good words rise up to Allah"
+  },
+  "r-035-015": {
+   "titre": "Our need for Allah"
+  },
+  "r-035-018": {
+   "titre": "No one else will bear your load"
+  },
+  "r-035-029": {
+   "titre": "A trade that will never perish"
+  },
+  "r-035-038": {
+   "titre": "The unseen is known to Allah"
+  },
+  "r-035-045": {
+   "titre": "The respite before the reckoning"
+  },
+  "r-036-012": {
+   "titre": "Deeds and their traces"
+  },
+  "r-036-033": {
+   "titre": "Grain from the revived earth"
+  },
+  "r-036-036": {
+   "titre": "Pairs even in the unknown"
+  },
+  "r-036-054": {
+   "titre": "Repaid without being wronged"
+  },
+  "r-036-057": {
+   "titre": "Fruits and a greeting"
+  },
+  "r-036-068": {
+   "titre": "The weakness of a long life"
+  },
+  "r-036-071": {
+   "titre": "Livestock to feed us"
+  },
+  "r-036-082": {
+   "titre": "When Allah says “Be”"
+  },
+  "r-037-180": {
+   "titre": "Praise and peace upon the messengers"
+  },
+  "r-038-027": {
+   "titre": "Nothing created in vain"
+  },
+  "r-038-029": {
+   "titre": "Reflect on the verses of the Book"
+  },
+  "r-038-030": {
+   "titre": "Sulayman’s repentance"
+  },
+  "r-039-002": {
+   "titre": "Worship Allah with pure devotion"
+  },
+  "r-039-006": {
+   "titre": "Creation within three darknesses"
+  },
+  "r-039-007": {
+   "titre": "Allah approves of gratitude"
+  },
+  "r-039-008": {
+   "titre": "Forgetting one’s plea after the blessing"
+  },
+  "r-039-010": {
+   "titre": "Reward without measure"
+  },
+  "r-039-017": {
+   "titre": "Listen and follow the best"
+  },
+  "r-039-020": {
+   "titre": "Chambers above chambers"
+  },
+  "r-039-042": {
+   "titre": "Souls taken in sleep"
+  },
+  "r-039-046": {
+   "titre": "Call upon the Creator of the heavens"
+  },
+  "r-039-053": {
+   "titre": "Do not despair of His mercy"
+  },
+  "r-040-007": {
+   "titre": "The angels ask for forgiveness"
+  },
+  "r-040-019": {
+   "titre": "The secret betrayal of the eyes"
+  },
+  "r-040-020": {
+   "titre": "Allah judges with full fairness"
+  },
+  "r-040-055": {
+   "titre": "Patience, forgiveness and praise"
+  },
+  "r-040-058": {
+   "titre": "The seeing and the blind differ"
+  },
+  "r-040-059": {
+   "titre": "The Hour is beyond doubt"
+  },
+  "r-040-060": {
+   "titre": "Call and receive an answer"
+  },
+  "r-040-061": {
+   "titre": "The night for rest"
+  },
+  "r-040-064": {
+   "titre": "The earth as a dwelling"
+  },
+  "r-040-065": {
+   "titre": "Call on the Ever-Living sincerely"
+  },
+  "r-041-008": {
+   "titre": "A reward never cut off"
+  },
+  "r-041-011": {
+   "titre": "The sky when it was smoke"
+  },
+  "r-041-030": {
+   "titre": "Angels reassure the upright believers"
+  },
+  "r-041-033": {
+   "titre": "Join good deeds to one’s call"
+  },
+  "r-041-034": {
+   "titre": "Respond with what is better"
+  },
+  "r-041-037": {
+   "titre": "Prostrate before the Creator"
+  },
+  "r-041-039": {
+   "titre": "Rain makes the earth swell"
+  },
+  "r-041-046": {
+   "titre": "The good we do for ourselves"
+  },
+  "r-041-049": {
+   "titre": "Supplicate without tiring"
+  },
+  "r-041-053": {
+   "titre": "Signs even within ourselves"
+  },
+  "r-042-011": {
+   "titre": "Nothing is like Him"
+  },
+  "r-042-012": {
+   "titre": "The keys to all treasures"
+  },
+  "r-042-019": {
+   "titre": "Allah’s gentleness towards His servants"
+  },
+  "r-042-020": {
+   "titre": "Sowing for the life to come"
+  },
+  "r-042-025": {
+   "titre": "Repentance accepted by Allah"
+  },
+  "r-042-027": {
+   "titre": "Gifts given in due measure"
+  },
+  "r-042-028": {
+   "titre": "Rain after despair"
+  },
+  "r-042-040": {
+   "titre": "Forgive after a wrong"
+  },
+  "r-042-043": {
+   "titre": "Endure and forgive"
+  },
+  "r-042-049": {
+   "titre": "Children are a gift"
+  },
+  "r-043-084": {
+   "titre": "Worshipped on earth and in heaven"
+  },
+  "r-043-085": {
+   "titre": "Allah alone knows the Hour"
+  },
+  "r-044-038": {
+   "titre": "The world is not a game"
+  },
+  "r-044-051": {
+   "titre": "Garments of silk and brocade"
+  },
+  "r-045-003": {
+   "titre": "Signs in our creation"
+  },
+  "r-045-012": {
+   "titre": "Sail the sea and give thanks"
+  },
+  "r-045-015": {
+   "titre": "Evil harms the one who does it"
+  },
+  "r-045-022": {
+   "titre": "Each repaid without injustice"
+  },
+  "r-045-026": {
+   "titre": "The Day Allah gathers everyone"
+  },
+  "r-045-030": {
+   "titre": "Entering Allah’s mercy"
+  },
+  "r-045-036": {
+   "titre": "Greatness belongs to Allah"
+  },
+  "r-046-003": {
+   "titre": "The world has an end"
+  },
+  "r-046-013": {
+   "titre": "Stay upright without fear"
+  },
+  "r-046-015": {
+   "titre": "Kindness to parents"
+  },
+  "r-046-035": {
+   "titre": "Endure like the resolute messengers"
+  },
+  "r-047-002": {
+   "titre": "Believe and see your sins erased"
+  },
+  "r-047-019": {
+   "titre": "Ask for forgiveness"
+  },
+  "r-047-024": {
+   "titre": "Locks upon the hearts"
+  },
+  "r-047-033": {
+   "titre": "Do not make your deeds void"
+  },
+  "r-047-036": {
+   "titre": "Life as amusement"
+  },
+  "r-048-014": {
+   "titre": "Allah forgives whom He wills"
+  },
+  "r-049-006": {
+   "titre": "Verify before believing"
+  },
+  "r-049-011": {
+   "titre": "Do not mock or belittle"
+  },
+  "r-049-012": {
+   "titre": "Avoid suspicion and backbiting"
+  },
+  "r-049-013": {
+   "titre": "Peoples made to know one another"
+  },
+  "r-049-015": {
+   "titre": "Believe and never doubt after"
+  },
+  "r-049-018": {
+   "titre": "Allah sees all our deeds"
+  },
+  "r-050-006": {
+   "titre": "Look up at the sky"
+  },
+  "r-050-009": {
+   "titre": "Blessed rain for the gardens"
+  },
+  "r-050-016": {
+   "titre": "Words and deeds recorded"
+  },
+  "r-050-037": {
+   "titre": "A heart that listens"
+  },
+  "r-051-020": {
+   "titre": "Signs within yourselves"
+  },
+  "r-051-047": {
+   "titre": "The sky built with power"
+  },
+  "r-051-055": {
+   "titre": "The reminder benefits the believers"
+  },
+  "r-051-056": {
+   "titre": "Created to worship Allah alone"
+  },
+  "r-052-021": {
+   "titre": "Families reunited by faith"
+  },
+  "r-052-043": {
+   "titre": "Allah is above their partners"
+  },
+  "r-053-025": {
+   "titre": "Both lives belong to Allah"
+  },
+  "r-053-031": {
+   "titre": "Do not consider yourself pure"
+  },
+  "r-053-062": {
+   "titre": "Prostrate and worship Allah"
+  },
+  "r-054-017": {
+   "titre": "The Quran made easy to reflect on"
+  },
+  "r-054-049": {
+   "titre": "Everything created in measure"
+  },
+  "r-054-054": {
+   "titre": "A seat of truth"
+  },
+  "r-055-007": {
+   "titre": "Keep the balance just"
+  },
+  "r-055-026": {
+   "titre": "Everything on earth passes away"
+  },
+  "r-055-029": {
+   "titre": "All implore their Lord"
+  },
+  "r-055-060": {
+   "titre": "Good for good"
+  },
+  "r-056-057": {
+   "titre": "Creation is a reminder of resurrection"
+  },
+  "r-056-060": {
+   "titre": "Death has been decreed"
+  },
+  "r-056-068": {
+   "titre": "Who sends down the water you drink"
+  },
+  "r-056-074": {
+   "titre": "Glorify the name of the Most Great"
+  },
+  "r-056-096": {
+   "titre": "Praise the Most Great Lord"
+  },
+  "r-057-001": {
+   "titre": "The First and the Last"
+  },
+  "r-057-005": {
+   "titre": "All returns to Allah"
+  },
+  "r-057-007": {
+   "titre": "Spend from what Allah entrusts to you"
+  },
+  "r-057-009": {
+   "titre": "Verses to bring out of darkness"
+  },
+  "r-057-011": {
+   "titre": "Give with a sincere intention",
+   "contexte": "According to Ibn Kathir, the sincere loan means what one gives with a sincere intention in the way of Allah."
+  },
+  "r-057-016": {
+   "titre": "A heart humbled by the reminder"
+  },
+  "r-057-018": {
+   "titre": "The reward of charity",
+   "contexte": "According to Ibn Kathir, this loan means charity given sincerely, without seeking any reward from the people helped."
+  },
+  "r-057-020": {
+   "titre": "The attractions of this life"
+  },
+  "r-057-021": {
+   "titre": "Hasten towards forgiveness"
+  },
+  "r-057-022": {
+   "titre": "Facing losses and gifts"
+  },
+  "r-058-007": {
+   "titre": "No secret conversation escapes Him"
+  },
+  "r-058-009": {
+   "titre": "Confer together for good"
+  },
+  "r-058-011": {
+   "titre": "Make room for others"
+  },
+  "r-059-018": {
+   "titre": "What we prepare for tomorrow"
+  },
+  "r-059-021": {
+   "titre": "The mountain shaken by the Quran"
+  },
+  "r-059-022": {
+   "titre": "Allah knows the seen and the unseen"
+  },
+  "r-061-002": {
+   "titre": "Act upon your words"
+  },
+  "r-062-004": {
+   "titre": "Bounty given to whom He wills"
+  },
+  "r-062-009": {
+   "titre": "Hasten to the Friday prayer"
+  },
+  "r-063-009": {
+   "titre": "Let wealth not distract you"
+  },
+  "r-064-001": {
+   "titre": "The heavens and earth glorify Him"
+  },
+  "r-064-002": {
+   "titre": "Created by Allah, believers or not"
+  },
+  "r-064-004": {
+   "titre": "Allah knows what you conceal"
+  },
+  "r-064-009": {
+   "titre": "The Day of the great gathering"
+  },
+  "r-064-010": {
+   "titre": "The fate of those who deny"
+  },
+  "r-064-011": {
+   "titre": "Allah guides the believing heart"
+  },
+  "r-064-013": {
+   "titre": "Let the believers rely on Allah"
+  },
+  "r-064-014": {
+   "titre": "Forgive your loved ones",
+   "contexte": "According to Ibn Kathir, the warning concerns relatives who turn one away from good, and the verse invites us to forgive them."
+  },
+  "r-064-016": {
+   "titre": "Give and resist greed"
+  },
+  "r-064-017": {
+   "titre": "Allah multiplies the sincere loan",
+   "contexte": "According to Ibn Kathir, the image of the loan refers to charitable giving, which Allah rewards."
+  },
+  "r-066-006": {
+   "titre": "Protect your family from the Fire"
+  },
+  "r-066-008": {
+   "titre": "Turn to Allah with a sincere heart"
+  },
+  "r-067-001": {
+   "titre": "Life and death as a test"
+  },
+  "r-067-003": {
+   "titre": "Looking for a crack in the sky"
+  },
+  "r-067-012": {
+   "titre": "Fear Allah without seeing Him"
+  },
+  "r-067-013": {
+   "titre": "What hearts conceal"
+  },
+  "r-067-015": {
+   "titre": "Travel the earth and eat"
+  },
+  "r-067-019": {
+   "titre": "The outspread wings of birds"
+  },
+  "r-067-023": {
+   "titre": "Give thanks for hearing and sight"
+  },
+  "r-067-024": {
+   "titre": "From dispersal to gathering"
+  },
+  "r-067-030": {
+   "titre": "If your water vanished"
+  },
+  "r-068-034": {
+   "titre": "Gardens for the pious"
+  },
+  "r-068-051": {
+   "titre": "The Quran, a reminder to the worlds"
+  },
+  "r-069-052": {
+   "titre": "Glorify the name of your Lord"
+  },
+  "r-070-019": {
+   "titre": "Downcast in misfortune"
+  },
+  "r-071-013": {
+   "titre": "Created in successive stages"
+  },
+  "r-071-015": {
+   "titre": "The sun as a lamp"
+  },
+  "r-071-017": {
+   "titre": "Growing from the earth like plants"
+  },
+  "r-071-019": {
+   "titre": "The earth as a carpet"
+  },
+  "r-072-018": {
+   "titre": "Call upon Allah alone"
+  },
+  "r-073-006": {
+   "titre": "The time for night recitation"
+  },
+  "r-073-008": {
+   "titre": "The Lord of the East and the West"
+  },
+  "r-073-019": {
+   "titre": "Take a way to Allah"
+  },
+  "r-074-007": {
+   "titre": "Be patient for your Lord"
+  },
+  "r-074-038": {
+   "titre": "Every soul answers for what it earned"
+  },
+  "r-074-054": {
+   "titre": "Remembrance depends on Allah"
+  },
+  "r-075-003": {
+   "titre": "Down to the fingertips"
+  },
+  "r-075-020": {
+   "titre": "Preferring the life that passes"
+  },
+  "r-076-001": {
+   "titre": "Before being worth mentioning"
+  },
+  "r-076-005": {
+   "titre": "A cup mixed with camphor"
+  },
+  "r-076-022": {
+   "titre": "Your efforts will be appreciated"
+  },
+  "r-076-027": {
+   "titre": "Forgetting the weight of the Judgement"
+  },
+  "r-076-029": {
+   "titre": "Take the path to the Lord"
+  },
+  "r-077-025": {
+   "titre": "The earth holds the living and the dead"
+  },
+  "r-077-041": {
+   "titre": "Fruits as they desire"
+  },
+  "r-079-040": {
+   "titre": "Restrain the soul from its desires"
+  },
+  "r-080-024": {
+   "titre": "Consider where your food comes from"
+  },
+  "r-081-026": {
+   "titre": "A message for the whole world"
+  },
+  "r-082-006": {
+   "titre": "What turns us from the Lord"
+  },
+  "r-083-001": {
+   "titre": "Do not cheat the measure"
+  },
+  "r-084-006": {
+   "titre": "Walking towards one’s Lord"
+  },
+  "r-084-007": {
+   "titre": "The book received in the right hand"
+  },
+  "r-084-024": {
+   "titre": "A reward for those who do good"
+  },
+  "r-085-011": {
+   "titre": "The gardens of the great success"
+  },
+  "r-086-005": {
+   "titre": "What man is created from"
+  },
+  "r-086-009": {
+   "titre": "When secrets are laid bare"
+  },
+  "r-088-025": {
+   "titre": "Returning and giving account"
+  },
+  "r-090-004": {
+   "titre": "Life is a struggle"
+  },
+  "r-090-008": {
+   "titre": "Eyes, a tongue and lips"
+  },
+  "r-092-005": {
+   "titre": "The way of the one who gives"
+  },
+  "r-092-012": {
+   "titre": "Allah alone shows the way"
+  },
+  "r-093-003": {
+   "titre": "Your Lord has not abandoned you"
+  },
+  "r-093-006": {
+   "titre": "An orphan, then sheltered"
+  },
+  "r-093-009": {
+   "titre": "Take care of the orphan"
+  },
+  "r-094-001": {
+   "titre": "The burden lifted from the back"
+  },
+  "r-094-005": {
+   "titre": "Ease comes with hardship"
+  },
+  "r-094-007": {
+   "titre": "Turn your longing to Allah"
+  },
+  "r-095-004": {
+   "titre": "Created in the best form"
+  },
+  "r-096-006": {
+   "titre": "Do not think yourself self-sufficient"
+  },
+  "r-096-019": {
+   "titre": "Prostrate and draw near to Allah"
+  },
+  "r-098-005": {
+   "titre": "Worship Allah sincerely"
+  },
+  "r-098-007": {
+   "titre": "The best of creatures"
+  },
+  "r-099-007": {
+   "titre": "Even an atom’s weight"
+  },
+  "r-100-006": {
+   "titre": "Too attached to wealth"
+  },
+  "r-100-009": {
+   "titre": "What breasts conceal"
+  },
+  "r-102-001": {
+   "titre": "The race for wealth distracts"
+  },
+  "r-103-001": {
+   "titre": "Urge one another to truth and patience"
+  },
+  "r-104-001": {
+   "titre": "Wealth does not make immortal"
+  },
+  "r-106-003": {
+   "titre": "Fed and reassured by Allah"
+  },
+  "r-107-001": {
+   "titre": "The orphan and the poor"
+  },
+  "r-110-001": {
+   "titre": "Praise Allah and ask forgiveness"
+  },
+  "r-112-002": {
+   "titre": "Nothing is equal to Allah"
+  }
+ }
+}

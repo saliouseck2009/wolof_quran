@@ -82,6 +82,22 @@ dua = [clean(d) for d in L('rappels/duaas_v2.json')]
 for r in rap + dua:
     reg(r['id'], 'rappels')
     for a in range(r['verset_debut'], r['verset_fin'] + 1): chk_ref(f"{r['sourate']}:{a}", r['id'])
+# Traductions (R9) : rappels/traductions/<pack>_<langue>.json, fusionnées en <champ>_<langue>
+# (titre_en, qui_ar, invocation_en…). Le français reste la source. Une langue ne
+# s'affiche que si elle figure dans regles.jeux.rappels.langues, après relecture.
+for nom, cartes in (('rappels', rap), ('invocations', dua)):
+    for lang in ('en', 'ar'):
+        chemin = f'rappels/traductions/{nom}_{lang}.json'
+        if not os.path.exists(os.path.join(Q, chemin)): warn(f'{chemin} absent'); continue
+        trad = L(chemin)[nom]
+        connus = {c['id'] for c in cartes}
+        for i in set(trad) - connus: err(f'{chemin} : identifiant inconnu {i}')
+        for c in cartes:
+            t = trad.get(c['id'])
+            if not t: warn(f'{chemin} : {c["id"]} non traduit'); continue
+            for champ, valeur in t.items():
+                if not isinstance(valeur, str) or not valeur.strip(): err(f'{chemin} {c["id"]} : {champ} vide')
+                c[f'{champ}_{lang}'] = valeur
 # --- cohérence manches / questions
 cnt = {}
 for q in recits:

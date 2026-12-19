@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-18T15:17:45",
+ "genere_le": "2026-12-19T10:09:23",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -12,11 +12,11 @@
  "packs": [
   {
    "id": "regles",
-   "version": "351976314507",
-   "fichier": "packs/regles-351976314507.json.gz",
-   "sha256_json": "3519763145074341f41ffb23da9a8819f5a6ce74f521f4b6a9031e9c5b123480",
-   "octets_gz": 748,
-   "octets_json": 1607,
+   "version": "a463e98ebd40",
+   "fichier": "packs/regles-a463e98ebd40.json.gz",
+   "sha256_json": "a463e98ebd405518079e4255d74214bfc98a153a7a981cca0799dd5d5b2afcb2",
+   "octets_gz": 760,
+   "octets_json": 1624,
    "requis_des_vague": 0
   },
   {
@@ -75,20 +75,20 @@
   },
   {
    "id": "rappels",
-   "version": "183fe2a8e542",
-   "fichier": "packs/rappels-183fe2a8e542.json.gz",
-   "sha256_json": "183fe2a8e542bd9a699b551ed82364a3af8446a58435471da42355659c824f13",
-   "octets_gz": 101392,
-   "octets_json": 400437,
+   "version": "2e37ec7b3b9b",
+   "fichier": "packs/rappels-2e37ec7b3b9b.json.gz",
+   "sha256_json": "2e37ec7b3b9bbd873bf499d7427c353af59a28bd37631353e211c2d4d0dd19d3",
+   "octets_gz": 120752,
+   "octets_json": 446290,
    "requis_des_vague": 0
   },
   {
    "id": "invocations",
-   "version": "7b1fca5bc5bf",
-   "fichier": "packs/invocations-7b1fca5bc5bf.json.gz",
-   "sha256_json": "7b1fca5bc5bf685348f0665b0dc6907dc5e3348e43ae428636ab057802c88c1b",
-   "octets_gz": 18560,
-   "octets_json": 95255,
+   "version": "0dcc3e30d5aa",
+   "fichier": "packs/invocations-0dcc3e30d5aa.json.gz",
+   "sha256_json": "0dcc3e30d5aaff81b1ade41c8ae6e60af0e600c8a156127cdad4047c0ea529f5",
+   "octets_gz": 26759,
+   "octets_json": 119559,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261218-1f468c6d"
+ "version_contenu": "20261219-79142780"
 }
