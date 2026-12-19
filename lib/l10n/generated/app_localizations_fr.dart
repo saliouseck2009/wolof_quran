@@ -2055,4 +2055,224 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyReminderInvocationsTab => 'Invocations';
+
+  @override
+  String get reminderTabReminders => 'Rappels';
+
+  @override
+  String get reminderInvocationsTitle => 'Invocations du Coran';
+
+  @override
+  String reminderAll(int count) {
+    return 'Toutes · $count';
+  }
+
+  @override
+  String get reminderEmpty => 'Rien à afficher pour l\'instant.';
+
+  @override
+  String get reminderListen => 'Écouter';
+
+  @override
+  String get reminderStop => 'Arrêter';
+
+  @override
+  String get reminderTafsir => 'Tafsir wolof';
+
+  @override
+  String get reminderKeep => 'Garder';
+
+  @override
+  String get reminderKept => 'Gardé';
+
+  @override
+  String get reminderShare => 'Partager';
+
+  @override
+  String get reminderQuran => 'Coran';
+
+  @override
+  String get reminderClose => 'Fermer';
+
+  @override
+  String reminderNextHint(String theme, String reference) {
+    return 'Glisse vers le haut · $theme · $reference';
+  }
+
+  @override
+  String get reminderLastHint => 'C\'était la dernière carte';
+
+  @override
+  String get reminderRecitationUnavailable =>
+      'La récitation n\'est pas disponible pour l\'instant. Vérifie ta connexion.';
+
+  @override
+  String get reminderSeeFullVerse => 'Voir le verset complet';
+
+  @override
+  String reminderFullVerseTitle(String reference) {
+    return 'Verset complet · $reference';
+  }
+
+  @override
+  String reminderAlsoIn(String references) {
+    return 'Aussi en $references';
+  }
+
+  @override
+  String reminderCounter(int index, int total, String theme) {
+    return '$index / $total · $theme';
+  }
+
+  @override
+  String get reminderInvocationTitle => 'Invocation';
+
+  @override
+  String get reminderSwipeInvocation =>
+      'Glisse pour l\'invocation suivante du thème';
+
+  @override
+  String get reminderMine => 'Mes rappels';
+
+  @override
+  String reminderKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versets gardés',
+      one: '1 verset gardé',
+      zero: 'Aucun verset gardé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderNoFavorites =>
+      'Garde un rappel ou une invocation avec le cœur pour le retrouver ici.';
+
+  @override
+  String get reminderRemove => 'Retirer de Mes rappels';
+
+  @override
+  String get reminderTafsirTitle => 'Tafsir en wolof';
+
+  @override
+  String get reminderTafsirHint =>
+      'Le tafsir récite d\'abord le verset en arabe, puis l\'explique en wolof.';
+
+  @override
+  String get reminderOpenInQuran => 'Ouvrir dans le Coran';
+
+  @override
+  String get reminderShareTitle => 'Partager ce rappel';
+
+  @override
+  String get reminderShareInvocationTitle => 'Partager cette invocation';
+
+  @override
+  String get reminderShareHeader => 'Un rappel du Coran';
+
+  @override
+  String get reminderShareInvocationHeader => 'Une invocation du Coran';
+
+  @override
+  String get reminderShareImage => 'Partager l\'image';
+
+  @override
+  String get reminderShareLinksNote =>
+      'Les liens Google Play et App Store sont ajoutés au message de partage.';
+
+  @override
+  String reminderShareMessage(
+    String title,
+    String reference,
+    String android,
+    String ios,
+  ) {
+    return '$title · $reference\nCoran Wolof, sur Android : $android\nsur iPhone : $ios';
+  }
+
+  @override
+  String get reminderStoresLine => 'Google Play · App Store';
+
+  @override
+  String get reminderThemeSavoirEtReflexion => 'Savoir et réflexion';
+
+  @override
+  String get reminderThemeFoiEtTawhid => 'Foi et unicité';
+
+  @override
+  String get reminderThemeEsperanceEtReconfort => 'Espérance';
+
+  @override
+  String get reminderThemeGratitude => 'Gratitude';
+
+  @override
+  String get reminderThemeVieEtAuDela => 'Vie et au-delà';
+
+  @override
+  String get reminderThemePriereEtAdoration => 'Prière et adoration';
+
+  @override
+  String get reminderThemeJusticeEtHonnetete => 'Justice et honnêteté';
+
+  @override
+  String get reminderThemePatience => 'Patience';
+
+  @override
+  String get reminderThemeParoleEtComportement => 'Parole et comportement';
+
+  @override
+  String get reminderThemeConfianceEnAllah => 'Confiance en Allah';
+
+  @override
+  String get reminderThemeInvocation => 'Invocation';
+
+  @override
+  String get reminderThemeRepentir => 'Repentir';
+
+  @override
+  String get reminderThemeParentsEtFamille => 'Parents et famille';
+
+  @override
+  String get reminderThemeHumilite => 'Humilité';
+
+  @override
+  String get reminderThemeMisericordeEtPardon => 'Miséricorde et pardon';
+
+  @override
+  String get reminderThemeGenerosite => 'Générosité';
+
+  @override
+  String get reminderThemeProtection => 'Protection';
+
+  @override
+  String get reminderThemePardonEtMisericorde => 'Pardon et miséricorde';
+
+  @override
+  String get reminderThemeAideEtVictoire => 'Aide et victoire';
+
+  @override
+  String get reminderThemeGuidanceEtFermete => 'Guidance et fermeté';
+
+  @override
+  String get reminderThemeFamilleEtDescendance => 'Famille et descendance';
+
+  @override
+  String get reminderThemeMortEtAuDela => 'Mort et au-delà';
+
+  @override
+  String get reminderThemeBienIciBasEtAuDela => 'Bien ici-bas et au-delà';
+
+  @override
+  String get reminderThemePatienceEtEpreuve => 'Patience et épreuve';
+
+  @override
+  String get reminderThemeSavoirEtSagesse => 'Savoir et sagesse';
+
+  @override
+  String get reminderThemeParents => 'Parents';
+
+  @override
+  String get reminderThemeAcceptationDesOeuvres => 'Acceptation des œuvres';
 }

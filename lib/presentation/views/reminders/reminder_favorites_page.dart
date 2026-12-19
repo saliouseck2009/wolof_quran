@@ -1,52 +1,231 @@
 import 'package:flutter/material.dart';
-import '../../../domain/entities/reminders/reminder_card.dart';
-import '../../../domain/repositories/reminder_repository.dart';
-import '../../../l10n/generated/app_localizations.dart';
-import '../../../service_locator.dart';
 
-class ReminderFavoritesPage extends StatelessWidget {
+import '../../../domain/entities/reminders/reminder_card.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import 'reminder_feed_page.dart';
+import 'reminder_invocations.dart';
+import 'reminder_services.dart';
+import 'reminder_texts.dart';
+
+/// FunRappelFavoris: the kept reminders and invocations, newest first.
+class ReminderFavoritesPage extends StatefulWidget {
   static const routeName = '/reminder-favorites';
-  const ReminderFavoritesPage({super.key});
+
+  const ReminderFavoritesPage({super.key, this.services});
+
+  final ReminderServices? services;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(AppLocalizations.of(context)!.dailyReminderTitle),
-    ),
-    body: FutureBuilder<List<ReminderCard>>(
-      future: locator<ReminderRepository>().favorites(
-        locale: Localizations.localeOf(context).languageCode,
-      ),
+  State<ReminderFavoritesPage> createState() => _ReminderFavoritesPageState();
+}
+
+class _ReminderFavoritesPageState extends State<ReminderFavoritesPage> {
+  late final ReminderServices _services =
+      widget.services ?? ReminderServices.registered;
+  Future<List<ReminderCard>>? _favorites;
+  var _locale = 'fr';
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _locale = Localizations.localeOf(context).languageCode;
+    _favorites ??= _load();
+  }
+
+  Future<List<ReminderCard>> _load() =>
+      _services.repository.favorites(locale: _locale);
+
+  void _reload() {
+    final next = _load();
+    setState(() {
+      _favorites = next;
+    });
+  }
+
+  Future<void> _open(ReminderCard card) async {
+    final navigator = Navigator.of(context);
+    if (card.kind == ReminderKind.invocation) {
+      await navigator.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ReminderInvocationPage(
+            cards: [card],
+            initialIndex: 0,
+            services: _services,
+          ),
+        ),
+      );
+    } else {
+      await navigator.push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              ReminderFeedPage(startCardId: card.id, services: _services),
+        ),
+      );
+    }
+    if (mounted) _reload();
+  }
+
+  Future<void> _remove(ReminderCard card) async {
+    await _services.repository.setKept(card.id, null, kind: card.kind);
+    if (mounted) _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return FutureBuilder<List<ReminderCard>>(
+      future: _favorites,
       builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            for (final card in snapshot.data!)
-              Card(
-                child: ListTile(
-                  title: Text(card.title),
-                  subtitle: Text(
-                    '${card.surah}:${card.startAyah}-${card.endAyah}',
+        final cards = snapshot.data;
+        return Scaffold(
+          appBar: AppBar(
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.reminderMine),
+                if (cards != null)
+                  Text(
+                    l.reminderKeptCount(cards.length),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    tooltip: AppLocalizations.of(context)!.bookmark,
-                    onPressed: () => locator<ReminderRepository>().setKept(
-                      card.id,
-                      null,
-                      kind: card.kind,
+              ],
+            ),
+          ),
+          body: cards == null
+              ? const Center(child: CircularProgressIndicator())
+              : cards.isEmpty
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Text(
+                      l.reminderNoFavorites,
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  onTap: () => Navigator.of(
-                    context,
-                  ).pushNamed('/reminder-feed', arguments: card),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  itemCount: cards.length,
+                  itemBuilder: (context, index) => _FavoriteTile(
+                    card: cards[index],
+                    onOpen: () => _open(cards[index]),
+                    onRemove: () => _remove(cards[index]),
+                  ),
                 ),
-              ),
-          ],
         );
       },
-    ),
-  );
+    );
+  }
+}
+
+class _FavoriteTile extends StatelessWidget {
+  const _FavoriteTile({
+    required this.card,
+    required this.onOpen,
+    required this.onRemove,
+  });
+
+  final ReminderCard card;
+  final VoidCallback onOpen;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: colors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: onOpen,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 6, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.secondaryContainer,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          reminderThemeLabel(l, card.theme),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: colors.onSecondaryContainer,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      reminderVerses(card),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: colors.secondary,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: onRemove,
+                      icon: const Icon(Icons.favorite),
+                      color: colors.primary,
+                      tooltip: l.reminderRemove,
+                    ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        card.title,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        card.arabic,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.right,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Hafs',
+                          fontSize: 22,
+                          height: 1.7,
+                          color: colors.primary,
+                        ),
+                      ),
+                      if (card.translation.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          card.translation,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

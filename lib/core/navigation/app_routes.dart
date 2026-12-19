@@ -36,7 +36,6 @@ import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_feed_page.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_favorites_page.dart';
-import 'package:wolof_quran/presentation/views/reminders/reminder_tafsir_page.dart';
 import 'package:wolof_quran/domain/entities/reminders/reminder_card.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/widgets/audio/global_mini_player_shell.dart';
@@ -60,7 +59,9 @@ class AppRoutes {
         return _materialRoute(view: HomePage(), settings: settings);
       case ReminderFeedPage.routeName:
         return _materialRoute(
-          view: const ReminderFeedPage(),
+          view: ReminderFeedPage(
+            startCardId: args is ReminderCard ? args.id : null,
+          ),
           settings: settings,
         );
       case ReminderFavoritesPage.routeName:
@@ -68,14 +69,6 @@ class AppRoutes {
           view: const ReminderFavoritesPage(),
           settings: settings,
         );
-      case ReminderTafsirPage.routeName:
-        if (args is ReminderCard) {
-          return _materialRoute(
-            view: ReminderTafsirPage(card: args),
-            settings: settings,
-          );
-        }
-        return _errorRoute(settings);
       case '/settings':
         return _materialRoute(view: SettingsPage(), settings: settings);
       case '/surahs':

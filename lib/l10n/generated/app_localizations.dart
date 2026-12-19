@@ -3405,6 +3405,389 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invocations'**
   String get dailyReminderInvocationsTab;
+
+  /// Tab of the reminder feed listing the reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderTabReminders;
+
+  /// Title of the list of invocations
+  ///
+  /// In en, this message translates to:
+  /// **'Invocations of the Quran'**
+  String get reminderInvocationsTitle;
+
+  /// Filter chip showing every invocation, with their number
+  ///
+  /// In en, this message translates to:
+  /// **'All · {count}'**
+  String reminderAll(int count);
+
+  /// Empty state of the reminder feed or list
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show yet.'**
+  String get reminderEmpty;
+
+  /// Button playing the recitation of the reminder verses
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get reminderListen;
+
+  /// Button stopping the recitation of the reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get reminderStop;
+
+  /// Button opening the Wolof tafsir of the reminder verses
+  ///
+  /// In en, this message translates to:
+  /// **'Wolof tafsir'**
+  String get reminderTafsir;
+
+  /// Action keeping a reminder or invocation in My reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get reminderKeep;
+
+  /// State of a kept reminder; tapping removes it
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get reminderKept;
+
+  /// Action sharing a reminder as an image
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reminderShare;
+
+  /// Action opening the verse in the Quran reader
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get reminderQuran;
+
+  /// Close button of the reminder feed
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get reminderClose;
+
+  /// Hint at the bottom of a reminder card announcing the next card
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up · {theme} · {reference}'**
+  String reminderNextHint(String theme, String reference);
+
+  /// Hint at the bottom of the last reminder card
+  ///
+  /// In en, this message translates to:
+  /// **'That was the last card'**
+  String get reminderLastHint;
+
+  /// Message when the recitation of a reminder cannot be downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'The recitation is not available right now. Check your connection.'**
+  String get reminderRecitationUnavailable;
+
+  /// Button on an invocation that is only part of its verse
+  ///
+  /// In en, this message translates to:
+  /// **'See the full verse'**
+  String get reminderSeeFullVerse;
+
+  /// Title of the sheet showing the whole verse of an invocation
+  ///
+  /// In en, this message translates to:
+  /// **'Full verse · {reference}'**
+  String reminderFullVerseTitle(String reference);
+
+  /// Other places of the same invocation
+  ///
+  /// In en, this message translates to:
+  /// **'Also in {references}'**
+  String reminderAlsoIn(String references);
+
+  /// Position of an invocation within its theme
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {total} · {theme}'**
+  String reminderCounter(int index, int total, String theme);
+
+  /// Title of the screen showing one invocation
+  ///
+  /// In en, this message translates to:
+  /// **'Invocation'**
+  String get reminderInvocationTitle;
+
+  /// Hint at the bottom of an invocation card
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe for the next invocation of the theme'**
+  String get reminderSwipeInvocation;
+
+  /// Title of the list of kept reminders and invocations
+  ///
+  /// In en, this message translates to:
+  /// **'My reminders'**
+  String get reminderMine;
+
+  /// Number of kept reminders and invocations
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No verse kept} =1{1 verse kept} other{{count} verses kept}}'**
+  String reminderKeptCount(int count);
+
+  /// Empty state of My reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a reminder or an invocation with the heart to find it here.'**
+  String get reminderNoFavorites;
+
+  /// Action removing a kept card
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from My reminders'**
+  String get reminderRemove;
+
+  /// Title of the tafsir sheet of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir in Wolof'**
+  String get reminderTafsirTitle;
+
+  /// Explanation in the tafsir sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The tafsir first recites the verse in Arabic, then explains it in Wolof.'**
+  String get reminderTafsirHint;
+
+  /// Button opening the verses in the Quran reader
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the Quran'**
+  String get reminderOpenInQuran;
+
+  /// Title of the share screen of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Share this reminder'**
+  String get reminderShareTitle;
+
+  /// Title of the share screen of an invocation
+  ///
+  /// In en, this message translates to:
+  /// **'Share this invocation'**
+  String get reminderShareInvocationTitle;
+
+  /// Header of the shared reminder image
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder from the Quran'**
+  String get reminderShareHeader;
+
+  /// Header of the shared invocation image
+  ///
+  /// In en, this message translates to:
+  /// **'An invocation from the Quran'**
+  String get reminderShareInvocationHeader;
+
+  /// Button sharing the reminder image
+  ///
+  /// In en, this message translates to:
+  /// **'Share the image'**
+  String get reminderShareImage;
+
+  /// Note under the share preview
+  ///
+  /// In en, this message translates to:
+  /// **'The Google Play and App Store links are added to the share message.'**
+  String get reminderShareLinksNote;
+
+  /// Text sent with the shared reminder image
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {reference}\nCoran Wolof, on Android: {android}\non iPhone: {ios}'**
+  String reminderShareMessage(
+    String title,
+    String reference,
+    String android,
+    String ios,
+  );
+
+  /// Store names under the app name on the shared image
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play · App Store'**
+  String get reminderStoresLine;
+
+  /// Label of the reminder theme `savoir_et_reflexion`
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge and reflection'**
+  String get reminderThemeSavoirEtReflexion;
+
+  /// Label of the reminder theme `foi_et_tawhid`
+  ///
+  /// In en, this message translates to:
+  /// **'Faith and oneness'**
+  String get reminderThemeFoiEtTawhid;
+
+  /// Label of the reminder theme `esperance_et_reconfort`
+  ///
+  /// In en, this message translates to:
+  /// **'Hope'**
+  String get reminderThemeEsperanceEtReconfort;
+
+  /// Label of the reminder theme `gratitude`
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get reminderThemeGratitude;
+
+  /// Label of the reminder theme `vie_et_au_dela`
+  ///
+  /// In en, this message translates to:
+  /// **'This life and the hereafter'**
+  String get reminderThemeVieEtAuDela;
+
+  /// Label of the reminder theme `priere_et_adoration`
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer and worship'**
+  String get reminderThemePriereEtAdoration;
+
+  /// Label of the reminder theme `justice_et_honnetete`
+  ///
+  /// In en, this message translates to:
+  /// **'Justice and honesty'**
+  String get reminderThemeJusticeEtHonnetete;
+
+  /// Label of the reminder theme `patience`
+  ///
+  /// In en, this message translates to:
+  /// **'Patience'**
+  String get reminderThemePatience;
+
+  /// Label of the reminder theme `parole_et_comportement`
+  ///
+  /// In en, this message translates to:
+  /// **'Speech and conduct'**
+  String get reminderThemeParoleEtComportement;
+
+  /// Label of the reminder theme `confiance_en_allah`
+  ///
+  /// In en, this message translates to:
+  /// **'Trust in Allah'**
+  String get reminderThemeConfianceEnAllah;
+
+  /// Label of the reminder theme `invocation`
+  ///
+  /// In en, this message translates to:
+  /// **'Invocation'**
+  String get reminderThemeInvocation;
+
+  /// Label of the reminder theme `repentir`
+  ///
+  /// In en, this message translates to:
+  /// **'Repentance'**
+  String get reminderThemeRepentir;
+
+  /// Label of the reminder theme `parents_et_famille`
+  ///
+  /// In en, this message translates to:
+  /// **'Parents and family'**
+  String get reminderThemeParentsEtFamille;
+
+  /// Label of the reminder theme `humilite`
+  ///
+  /// In en, this message translates to:
+  /// **'Humility'**
+  String get reminderThemeHumilite;
+
+  /// Label of the reminder theme `misericorde_et_pardon`
+  ///
+  /// In en, this message translates to:
+  /// **'Mercy and forgiveness'**
+  String get reminderThemeMisericordeEtPardon;
+
+  /// Label of the reminder theme `generosite`
+  ///
+  /// In en, this message translates to:
+  /// **'Generosity'**
+  String get reminderThemeGenerosite;
+
+  /// Label of the reminder theme `protection`
+  ///
+  /// In en, this message translates to:
+  /// **'Protection'**
+  String get reminderThemeProtection;
+
+  /// Label of the reminder theme `pardon_et_misericorde`
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness and mercy'**
+  String get reminderThemePardonEtMisericorde;
+
+  /// Label of the reminder theme `aide_et_victoire`
+  ///
+  /// In en, this message translates to:
+  /// **'Help and victory'**
+  String get reminderThemeAideEtVictoire;
+
+  /// Label of the reminder theme `guidance_et_fermete`
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance and steadfastness'**
+  String get reminderThemeGuidanceEtFermete;
+
+  /// Label of the reminder theme `famille_et_descendance`
+  ///
+  /// In en, this message translates to:
+  /// **'Family and offspring'**
+  String get reminderThemeFamilleEtDescendance;
+
+  /// Label of the reminder theme `mort_et_au_dela`
+  ///
+  /// In en, this message translates to:
+  /// **'Death and the hereafter'**
+  String get reminderThemeMortEtAuDela;
+
+  /// Label of the reminder theme `bien_ici_bas_et_au_dela`
+  ///
+  /// In en, this message translates to:
+  /// **'Good here and hereafter'**
+  String get reminderThemeBienIciBasEtAuDela;
+
+  /// Label of the reminder theme `patience_et_epreuve`
+  ///
+  /// In en, this message translates to:
+  /// **'Patience and trial'**
+  String get reminderThemePatienceEtEpreuve;
+
+  /// Label of the reminder theme `savoir_et_sagesse`
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge and wisdom'**
+  String get reminderThemeSavoirEtSagesse;
+
+  /// Label of the reminder theme `parents`
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get reminderThemeParents;
+
+  /// Label of the reminder theme `acceptation_des_oeuvres`
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance of deeds'**
+  String get reminderThemeAcceptationDesOeuvres;
 }
 
 class _AppLocalizationsDelegate

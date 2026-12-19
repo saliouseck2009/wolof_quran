@@ -2059,4 +2059,224 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyReminderInvocationsTab => 'أدعية قرآنية';
+
+  @override
+  String get reminderTabReminders => 'تذكيرات';
+
+  @override
+  String get reminderInvocationsTitle => 'أدعية من القرآن';
+
+  @override
+  String reminderAll(int count) {
+    return 'الكل · $count';
+  }
+
+  @override
+  String get reminderEmpty => 'لا شيء للعرض حاليًا.';
+
+  @override
+  String get reminderListen => 'استمع';
+
+  @override
+  String get reminderStop => 'إيقاف';
+
+  @override
+  String get reminderTafsir => 'التفسير بالولوفية';
+
+  @override
+  String get reminderKeep => 'احفظ';
+
+  @override
+  String get reminderKept => 'محفوظ';
+
+  @override
+  String get reminderShare => 'شارك';
+
+  @override
+  String get reminderQuran => 'المصحف';
+
+  @override
+  String get reminderClose => 'إغلاق';
+
+  @override
+  String reminderNextHint(String theme, String reference) {
+    return 'اسحب للأعلى · $theme · $reference';
+  }
+
+  @override
+  String get reminderLastHint => 'هذه آخر بطاقة';
+
+  @override
+  String get reminderRecitationUnavailable =>
+      'التلاوة غير متاحة حاليًا. تحقّق من الاتصال.';
+
+  @override
+  String get reminderSeeFullVerse => 'عرض الآية كاملة';
+
+  @override
+  String reminderFullVerseTitle(String reference) {
+    return 'الآية كاملة · $reference';
+  }
+
+  @override
+  String reminderAlsoIn(String references) {
+    return 'وأيضًا في $references';
+  }
+
+  @override
+  String reminderCounter(int index, int total, String theme) {
+    return '$index / $total · $theme';
+  }
+
+  @override
+  String get reminderInvocationTitle => 'دعاء';
+
+  @override
+  String get reminderSwipeInvocation => 'اسحب للدعاء التالي في الموضوع';
+
+  @override
+  String get reminderMine => 'تذكيراتي';
+
+  @override
+  String reminderKeptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية محفوظة',
+      few: '$count آيات محفوظة',
+      two: 'آيتان محفوظتان',
+      one: 'آية محفوظة',
+      zero: 'لا آيات محفوظة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderNoFavorites => 'احفظ تذكيرًا أو دعاءً بالقلب لتجده هنا.';
+
+  @override
+  String get reminderRemove => 'إزالة من تذكيراتي';
+
+  @override
+  String get reminderTafsirTitle => 'التفسير بالولوفية';
+
+  @override
+  String get reminderTafsirHint =>
+      'يتلو التفسير الآية بالعربية أولًا ثم يشرحها بالولوفية.';
+
+  @override
+  String get reminderOpenInQuran => 'افتح في المصحف';
+
+  @override
+  String get reminderShareTitle => 'شارك هذا التذكير';
+
+  @override
+  String get reminderShareInvocationTitle => 'شارك هذا الدعاء';
+
+  @override
+  String get reminderShareHeader => 'تذكير من القرآن';
+
+  @override
+  String get reminderShareInvocationHeader => 'دعاء من القرآن';
+
+  @override
+  String get reminderShareImage => 'شارك الصورة';
+
+  @override
+  String get reminderShareLinksNote =>
+      'تُضاف روابط Google Play وApp Store إلى رسالة المشاركة.';
+
+  @override
+  String reminderShareMessage(
+    String title,
+    String reference,
+    String android,
+    String ios,
+  ) {
+    return '$title · $reference\nتطبيق Coran Wolof على أندرويد: $android\nعلى آيفون: $ios';
+  }
+
+  @override
+  String get reminderStoresLine => 'Google Play · App Store';
+
+  @override
+  String get reminderThemeSavoirEtReflexion => 'العلم والتفكّر';
+
+  @override
+  String get reminderThemeFoiEtTawhid => 'الإيمان والتوحيد';
+
+  @override
+  String get reminderThemeEsperanceEtReconfort => 'الرجاء والطمأنينة';
+
+  @override
+  String get reminderThemeGratitude => 'الشكر';
+
+  @override
+  String get reminderThemeVieEtAuDela => 'الدنيا والآخرة';
+
+  @override
+  String get reminderThemePriereEtAdoration => 'الصلاة والعبادة';
+
+  @override
+  String get reminderThemeJusticeEtHonnetete => 'العدل والأمانة';
+
+  @override
+  String get reminderThemePatience => 'الصبر';
+
+  @override
+  String get reminderThemeParoleEtComportement => 'القول والسلوك';
+
+  @override
+  String get reminderThemeConfianceEnAllah => 'التوكّل على الله';
+
+  @override
+  String get reminderThemeInvocation => 'الدعاء';
+
+  @override
+  String get reminderThemeRepentir => 'التوبة';
+
+  @override
+  String get reminderThemeParentsEtFamille => 'الوالدان والأسرة';
+
+  @override
+  String get reminderThemeHumilite => 'التواضع';
+
+  @override
+  String get reminderThemeMisericordeEtPardon => 'الرحمة والمغفرة';
+
+  @override
+  String get reminderThemeGenerosite => 'الكرم والإنفاق';
+
+  @override
+  String get reminderThemeProtection => 'الحماية';
+
+  @override
+  String get reminderThemePardonEtMisericorde => 'المغفرة والرحمة';
+
+  @override
+  String get reminderThemeAideEtVictoire => 'العون والنصر';
+
+  @override
+  String get reminderThemeGuidanceEtFermete => 'الهداية والثبات';
+
+  @override
+  String get reminderThemeFamilleEtDescendance => 'الأسرة والذرية';
+
+  @override
+  String get reminderThemeMortEtAuDela => 'الموت والآخرة';
+
+  @override
+  String get reminderThemeBienIciBasEtAuDela => 'خير الدنيا والآخرة';
+
+  @override
+  String get reminderThemePatienceEtEpreuve => 'الصبر والابتلاء';
+
+  @override
+  String get reminderThemeSavoirEtSagesse => 'العلم والحكمة';
+
+  @override
+  String get reminderThemeParents => 'الوالدان';
+
+  @override
+  String get reminderThemeAcceptationDesOeuvres => 'قبول الأعمال';
 }

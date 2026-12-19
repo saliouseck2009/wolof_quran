@@ -95,11 +95,7 @@ void main() {
     );
     await disabled.load('fr');
     expect(disabled.state, isA<ReminderHomeUnavailable>());
-    final locale = ReminderHomeCubit(
-      _Reminders(null),
-      _Rules(_enabledRules()),
-      localeEnabled: (value) => value == 'fr',
-    );
+    final locale = ReminderHomeCubit(_Reminders(null), _Rules(_enabledRules()));
     await locale.load('en');
     expect(locale.state, isA<ReminderHomeUnavailable>());
   });
@@ -136,7 +132,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Espérance'), findsOneWidget);
+    expect(find.textContaining('Espérance'), findsOneWidget);
     expect(find.text('La difficulté vient avec la facilité'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

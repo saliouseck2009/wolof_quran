@@ -17,7 +17,6 @@ import '../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../cubits/reminder_home_cubit.dart';
 import '../widgets/reminder_home_entry.dart';
 import '../widgets/home_header.dart';
-import '../widgets/daily_inspiration_card.dart';
 import '../widgets/home_actions_grid.dart';
 import '../widgets/reading_goals/home_reading_card.dart';
 import '../widgets/seasonal/ramadan_banner.dart';
@@ -129,7 +128,7 @@ class _HomeBody extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _ReminderOrDailyCard(),
+                      ReminderOrDailyCard(),
                       SizedBox(height: 16),
                       HomeReadingCard(),
                     ],
@@ -141,7 +140,7 @@ class _HomeBody extends StatelessWidget {
             ),
           )
         else ...[
-          _section(top: 24, child: const _ReminderOrDailyCard()),
+          _section(top: 24, child: const ReminderOrDailyCard()),
           _section(top: 16, child: const HomeReadingCard()),
           _section(top: 24, child: menu),
         ],
@@ -157,35 +156,6 @@ class _HomeBody extends StatelessWidget {
         padding: EdgeInsets.only(top: top),
         sliver: SliverToBoxAdapter(child: child),
       ),
-    );
-  }
-}
-
-class _ReminderOrDailyCard extends StatelessWidget {
-  const _ReminderOrDailyCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ReminderHomeCubit, ReminderHomeState>(
-      builder: (context, state) {
-        if (state is ReminderHomeLoaded) {
-          final entry = ReminderHomeEntry(
-            onOpen: () => Navigator.of(context).pushNamed('/reminder-feed'),
-          );
-          if (SeasonalTheme.of(context) == SeasonalTheme.ramadan) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const DailyInspirationCard(),
-                const SizedBox(height: 16),
-                entry,
-              ],
-            );
-          }
-          return entry;
-        }
-        return const DailyInspirationCard();
-      },
     );
   }
 }
