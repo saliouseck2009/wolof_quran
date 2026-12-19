@@ -38,7 +38,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 ## Phase 4 (rappels et invocations)
 
 - [x] Questions Q2, Q4, Q5 et Q9 validées, Q3 changée (anglais et arabe à prévoir) le 18/12.
-- [ ] **Valider `PROPOSITION-BLOC-R.md`** quand elle sera rédigée (bloquant pour coder R1). Q3 bis, Q6, Q7, Q8 et Q10 sans réponse : leurs recommandations s'appliquent, à relire dans « Décisions à valider ».
+- [x] `PROPOSITION-BLOC-R.md` validée ; phase 4 finie le 19/12 (journal : « Point d'arrêt C et fin de la phase 4 »).
+- [ ] **Relire les décisions de la phase 4** dans « Décisions à valider » (traductions dans les packs, Saheeh en anglais, noms de sourates du package, Q3 bis, Q6 à Q10).
+- [ ] **Relire les textes de l'interface des rappels** : clés `reminder*` dans `lib/l10n/app_fr.arb`, `app_en.arb` et `app_ar.arb` (37 textes, 27 thèmes ; l'arabe est de Claude).
+- [ ] **Faire relire les traductions** de `docs/quiz/rappels/traductions/` : anglais (499 titres, 71 invocations) et arabe (par un arabophone). Les traducteurs signalent quelques graphies à trancher (Youssouf / Yusuf, Talout, Ismaïl) et trois titres arabes paraphrasés (r-022-046, r-031-018, d-005-083). Ensuite ajouter `en` et `ar` à `jeux.rappels.langues`.
+- [ ] **Recette sur appareil** : écoute d'un rappel et d'une invocation au casque, Android, mode avion réel (rappel déjà écouté = joué depuis le cache).
 - [ ] **Avant la sortie des rappels** : relire les 495 rappels marqués `verifie: false` dans `rappels/rappels_v2.json` (les 71 invocations sont relues).
 - [ ] **Après acceptation de la version** : passer `jeux.rappels.active` et `jeux.invocations.active` à `true`, reconstruire et publier le contenu.
 

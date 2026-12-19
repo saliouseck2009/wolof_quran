@@ -115,3 +115,33 @@ Commits relus : `590239d` à `41ed69f`. `analyze` propre. Suite complète : 1048
 
   La passation de l'agent le reconnaît (« En cours : R7, R9, R8 et les points de revue 5 à 14 restants »), même s'il a annoncé avoir fini.
 - Recette sur simulateur : reportée. L'interface n'a pas changé depuis la première revue (thèmes affichés sous leur identifiant, référence sans nom de sourate, invocations incomplètes) ; la recette ne ferait que constater ces points connus.
+
+## Cinquième passage : reprise par Claude Code (19/12/2026)
+
+À la demande de Saliou, Claude Code a fini les corrections et la phase 4 lui-même. Commits `bde5955`, `22a990a`, `61398ab`, `c56db21`.
+
+| Point | État | Preuve |
+| --- | --- | --- |
+| 1 Vues et favoris | Corrigé (Codex, `8b0fab7`, `bde8bbc`) | Acceptation « kept invocation… reopened database » ; écran « keeping it stores an invocation » |
+| 2 Rappel du jour | Corrigé (Codex, `590239d`) | Acceptation « 30 days… » |
+| 3 Test rouge | Corrigé (Codex) | Suite complète |
+| 4 Mises en garde dans le fil | Corrigé (Codex, `67666f2`) | Acceptation « keeps warnings » |
+| 5 Alternance des thèmes | Corrigé (Codex, `590239d`) | Acceptation « unseen cards alternate themes » |
+| 6 Texte jamais coupé | Corrigé : `61398ab` | « small screens… feed with the longest passage » (fr, en, ar) |
+| 7 Textes en dur, thèmes | Corrigé : `61398ab` | « theme label, surah name » ; textes dans les ARB |
+| 8 Cœur à l'ouverture | Corrigé (Codex, `41ed69f`) puis repris dans `ReminderKeepAction` | « the heart starts from the saved state » |
+| 9 Nom de la sourate | Corrigé : `61398ab` | « …surah name and the next card announced » |
+| 10 Écoute | Corrigé : `22a990a`, `61398ab` | « a recitation that cannot be had says so; leaving the feed stops the sound » ; simulateur |
+| 11 Tafsir | Corrigé : `61398ab` | « tafsir of a surah not downloaded offers the download first », « …with their duration » ; simulateur |
+| 12 Invocations | Corrigé : `61398ab` | « card: who, counter, other references, full verse » ; « list: filters by theme » |
+| 13 Mes rappels | Corrigé : `61398ab` | « lists the kept cards with their count, removes one », « opens the feed on it » |
+| 14 Tests manquants | Corrigé : `61398ab`, `c56db21` | `test/presentation/reminders/reminder_screens_test.dart` (33 tests) |
+
+En plus, trouvés pendant la recette sur simulateur et corrigés dans `c56db21` :
+- l'accueil plantait au lancement (langue lue dans le `create` du fournisseur) ;
+- la carte « Verset du jour » clignotait avant le rappel ;
+- la barre d'état était sombre sur le vert ;
+- les couleurs cyan du thème s'affichaient sur les écrans clairs ;
+- « 32:16-17 » était inversé en arabe.
+
+**Verdict : validé.**

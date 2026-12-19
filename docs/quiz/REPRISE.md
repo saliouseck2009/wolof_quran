@@ -17,7 +17,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
 - **Prochaine étape** : points 6 (test), 7, 9 à 14 de `docs/quiz/REVUE-PHASE-4-R1-R6.md`, puis R7, R9 et R8, jusqu'au point d'arrêt C. Points 1 à 5 et 8 faits et vérifiés le 19/12 (quatrième passage) ; tests d'acceptation verts.
-- Phases 5 et 6 : pas encore de brief. À la fin de la phase 4 (point d'arrêt C), rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, et fais-le valider.
+- Phases 5 et 6 : pas encore de brief. Rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, quand Saliou le demande, et fais-le valider.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -51,6 +51,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 19/12/2026 · Claude Code (Opus 5.5) · fin de la phase 4
+
+- Dernier commit de travail : `c56db21` ; ce journal est commité juste après.
+- Fait : points 6, 7 et 9 à 14 de la revue, R7 (image de partage), R9 (anglais et arabe, traductions à relire), R8 (33 tests d'écrans, recette sur simulateur en trois langues). Plantage de l'accueil corrigé pendant la recette.
+- En cours : rien ; les fichiers hors quiz de la section 3 restent intacts.
+- Prochaine étape : réponses de Saliou (décisions, relectures), puis le brief de la phase 5 s'il le demande.
+- Pour les tests : `test/data/repositories/reminder_acceptance_test.dart` est le contrat du relecteur ; ne pas le modifier pour le faire passer.
 
 ### 19/12/2026 · Codex (GPT-5.6) · Q5/Q6 acceptation corrigés
 

@@ -143,7 +143,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | D1 | Devine : tirage, niveaux, mauvaises réponses | 2 | Fait (17/12), branchement aux écrans en D2 | 45459b9 | Pack de 335 extraits, série de 10 (nouveaux d'abord, sourates uniques), mauvaises réponses de longueur proche / même juz sans répétition consécutive ; 52 extraits exclus en lecture (`verification/devine-exclus-lecture.md`). Deux séries ≥ 8/10 avec ≥ 7 nouveaux pour monter, < 5/10 pour descendre ; records/confusions par mode en base v7. Partie `devine` figée et erreur → carte de révision. Tests ciblés verts, analyse verte ; suite complète avec seul échec connu. Clé `question.devine_question`. |
 | A5 | Écrans audio (préparation, continuer en lecture, erreur) | 2 | Fait (17/12), branchement en D2 | 2908c61 | `QuizAudioPrepPage` affiche le volume téléchargé, le réseau et le choix explicite de jouer en lecture ; feuilles « Continuer en lecture » et erreur audio, sans compter la question. Correctif A0 : `play()` ne bloque plus la question jusqu'à la fin de l'extrait ; le bail se libère même si `stop()` échoue. Deux tests de widgets verts, analyse verte ; suite complète avec le seul échec connu. 20 clés `audio.*` ajoutées, contenu local `20261217-3b4d8521`. |
 | D2 | Écrans de Devine et mode lecture | 1,5 | Code fait (18/12), recette audio au point B | ef8562f | Tuile sous la vague 2, choix écoute/lecture, série audio préparée par la file persistée et le cache, lecteur avec onde et temps, réponses, panneaux juste/erreur, grille et record final. Une série de 10 en lecture passe en test de widget (dont enregistrement du record). Analyse verte ; suite complète : seul l'échec AyahPlayButton connu après mise à jour des attentes de packs. Build iOS et hot restart réussis depuis une copie temporaire ; interface du simulateur indisponible pour jouer une série en écoute. 21 clés `devine.*`, contenu local `20261217-7c5948a0`. |
-| R3 | Révision des cartes Devine et épreuve | À corriger (revue du 18/12, `REVUE-PHASE-4-R1-R6.md`) | Fait (18/12), écoute humaine au point B | 9591440 | `StartRevisionUseCase` reprend les cartes `devine:<s>:<mode>` et `epreuve:<s>:<v>:<A|B>` ; autre extrait préféré pour Devine, choix remélangés pour Épreuve. `FunRevQ` rejoue l'extrait Devine déjà en cache ou affiche le verset arabe sur choix explicite si le son manque ; réponse bloquée jusqu'au son ou au choix de lecture. Épreuve A montre l'arabe et des traductions, B la traduction et des versets arabes. Les cartes survivent à la reprise d'une révision. Test sur vrais packs et SQLite vert, analyse verte ; suite complète avec le seul échec connu. Deux clés `epreuve.*`, contenu local `20261218-02565136`. |
+| R3 | Révision des cartes Devine et épreuve | 0,5 | Fait (18/12), écoute humaine au point B | 9591440 | `StartRevisionUseCase` reprend les cartes `devine:<s>:<mode>` et `epreuve:<s>:<v>:<A|B>` ; autre extrait préféré pour Devine, choix remélangés pour Épreuve. `FunRevQ` rejoue l'extrait Devine déjà en cache ou affiche le verset arabe sur choix explicite si le son manque ; réponse bloquée jusqu'au son ou au choix de lecture. Épreuve A montre l'arabe et des traductions, B la traduction et des versets arabes. Les cartes survivent à la reprise d'une révision. Test sur vrais packs et SQLite vert, analyse verte ; suite complète avec le seul échec connu. Deux clés `epreuve.*`, contenu local `20261218-02565136`. |
 | E1 | Après l'écoute (proposition validée le 18/12) | 3 | Fait (18/12), point C recetté sur simulateur | 4d155cc | Flux `verseCompleted` du lecteur (avance automatique et fin de piste, rien sur recherche/saut/pause) ; `AfterListeningTracker` : passage dès 5 versets consécutifs ou fin de sourate, 30 min entre deux cartes, 2 questions A puis B sur deux versets, versets interrogés depuis 7 jours exclus, carte agrandie tant qu'elle n'est pas ouverte ; table v7 `quiz_listening_passages`. Carte dans le lecteur plein écran, FunEcoute (« Réécouter le verset N en wolof » compté comme coup de pouce), FunEcouteFin (reprise au verset suivant, récit lié), tuile de l'accueil, puce « Écouter l'explication en wolof » (Q10). Pack `epreuve` : 16 à 36 ms au chargement sur Mac, pas d'index par sourate. 14 tests nouveaux ; analyse verte ; suite complète 982 réussites, seul échec connu `AyahPlayButton`. 18 clés `ecoute.*`, contenu local `20261218-87436cec`. |
 | A6 | Réglages audio et stockage | 0,5 | Fait (18/12) | c716f75 | FunReglages : groupe « Récitation » (Basfar, sans « Changer », « Hors connexion » → FunAudioStockage), affiché quand Devine est proposé ; « Sons » toujours masqué. FunAudioStockage sans juz : place utilisée, trois lots de Devine (fait, en cours, attend le Wi-Fi, à venir), « Seulement en Wi-Fi » (défaut `regles.audio.wifi_seulement_par_defaut`, appliqué aux lots déjà en file), « Garder les versets écoutés », « Vider le cache audio » avec confirmation. 8 tests nouveaux ; analyse verte ; suite complète 1021 réussites, seul échec connu `AyahPlayButton`. 27 clés, contenu local `20261218-1f468c6d`. |
 | D3 | Écoute de contrôle, tests réseau, recette | 1 | Fait (18/12), écoute humaine à faire | c431127 | Contrôle de 1:1, 2:1, 9:1, 18:10, 36:1, 67:1, 112:1, 114:1 sur les deux CDN : mêmes tailles que `tailles_basfar_32`, mêmes durées à la milliseconde. 2:1 (8,5 s) sans pause interne, donc pas de basmala détectée ; reste à l'écouter. Tests réseau : EveryAyah coupé (3 essais puis Islamic Network), fichier tronqué refusé des deux côtés et jamais en cache, fichier en cache tronqué retéléchargé, mode avion (rien de tenté, reprise au retour du réseau), réseau lent et mode avion dans Devine (lecture proposée). Petits écrans étendus à Devine, Après l'écoute, FunReglages et FunAudioStockage : trois débordements trouvés et corrigés. Recette sur simulateur avec la vague 2 activée dans une copie du contenu : série prête en moins de 10 s, extrait joué, lot Facile téléchargé en arrière-plan, « Vider le cache » vérifié sur disque. Suite complète 1030 réussites, seul échec connu `AyahPlayButton`. Aucune clé ajoutée. |
@@ -197,25 +197,48 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | Q3 | Carte du rappel en français seulement ; ancienne carte en anglais et en arabe | Changée (18/12) : prévoir l'anglais et l'arabe. Nouvelle recommandation dans le brief (Q3 révisée, Q3 bis en attente) |
 | Q4 | Ramadan daté : carte du Ramadan en haut, entrée du rappel juste en dessous | Validée (18/12) |
 | Q5 | Rappel du jour : jamais vu, autre thème que les 3 jours précédents, sans mise en garde, fixé pour la journée | Validée (18/12) |
-| Q6 | Fil : rappel du jour, jamais vues en variant les thèmes, puis les plus anciennes ; vue après 2 s | |
-| Q7 | Base v8, table `reminder_cards`, épargnée par la remise à zéro du quiz | |
-| Q8 | Écouter : service audio du quiz ; Tafsir : fenêtre de téléchargement habituelle si la sourate manque | |
+| Q6 | Fil : rappel du jour, jamais vues en variant les thèmes, puis les plus anciennes ; vue après 2 s | Appliquée (recommandation), vérifiée par les tests d'acceptation |
+| Q7 | Base v8, table `reminder_cards`, épargnée par la remise à zéro du quiz | Appliquée : `reminder_cards` et `reminder_daily` en v8 |
+| Q8 | Écouter : service audio du quiz ; Tafsir : fenêtre de téléchargement habituelle si la sourate manque | Appliquée, vérifiée sur simulateur |
 | Q9 | Pas d'enregistrement dans la galerie (pas de nouvelle dépendance) | Validée (18/12) : seulement « Partager l'image » |
-| Q10 | `QuizFeature.reminders` et `QuizFeature.invocations`, activés à distance après acceptation | |
+| Q10 | `QuizFeature.reminders` et `QuizFeature.invocations`, activés à distance après acceptation | Appliquée |
 
 ### État des tâches
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | R0 | Maquette de l'accueil | Abandonnée (Q1, 18/12) | | Entrée tirée de la carte actuelle |
-| R1 | Entrée du rappel du jour | À corriger (revue du 18/12, `REVUE-PHASE-4-R1-R6.md`) | 5fc92c5, a9dcf4a, ef47a79, b2a0f77, 873aacf, 9f58bcb | Base v8 additive, dépôt et sélection Q5 (jamais vues, thèmes récents exclus, anciennes en repli), capacités et packs, cubit, entrée HomePage conditionnée par la règle `rappels`, Ramadan avec deux cartes et route minimale `/reminder-feed`. Tests dépôt/cubit/widget, petit écran et ouverture verts ; analyse verte ; suite complète avec seul échec connu `AyahPlayButton`. Interface du simulateur inaccessible, recette remplacée par tests widget comme prévu. |
-| R3 | Fil plein écran | Fait | db38923, e302668, d7d12cb | `ReminderFeedPage` avec PageView vertical, ordre Q6 (daily, jamais vues, anciennes), onglets Invocations selon la règle distante, exclusion des mises en garde, marquage vue après 2 s et actions Garder/Partager/Coran. Tests du dépôt, du filtre et de l'entrée verts ; recette du point B reste à faire après R4, R6 et R5. |
-| R4 | Écouter et tafsir | À corriger (revue du 18/12, `REVUE-PHASE-4-R1-R6.md`) | 9dd89b6, e7ff292 | Récitation via `QuizAudioVerseSource` et `QuizRecitationPlayer`, panneau tafsir verset par verset routé vers `TafsirVersePlayer`, avec repli indisponible localisé. |
-| R6 | Invocations | À corriger (revue du 18/12, `REVUE-PHASE-4-R1-R6.md`) | 5645ea9 | Onglet conditionnel, chargement des 71 invocations, filtres par thème et affichage de la carte avec texte d'invocation. Tests ciblés verts. |
-| R5 | Favoris et Mes rappels | À corriger (revue du 18/12, `REVUE-PHASE-4-R1-R6.md`) | 9dd89b6 | Garder/ne plus garder, lecture persistante de `reminder_cards` et route `/reminder-favorites`. Tests de persistance du favori verts. |
-| R7 | Image de partage | À faire | | |
-| R9 | Contenu en anglais et en arabe | À faire | | Ajoutée le 18/12 (Q3) |
-| R8 | Recette | À faire | | |
+| R1 | Entrée du rappel du jour | Fait (19/12) | 5fc92c5 … 9f58bcb, 8b0fab7, 590239d, 22a990a, c56db21 | Base v8 (`reminder_cards`, `reminder_daily` recréée à l'ouverture), Q5 vérifiée par les tests d'acceptation, langues de `jeux.rappels.langues`, Ramadan à deux cartes, pas de carte « Verset du jour » qui clignote au chargement. Plantage de l'accueil corrigé (langue lue dans `create`). |
+| R3 | Fil plein écran | Fait (19/12) | db38923 … d7d12cb, 67666f2, 61398ab | Refait sur FunRappelFeed : actions latérales, Écouter / Tafsir wolof, aperçu de la carte suivante, thèmes en clair, référence avec le nom de la sourate, mises en garde gardées, alternance des thèmes (Q6). |
+| R4 | Écouter et tafsir | Fait (19/12) | 22a990a, 61398ab | `ReminderAudio` (coordinateur audio, cache du quiz) ; message si la récitation manque ; arrêt en quittant le fil ; feuille FunRappelTafsir avec durées ; fenêtre de téléchargement de l'app si la sourate manque (Q8). Recette : 42:11 récité et mis en cache, tafsir de 1:5 joué. |
+| R6 | Invocations | Fait (19/12) | 61398ab | FunDuaList (filtres « Toutes · 71 » et thèmes, liste groupée) et FunDuaCard (qui, compteur « 4 / 7 · thème », autres références, « Voir le verset complet » pour les 59 invocations partielles). |
+| R5 | Favoris et Mes rappels | Fait (19/12) | 8b0fab7, bde8bbc, 41ed69f, 61398ab | Upsert avec la sorte (rappel ou invocation), cœur relu à l'ouverture, Mes rappels avec compteur, ouverture sur la carte, retrait. Bug corrigé : la liste ne se rechargeait pas après un retrait (`setState` qui rendait un Future). |
+| R7 | Image de partage | Fait (19/12) | 61398ab | FunRappelShare 9:16 capturée en 1080 × 1920 (vérifié sur simulateur), seulement « Partager l'image » (Q9), liens des stores dans le message, passage le plus long réduit pour tenir. |
+| R9 | Contenu en anglais et en arabe | Fait (19/12), à relire | bde5955, 22a990a | Traductions dans `rappels/traductions/` (écrites par Claude), fusionnées par `build_content.py` en `<champ>_<langue>` ; versets anglais du package `quran` (Saheeh) ; arabe sans traduction. `jeux.rappels.langues` = `["fr"]` tant que rien n'est relu. |
+| R8 | Recette | Fait (19/12) | 61398ab, c56db21 | 33 tests d'écrans (dont 320 de large, police ×2, en fr, en et ar, avec le passage le plus long) et 9 + 4 tests du dépôt ; recette sur simulateur en français, anglais et arabe (captures dans le point d'arrêt C). |
+
+### Point d'arrêt C et fin de la phase 4 (19/12/2026)
+
+Après quatre passages de revue (`REVUE-PHASE-4-R1-R6.md`), Claude Code a repris le travail à la demande de Saliou et fini la phase.
+
+- **Fait** : R1, R3 à R9 ; les points 1 à 14 de la revue sont corrigés. `fvm flutter analyze` vert ; suite complète : seul l'échec connu `AyahPlayButton`.
+- **Recette sur simulateur** (copie du contenu `20261219-r4test` avec rappels, invocations et les trois langues activés) :
+  - le rappel du jour est stable après relance ;
+  - le fil, l'écoute (42:11 récité, mis en cache depuis EveryAyah), le tafsir de 1:5 (durées réelles, retour à « lecture » à la fin) ;
+  - la fenêtre de téléchargement pour une sourate absente ;
+  - les invocations (filtre, compteur, verset complet) ;
+  - Mes rappels (une invocation et un rappel) ;
+  - l'image partagée en 1080 × 1920 ;
+  - l'anglais et l'arabe (droite à gauche).
+- **Trouvé et corrigé pendant la recette** :
+  - l'accueil plantait au lancement : la langue était lue dans le `create` du fournisseur (code de R1, non couvert par les tests) ;
+  - la carte « Verset du jour » s'affichait un instant avant le rappel ;
+  - barre d'état sombre sur le vert ;
+  - couleurs du thème (cyan) sur les écrans clairs ;
+  - « 32:16-17 » affiché « 17-32:16 » en arabe ;
+  - libellé arabe du tafsir coupé.
+- **Non vérifié** : Android, appareil réel, écoute humaine, mode avion réel.
+- **Réestimation** : phase 5 inchangée (11 j), phase 6 inchangée (8 j).
 
 ### Point d'arrêt B · phase 4 (18/12/2026)
 
@@ -239,6 +262,11 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (19/12, R9) Les traductions vont dans les packs `rappels` et `invocations` en champs `<champ>_<langue>` (`titre_en`, `qui_ar`, `invocation_en`) au lieu de fichiers `rappels.<langue>.json` séparés (proposition R) : un seul pack à vérifier et installer, 50 Ko de plus. La langue reste activée par `jeux.rappels.langues`.
+- (19/12, R9) En anglais, la traduction des versets est Saheeh International (package `quran`), pas le réglage de traduction de l'app : le dépôt n'a pas accès aux réglages. À brancher sur le réglage si Saliou le souhaite.
+- (19/12, R3) Les noms de sourates sont ceux du package `quran`, comme dans le reste de l'app (« Ash Sharh 94:5-6 », « As Sura 42:11 ») et non ceux des maquettes (« Al-Inshirah »).
+- (19/12, R1) L'accueil n'affiche rien à la place du rappel pendant son chargement (une fraction de seconde), plutôt que la carte « Verset du jour » remplacée aussitôt.
+- (19/12, R1) Textes de l'interface des rappels dans les ARB de l'app (fr, en, ar) et non dans `textes-quiz.json` (brief section 5) : 37 textes et 27 noms de thèmes, à relire dans `lib/l10n/app_*.arb` (clés `reminder*`).
 - (17/12, proposition bloc A phase 3) Validée par Saliou le 17/12 (« si tu penses que c'est bon pour toi vas-y »). Rendu du tafsir en pause par défaut, reprise uniquement explicite ; commande de lecture du casque bloquée pendant que le quiz détient l'audio ; cinq tables additives en base v7. La proposition E1 pour l'événement « verset écouté » reste à faire avant E1.
 - (17/12, A0) Hors `quiz/` : `lib/core/services/audio_coordinator.dart`, `lib/core/services/quiz_recitation_player.dart`, `lib/core/services/audio_player_service.dart`, `lib/core/services/quran_audio_handler.dart`, `lib/service_locator.dart`. Le contrôle des commandes est dans le handler ; `AudioPlayerService.resume()` refuse une reprise pendant le bail. Aucun lecteur de quiz n'est instancié avant une demande de récitation.
 - (18/12, E1) Hors `quiz/` : `lib/core/services/audio_player_service.dart` (flux `verseCompleted`, `playFromAyah`), `lib/core/services/verse_completion.dart` (nouveau), `lib/core/services/tafsir_verse_player.dart` (nouveau), `lib/core/services/quiz_recitation_player.dart` (flux d'état), `lib/presentation/widgets/audio/surah_fullscreen_player.dart` (carte), `lib/core/navigation/app_routes.dart`, `lib/service_locator.dart`. Aucun changement de schéma.
