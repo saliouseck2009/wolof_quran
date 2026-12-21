@@ -258,6 +258,43 @@ Après quatre passages de revue (`REVUE-PHASE-4-R1-R6.md`), Claude Code a repris
 - `fvm flutter analyze` est vert. `fvm flutter test` est vert à l'exception du test connu `AyahPlayButton opens modal and downloads surah when confirmed`, présent avant R1.
 - Suite : attendre la demande de Saliou avant R3, conformément au point d'arrêt A.
 
+## Phase 5 · 1.7.0 : collection, épreuve, mémorisation
+
+Brief : `BRIEF-PHASE-5.md` (21/12). Total estimé 11 j.
+
+### Questions Q1 à Q13 du brief
+
+Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+
+| # | Sujet (recommandation) | Réponse |
+| --- | --- | --- |
+| Q1 | M5 : pas de nouvelles maquettes, le brief l'emporte | |
+| Q2 | On code avec les 432 questions de savoirs ; relecture avant la sortie | |
+| Q3 | Épreuve sur les versets jouables seulement (594 n'ont pas de question) : Al-Ikhlas 3, Al-Asr 2 | |
+| Q4 | Dernière partie de moins de 12 versets jointe à la précédente (7 sourates) | |
+| Q5 | Seuil de 80 % gardé pour les très petites épreuves (aucune erreur permise) | |
+| Q6 | Épreuve ratée : « Revoir mes erreurs », puis repasser | |
+| Q7 | Récitation du format B après la réponse seulement | |
+| Q8 | Savoirs et médailles acquis pour toujours | |
+| Q9 | Noms des sourates du pack (« Al-Mulk ») dans les trois jeux | |
+| Q10 | Tous les savoirs avant l'épreuve | |
+| Q11 | Mémorisation : série réduite ; moins de 5 questions, proposer d'élargir | |
+| Q12 | Mémorisation jouable sans attendre le son | |
+| Q13 | Base v9 : `quiz_surah_tests`, `quiz_discovered_verses` | |
+
+### État des tâches
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| C1 | Collection | À faire | | Proposition `PROPOSITION-BLOC-C-PHASE-5.md` d’abord |
+| C2 | Épreuve | À faire | |  |
+| C3 | Médaille de sourate | À faire | |  |
+| M1 | Zones de mémorisation | À faire | |  |
+| M2 | Générateur de questions | À faire | |  |
+| M3 | Écrans et bilan de mémorisation | À faire | |  |
+| A7 | Téléchargement par juz | À faire | |  |
+| Q5 | Recette | À faire | |  |
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.

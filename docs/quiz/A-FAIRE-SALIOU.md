@@ -46,6 +46,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Avant la sortie des rappels** : relire les 495 rappels marqués `verifie: false` dans `rappels/rappels_v2.json` (les 71 invocations sont relues).
 - [ ] **Après acceptation de la version** : passer `jeux.rappels.active` et `jeux.invocations.active` à `true`, reconstruire et publier le contenu.
 
+## Phase 5 (1.7.0)
+
+- [ ] **Répondre aux questions Q1 à Q13** de `BRIEF-PHASE-5.md`, puis valider `PROPOSITION-BLOC-C-PHASE-5.md` (bloquant pour coder C1).
+- [ ] **Avant la sortie de la 1.7.0** : relire les questions de savoirs du pack `sourates`, surtout les 63 sens de noms.
+
 ## Plus tard
 
 - [ ] Vérifier les 432 questions du pack `sourates` (toutes `verifie: false`) avant de les mettre dans la question du jour (Q1).
