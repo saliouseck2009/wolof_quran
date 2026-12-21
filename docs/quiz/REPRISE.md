@@ -7,17 +7,19 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 1. `CLAUDE.md` (racine) : commandes, architecture, règles générales.
 2. Ce fichier, en entier.
 3. `docs/quiz/JOURNAL-IMPLEMENTATION.md` : état des tâches de chaque phase, décisions, clés ajoutées, points d'arrêt. **C'est la source de vérité de l'avancement.**
-4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-4.md`, rappels et invocations), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5, `BRIEF-PHASE-3.md` section 5.
+4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-5.md`, collection, épreuve et mémorisation), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5, `BRIEF-PHASE-3.md` section 5.
 5. `docs/quiz/A-FAIRE-SALIOU.md` : ce que seul Saliou peut faire. Ne le fais pas à sa place.
 
-## 2. Où on en est (18/12/2026)
+## 2. Où on en est (21/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
-- **Prochaine étape** : points 6 (test), 7, 9 à 14 de `docs/quiz/REVUE-PHASE-4-R1-R6.md`, puis R7, R9 et R8, jusqu'au point d'arrêt C. Points 1 à 5 et 8 faits et vérifiés le 19/12 (quatrième passage) ; tests d'acceptation verts.
-- Phases 5 et 6 : pas encore de brief. Rédige `BRIEF-PHASE-5.md` sur le même modèle, avec ses questions, quand Saliou le demande, et fais-le valider.
+- **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
+- Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, **en attente des réponses de Saliou aux questions Q1 à Q13**.
+- **Prochaine étape** : réponses de Saliou, puis rédiger `PROPOSITION-BLOC-C-PHASE-5.md` (base v9, clés des savoirs et de la mémorisation) et la faire valider. Aucun code de la phase 5 avant.
+- Phase 6 : pas encore de brief. Rédige `BRIEF-PHASE-6.md` sur le même modèle, avec ses questions, quand Saliou le demande.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -51,6 +53,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 21/12/2026 · Claude Code (Opus 5.6)
+
+- Fait : `BRIEF-PHASE-5.md` (C1 à C3, M1 à M3, A7, Q5), à la demande de Saliou. Section 2 de ce fichier remise à jour (elle annonçait encore des corrections de la phase 4 déjà faites).
+- En cours : rien ; aucun code de la phase 5.
+- Prochaine étape : réponses aux questions Q1 à Q13, puis `PROPOSITION-BLOC-C-PHASE-5.md`.
 
 ### 19/12/2026 · Claude Code (Opus 5.5) · fin de la phase 4
 
