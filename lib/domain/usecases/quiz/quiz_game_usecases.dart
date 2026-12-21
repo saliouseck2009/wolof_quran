@@ -17,6 +17,8 @@ import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/quiz_texts_repository.dart';
 import '../../repositories/quiz/devine_repository.dart';
 import '../../repositories/quiz/epreuve_repository.dart';
+import '../../repositories/quiz/surah_facts_repository.dart';
+import 'collection_usecases.dart';
 import '../../repositories/quiz/recits_repository.dart';
 import 'quiz_review_variants.dart';
 
@@ -189,6 +191,7 @@ class StartRevisionUseCase {
   final DevineRepository? _devine;
   final EpreuveRepository? _epreuve;
   final QuizTextsRepository? _texts;
+  final SurahFactsRepository? _surahFacts;
   final Random _random;
   final Uuid _uuid;
 
@@ -200,11 +203,13 @@ class StartRevisionUseCase {
     DevineRepository? devine,
     EpreuveRepository? epreuve,
     QuizTextsRepository? texts,
+    SurahFactsRepository? surahFacts,
     Random? random,
     Uuid uuid = const Uuid(),
   }) : _devine = devine,
        _epreuve = epreuve,
        _texts = texts,
+       _surahFacts = surahFacts,
        _random = random ?? Random(),
        _uuid = uuid;
 
@@ -250,6 +255,14 @@ class StartRevisionUseCase {
         } on StateError {
           // The Epreuve pack is installed only when its feature opens.
         }
+        continue;
+      }
+      if (value.startsWith('sourate:') && _surahFacts != null) {
+        final facts = await _surahFacts.catalog();
+        final item = facts == null
+            ? null
+            : surahReviewItem(card, facts, _random);
+        if (item != null) items.add(item);
         continue;
       }
       if (!value.startsWith('recit:')) {

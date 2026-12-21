@@ -112,6 +112,9 @@ import 'domain/usecases/quiz/medal_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
+import 'domain/usecases/quiz/collection_usecases.dart';
+import 'domain/repositories/quiz/surah_facts_repository.dart';
+import 'data/repositories/quiz/surah_facts_repository_impl.dart';
 import 'domain/usecases/quiz/reset_quiz_usecase.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
 import 'domain/usecases/quiz/start_devine_usecase.dart';
@@ -316,6 +319,9 @@ void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<DevineRepository>(
     () => DevineRepositoryImpl(locator<QuizContentStore>()),
   );
+  locator.registerLazySingleton<SurahFactsRepository>(
+    () => SurahFactsRepositoryImpl(locator<QuizContentStore>()),
+  );
   locator.registerLazySingleton<EpreuveRepository>(
     () => EpreuveRepositoryImpl(locator<QuizContentStore>()),
   );
@@ -381,6 +387,10 @@ void _registerQuiz(SharedPreferences prefs) {
     final progress = locator<QuizProgressRepository>();
     final recits = locator<RecitsRepository>();
     final rules = locator<QuizRulesRepository>();
+    final collection = LoadCollectionUseCase(
+      locator<SurahFactsRepository>(),
+      progress,
+    );
     return QuizServices(
       textsRepository: locator<QuizTextsRepository>(),
       recits: recits,
@@ -396,6 +406,14 @@ void _registerQuiz(SharedPreferences prefs) {
         devine: locator<DevineRepository>(),
         epreuve: locator<EpreuveRepository>(),
         texts: locator<QuizTextsRepository>(),
+        surahFacts: locator<SurahFactsRepository>(),
+      ),
+      collection: collection,
+      startCollection: StartCollectionUseCase(
+        locator<SurahFactsRepository>(),
+        rules,
+        progress,
+        clock,
       ),
       startQuickRound: StartQuickRoundUseCase(recits, rules, progress, clock),
       startDailyQuestion: StartDailyQuestionUseCase(
@@ -412,6 +430,7 @@ void _registerQuiz(SharedPreferences prefs) {
         progress,
         clock,
         locator<LoadPracticeSummaryUseCase>(),
+        collection: collection,
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),

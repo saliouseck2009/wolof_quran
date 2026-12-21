@@ -95,6 +95,7 @@ void main() {
       'epreuve',
       'devine',
       'audio',
+      'sourates',
       'rappels',
       'invocations',
     ]);
@@ -130,6 +131,7 @@ void main() {
         'epreuve.json',
         'devine.json',
         'audio.json',
+        'sourates.json',
         'rappels.json',
         'invocations.json',
       ]),
@@ -299,6 +301,7 @@ void main() {
           'epreuve',
           'devine',
           'audio',
+          'sourates',
           'rappels',
           'invocations',
         ]);

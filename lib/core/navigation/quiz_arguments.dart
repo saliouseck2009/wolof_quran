@@ -50,6 +50,20 @@ class QuizEntryArguments {
   const QuizEntryArguments({this.openAfter});
 }
 
+class SurahCardArguments {
+  final int surah;
+
+  const SurahCardArguments(this.surah);
+}
+
+class CollectionGameArguments {
+  /// Starts with the missing fact of this surah; a mixed training when
+  /// null.
+  final int? surah;
+
+  const CollectionGameArguments({this.surah});
+}
+
 class MedalArguments {
   final String recitId;
 

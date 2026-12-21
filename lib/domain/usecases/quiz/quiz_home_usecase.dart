@@ -9,6 +9,7 @@ import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/recits_repository.dart';
 import '../practice_activity_usecases.dart';
+import 'collection_usecases.dart';
 import 'daily_question_usecases.dart';
 import 'quiz_game_usecases.dart';
 import 'recit_overview_usecase.dart';
@@ -43,6 +44,10 @@ class QuizHome extends Equatable {
   final RecitsList recits;
   final QuizFeatures features;
 
+  /// Surahs complete in the collection; null when its content is not
+  /// installed.
+  final int? completedSurahs;
+
   const QuizHome({
     required this.state,
     required this.practice,
@@ -51,6 +56,7 @@ class QuizHome extends Equatable {
     required this.dailyOutcome,
     required this.recits,
     required this.features,
+    this.completedSurahs,
   });
 
   @override
@@ -62,6 +68,7 @@ class QuizHome extends Equatable {
     dailyOutcome,
     recits,
     features,
+    completedSurahs,
   ];
 }
 
@@ -73,18 +80,22 @@ class LoadQuizHomeUseCase {
   final LoadPracticeSummaryUseCase _practice;
   final CountDueReviewsUseCase _countDue;
   final PickDailyQuestionUseCase _pickDaily;
+  final LoadCollectionUseCase? _collection;
 
   LoadQuizHomeUseCase(
     this._recits,
     this._rules,
     this._progress,
     this._clock,
-    this._practice,
-  ) : _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
-      _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
+    this._practice, {
+    LoadCollectionUseCase? collection,
+  }) : _collection = collection,
+       _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
+       _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
 
   Future<QuizHome> call() async {
     final today = _clock.today();
+    final features = QuizFeatures(await _rules.rules());
     final catalog = await _recits.catalog();
     final pick = await _pickDaily(today);
     final daily = await _progress.latestSession(
@@ -109,7 +120,10 @@ class LoadQuizHomeUseCase {
           '',
       dailyOutcome: answered ? daily!.answers.first.outcome : null,
       recits: await LoadRecitsListUseCase(_recits, _progress)(),
-      features: QuizFeatures(await _rules.rules()),
+      features: features,
+      completedSurahs: features.isAvailable(QuizFeature.collection)
+          ? (await _collection?.call())?.completedCount
+          : null,
     );
   }
 }

@@ -8,6 +8,7 @@ import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
 import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/practice_activity_usecases.dart';
+import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
@@ -39,6 +40,8 @@ class QuizServices {
   final RecordAnswerUseCase recordAnswer;
   final SaveHelpUseCase saveHelp;
   final LoadRecitOverviewUseCase recitOverview;
+  final LoadCollectionUseCase? collection;
+  final StartCollectionUseCase? startCollection;
 
   const QuizServices({
     required this.textsRepository,
@@ -60,6 +63,8 @@ class QuizServices {
     required this.recordAnswer,
     required this.saveHelp,
     required this.recitOverview,
+    this.collection,
+    this.startCollection,
   });
 
   static QuizServices get registered => locator<QuizServices>();

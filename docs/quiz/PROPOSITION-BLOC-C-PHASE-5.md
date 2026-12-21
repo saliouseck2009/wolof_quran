@@ -1,6 +1,6 @@
 # Proposition du bloc C · Phase 5
 
-Statut : **à valider par Saliou avant tout code**. Rédigée le 21/12/2026 à partir de `BRIEF-PHASE-5.md` (Q1 à Q13 validées le 21/12), du code actuel et du contenu `20261219-79142780`. Aucune dépendance nouvelle. Trois points diffèrent du brief ; ils sont repris à la fin.
+Statut : **validée par Saliou le 21/12/2026**. Rédigée le même jour à partir de `BRIEF-PHASE-5.md` (Q1 à Q13 validées le 21/12), du code actuel et du contenu `20261219-79142780`. Aucune dépendance nouvelle. Trois points diffèrent du brief ; ils sont repris à la fin.
 
 ## 1. Clés de connaissance
 

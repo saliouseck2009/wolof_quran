@@ -406,6 +406,26 @@ class QuizProgressLocalDataSource {
     knowledgeKey: KnowledgeKey.parse(row['knowledge_key']! as String),
   );
 
+  Future<Set<String>> correctKnowledgeKeys(String prefix) async {
+    final db = await _database();
+    final rows = await db.rawQuery(
+      'SELECT DISTINCT knowledge_key FROM ${QuizSchema.answers} '
+      'WHERE outcome != ? AND knowledge_key LIKE ?',
+      [AnswerOutcome.wrong.storageName, '$prefix%'],
+    );
+    return {for (final row in rows) row['knowledge_key']! as String};
+  }
+
+  Future<void> abandon(String sessionId, int nowMs) async {
+    final db = await _database();
+    await db.update(
+      QuizSchema.sessions,
+      {'status': QuizSessionStatus.abandoned.storageName, 'updated_at': nowMs},
+      where: 'id = ? AND status = ?',
+      whereArgs: [sessionId, QuizSessionStatus.inProgress.storageName],
+    );
+  }
+
   Future<Set<String>> answeredKnowledgeKeys() async {
     final db = await _database();
     final rows = await db.rawQuery(
@@ -494,6 +514,9 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.listeningPassages);
       await txn.delete(QuizSchema.devineStats);
       await txn.delete(QuizSchema.devineConfusions);
+      await txn.delete(QuizSchema.surahTests);
+      await txn.delete(QuizSchema.surahMedals);
+      await txn.delete(QuizSchema.discoveredVerses);
     });
   }
 

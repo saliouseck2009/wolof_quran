@@ -49,7 +49,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 ## Phase 5 (1.7.0)
 
 - [x] Questions Q1 à Q13 de `BRIEF-PHASE-5.md` validées le 21/12.
-- [ ] **Valider `PROPOSITION-BLOC-C-PHASE-5.md`** (base v9, clés ; bloquant pour coder C1).
+- [x] `PROPOSITION-BLOC-C-PHASE-5.md` validée le 21/12 ; collection (C1) codée.
+- [ ] **Relire les décisions C1** du journal et les 49 clés `collection.*`.
 - [ ] **Avant la sortie de la 1.7.0** : relire les 63 sens de noms du pack `sourates` (les 114 numéros et noms sont contrôlés par script, 21/12).
 
 ## Plus tard

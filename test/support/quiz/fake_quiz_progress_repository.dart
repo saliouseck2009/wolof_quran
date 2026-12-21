@@ -217,4 +217,10 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
 
   @override
   Future<void> clear() async {}
+
+  @override
+  Future<Set<String>> correctKnowledgeKeys(String prefix) async => {};
+
+  @override
+  Future<void> abandon(String sessionId) async {}
 }

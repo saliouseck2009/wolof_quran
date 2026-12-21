@@ -20,6 +20,8 @@ import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/after_listening_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
@@ -205,6 +207,21 @@ class AppRoutes {
         if (args is! QuickRoundEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: QuickRoundEndPage(session: args.session),
+          settings: settings,
+        );
+      case CollectionPage.routeName:
+        return _materialRoute(view: const CollectionPage(), settings: settings);
+      case SurahCardPage.routeName:
+        if (args is! SurahCardArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: SurahCardPage(surah: args.surah),
+          settings: settings,
+        );
+      case CollectionGamePage.routeName:
+        return _materialRoute(
+          view: CollectionGamePage(
+            surah: args is CollectionGameArguments ? args.surah : null,
+          ),
           settings: settings,
         );
       case QuizPrototypePage.routeName:

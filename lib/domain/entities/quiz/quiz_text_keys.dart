@@ -17,6 +17,202 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const etatsVidesCollectionTexte = QuizTextKey(
+    'etats_vides',
+    'collection_texte',
+  );
+  static const etatsVidesCollectionTitre = QuizTextKey(
+    'etats_vides',
+    'collection_titre',
+  );
+  static const bilansSourateCompleteTexte = QuizTextKey(
+    'bilans',
+    'sourate_complete_texte',
+    {'n'},
+  );
+  static const bilansSourateCompleteTitre = QuizTextKey(
+    'bilans',
+    'sourate_complete_titre',
+    {'sourate'},
+  );
+  static const jeuxCollectionSousTitre = QuizTextKey(
+    'jeux',
+    'collection_sous_titre',
+  );
+  static const jeuxCollectionTitre = QuizTextKey('jeux', 'collection_titre');
+  static const collectionFinTerminer = QuizTextKey(
+    'collection',
+    'fin_terminer',
+  );
+  static const collectionFinContinuer = QuizTextKey(
+    'collection',
+    'fin_continuer',
+    {'n', 'total'},
+  );
+  static const collectionFinNouveau = QuizTextKey('collection', 'fin_nouveau');
+  static const collectionFinCompte = QuizTextKey('collection', 'fin_compte', {
+    'n',
+    'total',
+  });
+  static const collectionFinVerset = QuizTextKey('collection', 'fin_verset');
+  static const collectionFinNouvelle = QuizTextKey(
+    'collection',
+    'fin_nouvelle',
+  );
+  static const collectionDernierTexte = QuizTextKey(
+    'collection',
+    'dernier_texte',
+  );
+  static const collectionDernierTitre = QuizTextKey(
+    'collection',
+    'dernier_titre',
+  );
+  static const collectionQuestionArabe = QuizTextKey(
+    'collection',
+    'question_arabe',
+  );
+  static const collectionQuestionSens = QuizTextKey(
+    'collection',
+    'question_sens',
+  );
+  static const collectionQuestionNom = QuizTextKey(
+    'collection',
+    'question_nom',
+    {'n'},
+  );
+  static const collectionQuestionNumero = QuizTextKey(
+    'collection',
+    'question_numero',
+  );
+  static const collectionLire = QuizTextKey('collection', 'lire');
+  static const collectionTrouverSens = QuizTextKey(
+    'collection',
+    'trouver_sens',
+  );
+  static const collectionTrouverNom = QuizTextKey('collection', 'trouver_nom');
+  static const collectionTrouverNumero = QuizTextKey(
+    'collection',
+    'trouver_numero',
+  );
+  static const collectionSavoirADecouvrir = QuizTextKey(
+    'collection',
+    'savoir_a_decouvrir',
+  );
+  static const collectionSavoirSensTrouve = QuizTextKey(
+    'collection',
+    'savoir_sens_trouve',
+    {'sens', 'sourate'},
+  );
+  static const collectionSavoirNomTrouve = QuizTextKey(
+    'collection',
+    'savoir_nom_trouve',
+    {'n', 'sourate'},
+  );
+  static const collectionSavoirNumeroTrouve = QuizTextKey(
+    'collection',
+    'savoir_numero_trouve',
+    {'n'},
+  );
+  static const collectionSavoirSens = QuizTextKey('collection', 'savoir_sens');
+  static const collectionSavoirNom = QuizTextKey('collection', 'savoir_nom');
+  static const collectionSavoirNumero = QuizTextKey(
+    'collection',
+    'savoir_numero',
+  );
+  static const collectionFicheCeQueTuSais = QuizTextKey(
+    'collection',
+    'fiche_ce_que_tu_sais',
+  );
+  static const collectionFicheSavoirsUn = QuizTextKey(
+    'collection',
+    'fiche_savoirs_un',
+    {'n', 'total'},
+  );
+  static const collectionFicheSavoirs = QuizTextKey(
+    'collection',
+    'fiche_savoirs',
+    {'n', 'total'},
+  );
+  static const collectionFicheMedinoise = QuizTextKey(
+    'collection',
+    'fiche_medinoise',
+    {'n'},
+  );
+  static const collectionFicheMecquoise = QuizTextKey(
+    'collection',
+    'fiche_mecquoise',
+    {'n'},
+  );
+  static const collectionFicheSourate = QuizTextKey(
+    'collection',
+    'fiche_sourate',
+    {'n'},
+  );
+  static const collectionCaseDescription = QuizTextKey(
+    'collection',
+    'case_description',
+    {'n', 'sourate', 'total', 'trouves'},
+  );
+  static const collectionCommentNote = QuizTextKey(
+    'collection',
+    'comment_note',
+  );
+  static const collectionCommentSens = QuizTextKey(
+    'collection',
+    'comment_sens',
+  );
+  static const collectionCommentNom = QuizTextKey('collection', 'comment_nom');
+  static const collectionCommentNumero = QuizTextKey(
+    'collection',
+    'comment_numero',
+  );
+  static const collectionCommentTitre = QuizTextKey(
+    'collection',
+    'comment_titre',
+  );
+  static const collectionReprendre = QuizTextKey('collection', 'reprendre');
+  static const collectionCommencer = QuizTextKey('collection', 'commencer');
+  static const collectionEntrainer = QuizTextKey('collection', 'entrainer', {
+    'n',
+  });
+  static const collectionFiltreVide = QuizTextKey('collection', 'filtre_vide');
+  static const collectionLegendeCompletee = QuizTextKey(
+    'collection',
+    'legende_completee',
+  );
+  static const collectionFiltreADecouvrir = QuizTextKey(
+    'collection',
+    'filtre_a_decouvrir',
+  );
+  static const collectionFiltreJuzAmma = QuizTextKey(
+    'collection',
+    'filtre_juz_amma',
+  );
+  static const collectionFiltreEnCours = QuizTextKey(
+    'collection',
+    'filtre_en_cours',
+  );
+  static const collectionFiltreToutes = QuizTextKey(
+    'collection',
+    'filtre_toutes',
+  );
+  static const collectionSousTitre = QuizTextKey('collection', 'sous_titre');
+  static const collectionCompleteesZero = QuizTextKey(
+    'collection',
+    'completees_zero',
+  );
+  static const collectionCompleteesUne = QuizTextKey(
+    'collection',
+    'completees_une',
+  );
+  static const collectionCompletees = QuizTextKey('collection', 'completees', {
+    'n',
+  });
+  static const collectionTuileCompte = QuizTextKey(
+    'collection',
+    'tuile_compte',
+    {'n', 'total'},
+  );
   static const audioMo = QuizTextKey('audio', 'mo', {'n'});
   static const audioViderGarder = QuizTextKey('audio', 'vider_garder');
   static const audioViderConfirmer = QuizTextKey('audio', 'vider_confirmer');
@@ -912,6 +1108,61 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    etatsVidesCollectionTexte,
+    etatsVidesCollectionTitre,
+    bilansSourateCompleteTexte,
+    bilansSourateCompleteTitre,
+    jeuxCollectionSousTitre,
+    jeuxCollectionTitre,
+    collectionFinTerminer,
+    collectionFinContinuer,
+    collectionFinNouveau,
+    collectionFinCompte,
+    collectionFinVerset,
+    collectionFinNouvelle,
+    collectionDernierTexte,
+    collectionDernierTitre,
+    collectionQuestionArabe,
+    collectionQuestionSens,
+    collectionQuestionNom,
+    collectionQuestionNumero,
+    collectionLire,
+    collectionTrouverSens,
+    collectionTrouverNom,
+    collectionTrouverNumero,
+    collectionSavoirADecouvrir,
+    collectionSavoirSensTrouve,
+    collectionSavoirNomTrouve,
+    collectionSavoirNumeroTrouve,
+    collectionSavoirSens,
+    collectionSavoirNom,
+    collectionSavoirNumero,
+    collectionFicheCeQueTuSais,
+    collectionFicheSavoirsUn,
+    collectionFicheSavoirs,
+    collectionFicheMedinoise,
+    collectionFicheMecquoise,
+    collectionFicheSourate,
+    collectionCaseDescription,
+    collectionCommentNote,
+    collectionCommentSens,
+    collectionCommentNom,
+    collectionCommentNumero,
+    collectionCommentTitre,
+    collectionReprendre,
+    collectionCommencer,
+    collectionEntrainer,
+    collectionFiltreVide,
+    collectionLegendeCompletee,
+    collectionFiltreADecouvrir,
+    collectionFiltreJuzAmma,
+    collectionFiltreEnCours,
+    collectionFiltreToutes,
+    collectionSousTitre,
+    collectionCompleteesZero,
+    collectionCompleteesUne,
+    collectionCompletees,
+    collectionTuileCompte,
     audioMo,
     audioViderGarder,
     audioViderConfirmer,

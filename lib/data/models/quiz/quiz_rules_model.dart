@@ -62,9 +62,11 @@ class QuizRulesModel {
                   '${entry.key}': QuizGameRule(
                     active: (entry.value as Map)['active'] == true,
                     wave: _intOrNull((entry.value as Map)['vague']),
-                    questionCount: _intOrNull(
-                      (entry.value as Map)['questions'],
-                    ),
+                    questionCount:
+                        _intOrNull((entry.value as Map)['questions']) ??
+                        _intOrNull(
+                          (entry.value as Map)['entrainement_questions'],
+                        ),
                     promotionScore: _intOrNull(
                       (entry.value as Map)['passage_niveau_suivant'],
                     ),

@@ -36,6 +36,18 @@ void main() {
       'created_at': 1,
       'updated_at': 1,
     });
+    await db.insert(QuizSchema.surahTests, {
+      'surah': 36,
+      'start_ayah': 1,
+      'end_ayah': 60,
+      'updated_at': 1,
+    });
+    await db.insert(QuizSchema.surahMedals, {'surah': 36, 'earned_at': 1});
+    await db.insert(QuizSchema.discoveredVerses, {
+      'surah': 36,
+      'ayah': 1,
+      'first_seen_at': 1,
+    });
     await db.insert(QuizSchema.reminderCards, {
       'id': 'r',
       'kind': 'rappel',
@@ -61,6 +73,9 @@ void main() {
       QuizSchema.devineStats,
       QuizSchema.devineConfusions,
       QuizSchema.listeningPassages,
+      QuizSchema.surahTests,
+      QuizSchema.surahMedals,
+      QuizSchema.discoveredVerses,
     ]) {
       expect(await db.query(table), isEmpty, reason: table);
     }

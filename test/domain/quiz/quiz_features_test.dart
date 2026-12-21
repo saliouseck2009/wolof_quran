@@ -74,6 +74,7 @@ void main() {
         'epreuve',
         'devine',
         'audio',
+        'sourates',
         'rappels',
         'invocations',
       ]);

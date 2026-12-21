@@ -150,7 +150,13 @@ class _QuickRoundEnd extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 12),
                 children: [
                   Text(
-                    texts.of(QuizTextKeys.jeuxMancheRapideTitre).toUpperCase(),
+                    texts
+                        .of(
+                          session.kind == QuizSessionKind.collection
+                              ? QuizTextKeys.jeuxCollectionTitre
+                              : QuizTextKeys.jeuxMancheRapideTitre,
+                        )
+                        .toUpperCase(),
                     textAlign: TextAlign.center,
                     style: QuizTextStyles.poppins(
                       size: 13,

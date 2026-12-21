@@ -25,6 +25,9 @@ class QuizSchema {
   static const String devineStats = 'quiz_devine_stats';
   static const String devineConfusions = 'quiz_devine_confusions';
   static const String reminderCards = 'reminder_cards';
+  static const String surahTests = 'quiz_surah_tests';
+  static const String surahMedals = 'quiz_surah_medals';
+  static const String discoveredVerses = 'quiz_discovered_verses';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -119,6 +122,7 @@ class QuizSchema {
     await createVersion6(db);
     await createVersion7(db);
     await createVersion8(db);
+    await createVersion9(db);
   }
 
   /// Added in version 6: the question chosen for each local day, kept so
@@ -214,6 +218,45 @@ class QuizSchema {
         PRIMARY KEY (mode, excerpt_id, chosen_surah)
       )
     ''');
+  }
+
+  /// Version 9: the surah tests, their medals and the verses discovered in
+  /// them, and what a game freezes besides its rules (`context_json`).
+  /// A part is known by its verses: its size can change remotely.
+  static Future<void> createVersion9(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $surahTests (
+        surah INTEGER NOT NULL,
+        start_ayah INTEGER NOT NULL,
+        end_ayah INTEGER NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        last_score INTEGER NOT NULL DEFAULT 0,
+        best_score INTEGER NOT NULL DEFAULT 0,
+        question_count INTEGER NOT NULL DEFAULT 0,
+        first_passed_at INTEGER,
+        review_pending INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (surah, start_ayah, end_ayah)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $surahMedals (
+        surah INTEGER PRIMARY KEY,
+        earned_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $discoveredVerses (
+        surah INTEGER NOT NULL,
+        ayah INTEGER NOT NULL,
+        first_seen_at INTEGER NOT NULL,
+        PRIMARY KEY (surah, ayah)
+      )
+    ''');
+    final columns = await db.rawQuery('PRAGMA table_info($sessions)');
+    if (!columns.any((column) => column['name'] == 'context_json')) {
+      await db.execute('ALTER TABLE $sessions ADD COLUMN context_json TEXT');
+    }
   }
 
   static Future<void> createVersion8(DatabaseExecutor db) async {

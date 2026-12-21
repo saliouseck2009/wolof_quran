@@ -21,7 +21,10 @@ enum QuizSessionKind {
   devine('devine'),
 
   /// Questions on the tafsir verses just heard; ref = the passage id.
-  afterListening('ecoute');
+  afterListening('ecoute'),
+
+  /// What the player knows of the surahs: number, name, meaning.
+  collection('collection');
 
   final String storageName;
 
@@ -89,6 +92,9 @@ class QuizGameParams extends Equatable {
     retryAfterError: false,
     isRevision: false,
   );
+
+  /// No help: the screen says what is left to find.
+  static const QuizGameParams collection = devine;
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,
@@ -291,6 +297,9 @@ class QuizSession extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  /// What the game froze at its start besides its rules.
+  final Map<String, Object?> context;
+
   const QuizSession({
     required this.id,
     required this.kind,
@@ -308,6 +317,7 @@ class QuizSession extends Equatable {
     required this.answers,
     required this.createdAt,
     required this.updatedAt,
+    this.context = const {},
   });
 
   bool get isCompleted => status == QuizSessionStatus.completed;
@@ -357,5 +367,6 @@ class QuizSession extends Equatable {
     answers,
     createdAt,
     updatedAt,
+    context,
   ];
 }

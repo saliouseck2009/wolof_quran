@@ -286,7 +286,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| C1 | Collection | À faire | | Proposition `PROPOSITION-BLOC-C-PHASE-5.md` d’abord |
+| C1 | Collection | Fait, point A à valider | COMMIT_C1 | Base v9 (`createVersion9`, migration v8 testée avec une partie en cours, un rappel gardé et un record). `SurahFactsRepository`, `LoadCollectionUseCase`, `StartCollectionUseCase`. FunColl, FunCollVide, FunCollFiche, FunCollQ, FunCollFin, tuile de l'accueil, cartes `sourate:` en révision. 10 tests d'acceptation sur le vrai contenu, 8 tests d'écrans dont 320 de large et police ×2. |
 | C2 | Épreuve | À faire | |  |
 | C3 | Médaille de sourate | À faire | |  |
 | M1 | Zones de mémorisation | À faire | |  |
@@ -295,10 +295,28 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | A7 | Téléchargement par juz | À faire | |  |
 | Q5 | Recette | À faire | |  |
 
+### Point d'arrêt A · phase 5 (21/12/2026)
+
+- **Fait** : base v9, collection (C1). `fvm flutter analyze` vert ; suite complète : seul l'échec connu `AyahPlayButton`.
+- **Recette sur simulateur** (copie du contenu avec les vagues 1 à 3 ouvertes) :
+  - migration réelle d'une base v8 qui avait servi : 10 réponses et 2 rappels gardés conservés ;
+  - tuile de l'accueil, collection vide, grille, fiche d'Al-Fatiha ;
+  - les trois savoirs d'Al-Fatiha trouvés l'un après l'autre, « Al-Fatiha est à toi ! », 1 sur 114.
+- **Corrigé pendant la recette** : heure et batterie sombres sur le vert ; « 0 savoirs » ; panneau de sortie qui promettait une reprise inexistante.
+- **Non vérifié** : Android, appareil réel, lecteur d'écran réel.
+- **À savoir** : `flutter test` ne se lance pas plusieurs fois en parallèle dans le dépôt (dossier `build/` partagé). Un seul lancement, environ 80 s.
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (21/12, C1) **La carte de la question ne donne jamais la réponse.** La maquette FunCollQ montre le numéro et le nom arabe au-dessus de chaque question : « Quelle est la sourate numéro 67 ? » s'afficherait sous « الملك ». Le nom arabe n'apparaît que si la question nomme déjà la sourate, sinon « سورة ». Même raison pour « Dernier savoir pour cette sourate », sans son nom.
+- (21/12, C1) Pas de coups de pouce dans la collection, comme dans la maquette (retirer une réponse sur trois donnerait presque le numéro).
+- (21/12, C1) Fiche d'une sourate : un seul bouton « Lire et écouter le tafsir » au lieu de « Lire » et « Tafsir », parce que les deux mènent au même écran de l'app.
+- (21/12, C1) Depuis une fiche, l'entraînement commence toujours par le savoir manquant ; une série commencée depuis cette fiche n'est pas reprise, donc la quitter ne montre pas le panneau « Tu reprendras à la question N ». La série générale, elle, se reprend.
+- (21/12, C1) Tirage : sourates en cours, puis nouvelles, puis complétées. Les 10 sourates d'une première série réussie reviennent donc à la suivante avec leur deuxième savoir.
+- (21/12, C1) La carte « médaille » de la fiche et le bouton « Gagner la médaille » de FunCollFin arrivent avec l'épreuve (C2).
+- (21/12, C1) Fin d'une série : le même bilan court que la manche rapide, la maquette n'en prévoit pas.
 - (21/12, correctifs, `4d7cddd`) Trouvés en préparant la phase 5. (1) Garder ou voir un rappel utilisait un UPSERT SQL que le SQLite d'Android 10 et moins ne connaît pas : l'action y aurait échoué. Remplacé, et un test interdit l'UPSERT dans `lib/`. (2) « Recommencer à zéro » laissait les records et confusions de Devine et les passages Après l'écoute en attente : ils sont maintenant effacés.
 - (19/12, R9) Les traductions vont dans les packs `rappels` et `invocations` en champs `<champ>_<langue>` (`titre_en`, `qui_ar`, `invocation_en`) au lieu de fichiers `rappels.<langue>.json` séparés (proposition R) : un seul pack à vérifier et installer, 50 Ko de plus. La langue reste activée par `jeux.rappels.langues`.
 - (19/12, R9) En anglais, la traduction des versets est Saheeh International (package `quran`), pas le réglage de traduction de l'app : le dépôt n'a pas accès aux réglages. À brancher sur le réglage si Saliou le souhaite.
@@ -427,6 +445,55 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `collection.tuile_compte` | {n} / {total} | Collection (C1) |
+| `collection.completees` | {n} sourates complétées | Collection (C1) |
+| `collection.completees_une` | 1 sourate complétée | Collection (C1) |
+| `collection.completees_zero` | Ta collection commence | Collection (C1) |
+| `collection.sous_titre` | Pour chacune : son numéro, son nom, et son sens quand il est clair. | Collection (C1) |
+| `collection.filtre_toutes` | Toutes | Collection (C1) |
+| `collection.filtre_en_cours` | En cours | Collection (C1) |
+| `collection.filtre_juz_amma` | Juz ‘Amma | Collection (C1) |
+| `collection.filtre_a_decouvrir` | À découvrir | Collection (C1) |
+| `collection.legende_completee` | Complétée | Collection (C1) |
+| `collection.filtre_vide` | Aucune sourate ici pour l'instant. | Collection (C1) |
+| `collection.entrainer` | M'entraîner sur {n} sourates | Collection (C1) |
+| `collection.commencer` | Commencer la collection | Collection (C1) |
+| `collection.reprendre` | Reprendre l'entraînement | Collection (C1) |
+| `collection.comment_titre` | Comment gagner une sourate ? | Collection (C1) |
+| `collection.comment_numero` | Retrouve son numéro | Collection (C1) |
+| `collection.comment_nom` | Retrouve son nom à partir du numéro | Collection (C1) |
+| `collection.comment_sens` | Trouve le sens de son nom, quand il est clair | Collection (C1) |
+| `collection.comment_note` | Chaque savoir allume un point sous la case. | Collection (C1) |
+| `collection.case_description` | Sourate {n}, {sourate}, savoirs : {trouves} sur {total} | Collection (C1) |
+| `collection.fiche_sourate` | SOURATE {n} | Collection (C1) |
+| `collection.fiche_mecquoise` | {n} versets · Mecquoise | Collection (C1) |
+| `collection.fiche_medinoise` | {n} versets · Médinoise | Collection (C1) |
+| `collection.fiche_savoirs` | {n} savoirs sur {total} | Collection (C1) |
+| `collection.fiche_savoirs_un` | {n} savoir sur {total} (0 ou 1) | Collection (C1) |
+| `collection.fiche_ce_que_tu_sais` | Ce que tu sais de cette sourate | Collection (C1) |
+| `collection.savoir_numero` | Son numéro | Collection (C1) |
+| `collection.savoir_nom` | Son nom à partir du numéro | Collection (C1) |
+| `collection.savoir_sens` | Le sens de son nom | Collection (C1) |
+| `collection.savoir_numero_trouve` | Sourate {n} | Collection (C1) |
+| `collection.savoir_nom_trouve` | {n} → {sourate} | Collection (C1) |
+| `collection.savoir_sens_trouve` | {sourate} : {sens} | Collection (C1) |
+| `collection.savoir_a_decouvrir` | Encore à découvrir | Collection (C1) |
+| `collection.trouver_numero` | Trouver son numéro | Collection (C1) |
+| `collection.trouver_nom` | Trouver son nom | Collection (C1) |
+| `collection.trouver_sens` | Trouver le sens de son nom | Collection (C1) |
+| `collection.lire` | Lire et écouter le tafsir | Collection (C1) |
+| `collection.question_numero` | Le numéro d'une sourate | Collection (C1) |
+| `collection.question_nom` | Sourate {n} · Le nom | Collection (C1) |
+| `collection.question_sens` | Le sens d'un nom | Collection (C1) |
+| `collection.question_arabe` | سورة | Collection (C1) |
+| `collection.dernier_titre` | Dernier savoir pour cette sourate | Collection (C1) |
+| `collection.dernier_texte` | Trouve-le, et elle rejoint ta collection. | Collection (C1) |
+| `collection.fin_nouvelle` | NOUVELLE SOURATE DANS TA COLLECTION | Collection (C1) |
+| `collection.fin_verset` | VERSET 1 | Collection (C1) |
+| `collection.fin_compte` | {n} sur {total} | Collection (C1) |
+| `collection.fin_nouveau` | NOUVEAU | Collection (C1) |
+| `collection.fin_continuer` | Continuer l'entraînement · {n} / {total} | Collection (C1) |
+| `collection.fin_terminer` | Voir mon résultat | Collection (C1) |
 | `audio.prep_titre`, `audio.prep_sous_titre`, `audio.prep_partie`, `audio.prep_taille` | Je prépare ta partie… ; {n} extraits : quelques secondes. ; Ta première partie · {n} extraits ; {fait} / {total} Mo | FunAudioPrep |
 | `audio.prep_mobile`, `audio.prep_wifi`, `audio.prep_reste`, `audio.prep_recitation`, `audio.prep_quitter` | Données mobiles ; Wi-Fi ; Le reste des extraits arrive ensuite, en Wi-Fi. ; Récitation : {recitateur}, verset par verset. ; Tu peux quitter : le téléchargement continue. | FunAudioPrep |
 | `audio.prep_attente`, `audio.prep_commencer`, `audio.prep_lire` | Commencer · bientôt prêt ; Commencer ; Jouer en silence en attendant | FunAudioPrep |

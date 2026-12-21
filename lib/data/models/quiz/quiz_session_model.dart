@@ -35,6 +35,9 @@ class QuizSessionModel {
         : jsonEncode(session.result!.toJson()),
     'created_at': session.createdAt.millisecondsSinceEpoch,
     'updated_at': session.updatedAt.millisecondsSinceEpoch,
+    'context_json': session.context.isEmpty
+        ? null
+        : jsonEncode(session.context),
   };
 
   static QuizSession fromRow(
@@ -43,6 +46,7 @@ class QuizSessionModel {
   ) {
     final help = row['pending_help_json'] as String?;
     final result = row['result_json'] as String?;
+    final context = row['context_json'] as String?;
     return QuizSession(
       id: row['id']! as String,
       kind: QuizSessionKind.fromStorage(row['kind']! as String),
@@ -75,6 +79,9 @@ class QuizSessionModel {
         row['updated_at']! as int,
         isUtc: true,
       ),
+      context: context == null
+          ? const {}
+          : jsonDecode(context) as Map<String, dynamic>,
     );
   }
 

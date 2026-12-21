@@ -116,12 +116,12 @@ class QuizRules extends Equatable {
   int reminderMinutesOf(String moment) =>
       reminderMinutes[moment] ?? _defaultReminderMinutes[moment] ?? 6 * 60;
 
-  /// True when [gameId] is active and its wave is open.
   /// App languages the reminders are shown in: `jeux.rappels.langues`,
   /// French only when the pack gives none.
   Set<String> get reminderLanguages =>
       (games['rappels']?.languages ?? const ['fr']).toSet();
 
+  /// True when [gameId] is active and its wave is open.
   bool isGameEnabled(String gameId) {
     final game = games[gameId];
     if (game == null || !game.active) return false;
@@ -135,6 +135,13 @@ class QuizRules extends Equatable {
     return count != null && count > 0
         ? count
         : defaults.games['manche_rapide']!.questionCount!;
+  }
+
+  /// Questions of a collection training
+  /// (`jeux.collection.entrainement_questions`).
+  int get collectionQuestionCount {
+    final count = games['collection']?.questionCount;
+    return count != null && count > 0 ? count : 10;
   }
 
   int get devineQuestionCount {

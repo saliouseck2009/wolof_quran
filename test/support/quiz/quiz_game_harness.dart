@@ -19,6 +19,8 @@ import 'package:wolof_quran/data/repositories/quiz/quiz_texts_repository_impl.da
 import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
+import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
@@ -57,7 +59,22 @@ class QuizGameHarness {
     rules,
     progress,
     clock,
+    surahFacts: surahFacts,
     random: Random(11),
+  );
+  late final SurahFactsRepositoryImpl surahFacts = SurahFactsRepositoryImpl(
+    dist.store,
+  );
+  late final LoadCollectionUseCase collection = LoadCollectionUseCase(
+    surahFacts,
+    progress,
+  );
+  late final StartCollectionUseCase startCollection = StartCollectionUseCase(
+    surahFacts,
+    rules,
+    progress,
+    clock,
+    random: Random(19),
   );
   late final StartQuickRoundUseCase startQuickRound = StartQuickRoundUseCase(
     recits,
@@ -163,7 +180,10 @@ extension QuizGameHarnessServices on QuizGameHarness {
         progress,
         this.clock,
         practice,
+        collection: collection,
       ),
+      collection: collection,
+      startCollection: startCollection,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),

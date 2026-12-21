@@ -90,7 +90,8 @@ class _RevisionQuestionState extends State<_RevisionQuestion> {
         answerEnabled: answerReady,
         cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
         cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),
-        questionLead: (_, item) => item.game == 'recits'
+        questionLead: (_, item) =>
+            item.game == 'recits' || item.game == 'sourates'
             ? null
             : RevisionCue(
                 key: ValueKey('revision-cue-${item.questionId}'),

@@ -40,6 +40,7 @@ class QuizFeatures {
     QuizFeature.revision,
     QuizFeature.afterListening,
     QuizFeature.guessSurah,
+    QuizFeature.collection,
     QuizFeature.reminders,
     QuizFeature.invocations,
   };

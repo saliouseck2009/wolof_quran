@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
@@ -51,6 +53,15 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     MedalSharePage.routeName => MedalSharePage(
       recitId: (args! as MedalArguments).recitId,
+      services: services,
+    ),
+    CollectionPage.routeName => CollectionPage(services: services),
+    SurahCardPage.routeName => SurahCardPage(
+      surah: (args! as SurahCardArguments).surah,
+      services: services,
+    ),
+    CollectionGamePage.routeName => CollectionGamePage(
+      surah: (args! as CollectionGameArguments).surah,
       services: services,
     ),
     DailyQuestionPage.routeName => DailyQuestionPage(services: services),

@@ -66,6 +66,17 @@ class QuizQuestionChrome {
   )?
   secondHelp;
 
+  /// Runs after « Continuer », before the next question (a surah just
+  /// completed).
+  final Future<void> Function(BuildContext context, QuizGameState state)?
+  beforeNext;
+
+  /// Replaces the verse reference of the result panel.
+  final String Function(QuizItem item)? reference;
+
+  /// Shown under the answers while the question waits.
+  final Widget? Function(BuildContext context, QuizItem item)? footer;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
@@ -78,6 +89,9 @@ class QuizQuestionChrome {
     this.helpsEnabled = true,
     this.vibrations = true,
     this.secondHelp,
+    this.beforeNext,
+    this.footer,
+    this.reference,
   });
 }
 
@@ -213,6 +227,12 @@ class QuizQuestionView extends StatelessWidget {
                                               ),
                                         ),
                                     ],
+                                    if (!showingResult &&
+                                        chrome.footer != null) ...[
+                                      const SizedBox(height: 18),
+                                      chrome.footer!(context, item) ??
+                                          const SizedBox.shrink(),
+                                    ],
                                     if (state.error != null) ...[
                                       const SizedBox(height: 12),
                                       Text(
@@ -311,7 +331,9 @@ class QuizQuestionView extends StatelessWidget {
     final outcome = state.outcome ?? AnswerOutcome.wrong;
     final streak = state.session.streak;
     final link = item.link;
-    final reference = verses.reference(link.surah, link.ayah, link.ayahEnd);
+    final reference =
+        chrome.reference?.call(item) ??
+        verses.reference(link.surah, link.ayah, link.ayahEnd);
     final String subtitle;
     if (outcome.isCorrect) {
       final found = texts.of(
@@ -348,7 +370,11 @@ class QuizQuestionView extends StatelessWidget {
           ? texts.of(QuizTextKeys.questionRevientRevision)
           : null,
       continueLabel: texts.of(QuizTextKeys.questionContinuer),
-      onContinue: () => context.read<QuizGameCubit>().next(),
+      onContinue: () async {
+        final cubit = context.read<QuizGameCubit>();
+        await chrome.beforeNext?.call(context, state);
+        if (!cubit.isClosed) cubit.next();
+      },
     );
   }
 }

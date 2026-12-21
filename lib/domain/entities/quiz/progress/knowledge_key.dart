@@ -28,7 +28,8 @@ class KnowledgeKey extends Equatable {
   factory KnowledgeKey.devine(int surah, {required bool listening}) =>
       KnowledgeKey._('devine:$surah:${listening ? 'ecoute' : 'lecture'}');
 
-  /// A fact about a surah: `sourate:<fait_id>`.
+  /// What is known of a surah: `sourate:num-067:numero`,
+  /// `sourate:num-067:nom` or `sourate:sens-067` (see `SurahFactKind`).
   factory KnowledgeKey.sourate(String factId) =>
       KnowledgeKey._('sourate:$factId');
 

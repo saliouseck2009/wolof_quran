@@ -166,6 +166,13 @@ abstract class QuizProgressRepository {
   /// Knowledge keys with at least one recorded answer, in any game.
   Future<Set<String>> answeredKnowledgeKeys();
 
+  /// Knowledge keys starting with [prefix] found at least once, with or
+  /// without help, in a game or a revision.
+  Future<Set<String>> correctKnowledgeKeys(String prefix);
+
+  /// Gives up a game in progress: it is never resumed.
+  Future<void> abandon(String sessionId);
+
   /// Ref of the game of [kind] played last (in progress or finished), or
   /// null when none.
   Future<String?> lastPlayedRef(QuizSessionKind kind);
