@@ -17,8 +17,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
-- Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, **en attente des réponses de Saliou aux questions Q1 à Q13**.
-- **Prochaine étape** : réponses de Saliou, puis rédiger `PROPOSITION-BLOC-C-PHASE-5.md` (base v9, clés des savoirs et de la mémorisation) et la faire valider. Aucun code de la phase 5 avant.
+- Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
+- **Prochaine étape** : validation de `PROPOSITION-BLOC-C-PHASE-5.md` par Saliou (rédigée le 21/12), puis C1 en commençant par ses tests d'acceptation. Aucun code de la phase 5 avant.
 - Phase 6 : pas encore de brief. Rédige `BRIEF-PHASE-6.md` sur le même modèle, avec ses questions, quand Saliou le demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -58,7 +58,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 - Fait : `BRIEF-PHASE-5.md` (C1 à C3, M1 à M3, A7, Q5), à la demande de Saliou. Section 2 de ce fichier remise à jour (elle annonçait encore des corrections de la phase 4 déjà faites).
 - En cours : rien ; aucun code de la phase 5.
-- Prochaine étape : réponses aux questions Q1 à Q13, puis `PROPOSITION-BLOC-C-PHASE-5.md`.
+- Fait ensuite : Q1 à Q13 validées, `PROPOSITION-BLOC-C-PHASE-5.md` rédigée, deux correctifs hors phase 5 (`4d7cddd` : rappels sur Android 10 et moins, remise à zéro du quiz).
+- Prochaine étape : validation de la proposition, puis C1.
 
 ### 19/12/2026 · Claude Code (Opus 5.5) · fin de la phase 4
 

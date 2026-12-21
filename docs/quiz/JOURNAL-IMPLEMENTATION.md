@@ -268,19 +268,19 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | M5 : pas de nouvelles maquettes, le brief l'emporte | |
-| Q2 | On code avec les 432 questions de savoirs ; relecture avant la sortie | |
-| Q3 | Épreuve sur les versets jouables seulement (594 n'ont pas de question) : Al-Ikhlas 3, Al-Asr 2 | |
-| Q4 | Dernière partie de moins de 12 versets jointe à la précédente (7 sourates) | |
-| Q5 | Seuil de 80 % gardé pour les très petites épreuves (aucune erreur permise) | |
-| Q6 | Épreuve ratée : « Revoir mes erreurs », puis repasser | |
-| Q7 | Récitation du format B après la réponse seulement | |
-| Q8 | Savoirs et médailles acquis pour toujours | |
-| Q9 | Noms des sourates du pack (« Al-Mulk ») dans les trois jeux | |
-| Q10 | Tous les savoirs avant l'épreuve | |
-| Q11 | Mémorisation : série réduite ; moins de 5 questions, proposer d'élargir | |
-| Q12 | Mémorisation jouable sans attendre le son | |
-| Q13 | Base v9 : `quiz_surah_tests`, `quiz_discovered_verses` | |
+| Q1 | M5 : pas de nouvelles maquettes, le brief l'emporte | Validée (21/12) |
+| Q2 | On code avec les 432 questions de savoirs ; relecture avant la sortie | Validée (21/12) |
+| Q3 | Épreuve sur les versets jouables seulement (594 n'ont pas de question) : Al-Ikhlas 3, Al-Asr 2 | Validée (21/12) |
+| Q4 | Dernière partie de moins de 12 versets jointe à la précédente (7 sourates) | Validée (21/12) |
+| Q5 | Seuil de 80 % gardé pour les très petites épreuves (aucune erreur permise) | Validée (21/12) |
+| Q6 | Épreuve ratée : « Revoir mes erreurs », puis repasser | Validée (21/12) |
+| Q7 | Récitation du format B après la réponse seulement | Validée (21/12) |
+| Q8 | Savoirs et médailles acquis pour toujours | Validée (21/12) |
+| Q9 | Noms des sourates du pack (« Al-Mulk ») dans les trois jeux | Validée (21/12) |
+| Q10 | Tous les savoirs avant l'épreuve | Validée (21/12) |
+| Q11 | Mémorisation : série réduite ; moins de 5 questions, proposer d'élargir | Validée (21/12) |
+| Q12 | Mémorisation jouable sans attendre le son | Validée (21/12) |
+| Q13 | Base v9 : `quiz_surah_tests`, `quiz_discovered_verses` | Validée (21/12) |
 
 ### État des tâches
 
@@ -299,6 +299,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (21/12, correctifs, `4d7cddd`) Trouvés en préparant la phase 5. (1) Garder ou voir un rappel utilisait un UPSERT SQL que le SQLite d'Android 10 et moins ne connaît pas : l'action y aurait échoué. Remplacé, et un test interdit l'UPSERT dans `lib/`. (2) « Recommencer à zéro » laissait les records et confusions de Devine et les passages Après l'écoute en attente : ils sont maintenant effacés.
 - (19/12, R9) Les traductions vont dans les packs `rappels` et `invocations` en champs `<champ>_<langue>` (`titre_en`, `qui_ar`, `invocation_en`) au lieu de fichiers `rappels.<langue>.json` séparés (proposition R) : un seul pack à vérifier et installer, 50 Ko de plus. La langue reste activée par `jeux.rappels.langues`.
 - (19/12, R9) En anglais, la traduction des versets est Saheeh International (package `quran`), pas le réglage de traduction de l'app : le dépôt n'a pas accès aux réglages. À brancher sur le réglage si Saliou le souhaite.
 - (19/12, R3) Les noms de sourates sont ceux du package `quran`, comme dans le reste de l'app (« Ash Sharh 94:5-6 », « As Sura 42:11 ») et non ceux des maquettes (« Al-Inshirah »).
