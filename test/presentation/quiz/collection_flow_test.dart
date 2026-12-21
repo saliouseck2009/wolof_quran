@@ -6,6 +6,7 @@ import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_question_view.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -117,6 +118,8 @@ void main() {
       until: find.text('Al-Mulk est à toi !'),
     );
     expect(find.text('1 sur 114'), findsOneWidget);
+    // The rays are for the medals.
+    expect(find.byType(MedalRays), findsNothing);
     expect(find.text('NOUVEAU'), findsOneWidget);
     await tapAndSettle(
       tester,

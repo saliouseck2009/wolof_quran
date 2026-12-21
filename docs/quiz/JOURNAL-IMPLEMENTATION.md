@@ -311,6 +311,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
 - (21/12, C1) **La carte de la question ne donne jamais la réponse.** La maquette FunCollQ montre le numéro et le nom arabe au-dessus de chaque question : « Quelle est la sourate numéro 67 ? » s'afficherait sous « الملك ». Le nom arabe n'apparaît que si la question nomme déjà la sourate, sinon « سورة ». Même raison pour « Dernier savoir pour cette sourate », sans son nom.
+- (21/12, C1, à la demande de Saliou) « Al-Fatiha est à toi ! » : confettis seuls autour du carré doré. Les rayons sont réservés aux médailles, pour ne pas les confondre.
 - (21/12, C1) Pas de coups de pouce dans la collection, comme dans la maquette (retirer une réponse sur trois donnerait presque le numéro).
 - (21/12, C1) Fiche d'une sourate : un seul bouton « Lire et écouter le tafsir » au lieu de « Lire » et « Tafsir », parce que les deux mènent au même écran de l'app.
 - (21/12, C1) Depuis une fiche, l'entraînement commence toujours par le savoir manquant ; une série commencée depuis cette fiche n'est pas reprise, donc la quitter ne montre pas le panneau « Tu reprendras à la question N ». La série générale, elle, se reprend.

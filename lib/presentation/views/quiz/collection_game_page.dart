@@ -284,7 +284,9 @@ class SurahCompletedPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 14),
-                            MedalRays(child: _SurahBlock(surah: surah.surah)),
+                            SurahConfetti(
+                              child: _SurahBlock(surah: surah.surah),
+                            ),
                             const SizedBox(height: 14),
                             Text(
                               texts.of(

@@ -201,21 +201,61 @@ class _RaysPainter extends CustomPainter {
       (0.25, 0.62, Color(0xFF2E7A5A)),
       (0.72, 0.66, Color(0xFFE8B83A)),
     ];
-    for (final (x, y, color) in confetti) {
-      canvas.save();
-      canvas.translate(size.width * x, size.height * y);
-      canvas.rotate(x * 3);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(-5, -3, 10, 6),
-          const Radius.circular(2),
-        ),
-        Paint()..color = color,
-      );
-      canvas.restore();
-    }
+    _paintConfetti(canvas, size, confetti);
   }
 
   @override
   bool shouldRepaint(_RaysPainter oldDelegate) => false;
+}
+
+/// A few confetti on both sides of a surah that joins the collection. No
+/// rays: they are kept for the medals.
+class SurahConfetti extends StatelessWidget {
+  final Widget child;
+
+  const SurahConfetti({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: CustomPaint(
+      painter: _ConfettiPainter(),
+      child: Center(child: child),
+    ),
+  );
+}
+
+class _ConfettiPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) => _paintConfetti(canvas, size, const [
+    (0.08, 0.08, Color(0xFFF6D06A)),
+    (0.90, 0.05, Color(0xFFF2A07B)),
+    (0.95, 0.40, Color(0xFFF2A07B)),
+    (0.17, 0.48, Color(0xFF7CC4A4)),
+    (0.82, 0.66, Color(0xFFF6D06A)),
+    (0.03, 0.86, Color(0xFFF6D06A)),
+  ]);
+
+  @override
+  bool shouldRepaint(_ConfettiPainter oldDelegate) => false;
+}
+
+void _paintConfetti(
+  Canvas canvas,
+  Size size,
+  List<(double, double, Color)> confetti,
+) {
+  for (final (x, y, color) in confetti) {
+    canvas.save();
+    canvas.translate(size.width * x, size.height * y);
+    canvas.rotate(x * 3);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-5, -3, 10, 6),
+        const Radius.circular(2),
+      ),
+      Paint()..color = color,
+    );
+    canvas.restore();
+  }
 }
