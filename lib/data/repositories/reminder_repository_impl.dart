@@ -271,35 +271,37 @@ class ReminderRepositoryImpl implements ReminderRepository {
     String id,
     DateTime at, {
     ReminderKind kind = ReminderKind.reminder,
-  }) async {
-    final db = await databaseProvider();
-    await db.rawInsert(
-      'INSERT INTO reminder_cards (id, kind, viewed_at, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET viewed_at = excluded.viewed_at, updated_at = excluded.updated_at',
-      [
-        id,
-        kind == ReminderKind.invocation ? 'invocation' : 'rappel',
-        at.toUtc().millisecondsSinceEpoch,
-        at.toUtc().millisecondsSinceEpoch,
-      ],
-    );
-  }
+  }) => _saveState(id, kind, {'viewed_at': at.toUtc().millisecondsSinceEpoch});
 
   @override
   Future<void> setKept(
     String id,
     DateTime? at, {
     ReminderKind kind = ReminderKind.reminder,
-  }) async {
+  }) => _saveState(id, kind, {'kept_at': at?.toUtc().millisecondsSinceEpoch});
+
+  /// Creates the row of the card when missing, then updates it: no UPSERT,
+  /// which the sqlite of Android 10 and older does not know.
+  Future<void> _saveState(
+    String id,
+    ReminderKind kind,
+    Map<String, Object?> values,
+  ) async {
+    final now = DateTime.now().toUtc().millisecondsSinceEpoch;
     final db = await databaseProvider();
-    await db.rawInsert(
-      'INSERT INTO reminder_cards (id, kind, kept_at, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET kept_at = excluded.kept_at, updated_at = excluded.updated_at',
-      [
-        id,
-        kind == ReminderKind.invocation ? 'invocation' : 'rappel',
-        at?.toUtc().millisecondsSinceEpoch,
-        DateTime.now().toUtc().millisecondsSinceEpoch,
-      ],
-    );
+    await db.transaction((txn) async {
+      await txn.insert('reminder_cards', {
+        'id': id,
+        'kind': kind == ReminderKind.invocation ? 'invocation' : 'rappel',
+        'updated_at': now,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      await txn.update(
+        'reminder_cards',
+        {...values, 'updated_at': now},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    });
   }
 
   @override

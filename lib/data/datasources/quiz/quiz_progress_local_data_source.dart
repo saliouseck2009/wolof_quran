@@ -491,6 +491,9 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.reviewCards);
       await txn.delete(QuizSchema.mancheResults);
       await txn.delete(QuizSchema.dailyPicks);
+      await txn.delete(QuizSchema.listeningPassages);
+      await txn.delete(QuizSchema.devineStats);
+      await txn.delete(QuizSchema.devineConfusions);
     });
   }
 
