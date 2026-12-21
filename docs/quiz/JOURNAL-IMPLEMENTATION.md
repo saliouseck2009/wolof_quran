@@ -286,7 +286,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| C1 | Collection | Fait, point A à valider | COMMIT_C1 | Base v9 (`createVersion9`, migration v8 testée avec une partie en cours, un rappel gardé et un record). `SurahFactsRepository`, `LoadCollectionUseCase`, `StartCollectionUseCase`. FunColl, FunCollVide, FunCollFiche, FunCollQ, FunCollFin, tuile de l'accueil, cartes `sourate:` en révision. 10 tests d'acceptation sur le vrai contenu, 8 tests d'écrans dont 320 de large et police ×2. |
+| C1 | Collection | Fait, point A à valider | 6c53844 | Base v9 (`createVersion9`, migration v8 testée avec une partie en cours, un rappel gardé et un record). `SurahFactsRepository`, `LoadCollectionUseCase`, `StartCollectionUseCase`. FunColl, FunCollVide, FunCollFiche, FunCollQ, FunCollFin, tuile de l'accueil, cartes `sourate:` en révision. 10 tests d'acceptation sur le vrai contenu, 8 tests d'écrans dont 320 de large et police ×2. |
 | C2 | Épreuve | À faire | |  |
 | C3 | Médaille de sourate | À faire | |  |
 | M1 | Zones de mémorisation | À faire | |  |
