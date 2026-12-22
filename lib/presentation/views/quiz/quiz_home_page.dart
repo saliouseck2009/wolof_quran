@@ -18,6 +18,7 @@ import 'daily_question_page.dart';
 import 'after_listening_pages.dart';
 import 'challenge_page.dart';
 import 'collection_page.dart';
+import 'duel_page.dart';
 import 'memorisation_page.dart';
 import 'devine_page.dart';
 import 'quick_round_page.dart';
@@ -213,6 +214,16 @@ class _HomeView extends StatelessWidget {
                         ? texts.of(QuizTextKeys.defiTuileRecord, {'n': record})
                         : texts.of(QuizTextKeys.jeuxDefiSousTitre),
                     onTap: () => open(ChallengePage.routeName),
+                  ),
+                ],
+                if (home.duel) ...[
+                  const SizedBox(height: 14),
+                  _GameTile(
+                    key: const ValueKey('home-duel'),
+                    icon: Icons.people_alt_rounded,
+                    title: texts.of(QuizTextKeys.jeuxDuelTitre),
+                    subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
+                    onTap: () => open(DuelPage.routeName),
                   ),
                 ],
                 if (home.completedSurahs != null) ...[

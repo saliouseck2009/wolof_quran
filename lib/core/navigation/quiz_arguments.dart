@@ -117,6 +117,19 @@ class ChallengeEndArguments {
   const ChallengeEndArguments(this.session);
 }
 
+class DuelGameArguments {
+  /// Players one and two; empty when not given.
+  final (String, String) names;
+  final int count;
+  final QuestionTheme theme;
+
+  const DuelGameArguments({
+    required this.names,
+    required this.count,
+    required this.theme,
+  });
+}
+
 class CollectionGameArguments {
   /// Starts with the missing fact of this surah; a mixed training when
   /// null.

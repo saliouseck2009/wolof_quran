@@ -24,6 +24,8 @@ import 'package:wolof_quran/presentation/views/quiz/challenge_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
@@ -274,6 +276,14 @@ class AppRoutes {
         if (args is! ChallengeEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: ChallengeEndPage(session: args.session),
+          settings: settings,
+        );
+      case DuelPage.routeName:
+        return _materialRoute(view: const DuelPage(), settings: settings);
+      case DuelGamePage.routeName:
+        if (args is! DuelGameArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: DuelGamePage(arguments: args),
           settings: settings,
         );
       case CollectionPage.routeName:

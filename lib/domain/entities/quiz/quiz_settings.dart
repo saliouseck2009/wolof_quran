@@ -52,6 +52,10 @@ class QuizSettings extends Equatable {
   /// `regles.jeux.defi.chrono_par_defaut` applies.
   final bool? challengeTimer;
 
+  /// First names of the last duel, players one and two; they stay on the
+  /// phone.
+  final (String, String) duelNames;
+
   const QuizSettings({
     this.reminderEnabled = false,
     this.reminderMoment = ReminderMoment.fajr,
@@ -64,6 +68,7 @@ class QuizSettings extends Equatable {
     this.downloadedJuz = const {},
     this.offeredJuz = const {},
     this.challengeTimer,
+    this.duelNames = ('', ''),
   });
 
   /// « Seulement en Wi-Fi » as it applies, with the rules' default.
@@ -84,6 +89,7 @@ class QuizSettings extends Equatable {
     Set<int>? downloadedJuz,
     Set<int>? offeredJuz,
     bool? challengeTimer,
+    (String, String)? duelNames,
   }) => QuizSettings(
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMoment: reminderMoment ?? this.reminderMoment,
@@ -96,6 +102,7 @@ class QuizSettings extends Equatable {
     downloadedJuz: downloadedJuz ?? this.downloadedJuz,
     offeredJuz: offeredJuz ?? this.offeredJuz,
     challengeTimer: challengeTimer ?? this.challengeTimer,
+    duelNames: duelNames ?? this.duelNames,
   );
 
   @override
@@ -111,5 +118,6 @@ class QuizSettings extends Equatable {
     downloadedJuz,
     offeredJuz,
     challengeTimer,
+    duelNames,
   ];
 }

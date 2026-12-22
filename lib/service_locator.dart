@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:get_it/get_it.dart';
@@ -91,6 +92,7 @@ import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/repositories/quiz/epreuve_repository_impl.dart';
 import 'data/repositories/quiz/memorisation_repository_impl.dart';
+import 'data/repositories/quiz/duel_repository_impl.dart';
 import 'data/repositories/quiz/quiz_audio_storage_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
@@ -109,6 +111,7 @@ import 'domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import 'domain/repositories/quiz/epreuve_repository.dart';
 import 'domain/repositories/quiz/memorisation_repository.dart';
 import 'domain/usecases/quiz/challenge_usecases.dart';
+import 'domain/usecases/quiz/duel_usecases.dart';
 import 'domain/usecases/quiz/memorisation_usecases.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
@@ -463,6 +466,14 @@ void _registerQuiz(SharedPreferences prefs) {
         record: RecordChallengeAnswerUseCase(progress, clock, startChallenge),
         finish: FinishChallengeUseCase(progress),
       ),
+      duel: DuelServices(
+        draw: DrawDuelUseCase(recits, locator<SurahFactsRepository>()),
+        save: SaveDuelUseCase(
+          DuelRepositoryImpl(() => locator<DatabaseHelper>().database),
+          clock,
+        ),
+        keepAwake: _keepAwake,
+      ),
       surahTests: SurahTestServices(
         repository: surahTests,
         epreuve: locator<EpreuveRepository>(),
@@ -720,4 +731,13 @@ Future<void> initializeQuizAudioDownloads() async {
   final settings = await locator<QuizSettingsRepository>().settings();
   if (!settings.keepListenedVerses) await storage.removeListenedVerses();
   await queue.start();
+}
+
+bool _wasAwake = false;
+
+/// Keeps the screen on, then puts it back as it was: the Mushaf, which
+/// keeps it on too, can be open under the quiz.
+Future<void> _keepAwake(bool on) async {
+  if (on) _wasAwake = await WakelockPlus.enabled;
+  await WakelockPlus.toggle(enable: on || _wasAwake);
 }

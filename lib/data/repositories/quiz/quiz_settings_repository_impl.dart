@@ -16,6 +16,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _downloadedJuz = 'quiz_audio_downloaded_juz';
   static const _offeredJuz = 'quiz_audio_offered_juz';
   static const _challengeTimer = 'quiz_challenge_timer';
+  static const _duelNames = 'quiz_duel_names';
 
   static const _keys = [
     _reminderEnabled,
@@ -29,6 +30,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     _downloadedJuz,
     _offeredJuz,
     _challengeTimer,
+    _duelNames,
   ];
 
   final SharedPreferences _prefs;
@@ -51,6 +53,10 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
       downloadedJuz: _numbers(_downloadedJuz),
       offeredJuz: _numbers(_offeredJuz),
       challengeTimer: _prefs.getBool(_challengeTimer),
+      duelNames: switch (_prefs.getStringList(_duelNames)) {
+        [final one, final two] => (one, two),
+        _ => defaults.duelNames,
+      },
     );
   }
 
@@ -82,6 +88,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     await _saveNumbers(_offeredJuz, settings.offeredJuz);
     final timer = settings.challengeTimer;
     if (timer != null) await _prefs.setBool(_challengeTimer, timer);
+    final (one, two) = settings.duelNames;
+    await _prefs.setStringList(_duelNames, [one, two]);
   }
 
   @override

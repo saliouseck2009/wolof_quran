@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'duel_match.dart';
+
 /// Whether a game is switched on, and from which rollout wave.
 class QuizGameRule extends Equatable {
   final bool active;
@@ -29,6 +31,10 @@ class QuizGameRule extends Equatable {
   /// `defi.chrono_par_defaut`.
   final bool? timerByDefault;
 
+  /// `duel.points_juste` and `duel.bonus_rapidite`.
+  final int? rightPoints;
+  final int? speedBonus;
+
   const QuizGameRule({
     required this.active,
     this.wave,
@@ -40,6 +46,8 @@ class QuizGameRule extends Equatable {
     this.lives,
     this.timerSeconds,
     this.timerByDefault,
+    this.rightPoints,
+    this.speedBonus,
   });
 
   @override
@@ -54,6 +62,8 @@ class QuizGameRule extends Equatable {
     lives,
     timerSeconds,
     timerByDefault,
+    rightPoints,
+    speedBonus,
   ];
 }
 
@@ -218,6 +228,28 @@ class QuizRules extends Equatable {
   int get challengeTimerSeconds {
     final seconds = games['defi']?.timerSeconds;
     return seconds != null && seconds >= 5 ? seconds : 15;
+  }
+
+  /// Lengths of a duel to choose from (`jeux.duel.questions`).
+  List<int> get duelQuestionCounts {
+    final counts = games['duel']?.questionCounts;
+    return counts == null || counts.isEmpty ? const [5, 10] : counts;
+  }
+
+  /// Points and time of a duel; an absurd value keeps its default.
+  DuelRules get duel {
+    const defaults = DuelRules();
+    final rule = games['duel'];
+    final seconds = rule?.timerSeconds;
+    final right = rule?.rightPoints;
+    final bonus = rule?.speedBonus;
+    return DuelRules(
+      right: right != null && right > 0 ? right : defaults.right,
+      speedBonus: bonus != null && bonus >= 0 ? bonus : defaults.speedBonus,
+      questionTime: seconds != null && seconds >= 5
+          ? Duration(seconds: seconds)
+          : defaults.questionTime,
+    );
   }
 
   /// `jeux.defi.chrono_par_defaut`, until the player chooses.

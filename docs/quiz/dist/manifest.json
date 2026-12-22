@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-22T08:18:07",
+ "genere_le": "2026-12-22T08:53:57",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -12,20 +12,20 @@
  "packs": [
   {
    "id": "regles",
-   "version": "a463e98ebd40",
-   "fichier": "packs/regles-a463e98ebd40.json.gz",
-   "sha256_json": "a463e98ebd405518079e4255d74214bfc98a153a7a981cca0799dd5d5b2afcb2",
-   "octets_gz": 760,
-   "octets_json": 1624,
+   "version": "8dc285aee1d5",
+   "fichier": "packs/regles-8dc285aee1d5.json.gz",
+   "sha256_json": "8dc285aee1d5d1e5683b4c10cd459964eed87ad9f1dcdaff2811b1973513f40f",
+   "octets_gz": 763,
+   "octets_json": 1638,
    "requis_des_vague": 0
   },
   {
    "id": "textes",
-   "version": "eb4fb5641b11",
-   "fichier": "packs/textes-eb4fb5641b11.json.gz",
-   "sha256_json": "eb4fb5641b1122d9cebe536247773d805bc9e3876f9eba4b91bb9646b457e1be",
-   "octets_gz": 10240,
-   "octets_json": 32514,
+   "version": "de85774c4dba",
+   "fichier": "packs/textes-de85774c4dba.json.gz",
+   "sha256_json": "de85774c4dba092e1f4b7dfc19d110f39930b20d50f4b1ac55a4944a09ab9d18",
+   "octets_gz": 10643,
+   "octets_json": 33542,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261222-a2a3c309"
+ "version_contenu": "20261222-ece2fa80"
 }

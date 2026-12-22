@@ -58,6 +58,9 @@ class QuizHome extends Equatable {
   /// when it cannot be played.
   final int? challengeRecord;
 
+  /// Whether the duel can be played.
+  final bool duel;
+
   const QuizHome({
     required this.state,
     required this.practice,
@@ -69,6 +72,7 @@ class QuizHome extends Equatable {
     this.completedSurahs,
     this.memorisation,
     this.challengeRecord,
+    this.duel = false,
   });
 
   @override
@@ -84,6 +88,7 @@ class QuizHome extends Equatable {
     memorisation?.$1,
     memorisation?.$2,
     challengeRecord,
+    duel,
   ];
 }
 
@@ -154,6 +159,10 @@ class LoadQuizHomeUseCase {
               null => null,
             }
           : null,
+      // Both draw from the same packs.
+      duel:
+          features.isAvailable(QuizFeature.duel) &&
+          await _challenge?.call() != null,
     );
   }
 }

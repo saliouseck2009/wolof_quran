@@ -367,8 +367,8 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| F1 | Défi 3 vies | Fait, point A à valider | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
-| U1 | Duel face à face | À faire | |  |
+| F1 | Défi 3 vies | Fait, point A validé le 22/12 | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
+| U1 | Duel face à face | Fait, point B à valider | COMMIT_U1 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
 | P1 | Mes performances | À faire | |  |
 | P2 | Badges | À faire | |  |
 | Q6 | Recette | À faire | |  |
@@ -380,6 +380,14 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 - **Corrigé pendant la recette** : « 0 bonnes réponses », « RÉCIT DE IBRAHIM » sans élision, phrase d'accueil qui commençait par un chiffre. Ces trois textes sont revérifiés par les tests, pas à l'écran.
 - **Vérifié par des tests, pas à l'écran** : mode Sans faute, partie de plus de 30 questions, 140 récits joués jusqu'au bout, app en arrière-plan (chrono qui continue, plus de 5 minutes), app fermée en pleine partie, erreur en révision le lendemain, 12 faits généraux en révision, sourate complétée par le Défi, 320 de large avec texte ×2.
 - **Non vérifié** : Android, appareil réel, vibrations, lecteur d'écran réel.
+
+### Point d'arrêt B · phase 6 (22/12/2026)
+
+- **Fait** : Duel face à face (U1). `fvm flutter analyze` vert ; suite complète : 1 573 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-ece2fa80` (avec `duel.chrono_s: 20`), non publié ; `duel` reste coupé dans `regles.json`.
+- **Vu sur simulateur** (copie du contenu avec `duel` ouvert) : tuile, prénoms saisis puis proposés à nouveau, « Je suis prêt » des deux côtés, pause au bouton et par l'app en arrière-plan, un seul juste (+15), temps écoulé, fin 0 – 15, retour à « Je suis prêt » avec Revanche. En base : un Duel, `daily_activity.duels` à 1, aucune réponse ajoutée à la journée.
+- **Corrigé pendant la recette** : libellé « Prénom » à cheval sur le champ ; référence du verset qui se lisait comme un temps.
+- **Vérifié par des tests, pas à l'écran** : deux touchers dans la même image, même instant, égalité, revanche jouée jusqu'au bout, thème Sourates, bouton retour, portrait verrouillé puis rendu, écran allumé, les 435 questions à 320 × 640 avec texte ×2.
+- **Non vérifié** : deux vrais joueurs, Android, appareil réel, iPad en écran partagé, lecteur d'écran réel.
 
 ## Décisions à valider
 
@@ -394,6 +402,14 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (22/12, F1) Arrêter avant la première réponse ramène à l'accueil du Défi : rien n'est compté.
 - (22/12, F1) La tuile et le badge à venir suivent le record du mode 3 vies. Celui de Sans faute se voit en choisissant ce mode.
 - (22/12, F1) « Tout recommencer » efface aussi les records du Défi, et le dit.
+- (22/12, U1) **La réponse choisie n'est pas montrée avant le résultat**, contrairement à FunDuelVis qui l'encadre : l'autre joueur voit aussi cette moitié. Les trois réponses pâlissent, avec « Réponse envoyée ».
+- (22/12, U1) Le temps est écrit dans les deux sens au milieu : à l'envers, 0:06 et 0:09 se confondent. Le numéro de question passe à côté du score de chaque joueur.
+- (22/12, U1) « C'est bon ! » au lieu de « Prête ! », qui suppose que le joueur est une femme.
+- (22/12, U1) Fin : une seule touche sur « Revanche », d'un côté ou de l'autre, ramène à « Je suis prêt » ; les deux doivent confirmer. « Terminer » est ajouté en bas, car la maquette n'a aucune sortie.
+- (22/12, U1) Égalité (absente des maquettes) : « Égalité ! » des deux côtés, sans confettis.
+- (22/12, U1) Le bouton retour met le Duel en pause ; on quitte par « Arrêter le duel ».
+- (22/12, U1) Résultat : « Verset 11:37 » au milieu pour les récits (la référence seule se lit comme un temps), le numéro de question pour les sourates.
+- (22/12, U1) Prénoms limités à 14 caractères ; « Tout recommencer » les efface aussi.
 - (22/12, A7) FunAudioJuz est proposé une seule fois par juz, avant une partie sur ce juz seul et avec du réseau. Ensuite, il s'ouvre depuis la ligne « Récitation » ou les réglages. Fermer la feuille sans répondre ne lance rien.
 - (22/12, A7) La taille annoncée est celle qui reste : les versets déjà venus de Devine ne sont pas redemandés. La durée est comptée en minutes, avec les pauses qui ménagent les serveurs.
 - (22/12, A7) Un verset en échec est repris tout seul après son délai (30 s puis 1 min) au lieu d'attendre le prochain lancement. Cela vaut aussi pour Devine. Au bout de 3 échecs, le juz affiche « à reprendre ».
@@ -606,6 +622,41 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `defi.fin_erreur` | Ton erreur, ajoutée à ta révision | FunDefiFin (F1) |
 | `defi.fin_sourate` | {sourate} rejoint ta collection | FunDefiFin (F1) |
 | `dialogues.reset_defi` | Tes records au Défi | FunReset (F1) |
+| `duel.titre` | Duel face à face | FunDuel (U1) |
+| `duel.joueur1` | JOUEUR 1 · EN BAS | FunDuel (U1) |
+| `duel.joueur2` | JOUEUR 2 · EN HAUT | FunDuel (U1) |
+| `duel.prenom` | Prénom | FunDuel (U1) |
+| `duel.nom1` | Joueur 1 | FunDuel (U1) |
+| `duel.nom2` | Joueur 2 | FunDuel (U1) |
+| `duel.vs` | VS | FunDuel (U1) |
+| `duel.questions` | Questions | FunDuel (U1) |
+| `duel.theme` | Thème | FunDuel (U1) |
+| `duel.consigne` | Posez le téléphone à plat entre vous deux. Chacun joue sur sa moitié d'écran, en même temps. | FunDuel (U1) |
+| `duel.lancer` | C'est parti | FunDuel (U1) |
+| `duel.prets` | Prêts ? | FunDuelPret (U1) |
+| `duel.n_questions` | {n} questions | FunDuelPret (U1) |
+| `duel.pret_aide` | Touche quand tu es prêt à jouer | FunDuelPret (U1) |
+| `duel.pret` | Je suis prêt | FunDuelPret (U1) |
+| `duel.pret_fait` | C'est bon ! | FunDuelPret (U1) |
+| `duel.question` | Q {n} / {total} | FunDuelVis (U1) |
+| `duel.envoyee` | Réponse envoyée · on attend {nom} | FunDuelVis (U1) |
+| `duel.rapidite` | Le plus rapide avec la bonne réponse gagne +{n} | FunDuelVis (U1) |
+| `duel.pause_bouton` | Mettre le duel en pause | FunDuelVis (U1) |
+| `duel.bonne` | Bonne réponse | FunDuelVisRes (U1) |
+| `duel.rate` | Raté | FunDuelVisRes (U1) |
+| `duel.verset` | Verset {ref} | FunDuelVisRes (U1) |
+| `duel.temps` | Temps écoulé | FunDuelVisRes (U1) |
+| `duel.points` | +{n} | FunDuelVisRes (U1) |
+| `duel.points_bonus` | +{n} · +{b} rapidité | FunDuelVisRes (U1) |
+| `duel.fin` | Fin | FunDuelFin (U1) |
+| `duel.score` | {a} – {b} | FunDuelFin (U1) |
+| `duel.victoire` | Victoire, {nom} ! | FunDuelFin (U1) |
+| `duel.bien_joue` | Bien joué, {nom} ! | FunDuelFin (U1) |
+| `duel.egalite` | Égalité ! | FunDuelFin (U1) |
+| `duel.pts` | {n} pts | FunDuelFin (U1) |
+| `duel.justes` | {n} / {total} justes | FunDuelFin (U1) |
+| `duel.revanche` | Revanche | FunDuelFin (U1) |
+| `duel.terminer` | Terminer | FunDuelFin (U1) |
 | `audio.stockage_groupe_juz` | MÉMORISATION · PAR JUZ | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_tous` | Les 30 juz | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_total` | {taille} en tout | FunAudioJuz, FunAudioStockage (A7) |

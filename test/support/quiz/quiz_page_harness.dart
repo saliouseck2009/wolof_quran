@@ -6,6 +6,8 @@ import 'package:wolof_quran/presentation/views/quiz/challenge_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
@@ -97,6 +99,11 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     ChallengeEndPage.routeName => ChallengeEndPage(
       session: (args! as ChallengeEndArguments).session,
+      services: services,
+    ),
+    DuelPage.routeName => DuelPage(services: services),
+    DuelGamePage.routeName => DuelGamePage(
+      arguments: args! as DuelGameArguments,
       services: services,
     ),
     CollectionPage.routeName => CollectionPage(services: services),

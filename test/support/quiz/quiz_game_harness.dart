@@ -30,6 +30,8 @@ import 'package:wolof_quran/domain/repositories/quiz/quiz_audio_storage_reposito
 import 'package:wolof_quran/domain/usecases/quiz/challenge_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
+import 'package:wolof_quran/data/repositories/quiz/duel_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/quiz/duel_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
@@ -154,6 +156,15 @@ class QuizGameHarness {
     record: RecordChallengeAnswerUseCase(progress, clock, _startChallenge),
     finish: FinishChallengeUseCase(progress),
   );
+
+  /// Whether a duel keeps the screen on.
+  bool awake = false;
+
+  late final DuelServices duel = DuelServices(
+    draw: DrawDuelUseCase(recits, surahFacts, random: Random(37)),
+    save: SaveDuelUseCase(DuelRepositoryImpl(() async => database.db), clock),
+    keepAwake: (on) async => awake = on,
+  );
   late final StartQuickRoundUseCase startQuickRound = StartQuickRoundUseCase(
     recits,
     rules,
@@ -268,6 +279,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       surahTests: surahTests,
       memorisation: memorisation,
       challenge: challenge,
+      duel: duel,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),

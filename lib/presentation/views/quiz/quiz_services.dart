@@ -12,6 +12,7 @@ import '../../../domain/usecases/practice_activity_usecases.dart';
 import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
+import '../../../domain/usecases/quiz/duel_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
@@ -52,6 +53,7 @@ class QuizServices {
   final SurahTestServices? surahTests;
   final MemorisationServices? memorisation;
   final ChallengeServices? challenge;
+  final DuelServices? duel;
 
   const QuizServices({
     required this.textsRepository,
@@ -78,6 +80,7 @@ class QuizServices {
     this.surahTests,
     this.memorisation,
     this.challenge,
+    this.duel,
   });
 
   static QuizServices get registered => locator<QuizServices>();
@@ -149,6 +152,21 @@ class ChallengeServices {
     required this.start,
     required this.record,
     required this.finish,
+  });
+}
+
+/// What the duel uses. It never records answers.
+class DuelServices {
+  final DrawDuelUseCase draw;
+  final SaveDuelUseCase save;
+
+  /// Keeps the screen on during a duel.
+  final Future<void> Function(bool on) keepAwake;
+
+  const DuelServices({
+    required this.draw,
+    required this.save,
+    required this.keepAwake,
   });
 }
 

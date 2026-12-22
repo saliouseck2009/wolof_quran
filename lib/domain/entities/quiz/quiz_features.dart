@@ -44,6 +44,7 @@ class QuizFeatures {
     QuizFeature.surahTest,
     QuizFeature.memorisation,
     QuizFeature.challenge,
+    QuizFeature.duel,
     QuizFeature.reminders,
     QuizFeature.invocations,
   };

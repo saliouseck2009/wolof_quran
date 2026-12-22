@@ -78,6 +78,12 @@ class QuizRulesModel {
                     ),
                     minVerses: _intOrNull((entry.value as Map)['versets_min']),
                     lives: _intOrNull((entry.value as Map)['vies']),
+                    rightPoints: _intOrNull(
+                      (entry.value as Map)['points_juste'],
+                    ),
+                    speedBonus: _intOrNull(
+                      (entry.value as Map)['bonus_rapidite'],
+                    ),
                     timerSeconds: _intOrNull((entry.value as Map)['chrono_s']),
                     timerByDefault:
                         (entry.value as Map)['chrono_par_defaut'] is bool

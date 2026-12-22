@@ -9,6 +9,7 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/question_pool.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_choice_chip.dart';
 import '../../widgets/quiz/quiz_settings_rows.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'challenge_game_page.dart';
@@ -101,7 +102,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            _Chip(
+                            QuizChoiceChip(
                               key: const ValueKey('defi-mode-vies'),
                               label: _texts.of(QuizTextKeys.defiModeVies, {
                                 'n': rules.challengeLives,
@@ -110,7 +111,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                               onTap: () =>
                                   setState(() => _mode = ChallengeMode.lives),
                             ),
-                            _Chip(
+                            QuizChoiceChip(
                               key: const ValueKey('defi-mode-sans-faute'),
                               label: _texts.of(QuizTextKeys.defiModeSansFaute),
                               selected: _mode == ChallengeMode.flawless,
@@ -127,7 +128,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                           runSpacing: 8,
                           children: [
                             for (final theme in QuestionTheme.values)
-                              _Chip(
+                              QuizChoiceChip(
                                 key: ValueKey('defi-theme-${theme.id}'),
                                 label: _texts.of(switch (theme) {
                                   QuestionTheme.mixed =>
@@ -304,51 +305,6 @@ class _ChallengeViewState extends State<_ChallengeView> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: selected ? c.greenLight : c.surface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? c.green : c.warmBorder,
-              width: 2,
-            ),
-          ),
-          child: Text(
-            label,
-            style: QuizTextStyles.poppins(
-              size: 14,
-              weight: FontWeight.w700,
-              color: selected ? c.green : c.ink,
-            ),
-          ),
         ),
       ),
     );

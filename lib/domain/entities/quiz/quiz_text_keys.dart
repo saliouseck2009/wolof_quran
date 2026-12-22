@@ -17,6 +17,54 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const duelVerset = QuizTextKey('duel', 'verset', {'ref'});
+  static const jeuxDuelSousTitre = QuizTextKey('jeux', 'duel_sous_titre');
+  static const jeuxDuelTitre = QuizTextKey('jeux', 'duel_titre');
+  static const dialoguesArreterDuel = QuizTextKey('dialogues', 'arreter_duel');
+  static const dialoguesReprendre = QuizTextKey('dialogues', 'reprendre');
+  static const dialoguesDuelPauseTexte = QuizTextKey(
+    'dialogues',
+    'duel_pause_texte',
+    {'q', 'total'},
+  );
+  static const dialoguesDuelPause = QuizTextKey('dialogues', 'duel_pause');
+  static const duelTerminer = QuizTextKey('duel', 'terminer');
+  static const duelRevanche = QuizTextKey('duel', 'revanche');
+  static const duelJustes = QuizTextKey('duel', 'justes', {'n', 'total'});
+  static const duelPts = QuizTextKey('duel', 'pts', {'n'});
+  static const duelEgalite = QuizTextKey('duel', 'egalite');
+  static const duelBienJoue = QuizTextKey('duel', 'bien_joue', {'nom'});
+  static const duelVictoire = QuizTextKey('duel', 'victoire', {'nom'});
+  static const duelScore = QuizTextKey('duel', 'score', {'a', 'b'});
+  static const duelFin = QuizTextKey('duel', 'fin');
+  static const duelPointsBonus = QuizTextKey('duel', 'points_bonus', {
+    'b',
+    'n',
+  });
+  static const duelPoints = QuizTextKey('duel', 'points', {'n'});
+  static const duelTemps = QuizTextKey('duel', 'temps');
+  static const duelRate = QuizTextKey('duel', 'rate');
+  static const duelBonne = QuizTextKey('duel', 'bonne');
+  static const duelPauseBouton = QuizTextKey('duel', 'pause_bouton');
+  static const duelRapidite = QuizTextKey('duel', 'rapidite', {'n'});
+  static const duelEnvoyee = QuizTextKey('duel', 'envoyee', {'nom'});
+  static const duelQuestion = QuizTextKey('duel', 'question', {'n', 'total'});
+  static const duelPretFait = QuizTextKey('duel', 'pret_fait');
+  static const duelPret = QuizTextKey('duel', 'pret');
+  static const duelPretAide = QuizTextKey('duel', 'pret_aide');
+  static const duelNQuestions = QuizTextKey('duel', 'n_questions', {'n'});
+  static const duelPrets = QuizTextKey('duel', 'prets');
+  static const duelLancer = QuizTextKey('duel', 'lancer');
+  static const duelConsigne = QuizTextKey('duel', 'consigne');
+  static const duelTheme = QuizTextKey('duel', 'theme');
+  static const duelQuestions = QuizTextKey('duel', 'questions');
+  static const duelVs = QuizTextKey('duel', 'vs');
+  static const duelNom2 = QuizTextKey('duel', 'nom2');
+  static const duelNom1 = QuizTextKey('duel', 'nom1');
+  static const duelPrenom = QuizTextKey('duel', 'prenom');
+  static const duelJoueur2 = QuizTextKey('duel', 'joueur2');
+  static const duelJoueur1 = QuizTextKey('duel', 'joueur1');
+  static const duelTitre = QuizTextKey('duel', 'titre');
   static const reglagesChronoDefiTexte = QuizTextKey(
     'reglages',
     'chrono_defi_texte',
@@ -1764,6 +1812,47 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    duelVerset,
+    jeuxDuelSousTitre,
+    jeuxDuelTitre,
+    dialoguesArreterDuel,
+    dialoguesReprendre,
+    dialoguesDuelPauseTexte,
+    dialoguesDuelPause,
+    duelTerminer,
+    duelRevanche,
+    duelJustes,
+    duelPts,
+    duelEgalite,
+    duelBienJoue,
+    duelVictoire,
+    duelScore,
+    duelFin,
+    duelPointsBonus,
+    duelPoints,
+    duelTemps,
+    duelRate,
+    duelBonne,
+    duelPauseBouton,
+    duelRapidite,
+    duelEnvoyee,
+    duelQuestion,
+    duelPretFait,
+    duelPret,
+    duelPretAide,
+    duelNQuestions,
+    duelPrets,
+    duelLancer,
+    duelConsigne,
+    duelTheme,
+    duelQuestions,
+    duelVs,
+    duelNom2,
+    duelNom1,
+    duelPrenom,
+    duelJoueur2,
+    duelJoueur1,
+    duelTitre,
     reglagesChronoDefiTexte,
     reglagesChronoDefi,
     jeuxDefiSousTitre,

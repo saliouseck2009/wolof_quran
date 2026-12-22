@@ -13,7 +13,7 @@
     "epreuve": {"active": false, "vague": 3},
     "memorisation": {"active": false, "vague": 3, "questions": [10, 20, 40]},
     "defi": {"active": false, "vague": 3, "vies": 3, "chrono_s": 15, "chrono_par_defaut": false},
-    "duel": {"active": false, "vague": 3, "questions": [5, 10], "points_juste": 10, "bonus_rapidite": 5, "revision": false},
+    "duel": {"active": false, "vague": 3, "questions": [5, 10], "chrono_s": 20, "points_juste": 10, "bonus_rapidite": 5, "revision": false},
     "rappels": {"active": false, "langues": ["fr"]},
     "invocations": {"active": false}
   },
