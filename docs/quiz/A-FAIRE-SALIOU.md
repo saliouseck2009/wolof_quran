@@ -6,7 +6,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 1. Avant d'envoyer la version (bloquant)
 
-- [ ] **Publier le contenu local** (`20261222-1de59332`) dans `wolof_quran_content`. Claude Code le fait si tu le demandes. En ligne le 22/12 : `20261217-e99c68fa` ; quatre packs diffèrent (`textes`, `regles`, `rappels`, `invocations`). Sans cela, les textes récents s'affichent en `section.clé`. La version 1.4.1 des stores ne lit pas ce contenu : publier ne change rien pour les utilisateurs actuels.
+- [x] **Contenu publié** : `20261222-1de59332`, mis en ligne le 22/12 par Claude Code. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;

@@ -12,17 +12,17 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ## 2. Où on en est (22/12/2026)
 
-- Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
+- Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261222-1de59332` (22/12).
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
 - **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
-- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A à C validés. Contenu local `20261222-1de59332`, non publié.
+- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A à C validés. Contenu `20261222-1de59332`, publié le 22/12.
 - **Recette de la phase 6 (Q6) faite le 22/12**, Android compris (émulateur) : journal, « Point d'arrêt D · fin de la phase 6 ». Le plan de développement du quiz est terminé.
 - **Point D validé le 22/12 : une seule version sur les stores contient tout le quiz** (1.5.0 proposé, à confirmer) ; les numéros 1.6.0 à 1.8.0 des briefs ne sont plus des sorties. Les jeux s'ouvrent ensuite à distance.
-- **Prochaine étape** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : publication du contenu (sur demande de Saliou), recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
+- **Prochaine étape** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
 ## 3. Règles qui ne se discutent pas
 

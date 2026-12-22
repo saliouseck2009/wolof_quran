@@ -6,7 +6,7 @@ Tenu par Claude Code, relu par Saliou. Une mise à jour à chaque tâche termin�
 
 - Repo public : https://github.com/saliouseck2009/wolof_quran_content
 - URL de base (dossier qui contient `manifest.json`) : `https://raw.githubusercontent.com/saliouseck2009/wolof_quran_content/main/`
-- Version en ligne : `20261217-e99c68fa` (mise en ligne le 17/12 par Claude Code à la demande de Saliou : seul le pack `textes` a changé, commit du pack `830b16f` puis du manifeste `2b3c0c7` ; les 10 packs vérifiés par SHA-256 via les liens raw). Versions précédentes : `20261215-b5f96e4e` (16/12), `20261215-291898ac` (15/12), leurs packs restent en ligne
+- Version en ligne : `20261222-1de59332` (mise en ligne le 22/12 par Claude Code à la demande de Saliou : packs `textes`, `regles`, `rappels` et `invocations` changés, commit des packs `fe38003` puis du manifeste `a1bb60d` ; les 10 packs vérifiés par SHA-256 via les liens raw). Versions précédentes : `20261217-e99c68fa` (17/12), `20261215-b5f96e4e` (16/12), `20261215-291898ac` (15/12), leurs packs restent en ligne
 - Mise à jour : `build_content.py`, puis copier dans ce repo les nouveaux packs et `manifest.json` (un seul commit suffit : les nouveaux packs ont un nouveau nom) ; ne jamais supprimer les anciens packs. GitHub met les fichiers raw en cache 5 minutes.
 
 ## État des tâches
@@ -402,7 +402,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 ### Point d'arrêt D · fin de la phase 6 et du plan du quiz (22/12/2026)
 
-- **Fait** : recette (Q6). `fvm flutter analyze` vert ; suite complète : 1 719 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-1de59332`, non publié ; base version 10.
+- **Fait** : recette (Q6). `fvm flutter analyze` vert ; suite complète : 1 719 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu `20261222-1de59332`, publié le 22/12 après l'accord sur le point D ; base version 10.
 - **Première recette sur Android** (émulateur, API 36, contenu servi en local avec tous les jeux ouverts) : premier chargement ; Défi avec chrono, temps écoulé et app fermée en pleine partie (record gardé) ; Duel entier avec deux doigts posés dans la même trame (réponses prises toutes les deux, +15 chacun, fin 45 – 15), égalité et revanche ; Mes performances ; récitation de Devine téléchargée et lue ; première question d'un récit en mode avion ; grille des 114 ; choix de la zone en mémorisation ; permission et rappel programmé pour 6 h 30 ; feuille « Tout recommencer ».
 - **Corrigé pendant la recette** :
   - Les pages de progression restaient au jour de la veille quand l'app revenait au premier plan. Elles se rechargent maintenant (test du 31 décembre au 1er janvier).
@@ -431,7 +431,7 @@ La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :
 
 | Avant d'ouvrir | Bloquant |
 | --- | --- |
-| La première version avec le quiz | Publier le contenu local (sinon les textes ajoutés s'affichent en `section.clé`), recette sur un iPhone et un Android réels, numéro de version, stores |
+| La première version avec le quiz | Contenu publié le 22/12 ; recette sur un iPhone et un Android réels, numéro de version, stores |
 | Devine | Conditions d'Islamic Network et d'EveryAyah, écoute sur appareil |
 | Rappels et invocations | Relire les 495 rappels non vérifiés ; anglais et arabe à faire relire avant d'ouvrir ces langues |
 | Collection, Défi, Duel | Relire les 63 sens de noms du pack `sourates` (numéros et noms déjà contrôlés par script) |
