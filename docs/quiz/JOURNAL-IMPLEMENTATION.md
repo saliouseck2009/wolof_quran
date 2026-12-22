@@ -433,6 +433,13 @@ Les cartes du quiz n'ont plus de bordure, comme celles du reste de l'app (écart
 - Boutons « Un coup de pouce ? » : fond jaune plus soutenu à la place de la bordure.
 - Choix posés sur du blanc (moment du rappel, période du graphique) : fond crème, sinon ils disparaissent.
 
+#### Devine la sourate : écran commun (22/12/2026, retour de Saliou)
+
+- Devine utilise `QuizQuestionView` comme les autres jeux : réponses A/B/C en relief avec le nom arabe, barre de progression, série, panneau de résultat. L'explication de l'extrait (`note` du pack) et la référence s'affichent enfin après la réponse. Écart voulu avec FunDevine.
+- Le verset est dans `QuizVerseBox` : fond crème, police du mushaf, signe de fin de verset, sans numéro (il aiderait à deviner) ; sans traits en haut et en bas (demande de Saliou). La révision d'un extrait de Devine l'utilise aussi.
+- Mode écoute : « Rejouer » reste possible après la réponse.
+- Clés `devine.bonne_reponse`, `mauvaise_reponse`, `a_revoir`, `continuer` et `quitter` : plus utilisées par cet écran, gardées dans le pack.
+
 #### Ce qui reste avant chaque sortie
 
 La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :

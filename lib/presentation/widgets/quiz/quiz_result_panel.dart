@@ -47,6 +47,9 @@ class QuizResultPanel extends StatelessWidget {
   /// « Écouter l'explication en wolof », above the reference.
   final Widget? tafsir;
 
+  /// The verses of the question, above the explanation.
+  final Widget? verse;
+
   const QuizResultPanel({
     super.key,
     required this.success,
@@ -62,6 +65,7 @@ class QuizResultPanel extends StatelessWidget {
     this.hudhudText,
     this.secondaryLabel,
     this.tafsir,
+    this.verse,
     this.onSecondary,
     this.continueIcon,
   });
@@ -182,6 +186,10 @@ class QuizResultPanel extends StatelessWidget {
                     ),
                   ],
                 ),
+              ],
+              if (verse case final verse?) ...[
+                const SizedBox(height: 14),
+                verse,
               ],
               const SizedBox(height: 14),
               Text(

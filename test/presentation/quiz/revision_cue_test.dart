@@ -9,6 +9,7 @@ import 'package:wolof_quran/domain/entities/quiz/quiz_verse.dart';
 import 'package:wolof_quran/domain/entities/quiz/recits_catalog.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_cue.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_verse_box.dart';
 
 void main() {
   testWidgets('uncached listening revision offers reading before answering', (
@@ -20,6 +21,7 @@ void main() {
     final texts = QuizTexts({
       'audio': Map<String, String>.from(raw['audio'] as Map),
       'devine': Map<String, String>.from(raw['devine'] as Map),
+      'memorisation': Map<String, String>.from(raw['memorisation'] as Map),
     });
     final item = QuizItem(
       questionId: 's114-v1',
@@ -51,11 +53,6 @@ void main() {
     await tester.tap(find.text('Lire le verset'));
     await tester.pumpAndSettle();
     expect(ready, isTrue);
-    expect(
-      find.byWidgetPredicate(
-        (widget) => widget is Text && widget.textDirection == TextDirection.rtl,
-      ),
-      findsOneWidget,
-    );
+    expect(find.byType(QuizVerseBox), findsOneWidget);
   });
 }

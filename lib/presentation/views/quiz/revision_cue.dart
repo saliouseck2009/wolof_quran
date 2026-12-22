@@ -12,6 +12,7 @@ import '../../../service_locator.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/quiz_verse_box.dart';
 import 'devine_audio_controller.dart';
 
 /// A revision shows the verse in Arabic or replays a cached Devine excerpt.
@@ -126,6 +127,14 @@ class _RevisionCueState extends State<RevisionCue> {
       );
     }
     final item = widget.item;
+    if (item.game == 'devine' && !item.context.containsKey('revision_lead')) {
+      return QuizVerseBox(
+        label: widget.texts.of(QuizTextKeys.memorisationVersetAffiche),
+        surah: item.link.surah,
+        startAyah: item.link.ayah,
+        endAyah: item.link.ayahEnd,
+      );
+    }
     final lead = item.context.containsKey('revision_lead')
         ? item.context['revision_lead'] ?? ''
         : [
@@ -142,7 +151,7 @@ class _RevisionCueState extends State<RevisionCue> {
         textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
         textAlign: arabic ? TextAlign.right : TextAlign.left,
         style: arabic
-            ? TextStyle(fontSize: 23, height: 1.7, color: c.ink)
+            ? QuizTextStyles.arabic(size: 24, color: c.ink)
             : QuizTextStyles.poppins(size: 16, color: c.ink),
       ),
     );

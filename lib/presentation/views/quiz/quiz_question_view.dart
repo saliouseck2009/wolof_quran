@@ -84,6 +84,12 @@ class QuizQuestionChrome {
   )?
   resultBody;
 
+  /// The verses of the question, in the result panel.
+  final Widget Function(BuildContext context, QuizItem item)? resultVerse;
+
+  /// A second action of the result panel (« Rejouer » an excerpt).
+  final (String label, VoidCallback onPressed)? resultAction;
+
   /// Replaces the verse reference of the result panel.
   final String Function(QuizItem item)? reference;
 
@@ -114,6 +120,8 @@ class QuizQuestionChrome {
     this.reference,
     this.cardLead,
     this.resultBody,
+    this.resultVerse,
+    this.resultAction,
     this.keepsCard,
     this.choiceSurah,
   });
@@ -406,6 +414,7 @@ class QuizQuestionView extends StatelessWidget {
             : QuizTextKeys.questionPresque,
       ),
       subtitle: subtitle,
+      verse: chrome.resultVerse?.call(context, item),
       explanation: item.explanation,
       reference: reference,
       tafsir: TafsirVerseChip(
@@ -417,6 +426,8 @@ class QuizQuestionView extends StatelessWidget {
       note: !outcome.isCorrect && state.session.params.sendsToRevision
           ? texts.of(QuizTextKeys.questionRevientRevision)
           : null,
+      secondaryLabel: chrome.resultAction?.$1,
+      onSecondary: chrome.resultAction?.$2,
       continueLabel: texts.of(QuizTextKeys.questionContinuer),
       onContinue: () async {
         final cubit = context.read<QuizGameCubit>();

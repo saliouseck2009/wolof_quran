@@ -6,6 +6,8 @@ import 'package:wolof_quran/data/datasources/quiz/quiz_devine_local_data_source.
 import 'package:wolof_quran/data/repositories/quiz/devine_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/start_devine_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_verse_box.dart';
 import 'package:wolof_quran/service_locator.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
@@ -47,29 +49,41 @@ void main() {
       find.text('De quelle sourate vient cet extrait ?'),
     );
     for (var question = 1; question <= 10; question++) {
-      expect(find.text('$question / 10'), findsOneWidget);
-      final choice = find.byKey(const ValueKey('devine-choice-0'));
-      await tester.ensureVisible(choice);
-      await tester.tap(choice);
-      await pumpUntilFound(
-        tester,
+      expect(find.text('NIVEAU FACILE · $question / 10'), findsOneWidget);
+      // The verse in its own box, in the font of the mushaf.
+      expect(find.byType(QuizVerseBox), findsOneWidget);
+      expect(
         find.byWidgetPredicate(
           (widget) =>
               widget is Text &&
-              (widget.data?.startsWith('Bravo !') == true ||
-                  widget.data?.startsWith("C'était") == true),
+              widget.style?.fontFamily == 'Hafs' &&
+              (widget.textSpan?.toPlainText().contains('\u06DD') ?? false),
         ),
+        findsOneWidget,
       );
-      await tester.scrollUntilVisible(
-        find.text('Continuer'),
-        200,
-        scrollable: find.byType(Scrollable).first,
+      // The answers of the other games, with the Arabic name.
+      expect(
+        tester
+            .widgetList<QuizAnswerButton>(find.byType(QuizAnswerButton))
+            .map((answer) => (answer.letter, answer.arabicName != null)),
+        [('A', true), ('B', true), ('C', true)],
       );
+      final choice = find.byKey(const ValueKey('answer-0'));
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await pumpUntilFound(tester, find.byKey(const ValueKey('result-panel')));
+      // Still shown with the result, now with its reference.
+      expect(find.byType(QuizVerseBox), findsOneWidget);
       await tester.ensureVisible(find.text('Continuer'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continuer'));
       await pumpUntilFound(
         tester,
-        find.text(question == 10 ? 'Série terminée !' : '${question + 1} / 10'),
+        find.text(
+          question == 10
+              ? 'Série terminée !'
+              : 'NIVEAU FACILE · ${question + 1} / 10',
+        ),
       );
     }
     expect(find.text('Série terminée !'), findsOneWidget);
@@ -122,8 +136,8 @@ void main() {
     await tester.ensureVisible(find.text('Lire en silence'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lire en silence'));
-    await pumpUntilFound(tester, find.text('1 / 10'));
-    final choice = find.byKey(const ValueKey('devine-choice-0'));
+    await pumpUntilFound(tester, find.text('NIVEAU FACILE · 1 / 10'));
+    final choice = find.byKey(const ValueKey('answer-0'));
     await tester.scrollUntilVisible(
       choice,
       200,
@@ -134,15 +148,7 @@ void main() {
     await tester.tap(choice);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
-    await pumpUntilFound(
-      tester,
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is Text &&
-            (widget.data?.startsWith('Bravo !') == true ||
-                widget.data?.startsWith("C'était") == true),
-      ),
-    );
+    await pumpUntilFound(tester, find.byKey(const ValueKey('result-panel')));
     await tester.pump(const Duration(milliseconds: 500));
     // Overflows are reported by the framework and fail the test.
   });

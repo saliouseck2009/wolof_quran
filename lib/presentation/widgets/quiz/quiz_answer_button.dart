@@ -136,49 +136,64 @@ class QuizAnswerButton extends StatelessWidget {
               ),
               const SizedBox(width: 14),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: arabic
-                      ? CrossAxisAlignment.stretch
-                      : CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      text,
-                      textDirection: arabic ? TextDirection.rtl : null,
-                      textAlign: arabic ? TextAlign.right : null,
-                      style: arabic
-                          ? QuizTextStyles.arabic(size: 23, color: textInk)
-                          : QuizTextStyles.poppins(
-                              size: compact ? 14 : 16,
-                              weight: FontWeight.w600,
-                              color: textInk,
-                              decoration: removed
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                            ),
-                    ),
-                    if (subtitle case final subtitle?)
+                child: _withArabicName(
+                  Column(
+                    crossAxisAlignment: arabic
+                        ? CrossAxisAlignment.stretch
+                        : CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        subtitle,
-                        style: QuizTextStyles.poppins(
-                          size: 12.5,
-                          color: removed ? textInk : c.inkSecondary,
-                        ),
+                        text,
+                        textDirection: arabic ? TextDirection.rtl : null,
+                        textAlign: arabic ? TextAlign.right : null,
+                        style: arabic
+                            ? QuizTextStyles.arabic(size: 23, color: textInk)
+                            : QuizTextStyles.poppins(
+                                size: compact ? 14 : 16,
+                                weight: FontWeight.w600,
+                                color: textInk,
+                                decoration: removed
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
                       ),
-                  ],
+                      if (subtitle case final subtitle?)
+                        Text(
+                          subtitle,
+                          style: QuizTextStyles.poppins(
+                            size: 12.5,
+                            color: removed ? textInk : c.inkSecondary,
+                          ),
+                        ),
+                    ],
+                  ),
+                  textInk,
                 ),
               ),
-              if (arabicName case final name?) ...[
-                const SizedBox(width: 10),
-                Text(
-                  name,
-                  textDirection: TextDirection.rtl,
-                  style: QuizTextStyles.arabic(size: 22, color: textInk),
-                ),
-              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// The Arabic name at the end of the line, or on a line of its own when
+  /// a large font leaves no room.
+  Widget _withArabicName(Widget label, Color ink) {
+    final name = arabicName;
+    if (name == null) return label;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
+      children: [
+        label,
+        Text(
+          name,
+          textDirection: TextDirection.rtl,
+          style: QuizTextStyles.arabic(size: 22, color: ink),
+        ),
+      ],
     );
   }
 }

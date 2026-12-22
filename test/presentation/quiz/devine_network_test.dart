@@ -123,7 +123,7 @@ void main() {
         tester,
         find.text('De quelle sourate vient cet extrait ?'),
       );
-      expect(find.text('1 / 10'), findsOneWidget);
+      expect(find.text('NIVEAU FACILE · 1 / 10'), findsOneWidget);
       if (connection == ConnectivityResult.none) {
         expect(downloads, isEmpty, reason: 'nothing is fetched offline');
       } else {

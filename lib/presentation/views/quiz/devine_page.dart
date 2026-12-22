@@ -3,7 +3,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quran/quran.dart' as quran;
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/services/audio_coordinator.dart';
@@ -16,10 +15,11 @@ import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
-import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/quiz_verse_box.dart';
 import 'devine_audio_controller.dart';
 import 'quiz_audio_views.dart';
+import 'quiz_question_view.dart';
 import 'quiz_services.dart';
 
 /// Listening and reading are separate Devine sessions and progress tracks.
@@ -38,6 +38,7 @@ class _DevinePageState extends State<DevinePage> {
   late final QuizServices services = widget.services ?? QuizServices.registered;
   late final Future<QuizTexts> textsFuture;
   QuizTexts? texts;
+  QuizResources? resources;
   QuizGameCubit? game;
   DevineAudioController? audio;
   QuizAudioLease? lease;
@@ -84,6 +85,7 @@ class _DevinePageState extends State<DevinePage> {
       final local = await locator.getAsync<QuizDevineLocalDataSource>();
       final stats = await local.currentStats(mode);
       final played = await local.playedExcerptIds(mode);
+      resources = await services.resources();
       final session = await locator<StartDevineUseCase>()(
         listening: nextListening,
         level: stats.level,
@@ -196,12 +198,10 @@ class _DevinePageState extends State<DevinePage> {
     }
   }
 
-  void _next() {
-    final cubit = game;
-    if (cubit == null) return;
-    cubit.next();
-    if (cubit.state.phase == QuizGamePhase.finished) {
-      unawaited(_recordSeries(cubit.state.session));
+  /// After « Continuer »: the end of the series, or the next excerpt.
+  void _onNext(QuizGameState state) {
+    if (state.phase == QuizGamePhase.finished) {
+      unawaited(_recordSeries(state.session));
     } else if (listening == true) {
       setState(() => audioReady = false);
       unawaited(_play());
@@ -309,10 +309,15 @@ class _DevinePageState extends State<DevinePage> {
     }
     return BlocProvider.value(
       value: cubit,
-      child: BlocBuilder<QuizGameCubit, QuizGameState>(
+      child: BlocConsumer<QuizGameCubit, QuizGameState>(
+        listenWhen: (previous, current) =>
+            previous.number != current.number ||
+            previous.phase != current.phase &&
+                current.phase == QuizGamePhase.finished,
+        listener: (_, state) => _onNext(state),
         builder: (context, state) => state.phase == QuizGamePhase.finished
             ? _end(copy, state)
-            : _question(copy, state),
+            : _question(copy),
       ),
     );
   }
@@ -380,248 +385,121 @@ class _DevinePageState extends State<DevinePage> {
     );
   }
 
-  Widget _question(QuizTexts copy, QuizGameState state) {
-    final c = QuizColors.of(context);
-    final item = state.item!;
+  /// The question screen of the other games: the excerpt to hear or to read
+  /// in the card, then the surahs to choose from.
+  Widget _question(QuizTexts copy) {
     final isListening = listening == true;
-    final result = state.phase == QuizGamePhase.result;
-    final surah = quran.getSurahName(item.link.surah);
-    return Scaffold(
-      backgroundColor: c.background,
-      appBar: AppBar(
-        backgroundColor: c.background,
-        title: Text(copy.of(QuizTextKeys.devineTitre)),
-        actions: [
-          IconButton(
-            tooltip: copy.of(QuizTextKeys.devineQuitter),
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.close_rounded),
-          ),
-        ],
+    return QuizQuestionView(
+      texts: copy,
+      verses: resources!.verses,
+      chrome: QuizQuestionChrome(
+        helpsEnabled: false,
+        vibrations: resources!.vibrations,
+        answerEnabled: AlwaysStoppedAnimation(!isListening || audioReady),
+        cardLabel: (state) {
+          final level = copy.of(QuizTextKeys.devineNiveau, {
+            'niveau': state.item?.context['level'] ?? 'facile',
+          });
+          final count = copy.of(QuizTextKeys.devineCompteur, {
+            'n': state.number,
+            'total': state.session.items.length,
+          });
+          return '$level · $count';
+        },
+        cardArabic: (_) => copy.of(QuizTextKeys.collectionQuestionArabe),
+        cardLead: (_, item) => isListening ? _player(copy) : _verse(copy, item),
+        choiceSurah: (item, i) =>
+            int.tryParse(item.choices[i].text.split(' · ').first),
+        resultVerse: (_, item) => _verse(copy, item),
+        resultAction: isListening
+            ? (copy.of(QuizTextKeys.devineRejouer), () => unawaited(_play()))
+            : null,
+        footer: (context, _) => isListening
+            ? Center(
+                child: QuizTextButton(
+                  label: copy.of(QuizTextKeys.devineModeLecture),
+                  onPressed: () async {
+                    final choose = await showContinueReadingOffer(
+                      context,
+                      copy,
+                    );
+                    if (choose && mounted) unawaited(_start(false));
+                  },
+                ),
+              )
+            : null,
       ),
-      body: SafeArea(
-        child: ListView(
-          key: ValueKey('devine-question-${state.number}'),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
-          children: [
-            Text(
-              copy.of(QuizTextKeys.devineCompteur, {
-                'n': state.number,
-                'total': state.session.items.length,
-              }),
-              style: QuizTextStyles.poppins(
-                size: 14,
-                weight: FontWeight.w700,
-                color: c.green,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              copy.of(QuizTextKeys.devineNiveau, {
-                'niveau': item.context['level'] ?? 'facile',
-              }),
-              style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
-            ),
-            const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.all(22),
-              decoration: quizCardDecoration(c),
-              child: Column(
-                children: [
-                  if (isListening) ...[
-                    StreamBuilder<Duration>(
-                      stream: locator<QuizRecitationPlayer>().positionStream,
-                      builder: (context, snapshot) {
-                        final position = snapshot.data ?? Duration.zero;
-                        final duration =
-                            locator<QuizRecitationPlayer>().duration ??
-                            Duration.zero;
-                        final ratio = duration.inMilliseconds == 0
-                            ? 0.0
-                            : (position.inMilliseconds /
-                                      duration.inMilliseconds)
-                                  .clamp(0.0, 1.0);
-                        String clock(Duration value) =>
-                            '${value.inMinutes.toString().padLeft(2, '0')}:'
-                            '${(value.inSeconds % 60).toString().padLeft(2, '0')}';
-                        return Column(
-                          children: [
-                            CustomPaint(
-                              size: const Size(double.infinity, 68),
-                              painter: _DevineWavePainter(
-                                progress: ratio,
-                                active: c.green,
-                                inactive: c.track,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              '${clock(position)} / ${clock(duration)}',
-                              style: QuizTextStyles.poppins(
-                                size: 13,
-                                color: c.inkMuted,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    QuizPrimaryButton(
-                      label: copy.of(
-                        audioReady
-                            ? QuizTextKeys.devineRejouer
-                            : QuizTextKeys.devineJouer,
-                      ),
-                      icon: Icons.play_arrow_rounded,
-                      onPressed: () => unawaited(_play()),
-                    ),
-                    if (!audioReady)
-                      Text(
-                        copy.of(QuizTextKeys.devineChargement),
-                        style: QuizTextStyles.poppins(
-                          size: 12,
-                          color: c.inkMuted,
-                        ),
-                      ),
-                  ] else ...[
-                    for (
-                      var ayah = item.link.ayah;
-                      ayah <= item.link.ayahEnd;
-                      ayah++
-                    )
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: Text(
-                          quran.getVerse(item.link.surah, ayah),
-                          textAlign: TextAlign.right,
-                          textDirection: TextDirection.rtl,
-                          style: TextStyle(
-                            fontSize: 25,
-                            height: 1.8,
-                            color: c.ink,
-                          ),
-                        ),
-                      ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(height: 22),
-            Text(
-              item.question,
-              style: QuizTextStyles.poppins(
-                size: 19,
-                weight: FontWeight.w700,
-                color: c.ink,
-              ),
-            ),
-            const SizedBox(height: 12),
-            for (var i = 0; i < item.choices.length; i++) ...[
-              _choice(copy, state, i),
-              const SizedBox(height: 10),
-            ],
-            if (state.error != null)
-              Text(state.error!, style: TextStyle(color: c.error)),
-            if (result) ...[
-              const SizedBox(height: 14),
-              Text(
-                copy.of(
-                  state.outcome?.isCorrect == true
-                      ? QuizTextKeys.devineBonneReponse
-                      : QuizTextKeys.devineMauvaiseReponse,
-                  {'sourate': surah},
-                ),
-                style: QuizTextStyles.poppins(
-                  size: 18,
-                  weight: FontWeight.w700,
-                  color: state.outcome?.isCorrect == true ? c.success : c.error,
-                ),
-              ),
-              if (state.outcome?.isCorrect != true)
-                Text(
-                  copy.of(QuizTextKeys.devineARevoir),
-                  style: QuizTextStyles.poppins(
-                    size: 14,
-                    color: c.inkSecondary,
-                  ),
-                ),
-              const SizedBox(height: 18),
-              QuizPrimaryButton(
-                label: copy.of(QuizTextKeys.devineContinuer),
-                onPressed: _next,
-              ),
-            ],
-            if (isListening && !result) ...[
-              const SizedBox(height: 14),
-              QuizTextButton(
-                label: copy.of(QuizTextKeys.devineModeLecture),
-                onPressed: () async {
-                  final choose = await showContinueReadingOffer(context, copy);
-                  if (choose && mounted) unawaited(_start(false));
-                },
-              ),
-            ],
-          ],
-        ),
-      ),
+      onClose: () => Navigator.of(context).pop(),
     );
   }
 
-  Widget _choice(QuizTexts copy, QuizGameState state, int index) {
+  Widget _verse(QuizTexts copy, QuizItem item) => QuizVerseBox(
+    label: copy.of(QuizTextKeys.memorisationVersetAffiche),
+    surah: item.link.surah,
+    startAyah: item.link.ayah,
+    endAyah: item.link.ayahEnd,
+  );
+
+  /// The recitation of the excerpt: its wave, its time and « Rejouer ».
+  Widget _player(QuizTexts copy) {
     final c = QuizColors.of(context);
-    final item = state.item!;
-    final choice = item.choices[index];
-    final selected = state.chosenIndex == index;
-    final result = state.phase == QuizGamePhase.result;
-    final surah = int.parse(choice.text.split(' · ').first);
-    final color = result && choice.correct
-        ? c.successBackground
-        : result && selected
-        ? c.errorBackground
-        : c.surface;
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        key: ValueKey('devine-choice-$index'),
-        borderRadius: BorderRadius.circular(18),
-        onTap:
-            state.phase == QuizGamePhase.answering &&
-                (listening != true || audioReady)
-            ? () => unawaited(game!.answer(index))
-            : null,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Text(
-                  choice.text,
-                  style: QuizTextStyles.poppins(
-                    size: 16,
-                    weight: FontWeight.w700,
-                    color: c.ink,
+    final player = locator<QuizRecitationPlayer>();
+    String clock(Duration value) =>
+        '${value.inMinutes.toString().padLeft(2, '0')}:'
+        '${(value.inSeconds % 60).toString().padLeft(2, '0')}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StreamBuilder<Duration>(
+          stream: player.positionStream,
+          builder: (context, snapshot) {
+            final position = snapshot.data ?? Duration.zero;
+            final duration = player.duration ?? Duration.zero;
+            final ratio = duration.inMilliseconds == 0
+                ? 0.0
+                : (position.inMilliseconds / duration.inMilliseconds).clamp(
+                    0.0,
+                    1.0,
+                  );
+            return Column(
+              children: [
+                CustomPaint(
+                  size: const Size(double.infinity, 60),
+                  painter: _DevineWavePainter(
+                    progress: ratio,
+                    active: c.green,
+                    inactive: c.track,
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              // Right-aligned; wraps instead of overflowing with a large
-              // font.
-              Expanded(
-                flex: 2,
-                child: Text(
-                  quran.getSurahNameArabic(surah),
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(fontSize: 18, color: c.inkSecondary),
+                const SizedBox(height: 6),
+                Text(
+                  '${clock(position)} / ${clock(duration)}',
+                  style: QuizTextStyles.poppins(size: 13, color: c.inkMuted),
                 ),
-              ),
-            ],
-          ),
+              ],
+            );
+          },
         ),
-      ),
+        const SizedBox(height: 10),
+        QuizPrimaryButton(
+          label: copy.of(
+            audioReady ? QuizTextKeys.devineRejouer : QuizTextKeys.devineJouer,
+          ),
+          icon: Icons.play_arrow_rounded,
+          onPressed: () => unawaited(_play()),
+        ),
+        if (!audioReady)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              copy.of(QuizTextKeys.devineChargement),
+              textAlign: TextAlign.center,
+              style: QuizTextStyles.poppins(size: 12, color: c.inkMuted),
+            ),
+          ),
+        // The relief of the button.
+        const SizedBox(height: 6),
+      ],
     );
   }
 
