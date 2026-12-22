@@ -222,7 +222,12 @@ void main() {
     await queue.runReady();
     expect(calls, 1, reason: 'not yet');
     now = now.add(const Duration(minutes: 1));
-    await Future<void>.delayed(const Duration(milliseconds: 400));
+    // The timer is real: wait for its effect, not for a fixed time.
+    final limit = Stopwatch()..start();
+    while ((await db.db.query(QuizSchema.audioDownloadQueue)).isNotEmpty &&
+        limit.elapsed < const Duration(seconds: 10)) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
     expect(calls, 2);
     expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
     await queue.dispose();
