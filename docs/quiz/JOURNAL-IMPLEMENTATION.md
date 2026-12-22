@@ -367,7 +367,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| F1 | Défi 3 vies | Fait, point A à valider | COMMIT_F1 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
+| F1 | Défi 3 vies | Fait, point A à valider | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
 | U1 | Duel face à face | À faire | |  |
 | P1 | Mes performances | À faire | |  |
 | P2 | Badges | À faire | |  |
