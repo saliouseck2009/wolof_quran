@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:uuid/uuid.dart';
 
+import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/duel_match.dart';
@@ -98,6 +99,7 @@ class _DuelGameState extends State<_DuelGame>
   @override
   void initState() {
     super.initState();
+    _logStart();
     _ticker = createTicker(_tick)..start();
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
     unawaited(
@@ -127,7 +129,16 @@ class _DuelGameState extends State<_DuelGame>
 
   int get _seconds => (_match.remaining.inMilliseconds / 1000).ceil();
 
+  void _logStart() => analytics.logEvent(AnalyticsEvents.quizStart, {
+    'game': 'duel',
+    'resumed': false,
+  });
+
   Future<void> _save() async {
+    analytics.logEvent(AnalyticsEvents.quizComplete, {
+      'game': 'duel',
+      'answered': _match.items.length,
+    });
     try {
       await widget.duel.save(
         id: _id,
@@ -160,6 +171,7 @@ class _DuelGameState extends State<_DuelGame>
       setState(() {
         _match = DuelMatch(items: items, rules: widget.rules);
         _id = const Uuid().v4();
+        _logStart();
         _seen.addAll(items.map((item) => item.knowledgeKey));
       });
     } finally {

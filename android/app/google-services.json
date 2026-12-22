@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "941281126306",
+    "project_id": "coran-wolof-app",
+    "storage_bucket": "coran-wolof-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941281126306:android:caad1413f93dcb0bd834fb",
+        "android_client_info": {
+          "package_name": "com.saliouseck.wolofquran"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoNefFUhJR1W8Pkld4D8Q5NqvHfA-dFUU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

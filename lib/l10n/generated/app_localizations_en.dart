@@ -654,21 +654,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyIntro =>
-      'Wolof Quran does not collect, store, or transmit any personal data. Your privacy is fully respected.';
+      'Wolof Quran asks for no account, name or email address. Usage statistics are only sent if you agree, and you can change your mind at any time.';
 
   @override
   String get privacyPolicyLocalDataTitle => 'Data stored on your device';
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'All your data stays on your device and is never sent to any server:\n\n- Your preferences (language, theme, font size, selected reciter)\n- Downloaded audio files\n- Bookmarks and reading progress';
+      'This data stays on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.';
 
   @override
   String get privacyPolicyInternetTitle => 'Internet access';
 
   @override
   String get privacyPolicyInternetBody =>
-      'The app uses an internet connection solely to:\n\n- Download Quran audio recitations\n- Check for app updates\n\nNo personal information is sent during these operations.';
+      'The app uses an internet connection to:\n\n- Download Quran audio recitations and the quiz content\n- Check for updates and settings of the app\n- Send statistics, if you agreed to them';
 
   @override
   String get privacyPolicyPermissionsTitle => 'Permissions';
@@ -689,7 +689,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyChildrenBody =>
-      'Since the app does not collect any personal data, it is safe for users of all ages, including children.';
+      'The app is suitable for all ages and has no advertising. For a child, a parent should answer the question about statistics; without agreement, nothing is sent.';
+
+  @override
+  String get analyticsConsentTitle => 'Help us improve the app';
+
+  @override
+  String get analyticsConsentBody =>
+      'Do you agree to send usage statistics and crash reports? The app works the same way if you decline.';
+
+  @override
+  String get analyticsConsentCollected =>
+      'What is sent: pages opened, surahs read or listened to, games played, downloads and errors, with an identifier specific to the app, without your name.';
+
+  @override
+  String get analyticsConsentNever =>
+      'Never sent: your searches, the names of your goals and your bookmarks. No advertising.';
+
+  @override
+  String get analyticsConsentChange =>
+      'You can change your mind at any time in the settings.';
+
+  @override
+  String get analyticsConsentAccept => 'I agree';
+
+  @override
+  String get analyticsConsentRefuse => 'I decline';
+
+  @override
+  String get analyticsSetting => 'Usage statistics';
+
+  @override
+  String get analyticsSettingSubtitle => 'Help improve the app';
+
+  @override
+  String get privacyPolicyAnalyticsTitle => 'Statistics and crash reports';
+
+  @override
+  String get privacyPolicyAnalyticsBody =>
+      'Only if you agree, the app sends to Google Firebase (Analytics and Crashlytics):\n\n- Pages opened, surahs read or listened to, games played, downloads and shares\n- The phone model, the system and app versions, the language and the approximate country\n- Errors and crashes\n\nThis data carries an identifier specific to the app, without your name or email address. It shows the use of a Quran app, which may suggest your religion: that is why nothing is sent without your agreement. It is only used to improve the app, never for advertising, and may be processed outside your country.\n\nYour searches, the names of your goals and your bookmarks are never sent.\n\nYou can withdraw your agreement at any time in Settings > Usage statistics: sending stops and the identifier is erased from the phone. To ask for the deletion of data already sent, write to us.';
 
   @override
   String get privacyPolicyContactTitle => 'Contact';

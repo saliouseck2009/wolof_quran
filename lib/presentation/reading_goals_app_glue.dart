@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../core/analytics/analytics.dart';
 import '../core/navigation/app_routes.dart';
 import '../core/navigation/mushaf_arguments.dart';
 import '../core/services/reading_reminder_service.dart';
@@ -86,6 +87,7 @@ class _ReadingGoalsLifecycleState extends State<ReadingGoalsLifecycle> {
   }
 
   Future<void> _onReminderTap(String payload) async {
+    analytics.logEvent(AnalyticsEvents.reminderOpen, {'kind': 'reading'});
     final cubit = context.read<ReadingGoalsCubit>();
     if (cubit.state.isLoading) {
       await cubit.stream.firstWhere((state) => !state.isLoading);

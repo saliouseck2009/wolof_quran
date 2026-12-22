@@ -5,6 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wolof_quran/core/analytics/analytics.dart';
+import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
 import 'package:wolof_quran/core/helpers/bloc_observer.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
@@ -38,10 +41,13 @@ import 'core/navigation/route_observers.dart';
 import 'core/config/theme/seasonal_theme.dart';
 import 'core/config/theme/theme.dart';
 import 'core/config/localization/localization_service.dart';
+import 'presentation/analytics/analytics_bloc_observer.dart';
+import 'presentation/cubits/analytics_consent_cubit.dart';
 import 'presentation/cubits/language_cubit.dart';
 import 'presentation/cubits/seasonal_theme_cubit.dart';
 import 'presentation/cubits/theme_cubit.dart';
 import 'presentation/views/quiz/quiz_notification_taps.dart';
+import 'presentation/widgets/analytics/analytics_consent_prompt.dart';
 import 'presentation/widgets/seasonal/seasonal_theme_lifecycle.dart';
 import 'l10n/generated/app_localizations.dart';
 
@@ -52,7 +58,10 @@ void main() async {
   }
   await setupDependencies();
   await initializeDateFormatting();
-  if (kDebugMode) Bloc.observer = SimpleBlocObserver();
+  reportUncaughtErrors();
+  Bloc.observer = AnalyticsBlocObserver(
+    next: kDebugMode ? SimpleBlocObserver() : null,
+  );
   runApp(const MyApp());
   // Media-button launches can have no visible activity or first frame.
   unawaited(initializeBackgroundAudio());
@@ -62,6 +71,9 @@ void main() async {
   unawaited(locator<SyncQuizReminderUseCase>()());
 }
 
+/// Kept out of the build: a new observer at each rebuild would lose routes.
+final _screenViews = AnalyticsNavigatorObserver();
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -69,6 +81,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(
+          lazy: false,
+          create: (context) => AnalyticsConsentCubit(
+            prefs: locator<SharedPreferences>(),
+            service: locator<AnalyticsService>(),
+          ),
+        ),
         BlocProvider(create: (context) => LanguageCubit()),
         BlocProvider(create: (context) => ThemeCubit()),
         BlocProvider(
@@ -157,73 +176,78 @@ class MyApp extends StatelessWidget {
             child: SeasonalThemeLifecycle(
               child: ReadingGoalsLifecycle(
                 child: QuizNotificationTaps(
-                  child: BlocBuilder<LanguageCubit, Locale>(
-                    builder: (context, locale) {
-                      return BlocBuilder<ThemeCubit, ThemeMode>(
-                        builder: (context, themeMode) {
-                          // The season only swaps the palette: the user's light
-                          // or dark choice still applies.
-                          final season = context
-                              .select<SeasonalThemeCubit, SeasonalTheme>(
-                                (cubit) => cubit.state.active,
-                              );
-                          final appTheme = MaterialTheme(season: season);
-                          return MaterialApp(
-                            navigatorKey: AppRoutes.navigatorKey,
-                            onGenerateTitle: (context) {
-                              return AppLocalizations.of(context)?.appTitle ??
-                                  'Wolof Quran';
-                            },
-                            debugShowCheckedModeBanner: false,
+                  child: AnalyticsConsentPrompt(
+                    child: BlocBuilder<LanguageCubit, Locale>(
+                      builder: (context, locale) {
+                        return BlocBuilder<ThemeCubit, ThemeMode>(
+                          builder: (context, themeMode) {
+                            // The season only swaps the palette: the user's light
+                            // or dark choice still applies.
+                            final season = context
+                                .select<SeasonalThemeCubit, SeasonalTheme>(
+                                  (cubit) => cubit.state.active,
+                                );
+                            final appTheme = MaterialTheme(season: season);
+                            return MaterialApp(
+                              navigatorKey: AppRoutes.navigatorKey,
+                              onGenerateTitle: (context) {
+                                return AppLocalizations.of(context)?.appTitle ??
+                                    'Wolof Quran';
+                              },
+                              debugShowCheckedModeBanner: false,
 
-                            // Localization setup
-                            locale: locale,
-                            supportedLocales:
-                                LocalizationService.supportedLocales,
-                            localizationsDelegates: const [
-                              AppLocalizations.delegate,
-                              GlobalMaterialLocalizations.delegate,
-                              GlobalWidgetsLocalizations.delegate,
-                              GlobalCupertinoLocalizations.delegate,
-                            ],
+                              // Localization setup
+                              locale: locale,
+                              supportedLocales:
+                                  LocalizationService.supportedLocales,
+                              localizationsDelegates: const [
+                                AppLocalizations.delegate,
+                                GlobalMaterialLocalizations.delegate,
+                                GlobalWidgetsLocalizations.delegate,
+                                GlobalCupertinoLocalizations.delegate,
+                              ],
 
-                            // Theme setup
-                            theme: appTheme.light(),
-                            darkTheme: appTheme.dark(),
-                            themeMode: themeMode,
-                            builder: (context, child) {
-                              final theme = Theme.of(context);
-                              final isDark =
-                                  theme.brightness == Brightness.dark;
-                              final icons = isDark
-                                  ? Brightness.light
-                                  : Brightness.dark;
-                              return AnnotatedRegion<SystemUiOverlayStyle>(
-                                value: SystemUiOverlayStyle(
-                                  statusBarIconBrightness: icons,
-                                  statusBarBrightness: theme.brightness,
-                                  systemNavigationBarIconBrightness: icons,
-                                ),
-                                child: ColoredBox(
-                                  color: theme.colorScheme.surface,
-                                  child: SafeArea(
-                                    top: false,
-                                    bottom:
-                                        defaultTargetPlatform ==
-                                        TargetPlatform.android,
-                                    left: false,
-                                    right: false,
-                                    child: child ?? const SizedBox.shrink(),
+                              // Theme setup
+                              theme: appTheme.light(),
+                              darkTheme: appTheme.dark(),
+                              themeMode: themeMode,
+                              builder: (context, child) {
+                                final theme = Theme.of(context);
+                                final isDark =
+                                    theme.brightness == Brightness.dark;
+                                final icons = isDark
+                                    ? Brightness.light
+                                    : Brightness.dark;
+                                return AnnotatedRegion<SystemUiOverlayStyle>(
+                                  value: SystemUiOverlayStyle(
+                                    statusBarIconBrightness: icons,
+                                    statusBarBrightness: theme.brightness,
+                                    systemNavigationBarIconBrightness: icons,
                                   ),
-                                ),
-                              );
-                            },
-                            onGenerateRoute: AppRoutes.onGenerateRoutes,
-                            navigatorObservers: [modalRouteObserver],
-                          );
-                        },
-                      );
-                    },
+                                  child: ColoredBox(
+                                    color: theme.colorScheme.surface,
+                                    child: SafeArea(
+                                      top: false,
+                                      bottom:
+                                          defaultTargetPlatform ==
+                                          TargetPlatform.android,
+                                      left: false,
+                                      right: false,
+                                      child: child ?? const SizedBox.shrink(),
+                                    ),
+                                  ),
+                                );
+                              },
+                              onGenerateRoute: AppRoutes.onGenerateRoutes,
+                              navigatorObservers: [
+                                modalRouteObserver,
+                                _screenViews,
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wolof_quran/core/analytics/analytics_service.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
+import 'package:wolof_quran/presentation/cubits/analytics_consent_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/language_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/seasonal_theme_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/theme_cubit.dart';
@@ -145,6 +147,11 @@ void main() {
       final seasonalThemeCubit = SeasonalThemeCubit(
         repository: FakeSeasonalThemeRepository(),
       );
+      final consentCubit = AnalyticsConsentCubit(
+        prefs: await SharedPreferences.getInstance(),
+        service: const NoopAnalyticsService(),
+      );
+      addTearDown(consentCubit.close);
       addTearDown(languageCubit.close);
       addTearDown(themeCubit.close);
       addTearDown(seasonalThemeCubit.close);
@@ -155,6 +162,7 @@ void main() {
             BlocProvider.value(value: languageCubit),
             BlocProvider.value(value: themeCubit),
             BlocProvider.value(value: seasonalThemeCubit),
+            BlocProvider.value(value: consentCubit),
           ],
           child: MaterialApp(
             locale: const Locale('fr'),

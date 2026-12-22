@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/config/app_links.dart';
@@ -177,7 +178,10 @@ class SupportPage extends StatelessWidget {
                     qrData: config.waveUrl,
                     actionLabel: config.waveLabel,
                     actionIcon: Icons.open_in_new_rounded,
-                    onAction: () => _openUrl(config.waveUrl),
+                    onAction: () {
+                      _logSupport('wave');
+                      _openUrl(config.waveUrl);
+                    },
                   ),
 
                   const SizedBox(height: 16),
@@ -193,11 +197,14 @@ class SupportPage extends StatelessWidget {
                     qrData: config.piSpiQrData,
                     copyableId: config.piSpiText,
                     copyLabel: localizations.copyId,
-                    onCopy: () => _copyToClipboard(
-                      context,
-                      config.piSpiText,
-                      localizations,
-                    ),
+                    onCopy: () {
+                      _logSupport('pi_spi');
+                      _copyToClipboard(
+                        context,
+                        config.piSpiText,
+                        localizations,
+                      );
+                    },
                   ),
                 ],
               ),
@@ -228,6 +235,10 @@ class SupportPage extends StatelessWidget {
   }
 }
 
+/// Which way of contributing was touched, never an amount.
+void _logSupport(String method) =>
+    analytics.logEvent(AnalyticsEvents.supportAction, {'method': method});
+
 /// Shown on iOS while the Apple contribution is off: presents the project and
 /// opens the external support web page in Safari.
 class _IosWebSupportView extends StatelessWidget {
@@ -250,6 +261,7 @@ class _IosWebSupportView extends StatelessWidget {
   });
 
   Future<void> _openPage() async {
+    _logSupport('web_page');
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -549,6 +561,7 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
   Future<void> _buy() async {
     final product = _product;
     if (product == null || _purchasing) return;
+    _logSupport('apple');
     setState(() {
       _purchasing = true;
       _error = null;

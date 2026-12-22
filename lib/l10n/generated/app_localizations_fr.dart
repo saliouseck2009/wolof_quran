@@ -663,7 +663,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyIntro =>
-      'Coran Wolof ne collecte, ne stocke et ne transmet aucune donnée personnelle. Votre vie privée est entièrement respectée.';
+      'Coran Wolof ne demande ni compte, ni nom, ni adresse e-mail. Des statistiques d\'utilisation ne sont envoyées que si vous l\'acceptez, et vous pouvez changer d\'avis à tout moment.';
 
   @override
   String get privacyPolicyLocalDataTitle =>
@@ -671,14 +671,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'Toutes vos données restent sur votre appareil et ne sont jamais envoyées à un serveur :\n\n- Vos préférences (langue, thème, taille de police, récitateur choisi)\n- Les fichiers audio téléchargés\n- Les signets et la progression de lecture';
+      'Ces données restent sur votre appareil :\n\n- Les fichiers audio téléchargés\n- Les signets, les objectifs et la progression de lecture\n- Vos réponses et votre progression dans le quiz\n- Vos préférences (langue, thème, taille de police, récitateur choisi)\n\nSi vous acceptez les statistiques, la langue, le thème, la traduction et le récitateur choisis y sont joints, avec des chiffres d\'usage comme le nombre de pages lues ou le score d\'une partie.';
 
   @override
   String get privacyPolicyInternetTitle => 'Accès Internet';
 
   @override
   String get privacyPolicyInternetBody =>
-      'L\'application utilise une connexion Internet uniquement pour :\n\n- Télécharger les récitations audio du Coran\n- Vérifier les mises à jour de l\'application\n\nAucune information personnelle n\'est envoyée lors de ces opérations.';
+      'L\'application utilise une connexion Internet pour :\n\n- Télécharger les récitations audio du Coran et le contenu du quiz\n- Vérifier les mises à jour et les réglages de l\'application\n- Envoyer les statistiques, si vous les avez acceptées';
 
   @override
   String get privacyPolicyPermissionsTitle => 'Permissions';
@@ -699,7 +699,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyChildrenBody =>
-      'Puisque l\'application ne collecte aucune donnée personnelle, elle est sûre pour les utilisateurs de tous âges, y compris les enfants.';
+      'L\'application convient à tous les âges et ne contient pas de publicité. Pour un enfant, c\'est à un parent de répondre à la demande sur les statistiques ; sans accord, rien n\'est envoyé.';
+
+  @override
+  String get analyticsConsentTitle => 'Aidez-nous à améliorer l\'app';
+
+  @override
+  String get analyticsConsentBody =>
+      'Acceptez-vous d\'envoyer des statistiques d\'utilisation et des rapports de plantage ? L\'app marche de la même façon si vous refusez.';
+
+  @override
+  String get analyticsConsentCollected =>
+      'Ce qui est envoyé : pages ouvertes, sourates lues ou écoutées, jeux joués, téléchargements et erreurs, avec un identifiant propre à l\'app, sans votre nom.';
+
+  @override
+  String get analyticsConsentNever =>
+      'Jamais envoyés : vos recherches, le nom de vos objectifs et vos signets. Aucune publicité.';
+
+  @override
+  String get analyticsConsentChange =>
+      'Vous pouvez changer d\'avis à tout moment dans les paramètres.';
+
+  @override
+  String get analyticsConsentAccept => 'J\'accepte';
+
+  @override
+  String get analyticsConsentRefuse => 'Je refuse';
+
+  @override
+  String get analyticsSetting => 'Statistiques d\'utilisation';
+
+  @override
+  String get analyticsSettingSubtitle => 'Aider à améliorer l\'app';
+
+  @override
+  String get privacyPolicyAnalyticsTitle =>
+      'Statistiques et rapports de plantage';
+
+  @override
+  String get privacyPolicyAnalyticsBody =>
+      'Seulement si vous l\'acceptez, l\'application envoie à Google Firebase (Analytics et Crashlytics) :\n\n- Les pages ouvertes, les sourates lues ou écoutées, les jeux joués, les téléchargements et les partages\n- Le modèle du téléphone, la version du système et de l\'application, la langue et le pays approximatif\n- Les erreurs et les plantages\n\nCes données portent un identifiant propre à l\'application, sans votre nom ni votre adresse e-mail. Elles montrent l\'usage d\'une application du Coran, ce qui peut laisser supposer votre religion : c\'est pourquoi rien n\'est envoyé sans votre accord. Elles servent uniquement à améliorer l\'application, jamais à la publicité, et peuvent être traitées hors de votre pays.\n\nVos recherches, le nom de vos objectifs et vos signets ne sont jamais envoyés.\n\nVous pouvez retirer votre accord à tout moment dans Paramètres > Statistiques d\'utilisation : l\'envoi s\'arrête et l\'identifiant est effacé du téléphone. Pour demander la suppression de données déjà envoyées, écrivez-nous.';
 
   @override
   String get privacyPolicyContactTitle => 'Contact';

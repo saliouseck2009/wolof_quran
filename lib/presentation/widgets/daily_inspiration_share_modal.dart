@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/config/app_links.dart';
 import '../../core/config/theme/seasonal_theme.dart';
 import '../../core/services/verse_video_builder.dart';
@@ -1439,6 +1440,10 @@ class _DailyInspirationShareModalState
         text: shareText,
         sharePositionOrigin: _shareOrigin(originKey),
       );
+      analytics.logEvent(AnalyticsEvents.contentShare, {
+        'content': isVideoShare ? 'verse_video' : 'verse_image',
+        'status': result.status.name,
+      });
 
       if (!mounted) return;
       _handleShareResult(result);

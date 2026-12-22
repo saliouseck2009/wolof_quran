@@ -53,6 +53,9 @@ import 'domain/usecases/get_cached_audio_availability_usecase.dart';
 import 'domain/usecases/mark_audio_updates_seen_usecase.dart';
 
 // Services
+import 'core/analytics/analytics.dart';
+import 'core/analytics/audio_analytics.dart';
+import 'core/analytics/download_analytics.dart';
 import 'core/services/audio_player_service.dart';
 import 'core/services/audio_coordinator.dart';
 import 'core/services/tafsir_verse_player.dart';
@@ -141,7 +144,9 @@ Future<void> setupDependencies() async {
   locator.registerLazySingleton<Dio>(() => Dio());
 
   // Services
+  locator.registerSingleton<AnalyticsService>(createAnalyticsService());
   final audioPlayerService = AudioPlayerService();
+  AudioAnalytics.follow(audioPlayerService);
   locator.registerSingleton<AudioPlayerService>(audioPlayerService);
   final quizRecitationPlayer = QuizRecitationPlayer();
   locator.registerSingleton<QuizRecitationPlayer>(quizRecitationPlayer);
@@ -247,6 +252,7 @@ Future<void> setupDependencies() async {
       downloadRepository: locator<DownloadRepository>(),
     ),
   );
+  DownloadAnalytics.follow(locator<AudioDownloadQueueService>());
 
   // The only owner of the notifications plugin, shared by the reading
   // reminders and the quiz.
@@ -262,6 +268,7 @@ Future<void> setupDependencies() async {
 
   // Remote Config
   final prefs = await SharedPreferences.getInstance();
+  locator.registerSingleton<SharedPreferences>(prefs);
   final remoteConfigService = RemoteConfigService(
     dio: locator<Dio>(),
     prefs: prefs,

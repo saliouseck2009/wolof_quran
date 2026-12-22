@@ -11,6 +11,7 @@ import 'privacy_policy_page.dart';
 import 'support_page.dart';
 import '../cubits/language_cubit.dart';
 import '../cubits/theme_cubit.dart';
+import '../widgets/settings/analytics_settings_item.dart';
 import '../widgets/settings/seasonal_theme_settings_item.dart';
 import '../widgets/settings/settings_choice_menu_item.dart';
 import '../widgets/settings/settings_header.dart';
@@ -206,6 +207,8 @@ class _SettingsMenu extends StatelessWidget {
           onTap: onShowPrivacyPolicy,
           showArrow: true,
         ),
+        const SizedBox(height: 16),
+        const AnalyticsSettingsItem(),
         const SizedBox(height: 16),
       ],
     );

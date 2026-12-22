@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/analytics/analytics.dart';
 import '../../../core/quiz/quiz_config.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -47,7 +48,7 @@ class _ReminderSharePageState extends State<ReminderSharePage> {
     try {
       final file = await renderReminderImage(_imageKey, card.id);
       if (file == null) return;
-      await Share.shareXFiles(
+      final result = await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
         text: l.reminderShareMessage(
           card.title,
@@ -57,6 +58,10 @@ class _ReminderSharePageState extends State<ReminderSharePage> {
         ),
         sharePositionOrigin: _origin(),
       );
+      analytics.logEvent(AnalyticsEvents.contentShare, {
+        'content': card.kind.name,
+        'status': result.status.name,
+      });
     } catch (e) {
       debugPrint('ReminderShare: not shared — $e');
     } finally {

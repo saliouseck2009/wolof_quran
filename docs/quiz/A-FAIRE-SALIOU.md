@@ -20,6 +20,16 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 
+### Statistiques d'utilisation (détails : `docs/analytics.md`)
+
+- [x] **Google Analytics activé** par Saliou le 22/12, projet `coran-wolof-app`. Les fichiers de configuration n'ont pas changé.
+- [x] **Événements vus dans DebugView** par Saliou le 22/12 (Android).
+- [ ] Regarder une fois dans Crashlytics que le plantage de test `CrashedByAdbException` est là, puis le fermer.
+- [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
+- [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques.
+- [ ] **Relire les textes arabes** de l'accord, du réglage et de la politique (`lib/l10n/app_ar.arb`, écrits par Claude).
+- [ ] Limiter les deux clés API Firebase à l'app Android et à l'app iOS (Google Cloud > Identifiants). Conseillé, non bloquant.
+
 ## 2. Une fois la version acceptée
 
 - [ ] **Ouvrir le quiz** : ajouter `"quiz_enabled": true` dans le Gist lu par `RemoteConfigService` (`support_config.json`). S'ouvrent alors les jeux de la vague 1 : question du jour, récits, manche rapide, Après l'écoute, révision, et Mes performances.

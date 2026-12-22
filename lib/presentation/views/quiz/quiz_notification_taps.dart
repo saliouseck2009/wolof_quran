@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/services/app_notifications.dart';
@@ -57,6 +58,7 @@ class _QuizNotificationTapsState extends State<QuizNotificationTaps> {
     final navigator =
         (widget.navigatorKey ?? AppRoutes.navigatorKey).currentState;
     if (navigator == null) return;
+    analytics.logEvent(AnalyticsEvents.reminderOpen, {'kind': 'quiz'});
     if (payload == QuizNotificationPayload.dailyQuestion) {
       navigator.pushNamed(
         QuizEntryPage.routeName,

@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -893,11 +894,15 @@ class _MedalSharePageState extends State<MedalSharePage> {
     try {
       final file = await renderMedalImage(_imageKey, data.medal.id);
       if (file == null) return;
-      await Share.shareXFiles(
+      final result = await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
         text: data.medal.shareText,
         sharePositionOrigin: _origin(),
       );
+      analytics.logEvent(AnalyticsEvents.contentShare, {
+        'content': 'medal',
+        'status': result.status.name,
+      });
     } catch (e) {
       debugPrint('MedalShare: not shared — $e');
     } finally {

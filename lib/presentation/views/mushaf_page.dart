@@ -19,6 +19,7 @@ import '../../core/navigation/create_reading_goal_arguments.dart';
 import '../../core/navigation/route_observers.dart';
 import '../../core/reading/practice_page_timer.dart';
 import '../../domain/usecases/practice_activity_usecases.dart';
+import '../../core/analytics/reading_session_analytics.dart';
 import '../../domain/entities/reading_session.dart';
 import '../../domain/entities/reading_validation.dart';
 import '../cubits/quran_settings_cubit.dart';
@@ -104,9 +105,13 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   Timer? _pageViewedDebounce;
 
   /// Days of practice: a page read here counts, with or without a goal.
-  final PracticePageTimer _practice = PracticePageTimer(
-    onPageRead: (_) => locator<RecordReadingPageUseCase>()(),
+  late final PracticePageTimer _practice = PracticePageTimer(
+    onPageRead: (_) {
+      _readingStats.onPageRead();
+      locator<RecordReadingPageUseCase>()();
+    },
   );
+  final ReadingSessionAnalytics _readingStats = ReadingSessionAnalytics();
 
   /// The tracker only runs while both the app and this route are visible.
   bool _appVisible = true;
@@ -165,6 +170,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     _lifecycleListener.dispose();
     _pageViewedDebounce?.cancel();
     _practice.dispose();
+    if (_appVisible) _readingStats.end(withGoal: _tracker.goalId != null);
     _tracker.dispose();
     _closeSession();
     WakelockPlus.disable();
@@ -186,6 +192,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     _routeVisible = visible;
     _tracker.onVisibilityChanged(_appVisible && _routeVisible);
     _practice.setVisible(_appVisible && _routeVisible);
+    _readingStats.setVisible(_appVisible && _routeVisible);
   }
 
   void _setAppVisible(bool visible) {
@@ -197,9 +204,11 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     _practice.setVisible(_appVisible && _routeVisible);
     // Sessions map to foreground stretches, so a killed app leaves nothing
     // half written.
+    _readingStats.setVisible(_appVisible && _routeVisible);
     if (visible) {
       _openSession(_tracker.goalId);
     } else {
+      _readingStats.end(withGoal: _tracker.goalId != null);
       _closeSession();
     }
   }
