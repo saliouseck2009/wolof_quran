@@ -12,6 +12,7 @@ import '../../entities/quiz/surah_facts_catalog.dart';
 import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/surah_facts_repository.dart';
+import '../../repositories/quiz/surah_test_repository.dart';
 
 enum SurahCollectionState { toDiscover, inProgress, completed }
 
@@ -27,11 +28,15 @@ class CollectedSurah extends Equatable {
   /// The facts to find, in order, and whether they are.
   final Map<SurahFactKind, bool> facts;
 
+  /// When the medal of its test was earned.
+  final DateTime? medalAt;
+
   const CollectedSurah({
     required this.surah,
     required this.name,
     required this.meaning,
     required this.facts,
+    this.medalAt,
   });
 
   int get foundCount => facts.values.where((found) => found).length;
@@ -53,7 +58,7 @@ class CollectedSurah extends Equatable {
   }
 
   @override
-  List<Object?> get props => [surah, name, meaning, facts];
+  List<Object?> get props => [surah, name, meaning, facts, medalAt];
 }
 
 /// The 114 surahs, in order.
@@ -76,20 +81,23 @@ class SurahCollection extends Equatable {
 class LoadCollectionUseCase {
   final SurahFactsRepository _facts;
   final QuizProgressRepository _progress;
+  final SurahTestRepository? _tests;
 
-  LoadCollectionUseCase(this._facts, this._progress);
+  LoadCollectionUseCase(this._facts, this._progress, [this._tests]);
 
   /// Null when the `sourates` pack is not installed.
   Future<SurahCollection?> call() async {
     final catalog = await _facts.catalog();
     if (catalog == null) return null;
     final found = await _progress.correctKnowledgeKeys('sourate:');
+    final medals = await _tests?.medals() ?? const <int, DateTime>{};
     return SurahCollection([
       for (var surah = 1; surah <= SurahFactsCatalog.surahCount; surah++)
         CollectedSurah(
           surah: surah,
           name: catalog.names[surah] ?? '$surah',
           meaning: catalog.meanings[surah],
+          medalAt: medals[surah],
           facts: {
             for (final kind in catalog.kindsOf(surah))
               kind: found.contains(kind.key(surah).value),

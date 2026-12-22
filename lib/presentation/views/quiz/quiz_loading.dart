@@ -3,6 +3,27 @@ import 'package:flutter/material.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 
+/// Calls [onReturn] each time the page is back on screen. Awaiting
+/// `pushNamed` is not enough: it ends as soon as the page opened is replaced
+/// (a game by its result, then by the next game).
+mixin ReloadOnReturn<W extends StatefulWidget> on State<W> {
+  bool _wasCurrent = true;
+
+  void onReturn();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final current = ModalRoute.isCurrentOf(context) ?? true;
+    if (current && !_wasCurrent) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) onReturn();
+      });
+    }
+    _wasCurrent = current;
+  }
+}
+
 /// Loads [future] and builds the page with its value; a spinner while
 /// loading, the error (debug text of the prototype) when it fails.
 class QuizLoading<T> extends StatefulWidget {
@@ -10,14 +31,28 @@ class QuizLoading<T> extends StatefulWidget {
   final Widget Function(BuildContext context, T value, VoidCallback reload)
   builder;
 
-  const QuizLoading({super.key, required this.load, required this.builder});
+  /// Loads again when the page is back on screen: for the pages that show a
+  /// progress, not for the games.
+  final bool reloadOnReturn;
+
+  const QuizLoading({
+    super.key,
+    required this.load,
+    required this.builder,
+    this.reloadOnReturn = false,
+  });
 
   @override
   State<QuizLoading<T>> createState() => _QuizLoadingState<T>();
 }
 
-class _QuizLoadingState<T> extends State<QuizLoading<T>> {
+class _QuizLoadingState<T> extends State<QuizLoading<T>> with ReloadOnReturn {
   late Future<T> _future = widget.load();
+
+  @override
+  void onReturn() {
+    if (widget.reloadOnReturn) _reload();
+  }
 
   void _reload() {
     if (!mounted) return;

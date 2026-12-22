@@ -32,12 +32,20 @@ class QuizAnswerButton extends StatelessWidget {
   /// removed).
   final VoidCallback? onTap;
 
+  /// A verse in Arabic: right to left, in the Quran font.
+  final bool arabic;
+
+  /// Smaller text: a long verse among the answers.
+  final bool compact;
+
   const QuizAnswerButton({
     super.key,
     required this.letter,
     required this.text,
     this.state = QuizAnswerState.normal,
     this.onTap,
+    this.arabic = false,
+    this.compact = false,
   });
 
   @override
@@ -121,11 +129,18 @@ class QuizAnswerButton extends StatelessWidget {
               Expanded(
                 child: Text(
                   text,
-                  style: QuizTextStyles.poppins(
-                    weight: FontWeight.w600,
-                    color: textInk,
-                    decoration: removed ? TextDecoration.lineThrough : null,
-                  ),
+                  textDirection: arabic ? TextDirection.rtl : null,
+                  textAlign: arabic ? TextAlign.right : null,
+                  style: arabic
+                      ? QuizTextStyles.arabic(size: 23, color: textInk)
+                      : QuizTextStyles.poppins(
+                          size: compact ? 14 : 16,
+                          weight: FontWeight.w600,
+                          color: textInk,
+                          decoration: removed
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
                 ),
               ),
             ],

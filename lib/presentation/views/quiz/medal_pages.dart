@@ -6,15 +6,21 @@ import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:quran/quran.dart' as quran;
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/quiz_features.dart';
+import '../../../domain/entities/quiz/surah_facts_catalog.dart';
+import '../../../domain/repositories/quiz/surah_test_repository.dart';
+import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'collection_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recit_page.dart';
@@ -23,22 +29,141 @@ import 'recit_page.dart';
 String medalDate(DateTime at) =>
     DateFormat('d MMMM', 'fr').format(at.toLocal());
 
-class _MedalData {
-  final RecitMedal medal;
-  final List<RecitMedal> all;
-  final QuizTexts texts;
+/// What the medal screens show, for a story or for a surah.
+class MedalView {
+  /// The story, or `sourate-67`.
+  final String id;
+  final String arabic;
 
-  const _MedalData(this.medal, this.all, this.texts);
+  /// Surah number, on the pill of the coin.
+  final int? surah;
 
-  int get earnedCount => all.where((m) => m.earned).length;
+  final String title;
+  final String text;
+  final DateTime? earnedAt;
+
+  /// Three numbers and what they count.
+  final List<(String, String)> figures;
+
+  final String shareText;
+
+  /// Under the name on the shared image.
+  final String imageLine;
+  final String imageDiscover;
+
+  const MedalView({
+    required this.id,
+    required this.arabic,
+    required this.title,
+    required this.text,
+    required this.earnedAt,
+    required this.figures,
+    required this.shareText,
+    required this.imageLine,
+    required this.imageDiscover,
+    this.surah,
+  });
 }
 
-Future<_MedalData> _loadMedal(QuizServices services, String recitId) async {
+class _MedalData {
+  final MedalView medal;
+  final int earnedCount;
+  final int total;
+  final QuizTexts texts;
+
+  const _MedalData(this.medal, this.earnedCount, this.total, this.texts);
+}
+
+Future<_MedalData> _loadMedal(QuizServices services, String id) async {
+  final texts = await services.textsRepository.texts();
+  if (id.startsWith('sourate-')) {
+    final surah = int.parse(id.substring('sourate-'.length));
+    final tests = services.surahTests!;
+    final overview = await tests.load(surah);
+    final results = await tests.repository.results(surah);
+    final count = (await tests.repository.medals()).length;
+    int sum(int Function(SurahTestResult result) value) =>
+        results.fold(0, (total, result) => total + value(result));
+    return _MedalData(
+      MedalView(
+        id: id,
+        arabic: quran.getSurahNameArabic(surah),
+        surah: surah,
+        title: overview.name,
+        text: texts.of(QuizTextKeys.bilansMedailleSourateTexte),
+        earnedAt: overview.medalAt,
+        figures: [
+          (
+            '${sum((r) => r.bestScore)} / ${sum((r) => r.questionCount)}',
+            texts.of(QuizTextKeys.bilansMedailleMeilleurScore),
+          ),
+          (
+            '${overview.verseCount}',
+            texts.of(QuizTextKeys.bilansMedailleVersets),
+          ),
+          (
+            '${sum((r) => r.attempts)}',
+            texts.of(QuizTextKeys.bilansMedailleEssais),
+          ),
+        ],
+        shareText: texts.of(QuizTextKeys.partageMessageSourate, {
+          'sourate': overview.name,
+        }),
+        imageLine: count == 1
+            ? texts.of(QuizTextKeys.partageImageProgressionSouratesUne)
+            : texts.of(QuizTextKeys.partageImageProgressionSourates, {
+                'n': count,
+              }),
+        imageDiscover: texts.of(QuizTextKeys.partageImageDecouvreSourates),
+      ),
+      count,
+      SurahFactsCatalog.surahCount,
+      texts,
+    );
+  }
   final all = await services.medals();
+  final medal = all.firstWhere((m) => m.recit.id == id);
+  final recit = medal.recit;
+  final earned = all.where((m) => m.earned).length;
   return _MedalData(
-    all.firstWhere((m) => m.recit.id == recitId),
-    all,
-    await services.textsRepository.texts(),
+    MedalView(
+      id: id,
+      arabic: recit.nameAr,
+      title: recit.character,
+      text: texts.of(QuizTextKeys.bilansMedailleTexte, {
+        'prophete': recit.character,
+      }),
+      earnedAt: medal.earnedAt,
+      figures: [
+        (
+          '${medal.stars} / ${recit.maxStars}',
+          texts.of(QuizTextKeys.bilansMedailleEtoiles),
+        ),
+        (
+          '${medal.foundAlone} / ${recit.questionCount}',
+          texts.of(QuizTextKeys.bilansMedailleTrouveesSeul),
+        ),
+        (
+          recit.surahs.join(' · '),
+          texts.of(QuizTextKeys.bilansMedailleSourates),
+        ),
+      ],
+      shareText: texts.of(QuizTextKeys.partageMessageRecit, {
+        'prophete': recit.character,
+      }),
+      imageLine: earned == 1
+          ? texts.of(QuizTextKeys.partageImageProgressionUne, {
+              'total': all.length,
+            })
+          : texts.of(QuizTextKeys.partageImageProgression, {
+              'n': earned,
+              'total': all.length,
+            }),
+      imageDiscover: texts.of(QuizTextKeys.partageImageDecouvre),
+    ),
+    earned,
+    all.length,
+    texts,
   );
 }
 
@@ -66,7 +191,7 @@ class MedalUnlockPage extends StatelessWidget {
         final c = QuizColors.of(context);
         final texts = data.texts;
         final medal = data.medal;
-        final total = data.all.length;
+        final total = data.total;
         return Scaffold(
           backgroundColor: c.background,
           body: MedalRays(
@@ -90,7 +215,7 @@ class MedalUnlockPage extends StatelessWidget {
                       child: Column(
                         children: [
                           const SizedBox(height: 40),
-                          MedalCoin(arabic: medal.recit.nameAr),
+                          MedalCoin(arabic: medal.arabic, number: medal.surah),
                           const SizedBox(height: 28),
                           Text(
                             texts.of(QuizTextKeys.bilansMedailleNouvelle),
@@ -103,7 +228,7 @@ class MedalUnlockPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            medal.recit.character,
+                            medal.title,
                             style: QuizTextStyles.poppins(
                               size: 34,
                               weight: FontWeight.w800,
@@ -112,9 +237,7 @@ class MedalUnlockPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            texts.of(QuizTextKeys.bilansMedailleTexte, {
-                              'prophete': medal.recit.character,
-                            }),
+                            medal.text,
                             textAlign: TextAlign.center,
                             style: QuizTextStyles.poppins(
                               size: 15,
@@ -248,7 +371,7 @@ class MedalPage extends StatelessWidget {
                       child: Column(
                         children: [
                           const SizedBox(height: 30),
-                          MedalCoin(arabic: medal.recit.nameAr),
+                          MedalCoin(arabic: medal.arabic, number: medal.surah),
                           const SizedBox(height: 24),
                           if (earnedAt != null)
                             Text(
@@ -263,7 +386,7 @@ class MedalPage extends StatelessWidget {
                               ),
                             ),
                           Text(
-                            medal.recit.character,
+                            medal.title,
                             style: QuizTextStyles.poppins(
                               size: 34,
                               weight: FontWeight.w800,
@@ -271,9 +394,7 @@ class MedalPage extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            texts.of(QuizTextKeys.bilansMedailleTexte, {
-                              'prophete': medal.recit.character,
-                            }),
+                            medal.text,
                             textAlign: TextAlign.center,
                             style: QuizTextStyles.poppins(
                               size: 15,
@@ -284,28 +405,11 @@ class MedalPage extends StatelessWidget {
                           const SizedBox(height: 18),
                           Row(
                             children: [
-                              _Figure(
-                                value:
-                                    '${medal.stars} / ${medal.recit.maxStars}',
-                                label: texts.of(
-                                  QuizTextKeys.bilansMedailleEtoiles,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              _Figure(
-                                value:
-                                    '${medal.foundAlone} / ${medal.recit.questionCount}',
-                                label: texts.of(
-                                  QuizTextKeys.bilansMedailleTrouveesSeul,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              _Figure(
-                                value: medal.recit.surahs.join(' · '),
-                                label: texts.of(
-                                  QuizTextKeys.bilansMedailleSourates,
-                                ),
-                              ),
+                              for (final (i, (value, label))
+                                  in medal.figures.indexed) ...[
+                                if (i > 0) const SizedBox(width: 8),
+                                _Figure(value: value, label: label),
+                              ],
                             ],
                           ),
                         ],
@@ -328,13 +432,22 @@ class MedalPage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        _OutlineButton(
-                          label: texts.of(QuizTextKeys.bilansRejouerRecit),
-                          onPressed: () => Navigator.of(context).pushNamed(
-                            RecitPage.routeName,
-                            arguments: RecitArguments(recitId),
+                        if (medal.surah case final surah?)
+                          _OutlineButton(
+                            label: texts.of(QuizTextKeys.bilansVoirSourate),
+                            onPressed: () => Navigator.of(context).pushNamed(
+                              SurahCardPage.routeName,
+                              arguments: SurahCardArguments(surah),
+                            ),
+                          )
+                        else
+                          _OutlineButton(
+                            label: texts.of(QuizTextKeys.bilansRejouerRecit),
+                            onPressed: () => Navigator.of(context).pushNamed(
+                              RecitPage.routeName,
+                              arguments: RecitArguments(recitId),
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -355,21 +468,37 @@ class MedalsPage extends StatelessWidget {
 
   final QuizServices? services;
 
-  const MedalsPage({super.key, this.services});
+  /// Opened from the collection: its medals come before the stories.
+  final bool surahsFirst;
+
+  const MedalsPage({super.key, this.surahsFirst = false, this.services});
 
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(List<RecitMedal>, QuizTexts)>(
-      load: () async =>
-          (await services.medals(), await services.textsRepository.texts()),
+    return QuizLoading<(List<RecitMedal>, QuizTexts, SurahCollection?)>(
+      load: () async {
+        final rules = QuizFeatures(await services.rules.rules());
+        return (
+          await services.medals(),
+          await services.textsRepository.texts(),
+          rules.isAvailable(QuizFeature.surahTest) &&
+                  rules.isAvailable(QuizFeature.collection)
+              ? await services.collection?.call()
+              : null,
+        );
+      },
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
-        final (medals, texts) = value;
+        final (medals, texts, collection) = value;
         final earned = medals.where((m) => m.earned).length;
         final next = medals
             .where((m) => m.state == MedalState.inProgress)
             .firstOrNull;
+        final surahMedals = [
+          if (collection != null)
+            ..._surahMedals(context, collection, texts, reload),
+        ];
         return Scaffold(
           backgroundColor: c.background,
           body: SafeArea(
@@ -402,6 +531,7 @@ class MedalsPage extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (surahsFirst) ...surahMedals,
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                   sliver: SliverToBoxAdapter(
@@ -517,12 +647,109 @@ class MedalsPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (!surahsFirst) ...surahMedals,
               ],
             ),
           ),
         );
       },
     );
+  }
+
+  /// The medals of the surah tests: only the earned ones, as 114 coins to
+  /// win would hide them. The collection shows the others.
+  List<Widget> _surahMedals(
+    BuildContext context,
+    SurahCollection collection,
+    QuizTexts texts,
+    VoidCallback reload,
+  ) {
+    final c = QuizColors.of(context);
+    final earned = [
+      for (final surah in collection.surahs)
+        if (surah.medalAt != null) surah,
+    ];
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+        sliver: SliverToBoxAdapter(
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  texts.of(QuizTextKeys.bilansMedaillesGroupeSourates),
+                  style: QuizTextStyles.poppins(
+                    size: 14,
+                    weight: FontWeight.w700,
+                    color: c.inkSecondary,
+                  ),
+                ),
+                Text(
+                  '${earned.length} '
+                  '${texts.of(QuizTextKeys.bilansMedaillesSur, {'total': collection.surahs.length})}',
+                  style: QuizTextStyles.poppins(
+                    size: 24,
+                    weight: FontWeight.w800,
+                    color: c.ink,
+                  ),
+                ),
+                Text(
+                  texts.of(
+                    earned.isEmpty
+                        ? QuizTextKeys.bilansMedaillesSouratesVide
+                        : QuizTextKeys.bilansMedaillesRegleSourates,
+                  ),
+                  style: QuizTextStyles.poppins(size: 13, color: c.inkMuted),
+                ),
+                if (!surahsFirst)
+                  QuizTextButton(
+                    label: texts.of(QuizTextKeys.jeuxCollectionTitre),
+                    color: c.green,
+                    onPressed: () async {
+                      await Navigator.of(
+                        context,
+                      ).pushNamed(CollectionPage.routeName);
+                      reload();
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.all(20),
+        sliver: SliverGrid.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            mainAxisExtent: MediaQuery.textScalerOf(
+              context,
+            ).scale(150).clamp(150, 260),
+          ),
+          itemCount: earned.length,
+          itemBuilder: (context, i) => _Tile(
+            arabic: quran.getSurahNameArabic(earned[i].surah),
+            number: earned[i].surah,
+            title: earned[i].name,
+            subtitle: texts.of(QuizTextKeys.bilansMedailleObtenueCourt, {
+              'date': medalDate(earned[i].medalAt!),
+            }),
+            onTap: () => Navigator.of(context).pushNamed(
+              MedalPage.routeName,
+              arguments: MedalArguments.surah(earned[i].surah),
+            ),
+          ),
+        ),
+      ),
+    ];
   }
 }
 
@@ -535,7 +762,6 @@ class _MedalTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
     final earnedAt = medal.earnedAt;
     final sub = switch (medal.state) {
       MedalState.earned =>
@@ -555,9 +781,40 @@ class _MedalTile extends StatelessWidget {
               }),
       MedalState.locked => texts.of(QuizTextKeys.bilansMedailleAGagner),
     };
+    return _Tile(
+      arabic: medal.recit.nameAr,
+      muted: !medal.earned,
+      title: medal.recit.character,
+      subtitle: sub,
+      onTap: onTap,
+    );
+  }
+}
+
+/// A medal of the grid: the coin, its name, its date or what is left.
+class _Tile extends StatelessWidget {
+  final String arabic;
+  final int? number;
+  final bool muted;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onTap;
+
+  const _Tile({
+    required this.arabic,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.number,
+    this.muted = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
     return Semantics(
       button: onTap != null,
-      label: medal.recit.character,
+      label: title,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -568,14 +825,10 @@ class _MedalTile extends StatelessWidget {
           ),
           child: Column(
             children: [
-              MedalCoin(
-                arabic: medal.recit.nameAr,
-                size: 64,
-                muted: !medal.earned,
-              ),
+              MedalCoin(arabic: arabic, number: number, size: 64, muted: muted),
               const SizedBox(height: 4),
               Text(
-                medal.recit.character,
+                title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: QuizTextStyles.poppins(
@@ -586,7 +839,7 @@ class _MedalTile extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  sub,
+                  subtitle,
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -638,13 +891,11 @@ class _MedalSharePageState extends State<MedalSharePage> {
     if (_sharing) return;
     setState(() => _sharing = true);
     try {
-      final file = await renderMedalImage(_imageKey, data.medal.recit.id);
+      final file = await renderMedalImage(_imageKey, data.medal.id);
       if (file == null) return;
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
-        text: data.texts.of(QuizTextKeys.partageMessageRecit, {
-          'prophete': data.medal.recit.character,
-        }),
+        text: data.medal.shareText,
         sharePositionOrigin: _origin(),
       );
     } catch (e) {
@@ -704,8 +955,6 @@ class _MedalSharePageState extends State<MedalSharePage> {
                           key: _imageKey,
                           child: MedalShareImage(
                             medal: data.medal,
-                            earnedCount: data.earnedCount,
-                            total: data.all.length,
                             texts: texts,
                           ),
                         ),
@@ -761,18 +1010,10 @@ Future<File?> renderMedalImage(GlobalKey key, String recitId) async {
 
 /// MedShareImage: the 9:16 picture shared (270 × 480, captured at 4×).
 class MedalShareImage extends StatelessWidget {
-  final RecitMedal medal;
-  final int earnedCount;
-  final int total;
+  final MedalView medal;
   final QuizTexts texts;
 
-  const MedalShareImage({
-    super.key,
-    required this.medal,
-    required this.earnedCount,
-    required this.total,
-    required this.texts,
-  });
+  const MedalShareImage({super.key, required this.medal, required this.texts});
 
   @override
   Widget build(BuildContext context) {
@@ -823,7 +1064,11 @@ class MedalShareImage extends StatelessWidget {
                       ],
                     ),
                     const Spacer(),
-                    MedalCoin(arabic: medal.recit.nameAr, size: 140),
+                    MedalCoin(
+                      arabic: medal.arabic,
+                      number: medal.surah,
+                      size: 140,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       texts.of(QuizTextKeys.partageImageTitre),
@@ -835,7 +1080,7 @@ class MedalShareImage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      medal.recit.character,
+                      medal.title,
                       style: QuizTextStyles.poppins(
                         size: 28,
                         weight: FontWeight.w800,
@@ -843,20 +1088,14 @@ class MedalShareImage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      earnedCount == 1
-                          ? texts.of(QuizTextKeys.partageImageProgressionUne, {
-                              'total': total,
-                            })
-                          : texts.of(QuizTextKeys.partageImageProgression, {
-                              'n': earnedCount,
-                              'total': total,
-                            }),
+                      medal.imageLine,
                       textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
                     ),
                     const Spacer(),
                     Text(
-                      texts.of(QuizTextKeys.partageImageDecouvre),
+                      medal.imageDiscover,
+                      textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(
                         size: 10,
                         color: c.inkMuted,

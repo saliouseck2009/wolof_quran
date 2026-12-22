@@ -13,11 +13,15 @@ class MedalCoin extends StatelessWidget {
   final double size;
   final bool muted;
 
+  /// Surah number on a green pill, for a surah medal.
+  final int? number;
+
   const MedalCoin({
     super.key,
     required this.arabic,
     this.size = 170,
     this.muted = false,
+    this.number,
   });
 
   @override
@@ -62,6 +66,30 @@ class MedalCoin extends StatelessWidget {
               ),
             ),
           ),
+          if (number != null)
+            Positioned(
+              top: size * 0.86,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: size * 0.1,
+                  vertical: size * 0.015,
+                ),
+                decoration: BoxDecoration(
+                  color: muted ? c.inkMuted : c.greenDark,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: c.goldSoft, width: size * 0.012),
+                ),
+                child: Text(
+                  '$number',
+                  textScaler: TextScaler.noScaling,
+                  style: QuizTextStyles.poppins(
+                    size: size * 0.085,
+                    weight: FontWeight.w700,
+                    color: c.surface,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

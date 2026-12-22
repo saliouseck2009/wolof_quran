@@ -1,4 +1,5 @@
 import '../../domain/entities/quiz/session/quiz_session.dart';
+import '../../domain/entities/quiz/surah_test.dart';
 
 class RecitArguments {
   final String recitId;
@@ -56,6 +57,19 @@ class SurahCardArguments {
   const SurahCardArguments(this.surah);
 }
 
+class SurahTestArguments {
+  final SurahTestPart part;
+
+  const SurahTestArguments(this.part);
+}
+
+class SurahTestEndArguments {
+  /// The finished test.
+  final QuizSession session;
+
+  const SurahTestEndArguments(this.session);
+}
+
 class CollectionGameArguments {
   /// Starts with the missing fact of this surah; a mixed training when
   /// null.
@@ -65,7 +79,18 @@ class CollectionGameArguments {
 }
 
 class MedalArguments {
+  /// A story, or `sourate-67` for a surah medal.
   final String recitId;
 
   const MedalArguments(this.recitId);
+
+  MedalArguments.surah(int surah) : recitId = 'sourate-$surah';
+}
+
+/// « Mes médailles », with the medals of the surahs first from the
+/// collection.
+class MedalsArguments {
+  final bool surahsFirst;
+
+  const MedalsArguments({this.surahsFirst = false});
 }

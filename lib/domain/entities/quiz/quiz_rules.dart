@@ -37,6 +37,40 @@ class QuizGameRule extends Equatable {
   ];
 }
 
+/// The surah test (`epreuve`): how many questions, what it takes to pass.
+class SurahTestRules extends Equatable {
+  /// Share of right answers to pass, rounded up (0.8: 7 out of 8).
+  final double threshold;
+
+  /// Up to this many verses, every playable verse is asked.
+  final int allUpToVerses;
+
+  /// Questions of a longer test, or of each part.
+  final int questionCount;
+
+  /// A longer surah is cut in parts of this many verses.
+  final int partVerses;
+
+  const SurahTestRules({
+    this.threshold = 0.8,
+    this.allUpToVerses = 11,
+    this.questionCount = 8,
+    this.partVerses = 60,
+  });
+
+  /// Right answers needed out of [questions].
+  static int passScore(double threshold, int questions) =>
+      (threshold * questions - 1e-9).ceil().clamp(1, questions);
+
+  @override
+  List<Object?> get props => [
+    threshold,
+    allUpToVerses,
+    questionCount,
+    partVerses,
+  ];
+}
+
 /// The rules of the `regles` pack used by the app. Every threshold comes
 /// from here; [QuizRules.defaults] holds the same values for when the pack
 /// is missing.
@@ -64,6 +98,8 @@ class QuizRules extends Equatable {
   /// midnight, by `fajr`, `midi`, `soir`.
   final Map<String, int> reminderMinutes;
 
+  final SurahTestRules surahTest;
+
   /// Devine lots wait for Wi-Fi until the user says otherwise
   /// (`audio.wifi_seulement_par_defaut`).
   final bool audioWifiOnlyByDefault;
@@ -78,6 +114,7 @@ class QuizRules extends Equatable {
     this.gracePerWeek = 1,
     this.reminderMinutes = _defaultReminderMinutes,
     this.audioWifiOnlyByDefault = true,
+    this.surahTest = const SurahTestRules(),
   });
 
   static const Map<String, int> _defaultReminderMinutes = {
@@ -180,5 +217,6 @@ class QuizRules extends Equatable {
     gracePerWeek,
     reminderMinutes,
     audioWifiOnlyByDefault,
+    surahTest,
   ];
 }

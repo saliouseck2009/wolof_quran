@@ -24,7 +24,10 @@ enum QuizSessionKind {
   afterListening('ecoute'),
 
   /// What the player knows of the surahs: number, name, meaning.
-  collection('collection');
+  collection('collection'),
+
+  /// The test on the verses of a surah, or of one of its parts.
+  surahTest('epreuve');
 
   final String storageName;
 
@@ -95,6 +98,8 @@ class QuizGameParams extends Equatable {
 
   /// No help: the screen says what is left to find.
   static const QuizGameParams collection = devine;
+
+  static const QuizGameParams surahTest = devine;
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,

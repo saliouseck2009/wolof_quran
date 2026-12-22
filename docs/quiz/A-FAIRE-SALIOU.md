@@ -51,6 +51,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] Questions Q1 à Q13 de `BRIEF-PHASE-5.md` validées le 21/12.
 - [x] `PROPOSITION-BLOC-C-PHASE-5.md` validée le 21/12 ; collection (C1) codée.
 - [ ] **Relire les décisions C1** du journal et les 49 clés `collection.*`.
+- [ ] **Relire les décisions C2 et C3** du journal et les 79 clés de l'épreuve (`epreuve.*`, `partage.*`, `bilans.*`, `dialogues.reset_*`).
+- [ ] **Traduction de 36:70** : « pour qu'ils avertisse » (faute dans le texte source). La corriger dans le pack `epreuve` ?
+- [ ] **Recette de l'épreuve sur appareil** : récitation et tafsir après une réponse, partage de la médaille vers WhatsApp, Android.
 - [ ] **Avant la sortie de la 1.7.0** : relire les 63 sens de noms du pack `sourates` (les 114 numéros et noms sont contrôlés par script, 21/12).
 
 ## Plus tard

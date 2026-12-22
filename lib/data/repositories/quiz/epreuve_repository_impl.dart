@@ -11,14 +11,15 @@ class EpreuveRepositoryImpl implements EpreuveRepository {
           contentVersion: content.contentVersion,
           questions: [
             for (final item in raw.cast<Map<String, dynamic>>())
-              EpreuveReviewQuestion(
-                id: item['id'] as String,
-                surah: item['s'] as int,
-                ayah: item['v'] as int,
-                format: item['f'] as String,
-                choices: (item['c'] as List).cast<String>(),
-                correctIndex: item['ok'] as int,
-              ),
+              if (!content.withdrawals.contains(item['id']))
+                EpreuveReviewQuestion(
+                  id: item['id'] as String,
+                  surah: item['s'] as int,
+                  ayah: item['v'] as int,
+                  format: item['f'] as String,
+                  choices: (item['c'] as List).cast<String>(),
+                  correctIndex: item['ok'] as int,
+                ),
           ],
           frenchVerses: (json['textes_fr'] as Map).map(
             (key, value) => MapEntry('$key', value as String),

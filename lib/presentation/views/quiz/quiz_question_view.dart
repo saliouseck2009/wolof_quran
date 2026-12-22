@@ -71,6 +71,18 @@ class QuizQuestionChrome {
   final Future<void> Function(BuildContext context, QuizGameState state)?
   beforeNext;
 
+  /// Above the question, inside its card (the verse of a surah test).
+  final Widget? Function(BuildContext context, QuizItem item)? cardLead;
+
+  /// Replaces the answers and the result panel once answered (the verses
+  /// to discover of a surah test).
+  final Widget Function(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+  )?
+  resultBody;
+
   /// Replaces the verse reference of the result panel.
   final String Function(QuizItem item)? reference;
 
@@ -92,6 +104,8 @@ class QuizQuestionChrome {
     this.beforeNext,
     this.footer,
     this.reference,
+    this.cardLead,
+    this.resultBody,
   });
 }
 
@@ -157,118 +171,123 @@ class QuizQuestionView extends StatelessWidget {
                         texts: texts,
                         onClose: onClose,
                       ),
-                  // The helps sit at the bottom when there is room and
-                  // scroll with the answers when the text is large.
-                  Expanded(
-                    child: CustomScrollView(
-                      slivers: [
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  20,
-                                  8,
-                                  20,
-                                  20,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    if (lead != null) ...[
-                                      lead,
-                                      const SizedBox(height: 16),
-                                    ],
-                                    if (showingResult)
-                                      Text(
-                                        item.question,
-                                        style: QuizTextStyles.poppins(
-                                          size: 19,
-                                          weight: FontWeight.w700,
-                                          color: c.ink.withValues(alpha: 0.55),
-                                        ),
-                                      )
-                                    else
-                                      _QuestionCard(
-                                        state: state,
-                                        item: item,
-                                        chrome: chrome,
-                                        texts: texts,
-                                      ),
-                                    const SizedBox(height: 18),
-                                    for (
-                                      var i = 0;
-                                      i < item.choices.length;
-                                      i++
-                                    ) ...[
-                                      if (i > 0) const SizedBox(height: 12),
-                                      if (chrome.answerEnabled == null)
-                                        _answerButton(
-                                          context,
-                                          state,
-                                          item,
-                                          i,
-                                          enabled: true,
+                  if (showingResult && chrome.resultBody != null)
+                    Expanded(child: chrome.resultBody!(context, state, item))
+                  else
+                    // The helps sit at the bottom when there is room and
+                    // scroll with the answers when the text is large.
+                    Expanded(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverFillRemaining(
+                            hasScrollBody: false,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20,
+                                    8,
+                                    20,
+                                    20,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (lead != null) ...[
+                                        lead,
+                                        const SizedBox(height: 16),
+                                      ],
+                                      if (showingResult)
+                                        Text(
+                                          item.question,
+                                          style: QuizTextStyles.poppins(
+                                            size: 19,
+                                            weight: FontWeight.w700,
+                                            color: c.ink.withValues(
+                                              alpha: 0.55,
+                                            ),
+                                          ),
                                         )
                                       else
-                                        ValueListenableBuilder<bool>(
-                                          valueListenable:
-                                              chrome.answerEnabled!,
-                                          builder: (context, enabled, _) =>
-                                              _answerButton(
-                                                context,
-                                                state,
-                                                item,
-                                                i,
-                                                enabled: enabled,
-                                              ),
+                                        _QuestionCard(
+                                          state: state,
+                                          item: item,
+                                          chrome: chrome,
+                                          texts: texts,
                                         ),
-                                    ],
-                                    if (!showingResult &&
-                                        chrome.footer != null) ...[
                                       const SizedBox(height: 18),
-                                      chrome.footer!(context, item) ??
-                                          const SizedBox.shrink(),
-                                    ],
-                                    if (state.error != null) ...[
-                                      const SizedBox(height: 12),
-                                      Text(
-                                        state.error!,
-                                        style: QuizTextStyles.poppins(
-                                          size: 12,
-                                          color: c.error,
+                                      for (
+                                        var i = 0;
+                                        i < item.choices.length;
+                                        i++
+                                      ) ...[
+                                        if (i > 0) const SizedBox(height: 12),
+                                        if (chrome.answerEnabled == null)
+                                          _answerButton(
+                                            context,
+                                            state,
+                                            item,
+                                            i,
+                                            enabled: true,
+                                          )
+                                        else
+                                          ValueListenableBuilder<bool>(
+                                            valueListenable:
+                                                chrome.answerEnabled!,
+                                            builder: (context, enabled, _) =>
+                                                _answerButton(
+                                                  context,
+                                                  state,
+                                                  item,
+                                                  i,
+                                                  enabled: enabled,
+                                                ),
+                                          ),
+                                      ],
+                                      if (!showingResult &&
+                                          chrome.footer != null) ...[
+                                        const SizedBox(height: 18),
+                                        chrome.footer!(context, item) ??
+                                            const SizedBox.shrink(),
+                                      ],
+                                      if (state.error != null) ...[
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          state.error!,
+                                          style: QuizTextStyles.poppins(
+                                            size: 12,
+                                            color: c.error,
+                                          ),
                                         ),
-                                      ),
+                                      ],
                                     ],
-                                  ],
-                                ),
-                              ),
-                              if (!showingResult &&
-                                  state.session.params.helpsAllowed &&
-                                  chrome.helpsEnabled) ...[
-                                const Spacer(),
-                                _HelpBar(
-                                  state: state,
-                                  item: item,
-                                  texts: texts,
-                                  verses: verses,
-                                  secondHelp: chrome.secondHelp?.call(
-                                    context,
-                                    state,
-                                    item,
                                   ),
                                 ),
+                                if (!showingResult &&
+                                    state.session.params.helpsAllowed &&
+                                    chrome.helpsEnabled) ...[
+                                  const Spacer(),
+                                  _HelpBar(
+                                    state: state,
+                                    item: item,
+                                    texts: texts,
+                                    verses: verses,
+                                    secondHelp: chrome.secondHelp?.call(
+                                      context,
+                                      state,
+                                      item,
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  if (showingResult)
+                  if (showingResult && chrome.resultBody == null)
                     chrome.resultPanel?.call(context, state, item) ??
                         _resultPanel(context, state, item),
                 ],
@@ -290,6 +309,9 @@ class QuizQuestionView extends StatelessWidget {
     key: ValueKey('answer-$i'),
     letter: _letters[i],
     text: item.choices[i].text,
+    // Format B of the surah tests: « Quel est ce verset en arabe ? »
+    arabic: item.game == 'epreuve' && item.context['format'] == 'B',
+    compact: item.choices.any((choice) => choice.text.length > 100),
     state: _answerState(state, item, i),
     onTap:
         enabled &&
@@ -491,6 +513,10 @@ class _QuestionCard extends StatelessWidget {
               fontSize: 11,
             ),
             const SizedBox(height: 10),
+          ],
+          if (chrome.cardLead?.call(context, item) case final lead?) ...[
+            lead,
+            const SizedBox(height: 14),
           ],
           Text(
             item.question,

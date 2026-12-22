@@ -84,9 +84,30 @@ class QuizRulesModel {
           : defaults.activeWaves,
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
       reminderMinutes: _reminderMinutes(json['rappel_heures']),
+      surahTest: _surahTest(json['epreuve']),
       audioWifiOnlyByDefault: wifiOnly is bool
           ? wifiOnly
           : defaults.audioWifiOnlyByDefault,
+    );
+  }
+
+  /// `epreuve`; a missing or absurd value keeps its default.
+  static SurahTestRules _surahTest(Object? json) {
+    const defaults = SurahTestRules();
+    if (json is! Map) return defaults;
+    int positive(String key, int fallback) {
+      final value = _intOrNull(json[key]);
+      return value != null && value > 0 ? value : fallback;
+    }
+
+    final threshold = json['seuil'];
+    return SurahTestRules(
+      threshold: threshold is num && threshold > 0 && threshold <= 1
+          ? threshold.toDouble()
+          : defaults.threshold,
+      allUpToVerses: positive('tous_jusqu_a_versets', defaults.allUpToVerses),
+      questionCount: positive('questions', defaults.questionCount),
+      partVerses: positive('taille_partie_versets', defaults.partVerses),
     );
   }
 

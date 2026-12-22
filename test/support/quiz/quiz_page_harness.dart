@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
@@ -42,7 +44,10 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     RecitsPage.routeName => RecitsPage(services: services),
     QuizHomePage.routeName => QuizHomePage(services: services),
     QuizSettingsPage.routeName => QuizSettingsPage(services: services),
-    MedalsPage.routeName => MedalsPage(services: services),
+    MedalsPage.routeName => MedalsPage(
+      surahsFirst: args is MedalsArguments && args.surahsFirst,
+      services: services,
+    ),
     MedalUnlockPage.routeName => MedalUnlockPage(
       recitId: (args! as MedalArguments).recitId,
       services: services,
@@ -53,6 +58,22 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     MedalSharePage.routeName => MedalSharePage(
       recitId: (args! as MedalArguments).recitId,
+      services: services,
+    ),
+    SurahTestPage.routeName => SurahTestPage(
+      surah: (args! as SurahCardArguments).surah,
+      services: services,
+    ),
+    SurahTestGamePage.routeName => SurahTestGamePage(
+      part: (args! as SurahTestArguments).part,
+      services: services,
+    ),
+    SurahTestReviewPage.routeName => SurahTestReviewPage(
+      part: (args! as SurahTestArguments).part,
+      services: services,
+    ),
+    SurahTestEndPage.routeName => SurahTestEndPage(
+      session: (args! as SurahTestEndArguments).session,
       services: services,
     ),
     CollectionPage.routeName => CollectionPage(services: services),

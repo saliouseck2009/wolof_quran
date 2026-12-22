@@ -124,6 +124,10 @@ QuizItem epreuveItem(
     hint: hint,
     context: {
       'format': question.format,
+      // The verses shown, in the displayed order: seen from now on.
+      'choice_refs': [
+        for (final index in order) question.choices[index],
+      ].join(','),
       'revision_lead': formatA
           ? quran.getVerse(surah, ayah)
           : catalog.frenchVerses['$surah:$ayah'] ?? '',

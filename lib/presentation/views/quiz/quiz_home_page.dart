@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_config.dart';
@@ -21,6 +22,7 @@ import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
 import 'quiz_prototype_page.dart';
 import 'quiz_settings_page.dart';
+import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recits_page.dart';
 import 'revision_page.dart';
@@ -39,7 +41,7 @@ class QuizHomePage extends StatefulWidget {
   State<QuizHomePage> createState() => _QuizHomePageState();
 }
 
-class _QuizHomePageState extends State<QuizHomePage> {
+class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
   late final QuizServices _services =
       widget.services ?? QuizServices.registered;
   late final AppLifecycleListener _lifecycle;
@@ -80,10 +82,11 @@ class _QuizHomePageState extends State<QuizHomePage> {
     _midnight = Timer(next.difference(now), _reload);
   }
 
-  Future<void> _open(String route, [Object? arguments]) async {
-    await Navigator.of(context).pushNamed(route, arguments: arguments);
-    _reload();
-  }
+  @override
+  void onReturn() => _reload();
+
+  Future<void> _open(String route, [Object? arguments]) =>
+      Navigator.of(context).pushNamed(route, arguments: arguments);
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +137,11 @@ class _HomeView extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _Header(home: home, texts: texts, open: open),
+          // Light status bar only while the green header is under it.
+          AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light,
+            child: _Header(home: home, texts: texts, open: open),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
             child: Column(

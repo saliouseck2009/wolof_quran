@@ -265,16 +265,21 @@ class ResetSummary {
   final int medals;
   final int stars;
   final int dueReviews;
+  final int surahs;
+  final int surahMedals;
 
   const ResetSummary({
     required this.medals,
     required this.stars,
     required this.dueReviews,
+    this.surahs = 0,
+    this.surahMedals = 0,
   });
 
   static Future<ResetSummary> load(QuizServices services) async {
     final catalog = await services.recits.catalog();
     final results = await services.progress.mancheResults();
+    final collection = await services.collection?.call();
     final medals = catalog.recits
         .where((recit) => recit.mancheIds.every(results.containsKey))
         .length;
@@ -282,6 +287,9 @@ class ResetSummary {
       medals: medals,
       stars: results.values.fold(0, (sum, r) => sum + r.bestStars),
       dueReviews: await services.countDueReviews(),
+      surahs: collection?.completedCount ?? 0,
+      surahMedals:
+          collection?.surahs.where((s) => s.medalAt != null).length ?? 0,
     );
   }
 }
@@ -307,6 +315,16 @@ class ResetSheet extends StatelessWidget {
         s.stars == 1
             ? texts.of(QuizTextKeys.dialoguesResetEtoilesUne)
             : texts.of(QuizTextKeys.dialoguesResetEtoiles, {'n': s.stars}),
+      if (s.surahs > 0)
+        s.surahs == 1
+            ? texts.of(QuizTextKeys.dialoguesResetSouratesUne)
+            : texts.of(QuizTextKeys.dialoguesResetSourates, {'n': s.surahs}),
+      if (s.surahMedals > 0)
+        s.surahMedals == 1
+            ? texts.of(QuizTextKeys.dialoguesResetMedaillesSouratesUne)
+            : texts.of(QuizTextKeys.dialoguesResetMedaillesSourates, {
+                'n': s.surahMedals,
+              }),
       texts.of(QuizTextKeys.dialoguesResetRevisions),
     ];
     return Column(

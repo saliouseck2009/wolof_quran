@@ -22,6 +22,8 @@ import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/after_listening_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
@@ -147,7 +149,12 @@ class AppRoutes {
           settings: settings,
         );
       case MedalsPage.routeName:
-        return _materialRoute(view: const MedalsPage(), settings: settings);
+        return _materialRoute(
+          view: MedalsPage(
+            surahsFirst: args is MedalsArguments && args.surahsFirst,
+          ),
+          settings: settings,
+        );
       case MedalUnlockPage.routeName:
         if (args is! MedalArguments) return _errorRoute(settings);
         return _materialRoute(
@@ -207,6 +214,30 @@ class AppRoutes {
         if (args is! QuickRoundEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: QuickRoundEndPage(session: args.session),
+          settings: settings,
+        );
+      case SurahTestPage.routeName:
+        if (args is! SurahCardArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: SurahTestPage(surah: args.surah),
+          settings: settings,
+        );
+      case SurahTestGamePage.routeName:
+        if (args is! SurahTestArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: SurahTestGamePage(part: args.part),
+          settings: settings,
+        );
+      case SurahTestReviewPage.routeName:
+        if (args is! SurahTestArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: SurahTestReviewPage(part: args.part),
+          settings: settings,
+        );
+      case SurahTestEndPage.routeName:
+        if (args is! SurahTestEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: SurahTestEndPage(session: args.session),
           settings: settings,
         );
       case CollectionPage.routeName:

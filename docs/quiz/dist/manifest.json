@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-21T23:19:27",
+ "genere_le": "2026-12-21T23:53:58",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -21,11 +21,11 @@
   },
   {
    "id": "textes",
-   "version": "86f16b23143f",
-   "fichier": "packs/textes-86f16b23143f.json.gz",
-   "sha256_json": "86f16b23143fb4fecfd3f40959f388c9b5fa16c9aa91b4474a38a8580a371588",
-   "octets_gz": 7473,
-   "octets_json": 22227,
+   "version": "feb442d1f565",
+   "fichier": "packs/textes-feb442d1f565.json.gz",
+   "sha256_json": "feb442d1f565d027fc775d12de71aa99610b0655ef17e4256b21b13afc220367",
+   "octets_gz": 8332,
+   "octets_json": 25951,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261221-29d32c30"
+ "version_contenu": "20261221-709829b0"
 }

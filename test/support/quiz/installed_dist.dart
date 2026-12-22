@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -15,6 +16,7 @@ class InstalledDist {
 
   static Future<InstalledDist> create({
     List<String> packIds = const ['regles', 'textes', 'recits'],
+    Set<String> enabledGames = const {},
   }) async {
     final root = await Directory.systemTemp.createTemp('quiz_dist');
     final store = QuizContentStore(
@@ -25,6 +27,17 @@ class InstalledDist {
       store: store,
       packIds: packIds,
     ).install();
+    if (enabledGames.isNotEmpty) {
+      // As the owner switches games on remotely.
+      final content = (await store.readCurrent())!;
+      final file = await store.packFile(content.contentVersion, 'regles');
+      final rules = jsonDecode(await file.readAsString()) as Map;
+      rules['vagues_actives'] = [1, 2, 3];
+      for (final game in enabledGames) {
+        ((rules['jeux'] as Map)[game] as Map)['active'] = true;
+      }
+      await file.writeAsString(jsonEncode(rules));
+    }
     return InstalledDist._(root, store);
   }
 

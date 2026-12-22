@@ -28,6 +28,7 @@ class RecitPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
     return QuizLoading<(RecitOverview, QuizTexts, bool)>(
+      reloadOnReturn: true,
       load: () async {
         final overview = await services.recitOverview(recitId);
         final catalog = await services.recits.catalog();
@@ -37,11 +38,10 @@ class RecitPage extends StatelessWidget {
         );
         return (overview, await services.textsRepository.texts(), seenInDaily);
       },
-      builder: (context, value, reload) => _RecitView(
+      builder: (context, value, _) => _RecitView(
         overview: value.$1,
         texts: value.$2,
         seenInDaily: value.$3,
-        reload: reload,
       ),
     );
   }
@@ -53,21 +53,16 @@ class _RecitView extends StatelessWidget {
 
   /// A question of this story was the question of a day already.
   final bool seenInDaily;
-  final VoidCallback reload;
 
   const _RecitView({
     required this.overview,
     required this.texts,
     required this.seenInDaily,
-    required this.reload,
   });
 
-  Future<void> _play(BuildContext context, String mancheId) async {
-    await Navigator.of(
-      context,
-    ).pushNamed(MancheGamePage.routeName, arguments: MancheArguments(mancheId));
-    reload();
-  }
+  Future<void> _play(BuildContext context, String mancheId) => Navigator.of(
+    context,
+  ).pushNamed(MancheGamePage.routeName, arguments: MancheArguments(mancheId));
 
   @override
   Widget build(BuildContext context) {

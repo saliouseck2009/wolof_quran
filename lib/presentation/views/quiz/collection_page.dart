@@ -5,14 +5,18 @@ import 'package:quran/quran.dart' as quran;
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
+import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
+import 'medal_pages.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
+import 'surah_test_page.dart';
 
 enum _CollectionFilter { all, inProgress, juzAmma, toDiscover }
 
@@ -35,16 +39,19 @@ class _CollectionPageState extends State<CollectionPage> {
   @override
   Widget build(BuildContext context) {
     final services = widget.services ?? QuizServices.registered;
-    return QuizLoading<(SurahCollection, QuizTexts, bool, int)>(
+    return QuizLoading<(SurahCollection, QuizTexts, bool, int, bool)>(
       load: () async => (
         (await services.collection!())!,
         await services.textsRepository.texts(),
         await services.startCollection!.hasTraining(),
         (await services.rules.rules()).collectionQuestionCount,
+        QuizFeatures(
+          await services.rules.rules(),
+        ).isAvailable(QuizFeature.surahTest),
       ),
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
-        final (collection, texts, resumes, questions) = value;
+        final (collection, texts, resumes, questions, showMedals) = value;
         final shown = [
           for (final surah in collection.surahs)
             if (switch (_filter) {
@@ -67,7 +74,11 @@ class _CollectionPageState extends State<CollectionPage> {
                   child: CustomScrollView(
                     slivers: [
                       SliverToBoxAdapter(
-                        child: _Header(collection: collection, texts: texts),
+                        child: _Header(
+                          collection: collection,
+                          texts: texts,
+                          showMedals: showMedals,
+                        ),
                       ),
                       if (collection.isEmpty)
                         SliverToBoxAdapter(child: _HowTo(texts: texts)),
@@ -203,7 +214,13 @@ class _CollectionPageState extends State<CollectionPage> {
 const Color _inProgressFill = Color(0xFFCFE7E0);
 
 class _Header extends StatelessWidget {
-  const _Header({required this.collection, required this.texts});
+  const _Header({
+    required this.collection,
+    required this.texts,
+    required this.showMedals,
+  });
+
+  final bool showMedals;
 
   final SurahCollection collection;
   final QuizTexts texts;
@@ -257,6 +274,19 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (showMedals)
+                    IconButton(
+                      key: const ValueKey('collection-medals'),
+                      onPressed: () => Navigator.of(context).pushNamed(
+                        MedalsPage.routeName,
+                        arguments: const MedalsArguments(surahsFirst: true),
+                      ),
+                      icon: Icon(
+                        Icons.workspace_premium_rounded,
+                        color: c.goldSoft,
+                      ),
+                      tooltip: texts.of(QuizTextKeys.bilansMedaillesTitre),
+                    ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -489,7 +519,11 @@ class _SurahCell extends StatelessWidget {
           decoration: BoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: c.warmBorder, width: 1.5),
+            // A gold ring: its medal is won.
+            border: Border.all(
+              color: surah.medalAt != null ? c.goldDeep : c.warmBorder,
+              width: surah.medalAt != null ? 3 : 1.5,
+            ),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -591,14 +625,20 @@ class SurahCardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(CollectedSurah, QuizTexts)>(
-      load: () async => (
-        (await services.collection!())!.of(surah),
-        await services.textsRepository.texts(),
-      ),
+    return QuizLoading<(CollectedSurah, QuizTexts, SurahTestOverview?)>(
+      load: () async {
+        final rules = QuizFeatures(await services.rules.rules());
+        return (
+          (await services.collection!())!.of(surah),
+          await services.textsRepository.texts(),
+          rules.isAvailable(QuizFeature.surahTest)
+              ? await services.surahTests?.load(surah)
+              : null,
+        );
+      },
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
-        final (card, texts) = value;
+        final (card, texts, test) = value;
         final missing = card.missing;
         return Scaffold(
           backgroundColor: c.background,
@@ -635,6 +675,23 @@ class SurahCardPage extends StatelessWidget {
                                               .collectionSavoirADecouvrir,
                                         ),
                                   found: entry.value,
+                                ),
+                              ),
+                            if (test != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 12),
+                                child: SurahFactTile(
+                                  key: const ValueKey('surah-medal'),
+                                  title: texts.of(
+                                    QuizTextKeys.epreuveFicheMedaille,
+                                  ),
+                                  subtitle: _medalText(card, test, texts),
+                                  found: card.medalAt != null,
+                                  icon: card.medalAt != null
+                                      ? Icons.workspace_premium_rounded
+                                      : card.completed
+                                      ? Icons.emoji_events_outlined
+                                      : Icons.lock_outline_rounded,
                                 ),
                               ),
                           ],
@@ -675,6 +732,30 @@ class SurahCardPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                         ],
+                        if (missing == null && test != null) ...[
+                          QuizPrimaryButton(
+                            key: const ValueKey('surah-test'),
+                            label: texts.of(
+                              card.medalAt == null
+                                  ? QuizTextKeys.epreuveGagnerMedaille
+                                  : QuizTextKeys.epreuveVoirMedaille,
+                            ),
+                            tone: QuizButtonTone.gold,
+                            icon: Icons.workspace_premium_rounded,
+                            onPressed: () async {
+                              await Navigator.of(context).pushNamed(
+                                card.medalAt == null
+                                    ? SurahTestPage.routeName
+                                    : MedalPage.routeName,
+                                arguments: card.medalAt == null
+                                    ? SurahCardArguments(surah)
+                                    : MedalArguments.surah(surah),
+                              );
+                              reload();
+                            },
+                          ),
+                          const SizedBox(height: 8),
+                        ],
                         QuizTextButton(
                           label: texts.of(QuizTextKeys.collectionLire),
                           color: c.green,
@@ -695,6 +776,24 @@ class SurahCardPage extends StatelessWidget {
     );
   }
 }
+
+String _medalText(
+  CollectedSurah card,
+  SurahTestOverview test,
+  QuizTexts texts,
+) => card.medalAt != null
+    ? texts.of(QuizTextKeys.epreuveFicheMedailleGagnee, {
+        'date': medalDate(card.medalAt!),
+      })
+    : !card.completed
+    ? texts.of(QuizTextKeys.epreuveFicheMedailleVerrou)
+    : test.parts.length > 1
+    ? texts.of(QuizTextKeys.epreuveFicheMedailleParties, {
+        'n': test.parts.length,
+      })
+    : texts.of(QuizTextKeys.epreuveFicheMedaillePrete, {
+        'n': test.parts.single.questionCount,
+      });
 
 class _SurahCardHeader extends StatelessWidget {
   const _SurahCardHeader({required this.card, required this.texts});
@@ -839,7 +938,11 @@ class SurahFactTile extends StatelessWidget {
     required this.subtitle,
     required this.found,
     this.badge,
+    this.icon,
   });
+
+  /// Instead of the check or the question mark (the medal).
+  final IconData? icon;
 
   final String title;
   final String subtitle;
@@ -864,7 +967,8 @@ class SurahFactTile extends StatelessWidget {
             radius: 17,
             backgroundColor: found ? c.success : c.hintBackground,
             child: Icon(
-              found ? Icons.check_rounded : Icons.question_mark_rounded,
+              icon ??
+                  (found ? Icons.check_rounded : Icons.question_mark_rounded),
               size: 20,
               color: found ? c.surface : c.onHint,
             ),

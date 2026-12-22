@@ -18,7 +18,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
-- **Prochaine étape** : C1 faite (point d'arrêt A, journal). Après l'accord de Saliou, C2 (épreuve) en commençant par ses tests d'acceptation, puis C3, jusqu'au point B. Contenu local `20261221-29d32c30`, non publié.
+- **Prochaine étape** : C1, C2 et C3 faites (point d'arrêt B, journal). Après l'accord de Saliou, bloc M (M1 à M3, mémorisation) et A7. Contenu local `20261221-709829b0`, non publié.
 - Phase 6 : pas encore de brief. Rédige `BRIEF-PHASE-6.md` sur le même modèle, avec ses questions, quand Saliou le demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -60,7 +60,9 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - En cours : rien ; aucun code de la phase 5.
 - Fait ensuite : Q1 à Q13 validées, `PROPOSITION-BLOC-C-PHASE-5.md` rédigée, deux correctifs hors phase 5 (`4d7cddd` : rappels sur Android 10 et moins, remise à zéro du quiz).
 - Fait ensuite : proposition validée, base v9 et C1 (collection), recette au point A.
-- Prochaine étape : accord de Saliou sur le point A, puis C2.
+- Fait ensuite : point A validé ; C2 (épreuve) et C3 (médaille), recette de Ya-Sin au point B.
+- Une page qui montre une progression utilise `QuizLoading(reloadOnReturn: true)` : attendre `pushNamed` ne suffit pas quand le jeu est remplacé par son bilan.
+- Prochaine étape : accord de Saliou sur le point B, puis bloc M.
 
 ### 19/12/2026 · Claude Code (Opus 5.5) · fin de la phase 4
 

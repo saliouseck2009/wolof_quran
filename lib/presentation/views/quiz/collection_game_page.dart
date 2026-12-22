@@ -5,6 +5,7 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
@@ -19,6 +20,7 @@ import 'quick_round_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
+import 'surah_test_page.dart';
 
 /// FunCollQ: a training on ten surahs, then the summary of a quick round.
 class CollectionGamePage extends StatelessWidget {
@@ -198,7 +200,11 @@ class _CollectionGameState extends State<_CollectionGame> {
     if (!mounted) return;
     setState(() => _collection = after);
     final surah = after.of(number);
-    if (before.completed || !surah.completed || !context.mounted) return;
+    if (before.completed || !surah.completed) return;
+    final testAvailable = QuizFeatures(
+      await widget.services.rules.rules(),
+    ).isAvailable(QuizFeature.surahTest);
+    if (!context.mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/quiz-sourate-gagnee'),
@@ -209,6 +215,7 @@ class _CollectionGameState extends State<_CollectionGame> {
           texts: widget.resources.texts,
           answered: state.session.position,
           total: state.session.queue.length,
+          testAvailable: testAvailable,
         ),
       ),
     );
@@ -232,7 +239,11 @@ class SurahCompletedPage extends StatelessWidget {
     required this.texts,
     required this.answered,
     required this.total,
+    this.testAvailable = false,
   });
+
+  /// « Gagner sa médaille » opens its test.
+  final bool testAvailable;
 
   final CollectedSurah surah;
 
@@ -401,16 +412,36 @@ class SurahCompletedPage extends StatelessWidget {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                child: QuizPrimaryButton(
-                  key: const ValueKey('surah-completed-continue'),
-                  label: answered < total
-                      ? texts.of(QuizTextKeys.collectionFinContinuer, {
-                          'n': answered,
-                          'total': total,
-                        })
-                      : texts.of(QuizTextKeys.collectionFinTerminer),
-                  tone: QuizButtonTone.gold,
-                  onPressed: () => Navigator.of(context).pop(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (testAvailable) ...[
+                      QuizPrimaryButton(
+                        key: const ValueKey('surah-completed-test'),
+                        label: texts.of(QuizTextKeys.epreuveGagnerMedaille),
+                        tone: QuizButtonTone.gold,
+                        icon: Icons.workspace_premium_rounded,
+                        onPressed: () => Navigator.of(context).pushNamed(
+                          SurahTestPage.routeName,
+                          arguments: SurahCardArguments(surah.surah),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    QuizPrimaryButton(
+                      key: const ValueKey('surah-completed-continue'),
+                      label: answered < total
+                          ? texts.of(QuizTextKeys.collectionFinContinuer, {
+                              'n': answered,
+                              'total': total,
+                            })
+                          : texts.of(QuizTextKeys.collectionFinTerminer),
+                      tone: testAvailable
+                          ? QuizButtonTone.green
+                          : QuizButtonTone.gold,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
                 ),
               ),
             ),

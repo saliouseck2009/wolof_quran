@@ -20,6 +20,9 @@ import 'package:wolof_quran/data/repositories/quiz/recits_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
 import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/surah_test_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/quiz/surah_test_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
@@ -68,6 +71,36 @@ class QuizGameHarness {
   late final LoadCollectionUseCase collection = LoadCollectionUseCase(
     surahFacts,
     progress,
+    surahTestRepository,
+  );
+  late final SurahTestRepositoryImpl surahTestRepository =
+      SurahTestRepositoryImpl(() async => database.db);
+  late final EpreuveRepositoryImpl epreuve = EpreuveRepositoryImpl(dist.store);
+
+  /// Seed of the surah test drawn next.
+  int testSeed = 23;
+
+  SurahTestServices get surahTests => SurahTestServices(
+    repository: surahTestRepository,
+    epreuve: epreuve,
+    load: LoadSurahTestUseCase(
+      epreuve,
+      surahFacts,
+      surahTestRepository,
+      progress,
+      rules,
+    ),
+    start: StartSurahTestUseCase(
+      epreuve,
+      surahTestRepository,
+      QuizTextsRepositoryImpl(dist.store),
+      progress,
+      rules,
+      clock,
+      random: Random(testSeed),
+    ),
+    mistakes: LoadSurahTestMistakesUseCase(progress),
+    audio: () => null,
   );
   late final StartCollectionUseCase startCollection = StartCollectionUseCase(
     surahFacts,
@@ -123,8 +156,9 @@ class QuizGameHarness {
   /// Monday 14 December 2026, 10:00 local time.
   static Future<QuizGameHarness> create({
     List<String> packIds = const ['regles', 'textes', 'recits'],
+    Set<String> enabledGames = const {},
   }) async => QuizGameHarness._(
-    await InstalledDist.create(packIds: packIds),
+    await InstalledDist.create(packIds: packIds, enabledGames: enabledGames),
     await TestDatabase.open(),
     DateTime(2026, 12, 14, 10),
   );
@@ -184,6 +218,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       ),
       collection: collection,
       startCollection: startCollection,
+      surahTests: surahTests,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),
