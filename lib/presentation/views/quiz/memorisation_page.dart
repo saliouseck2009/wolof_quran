@@ -14,6 +14,7 @@ import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'memorisation_game_page.dart';
 import 'quiz_juz_sheet.dart';
@@ -806,7 +807,6 @@ class _Cell extends StatelessWidget {
                 ? _workedFill
                 : c.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: selected ? c.green : c.warmBorder),
           ),
           child: Text(
             text,
@@ -848,14 +848,7 @@ class _Choice extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: selected ? c.greenLight : c.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? c.green : c.warmBorder,
-              width: 2,
-            ),
-          ),
+          decoration: quizChoiceDecoration(c, selected: selected, radius: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

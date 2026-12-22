@@ -5,6 +5,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 
 /// « 9,4 »: decimal megabytes with one decimal and a French comma, as in
@@ -75,11 +76,7 @@ class QuizAudioPrepPage extends StatelessWidget {
             const SizedBox(height: 32),
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: c.warmBorder),
-              ),
+              decoration: quizCardDecoration(c),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

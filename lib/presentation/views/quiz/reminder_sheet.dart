@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_services.dart';
 
@@ -250,7 +251,6 @@ class _MomentCard extends StatelessWidget {
       ReminderMoment.midi => (Icons.wb_sunny_rounded, c.streak),
       ReminderMoment.soir => (Icons.nightlight_round, const Color(0xFF2F5F8A)),
     };
-    final border = selected ? c.green : c.warmBorder;
     return Semantics(
       button: true,
       selected: selected,
@@ -258,11 +258,11 @@ class _MomentCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-          decoration: BoxDecoration(
-            color: selected ? const Color(0xFFE3F1EC) : c.surface,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: border, width: 2.5),
-            boxShadow: [BoxShadow(color: border, offset: const Offset(0, 4))],
+          decoration: quizChoiceDecoration(
+            c,
+            selected: selected,
+            radius: quizCardRadius,
+            onCard: true,
           ),
           child: Column(
             children: [

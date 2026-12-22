@@ -16,6 +16,7 @@ import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'devine_audio_controller.dart';
 import 'quiz_audio_views.dart';
@@ -424,11 +425,7 @@ class _DevinePageState extends State<DevinePage> {
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: c.border),
-              ),
+              decoration: quizCardDecoration(c),
               child: Column(
                 children: [
                   if (isListening) ...[

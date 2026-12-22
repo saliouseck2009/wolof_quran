@@ -9,6 +9,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/question_pool.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_choice_chip.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'duel_game_page.dart';
 import 'quiz_loading.dart';
@@ -205,11 +206,7 @@ class _DuelViewState extends State<_DuelView> {
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: c.warmBorder, width: 2),
-                      ),
+                      decoration: quizCardDecoration(c),
                       child: Row(
                         children: [
                           Icon(Icons.stay_current_portrait, color: c.onGold),

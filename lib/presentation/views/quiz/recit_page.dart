@@ -122,7 +122,7 @@ class _RecitView extends StatelessWidget {
                         ActionChip(
                           key: ValueKey('surah-$surah'),
                           backgroundColor: c.surface,
-                          side: BorderSide(color: c.border, width: 1.5),
+                          side: BorderSide.none,
                           shape: const StadiumBorder(),
                           label: Text(
                             '$surah · ${quran.getSurahName(surah)}',
@@ -373,9 +373,6 @@ class _MancheRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: locked ? c.disabled : c.surface,
                   borderRadius: BorderRadius.circular(20),
-                  border: isNext && !locked
-                      ? Border.all(color: c.gold, width: 2)
-                      : null,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

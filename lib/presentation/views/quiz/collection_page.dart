@@ -11,6 +11,7 @@ import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
 import 'medal_pages.dart';
@@ -185,13 +186,9 @@ class _CollectionPageState extends State<CollectionPage> {
                     vertical: 8,
                   ),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: _filter == filter ? c.greenLight : c.surface,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: _filter == filter ? c.green : c.border,
-                      width: 2,
-                    ),
+                  decoration: quizChoiceDecoration(
+                    c,
+                    selected: _filter == filter,
                   ),
                   child: Text(
                     texts.of(key),
@@ -521,10 +518,9 @@ class _SurahCell extends StatelessWidget {
             color: background,
             borderRadius: BorderRadius.circular(10),
             // A gold ring: its medal is won.
-            border: Border.all(
-              color: surah.medalAt != null ? c.goldDeep : c.warmBorder,
-              width: surah.medalAt != null ? 3 : 1.5,
-            ),
+            border: surah.medalAt != null
+                ? Border.all(color: c.goldDeep, width: 3)
+                : null,
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -957,11 +953,7 @@ class SurahFactTile extends StatelessWidget {
     final c = QuizColors.of(context);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: found ? c.success : c.hintBorder, width: 2),
-      ),
+      decoration: quizCardDecoration(c),
       child: Row(
         children: [
           CircleAvatar(

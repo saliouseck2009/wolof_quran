@@ -9,6 +9,7 @@ import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/surah_test_verse_card.dart';
 import 'quiz_loading.dart';
@@ -482,14 +483,7 @@ class _PartTile extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 58),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: done ? c.surface : c.hintBorder,
-              width: 2,
-            ),
-          ),
+          decoration: quizCardDecoration(c),
           child: Row(
             children: [
               CircleAvatar(

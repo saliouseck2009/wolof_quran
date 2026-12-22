@@ -13,6 +13,7 @@ import '../../../domain/entities/quiz/recits_catalog.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../surah_audio_list_page.dart';
 import 'after_listening_services.dart';
@@ -107,7 +108,6 @@ class _Card extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: c.goldSoft, width: 2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -686,62 +686,20 @@ class AfterListeningTile extends StatelessWidget {
   }
 
   Widget _tile(BuildContext context, ListeningPassage? passage) {
-    final c = QuizColors.of(context);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: const ValueKey('home-after-listening'),
-        onTap: () => passage != null
-            ? open(AfterListeningPage.routeName, passage.id)
-            : _showEmpty(context),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: passage != null ? c.goldSoft : c.warmBorder,
-              width: 2,
-            ),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.hearing_rounded, color: c.green, size: 30),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      texts.of(QuizTextKeys.jeuxApresEcouteTitre),
-                      style: QuizTextStyles.poppins(
-                        weight: FontWeight.w700,
-                        color: c.green,
-                      ),
-                    ),
-                    Text(
-                      passage != null
-                          ? texts.of(QuizTextKeys.ecouteTuileAttente, {
-                              'debut': passage.startAyah,
-                              'fin': passage.endAyah,
-                              'sourate': quran.getSurahNameFrench(
-                                passage.surah,
-                              ),
-                            })
-                          : texts.of(QuizTextKeys.jeuxApresEcouteSousTitre),
-                      style: QuizTextStyles.poppins(
-                        size: 12.5,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
-            ],
-          ),
-        ),
-      ),
+    return QuizGameCard(
+      key: const ValueKey('home-after-listening'),
+      icon: Icons.hearing_rounded,
+      title: texts.of(QuizTextKeys.jeuxApresEcouteTitre),
+      subtitle: passage != null
+          ? texts.of(QuizTextKeys.ecouteTuileAttente, {
+              'debut': passage.startAyah,
+              'fin': passage.endAyah,
+              'sourate': quran.getSurahNameFrench(passage.surah),
+            })
+          : texts.of(QuizTextKeys.jeuxApresEcouteSousTitre),
+      onTap: () => passage != null
+          ? open(AfterListeningPage.routeName, passage.id)
+          : _showEmpty(context),
     );
   }
 

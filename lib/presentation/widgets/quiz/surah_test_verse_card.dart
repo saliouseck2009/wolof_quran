@@ -45,7 +45,7 @@ class SurahTestVerseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final (border, fill) = switch (tone) {
-      SurahTestVerseTone.plain => (c.warmBorder, c.surface),
+      SurahTestVerseTone.plain => (null, c.surface),
       SurahTestVerseTone.right => (c.success, const Color(0xFFF0FAF4)),
       SurahTestVerseTone.wrong => (c.error, const Color(0xFFFFF4F2)),
     };
@@ -54,7 +54,7 @@ class SurahTestVerseCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: border, width: 2),
+        border: border == null ? null : Border.all(color: border, width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

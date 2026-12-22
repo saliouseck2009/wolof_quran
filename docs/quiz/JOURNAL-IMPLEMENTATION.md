@@ -425,6 +425,14 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Tout est sur `feat/quiz`, jamais poussé. La tuile « Quiz » elle-même reste cachée tant que `quiz_enabled` n'est pas dans le Gist.
 
+#### Bordures des cartes (22/12/2026, retour de Saliou sur téléphone)
+
+Les cartes du quiz n'ont plus de bordure, comme celles du reste de l'app (écart voulu avec les maquettes). Style unique dans `lib/presentation/widgets/quiz/quiz_card.dart` : `QuizGameCard`, `quizCardDecoration`, `quizChoiceDecoration`.
+
+- **Bordure gardée quand elle dit quelque chose** : le choix fait, les réponses d'une question ou d'un duel (juste, fausse), l'anneau d'or d'une sourate avec médaille, les jours du calendrier, les boutons secondaires (« Plus tard »).
+- Boutons « Un coup de pouce ? » : fond jaune plus soutenu à la place de la bordure.
+- Choix posés sur du blanc (moment du rappel, période du graphique) : fond crème, sinon ils disparaissent.
+
 #### Ce qui reste avant chaque sortie
 
 La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :

@@ -155,11 +155,9 @@ class QuizHintButton extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : 0.45,
         child: Material(
-          color: colors.hintBackground,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: colors.hintBorder, width: 2),
-          ),
+          // Filled enough to read as a button with no outline.
+          color: colors.revisionBand,
+          borderRadius: BorderRadius.circular(18),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: onPressed,

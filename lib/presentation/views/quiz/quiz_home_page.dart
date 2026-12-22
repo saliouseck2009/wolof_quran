@@ -14,6 +14,7 @@ import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
 import 'after_listening_pages.dart';
@@ -228,21 +229,29 @@ class _HomeView extends StatelessWidget {
                   ],
                   if (features.isAvailable(QuizFeature.quickRound)) ...[
                     const SizedBox(height: 14),
-                    _QuickRoundTile(
-                      texts: texts,
+                    QuizGameCard(
+                      key: const ValueKey('home-quick-round'),
+                      icon: Icons.bolt_rounded,
+                      title: texts.of(QuizTextKeys.jeuxMancheRapideTitre),
+                      subtitle: texts.of(
+                        QuizTextKeys.jeuxMancheRapideSousTitre,
+                      ),
                       onTap: () => open(QuickRoundPage.routeName),
                     ),
                   ],
                   if (features.isAvailable(QuizFeature.guessSurah)) ...[
                     const SizedBox(height: 14),
-                    _DevineTile(
-                      texts: texts,
+                    QuizGameCard(
+                      key: const ValueKey('home-devine'),
+                      icon: Icons.headphones_rounded,
+                      title: texts.of(QuizTextKeys.devineTitre),
+                      subtitle: texts.of(QuizTextKeys.devineChoisirMode),
                       onTap: () => open(DevinePage.routeName),
                     ),
                   ],
                   if (home.challengeRecord case final record?) ...[
                     const SizedBox(height: 14),
-                    _GameTile(
+                    QuizGameCard(
                       key: const ValueKey('home-defi'),
                       icon: Icons.favorite_rounded,
                       title: texts.of(QuizTextKeys.jeuxDefiTitre),
@@ -256,7 +265,7 @@ class _HomeView extends StatelessWidget {
                   ],
                   if (home.duel) ...[
                     const SizedBox(height: 14),
-                    _GameTile(
+                    QuizGameCard(
                       key: const ValueKey('home-duel'),
                       icon: Icons.people_alt_rounded,
                       title: texts.of(QuizTextKeys.jeuxDuelTitre),
@@ -266,7 +275,7 @@ class _HomeView extends StatelessWidget {
                   ],
                   if (home.completedSurahs != null) ...[
                     const SizedBox(height: 14),
-                    _GameTile(
+                    QuizGameCard(
                       key: const ValueKey('home-collection'),
                       icon: Icons.grid_view_rounded,
                       title: texts.of(QuizTextKeys.jeuxCollectionTitre),
@@ -278,7 +287,7 @@ class _HomeView extends StatelessWidget {
                   ],
                   if (features.isAvailable(QuizFeature.memorisation)) ...[
                     const SizedBox(height: 14),
-                    _GameTile(
+                    QuizGameCard(
                       key: const ValueKey('home-memorisation'),
                       icon: Icons.menu_book_rounded,
                       title: texts.of(QuizTextKeys.memorisationTitre),
@@ -912,177 +921,6 @@ class _RecitsTile extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickRoundTile extends StatelessWidget {
-  final QuizTexts texts;
-  final VoidCallback onTap;
-
-  const _QuickRoundTile({required this.texts, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: const ValueKey('home-quick-round'),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: const Color(0xFFB9C4C1), width: 2),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.bolt_rounded, color: c.green, size: 30),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      texts.of(QuizTextKeys.jeuxMancheRapideTitre),
-                      style: QuizTextStyles.poppins(
-                        weight: FontWeight.w700,
-                        color: c.green,
-                      ),
-                    ),
-                    Text(
-                      texts.of(QuizTextKeys.jeuxMancheRapideSousTitre),
-                      style: QuizTextStyles.poppins(
-                        size: 12.5,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DevineTile extends StatelessWidget {
-  final QuizTexts texts;
-  final VoidCallback onTap;
-
-  const _DevineTile({required this.texts, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: const ValueKey('home-devine'),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: c.warmBorder, width: 2),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.headphones_rounded, color: c.green, size: 30),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      texts.of(QuizTextKeys.devineTitre),
-                      style: QuizTextStyles.poppins(
-                        weight: FontWeight.w700,
-                        color: c.green,
-                      ),
-                    ),
-                    Text(
-                      texts.of(QuizTextKeys.devineChoisirMode),
-                      style: QuizTextStyles.poppins(
-                        size: 12.5,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GameTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  const _GameTile({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: c.warmBorder, width: 2),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: c.green, size: 30),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: QuizTextStyles.poppins(
-                        weight: FontWeight.w700,
-                        color: c.green,
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: QuizTextStyles.poppins(
-                        size: 12.5,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
             ],
           ),
         ),

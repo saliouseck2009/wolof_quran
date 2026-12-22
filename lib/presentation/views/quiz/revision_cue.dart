@@ -10,6 +10,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../service_locator.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'devine_audio_controller.dart';
 
@@ -135,11 +136,7 @@ class _RevisionCueState extends State<RevisionCue> {
         item.game == 'devine' || item.context['lead_is_arabic'] == 'true';
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: c.warmBorder),
-      ),
+      decoration: quizCardDecoration(c),
       child: Text(
         lead,
         textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,

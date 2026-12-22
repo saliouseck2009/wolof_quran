@@ -405,6 +405,7 @@ class _QuestionsCardState extends State<_QuestionsCard> {
                     'n': period,
                   }),
                   selected: period == _period,
+                  onCard: true,
                   onTap: () => setState(() => _period = period),
                 ),
             ],
