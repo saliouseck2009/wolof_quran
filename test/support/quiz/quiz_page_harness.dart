@@ -19,6 +19,10 @@ import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
@@ -104,6 +108,16 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     DuelPage.routeName => DuelPage(services: services),
     DuelGamePage.routeName => DuelGamePage(
       arguments: args! as DuelGameArguments,
+      services: services,
+    ),
+    PerformancePage.routeName => PerformancePage(services: services),
+    PerformanceCalendarPage.routeName => PerformanceCalendarPage(
+      services: services,
+    ),
+    PerformanceAchievementsPage.routeName => PerformanceAchievementsPage(
+      services: services,
+    ),
+    PerformanceFiguresPage.routeName => PerformanceFiguresPage(
       services: services,
     ),
     CollectionPage.routeName => CollectionPage(services: services),

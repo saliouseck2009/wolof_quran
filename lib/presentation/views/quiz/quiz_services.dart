@@ -15,6 +15,8 @@ import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/duel_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
+import '../../../domain/usecases/quiz/badge_usecases.dart';
+import '../../../domain/usecases/quiz/performance_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
@@ -54,6 +56,7 @@ class QuizServices {
   final MemorisationServices? memorisation;
   final ChallengeServices? challenge;
   final DuelServices? duel;
+  final PerformanceServices? performance;
 
   const QuizServices({
     required this.textsRepository,
@@ -81,6 +84,7 @@ class QuizServices {
     this.memorisation,
     this.challenge,
     this.duel,
+    this.performance,
   });
 
   static QuizServices get registered => locator<QuizServices>();
@@ -167,6 +171,23 @@ class DuelServices {
     required this.draw,
     required this.save,
     required this.keepAwake,
+  });
+}
+
+/// What Mes performances and the badges use.
+class PerformanceServices {
+  final LoadPerformanceUseCase load;
+  final LoadPracticeCalendarUseCase calendar;
+  final LoadQuestionsPerDayUseCase questionsPerDay;
+  final LoadReadingFiguresUseCase reading;
+  final CheckBadgesUseCase badges;
+
+  const PerformanceServices({
+    required this.load,
+    required this.calendar,
+    required this.questionsPerDay,
+    required this.reading,
+    required this.badges,
   });
 }
 

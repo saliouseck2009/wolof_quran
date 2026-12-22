@@ -64,8 +64,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] Questions Q1 à Q13 de `BRIEF-PHASE-6.md` validées le 22/12.
 - [x] `PROPOSITION-PHASE-6.md` validée le 22/12.
 - [x] Point A · Défi validé le 22/12.
-- [ ] **Point B · Duel** : relire les décisions « U1 » et les textes `duel.*` du journal.
+- [x] Point B · Duel validé le 22/12.
 - [ ] **Essayer le Duel à deux sur un vrai téléphone** (réponses simultanées, confort de la moitié haute).
+- [ ] **Point C · Mes performances et badges** : relire les décisions « P1 » et « P2 » et les textes `performances.*` et `badges.*` du journal.
 
 ## Plus tard
 

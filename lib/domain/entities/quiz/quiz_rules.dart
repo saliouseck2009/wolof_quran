@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'duel_match.dart';
+import 'quiz_badge.dart';
 
 /// Whether a game is switched on, and from which rollout wave.
 class QuizGameRule extends Equatable {
@@ -130,6 +131,9 @@ class QuizRules extends Equatable {
 
   final SurahTestRules surahTest;
 
+  /// What it takes to earn each badge (`badges`).
+  final BadgeRules badges;
+
   /// Devine lots wait for Wi-Fi until the user says otherwise
   /// (`audio.wifi_seulement_par_defaut`).
   final bool audioWifiOnlyByDefault;
@@ -145,6 +149,7 @@ class QuizRules extends Equatable {
     this.reminderMinutes = _defaultReminderMinutes,
     this.audioWifiOnlyByDefault = true,
     this.surahTest = const SurahTestRules(),
+    this.badges = const BadgeRules(),
   });
 
   static const Map<String, int> _defaultReminderMinutes = {
@@ -292,5 +297,6 @@ class QuizRules extends Equatable {
     reminderMinutes,
     audioWifiOnlyByDefault,
     surahTest,
+    badges,
   ];
 }

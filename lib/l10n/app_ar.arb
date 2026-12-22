@@ -471,7 +471,7 @@
   "includePage": "تضمين الصفحة {page}",
   "sectionPagesSummary": "{range} · {count}",
   "markSectionConfirm": "تحديد {name} كمقروء",
-  "statsTitle": "أدائي",
+  "statsTitle": "قراءتي",
   "statTotalPages": "الصفحات المقروءة",
   "statKhatmCompleted": "الختمات المكتملة",
   "statCurrentStreak": "السلسلة الحالية",

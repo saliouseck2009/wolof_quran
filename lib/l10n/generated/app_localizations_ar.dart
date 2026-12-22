@@ -1661,7 +1661,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get statsTitle => 'أدائي';
+  String get statsTitle => 'قراءتي';
 
   @override
   String get statTotalPages => 'الصفحات المقروءة';

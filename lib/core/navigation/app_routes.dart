@@ -33,6 +33,10 @@ import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
@@ -284,6 +288,26 @@ class AppRoutes {
         if (args is! DuelGameArguments) return _errorRoute(settings);
         return _materialRoute(
           view: DuelGamePage(arguments: args),
+          settings: settings,
+        );
+      case PerformancePage.routeName:
+        return _materialRoute(
+          view: const PerformancePage(),
+          settings: settings,
+        );
+      case PerformanceCalendarPage.routeName:
+        return _materialRoute(
+          view: const PerformanceCalendarPage(),
+          settings: settings,
+        );
+      case PerformanceAchievementsPage.routeName:
+        return _materialRoute(
+          view: const PerformanceAchievementsPage(),
+          settings: settings,
+        );
+      case PerformanceFiguresPage.routeName:
+        return _materialRoute(
+          view: const PerformanceFiguresPage(),
           settings: settings,
         );
       case CollectionPage.routeName:

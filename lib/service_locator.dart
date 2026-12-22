@@ -93,6 +93,8 @@ import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/repositories/quiz/epreuve_repository_impl.dart';
 import 'data/repositories/quiz/memorisation_repository_impl.dart';
 import 'data/repositories/quiz/duel_repository_impl.dart';
+import 'data/repositories/quiz/badge_repository_impl.dart';
+import 'data/repositories/quiz/performance_repository_impl.dart';
 import 'data/repositories/quiz/quiz_audio_storage_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
@@ -112,6 +114,8 @@ import 'domain/repositories/quiz/epreuve_repository.dart';
 import 'domain/repositories/quiz/memorisation_repository.dart';
 import 'domain/usecases/quiz/challenge_usecases.dart';
 import 'domain/usecases/quiz/duel_usecases.dart';
+import 'domain/usecases/quiz/badge_usecases.dart';
+import 'domain/usecases/quiz/performance_usecases.dart';
 import 'domain/usecases/quiz/memorisation_usecases.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
@@ -426,6 +430,9 @@ void _registerQuiz(SharedPreferences prefs) {
       progress,
       clock,
     );
+    final performance = PerformanceRepositoryImpl(
+      () => locator<DatabaseHelper>().database,
+    );
     return QuizServices(
       textsRepository: locator<QuizTextsRepository>(),
       recits: recits,
@@ -473,6 +480,37 @@ void _registerQuiz(SharedPreferences prefs) {
           clock,
         ),
         keepAwake: _keepAwake,
+      ),
+      performance: PerformanceServices(
+        load: LoadPerformanceUseCase(
+          performance: performance,
+          practice: locator<LoadPracticeSummaryUseCase>(),
+          recits: recits,
+          progress: progress,
+          collection: collection,
+          rules: rules,
+          clock: clock,
+        ),
+        calendar: LoadPracticeCalendarUseCase(
+          locator<PracticeActivityRepository>(),
+          rules,
+          clock,
+        ),
+        questionsPerDay: LoadQuestionsPerDayUseCase(performance, clock),
+        reading: LoadReadingFiguresUseCase(
+          locator<ReadingGoalRepository>(),
+          clock,
+        ),
+        badges: CheckBadgesUseCase(
+          badges: BadgeRepositoryImpl(() => locator<DatabaseHelper>().database),
+          performance: performance,
+          activity: locator<PracticeActivityRepository>(),
+          practice: locator<LoadPracticeSummaryUseCase>(),
+          progress: progress,
+          collection: collection,
+          rules: rules,
+          clock: clock,
+        ),
       ),
       surahTests: SurahTestServices(
         repository: surahTests,

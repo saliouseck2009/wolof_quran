@@ -38,12 +38,20 @@ class PracticeSummary extends Equatable {
   /// Whether today already counts.
   final bool todayDone;
 
+  /// Missed days filled by a grace day, in the current streak.
+  final Set<LocalDate> graceDays;
+
+  /// Grace days of this week not used yet.
+  final int graceLeft;
+
   const PracticeSummary({
     required this.currentStreak,
     required this.bestStreak,
     required this.totalDays,
     required this.week,
     required this.todayDone,
+    this.graceDays = const {},
+    this.graceLeft = 0,
   });
 
   /// The days in a row and the grace days of the week, from the days with
@@ -72,7 +80,31 @@ class PracticeSummary extends Equatable {
       totalDays: practiced.where((d) => !d.isAfter(today)).length,
       week: week,
       todayDone: practiced.contains(today),
+      graceDays: current.graceDays,
+      graceLeft:
+          gracePerWeek -
+          current.graceDays.where((day) => !day.isBefore(monday)).length,
     );
+  }
+
+  /// The grace days of every streak, past ones included, at most
+  /// [gracePerWeek] a week. Those of the current streak come first.
+  static Set<LocalDate> allGraceDays({
+    required Set<LocalDate> practiced,
+    required LocalDate today,
+    required int gracePerWeek,
+  }) {
+    final result = <LocalDate>{};
+    final left = {...practiced}..removeWhere((day) => day.isAfter(today));
+    var end = today;
+    while (left.isNotEmpty) {
+      final streak = _streakEndingAt(end, left, gracePerWeek, used: result);
+      result.addAll(streak.graceDays);
+      left.removeWhere((day) => !day.isBefore(streak.start));
+      if (left.isEmpty) break;
+      end = left.reduce((a, b) => a.isAfter(b) ? a : b);
+    }
+    return result;
   }
 
   static PracticeDayStatus _status(
@@ -90,38 +122,46 @@ class PracticeSummary extends Equatable {
 
   /// Walks back from [end]: [end] itself without practice does not break
   /// the streak; a missed day is filled while its week has grace left; a
-  /// grace day only counts when practice comes before it.
-  static ({int count, Set<LocalDate> graceDays}) _streakEndingAt(
+  /// grace day only counts when practice comes before it. [used] are grace
+  /// days already given to later streaks.
+  static ({int count, Set<LocalDate> graceDays, LocalDate start})
+  _streakEndingAt(
     LocalDate end,
     Set<LocalDate> practiced,
-    int gracePerWeek,
-  ) {
-    if (practiced.isEmpty) return (count: 0, graceDays: const {});
+    int gracePerWeek, {
+    Set<LocalDate> used = const {},
+  }) {
+    if (practiced.isEmpty) return (count: 0, graceDays: const {}, start: end);
     final earliest = practiced.reduce((a, b) => a.isBefore(b) ? a : b);
     var count = 0;
     final committed = <LocalDate>{};
     final pending = <LocalDate>[];
     final usedByWeek = <LocalDate, int>{};
     LocalDate weekOf(LocalDate d) => d.addDays(-(d.toDateTime().weekday - 1));
+    for (final day in used) {
+      usedByWeek.update(weekOf(day), (n) => n + 1, ifAbsent: () => 1);
+    }
 
+    var start = end;
     var day = end;
     if (practiced.contains(day)) count++;
     day = day.addDays(-1);
     while (!day.isBefore(earliest)) {
       if (practiced.contains(day)) {
         count++;
+        start = day;
         committed.addAll(pending);
         pending.clear();
       } else {
         final week = weekOf(day);
-        final used = usedByWeek[week] ?? 0;
-        if (used >= gracePerWeek) break;
-        usedByWeek[week] = used + 1;
+        final given = usedByWeek[week] ?? 0;
+        if (given >= gracePerWeek) break;
+        usedByWeek[week] = given + 1;
         pending.add(day);
       }
       day = day.addDays(-1);
     }
-    return (count: count, graceDays: committed);
+    return (count: count, graceDays: committed, start: start);
   }
 
   @override
@@ -131,5 +171,7 @@ class PracticeSummary extends Equatable {
     totalDays,
     week,
     todayDone,
+    graceDays,
+    graceLeft,
   ];
 }

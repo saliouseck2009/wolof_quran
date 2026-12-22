@@ -17,6 +17,361 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const etatsVidesPerformancesInfo = QuizTextKey(
+    'etats_vides',
+    'performances_info',
+  );
+  static const etatsVidesPerformancesTexte = QuizTextKey(
+    'etats_vides',
+    'performances_texte',
+  );
+  static const etatsVidesPerformancesTitre = QuizTextKey(
+    'etats_vides',
+    'performances_titre',
+  );
+  static const badgesChampionDuelTexte = QuizTextKey(
+    'badges',
+    'champion_duel_texte',
+    {'n'},
+  );
+  static const badgesChampionDuelTitre = QuizTextKey(
+    'badges',
+    'champion_duel_titre',
+  );
+  static const badgesDemiCollectionTexte = QuizTextKey(
+    'badges',
+    'demi_collection_texte',
+    {'n'},
+  );
+  static const badgesDemiCollectionTitre = QuizTextKey(
+    'badges',
+    'demi_collection_titre',
+  );
+  static const badgesUnMoisTexte = QuizTextKey('badges', 'un_mois_texte', {
+    'n',
+    'total',
+  });
+  static const badgesUnMoisTitre = QuizTextKey('badges', 'un_mois_titre');
+  static const badgesMemoireSolideTexte = QuizTextKey(
+    'badges',
+    'memoire_solide_texte',
+    {'n'},
+  );
+  static const badgesMemoireSolideTitre = QuizTextKey(
+    'badges',
+    'memoire_solide_titre',
+  );
+  static const badgesDefiReussiTexte = QuizTextKey(
+    'badges',
+    'defi_reussi_texte',
+    {'n'},
+  );
+  static const badgesDefiReussiTitre = QuizTextKey(
+    'badges',
+    'defi_reussi_titre',
+  );
+  static const badgesUneSemaineTexte = QuizTextKey(
+    'badges',
+    'une_semaine_texte',
+    {'n'},
+  );
+  static const badgesUneSemaineTitre = QuizTextKey(
+    'badges',
+    'une_semaine_titre',
+  );
+  static const badgesContinuer = QuizTextKey('badges', 'continuer');
+  static const badgesVoir = QuizTextKey('badges', 'voir');
+  static const badgesPourToujoursPlusieurs = QuizTextKey(
+    'badges',
+    'pour_toujours_plusieurs',
+  );
+  static const badgesPourToujours = QuizTextKey('badges', 'pour_toujours');
+  static const badgesNouveaux = QuizTextKey('badges', 'nouveaux', {'n'});
+  static const badgesNouveau = QuizTextKey('badges', 'nouveau');
+  static const performancesVideJouer = QuizTextKey(
+    'performances',
+    'vide_jouer',
+  );
+  static const performancesVideQuestions = QuizTextKey(
+    'performances',
+    'vide_questions',
+  );
+  static const performancesVideSourates = QuizTextKey(
+    'performances',
+    'vide_sourates',
+  );
+  static const performancesVideMedailles = QuizTextKey(
+    'performances',
+    'vide_medailles',
+  );
+  static const performancesVideAttend = QuizTextKey(
+    'performances',
+    'vide_attend',
+  );
+  static const performancesVideJour = QuizTextKey('performances', 'vide_jour');
+  static const performancesMaLectureTexte = QuizTextKey(
+    'performances',
+    'ma_lecture_texte',
+  );
+  static const performancesMaLecture = QuizTextKey(
+    'performances',
+    'ma_lecture',
+  );
+  static const performancesMoyenne = QuizTextKey('performances', 'moyenne');
+  static const performancesMinutes = QuizTextKey('performances', 'minutes', {
+    'n',
+  });
+  static const performancesHeures = QuizTextKey('performances', 'heures', {
+    'n',
+  });
+  static const performancesLectureActive = QuizTextKey(
+    'performances',
+    'lecture_active',
+  );
+  static const performancesKhatmsUn = QuizTextKey('performances', 'khatms_un');
+  static const performancesKhatms = QuizTextKey('performances', 'khatms');
+  static const performancesPagesLuesUne = QuizTextKey(
+    'performances',
+    'pages_lues_une',
+  );
+  static const performancesPagesLues = QuizTextKey(
+    'performances',
+    'pages_lues',
+  );
+  static const performancesDuelsGagnesUn = QuizTextKey(
+    'performances',
+    'duels_gagnes_un',
+  );
+  static const performancesDuelsGagnes = QuizTextKey(
+    'performances',
+    'duels_gagnes',
+  );
+  static const performancesSouratesCollection = QuizTextKey(
+    'performances',
+    'sourates_collection',
+  );
+  static const performancesRecordDefi = QuizTextKey(
+    'performances',
+    'record_defi',
+  );
+  static const performancesMaitriseesUne = QuizTextKey(
+    'performances',
+    'maitrisees_une',
+  );
+  static const performancesMaitrisees = QuizTextKey(
+    'performances',
+    'maitrisees',
+  );
+  static const performancesTrouveesPremierCoup = QuizTextKey(
+    'performances',
+    'trouvees_premier_coup',
+  );
+  static const performancesReponduesUne = QuizTextKey(
+    'performances',
+    'repondues_une',
+  );
+  static const performancesRepondues = QuizTextKey('performances', 'repondues');
+  static const performancesDansTesObjectifs = QuizTextKey(
+    'performances',
+    'dans_tes_objectifs',
+  );
+  static const performancesSectionLecture = QuizTextKey(
+    'performances',
+    'section_lecture',
+  );
+  static const performancesSectionQuiz = QuizTextKey(
+    'performances',
+    'section_quiz',
+  );
+  static const performancesRecitNom = QuizTextKey('performances', 'recit_nom', {
+    'prophete',
+  });
+  static const performancesCommencer = QuizTextKey('performances', 'commencer');
+  static const performancesBadgeObtenu = QuizTextKey(
+    'performances',
+    'badge_obtenu',
+    {'date'},
+  );
+  static const performancesBadges = QuizTextKey('performances', 'badges');
+  static const performancesCompte = QuizTextKey('performances', 'compte', {
+    'n',
+    'total',
+  });
+  static const performancesToutVoir = QuizTextKey('performances', 'tout_voir');
+  static const performancesMedaillesRecits = QuizTextKey(
+    'performances',
+    'medailles_recits',
+  );
+  static const performancesGraceUtilisee = QuizTextKey(
+    'performances',
+    'grace_utilisee',
+  );
+  static const performancesGraceDisponible = QuizTextKey(
+    'performances',
+    'grace_disponible',
+  );
+  static const performancesGraphiqueLecteur = QuizTextKey(
+    'performances',
+    'graphique_lecteur',
+    {'jours', 'max', 'n'},
+  );
+  static const performancesGraphiqueVide = QuizTextKey(
+    'performances',
+    'graphique_vide',
+  );
+  static const performancesMaximum = QuizTextKey('performances', 'maximum', {
+    'n',
+  });
+  static const performancesPeriode = QuizTextKey('performances', 'periode', {
+    'n',
+  });
+  static const performancesQuestionsParJour = QuizTextKey(
+    'performances',
+    'questions_par_jour',
+  );
+  static const performancesMoisSuivant = QuizTextKey(
+    'performances',
+    'mois_suivant',
+  );
+  static const performancesMoisPrecedent = QuizTextKey(
+    'performances',
+    'mois_precedent',
+  );
+  static const performancesAujourdhui = QuizTextKey(
+    'performances',
+    'aujourdhui',
+  );
+  static const performancesJourFait = QuizTextKey('performances', 'jour_fait');
+  static const performancesJourAVenir = QuizTextKey(
+    'performances',
+    'jour_a_venir',
+  );
+  static const performancesJourRien = QuizTextKey('performances', 'jour_rien');
+  static const performancesJourGrace = QuizTextKey(
+    'performances',
+    'jour_grace',
+  );
+  static const performancesJourQuiz = QuizTextKey('performances', 'jour_quiz');
+  static const performancesJourLecture = QuizTextKey(
+    'performances',
+    'jour_lecture',
+  );
+  static const performancesJourLesDeux = QuizTextKey(
+    'performances',
+    'jour_les_deux',
+  );
+  static const performancesChiffresTexteAucune = QuizTextKey(
+    'performances',
+    'chiffres_texte_aucune',
+  );
+  static const performancesChiffresTexteUne = QuizTextKey(
+    'performances',
+    'chiffres_texte_une',
+    {'p'},
+  );
+  static const performancesChiffresTexte = QuizTextKey(
+    'performances',
+    'chiffres_texte',
+    {'n', 'p'},
+  );
+  static const performancesChiffresTitre = QuizTextKey(
+    'performances',
+    'chiffres_titre',
+  );
+  static const performancesReussitesBadgesUn = QuizTextKey(
+    'performances',
+    'reussites_badges_un',
+    {'n'},
+  );
+  static const performancesReussitesBadges = QuizTextKey(
+    'performances',
+    'reussites_badges',
+    {'n'},
+  );
+  static const performancesReussitesMedaillesUne = QuizTextKey(
+    'performances',
+    'reussites_medailles_une',
+    {'n'},
+  );
+  static const performancesReussitesMedailles = QuizTextKey(
+    'performances',
+    'reussites_medailles',
+    {'n'},
+  );
+  static const performancesReussitesTitre = QuizTextKey(
+    'performances',
+    'reussites_titre',
+  );
+  static const performancesCalendrierTexte = QuizTextKey(
+    'performances',
+    'calendrier_texte',
+  );
+  static const performancesCalendrierTitre = QuizTextKey(
+    'performances',
+    'calendrier_titre',
+  );
+  static const performancesExplorer = QuizTextKey('performances', 'explorer');
+  static const performancesRecitManchesUne = QuizTextKey(
+    'performances',
+    'recit_manches_une',
+    {'prophete'},
+  );
+  static const performancesRecitManches = QuizTextKey(
+    'performances',
+    'recit_manches',
+    {'n', 'prophete'},
+  );
+  static const performancesRecitSemaine = QuizTextKey(
+    'performances',
+    'recit_semaine',
+  );
+  static const performancesEnRevision = QuizTextKey(
+    'performances',
+    'en_revision',
+  );
+  static const performancesRetrouveesUne = QuizTextKey(
+    'performances',
+    'retrouvees_une',
+  );
+  static const performancesRetrouvees = QuizTextKey(
+    'performances',
+    'retrouvees',
+  );
+  static const performancesPremierCoupUne = QuizTextKey(
+    'performances',
+    'premier_coup_une',
+  );
+  static const performancesPremierCoup = QuizTextKey(
+    'performances',
+    'premier_coup',
+    {'n'},
+  );
+  static const performancesQuestionsUne = QuizTextKey(
+    'performances',
+    'questions_une',
+  );
+  static const performancesQuestions = QuizTextKey('performances', 'questions');
+  static const performancesTaSemaine = QuizTextKey(
+    'performances',
+    'ta_semaine',
+  );
+  static const performancesTonRecord = QuizTextKey(
+    'performances',
+    'ton_record',
+  );
+  static const performancesCetteSemaine = QuizTextKey(
+    'performances',
+    'cette_semaine',
+  );
+  static const performancesJoursAffileeUn = QuizTextKey(
+    'performances',
+    'jours_affilee_un',
+  );
+  static const performancesJoursAffilee = QuizTextKey(
+    'performances',
+    'jours_affilee',
+  );
+  static const performancesTitre = QuizTextKey('performances', 'titre');
   static const duelVerset = QuizTextKey('duel', 'verset', {'ref'});
   static const jeuxDuelSousTitre = QuizTextKey('jeux', 'duel_sous_titre');
   static const jeuxDuelTitre = QuizTextKey('jeux', 'duel_titre');
@@ -1812,6 +2167,107 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    etatsVidesPerformancesInfo,
+    etatsVidesPerformancesTexte,
+    etatsVidesPerformancesTitre,
+    badgesChampionDuelTexte,
+    badgesChampionDuelTitre,
+    badgesDemiCollectionTexte,
+    badgesDemiCollectionTitre,
+    badgesUnMoisTexte,
+    badgesUnMoisTitre,
+    badgesMemoireSolideTexte,
+    badgesMemoireSolideTitre,
+    badgesDefiReussiTexte,
+    badgesDefiReussiTitre,
+    badgesUneSemaineTexte,
+    badgesUneSemaineTitre,
+    badgesContinuer,
+    badgesVoir,
+    badgesPourToujoursPlusieurs,
+    badgesPourToujours,
+    badgesNouveaux,
+    badgesNouveau,
+    performancesVideJouer,
+    performancesVideQuestions,
+    performancesVideSourates,
+    performancesVideMedailles,
+    performancesVideAttend,
+    performancesVideJour,
+    performancesMaLectureTexte,
+    performancesMaLecture,
+    performancesMoyenne,
+    performancesMinutes,
+    performancesHeures,
+    performancesLectureActive,
+    performancesKhatmsUn,
+    performancesKhatms,
+    performancesPagesLuesUne,
+    performancesPagesLues,
+    performancesDuelsGagnesUn,
+    performancesDuelsGagnes,
+    performancesSouratesCollection,
+    performancesRecordDefi,
+    performancesMaitriseesUne,
+    performancesMaitrisees,
+    performancesTrouveesPremierCoup,
+    performancesReponduesUne,
+    performancesRepondues,
+    performancesDansTesObjectifs,
+    performancesSectionLecture,
+    performancesSectionQuiz,
+    performancesRecitNom,
+    performancesCommencer,
+    performancesBadgeObtenu,
+    performancesBadges,
+    performancesCompte,
+    performancesToutVoir,
+    performancesMedaillesRecits,
+    performancesGraceUtilisee,
+    performancesGraceDisponible,
+    performancesGraphiqueLecteur,
+    performancesGraphiqueVide,
+    performancesMaximum,
+    performancesPeriode,
+    performancesQuestionsParJour,
+    performancesMoisSuivant,
+    performancesMoisPrecedent,
+    performancesAujourdhui,
+    performancesJourFait,
+    performancesJourAVenir,
+    performancesJourRien,
+    performancesJourGrace,
+    performancesJourQuiz,
+    performancesJourLecture,
+    performancesJourLesDeux,
+    performancesChiffresTexteAucune,
+    performancesChiffresTexteUne,
+    performancesChiffresTexte,
+    performancesChiffresTitre,
+    performancesReussitesBadgesUn,
+    performancesReussitesBadges,
+    performancesReussitesMedaillesUne,
+    performancesReussitesMedailles,
+    performancesReussitesTitre,
+    performancesCalendrierTexte,
+    performancesCalendrierTitre,
+    performancesExplorer,
+    performancesRecitManchesUne,
+    performancesRecitManches,
+    performancesRecitSemaine,
+    performancesEnRevision,
+    performancesRetrouveesUne,
+    performancesRetrouvees,
+    performancesPremierCoupUne,
+    performancesPremierCoup,
+    performancesQuestionsUne,
+    performancesQuestions,
+    performancesTaSemaine,
+    performancesTonRecord,
+    performancesCetteSemaine,
+    performancesJoursAffileeUn,
+    performancesJoursAffilee,
+    performancesTitre,
     duelVerset,
     jeuxDuelSousTitre,
     jeuxDuelTitre,

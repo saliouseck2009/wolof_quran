@@ -12,6 +12,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
@@ -20,6 +21,8 @@ import 'challenge_page.dart';
 import 'collection_page.dart';
 import 'duel_page.dart';
 import 'memorisation_page.dart';
+import 'performance_achievements_page.dart';
+import 'performance_page.dart';
 import 'devine_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
@@ -50,6 +53,7 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
   late final AppLifecycleListener _lifecycle;
   Timer? _midnight;
   bool _opened = false;
+  bool _announcing = false;
   Future<(QuizHome, QuizTexts)>? _future;
 
   @override
@@ -71,6 +75,7 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
     setState(() {
       _future = _load();
     });
+    unawaited(_announceBadges(_future!));
     _scheduleMidnight();
     unawaited(_services.syncReminder());
   }
@@ -85,6 +90,38 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
       await _services.quizHome(),
       await _services.textsRepository.texts(),
     );
+  }
+
+  /// Shows the badges earned since the last time, once the home is on
+  /// screen: never over a game.
+  Future<void> _announceBadges(Future<Object?> home) async {
+    final badges = _services.performance?.badges;
+    if (badges == null || _announcing) return;
+    _announcing = true;
+    try {
+      await home;
+      final earned = await badges.toAnnounce();
+      if (earned.isEmpty) return;
+      final texts = await _services.textsRepository.texts();
+      final rules = await _services.rules.rules();
+      if (!mounted || ModalRoute.isCurrentOf(context) == false) return;
+      await badges.markAnnounced(earned);
+      if (!mounted) return;
+      final see = await showBadgeSheet(
+        context,
+        badges: earned,
+        texts: texts,
+        rules: rules.badges,
+      );
+      if (see && mounted) {
+        await _open(PerformanceAchievementsPage.routeName);
+      }
+    } catch (e) {
+      // The home never fails because of a badge: it waits for next time.
+      debugPrint('Quiz home: badges not announced — $e');
+    } finally {
+      _announcing = false;
+    }
   }
 
   /// The question of the day changes at local midnight.
@@ -166,6 +203,7 @@ class _HomeView extends StatelessWidget {
                   _WeekLine(
                     home: home,
                     texts: texts,
+                    onWeek: () => open(PerformancePage.routeName),
                     onRevision: features.isAvailable(QuizFeature.revision)
                         ? () => open(RevisionPage.routeName)
                         : null,
@@ -330,40 +368,50 @@ class _Header extends StatelessWidget {
                     icon: Icon(Icons.settings_outlined, color: c.surface),
                     tooltip: texts.of(QuizTextKeys.reglagesTitre),
                   ),
-                  // Not tappable in 1.5.0 (decision Q3): FunPerf comes later.
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 150),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Container(
-                        key: const ValueKey('quiz-days'),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: c.surface.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.local_fire_department_rounded,
-                              size: 18,
-                              color: c.gold,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              first || days == 0
-                                  ? texts.of(QuizTextKeys.accueilJour1)
-                                  : daysText(texts, days),
-                              style: QuizTextStyles.poppins(
-                                weight: FontWeight.w700,
-                                color: c.surface,
+                  Semantics(
+                    button: true,
+                    child: GestureDetector(
+                      key: const ValueKey('home-performance'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => open(PerformancePage.routeName),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              key: const ValueKey('quiz-days'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.surface.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.local_fire_department_rounded,
+                                    size: 18,
+                                    color: c.gold,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    first || days == 0
+                                        ? texts.of(QuizTextKeys.accueilJour1)
+                                        : daysText(texts, days),
+                                    style: QuizTextStyles.poppins(
+                                      weight: FontWeight.w700,
+                                      color: c.surface,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -549,11 +597,13 @@ class _Welcome extends StatelessWidget {
 class _WeekLine extends StatelessWidget {
   final QuizHome home;
   final QuizTexts texts;
+  final VoidCallback onWeek;
   final VoidCallback? onRevision;
 
   const _WeekLine({
     required this.home,
     required this.texts,
+    required this.onWeek,
     required this.onRevision,
   });
 
@@ -572,13 +622,27 @@ class _WeekLine extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Wrap(
-              spacing: 5,
-              runSpacing: 6,
-              children: [
-                for (var i = 0; i < 7; i++)
-                  _DayDot(status: home.practice.week[i], letter: _letters[i]),
-              ],
+            child: Semantics(
+              button: true,
+              label: texts.of(QuizTextKeys.performancesTitre),
+              excludeSemantics: true,
+              onTap: onWeek,
+              child: GestureDetector(
+                key: const ValueKey('home-week'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onWeek,
+                child: Wrap(
+                  spacing: 5,
+                  runSpacing: 6,
+                  children: [
+                    for (var i = 0; i < 7; i++)
+                      _DayDot(
+                        status: home.practice.week[i],
+                        letter: _letters[i],
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 8),

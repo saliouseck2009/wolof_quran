@@ -462,7 +462,7 @@
   "includePage": "Inclure la page {page}",
   "sectionPagesSummary": "{range} · {count}",
   "markSectionConfirm": "Marquer {name} comme lu",
-  "statsTitle": "Mes performances",
+  "statsTitle": "Ma lecture",
   "statTotalPages": "Pages lues",
   "statKhatmCompleted": "Khatm terminés",
   "statCurrentStreak": "Série en cours",

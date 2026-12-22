@@ -368,9 +368,9 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | F1 | Défi 3 vies | Fait, point A validé le 22/12 | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
-| U1 | Duel face à face | Fait, point B à valider | 0914683 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
-| P1 | Mes performances | À faire | |  |
-| P2 | Badges | À faire | |  |
+| U1 | Duel face à face | Fait, point B validé le 22/12 | 0914683 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
+| P1 | Mes performances | Fait, point C à valider | COMMIT_P | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
+| P2 | Badges | Fait, point C à valider | COMMIT_P | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
 | Q6 | Recette | À faire | |  |
 
 ### Point d'arrêt A · phase 6 (22/12/2026)
@@ -388,6 +388,16 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 - **Corrigé pendant la recette** : libellé « Prénom » à cheval sur le champ ; référence du verset qui se lisait comme un temps.
 - **Vérifié par des tests, pas à l'écran** : deux touchers dans la même image, même instant, égalité, revanche jouée jusqu'au bout, thème Sourates, bouton retour, portrait verrouillé puis rendu, écran allumé, les 435 questions à 320 × 640 avec texte ×2.
 - **Non vérifié** : deux vrais joueurs, Android, appareil réel, iPad en écran partagé, lecteur d'écran réel.
+
+### Point d'arrêt C · phase 6 (22/12/2026)
+
+- **Fait** : Mes performances (P1) et badges (P2). `fvm flutter analyze` vert ; suite complète : 1 714 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-1de59332`, non publié. Aucun changement de base.
+- **Vu sur simulateur, base remplie** : feuille « 3 nouveaux badges » à l'ouverture du quiz, pastille et ligne de la semaine sur l'accueil, vue d'ensemble, calendrier de décembre et de novembre, questions par jour (14 et 30 jours), réussites, chiffres, lien vers « Ma lecture ».
+- **Vu sur simulateur, base vide** : accueil « Jour 1 » et page « Ton premier jour t'attend ».
+- **Corrigé pendant la recette** : le contenu passait sous l'heure en défilant ; « Commencer » n'était pas aligné à droite ; signes illisibles sur deux pièces de la page vide ; le lecteur d'écran lisait la semaine et le bouton de la page vide d'un seul bloc.
+- **Vérifié par des tests, pas à l'écran** : jours de grâce, seuils des six badges, badge annoncé une seule fois, badge d'un jeu coupé, 320 de large avec texte ×2.
+- **Test fragile corrigé** (`quiz_audio_download_queue_test`, phase 5) : il attendait une durée fixe et a échoué une fois pendant que le simulateur tournait. Il attend maintenant le résultat, avec les mêmes vérifications.
+- **Non vérifié** : Android, appareil réel, lecteur d'écran réel, chiffres de lecture d'un vrai objectif (la base remplie n'en a pas : ils sont à 0).
 
 ## Décisions à valider
 
@@ -410,6 +420,21 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (22/12, U1) Le bouton retour met le Duel en pause ; on quitte par « Arrêter le duel ».
 - (22/12, U1) Résultat : « Verset 11:37 » au milieu pour les récits (la référence seule se lit comme un temps), le numéro de question pour les sourates.
 - (22/12, U1) Prénoms limités à 14 caractères ; « Tout recommencer » les efface aussi.
+- (22/12, P1) Le grand chiffre est la **série en cours** (« jours d'affilée ») : la maquette écrit « jours de pratique », qui se lirait comme un total, plus petit que le record. L'anneau se remplit avec la semaine (7 / 7 : plein).
+- (22/12, P1) Le calendrier lit tous les jours en une fois, et non mois par mois comme dans la proposition : un jour de grâce dépend des jours voisins, y compris du mois d'avant. Une année fait 365 lignes au plus.
+- (22/12, P1) Un seul jour de grâce par semaine dans le calendrier, au plus récent des jours manqués qu'il peut combler. Même règle que la série.
+- (22/12, P1) Aujourd'hui est entouré d'orange au lieu d'être peint en orange : sa couleur dit s'il y a eu lecture, quiz ou les deux.
+- (22/12, P1) Numéros foncés sur le vert clair et l'or, illisibles en blanc dans la maquette. Le jour de grâce a sa propre case, absente de la maquette, et sa ligne de légende.
+- (22/12, P1) « Ton récit de la semaine » : celui dont le plus de manches ont été terminées depuis lundi ; il mène au récit. Sans manche terminée, la carte n'apparaît pas.
+- (22/12, P1) Sans réponse, le pourcentage et le record du Défi montrent « — », pas 0.
+- (22/12, P1) La moyenne de lecture porte sur 30 jours, comme sur la page des objectifs, et le dit.
+- (22/12, P1) La page des objectifs s'appelle « Ma lecture », « My reading », « قراءتي ». Seul le titre change.
+- (22/12, P1) Page vide : seule la médaille des récits est une vraie médaille. Les sourates et les questions ont une pièce pâle avec « 1 » et « ? », lisibles à cette taille.
+- (22/12, P2) La progression d'un badge à gagner montre la **situation actuelle** (série en cours, 30 derniers jours) ; c'est le meilleur de tout l'historique qui le fait gagner.
+- (22/12, P2) « Un mois » dit « 15 jours de pratique en 30 jours » et compte sur 15 : « 15 jours sur 30 » de la maquette laisserait croire qu'il en faut 30.
+- (22/12, P2) Le badge d'un jeu coupé n'est ni montré ni gagné ; il l'est dès que le jeu revient.
+- (22/12, P2) La feuille « Nouveau badge » s'affiche aussi à la première ouverture de l'accueil, par exemple après une semaine de lecture seule. « Voir mes réussites » mène aux badges.
+- (22/12, P2) Une icône par badge : le calendrier pour « Un mois », car la maquette reprend la flamme de « Une semaine ».
 - (22/12, A7) FunAudioJuz est proposé une seule fois par juz, avant une partie sur ce juz seul et avec du réseau. Ensuite, il s'ouvre depuis la ligne « Récitation » ou les réglages. Fermer la feuille sans répondre ne lance rien.
 - (22/12, A7) La taille annoncée est celle qui reste : les versets déjà venus de Devine ne sont pas redemandés. La durée est comptée en minutes, avec les pauses qui ménagent les serveurs.
 - (22/12, A7) Un verset en échec est repris tout seul après son délai (30 s puis 1 min) au lieu d'attendre le prochain lancement. Cela vaut aussi pour Devine. Au bout de 3 échecs, le juz affiche « à reprendre ».
@@ -657,6 +682,104 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `duel.justes` | {n} / {total} justes | FunDuelFin (U1) |
 | `duel.revanche` | Revanche | FunDuelFin (U1) |
 | `duel.terminer` | Terminer | FunDuelFin (U1) |
+| `performances.titre` | Mes performances | FunPerf (P1) |
+| `performances.jours_affilee` | jours d’affilée | FunPerf (P1) |
+| `performances.jours_affilee_un` | jour d’affilée | FunPerf (P1) |
+| `performances.cette_semaine` | cette semaine | FunPerf (P1) |
+| `performances.ton_record` | ton record | FunPerf (P1) |
+| `performances.ta_semaine` | Ta semaine | FunPerf (P1) |
+| `performances.questions` | questions | FunPerf (P1) |
+| `performances.questions_une` | question | FunPerf (P1) |
+| `performances.premier_coup` | dont {n} trouvées du premier coup | FunPerf (P1) |
+| `performances.premier_coup_une` | dont 1 trouvée du premier coup | FunPerf (P1) |
+| `performances.retrouvees` | réponses retrouvées | FunPerf (P1) |
+| `performances.retrouvees_une` | réponse retrouvée | FunPerf (P1) |
+| `performances.en_revision` | en révision | FunPerf (P1) |
+| `performances.recit_semaine` | TON RÉCIT DE LA SEMAINE | FunPerf (P1) |
+| `performances.recit_manches` | {prophete}, {n} manches jouées | FunPerf (P1) |
+| `performances.recit_manches_une` | {prophete}, 1 manche jouée | FunPerf (P1) |
+| `performances.explorer` | Explorer | FunPerf (P1) |
+| `performances.calendrier_titre` | Mon calendrier | FunPerf (P1) |
+| `performances.calendrier_texte` | Jours de pratique et questions par jour | FunPerf (P1) |
+| `performances.reussites_titre` | Mes réussites | FunPerf (P1) |
+| `performances.reussites_medailles` | {n} médailles de récits | FunPerf (P1) |
+| `performances.reussites_medailles_une` | {n} médaille de récit | FunPerf (P1) |
+| `performances.reussites_badges` | {n} badges | FunPerf (P1) |
+| `performances.reussites_badges_un` | {n} badge | FunPerf (P1) |
+| `performances.chiffres_titre` | Tous mes chiffres | FunPerf (P1) |
+| `performances.chiffres_texte` | {n} questions · {p} % du premier coup | FunPerf (P1) |
+| `performances.chiffres_texte_une` | 1 question · {p} % du premier coup | FunPerf (P1) |
+| `performances.chiffres_texte_aucune` | Quiz et lecture | FunPerf (P1) |
+| `performances.jour_les_deux` | Lecture et quiz | FunPerfCal (P1) |
+| `performances.jour_lecture` | Lecture | FunPerfCal (P1) |
+| `performances.jour_quiz` | Quiz | FunPerfCal (P1) |
+| `performances.jour_grace` | Jour de grâce | FunPerfCal (P1) |
+| `performances.jour_rien` | Pas de pratique | FunPerfCal (P1) |
+| `performances.jour_a_venir` | À venir | FunPerfCal (P1) |
+| `performances.jour_fait` | Jour validé | FunPerfCal (P1) |
+| `performances.aujourdhui` | aujourd’hui | FunPerfCal (P1) |
+| `performances.mois_precedent` | Mois précédent | FunPerfCal (P1) |
+| `performances.mois_suivant` | Mois suivant | FunPerfCal (P1) |
+| `performances.questions_par_jour` | Questions par jour | FunPerfCal (P1) |
+| `performances.periode` | {n} j | FunPerfCal (P1) |
+| `performances.maximum` | max {n} | FunPerfCal (P1) |
+| `performances.graphique_vide` | Pas encore de question sur cette période. | FunPerfCal (P1) |
+| `performances.graphique_lecteur` | {n} questions en {jours} jours, {max} au plus en un jour. | FunPerfCal (P1) |
+| `performances.grace_disponible` | Ton jour de grâce de la semaine est encore disponible : une journée manquée ne casse pas ta série. | FunPerfCal (P1) |
+| `performances.grace_utilisee` | Ton jour de grâce de la semaine est utilisé : il a gardé ta série. | FunPerfCal (P1) |
+| `performances.medailles_recits` | Médailles des récits | FunPerfReussites (P1, P2) |
+| `performances.tout_voir` | Tout voir | FunPerfReussites (P1, P2) |
+| `performances.compte` | {n} sur {total} | FunPerfReussites (P1, P2) |
+| `performances.badges` | Badges | FunPerfReussites (P1, P2) |
+| `performances.badge_obtenu` | Obtenu le {date} | FunPerfReussites (P1, P2) |
+| `performances.commencer` | Commencer | FunPerfReussites (P1, P2) |
+| `performances.recit_nom` | Récit de {prophete} | FunPerfReussites (P1, P2) |
+| `performances.section_quiz` | Quiz | FunPerfChiffres (P1) |
+| `performances.section_lecture` | Lecture | FunPerfChiffres (P1) |
+| `performances.dans_tes_objectifs` | dans tes objectifs | FunPerfChiffres (P1) |
+| `performances.repondues` | questions répondues | FunPerfChiffres (P1) |
+| `performances.repondues_une` | question répondue | FunPerfChiffres (P1) |
+| `performances.trouvees_premier_coup` | trouvées du premier coup | FunPerfChiffres (P1) |
+| `performances.maitrisees` | questions maîtrisées après révision | FunPerfChiffres (P1) |
+| `performances.maitrisees_une` | question maîtrisée après révision | FunPerfChiffres (P1) |
+| `performances.record_defi` | record du Défi 3 vies | FunPerfChiffres (P1) |
+| `performances.sourates_collection` | sourates de la collection | FunPerfChiffres (P1) |
+| `performances.duels_gagnes` | duels gagnés | FunPerfChiffres (P1) |
+| `performances.duels_gagnes_un` | duel gagné | FunPerfChiffres (P1) |
+| `performances.pages_lues` | pages lues | FunPerfChiffres (P1) |
+| `performances.pages_lues_une` | page lue | FunPerfChiffres (P1) |
+| `performances.khatms` | khatms terminés | FunPerfChiffres (P1) |
+| `performances.khatms_un` | khatm terminé | FunPerfChiffres (P1) |
+| `performances.lecture_active` | de lecture active | FunPerfChiffres (P1) |
+| `performances.heures` | {n} h | FunPerfChiffres (P1) |
+| `performances.minutes` | {n} min | FunPerfChiffres (P1) |
+| `performances.moyenne` | pages par jour en moyenne (30 jours) | FunPerfChiffres (P1) |
+| `performances.ma_lecture` | Ma lecture | FunPerfChiffres (P1) |
+| `performances.ma_lecture_texte` | Le détail de tes objectifs | FunPerfChiffres (P1) |
+| `performances.vide_jour` | jour | FunPerfVide (P1) |
+| `performances.vide_attend` | Ce qui t’attend | FunPerfVide (P1) |
+| `performances.vide_medailles` | médailles de récits | FunPerfVide (P1) |
+| `performances.vide_sourates` | sourates gagnées | FunPerfVide (P1) |
+| `performances.vide_questions` | questions trouvées | FunPerfVide (P1) |
+| `performances.vide_jouer` | Jouer ma première question | FunPerfVide (P1) |
+| `badges.nouveau` | NOUVEAU BADGE | Feuille « Nouveau badge » (P2) |
+| `badges.nouveaux` | {n} NOUVEAUX BADGES | Feuille « Nouveau badge » (P2) |
+| `badges.pour_toujours` | Il est à toi pour toujours. | Feuille « Nouveau badge » (P2) |
+| `badges.pour_toujours_plusieurs` | Ils sont à toi pour toujours. | Feuille « Nouveau badge » (P2) |
+| `badges.voir` | Voir mes réussites | Feuille « Nouveau badge » (P2) |
+| `badges.continuer` | Continuer | Feuille « Nouveau badge » (P2) |
+| `badges.une_semaine_titre` | Une semaine | FunPerfReussites et feuille (P2) |
+| `badges.une_semaine_texte` | {n} jours de pratique d’affilée | FunPerfReussites et feuille (P2) |
+| `badges.defi_reussi_titre` | Défi réussi | FunPerfReussites et feuille (P2) |
+| `badges.defi_reussi_texte` | Plus de {n} dans le Défi 3 vies | FunPerfReussites et feuille (P2) |
+| `badges.memoire_solide_titre` | Mémoire solide | FunPerfReussites et feuille (P2) |
+| `badges.memoire_solide_texte` | {n} questions maîtrisées en révision | FunPerfReussites et feuille (P2) |
+| `badges.un_mois_titre` | Un mois | FunPerfReussites et feuille (P2) |
+| `badges.un_mois_texte` | {n} jours de pratique en {total} jours | FunPerfReussites et feuille (P2) |
+| `badges.demi_collection_titre` | Demi-collection | FunPerfReussites et feuille (P2) |
+| `badges.demi_collection_texte` | {n} sourates complétées | FunPerfReussites et feuille (P2) |
+| `badges.champion_duel_titre` | Champion du duel | FunPerfReussites et feuille (P2) |
+| `badges.champion_duel_texte` | {n} duels gagnés | FunPerfReussites et feuille (P2) |
 | `audio.stockage_groupe_juz` | MÉMORISATION · PAR JUZ | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_tous` | Les 30 juz | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_total` | {taille} en tout | FunAudioJuz, FunAudioStockage (A7) |

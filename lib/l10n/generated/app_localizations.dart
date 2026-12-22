@@ -2815,7 +2815,7 @@ abstract class AppLocalizations {
   /// Stats page title
   ///
   /// In en, this message translates to:
-  /// **'My performance'**
+  /// **'My reading'**
   String get statsTitle;
 
   /// Stats tile

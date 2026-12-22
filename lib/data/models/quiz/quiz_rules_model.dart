@@ -1,6 +1,8 @@
 import 'dart:developer';
 
+import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
+import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 
 /// Reads the `regles` pack. Each part falls back to its default when it
 /// is missing or invalid, so a bad remote value cannot break the quiz.
@@ -103,6 +105,7 @@ class QuizRulesModel {
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
       reminderMinutes: _reminderMinutes(json['rappel_heures']),
       surahTest: _surahTest(json['epreuve']),
+      badges: _badges(json['badges']),
       audioWifiOnlyByDefault: wifiOnly is bool
           ? wifiOnly
           : defaults.audioWifiOnlyByDefault,
@@ -126,6 +129,38 @@ class QuizRulesModel {
       allUpToVerses: positive('tous_jusqu_a_versets', defaults.allUpToVerses),
       questionCount: positive('questions', defaults.questionCount),
       partVerses: positive('taille_partie_versets', defaults.partVerses),
+    );
+  }
+
+  /// `badges`; a missing or absurd value keeps its default.
+  static BadgeRules _badges(Object? json) {
+    const defaults = BadgeRules();
+    if (json is! Map) return defaults;
+    int positive(String key, int fallback, {int? max}) {
+      final value = _intOrNull(json[key]);
+      return value != null && value > 0 && (max == null || value <= max)
+          ? value
+          : fallback;
+    }
+
+    final month = json['un_mois'];
+    final validMonth =
+        month is List &&
+        month.length == 2 &&
+        month.every((n) => n is int && n > 0) &&
+        (month[0] as int) <= (month[1] as int);
+    return BadgeRules(
+      weekDays: positive('une_semaine', defaults.weekDays),
+      challengeOver: positive('defi_reussi', defaults.challengeOver),
+      masteredCards: positive('memoire_solide', defaults.masteredCards),
+      monthDays: validMonth ? month[0] as int : defaults.monthDays,
+      monthWindow: validMonth ? month[1] as int : defaults.monthWindow,
+      completedSurahs: positive(
+        'demi_collection',
+        defaults.completedSurahs,
+        max: SurahFactsCatalog.surahCount,
+      ),
+      duelsWon: positive('champion_duel', defaults.duelsWon),
     );
   }
 

@@ -2030,7 +2030,7 @@
   "@sectionPagesSummary": {"description": "Range and page count of a section", "placeholders": {"range": {"type": "String"}, "count": {"type": "String"}}},
   "markSectionConfirm": "Mark {name} as read",
   "@markSectionConfirm": {"description": "Confirm button of the section sheet", "placeholders": {"name": {"type": "String"}}},
-  "statsTitle": "My performance",
+  "statsTitle": "My reading",
   "@statsTitle": {"description": "Stats page title"},
   "statTotalPages": "Pages read",
   "@statTotalPages": {"description": "Stats tile"},

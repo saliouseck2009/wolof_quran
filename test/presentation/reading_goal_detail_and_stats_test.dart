@@ -258,7 +258,7 @@ void main() {
       await tester.pumpWidget(_wrap(cubit, const ReadingStatsPage()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Mes performances'), findsOneWidget);
+      expect(find.text('Ma lecture'), findsOneWidget);
       expect(find.textContaining('vos performances'), findsOneWidget);
     });
 

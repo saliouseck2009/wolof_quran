@@ -19,8 +19,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
 - **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
-- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi) et U1 (Duel) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Point A validé. Contenu local `20261222-ece2fa80`, non publié.
-- **Prochaine étape** : accord de Saliou sur le point B de la phase 6, puis P1 et P2 (Mes performances, badges). Les points C et D de la phase 5 attendent encore ses retours.
+- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A et B validés. Contenu local `20261222-1de59332`, non publié.
+- **Prochaine étape** : accord de Saliou sur le point C de la phase 6, puis Q6 (recette finale, point D). Les points C et D de la phase 5 attendent encore ses retours.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -54,6 +54,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 22/12/2026 · Claude Code (Opus 5.6) · phase 6, point C
+
+- Fait : P1 (Mes performances) et P2 (badges). Voir « Point d'arrêt C · phase 6 » dans le journal.
+- En cours : rien.
+- À savoir : les badges se vérifient au chargement de l'accueil du quiz, et la feuille ne s'ouvre que si l'accueil est la page affichée. Un test d'écran qui utilise `DateFormat(…, 'fr')` a besoin de `initializeDateFormatting('fr')`. Un jour de grâce dépend des jours voisins : passer par `PracticeCalendar`, ne pas le recalculer ailleurs.
+- Prochaine étape : accord de Saliou sur le point C, puis Q6.
 
 ### 22/12/2026 · Claude Code (Opus 5.6) · phase 6, point B
 

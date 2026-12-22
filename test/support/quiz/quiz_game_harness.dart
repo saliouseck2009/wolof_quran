@@ -37,7 +37,12 @@ import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
 import 'package:wolof_quran/domain/usecases/quiz/recit_overview_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
+import 'package:wolof_quran/data/repositories/quiz/badge_repository_impl.dart';
+import 'package:wolof_quran/data/repositories/quiz/performance_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/quiz/badge_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/performance_usecases.dart';
 
+import '../fake_reading_goal_repository.dart';
 import 'fake_quiz_settings.dart';
 import 'installed_dist.dart';
 import 'test_database.dart';
@@ -157,6 +162,44 @@ class QuizGameHarness {
     finish: FinishChallengeUseCase(progress),
   );
 
+  late final PracticeActivityRepositoryImpl practiceActivity =
+      PracticeActivityRepositoryImpl(
+        DailyActivityLocalDataSource(() async => database.db),
+      );
+  late final LoadPracticeSummaryUseCase practiceSummary =
+      LoadPracticeSummaryUseCase(practiceActivity, rules, clock);
+
+  /// The reading goals « Tous mes chiffres » counts; none by default.
+  final FakeReadingGoalRepository readingGoals = FakeReadingGoalRepository();
+
+  late final PerformanceServices performance = () {
+    final figures = PerformanceRepositoryImpl(() async => database.db);
+    return PerformanceServices(
+      load: LoadPerformanceUseCase(
+        performance: figures,
+        practice: practiceSummary,
+        recits: recits,
+        progress: progress,
+        collection: collection,
+        rules: rules,
+        clock: clock,
+      ),
+      calendar: LoadPracticeCalendarUseCase(practiceActivity, rules, clock),
+      questionsPerDay: LoadQuestionsPerDayUseCase(figures, clock),
+      reading: LoadReadingFiguresUseCase(readingGoals, clock),
+      badges: CheckBadgesUseCase(
+        badges: BadgeRepositoryImpl(() async => database.db),
+        performance: figures,
+        activity: practiceActivity,
+        practice: practiceSummary,
+        progress: progress,
+        collection: collection,
+        rules: rules,
+        clock: clock,
+      ),
+    );
+  }();
+
   /// Whether a duel keeps the screen on.
   bool awake = false;
 
@@ -245,13 +288,7 @@ class QuizGameHarness {
 /// Quiz services over the harness, for page tests.
 extension QuizGameHarnessServices on QuizGameHarness {
   QuizServices get services {
-    final practice = LoadPracticeSummaryUseCase(
-      PracticeActivityRepositoryImpl(
-        DailyActivityLocalDataSource(() async => database.db),
-      ),
-      rules,
-      this.clock,
-    );
+    final practice = practiceSummary;
     return QuizServices(
       textsRepository: QuizTextsRepositoryImpl(dist.store),
       recits: recits,
@@ -280,6 +317,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       memorisation: memorisation,
       challenge: challenge,
       duel: duel,
+      performance: performance,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),

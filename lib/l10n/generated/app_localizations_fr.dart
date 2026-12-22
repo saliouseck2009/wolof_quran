@@ -1661,7 +1661,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get statsTitle => 'Mes performances';
+  String get statsTitle => 'Ma lecture';
 
   @override
   String get statTotalPages => 'Pages lues';

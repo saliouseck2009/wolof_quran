@@ -16,3 +16,7 @@ String quizFullDay(LocalDate day, {String locale = 'fr'}) {
   final text = DateFormat('EEEE d MMMM', locale).format(day.toDateTime());
   return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
 }
+
+/// The start of a chart: « 14 nov. ».
+String quizShortDay(LocalDate day, {String locale = 'fr'}) =>
+    DateFormat('d MMM', locale).format(day.toDateTime());
