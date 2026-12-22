@@ -372,7 +372,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | P1 | Mes performances | Fait, point C validé le 22/12 | 1c404c2 | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
 | P2 | Badges | Fait, point C validé le 22/12 | 1c404c2 | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
 | Q6 | Recette | Fait, point D à valider | ecf6098 | Recette sur émulateur Android et simulateur iOS, cinq corrections (voir « Point d'arrêt D · fin de la phase 6 »). |
-| U2 | Duel : versets et familles (demande du 22/12) | Fait | COMMIT_U2 | « De quelle sourate vient cet extrait ? » : 139 extraits courts de Devine (facile et moyen), 97 sourates. `DrawDuelUseCase` fait tourner les familles. Thème « Tout mélanger ». Aucun contenu ni schéma modifié. |
+| U2 | Duel : versets et familles (demande du 22/12) | Fait | 942ea8f | « De quelle sourate vient cet extrait ? » : 139 extraits courts de Devine (facile et moyen), 97 sourates. `DrawDuelUseCase` fait tourner les familles. Thème « Tout mélanger ». Aucun contenu ni schéma modifié. |
 
 ### Point d'arrêt A · phase 6 (22/12/2026)
 
