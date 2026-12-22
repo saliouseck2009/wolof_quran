@@ -6,6 +6,7 @@ import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../mushaf_page.dart';
@@ -71,76 +72,80 @@ class _RecitView extends StatelessWidget {
     final next = overview.next;
     return Scaffold(
       backgroundColor: c.background,
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          _Header(overview: overview, texts: texts, seenInDaily: seenInDaily),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-            child: Column(
-              children: [
-                for (var i = 0; i < overview.manches.length; i++)
-                  _MancheRow(
-                    key: ValueKey(overview.manches[i].manche.id),
-                    round: overview.manches[i],
-                    isNext: overview.manches[i] == next,
-                    isLast: i == overview.manches.length - 1,
-                    texts: texts,
-                    playLabel: overview.notStarted
-                        ? texts.of(QuizTextKeys.jeuxCommencerRecit)
-                        : texts.of(QuizTextKeys.jeuxJouerManche, {
-                            'm': overview.manches[i].manche.number,
-                          }),
-                    onPlay: () => _play(context, overview.manches[i].manche.id),
-                  ),
-              ],
+      body: QuizStatusBar(
+        color: c.green,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            _Header(overview: overview, texts: texts, seenInDaily: seenInDaily),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+              child: Column(
+                children: [
+                  for (var i = 0; i < overview.manches.length; i++)
+                    _MancheRow(
+                      key: ValueKey(overview.manches[i].manche.id),
+                      round: overview.manches[i],
+                      isNext: overview.manches[i] == next,
+                      isLast: i == overview.manches.length - 1,
+                      texts: texts,
+                      playLabel: overview.notStarted
+                          ? texts.of(QuizTextKeys.jeuxCommencerRecit)
+                          : texts.of(QuizTextKeys.jeuxJouerManche, {
+                              'm': overview.manches[i].manche.number,
+                            }),
+                      onPlay: () =>
+                          _play(context, overview.manches[i].manche.id),
+                    ),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  texts.of(QuizTextKeys.jeuxLireDansSourates),
-                  style: QuizTextStyles.poppins(
-                    size: 14,
-                    weight: FontWeight.w700,
-                    color: c.ink,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    texts.of(QuizTextKeys.jeuxLireDansSourates),
+                    style: QuizTextStyles.poppins(
+                      size: 14,
+                      weight: FontWeight.w700,
+                      color: c.ink,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final surah in recit.surahs)
-                      ActionChip(
-                        key: ValueKey('surah-$surah'),
-                        backgroundColor: c.surface,
-                        side: BorderSide(color: c.border, width: 1.5),
-                        shape: const StadiumBorder(),
-                        label: Text(
-                          '$surah · ${quran.getSurahName(surah)}',
-                          style: QuizTextStyles.poppins(
-                            size: 13,
-                            weight: FontWeight.w600,
-                            color: c.ink,
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final surah in recit.surahs)
+                        ActionChip(
+                          key: ValueKey('surah-$surah'),
+                          backgroundColor: c.surface,
+                          side: BorderSide(color: c.border, width: 1.5),
+                          shape: const StadiumBorder(),
+                          label: Text(
+                            '$surah · ${quran.getSurahName(surah)}',
+                            style: QuizTextStyles.poppins(
+                              size: 13,
+                              weight: FontWeight.w600,
+                              color: c.ink,
+                            ),
+                          ),
+                          onPressed: () => Navigator.of(context).pushNamed(
+                            MushafPage.routeName,
+                            arguments: MushafArguments(
+                              initialPage: quran.getPageNumber(surah, 1),
+                            ),
                           ),
                         ),
-                        onPressed: () => Navigator.of(context).pushNamed(
-                          MushafPage.routeName,
-                          arguments: MushafArguments(
-                            initialPage: quran.getPageNumber(surah, 1),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

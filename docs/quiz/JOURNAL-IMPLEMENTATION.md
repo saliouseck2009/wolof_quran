@@ -369,9 +369,9 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | --- | --- | --- | --- | --- |
 | F1 | Défi 3 vies | Fait, point A validé le 22/12 | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
 | U1 | Duel face à face | Fait, point B validé le 22/12 | 0914683 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
-| P1 | Mes performances | Fait, point C à valider | 1c404c2 | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
-| P2 | Badges | Fait, point C à valider | 1c404c2 | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
-| Q6 | Recette | À faire | |  |
+| P1 | Mes performances | Fait, point C validé le 22/12 | 1c404c2 | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
+| P2 | Badges | Fait, point C validé le 22/12 | 1c404c2 | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
+| Q6 | Recette | Fait, point D à valider | COMMIT_Q6 | Recette sur émulateur Android et simulateur iOS, cinq corrections (voir « Point d'arrêt D · fin de la phase 6 »). |
 
 ### Point d'arrêt A · phase 6 (22/12/2026)
 
@@ -398,6 +398,45 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 - **Vérifié par des tests, pas à l'écran** : jours de grâce, seuils des six badges, badge annoncé une seule fois, badge d'un jeu coupé, 320 de large avec texte ×2.
 - **Test fragile corrigé** (`quiz_audio_download_queue_test`, phase 5) : il attendait une durée fixe et a échoué une fois pendant que le simulateur tournait. Il attend maintenant le résultat, avec les mêmes vérifications.
 - **Non vérifié** : Android, appareil réel, lecteur d'écran réel, chiffres de lecture d'un vrai objectif (la base remplie n'en a pas : ils sont à 0).
+
+### Point d'arrêt D · fin de la phase 6 et du plan du quiz (22/12/2026)
+
+- **Fait** : recette (Q6). `fvm flutter analyze` vert ; suite complète : 1 719 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-1de59332`, non publié ; base version 10.
+- **Première recette sur Android** (émulateur, API 36, contenu servi en local avec tous les jeux ouverts) : premier chargement ; Défi avec chrono, temps écoulé et app fermée en pleine partie (record gardé) ; Duel entier avec deux doigts posés dans la même trame (réponses prises toutes les deux, +15 chacun, fin 45 – 15), égalité et revanche ; Mes performances ; récitation de Devine téléchargée et lue ; première question d'un récit en mode avion ; grille des 114 ; choix de la zone en mémorisation ; permission et rappel programmé pour 6 h 30 ; feuille « Tout recommencer ».
+- **Corrigé pendant la recette** :
+  - Les pages de progression restaient au jour de la veille quand l'app revenait au premier plan. Elles se rechargent maintenant (test du 31 décembre au 1er janvier).
+  - Les réponses, les cases des 114 sourates et les boutons ronds des rappels n'annonçaient aucune action à TalkBack. Corrigé et testé ; à écouter sur un appareil.
+  - Le contenu passait sous l'heure en défilant, sur l'accueil du quiz, le récit, la collection, la fiche d'une sourate, le Défi et l'épreuve. Un bandeau de la couleur de l'en-tête apparaît au défilement (`QuizStatusBar`).
+  - Toucher le texte d'un réglage ne faisait rien, seul l'interrupteur réagissait. Toute la ligne répond.
+  - `pumpUntilFound` (tests) attendait 300 tours et l'annonce des badges en demande 285 : un échec quand l'ordinateur était chargé. Limite portée à 1 000.
+- **Vérifié par des tests, pas à l'écran** : écrans nouveaux à 320 de large et texte ×2, Duel à 320 × 640 avec toutes les questions gardées, changement de jour et de mois, contenu effacé par la remise à zéro, passage de la base v9 à v10 (vu aussi sur iOS au point A).
+- **Non vérifié** : appareil réel, TalkBack et VoiceOver à l'oreille, son à l'oreille, vibrations, arrivée du rappel à l'heure, partage vers WhatsApp, épreuve et partie de mémorisation jouées sur Android, versions d'Android plus anciennes, iPad.
+
+#### Bilan du quiz
+
+| Phase | Contenu | État |
+| --- | --- | --- |
+| 1 et 2 (1.5.0) | Récits, question du jour, manche rapide, révision, médailles, rappel | Codé, ouvert dans `regles.json` |
+| 3 (1.6.0) | Récitation, Après l'écoute, Devine la sourate | Codé ; Après l'écoute ouvert, Devine coupé |
+| 4 (à part) | Rappels et invocations | Codé, coupé |
+| 5 (1.7.0) | Collection des 114, épreuve et médailles, mémorisation, juz hors connexion | Codé, coupé |
+| 6 (1.8.0) | Défi, Duel, Mes performances, badges | Codé ; Défi et Duel coupés, performances et badges toujours visibles |
+
+Tout est sur `feat/quiz`, jamais poussé. La tuile « Quiz » elle-même reste cachée tant que `quiz_enabled` n'est pas dans le Gist.
+
+#### Ce qui reste avant chaque sortie
+
+La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :
+
+| Avant d'ouvrir | Bloquant |
+| --- | --- |
+| La première version avec le quiz | Publier le contenu local (sinon les textes ajoutés s'affichent en `section.clé`), recette sur un iPhone et un Android réels, numéro de version, stores |
+| Devine | Conditions d'Islamic Network et d'EveryAyah, écoute sur appareil |
+| Rappels et invocations | Relire les 495 rappels non vérifiés ; anglais et arabe à faire relire avant d'ouvrir ces langues |
+| Collection, Défi, Duel | Relire les 63 sens de noms du pack `sourates` (numéros et noms déjà contrôlés par script) |
+| Épreuve, mémorisation | Recette sur appareil |
+
+**Proposition** : le code est complet et chaque jeu s'ouvre à distance. Une seule version sur les stores peut donc tout contenir, au lieu de quatre (1.5.0 à 1.8.0) ; les jeux s'ouvrent ensuite un par un en publiant le contenu. À décider par Saliou.
 
 ## Décisions à valider
 
@@ -429,6 +468,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (22/12, P1) Sans réponse, le pourcentage et le record du Défi montrent « — », pas 0.
 - (22/12, P1) La moyenne de lecture porte sur 30 jours, comme sur la page des objectifs, et le dit.
 - (22/12, P1) La page des objectifs s'appelle « Ma lecture », « My reading », « قراءتي ». Seul le titre change.
+- (22/12, Q6) Un bandeau de la couleur de l'en-tête apparaît sous l'heure dès que la page défile ; au repos, l'en-tête reste celui des maquettes.
 - (22/12, P1) Page vide : seule la médaille des récits est une vraie médaille. Les sourates et les questions ont une pièce pâle avec « 1 » et « ? », lisibles à cette taille.
 - (22/12, P2) La progression d'un badge à gagner montre la **situation actuelle** (série en cours, 30 derniers jours) ; c'est le meilleur de tout l'historique qui le fait gagner.
 - (22/12, P2) « Un mois » dit « 15 jours de pratique en 30 jours » et compte sur 15 : « 15 jours sur 30 » de la maquette laisserait croire qu'il en faut 30.

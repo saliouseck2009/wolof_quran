@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_config.dart';
@@ -12,6 +11,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -184,129 +184,128 @@ class _HomeView extends StatelessWidget {
     final features = home.features;
     return Scaffold(
       backgroundColor: QuizColors.listBackground,
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          // Light status bar only while the green header is under it.
-          AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
-            child: _Header(home: home, texts: texts, open: open),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (first)
-                  _Welcome(texts: texts)
-                else
-                  _WeekLine(
-                    home: home,
-                    texts: texts,
-                    onWeek: () => open(PerformancePage.routeName),
-                    onRevision: features.isAvailable(QuizFeature.revision)
-                        ? () => open(RevisionPage.routeName)
-                        : null,
+      body: QuizStatusBar(
+        color: c.greenDark,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            _Header(home: home, texts: texts, open: open),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (first)
+                    _Welcome(texts: texts)
+                  else
+                    _WeekLine(
+                      home: home,
+                      texts: texts,
+                      onWeek: () => open(PerformancePage.routeName),
+                      onRevision: features.isAvailable(QuizFeature.revision)
+                          ? () => open(RevisionPage.routeName)
+                          : null,
+                    ),
+                  const SizedBox(height: 18),
+                  Text(
+                    texts.of(QuizTextKeys.accueilChoisisTonJeu),
+                    style: QuizTextStyles.poppins(
+                      size: 20,
+                      weight: FontWeight.w700,
+                      color: c.ink,
+                    ),
                   ),
-                const SizedBox(height: 18),
-                Text(
-                  texts.of(QuizTextKeys.accueilChoisisTonJeu),
-                  style: QuizTextStyles.poppins(
-                    size: 20,
-                    weight: FontWeight.w700,
-                    color: c.ink,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                if (features.isAvailable(QuizFeature.recits))
-                  _RecitsTile(
-                    recits: home.recits,
-                    texts: texts,
-                    onTap: () => open(RecitsPage.routeName),
-                  ),
-                if (features.isAvailable(QuizFeature.afterListening)) ...[
                   const SizedBox(height: 14),
-                  AfterListeningTile(texts: texts, open: open),
+                  if (features.isAvailable(QuizFeature.recits))
+                    _RecitsTile(
+                      recits: home.recits,
+                      texts: texts,
+                      onTap: () => open(RecitsPage.routeName),
+                    ),
+                  if (features.isAvailable(QuizFeature.afterListening)) ...[
+                    const SizedBox(height: 14),
+                    AfterListeningTile(texts: texts, open: open),
+                  ],
+                  if (features.isAvailable(QuizFeature.quickRound)) ...[
+                    const SizedBox(height: 14),
+                    _QuickRoundTile(
+                      texts: texts,
+                      onTap: () => open(QuickRoundPage.routeName),
+                    ),
+                  ],
+                  if (features.isAvailable(QuizFeature.guessSurah)) ...[
+                    const SizedBox(height: 14),
+                    _DevineTile(
+                      texts: texts,
+                      onTap: () => open(DevinePage.routeName),
+                    ),
+                  ],
+                  if (home.challengeRecord case final record?) ...[
+                    const SizedBox(height: 14),
+                    _GameTile(
+                      key: const ValueKey('home-defi'),
+                      icon: Icons.favorite_rounded,
+                      title: texts.of(QuizTextKeys.jeuxDefiTitre),
+                      subtitle: record > 0
+                          ? texts.of(QuizTextKeys.defiTuileRecord, {
+                              'n': record,
+                            })
+                          : texts.of(QuizTextKeys.jeuxDefiSousTitre),
+                      onTap: () => open(ChallengePage.routeName),
+                    ),
+                  ],
+                  if (home.duel) ...[
+                    const SizedBox(height: 14),
+                    _GameTile(
+                      key: const ValueKey('home-duel'),
+                      icon: Icons.people_alt_rounded,
+                      title: texts.of(QuizTextKeys.jeuxDuelTitre),
+                      subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
+                      onTap: () => open(DuelPage.routeName),
+                    ),
+                  ],
+                  if (home.completedSurahs != null) ...[
+                    const SizedBox(height: 14),
+                    _GameTile(
+                      key: const ValueKey('home-collection'),
+                      icon: Icons.grid_view_rounded,
+                      title: texts.of(QuizTextKeys.jeuxCollectionTitre),
+                      subtitle:
+                          '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
+                          '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': home.completedSurahs!, 'total': SurahFactsCatalog.surahCount})}',
+                      onTap: () => open(CollectionPage.routeName),
+                    ),
+                  ],
+                  if (features.isAvailable(QuizFeature.memorisation)) ...[
+                    const SizedBox(height: 14),
+                    _GameTile(
+                      key: const ValueKey('home-memorisation'),
+                      icon: Icons.menu_book_rounded,
+                      title: texts.of(QuizTextKeys.memorisationTitre),
+                      subtitle: switch (home.memorisation) {
+                        (final zone, final success, final names) =>
+                          texts.of(QuizTextKeys.memorisationTuileZone, {
+                            'zone': memoZoneName(zone, names, texts),
+                            'p': success.percent,
+                          }),
+                        null => texts.of(QuizTextKeys.memorisationTuileTexte),
+                      },
+                      onTap: () => open(MemorisationPage.routeName),
+                    ),
+                  ],
+                  if (kDebugMode || quizPrototypeEnabled) ...[
+                    const SizedBox(height: 24),
+                    TextButton(
+                      key: const ValueKey('quiz-debug-tools'),
+                      onPressed: () => open(QuizPrototypePage.routeName),
+                      child: const Text('Debug tools (prototype page)'),
+                    ),
+                  ],
                 ],
-                if (features.isAvailable(QuizFeature.quickRound)) ...[
-                  const SizedBox(height: 14),
-                  _QuickRoundTile(
-                    texts: texts,
-                    onTap: () => open(QuickRoundPage.routeName),
-                  ),
-                ],
-                if (features.isAvailable(QuizFeature.guessSurah)) ...[
-                  const SizedBox(height: 14),
-                  _DevineTile(
-                    texts: texts,
-                    onTap: () => open(DevinePage.routeName),
-                  ),
-                ],
-                if (home.challengeRecord case final record?) ...[
-                  const SizedBox(height: 14),
-                  _GameTile(
-                    key: const ValueKey('home-defi'),
-                    icon: Icons.favorite_rounded,
-                    title: texts.of(QuizTextKeys.jeuxDefiTitre),
-                    subtitle: record > 0
-                        ? texts.of(QuizTextKeys.defiTuileRecord, {'n': record})
-                        : texts.of(QuizTextKeys.jeuxDefiSousTitre),
-                    onTap: () => open(ChallengePage.routeName),
-                  ),
-                ],
-                if (home.duel) ...[
-                  const SizedBox(height: 14),
-                  _GameTile(
-                    key: const ValueKey('home-duel'),
-                    icon: Icons.people_alt_rounded,
-                    title: texts.of(QuizTextKeys.jeuxDuelTitre),
-                    subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
-                    onTap: () => open(DuelPage.routeName),
-                  ),
-                ],
-                if (home.completedSurahs != null) ...[
-                  const SizedBox(height: 14),
-                  _GameTile(
-                    key: const ValueKey('home-collection'),
-                    icon: Icons.grid_view_rounded,
-                    title: texts.of(QuizTextKeys.jeuxCollectionTitre),
-                    subtitle:
-                        '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
-                        '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': home.completedSurahs!, 'total': SurahFactsCatalog.surahCount})}',
-                    onTap: () => open(CollectionPage.routeName),
-                  ),
-                ],
-                if (features.isAvailable(QuizFeature.memorisation)) ...[
-                  const SizedBox(height: 14),
-                  _GameTile(
-                    key: const ValueKey('home-memorisation'),
-                    icon: Icons.menu_book_rounded,
-                    title: texts.of(QuizTextKeys.memorisationTitre),
-                    subtitle: switch (home.memorisation) {
-                      (final zone, final success, final names) => texts.of(
-                        QuizTextKeys.memorisationTuileZone,
-                        {
-                          'zone': memoZoneName(zone, names, texts),
-                          'p': success.percent,
-                        },
-                      ),
-                      null => texts.of(QuizTextKeys.memorisationTuileTexte),
-                    },
-                    onTap: () => open(MemorisationPage.routeName),
-                  ),
-                ],
-                if (kDebugMode || quizPrototypeEnabled) ...[
-                  const SizedBox(height: 24),
-                  TextButton(
-                    key: const ValueKey('quiz-debug-tools'),
-                    onPressed: () => open(QuizPrototypePage.routeName),
-                    child: const Text('Debug tools (prototype page)'),
-                  ),
-                ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

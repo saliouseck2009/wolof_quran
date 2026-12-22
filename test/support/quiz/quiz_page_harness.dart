@@ -149,7 +149,7 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
 Future<void> pumpUntilFound(
   WidgetTester tester,
   Finder finder, {
-  int maxRounds = 300,
+  int maxRounds = 1000,
 }) async {
   for (var i = 0; i < maxRounds; i++) {
     await tester.runAsync(

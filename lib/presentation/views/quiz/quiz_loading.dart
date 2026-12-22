@@ -31,8 +31,9 @@ class QuizLoading<T> extends StatefulWidget {
   final Widget Function(BuildContext context, T value, VoidCallback reload)
   builder;
 
-  /// Loads again when the page is back on screen: for the pages that show a
-  /// progress, not for the games.
+  /// Loads again when the page is back on screen, or the app back in front
+  /// (the day may have changed): for the pages that show a progress, not for
+  /// the games.
   final bool reloadOnReturn;
 
   const QuizLoading({
@@ -48,6 +49,24 @@ class QuizLoading<T> extends StatefulWidget {
 
 class _QuizLoadingState<T> extends State<QuizLoading<T>> with ReloadOnReturn {
   late Future<T> _future = widget.load();
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// A page under another one waits for [onReturn].
+  void _onResume() {
+    if (ModalRoute.isCurrentOf(context) ?? true) onReturn();
+  }
 
   @override
   void onReturn() {

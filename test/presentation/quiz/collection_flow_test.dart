@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
@@ -69,6 +70,13 @@ void main() {
       final cell = find.byKey(ValueKey('surah-$surah'));
       expect(cell, findsOneWidget);
       expect(tester.getSize(cell).shortestSide, greaterThanOrEqualTo(44));
+      expect(
+        tester
+            .getSemantics(cell)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
+        isTrue,
+      );
     }
   });
 

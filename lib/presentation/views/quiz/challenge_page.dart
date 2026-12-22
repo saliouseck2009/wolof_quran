@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
@@ -7,6 +6,7 @@ import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/question_pool.dart';
+import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_choice_chip.dart';
@@ -83,8 +83,8 @@ class _ChallengeViewState extends State<_ChallengeView> {
     final timer = widget.settings.timed(rules.challengeTimerByDefault);
     return Scaffold(
       backgroundColor: c.background,
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+      body: QuizStatusBar(
+        color: c.greenDark,
         child: Column(
           children: [
             Expanded(

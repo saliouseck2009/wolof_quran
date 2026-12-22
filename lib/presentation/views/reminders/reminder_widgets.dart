@@ -102,6 +102,7 @@ class ReminderRoundAction extends StatelessWidget {
     button: true,
     label: label,
     excludeSemantics: true,
+    onTap: onTap,
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),

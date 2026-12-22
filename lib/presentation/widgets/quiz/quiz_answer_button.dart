@@ -104,6 +104,7 @@ class QuizAnswerButton extends StatelessWidget {
       selected: state == QuizAnswerState.selected,
       label: subtitle == null ? '$letter. $text' : '$letter. $text, $subtitle',
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

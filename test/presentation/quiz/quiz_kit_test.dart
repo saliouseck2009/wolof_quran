@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_colors.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
+import 'package:wolof_quran/presentation/views/reminders/reminder_widgets.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/hudhud.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_buttons.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_pill.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_progress_segments.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_result_panel.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_settings_rows.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_sheet.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_status_bar.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_story_card.dart';
 
 const _c = QuizColors.light;
@@ -302,6 +306,68 @@ void main() {
 
     expect(find.text('line 0'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an answer can be chosen with a screen reader', (tester) async {
+    var taps = 0;
+    await _pump(
+      tester,
+      QuizAnswerButton(letter: 'A', text: 'Le feu', onTap: () => taps++),
+    );
+    final node = tester.getSemantics(find.bySemanticsLabel('A. Le feu'));
+    expect(
+      node.getSemanticsData().hasAction(SemanticsAction.tap),
+      isTrue,
+      reason: 'the label must not hide the action',
+    );
+    tester.semantics.tap(find.semantics.byLabel('A. Le feu'));
+    expect(taps, 1);
+  });
+
+  testWidgets('a round action of the reminders too', (tester) async {
+    await _pump(
+      tester,
+      ReminderRoundAction(icon: Icons.share, label: 'Partager', onTap: () {}),
+    );
+    final node = tester.getSemantics(find.bySemanticsLabel('Partager'));
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+  });
+
+  testWidgets('the whole switch row toggles, not only the switch', (
+    tester,
+  ) async {
+    final values = <bool>[];
+    await _pump(
+      tester,
+      QuizSwitchRow(title: 'Chrono', value: false, onChanged: values.add),
+    );
+    await tester.tap(find.text('Chrono'));
+    expect(values, [true]);
+    await tester.tap(find.byType(Switch));
+    expect(values, [true, true]);
+  });
+
+  testWidgets('nothing scrolls under the clock', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 50);
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizStatusBar(
+          color: _c.greenDark,
+          child: ListView(children: const [SizedBox(height: 2000)]),
+        ),
+      ),
+    );
+    final band = find.byKey(const ValueKey('quiz-status-band'));
+    expect(band, findsNothing, reason: 'the header is whole at rest');
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pump();
+    expect(tester.getRect(band), const Rect.fromLTWH(0, 0, 800, 50));
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(band, findsNothing);
   });
 
   testWidgets('Hudhud is labelled for screen readers', (tester) async {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
@@ -10,6 +9,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/surah_test_usecases.dart';
+import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
@@ -66,8 +66,8 @@ class _CollectionPageState extends State<CollectionPage> {
         ];
         return Scaffold(
           backgroundColor: c.background,
-          body: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
+          body: QuizStatusBar(
+            color: c.greenDark,
             child: Column(
               children: [
                 Expanded(
@@ -505,6 +505,7 @@ class _SurahCell extends StatelessWidget {
     return Semantics(
       button: true,
       excludeSemantics: true,
+      onTap: onTap,
       label: texts.of(QuizTextKeys.collectionCaseDescription, {
         'n': surah.surah,
         'sourate': surah.name,
@@ -642,8 +643,8 @@ class SurahCardPage extends StatelessWidget {
         final missing = card.missing;
         return Scaffold(
           backgroundColor: c.background,
-          body: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
+          body: QuizStatusBar(
+            color: c.green,
             child: Column(
               children: [
                 Expanded(

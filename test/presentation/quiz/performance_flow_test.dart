@@ -202,6 +202,29 @@ void main() {
     await settle(tester);
   });
 
+  testWidgets('left open on 31 December, back on 1 January: the new day and '
+      'the new month', (tester) async {
+    await create(
+      tester,
+      seed: () async {
+        h.now = DateTime(2026, 12, 31, 23, 50);
+        await h.readPage();
+      },
+    );
+    size(tester, const Size(390, 1600));
+    await open(tester, PerformanceCalendarPage(services: h.services));
+    await pumpUntilFound(tester, key('perf-month-2026-12'));
+    expect(key('perf-day-2026-12-31-reading'), findsOneWidget);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    h.now = DateTime(2027, 1, 1, 8);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await pumpUntilFound(tester, key('perf-month-2027-1'));
+    expect(key('perf-day-2027-01-01-none'), findsOneWidget);
+    expect(key('perf-day-2027-01-02-upcoming'), findsOneWidget);
+    await settle(tester);
+  });
+
   testWidgets('a day of reading alone: no percentage', (tester) async {
     await create(tester, seed: () => h.readPage());
     await open(tester, PerformanceFiguresPage(services: h.services));

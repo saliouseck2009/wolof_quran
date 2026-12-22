@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_status_bar.dart';
 import 'quiz_text_styles.dart';
 
 /// Colours of the days in Mes performances (FunPerfCal).
@@ -31,85 +31,70 @@ class PerformanceScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final top = MediaQuery.paddingOf(context).top;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: c.background,
-        body: Column(
+    return Scaffold(
+      backgroundColor: c.background,
+      body: QuizStatusBar(
+        color: c.greenDark,
+        child: ListView(
+          padding: EdgeInsets.zero,
           children: [
-            // Stays green under the status bar while the page scrolls.
-            Container(height: top, color: c.greenDark),
-            Expanded(
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                child: ListView(
-                  padding: EdgeInsets.zero,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [c.greenDark, c.green],
-                        ),
-                      ),
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(8, 8, 16, 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: () =>
-                                        Navigator.of(context).maybePop(),
-                                    icon: Icon(
-                                      Icons.chevron_left_rounded,
-                                      color: c.surface,
-                                      size: 28,
-                                    ),
-                                    tooltip: MaterialLocalizations.of(
-                                      context,
-                                    ).backButtonTooltip,
-                                  ),
-                                  Expanded(
-                                    child: Semantics(
-                                      container: true,
-                                      header: true,
-                                      child: Text(
-                                        title,
-                                        style: QuizTextStyles.poppins(
-                                          size: 20,
-                                          weight: FontWeight.w700,
-                                          color: c.surface,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              ?header,
-                            ],
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [c.greenDark, c.green],
+                ),
+              ),
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: () => Navigator.of(context).maybePop(),
+                            icon: Icon(
+                              Icons.chevron_left_rounded,
+                              color: c.surface,
+                              size: 28,
+                            ),
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).backButtonTooltip,
                           ),
-                        ),
+                          Expanded(
+                            child: Semantics(
+                              container: true,
+                              header: true,
+                              child: Text(
+                                title,
+                                style: QuizTextStyles.poppins(
+                                  size: 20,
+                                  weight: FontWeight.w700,
+                                  color: c.surface,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    SafeArea(
-                      top: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: children,
-                        ),
-                      ),
-                    ),
-                  ],
+                      ?header,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
                 ),
               ),
             ),

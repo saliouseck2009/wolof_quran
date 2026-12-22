@@ -104,21 +104,25 @@ class QuizSwitchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            Expanded(
-              child: QuizSettingsRowText(title: title, subtitle: subtitle),
-            ),
-            const SizedBox(width: 12),
-            Switch(
-              value: value,
-              onChanged: onChanged,
-              activeThumbColor: c.surface,
-              activeTrackColor: c.green,
-            ),
-          ],
+      child: InkWell(
+        onTap: () => onChanged(!value),
+        excludeFromSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: QuizSettingsRowText(title: title, subtitle: subtitle),
+              ),
+              const SizedBox(width: 12),
+              Switch(
+                value: value,
+                onChanged: onChanged,
+                activeThumbColor: c.surface,
+                activeTrackColor: c.green,
+              ),
+            ],
+          ),
         ),
       ),
     );

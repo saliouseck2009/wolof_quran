@@ -66,7 +66,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] Point A · Défi validé le 22/12.
 - [x] Point B · Duel validé le 22/12.
 - [ ] **Essayer le Duel à deux sur un vrai téléphone** (réponses simultanées, confort de la moitié haute).
-- [ ] **Point C · Mes performances et badges** : relire les décisions « P1 » et « P2 » et les textes `performances.*` et `badges.*` du journal.
+- [x] Point C · Mes performances et badges validé le 22/12.
+- [ ] **Point D · fin du plan** : lire « Point d'arrêt D · fin de la phase 6 » dans le journal, et décider : une seule version sur les stores avec tout le quiz (jeux ouverts à distance un par un), ou quatre versions comme prévu.
+- [ ] **TalkBack et VoiceOver sur appareil** : choisir une réponse, une case des 114 sourates.
+- [ ] **Avant d'ouvrir le Défi et le Duel** : relire les 63 sens de noms (déjà listés pour la 1.7.0), ces jeux les utilisent aussi.
+- [ ] **Après acceptation de la version** : activer la vague 3, `jeux.defi` et `jeux.duel` dans `regles.json`, reconstruire et publier le contenu.
 
 ## Plus tard
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
@@ -7,6 +6,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_test.dart';
 import '../../../domain/usecases/quiz/surah_test_usecases.dart';
+import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -290,12 +290,12 @@ class _PartsTest extends StatelessWidget {
     final passed = test.passedCount;
     return Scaffold(
       backgroundColor: c.background,
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
-            child: Container(
+      body: QuizStatusBar(
+        color: c.green,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -420,38 +420,38 @@ class _PartsTest extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, part) in test.parts.indexed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _PartTile(
-                      number: i + 1,
-                      part: part,
-                      texts: texts,
-                      onTap: () => open(part),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, part) in test.parts.indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _PartTile(
+                        number: i + 1,
+                        part: part,
+                        texts: texts,
+                        onTap: () => open(part),
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    texts.of(QuizTextKeys.epreuvePartiesRegle, {
+                      'n': test.parts.first.questionCount,
+                      'seuil': test.parts.first.passScore,
+                    }),
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.poppins(
+                      size: 13,
+                      color: c.inkSecondary,
                     ),
                   ),
-                const SizedBox(height: 4),
-                Text(
-                  texts.of(QuizTextKeys.epreuvePartiesRegle, {
-                    'n': test.parts.first.questionCount,
-                    'seuil': test.parts.first.passScore,
-                  }),
-                  textAlign: TextAlign.center,
-                  style: QuizTextStyles.poppins(
-                    size: 13,
-                    color: c.inkSecondary,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
