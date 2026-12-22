@@ -7,7 +7,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 ## 1. Avant d'envoyer la version (bloquant)
 
 - [x] **Contenu publié** : `20261222-1de59332`, mis en ligne le 22/12 par Claude Code. À refaire seulement si le contenu change encore.
-- [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts :
+- [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
   - vibrations ;

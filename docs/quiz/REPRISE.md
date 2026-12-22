@@ -57,6 +57,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 22/12/2026 · Claude Code (Opus 5.6) · version de test
+
+- Fait : contenu publié ; app « Quiz TEST » (identifiant `com.saliouseck.wolofquran.quiztest`) dans `build/quiz-test/`, et `FICHE-ESSAI.md`.
+- À savoir : construite dans des copies, jamais dans le dépôt : contenu de test dans `assets/` (les `.gz` renommés `.bin`), `applicationIdSuffix`, signature de debug sur Android ; sur iOS, `--no-codesign` puis signature à la main avec le profil générique de l'équipe (iPhone 13 inclus).
+- Prochaine étape : retours de Saliou sur ses téléphones, puis numéro de version et stores.
+
 ### 22/12/2026 · Claude Code (Opus 5.6) · phase 6, point D
 
 - Fait : Q6 (recette), fin du plan. Voir « Point d'arrêt D · fin de la phase 6 » dans le journal.
