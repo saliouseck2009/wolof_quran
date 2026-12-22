@@ -21,7 +21,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
 - Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A à C validés. Contenu local `20261222-1de59332`, non publié.
 - **Recette de la phase 6 (Q6) faite le 22/12**, Android compris (émulateur) : journal, « Point d'arrêt D · fin de la phase 6 ». Le plan de développement du quiz est terminé.
-- **Prochaine étape** : accord de Saliou sur le point D, puis préparation de la sortie (`A-FAIRE-SALIOU.md`). Rien d'autre à coder sans demande. Les points C et D de la phase 5 attendent encore ses retours.
+- **Point D validé le 22/12 : une seule version sur les stores contient tout le quiz** (1.5.0 proposé, à confirmer) ; les numéros 1.6.0 à 1.8.0 des briefs ne sont plus des sorties. Les jeux s'ouvrent ensuite à distance.
+- **Prochaine étape** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : publication du contenu (sur demande de Saliou), recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -50,7 +51,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
   - dans `lib/service_locator.dart`, remplace `HttpQuizContentSource(…)` par `FileQuizContentSource(Directory('<chemin du dépôt>/docs/quiz/dist'))` pour lire le contenu local ;
   - `~/fvm/versions/3.47.9/bin/flutter build ios --simulator --debug --dart-define=QUIZ_PROTOTYPE=true`, puis installer le `.app` sur un simulateur créé pour l'occasion (ne touche pas aux simulateurs de Saliou).
   - Pour suivre les changements : resynchroniser `lib/` de la copie puis repatcher `service_locator.dart`.
-- Android : non vérifié dans ce projet pour le quiz (recette appareil prévue par Saliou).
+- Android : vérifié sur émulateur le 22/12 (méthode dans la passation « phase 6, point D ») ; appareil réel à faire par Saliou.
 
 ## 6. Passation
 
@@ -62,7 +63,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - En cours : rien.
 - Ajouté ensuite à la demande de Saliou (U2) : questions de versets dans le Duel, familles à parts égales, thème « Tout mélanger ». Le Duel lit maintenant aussi le pack `devine`.
 - À savoir : `Semantics(excludeSemantics: true)` efface aussi l'action du bouton qu'il contient : toujours lui donner `onTap`. Une page dont l'en-tête coloré défile s'enveloppe dans `QuizStatusBar`. Recette Android : `flutter build apk --profile` dans une copie, avec `--dart-define=QUIZ_CONTENT_URL=http://10.0.2.2:<port>/` et un serveur local sur une copie de `dist/` ; deux doigts simultanés s'envoient avec `adb emu event send EV_ABS:ABS_MT_…`, pas avec `input tap`.
-- Prochaine étape : accord de Saliou sur le point D, puis préparation de la sortie.
+- Prochaine étape : préparation de la sortie (point D validé le 22/12, une seule version).
 
 ### 22/12/2026 · Claude Code (Opus 5.6) · phase 6, point C
 

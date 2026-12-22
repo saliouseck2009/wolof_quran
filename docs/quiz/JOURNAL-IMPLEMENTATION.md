@@ -371,7 +371,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | U1 | Duel face à face | Fait, point B validé le 22/12 | 0914683 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
 | P1 | Mes performances | Fait, point C validé le 22/12 | 1c404c2 | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
 | P2 | Badges | Fait, point C validé le 22/12 | 1c404c2 | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
-| Q6 | Recette | Fait, point D à valider | ecf6098 | Recette sur émulateur Android et simulateur iOS, cinq corrections (voir « Point d'arrêt D · fin de la phase 6 »). |
+| Q6 | Recette | Fait, point D validé le 22/12 | ecf6098 | Recette sur émulateur Android et simulateur iOS, cinq corrections (voir « Point d'arrêt D · fin de la phase 6 »). |
 | U2 | Duel : versets et familles (demande du 22/12) | Fait | 942ea8f | « De quelle sourate vient cet extrait ? » : 139 extraits courts de Devine (facile et moyen), 97 sourates. `DrawDuelUseCase` fait tourner les familles. Thème « Tout mélanger ». Aucun contenu ni schéma modifié. |
 
 ### Point d'arrêt A · phase 6 (22/12/2026)
@@ -437,7 +437,7 @@ La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :
 | Collection, Défi, Duel | Relire les 63 sens de noms du pack `sourates` (numéros et noms déjà contrôlés par script) |
 | Épreuve, mémorisation | Recette sur appareil |
 
-**Proposition** : le code est complet et chaque jeu s'ouvre à distance. Une seule version sur les stores peut donc tout contenir, au lieu de quatre (1.5.0 à 1.8.0) ; les jeux s'ouvrent ensuite un par un en publiant le contenu. À décider par Saliou.
+**Proposition** : le code est complet et chaque jeu s'ouvre à distance. Une seule version sur les stores peut donc tout contenir, au lieu de quatre (1.5.0 à 1.8.0) ; les jeux s'ouvrent ensuite un par un en publiant le contenu. **Validée par Saliou le 22/12 : une seule version.** Liste à suivre : `A-FAIRE-SALIOU.md`, réécrit pour cette version unique.
 
 ## Décisions à valider
 
