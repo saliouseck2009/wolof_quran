@@ -172,6 +172,7 @@ class QuizSessionModel {
           : HelpUsage.fromJson(jsonDecode(help) as Map<String, dynamic>),
       chosenIndex: row['chosen_index']! as int,
       localDate: LocalDate.parse(row['local_date']! as String),
+      durationMs: row['duration_ms'] as int?,
     );
   }
 

@@ -20,6 +20,9 @@ import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/after_listening_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_end_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
@@ -257,6 +260,20 @@ class AppRoutes {
         if (args is! MemorisationEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: MemorisationEndPage(session: args.session),
+          settings: settings,
+        );
+      case ChallengePage.routeName:
+        return _materialRoute(view: const ChallengePage(), settings: settings);
+      case ChallengeGamePage.routeName:
+        if (args is! ChallengeGameArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: ChallengeGamePage(arguments: args),
+          settings: settings,
+        );
+      case ChallengeEndPage.routeName:
+        if (args is! ChallengeEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: ChallengeEndPage(session: args.session),
           settings: settings,
         );
       case CollectionPage.routeName:

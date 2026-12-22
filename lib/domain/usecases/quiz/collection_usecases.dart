@@ -270,6 +270,20 @@ QuizItem surahItem(
   },
 );
 
+/// A general question as frozen in a game: no surah to show with it.
+QuizItem generalSurahItem(GeneralSurahFact fact, {required Random random}) =>
+    QuizItem(
+      questionId: fact.id,
+      knowledgeKey: fact.key,
+      game: 'sourates',
+      reformulated: false,
+      question: fact.question,
+      choices: [...fact.choices]..shuffle(random),
+      explanation: fact.explanation,
+      link: fact.link,
+      hint: null,
+    );
+
 /// The revision of a surah fact: the other wording when there is one (the
 /// meaning), else the same question with its answers shuffled. Null when
 /// it was withdrawn.
@@ -278,6 +292,9 @@ QuizItem? surahReviewItem(
   SurahFactsCatalog catalog,
   Random random,
 ) {
+  for (final fact in catalog.general) {
+    if (fact.key == card.key) return generalSurahItem(fact, random: random);
+  }
   for (var surah = 1; surah <= SurahFactsCatalog.surahCount; surah++) {
     for (final kind in SurahFactKind.values) {
       if (kind.key(surah) != card.key) continue;

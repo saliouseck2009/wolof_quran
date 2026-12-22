@@ -10,6 +10,7 @@ import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/recits_repository.dart';
 import '../practice_activity_usecases.dart';
+import 'challenge_usecases.dart';
 import 'collection_usecases.dart';
 import 'daily_question_usecases.dart';
 import 'memorisation_usecases.dart';
@@ -53,6 +54,10 @@ class QuizHome extends Equatable {
   /// The zone worked last and its success, with the names of the surahs.
   final (MemoZone, MemoSuccess, Map<int, String>)? memorisation;
 
+  /// The record of the challenge with lives, 0 before the first one; null
+  /// when it cannot be played.
+  final int? challengeRecord;
+
   const QuizHome({
     required this.state,
     required this.practice,
@@ -63,6 +68,7 @@ class QuizHome extends Equatable {
     required this.features,
     this.completedSurahs,
     this.memorisation,
+    this.challengeRecord,
   });
 
   @override
@@ -77,6 +83,7 @@ class QuizHome extends Equatable {
     completedSurahs,
     memorisation?.$1,
     memorisation?.$2,
+    challengeRecord,
   ];
 }
 
@@ -90,6 +97,7 @@ class LoadQuizHomeUseCase {
   final PickDailyQuestionUseCase _pickDaily;
   final LoadCollectionUseCase? _collection;
   final LoadMemorisationUseCase? _memorisation;
+  final LoadChallengeUseCase? _challenge;
 
   LoadQuizHomeUseCase(
     this._recits,
@@ -99,8 +107,10 @@ class LoadQuizHomeUseCase {
     this._practice, {
     LoadCollectionUseCase? collection,
     LoadMemorisationUseCase? memorisation,
+    LoadChallengeUseCase? challenge,
   }) : _collection = collection,
        _memorisation = memorisation,
+       _challenge = challenge,
        _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
        _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
 
@@ -137,6 +147,12 @@ class LoadQuizHomeUseCase {
           : null,
       memorisation: features.isAvailable(QuizFeature.memorisation)
           ? await _memorisation?.lastZone()
+          : null,
+      challengeRecord: features.isAvailable(QuizFeature.challenge)
+          ? switch (await _challenge?.call()) {
+              final challenge? => challenge.records[ChallengeMode.lives] ?? 0,
+              null => null,
+            }
           : null,
     );
   }

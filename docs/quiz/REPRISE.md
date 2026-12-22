@@ -19,8 +19,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
 - **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
-- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` rédigée, **pas encore validée** ; aucun code.
-- **Prochaine étape** : accord de Saliou sur la proposition, puis F1 (Défi). Les points C et D de la phase 5 attendent encore ses retours.
+- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi) codé**, base version 10 ; `defi` reste coupé dans `regles.json`. Contenu local `20261222-a2a3c309`, non publié.
+- **Prochaine étape** : accord de Saliou sur le point A de la phase 6, puis U1 (Duel). Les points C et D de la phase 5 attendent encore ses retours.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -54,6 +54,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 22/12/2026 · Claude Code (Opus 5.6) · phase 6, point A
+
+- Fait : F1 (Défi 3 vies). Voir « Point d'arrêt A · phase 6 » dans le journal.
+- En cours : rien.
+- À savoir : `QuestionPool` est prêt pour le Duel (il reste à écarter les récits de plus de 200 caractères). Les tables `quiz_duels` et `quiz_badges` et la colonne `daily_activity.duels` existent déjà. `duel.chrono_s: 20` reste à ajouter à `regles.json` avec U1. Une partie de Défi oubliée se termine à la première ouverture de l'accueil du quiz, jamais à ses rechargements (une partie peut être à l'écran par-dessus), ou en revenant sur la page du Défi.
+- Prochaine étape : accord de Saliou sur le point A, puis U1.
 
 ### 22/12/2026 · Claude Code (Opus 5.6) · fin de la phase 5
 

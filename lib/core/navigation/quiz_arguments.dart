@@ -1,6 +1,8 @@
 import '../../domain/entities/quiz/memorisation.dart';
 import '../../domain/entities/quiz/session/quiz_session.dart';
 import '../../domain/entities/quiz/surah_test.dart';
+import '../../domain/usecases/quiz/challenge_usecases.dart';
+import '../../domain/usecases/quiz/question_pool.dart';
 
 class RecitArguments {
   final String recitId;
@@ -94,6 +96,25 @@ class MemorisationEndArguments {
   final QuizSession session;
 
   const MemorisationEndArguments(this.session);
+}
+
+class ChallengeGameArguments {
+  final ChallengeMode mode;
+  final QuestionTheme theme;
+  final bool timer;
+
+  const ChallengeGameArguments({
+    required this.mode,
+    required this.theme,
+    required this.timer,
+  });
+}
+
+class ChallengeEndArguments {
+  /// The finished game.
+  final QuizSession session;
+
+  const ChallengeEndArguments(this.session);
 }
 
 class CollectionGameArguments {

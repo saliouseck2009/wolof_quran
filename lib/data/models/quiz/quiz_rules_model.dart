@@ -77,6 +77,12 @@ class QuizRulesModel {
                       (entry.value as Map)['passage_niveau_suivant'],
                     ),
                     minVerses: _intOrNull((entry.value as Map)['versets_min']),
+                    lives: _intOrNull((entry.value as Map)['vies']),
+                    timerSeconds: _intOrNull((entry.value as Map)['chrono_s']),
+                    timerByDefault:
+                        (entry.value as Map)['chrono_par_defaut'] is bool
+                        ? (entry.value as Map)['chrono_par_defaut'] as bool
+                        : null,
                     languages: (entry.value as Map)['langues'] is List
                         ? ((entry.value as Map)['langues'] as List)
                               .whereType<String>()

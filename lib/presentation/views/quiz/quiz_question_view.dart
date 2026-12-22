@@ -90,6 +90,13 @@ class QuizQuestionChrome {
   /// Shown under the answers while the question waits.
   final Widget? Function(BuildContext context, QuizItem item)? footer;
 
+  /// The question stays in its card, under its lead, with the result (a right answer of the
+  /// challenge, on screen for a second).
+  final bool Function(QuizGameState state)? keepsCard;
+
+  /// The surah a choice names, to show its Arabic name.
+  final int? Function(QuizItem item, int choice)? choiceSurah;
+
   const QuizQuestionChrome({
     required this.cardLabel,
     required this.cardArabic,
@@ -107,6 +114,8 @@ class QuizQuestionChrome {
     this.reference,
     this.cardLead,
     this.resultBody,
+    this.keepsCard,
+    this.choiceSurah,
   });
 }
 
@@ -154,7 +163,9 @@ class QuizQuestionView extends StatelessWidget {
           final item = state.item;
           if (item == null) return Scaffold(backgroundColor: c.background);
           final showingResult = state.phase == QuizGamePhase.result;
-          final lead = showingResult
+          final keepsCard =
+              showingResult && (chrome.keepsCard?.call(state) ?? false);
+          final lead = showingResult && !keepsCard
               ? null
               : chrome.questionLead?.call(context, item);
           return Scaffold(
@@ -200,7 +211,7 @@ class QuizQuestionView extends StatelessWidget {
                                         lead,
                                         const SizedBox(height: 16),
                                       ],
-                                      if (showingResult)
+                                      if (showingResult && !keepsCard)
                                         Text(
                                           item.question,
                                           style: QuizTextStyles.poppins(
@@ -312,12 +323,13 @@ class QuizQuestionView extends StatelessWidget {
         item.game == 'memorisation' && item.context['format'] == 'sourate'
         ? int.tryParse((item.context['memo_refs'] ?? '').split(',')[i])
         : null;
+    final named = surah ?? chrome.choiceSurah?.call(item, i);
     return QuizAnswerButton(
       key: ValueKey('answer-$i'),
       subtitle: surah == null
           ? null
           : texts.of(QuizTextKeys.memorisationSourateNumero, {'n': surah}),
-      arabicName: surah == null ? null : quran.getSurahNameArabic(surah),
+      arabicName: named == null ? null : quran.getSurahNameArabic(named),
       letter: _letters[i],
       text: item.choices[i].text,
       // Format B of the surah tests: « Quel est ce verset en arabe ? »

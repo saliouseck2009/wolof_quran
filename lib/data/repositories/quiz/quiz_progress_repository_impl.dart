@@ -45,6 +45,22 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
       );
 
   @override
+  Future<QuizSession?> appendItems(String sessionId, List<QuizItem> items) =>
+      _local.appendItems(
+        sessionId,
+        items,
+        _clock.nowUtc().millisecondsSinceEpoch,
+      );
+
+  @override
+  Future<QuizSession?> finishEarly(String sessionId) =>
+      _local.finishEarly(sessionId, _clock.nowUtc().millisecondsSinceEpoch);
+
+  @override
+  Future<int> bestScore(QuizSessionKind kind, String ref) =>
+      _local.bestScore(kind, ref);
+
+  @override
   Future<void> deleteCards(Iterable<KnowledgeKey> keys) =>
       _local.deleteCards(keys);
 

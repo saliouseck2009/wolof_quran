@@ -165,9 +165,21 @@ class QuizGameCubit extends Cubit<QuizGameState> {
   /// Records the touched answer. Only the first touch counts: the answers
   /// are disabled as soon as one is touched.
   Future<void> answer(int choiceIndex) async {
+    if (state.help.removedChoice == choiceIndex) return;
+    await _submit(choiceIndex);
+  }
+
+  /// The time ran out: a mistake without a choice. Nothing when an answer
+  /// was touched first.
+  Future<void> timeOut() => _submit(null);
+
+  /// Leaves [away] out of the time of the question on screen (the app was
+  /// in the background).
+  void ignoreTime(Duration away) => _shownAt = _shownAt?.add(away);
+
+  Future<void> _submit(int? choiceIndex) async {
     final entry = state.entry;
     if (state.phase != QuizGamePhase.answering || entry == null) return;
-    if (state.help.removedChoice == choiceIndex) return;
     emit(
       state.copyWith(
         phase: QuizGamePhase.submitting,

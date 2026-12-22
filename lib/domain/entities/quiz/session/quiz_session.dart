@@ -30,7 +30,10 @@ enum QuizSessionKind {
   surahTest('epreuve'),
 
   /// Verses of a zone the player knows by heart: one game at a time.
-  memorisation('memorisation');
+  memorisation('memorisation'),
+
+  /// As many right answers as possible with a few lives; ref = the mode.
+  challenge('defi');
 
   final String storageName;
 
@@ -68,11 +71,16 @@ class QuizGameParams extends Equatable {
   /// Answers move the review cards (revision).
   final bool isRevision;
 
+  /// The game ends with this many mistakes; null: it ends with its
+  /// questions.
+  final int? lives;
+
   const QuizGameParams({
     required this.helpsAllowed,
     required this.sendsToRevision,
     required this.retryAfterError,
     required this.isRevision,
+    this.lives,
   });
 
   static const QuizGameParams manche = QuizGameParams(
@@ -106,6 +114,13 @@ class QuizGameParams extends Equatable {
 
   static const QuizGameParams memorisation = devine;
 
+  /// No help, no resume: [lives] mistakes end the game.
+  const QuizGameParams.challenge(int this.lives)
+    : helpsAllowed = false,
+      sendsToRevision = true,
+      retryAfterError = false,
+      isRevision = false;
+
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,
     sendsToRevision: true,
@@ -118,6 +133,7 @@ class QuizGameParams extends Equatable {
     'sends_to_revision': sendsToRevision,
     'retry_after_error': retryAfterError,
     'is_revision': isRevision,
+    if (lives != null) 'lives': lives,
   };
 
   factory QuizGameParams.fromJson(Map<String, dynamic> json) => QuizGameParams(
@@ -125,6 +141,7 @@ class QuizGameParams extends Equatable {
     sendsToRevision: json['sends_to_revision'] as bool? ?? true,
     retryAfterError: json['retry_after_error'] as bool? ?? false,
     isRevision: json['is_revision'] as bool? ?? false,
+    lives: json['lives'] as int?,
   );
 
   @override
@@ -133,6 +150,7 @@ class QuizGameParams extends Equatable {
     sendsToRevision,
     retryAfterError,
     isRevision,
+    lives,
   ];
 }
 
@@ -216,8 +234,15 @@ class RecordedAnswer extends Equatable {
   final String questionId;
   final AnswerOutcome outcome;
   final HelpUsage help;
+
+  /// In the displayed order; [noChoice] when the time ran out.
   final int chosenIndex;
   final LocalDate localDate;
+
+  /// Time taken, when measured.
+  final int? durationMs;
+
+  static const int noChoice = -1;
 
   const RecordedAnswer({
     required this.itemIndex,
@@ -227,6 +252,7 @@ class RecordedAnswer extends Equatable {
     required this.help,
     required this.chosenIndex,
     required this.localDate,
+    this.durationMs,
   });
 
   @override
@@ -238,6 +264,7 @@ class RecordedAnswer extends Equatable {
     help,
     chosenIndex,
     localDate,
+    durationMs,
   ];
 }
 

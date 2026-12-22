@@ -9,6 +9,7 @@ import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
 import '../../../domain/repositories/quiz/quiz_texts_repository.dart';
 import '../../../domain/repositories/quiz/recits_repository.dart';
 import '../../../domain/usecases/practice_activity_usecases.dart';
+import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
@@ -50,6 +51,7 @@ class QuizServices {
   final StartCollectionUseCase? startCollection;
   final SurahTestServices? surahTests;
   final MemorisationServices? memorisation;
+  final ChallengeServices? challenge;
 
   const QuizServices({
     required this.textsRepository,
@@ -75,6 +77,7 @@ class QuizServices {
     this.startCollection,
     this.surahTests,
     this.memorisation,
+    this.challenge,
   });
 
   static QuizServices get registered => locator<QuizServices>();
@@ -131,6 +134,21 @@ class MemorisationServices {
     required this.start,
     required this.audio,
     required this.storage,
+  });
+}
+
+/// What the challenge uses besides the engine.
+class ChallengeServices {
+  final LoadChallengeUseCase load;
+  final StartChallengeUseCase start;
+  final RecordChallengeAnswerUseCase record;
+  final FinishChallengeUseCase finish;
+
+  const ChallengeServices({
+    required this.load,
+    required this.start,
+    required this.record,
+    required this.finish,
   });
 }
 

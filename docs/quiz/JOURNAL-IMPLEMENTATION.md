@@ -367,16 +367,33 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| F1 | Défi 3 vies | À faire | |  |
+| F1 | Défi 3 vies | Fait, point A à valider | COMMIT_F1 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
 | U1 | Duel face à face | À faire | |  |
 | P1 | Mes performances | À faire | |  |
 | P2 | Badges | À faire | |  |
 | Q6 | Recette | À faire | |  |
 
+### Point d'arrêt A · phase 6 (22/12/2026)
+
+- **Fait** : Défi 3 vies (F1), base version 10. `fvm flutter analyze` vert ; suite complète : 1 507 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-a2a3c309`, non publié ; `defi` reste coupé dans `regles.json`.
+- **Vu sur simulateur** (copie du contenu avec `defi` ouvert) : base v9 qui avait servi passée en v10, avec sa progression ; partie perdue en trois erreurs, premier record à 1 ; partie avec chrono, temps écoulé, record battu à 2 en arrêtant la partie ; tuile « Ton record ».
+- **Corrigé pendant la recette** : « 0 bonnes réponses », « RÉCIT DE IBRAHIM » sans élision, phrase d'accueil qui commençait par un chiffre. Ces trois textes sont revérifiés par les tests, pas à l'écran.
+- **Vérifié par des tests, pas à l'écran** : mode Sans faute, partie de plus de 30 questions, 140 récits joués jusqu'au bout, app en arrière-plan (chrono qui continue, plus de 5 minutes), app fermée en pleine partie, erreur en révision le lendemain, 12 faits généraux en révision, sourate complétée par le Défi, 320 de large avec texte ×2.
+- **Non vérifié** : Android, appareil réel, vibrations, lecteur d'écran réel.
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (22/12, F1) Sans maquette pour ce cas : une bonne réponse affiche « Bravo ! » une seconde en bas de l'écran, puis la question suivante arrive seule.
+- (22/12, F1) Le chrono n'est dessiné nulle part dans les maquettes du Défi : une barre sous les cœurs avec les secondes restantes, rouge pour les 5 dernières. À zéro, le titre est « Temps écoulé ! » au lieu de « Une vie en moins ».
+- (22/12, F1) Le chrono continue quand « Arrêter le défi ? » est ouvert, comme le dit son texte (« ne se met pas en pause »).
+- (22/12, F1) Les noms arabes à côté des réponses n'apparaissent que pour les questions générales (« la seule sourate sans Basmala »). Avec « Quelle sourate veut dire la vache ? », ils donneraient la réponse. Les lettres A, B, C restent à la place des numéros de la maquette : 1 et 114 répondraient à « première » et « dernière sourate ».
+- (22/12, F1) Le mode Sans faute n'a pas de maquette : un seul cœur, « Presque ! » et « Sans faute : la partie s'arrête ici. ».
+- (22/12, F1) Fin sans record : fond plus pâle, sans confettis, « DÉFI TERMINÉ » et rappel du record.
+- (22/12, F1) Arrêter avant la première réponse ramène à l'accueil du Défi : rien n'est compté.
+- (22/12, F1) La tuile et le badge à venir suivent le record du mode 3 vies. Celui de Sans faute se voit en choisissant ce mode.
+- (22/12, F1) « Tout recommencer » efface aussi les records du Défi, et le dit.
 - (22/12, A7) FunAudioJuz est proposé une seule fois par juz, avant une partie sur ce juz seul et avec du réseau. Ensuite, il s'ouvre depuis la ligne « Récitation » ou les réglages. Fermer la feuille sans répondre ne lance rien.
 - (22/12, A7) La taille annoncée est celle qui reste : les versets déjà venus de Devine ne sont pas redemandés. La durée est comptée en minutes, avec les pauses qui ménagent les serveurs.
 - (22/12, A7) Un verset en échec est repris tout seul après son délai (30 s puis 1 min) au lieu d'attendre le prochain lancement. Cela vaut aussi pour Devine. Au bout de 3 échecs, le juz affiche « à reprendre ».
@@ -535,6 +552,60 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `defi.intro` | Réponds juste le plus longtemps possible. Au bout de {n} erreurs, c'est fini. | FunDefi (F1) |
+| `defi.intro_sans_faute` | Réponds juste le plus longtemps possible. À la première erreur, c'est fini. | FunDefi (F1) |
+| `defi.record` | Ton record : {n} bonnes réponses | FunDefi (F1) |
+| `defi.record_un` | Ton record : 1 bonne réponse | FunDefi (F1) |
+| `defi.record_aucun` | Pas encore de record | FunDefi (F1) |
+| `defi.mode` | Mode | FunDefi (F1) |
+| `defi.mode_vies` | {n} vies | FunDefi (F1) |
+| `defi.mode_sans_faute` | Sans faute | FunDefi (F1) |
+| `defi.questions` | Questions | FunDefi (F1) |
+| `defi.theme_tout` | Tout mélanger | FunDefi (F1) |
+| `defi.theme_recits` | Récits | FunDefi (F1) |
+| `defi.theme_sourates` | Sourates | FunDefi (F1) |
+| `defi.chrono` | Chrono de {s} secondes | FunDefi (F1) |
+| `defi.chrono_non` | Désactivé : prends le temps de lire | FunDefi (F1) |
+| `defi.chrono_oui` | Temps écoulé : une vie en moins | FunDefi (F1) |
+| `defi.lancer` | Lancer le défi | FunDefi (F1) |
+| `defi.tuile_record` | Ton record : {n} | Accueil du quiz (F1) |
+| `defi.question_n` | Question {n} | FunDefiQ (F1) |
+| `defi.bonnes` | {n} bonnes réponses | FunDefiQ (F1) |
+| `defi.bonnes_une` | {n} bonne réponse | FunDefiQ (F1) |
+| `defi.record_court` | Record {n} | FunDefiQ (F1) |
+| `defi.encore` | Encore {n} pour battre ton record | FunDefiQ (F1) |
+| `defi.premier` | Ton premier record se joue maintenant | FunDefiQ (F1) |
+| `defi.battu` | Record battu ! Jusqu'où iras-tu ? | FunDefiQ (F1) |
+| `defi.carte_recit` | Récit de {prophete} | FunDefiQ (F1) |
+| `defi.carte_sourates` | SOURATES | FunDefiQ (F1) |
+| `defi.pas_indice` | Pas d'indice dans le défi : à toi de jouer ! | FunDefiQ (F1) |
+| `defi.vies_description` | Vies restantes : {n} sur {total} | FunDefiQ (F1) |
+| `defi.secondes` | {n} s | FunDefiQ (F1) |
+| `defi.temps_ecoule` | Temps écoulé ! | FunDefiVie (F1) |
+| `defi.reste_vies` | Il te reste {n} vies. | FunDefiVie (F1) |
+| `defi.plus_de_vie` | C'était ta dernière vie. | FunDefiVie (F1) |
+| `defi.sans_faute_fin` | Sans faute : la partie s'arrête ici. | FunDefiVie (F1) |
+| `defi.ira_revision` | Cette question ira dans ta révision. | FunDefiVie (F1) |
+| `defi.quitter_score` | Ton score : {n} bonnes réponses | FunQuitDefi (F1) |
+| `defi.quitter_score_un` | Ton score : 1 bonne réponse | FunQuitDefi (F1) |
+| `defi.quitter_score_zero` | Ton score : aucune bonne réponse | FunQuitDefi (F1) |
+| `defi.quitter_record` | Ton record reste à {n} | FunQuitDefi (F1) |
+| `defi.quitter_nouveau` | C'est ton nouveau record | FunQuitDefi (F1) |
+| `defi.quitter_terminer` | Terminer la partie | FunQuitDefi (F1) |
+| `defi.fin_nouveau_record` | NOUVEAU RECORD | FunDefiFin (F1) |
+| `defi.fin_titre` | DÉFI TERMINÉ | FunDefiFin (F1) |
+| `defi.fin_tout` | TU AS JOUÉ TOUTES LES QUESTIONS | FunDefiFin (F1) |
+| `defi.fin_score` | bonnes réponses dans ce défi | FunDefiFin (F1) |
+| `defi.fin_score_un` | bonne réponse dans ce défi | FunDefiFin (F1) |
+| `defi.fin_ancien` | ancien record {n} | FunDefiFin (F1) |
+| `defi.fin_record` | ton record : {n} | FunDefiFin (F1) |
+| `defi.fin_jouees` | questions jouées | FunDefiFin (F1) |
+| `defi.fin_jouee` | question jouée | FunDefiFin (F1) |
+| `defi.fin_moyenne` | par question en moyenne | FunDefiFin (F1) |
+| `defi.fin_erreurs` | Tes {n} erreurs, ajoutées à ta révision | FunDefiFin (F1) |
+| `defi.fin_erreur` | Ton erreur, ajoutée à ta révision | FunDefiFin (F1) |
+| `defi.fin_sourate` | {sourate} rejoint ta collection | FunDefiFin (F1) |
+| `dialogues.reset_defi` | Tes records au Défi | FunReset (F1) |
 | `audio.stockage_groupe_juz` | MÉMORISATION · PAR JUZ | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_tous` | Les 30 juz | FunAudioJuz, FunAudioStockage (A7) |
 | `audio.stockage_juz_total` | {taille} en tout | FunAudioJuz, FunAudioStockage (A7) |

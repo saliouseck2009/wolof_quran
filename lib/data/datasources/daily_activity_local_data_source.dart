@@ -31,7 +31,9 @@ class DailyActivityLocalDataSource {
     final rows = await db.query(
       QuizSchema.dailyActivity,
       columns: ['local_date'],
-      where: 'local_date >= ? AND (quiz_answers > 0 OR reading_pages > 0)',
+      where:
+          'local_date >= ? AND (quiz_answers > 0 '
+          'OR reading_pages > 0 OR duels > 0)',
       whereArgs: [from.toIso()],
     );
     return {

@@ -434,7 +434,7 @@ class RecordAnswerUseCase {
   Future<RecordAnswerResult> call({
     required String sessionId,
     required QueueEntry entry,
-    required int chosenIndex,
+    required int? chosenIndex,
     int? durationMs,
   }) {
     final now = _clock.now();

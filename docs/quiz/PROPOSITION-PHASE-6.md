@@ -1,6 +1,6 @@
 # Proposition technique · Phase 6
 
-Statut : **à valider par Saliou**. Rédigée le 22/12/2026 à partir de `BRIEF-PHASE-6.md` (Q1 à Q13 validées le 22/12), du code actuel et du contenu `20261222-aeb12e3d`. Aucune dépendance nouvelle. Les choix qui ne sont pas dans le brief sont repris à la fin.
+Statut : **validée par Saliou le 22/12/2026**. Rédigée le même jour à partir de `BRIEF-PHASE-6.md` (Q1 à Q13 validées le 22/12), du code actuel et du contenu `20261222-aeb12e3d`. Aucune dépendance nouvelle. Les choix qui ne sont pas dans le brief sont repris à la fin.
 
 ## 1. Base version 10
 

@@ -108,6 +108,7 @@ import 'domain/repositories/quiz/devine_repository.dart';
 import 'domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import 'domain/repositories/quiz/epreuve_repository.dart';
 import 'domain/repositories/quiz/memorisation_repository.dart';
+import 'domain/usecases/quiz/challenge_usecases.dart';
 import 'domain/usecases/quiz/memorisation_usecases.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
@@ -410,6 +411,18 @@ void _registerQuiz(SharedPreferences prefs) {
       locator<SurahFactsRepository>(),
       progress,
     );
+    final loadChallenge = LoadChallengeUseCase(
+      locator<SurahFactsRepository>(),
+      progress,
+      rules,
+    );
+    final startChallenge = StartChallengeUseCase(
+      recits,
+      locator<SurahFactsRepository>(),
+      rules,
+      progress,
+      clock,
+    );
     return QuizServices(
       textsRepository: locator<QuizTextsRepository>(),
       recits: recits,
@@ -443,6 +456,12 @@ void _registerQuiz(SharedPreferences prefs) {
             ? locator<ReminderAudio>()
             : null,
         storage: installedQuizAudioStorage,
+      ),
+      challenge: ChallengeServices(
+        load: loadChallenge,
+        start: startChallenge,
+        record: RecordChallengeAnswerUseCase(progress, clock, startChallenge),
+        finish: FinishChallengeUseCase(progress),
       ),
       surahTests: SurahTestServices(
         repository: surahTests,
@@ -490,6 +509,7 @@ void _registerQuiz(SharedPreferences prefs) {
         locator<LoadPracticeSummaryUseCase>(),
         collection: collection,
         memorisation: memorisation,
+        challenge: loadChallenge,
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),

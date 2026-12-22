@@ -25,6 +25,8 @@ const _quizTables = {
   'quiz_surah_tests',
   'quiz_surah_medals',
   'quiz_discovered_verses',
+  'quiz_duels',
+  'quiz_badges',
 };
 
 Future<Set<String>> _names(Database db, String type) async => {
@@ -54,26 +56,29 @@ Map<String, Object?> _session(String id, {String status = 'in_progress'}) => {
 void main() {
   setUpAll(sqfliteFfiInit);
 
-  test('a new install creates the quiz tables at version 9', () async {
-    final database = await TestDatabase.open();
-    addTearDown(database.dispose);
+  test(
+    'a new install creates the quiz tables at the current version',
+    () async {
+      final database = await TestDatabase.open();
+      addTearDown(database.dispose);
 
-    expect(await database.db.getVersion(), 9);
-    expect(DatabaseHelper.schemaVersion, 9);
-    final tables = await _names(database.db, 'table');
-    expect(tables, containsAll(_quizTables));
-    expect(tables, containsAll(['reading_goals', 'bookmarks']));
-    expect(
-      await _names(database.db, 'index'),
-      containsAll([
-        'idx_quiz_sessions_in_progress',
-        'idx_quiz_answers_knowledge',
-        'idx_quiz_answers_date',
-        'idx_quiz_review_cards_due',
-        'idx_reminder_cards_viewed',
-      ]),
-    );
-  });
+      expect(await database.db.getVersion(), DatabaseHelper.schemaVersion);
+      expect(DatabaseHelper.schemaVersion, 10);
+      final tables = await _names(database.db, 'table');
+      expect(tables, containsAll(_quizTables));
+      expect(tables, containsAll(['reading_goals', 'bookmarks']));
+      expect(
+        await _names(database.db, 'index'),
+        containsAll([
+          'idx_quiz_sessions_in_progress',
+          'idx_quiz_answers_knowledge',
+          'idx_quiz_answers_date',
+          'idx_quiz_review_cards_due',
+          'idx_reminder_cards_viewed',
+        ]),
+      );
+    },
+  );
 
   test('migrating a v4 database keeps the reading goals', () async {
     final dir = await Directory.systemTemp.createTemp('quiz_migration');
@@ -123,7 +128,7 @@ void main() {
     final v5 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v5.close);
 
-    expect(await v5.getVersion(), 9);
+    expect(await v5.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v5, 'table'), containsAll(_quizTables));
     final goals = await v5.query('reading_goals');
     expect(goals, hasLength(1));
@@ -153,7 +158,7 @@ void main() {
     final v6 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v6.close);
 
-    expect(await v6.getVersion(), 9);
+    expect(await v6.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v6, 'table'), contains('quiz_daily_picks'));
     expect(await v6.query('quiz_sessions'), hasLength(1));
   });
@@ -190,7 +195,7 @@ void main() {
 
     final v7 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v7.close);
-    expect(await v7.getVersion(), 9);
+    expect(await v7.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v7, 'table'), containsAll(_quizTables));
     expect(await v7.query(QuizSchema.dailyPicks), hasLength(1));
   });
@@ -312,12 +317,51 @@ void main() {
 
     final v9 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v9.close);
-    expect(await v9.getVersion(), 9);
+    expect(await v9.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v9, 'table'), containsAll(_quizTables));
     final session = (await v9.query(QuizSchema.sessions)).single;
     expect(session['status'], 'in_progress');
     expect(session['context_json'], isNull);
     expect((await v9.query(QuizSchema.reminderCards)).single['kept_at'], 5);
     expect((await v9.query(QuizSchema.devineStats)).single['best_score'], 9);
+  });
+
+  test('migrating a v9 database keeps the game in progress, the surah '
+      'medals and the days of practice', () async {
+    final dir = await Directory.systemTemp.createTemp('quiz_v9');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'v9.db');
+    final v9 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 9,
+        onCreate: (db, _) async {
+          await QuizSchema.create(db);
+          // As version 9 left it.
+          await db.execute('DROP TABLE ${QuizSchema.duels}');
+          await db.execute('DROP TABLE ${QuizSchema.badges}');
+          await db.execute(
+            'ALTER TABLE ${QuizSchema.dailyActivity} DROP COLUMN duels',
+          );
+        },
+      ),
+    );
+    await v9.insert(QuizSchema.sessions, _session('s'));
+    await v9.insert(QuizSchema.surahMedals, {'surah': 36, 'earned_at': 1});
+    await v9.insert(QuizSchema.dailyActivity, {
+      'local_date': '2026-12-14',
+      'quiz_answers': 3,
+      'reading_pages': 0,
+    });
+    await v9.close();
+
+    final v10 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    addTearDown(v10.close);
+    expect(await v10.getVersion(), 10);
+    expect(await _names(v10, 'table'), containsAll(_quizTables));
+    expect((await v10.query(QuizSchema.sessions)).single['id'], 's');
+    expect((await v10.query(QuizSchema.surahMedals)).single['surah'], 36);
+    final day = (await v10.query(QuizSchema.dailyActivity)).single;
+    expect((day['quiz_answers'], day['duels']), (3, 0));
   });
 }

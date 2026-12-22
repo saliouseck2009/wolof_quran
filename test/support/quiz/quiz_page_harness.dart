@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_end_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
@@ -85,6 +88,15 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     MemorisationEndPage.routeName => MemorisationEndPage(
       session: (args! as MemorisationEndArguments).session,
+      services: services,
+    ),
+    ChallengePage.routeName => ChallengePage(services: services),
+    ChallengeGamePage.routeName => ChallengeGamePage(
+      arguments: args! as ChallengeGameArguments,
+      services: services,
+    ),
+    ChallengeEndPage.routeName => ChallengeEndPage(
+      session: (args! as ChallengeEndArguments).session,
       services: services,
     ),
     CollectionPage.routeName => CollectionPage(services: services),

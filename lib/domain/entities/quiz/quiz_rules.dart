@@ -20,6 +20,15 @@ class QuizGameRule extends Equatable {
   /// the pack gives none.
   final List<String>? languages;
 
+  /// Mistakes that end a game (`defi.vies`).
+  final int? lives;
+
+  /// Seconds to answer (`defi.chrono_s`).
+  final int? timerSeconds;
+
+  /// `defi.chrono_par_defaut`.
+  final bool? timerByDefault;
+
   const QuizGameRule({
     required this.active,
     this.wave,
@@ -28,6 +37,9 @@ class QuizGameRule extends Equatable {
     this.promotionScore,
     this.minVerses,
     this.languages,
+    this.lives,
+    this.timerSeconds,
+    this.timerByDefault,
   });
 
   @override
@@ -39,6 +51,9 @@ class QuizGameRule extends Equatable {
     promotionScore,
     minVerses,
     languages,
+    lives,
+    timerSeconds,
+    timerByDefault,
   ];
 }
 
@@ -191,6 +206,22 @@ class QuizRules extends Equatable {
     final counts = games['memorisation']?.questionCounts;
     return counts != null && counts.isNotEmpty ? counts : const [10, 20, 40];
   }
+
+  /// Mistakes that end a challenge (`jeux.defi.vies`).
+  int get challengeLives {
+    final lives = games['defi']?.lives;
+    return lives != null && lives > 0 && lives <= 5 ? lives : 3;
+  }
+
+  /// Seconds to answer in a challenge with its timer
+  /// (`jeux.defi.chrono_s`).
+  int get challengeTimerSeconds {
+    final seconds = games['defi']?.timerSeconds;
+    return seconds != null && seconds >= 5 ? seconds : 15;
+  }
+
+  /// `jeux.defi.chrono_par_defaut`, until the player chooses.
+  bool get challengeTimerByDefault => games['defi']?.timerByDefault ?? false;
 
   int get devineQuestionCount {
     final count = games['devine']?.questionCount;

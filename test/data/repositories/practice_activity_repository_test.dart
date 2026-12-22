@@ -31,6 +31,18 @@ void main() {
     expect(row.single['quiz_answers'], 0);
   });
 
+  test('a day with only a duel counts', () async {
+    await h.database.db.insert('daily_activity', {
+      'local_date': '2026-12-14',
+      'quiz_answers': 0,
+      'reading_pages': 0,
+      'duels': 1,
+    });
+    expect(await repository.practicedDaysSince(const LocalDate(2026, 12, 1)), {
+      const LocalDate(2026, 12, 14),
+    });
+  });
+
   test('quiz answers and reading pages make the streak', () async {
     // Monday: a quiz answer. Tuesday: reading. Wednesday: nothing yet.
     final game = await h.startManche('m-musa-1');

@@ -28,6 +28,8 @@ class QuizSchema {
   static const String surahTests = 'quiz_surah_tests';
   static const String surahMedals = 'quiz_surah_medals';
   static const String discoveredVerses = 'quiz_discovered_verses';
+  static const String duels = 'quiz_duels';
+  static const String badges = 'quiz_badges';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -123,6 +125,7 @@ class QuizSchema {
     await createVersion7(db);
     await createVersion8(db);
     await createVersion9(db);
+    await createVersion10(db);
   }
 
   /// Added in version 6: the question chosen for each local day, kept so
@@ -256,6 +259,37 @@ class QuizSchema {
     final columns = await db.rawQuery('PRAGMA table_info($sessions)');
     if (!columns.any((column) => column['name'] == 'context_json')) {
       await db.execute('ALTER TABLE $sessions ADD COLUMN context_json TEXT');
+    }
+  }
+
+  /// Duels played to their end (never the first names), badges, and the
+  /// duels in the activity of the day.
+  static Future<void> createVersion10(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $duels (
+        id TEXT PRIMARY KEY,
+        played_at INTEGER NOT NULL,
+        local_date TEXT NOT NULL,
+        theme TEXT NOT NULL,
+        question_count INTEGER NOT NULL,
+        score_1 INTEGER NOT NULL,
+        score_2 INTEGER NOT NULL,
+        correct_1 INTEGER NOT NULL,
+        correct_2 INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $badges (
+        badge TEXT PRIMARY KEY,
+        earned_at INTEGER NOT NULL,
+        announced_at INTEGER
+      )
+    ''');
+    final columns = await db.rawQuery('PRAGMA table_info($dailyActivity)');
+    if (!columns.any((column) => column['name'] == 'duels')) {
+      await db.execute(
+        'ALTER TABLE $dailyActivity ADD COLUMN duels INTEGER NOT NULL DEFAULT 0',
+      );
     }
   }
 

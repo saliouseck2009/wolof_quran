@@ -40,6 +40,9 @@ class SurahQuestion extends Equatable {
   /// when the name is what is asked.
   final bool namesSurah;
 
+  /// 1 or 2 (`niveau`).
+  final int level;
+
   const SurahQuestion({
     required this.id,
     required this.surah,
@@ -49,14 +52,46 @@ class SurahQuestion extends Equatable {
     required this.explanation,
     required this.link,
     required this.namesSurah,
+    this.level = 1,
   });
 
   @override
   List<Object?> get props => [id, surah, kind, question, choices];
 }
 
+/// A question about the Quran as a whole (« Combien de sourates compte le
+/// Coran ? »). Asked in the challenge and the duel, never in the
+/// collection. Only its first wording is kept: the second one often asks
+/// something else.
+class GeneralSurahFact extends Equatable {
+  final String id;
+
+  /// `sourates-basmala`.
+  final String factId;
+  final String question;
+  final List<QuizChoice> choices;
+  final String explanation;
+  final QuizVerseRange link;
+  final int level;
+
+  const GeneralSurahFact({
+    required this.id,
+    required this.factId,
+    required this.question,
+    required this.choices,
+    required this.explanation,
+    required this.link,
+    required this.level,
+  });
+
+  KnowledgeKey get key => KnowledgeKey.sourate(factId);
+
+  @override
+  List<Object?> get props => [id, factId, question, choices];
+}
+
 /// The `num-` and `sens-` questions of the `sourates` pack, withdrawals
-/// removed. Its general questions are not part of the collection.
+/// removed. Its [general] questions are not part of the collection.
 class SurahFactsCatalog {
   final String contentVersion;
 
@@ -68,10 +103,14 @@ class SurahFactsCatalog {
 
   final Map<int, Map<SurahFactKind, List<SurahQuestion>>> _questions;
 
+  /// Those that ask what no fact of a surah already asks.
+  final List<GeneralSurahFact> general;
+
   const SurahFactsCatalog({
     required this.contentVersion,
     required this.names,
     required this.meanings,
+    this.general = const [],
     required Map<int, Map<SurahFactKind, List<SurahQuestion>>> questions,
   }) : _questions = questions;
 

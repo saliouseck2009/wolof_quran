@@ -17,6 +17,86 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const reglagesChronoDefiTexte = QuizTextKey(
+    'reglages',
+    'chrono_defi_texte',
+  );
+  static const reglagesChronoDefi = QuizTextKey('reglages', 'chrono_defi');
+  static const jeuxDefiSousTitre = QuizTextKey('jeux', 'defi_sous_titre');
+  static const jeuxDefiTitre = QuizTextKey('jeux', 'defi_titre');
+  static const dialoguesContinuerJouer = QuizTextKey(
+    'dialogues',
+    'continuer_jouer',
+  );
+  static const dialoguesQuitterDefiTexte = QuizTextKey(
+    'dialogues',
+    'quitter_defi_texte',
+  );
+  static const dialoguesQuitterDefiTitre = QuizTextKey(
+    'dialogues',
+    'quitter_defi_titre',
+  );
+  static const bilansDefiPlusQuUne = QuizTextKey('bilans', 'defi_plus_qu_une');
+  static const bilansDefiViePerdue = QuizTextKey('bilans', 'defi_vie_perdue');
+  static const defiFinSourate = QuizTextKey('defi', 'fin_sourate', {'sourate'});
+  static const defiFinErreur = QuizTextKey('defi', 'fin_erreur');
+  static const defiFinErreurs = QuizTextKey('defi', 'fin_erreurs', {'n'});
+  static const defiFinMoyenne = QuizTextKey('defi', 'fin_moyenne');
+  static const defiFinJouee = QuizTextKey('defi', 'fin_jouee');
+  static const defiFinJouees = QuizTextKey('defi', 'fin_jouees');
+  static const defiFinRecord = QuizTextKey('defi', 'fin_record', {'n'});
+  static const defiFinAncien = QuizTextKey('defi', 'fin_ancien', {'n'});
+  static const defiFinScoreUn = QuizTextKey('defi', 'fin_score_un');
+  static const defiFinScore = QuizTextKey('defi', 'fin_score');
+  static const defiFinTout = QuizTextKey('defi', 'fin_tout');
+  static const defiFinTitre = QuizTextKey('defi', 'fin_titre');
+  static const defiFinNouveauRecord = QuizTextKey('defi', 'fin_nouveau_record');
+  static const defiQuitterTerminer = QuizTextKey('defi', 'quitter_terminer');
+  static const defiQuitterNouveau = QuizTextKey('defi', 'quitter_nouveau');
+  static const defiQuitterRecord = QuizTextKey('defi', 'quitter_record', {'n'});
+  static const defiQuitterScoreZero = QuizTextKey('defi', 'quitter_score_zero');
+  static const defiQuitterScoreUn = QuizTextKey('defi', 'quitter_score_un');
+  static const defiQuitterScore = QuizTextKey('defi', 'quitter_score', {'n'});
+  static const defiIraRevision = QuizTextKey('defi', 'ira_revision');
+  static const defiSansFauteFin = QuizTextKey('defi', 'sans_faute_fin');
+  static const defiPlusDeVie = QuizTextKey('defi', 'plus_de_vie');
+  static const defiResteVies = QuizTextKey('defi', 'reste_vies', {'n'});
+  static const defiTempsEcoule = QuizTextKey('defi', 'temps_ecoule');
+  static const defiSecondes = QuizTextKey('defi', 'secondes', {'n'});
+  static const defiViesDescription = QuizTextKey('defi', 'vies_description', {
+    'n',
+    'total',
+  });
+  static const defiPasIndice = QuizTextKey('defi', 'pas_indice');
+  static const defiCarteSourates = QuizTextKey('defi', 'carte_sourates');
+  static const defiCarteRecit = QuizTextKey('defi', 'carte_recit', {
+    'prophete',
+  });
+  static const defiBattu = QuizTextKey('defi', 'battu');
+  static const defiPremier = QuizTextKey('defi', 'premier');
+  static const defiEncore = QuizTextKey('defi', 'encore', {'n'});
+  static const defiRecordCourt = QuizTextKey('defi', 'record_court', {'n'});
+  static const defiBonnesUne = QuizTextKey('defi', 'bonnes_une', {'n'});
+  static const defiBonnes = QuizTextKey('defi', 'bonnes', {'n'});
+  static const defiQuestionN = QuizTextKey('defi', 'question_n', {'n'});
+  static const defiTuileRecord = QuizTextKey('defi', 'tuile_record', {'n'});
+  static const defiLancer = QuizTextKey('defi', 'lancer');
+  static const defiChronoOui = QuizTextKey('defi', 'chrono_oui');
+  static const defiChronoNon = QuizTextKey('defi', 'chrono_non');
+  static const defiChrono = QuizTextKey('defi', 'chrono', {'s'});
+  static const defiThemeSourates = QuizTextKey('defi', 'theme_sourates');
+  static const defiThemeRecits = QuizTextKey('defi', 'theme_recits');
+  static const defiThemeTout = QuizTextKey('defi', 'theme_tout');
+  static const defiQuestions = QuizTextKey('defi', 'questions');
+  static const defiModeSansFaute = QuizTextKey('defi', 'mode_sans_faute');
+  static const defiModeVies = QuizTextKey('defi', 'mode_vies', {'n'});
+  static const defiMode = QuizTextKey('defi', 'mode');
+  static const defiRecordAucun = QuizTextKey('defi', 'record_aucun');
+  static const defiRecordUn = QuizTextKey('defi', 'record_un');
+  static const defiRecord = QuizTextKey('defi', 'record', {'n'});
+  static const defiIntroSansFaute = QuizTextKey('defi', 'intro_sans_faute');
+  static const defiIntro = QuizTextKey('defi', 'intro', {'n'});
+  static const dialoguesResetDefi = QuizTextKey('dialogues', 'reset_defi');
   static const memorisationRecitationAttente = QuizTextKey(
     'memorisation',
     'recitation_attente',
@@ -1684,6 +1764,69 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    reglagesChronoDefiTexte,
+    reglagesChronoDefi,
+    jeuxDefiSousTitre,
+    jeuxDefiTitre,
+    dialoguesContinuerJouer,
+    dialoguesQuitterDefiTexte,
+    dialoguesQuitterDefiTitre,
+    bilansDefiPlusQuUne,
+    bilansDefiViePerdue,
+    defiFinSourate,
+    defiFinErreur,
+    defiFinErreurs,
+    defiFinMoyenne,
+    defiFinJouee,
+    defiFinJouees,
+    defiFinRecord,
+    defiFinAncien,
+    defiFinScoreUn,
+    defiFinScore,
+    defiFinTout,
+    defiFinTitre,
+    defiFinNouveauRecord,
+    defiQuitterTerminer,
+    defiQuitterNouveau,
+    defiQuitterRecord,
+    defiQuitterScoreZero,
+    defiQuitterScoreUn,
+    defiQuitterScore,
+    defiIraRevision,
+    defiSansFauteFin,
+    defiPlusDeVie,
+    defiResteVies,
+    defiTempsEcoule,
+    defiSecondes,
+    defiViesDescription,
+    defiPasIndice,
+    defiCarteSourates,
+    defiCarteRecit,
+    defiBattu,
+    defiPremier,
+    defiEncore,
+    defiRecordCourt,
+    defiBonnesUne,
+    defiBonnes,
+    defiQuestionN,
+    defiTuileRecord,
+    defiLancer,
+    defiChronoOui,
+    defiChronoNon,
+    defiChrono,
+    defiThemeSourates,
+    defiThemeRecits,
+    defiThemeTout,
+    defiQuestions,
+    defiModeSansFaute,
+    defiModeVies,
+    defiMode,
+    defiRecordAucun,
+    defiRecordUn,
+    defiRecord,
+    defiIntroSansFaute,
+    defiIntro,
+    dialoguesResetDefi,
     memorisationRecitationAttente,
     memorisationRecitationEnCours,
     memorisationRecitationATelecharger,

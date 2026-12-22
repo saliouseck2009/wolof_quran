@@ -11,8 +11,9 @@ class RecordAnswerCommand extends Equatable {
   final String sessionId;
   final QueueEntry entry;
 
-  /// Index of the touched choice, in the displayed order.
-  final int chosenIndex;
+  /// Index of the touched choice, in the displayed order; null when the
+  /// time ran out, which counts as a mistake.
+  final int? chosenIndex;
 
   final int? durationMs;
 
@@ -198,4 +199,14 @@ abstract class QuizProgressRepository {
 
   /// Erases the quiz progress; the days of practice stay.
   Future<void> clear();
+
+  /// Adds [items] at the end of the game in progress [sessionId].
+  Future<QuizSession?> appendItems(String sessionId, List<QuizItem> items);
+
+  /// Ends the game in progress [sessionId] with what was played, or
+  /// abandons it when nothing was.
+  Future<QuizSession?> finishEarly(String sessionId);
+
+  /// The most right answers in a finished game [ref]; 0 when none.
+  Future<int> bestScore(QuizSessionKind kind, String ref);
 }

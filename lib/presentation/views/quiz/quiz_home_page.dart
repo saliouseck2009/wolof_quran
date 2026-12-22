@@ -16,6 +16,7 @@ import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
 import 'after_listening_pages.dart';
+import 'challenge_page.dart';
 import 'collection_page.dart';
 import 'memorisation_page.dart';
 import 'devine_page.dart';
@@ -47,6 +48,7 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
       widget.services ?? QuizServices.registered;
   late final AppLifecycleListener _lifecycle;
   Timer? _midnight;
+  bool _opened = false;
   Future<(QuizHome, QuizTexts)>? _future;
 
   @override
@@ -72,8 +74,17 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
     unawaited(_services.syncReminder());
   }
 
-  Future<(QuizHome, QuizTexts)> _load() async =>
-      (await _services.quizHome(), await _services.textsRepository.texts());
+  Future<(QuizHome, QuizTexts)> _load() async {
+    if (!_opened) {
+      // Only now: later, a challenge may be on screen over this page.
+      _opened = true;
+      await _services.challenge?.finish.open();
+    }
+    return (
+      await _services.quizHome(),
+      await _services.textsRepository.texts(),
+    );
+  }
 
   /// The question of the day changes at local midnight.
   void _scheduleMidnight() {
@@ -190,6 +201,18 @@ class _HomeView extends StatelessWidget {
                   _DevineTile(
                     texts: texts,
                     onTap: () => open(DevinePage.routeName),
+                  ),
+                ],
+                if (home.challengeRecord case final record?) ...[
+                  const SizedBox(height: 14),
+                  _GameTile(
+                    key: const ValueKey('home-defi'),
+                    icon: Icons.favorite_rounded,
+                    title: texts.of(QuizTextKeys.jeuxDefiTitre),
+                    subtitle: record > 0
+                        ? texts.of(QuizTextKeys.defiTuileRecord, {'n': record})
+                        : texts.of(QuizTextKeys.jeuxDefiSousTitre),
+                    onTap: () => open(ChallengePage.routeName),
                   ),
                 ],
                 if (home.completedSurahs != null) ...[

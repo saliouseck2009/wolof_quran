@@ -80,7 +80,9 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
     final s = current;
     final item = s.items[command.entry.itemIndex];
     final outcome = AnswerOutcome.of(
-      correct: item.choices[command.chosenIndex].correct,
+      correct:
+          command.chosenIndex != null &&
+          item.choices[command.chosenIndex!].correct,
       help: s.pendingHelp,
     );
     final position = s.position + 1;
@@ -108,7 +110,7 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
           questionId: item.questionId,
           outcome: outcome,
           help: s.pendingHelp,
-          chosenIndex: command.chosenIndex,
+          chosenIndex: command.chosenIndex ?? RecordedAnswer.noChoice,
           localDate: command.localDate,
         ),
       ],
@@ -223,6 +225,18 @@ class FakeQuizProgressRepository implements QuizProgressRepository {
 
   @override
   Future<Map<String, bool>> lastAnswers(String prefix) async => {};
+
+  @override
+  Future<QuizSession?> appendItems(
+    String sessionId,
+    List<QuizItem> items,
+  ) async => current;
+
+  @override
+  Future<QuizSession?> finishEarly(String sessionId) async => current;
+
+  @override
+  Future<int> bestScore(QuizSessionKind kind, String ref) async => 0;
 
   @override
   Future<void> abandon(String sessionId) async {}

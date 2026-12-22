@@ -27,6 +27,7 @@ import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_audio_storage_repository.dart';
+import 'package:wolof_quran/domain/usecases/quiz/challenge_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
@@ -139,6 +140,20 @@ class QuizGameHarness {
     clock,
     random: Random(19),
   );
+  late final StartChallengeUseCase _startChallenge = StartChallengeUseCase(
+    recits,
+    surahFacts,
+    rules,
+    progress,
+    clock,
+    random: Random(31),
+  );
+  late final ChallengeServices challenge = ChallengeServices(
+    load: LoadChallengeUseCase(surahFacts, progress, rules),
+    start: _startChallenge,
+    record: RecordChallengeAnswerUseCase(progress, clock, _startChallenge),
+    finish: FinishChallengeUseCase(progress),
+  );
   late final StartQuickRoundUseCase startQuickRound = StartQuickRoundUseCase(
     recits,
     rules,
@@ -246,11 +261,13 @@ extension QuizGameHarnessServices on QuizGameHarness {
         practice,
         collection: collection,
         memorisation: memorisation.load,
+        challenge: challenge.load,
       ),
       collection: collection,
       startCollection: startCollection,
       surahTests: surahTests,
       memorisation: memorisation,
+      challenge: challenge,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),

@@ -67,7 +67,28 @@ void main() {
       'last_used_at': 1,
     });
 
+    await db.insert(QuizSchema.duels, {
+      'id': 'd',
+      'played_at': 1,
+      'local_date': '2026-12-14',
+      'theme': 'tout',
+      'question_count': 5,
+      'score_1': 10,
+      'score_2': 20,
+      'correct_1': 1,
+      'correct_2': 2,
+    });
+    for (final badge in ['une_semaine', 'un_mois', 'defi_reussi']) {
+      await db.insert(QuizSchema.badges, {'badge': badge, 'earned_at': 1});
+    }
+
     await QuizProgressLocalDataSource(() async => db).clear();
+
+    // Earned with the days of practice, which are kept.
+    expect(
+      {for (final row in await db.query(QuizSchema.badges)) row['badge']},
+      {'une_semaine', 'un_mois'},
+    );
 
     for (final table in [
       QuizSchema.devineStats,
@@ -76,6 +97,7 @@ void main() {
       QuizSchema.surahTests,
       QuizSchema.surahMedals,
       QuizSchema.discoveredVerses,
+      QuizSchema.duels,
     ]) {
       expect(await db.query(table), isEmpty, reason: table);
     }

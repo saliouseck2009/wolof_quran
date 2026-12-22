@@ -48,6 +48,10 @@ class QuizSettings extends Equatable {
   /// Juz whose download was offered before a game: never twice.
   final Set<int> offeredJuz;
 
+  /// The timer of the challenge; null until the user chooses, then
+  /// `regles.jeux.defi.chrono_par_defaut` applies.
+  final bool? challengeTimer;
+
   const QuizSettings({
     this.reminderEnabled = false,
     this.reminderMoment = ReminderMoment.fajr,
@@ -59,10 +63,14 @@ class QuizSettings extends Equatable {
     this.keepListenedVerses = true,
     this.downloadedJuz = const {},
     this.offeredJuz = const {},
+    this.challengeTimer,
   });
 
   /// « Seulement en Wi-Fi » as it applies, with the rules' default.
   bool wifiOnly(bool byDefault) => audioWifiOnly ?? byDefault;
+
+  /// The timer of the challenge as it applies, with the rules' default.
+  bool timed(bool byDefault) => challengeTimer ?? byDefault;
 
   QuizSettings copyWith({
     bool? reminderEnabled,
@@ -75,6 +83,7 @@ class QuizSettings extends Equatable {
     bool? keepListenedVerses,
     Set<int>? downloadedJuz,
     Set<int>? offeredJuz,
+    bool? challengeTimer,
   }) => QuizSettings(
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMoment: reminderMoment ?? this.reminderMoment,
@@ -86,6 +95,7 @@ class QuizSettings extends Equatable {
     keepListenedVerses: keepListenedVerses ?? this.keepListenedVerses,
     downloadedJuz: downloadedJuz ?? this.downloadedJuz,
     offeredJuz: offeredJuz ?? this.offeredJuz,
+    challengeTimer: challengeTimer ?? this.challengeTimer,
   );
 
   @override
@@ -100,5 +110,6 @@ class QuizSettings extends Equatable {
     keepListenedVerses,
     downloadedJuz,
     offeredJuz,
+    challengeTimer,
   ];
 }

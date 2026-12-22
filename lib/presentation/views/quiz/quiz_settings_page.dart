@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -16,8 +17,8 @@ import 'quiz_services.dart';
 import 'reminder_sheet.dart';
 
 /// FunReglages: the reminder, the recitation (when Devine is there),
-/// vibrations and helps, and « Recommencer à zéro » (FunReset). The
-/// sounds and the challenge timer come with their decision and game.
+/// vibrations, helps and the challenge timer, and « Recommencer à zéro »
+/// (FunReset). The sounds come with their decision.
 class QuizSettingsPage extends StatelessWidget {
   static const String routeName = '/quiz-reglages';
 
@@ -234,6 +235,19 @@ class _SettingsView extends StatelessWidget {
                         value: settings.helps,
                         onChanged: (on) => _save(settings.copyWith(helps: on)),
                       ),
+                      if (QuizFeatures(
+                        rules,
+                      ).isAvailable(QuizFeature.challenge))
+                        QuizSwitchRow(
+                          key: const ValueKey('setting-challenge-timer'),
+                          title: texts.of(QuizTextKeys.reglagesChronoDefi),
+                          subtitle: texts.of(
+                            QuizTextKeys.reglagesChronoDefiTexte,
+                          ),
+                          value: settings.timed(rules.challengeTimerByDefault),
+                          onChanged: (on) =>
+                              _save(settings.copyWith(challengeTimer: on)),
+                        ),
                     ],
                   ),
                   QuizSettingsGroup(
@@ -272,6 +286,9 @@ class ResetSummary {
   /// Verses asked in the memorisation game.
   final int memorisedVerses;
 
+  /// A record in the challenge.
+  final bool challengeRecord;
+
   const ResetSummary({
     required this.medals,
     required this.stars,
@@ -279,6 +296,7 @@ class ResetSummary {
     this.surahs = 0,
     this.surahMedals = 0,
     this.memorisedVerses = 0,
+    this.challengeRecord = false,
   });
 
   static Future<ResetSummary> load(QuizServices services) async {
@@ -298,6 +316,8 @@ class ResetSummary {
       memorisedVerses: memoLastByVerse(
         await services.progress.lastAnswers('memo:'),
       ).length,
+      challengeRecord:
+          (await services.challenge?.load())?.records.isNotEmpty ?? false,
     );
   }
 }
@@ -339,6 +359,7 @@ class ResetSheet extends StatelessWidget {
             : texts.of(QuizTextKeys.dialoguesResetMemorisation, {
                 'n': s.memorisedVerses,
               }),
+      if (s.challengeRecord) texts.of(QuizTextKeys.dialoguesResetDefi),
       texts.of(QuizTextKeys.dialoguesResetRevisions),
     ];
     return Column(

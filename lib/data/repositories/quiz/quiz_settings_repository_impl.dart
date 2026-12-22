@@ -15,6 +15,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _keepListened = 'quiz_audio_keep_listened';
   static const _downloadedJuz = 'quiz_audio_downloaded_juz';
   static const _offeredJuz = 'quiz_audio_offered_juz';
+  static const _challengeTimer = 'quiz_challenge_timer';
 
   static const _keys = [
     _reminderEnabled,
@@ -27,6 +28,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     _keepListened,
     _downloadedJuz,
     _offeredJuz,
+    _challengeTimer,
   ];
 
   final SharedPreferences _prefs;
@@ -48,6 +50,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
           _prefs.getBool(_keepListened) ?? defaults.keepListenedVerses,
       downloadedJuz: _numbers(_downloadedJuz),
       offeredJuz: _numbers(_offeredJuz),
+      challengeTimer: _prefs.getBool(_challengeTimer),
     );
   }
 
@@ -77,6 +80,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     await _prefs.setBool(_keepListened, settings.keepListenedVerses);
     await _saveNumbers(_downloadedJuz, settings.downloadedJuz);
     await _saveNumbers(_offeredJuz, settings.offeredJuz);
+    final timer = settings.challengeTimer;
+    if (timer != null) await _prefs.setBool(_challengeTimer, timer);
   }
 
   @override

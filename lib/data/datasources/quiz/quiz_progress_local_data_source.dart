@@ -112,8 +112,9 @@ class QuizProgressLocalDataSource {
 
       final nowMs = command.answeredAt.millisecondsSinceEpoch;
       final help = session.pendingHelp;
+      final chosen = command.chosenIndex;
       final outcome = AnswerOutcome.of(
-        correct: item.choices[command.chosenIndex].correct,
+        correct: chosen != null && item.choices[chosen].correct,
         help: help,
       );
       await txn.insert(QuizSchema.answers, {
@@ -125,7 +126,7 @@ class QuizProgressLocalDataSource {
         'game': session.params.isRevision ? 'revision' : item.game,
         'outcome': outcome.storageName,
         'help_json': jsonEncode(help.toJson()),
-        'chosen_index': command.chosenIndex,
+        'chosen_index': chosen ?? RecordedAnswer.noChoice,
         'duration_ms': command.durationMs,
         'answered_at': nowMs,
         'local_date': command.localDate.toIso(),
@@ -190,6 +191,12 @@ class QuizProgressLocalDataSource {
         );
       }
       final position = session.position + 1;
+      final lives = session.params.lives;
+      if (lives != null && outcome == AnswerOutcome.wrong) {
+        // The last life: the game ends here, in this transaction.
+        final lost = session.answers.where((a) => !a.outcome.isCorrect).length;
+        if (lost + 1 >= lives) queue.removeRange(position, queue.length);
+      }
       final values = <String, Object?>{
         'queue_json': QuizSessionModel.queueToJson(queue),
         'position': position,
@@ -282,6 +289,99 @@ class QuizProgressLocalDataSource {
       );
       return _sessionIn(txn, session.id);
     });
+  }
+
+  Future<QuizSession?> appendItems(
+    String sessionId,
+    List<QuizItem> items,
+    int nowMs,
+  ) async {
+    final db = await _database();
+    return db.transaction((txn) async {
+      final session = await _sessionIn(txn, sessionId);
+      if (session == null ||
+          session.status != QuizSessionStatus.inProgress ||
+          items.isEmpty) {
+        return session;
+      }
+      final first = session.items.length;
+      await txn.update(
+        QuizSchema.sessions,
+        {
+          'items_json': jsonEncode([
+            for (final item in [...session.items, ...items])
+              QuizSessionModel.itemToJson(item),
+          ]),
+          'queue_json': QuizSessionModel.queueToJson([
+            ...session.queue,
+            for (var i = 0; i < items.length; i++) QueueEntry(first + i),
+          ]),
+          'updated_at': nowMs,
+        },
+        where: 'id = ?',
+        whereArgs: [sessionId],
+      );
+      return _sessionIn(txn, sessionId);
+    });
+  }
+
+  Future<QuizSession?> finishEarly(String sessionId, int nowMs) async {
+    final db = await _database();
+    return db.transaction((txn) async {
+      final session = await _sessionIn(txn, sessionId);
+      if (session == null || session.status != QuizSessionStatus.inProgress) {
+        return session;
+      }
+      final queue = session.queue.take(session.position).toList();
+      final values = <String, Object?>{
+        'queue_json': QuizSessionModel.queueToJson(queue),
+        'updated_at': nowMs,
+      };
+      if (queue.isEmpty) {
+        values['status'] = QuizSessionStatus.abandoned.storageName;
+      } else {
+        await _complete(
+          txn,
+          session: session,
+          queue: queue,
+          answers: [
+            for (final a in session.answers)
+              (a.itemIndex, a.attempt, a.outcome),
+          ],
+          values: values,
+          nowMs: nowMs,
+        );
+      }
+      await txn.update(
+        QuizSchema.sessions,
+        values,
+        where: 'id = ?',
+        whereArgs: [sessionId],
+      );
+      return _sessionIn(txn, sessionId);
+    });
+  }
+
+  Future<int> bestScore(QuizSessionKind kind, String ref) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.sessions,
+      columns: ['result_json'],
+      where: 'kind = ? AND ref = ? AND status = ? AND result_json IS NOT NULL',
+      whereArgs: [
+        kind.storageName,
+        ref,
+        QuizSessionStatus.completed.storageName,
+      ],
+    );
+    var best = 0;
+    for (final row in rows) {
+      final result = QuizSessionResult.fromJson(
+        jsonDecode(row['result_json']! as String) as Map<String, dynamic>,
+      );
+      best = math.max(best, result.alone + result.withHelp);
+    }
+    return best;
   }
 
   /// Deletes the review cards of [keys] (no presentation left to show).
@@ -621,6 +721,13 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.surahTests);
       await txn.delete(QuizSchema.surahMedals);
       await txn.delete(QuizSchema.discoveredVerses);
+      await txn.delete(QuizSchema.duels);
+      // These two come from the days of practice, which are kept.
+      await txn.delete(
+        QuizSchema.badges,
+        where: 'badge NOT IN (?, ?)',
+        whereArgs: ['une_semaine', 'un_mois'],
+      );
     });
   }
 
