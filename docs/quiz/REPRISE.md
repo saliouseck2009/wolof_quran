@@ -60,6 +60,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 - Fait : Q6 (recette), fin du plan. Voir « Point d'arrêt D · fin de la phase 6 » dans le journal.
 - En cours : rien.
+- Ajouté ensuite à la demande de Saliou (U2) : questions de versets dans le Duel, familles à parts égales, thème « Tout mélanger ». Le Duel lit maintenant aussi le pack `devine`.
 - À savoir : `Semantics(excludeSemantics: true)` efface aussi l'action du bouton qu'il contient : toujours lui donner `onTap`. Une page dont l'en-tête coloré défile s'enveloppe dans `QuizStatusBar`. Recette Android : `flutter build apk --profile` dans une copie, avec `--dart-define=QUIZ_CONTENT_URL=http://10.0.2.2:<port>/` et un serveur local sur une copie de `dist/` ; deux doigts simultanés s'envoient avec `adb emu event send EV_ABS:ABS_MT_…`, pas avec `input tap`.
 - Prochaine étape : accord de Saliou sur le point D, puis préparation de la sortie.
 

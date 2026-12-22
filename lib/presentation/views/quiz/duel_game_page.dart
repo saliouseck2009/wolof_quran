@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:quran/quran.dart' as quran;
 import 'package:uuid/uuid.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
@@ -229,7 +230,7 @@ class _DuelGameState extends State<_DuelGame>
         key: const ValueKey('duel-time'),
       ),
       DuelPhase.result => _Pill.twice(
-        _match.item.game == 'recits'
+        const {'recits', 'devine'}.contains(_match.item.game)
             ? _texts.of(QuizTextKeys.duelVerset, {
                 'ref': '${link.surah}:${link.ayah}',
               })
@@ -483,6 +484,21 @@ class _DuelGameState extends State<_DuelGame>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 8,
               children: [
+                if (item.game == 'devine')
+                  Text(
+                    [
+                      for (
+                        var ayah = item.link.ayah;
+                        ayah <= item.link.ayahEnd;
+                        ayah++
+                      )
+                        quran.getVerse(item.link.surah, ayah),
+                    ].join(' ۝ '),
+                    key: ValueKey('duel-verse-${player.index + 1}'),
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.center,
+                    style: QuizTextStyles.arabic(size: 23, color: c.ink),
+                  ),
                 Text(
                   item.question,
                   style: QuizTextStyles.poppins(
@@ -732,6 +748,22 @@ class _Answer extends StatefulWidget {
 
 class _AnswerWidgetState extends State<_Answer> {
   Duration? _touched;
+
+  @override
+  void didUpdateWidget(_Answer old) {
+    super.didUpdateWidget(old);
+    if (widget.state != _AnswerState.right || old.state == widget.state) return;
+    // The bar of the result takes room: the right answer stays in sight.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final policy in const [
+        ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+      ]) {
+        unawaited(Scrollable.ensureVisible(context, alignmentPolicy: policy));
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -4,6 +4,8 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
+import 'package:quran/quran.dart' as quran;
+import 'package:wolof_quran/domain/entities/quiz/devine_catalog.dart';
 import 'package:wolof_quran/domain/entities/quiz/duel_match.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
@@ -20,7 +22,7 @@ void main() {
 
   setUp(() async {
     h = await QuizGameHarness.create(
-      packIds: ['regles', 'textes', 'recits', 'sourates'],
+      packIds: ['regles', 'textes', 'recits', 'sourates', 'devine'],
       enabledGames: {'duel'},
     );
   });
@@ -159,8 +161,86 @@ void main() {
         theme: QuestionTheme.surahs,
         count: 1000,
       );
-      expect(surahs, hasLength(303));
-      expect(surahs.map((i) => i.knowledgeKey).toSet(), hasLength(303));
+      // 303 facts, and a verse of 97 surahs.
+      expect(surahs, hasLength(400));
+      expect(surahs.map((i) => i.knowledgeKey).toSet(), hasLength(400));
+    });
+
+    String family(QuizItem item) => item.game == 'sourates'
+        ? item.knowledgeKey.value.contains('num-')
+              ? 'number'
+              : 'meaning'
+        : item.game;
+
+    test('each family has its share', () async {
+      for (final (theme, families) in [
+        (QuestionTheme.mixed, {'recits', 'number', 'meaning', 'devine'}),
+        (QuestionTheme.surahs, {'number', 'meaning', 'devine'}),
+      ]) {
+        for (final count in [5, 10]) {
+          for (var i = 0; i < 20; i++) {
+            final counts = <String, int>{};
+            final surahs = <int>{};
+            final items = await h.duel.draw(theme: theme, count: count);
+            for (final item in items) {
+              // No question gives the answer to another one.
+              final surah = item.game == 'devine'
+                  ? item.link.surah
+                  : int.tryParse(item.context['surah'] ?? '');
+              if (surah != null) expect(surahs.add(surah), isTrue);
+              counts.update(family(item), (n) => n + 1, ifAbsent: () => 1);
+            }
+            expect(counts.keys.toSet(), families);
+            final share = count ~/ families.length;
+            expect(
+              counts.values.every((n) => n == share || n == share + 1),
+              isTrue,
+              reason: '$counts',
+            );
+          }
+        }
+      }
+    });
+
+    test('a verse has one right surah among three, and never gives its '
+        'name away', () async {
+      final names = (await h.surahFacts.catalog())!.names;
+      final excerpts = {
+        for (final e in (await h.devine.catalog()).excerpts) e.id: e,
+      };
+      final asked = <String>{};
+      for (var i = 0; i < 10; i++) {
+        final items = await h.duel.draw(
+          theme: QuestionTheme.surahs,
+          count: 1000,
+        );
+        for (final item in items.where((i) => i.game == 'devine')) {
+          final excerpt = excerpts[item.questionId]!;
+          final text = normalizeArabic(devineExcerptText(excerpt));
+          final surah = item.link.surah;
+          expect(item.question, 'De quelle sourate vient cet extrait ?');
+          expect(item.choices.map((c) => c.text).toSet(), hasLength(3));
+          expect(item.choices.where((c) => c.correct), hasLength(1));
+          expect(item.correctChoice.text, names[surah]);
+          expect(isReadableDevineExcerpt(excerpt), isTrue);
+          expect(excerpt.level, isNot('difficile'));
+          expect(text.length, lessThanOrEqualTo(100));
+          for (final choice in item.choices.where((c) => !c.correct)) {
+            final other = names.entries
+                .firstWhere((e) => e.value == choice.text)
+                .key;
+            final whole = normalizeArabic(
+              [
+                for (var a = 1; a <= quran.getVerseCount(other); a++)
+                  quran.getVerse(other, a),
+              ].join(' '),
+            );
+            expect(whole.contains(text), isFalse, reason: excerpt.id);
+          }
+          asked.add(excerpt.id);
+        }
+      }
+      expect(asked.length, greaterThan(120));
     });
 
     test('a rematch asks other questions while there are some', () async {

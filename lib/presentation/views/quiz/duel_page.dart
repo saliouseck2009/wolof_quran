@@ -66,7 +66,7 @@ class _DuelViewState extends State<_DuelView> {
   late final _one = TextEditingController(text: widget.names.$1);
   late final _two = TextEditingController(text: widget.names.$2);
   late int _count = widget.counts.first;
-  QuestionTheme _theme = QuestionTheme.stories;
+  QuestionTheme _theme = QuestionTheme.mixed;
 
   QuizTexts get _texts => widget.texts;
 
@@ -183,6 +183,7 @@ class _DuelViewState extends State<_DuelView> {
                         ]),
                         _choices(c, QuizTextKeys.duelTheme, [
                           for (final (theme, key) in const [
+                            (QuestionTheme.mixed, QuizTextKeys.defiThemeTout),
                             (
                               QuestionTheme.stories,
                               QuizTextKeys.defiThemeRecits,

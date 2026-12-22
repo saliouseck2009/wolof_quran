@@ -15,7 +15,7 @@ enum QuizFeature {
   surahTest('epreuve', {'epreuve'}),
   memorisation('memorisation', {'memorisation', 'audio', 'sourates'}),
   challenge('defi', {'recits', 'sourates'}),
-  duel('duel', {'recits', 'sourates'});
+  duel('duel', {'recits', 'sourates', 'devine'});
 
   /// Key of the game in `regles.jeux`.
   final String rulesId;

@@ -77,17 +77,18 @@ String normalizeArabic(String value) => value
     .replaceAll(_arabicSpacing, ' ')
     .trim();
 
+/// The verses of [excerpt], one after the other.
+String devineExcerptText(DevineExcerpt excerpt) => [
+  for (var ayah = excerpt.startAyah; ayah <= excerpt.endAyah; ayah++)
+    quran.getVerse(excerpt.surah, ayah),
+].join(' ');
+
 bool isReadableDevineExcerpt(DevineExcerpt excerpt) {
   if (excerpt.startAyah == 1 && isolatedLetterSurahs.contains(excerpt.surah)) {
     return false;
   }
   final name = normalizeArabic(quran.getSurahNameArabic(excerpt.surah));
-  final verses = normalizeArabic(
-    [
-      for (var ayah = excerpt.startAyah; ayah <= excerpt.endAyah; ayah++)
-        quran.getVerse(excerpt.surah, ayah),
-    ].join(' '),
-  );
+  final verses = normalizeArabic(devineExcerptText(excerpt));
   final named = RegExp('(^| )${RegExp.escape(name)}( |\$)').hasMatch(verses);
   return name.isNotEmpty && !named;
 }

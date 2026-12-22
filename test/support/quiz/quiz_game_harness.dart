@@ -30,6 +30,7 @@ import 'package:wolof_quran/domain/repositories/quiz/quiz_audio_storage_reposito
 import 'package:wolof_quran/domain/usecases/quiz/challenge_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
+import 'package:wolof_quran/data/repositories/quiz/devine_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/duel_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/duel_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
@@ -200,11 +201,19 @@ class QuizGameHarness {
     );
   }();
 
+  late final DevineRepositoryImpl devine = DevineRepositoryImpl(dist.store);
+
   /// Whether a duel keeps the screen on.
   bool awake = false;
 
   late final DuelServices duel = DuelServices(
-    draw: DrawDuelUseCase(recits, surahFacts, random: Random(37)),
+    draw: DrawDuelUseCase(
+      recits,
+      surahFacts,
+      devine,
+      QuizTextsRepositoryImpl(dist.store),
+      random: Random(37),
+    ),
     save: SaveDuelUseCase(DuelRepositoryImpl(() async => database.db), clock),
     keepAwake: (on) async => awake = on,
   );

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
-import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
+import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
 import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
@@ -14,21 +15,44 @@ import '../../support/quiz/quiz_page_harness.dart';
 
 void main() {
   late QuizGameHarness h;
-  late Map<String, QuizItem> items;
+
+  /// The right answer for each question or, as they all ask the same one,
+  /// for each verse.
+  final answers = <String, String>{};
+
+  String verseText(int surah, int from, int to) => [
+    for (var ayah = from; ayah <= to; ayah++) quran.getVerse(surah, ayah),
+  ].join(' ۝ ');
 
   Future<void> create(WidgetTester tester, {bool enabled = true}) async {
     await tester.runAsync(() async {
       h = await QuizGameHarness.create(
-        packIds: ['regles', 'textes', 'recits', 'sourates'],
+        packIds: ['regles', 'textes', 'recits', 'sourates', 'devine'],
         enabledGames: {if (enabled) 'duel'},
       );
       // Cached futures must start outside the fake clock.
       await h.services.quizHome();
-      items = {
-        for (final theme in [QuestionTheme.stories, QuestionTheme.surahs])
-          for (final item in await h.duel.draw(theme: theme, count: 1000))
-            item.question: item,
-      };
+      for (final theme in [QuestionTheme.stories, QuestionTheme.surahs]) {
+        for (final item in await h.duel.draw(theme: theme, count: 1000)) {
+          if (item.game == 'devine') continue;
+          answers[item.question] = item.correctChoice.text;
+        }
+      }
+      final facts = (await h.surahFacts.catalog())!;
+      final names = facts.names;
+      for (var surah = 1; surah <= 114; surah++) {
+        for (final kind in SurahFactKind.values) {
+          for (final wording in facts.questionsOf(surah, kind)) {
+            answers[wording.question] = wording.choices
+                .firstWhere((c) => c.correct)
+                .text;
+          }
+        }
+      }
+      for (final excerpt in (await h.devine.catalog()).excerpts) {
+        answers[verseText(excerpt.surah, excerpt.startAyah, excerpt.endAyah)] =
+            names[excerpt.surah]!;
+      }
       await h.services.resources();
     });
     addTearDown(() => tester.runAsync(h.dispose));
@@ -92,15 +116,17 @@ void main() {
     await ready(tester);
   }
 
-  /// The question on screen, the same on both halves.
-  QuizItem shown(WidgetTester tester) => tester
+  /// What tells the question on screen: its words, or its verse.
+  String shown(WidgetTester tester) => tester
       .widgetList<Text>(find.byType(Text))
-      .map((text) => items[text.data])
-      .nonNulls
-      .first;
+      .map((text) => text.data)
+      .firstWhere(answers.containsKey)!;
+
+  /// The right answer on screen, the same on both halves.
+  String rightAnswer(WidgetTester tester) => answers[shown(tester)]!;
 
   int indexOf(WidgetTester tester, int number, {required bool right}) {
-    final text = shown(tester).correctChoice.text;
+    final text = rightAnswer(tester);
     for (var i = 0; ; i++) {
       final found = find
           .descendant(of: answer(1, number, i), matching: find.text(text))
@@ -144,12 +170,15 @@ void main() {
     expect(find.text('2 joueurs, 1 téléphone'), findsOneWidget);
     await tapAndSettle(tester, key('home-duel'), until: key('duel-start'));
     await tester.enterText(key('duel-name-1'), ' Awa ');
+    for (final theme in ['Tout mélanger', 'Récits', 'Sourates']) {
+      expect(find.text(theme), findsOneWidget);
+    }
     await tapAndSettle(tester, key('duel-start'), until: key('duel-ready-1'));
     expect(h.settings.value.duelNames, ('Awa', ''));
     expect(h.awake, isTrue);
     expect(find.text('5 questions'), findsOneWidget);
     await ready(tester);
-    final first = shown(tester).question;
+    final first = shown(tester);
     expect(find.text(first), findsNWidgets(2));
     expect(find.text('0:20'), findsNWidgets(2));
     await playAll(tester, 5);
@@ -242,7 +271,7 @@ void main() {
     await create(tester);
     size(tester, const Size(390, 844));
     await start(tester);
-    final question = shown(tester).question;
+    final question = shown(tester);
     await tester.pump(const Duration(seconds: 12));
     expect(find.text('0:08'), findsNWidgets(2));
 
@@ -316,7 +345,7 @@ void main() {
 
   for (final (theme, total) in [
     (QuestionTheme.stories, 132),
-    (QuestionTheme.surahs, 303),
+    (QuestionTheme.surahs, 400),
   ]) {
     testWidgets('every question of ${theme.id} fits or scrolls at 320 x 640 '
         'with text x2', (tester) async {
@@ -324,7 +353,6 @@ void main() {
       size(tester, const Size(320, 640));
       tester.view.viewPadding = const FakeViewPadding(top: 47, bottom: 34);
       await start(tester, theme: theme, count: total, scale: 2);
-      expect(items.length, greaterThanOrEqualTo(total));
       for (var number = 1; number <= total; number++) {
         final last = answer(1, number, 2);
         if (last.evaluate().isNotEmpty) {
@@ -333,6 +361,26 @@ void main() {
           expect(last.hitTestable(), findsOneWidget);
         }
         await tester.pump(const Duration(seconds: 20));
+        await tester.pump();
+        // The right answer is in sight with the result, on both halves.
+        final right = indexOf(tester, number, right: true);
+        for (final player in [1, 2]) {
+          final view = tester.getRect(key('duel-scroll-$player-$number'));
+          final shown = tester.getRect(answer(player, number, right));
+          // A few answers are taller than the room left: they show in part.
+          expect(
+            shown.height > view.height
+                ? shown.overlaps(view)
+                : view.inflate(0.5).top <= shown.top &&
+                      shown.bottom <= view.inflate(0.5).bottom,
+            isTrue,
+            reason: '$number: $shown in $view',
+          );
+        }
+        // The reference of a verse comes with its result.
+        if (key('duel-verse-1').evaluate().isNotEmpty) {
+          expect(find.textContaining('Verset '), findsNWidgets(2));
+        }
         await tester.pump(const Duration(seconds: 4));
       }
       expect(find.text('Égalité !'), findsNWidgets(2));

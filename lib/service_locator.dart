@@ -474,7 +474,12 @@ void _registerQuiz(SharedPreferences prefs) {
         finish: FinishChallengeUseCase(progress),
       ),
       duel: DuelServices(
-        draw: DrawDuelUseCase(recits, locator<SurahFactsRepository>()),
+        draw: DrawDuelUseCase(
+          recits,
+          locator<SurahFactsRepository>(),
+          locator<DevineRepository>(),
+          locator<QuizTextsRepository>(),
+        ),
         save: SaveDuelUseCase(
           DuelRepositoryImpl(() => locator<DatabaseHelper>().database),
           clock,

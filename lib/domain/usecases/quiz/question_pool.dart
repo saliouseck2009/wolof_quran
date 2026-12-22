@@ -27,6 +27,12 @@ class PoolQuestion {
 
   /// [QuestionTheme.stories] or [QuestionTheme.surahs].
   final QuestionTheme theme;
+
+  /// What a surah question asks; null for a story and a general question.
+  final SurahFactKind? fact;
+
+  /// The surah a question is about; null for a story and a general question.
+  final int? surah;
   final int level;
 
   /// The question as frozen in a game, its answers shuffled.
@@ -35,6 +41,8 @@ class PoolQuestion {
   const PoolQuestion({
     required this.key,
     required this.theme,
+    this.fact,
+    this.surah,
     required this.level,
     required this.build,
   });
@@ -74,6 +82,8 @@ class QuestionPool {
           PoolQuestion(
             key: kind.key(surah),
             theme: QuestionTheme.surahs,
+            fact: kind,
+            surah: surah,
             level: surahs.questionsOf(surah, kind).first.level,
             build: (random) {
               final wordings = surahs.questionsOf(surah, kind);

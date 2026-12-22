@@ -372,6 +372,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | P1 | Mes performances | Fait, point C validé le 22/12 | 1c404c2 | `PracticeCalendar` (jours de grâce, mois), `Performance`, `PerformanceRepository` et quatre cas d'usage. Cinq pages : FunPerf, FunPerfVide, FunPerfCal, FunPerfReussites, FunPerfChiffres ; pastille et ligne de la semaine sur l'accueil. La page des objectifs devient « Ma lecture ». |
 | P2 | Badges | Fait, point C validé le 22/12 | 1c404c2 | `QuizBadge`, `BadgeRules` (seuils lus dans `regles.json`), `CheckBadgesUseCase`, `BadgeRepository` (table `quiz_badges`). Feuille « Nouveau badge » sur l'accueil du quiz. Même commit que P1 : pages, textes et accueil sont communs. |
 | Q6 | Recette | Fait, point D à valider | ecf6098 | Recette sur émulateur Android et simulateur iOS, cinq corrections (voir « Point d'arrêt D · fin de la phase 6 »). |
+| U2 | Duel : versets et familles (demande du 22/12) | Fait | COMMIT_U2 | « De quelle sourate vient cet extrait ? » : 139 extraits courts de Devine (facile et moyen), 97 sourates. `DrawDuelUseCase` fait tourner les familles. Thème « Tout mélanger ». Aucun contenu ni schéma modifié. |
 
 ### Point d'arrêt A · phase 6 (22/12/2026)
 
@@ -468,6 +469,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (22/12, P1) Sans réponse, le pourcentage et le record du Défi montrent « — », pas 0.
 - (22/12, P1) La moyenne de lecture porte sur 30 jours, comme sur la page des objectifs, et le dit.
 - (22/12, P1) La page des objectifs s'appelle « Ma lecture », « My reading », « قراءتي ». Seul le titre change.
+- (22/12, U2, validé par Saliou) Les récits restent dans le Duel, à parts égales avec les numéros, les traductions et les versets. Les 12 questions générales sont dans la famille des traductions. Le Défi ne change pas.
+- (22/12, U2) Le Duel n'offrait que « Récits » et « Sourates » : « Tout mélanger » (texte du Défi) est ajouté et choisi par défaut.
+- (22/12, U2) Une sourate n'est demandée qu'une fois par duel, et les choix d'un verset n'ont pas de numéro : sinon une question donnait la réponse d'une autre.
+- (22/12, U2) Au résultat, la bonne réponse défile à l'écran si le bandeau la cachait, et la référence du verset s'affiche au milieu.
 - (22/12, Q6) Un bandeau de la couleur de l'en-tête apparaît sous l'heure dès que la page défile ; au repos, l'en-tête reste celui des maquettes.
 - (22/12, P1) Page vide : seule la médaille des récits est une vraie médaille. Les sourates et les questions ont une pièce pâle avec « 1 » et « ? », lisibles à cette taille.
 - (22/12, P2) La progression d'un badge à gagner montre la **situation actuelle** (série en cours, 30 derniers jours) ; c'est le meilleur de tout l'historique qui le fait gagner.
