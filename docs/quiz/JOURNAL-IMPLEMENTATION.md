@@ -339,6 +339,40 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 - **Non vérifié** : Android, appareil réel, lecteur d'écran réel.
 - **À savoir** : `flutter test` ne se lance pas plusieurs fois en parallèle dans le dépôt (dossier `build/` partagé). Un seul lancement, environ 80 s.
 
+## Phase 6 · 1.8.0 : Défi, Duel, performances et badges
+
+Brief : `BRIEF-PHASE-6.md` (22/12). Total estimé 7,5 j sans P3.
+
+### Questions Q1 à Q13 du brief
+
+Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : la recommandation du brief s'applique et se note dans « Décisions à valider ».
+
+| # | Sujet (recommandation) | Réponse |
+| --- | --- | --- |
+| Q1 | Une bonne réponse du Défi fait gagner le savoir dans la collection | En attente |
+| Q2 | Moitié récits, moitié sourates ; 10 premières questions de niveau 1 | En attente |
+| Q3 | Quitter garde le score ; 5 minutes d'absence ou app fermée terminent la partie | En attente |
+| Q4 | Duel : 20 secondes par question (`duel.chrono_s`) | En attente |
+| Q5 | +5 à la bonne réponse la plus rapide, même seul à avoir juste | En attente |
+| Q6 | Duel sans les 8 questions trop longues, agrandissement du texte limité à ×1,3 | En attente |
+| Q7 | Un Duel fait compter la journée, sans toucher aux chiffres ni à la révision | En attente |
+| Q8 | « Mes performances » pour le quiz ; la page des objectifs devient « Ma lecture » | En attente |
+| Q9 | Chiffres de lecture limités aux objectifs ; journal de lecture libre plus tard | En attente |
+| Q10 | Badges acquis ; la remise à zéro garde « Une semaine » et « Un mois » | En attente |
+| Q11 | Nouveau badge : une feuille simple, au retour sur l'accueil du quiz | En attente |
+| Q12 | P3 (entretien) reportée | En attente |
+| Q13 | Pas d'étiquettes NOUVEAU ni SIGNATURE sur les tuiles | En attente |
+
+### État des tâches
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| F1 | Défi 3 vies | À faire | |  |
+| U1 | Duel face à face | À faire | |  |
+| P1 | Mes performances | À faire | |  |
+| P2 | Badges | À faire | |  |
+| Q6 | Recette | À faire | |  |
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.

@@ -7,7 +7,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 1. `CLAUDE.md` (racine) : commandes, architecture, règles générales.
 2. Ce fichier, en entier.
 3. `docs/quiz/JOURNAL-IMPLEMENTATION.md` : état des tâches de chaque phase, décisions, clés ajoutées, points d'arrêt. **C'est la source de vérité de l'avancement.**
-4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-5.md`, collection, épreuve et mémorisation), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5, `BRIEF-PHASE-3.md` section 5.
+4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-6.md`, Défi, Duel, performances et badges), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5, `BRIEF-PHASE-3.md` section 5.
 5. `docs/quiz/A-FAIRE-SALIOU.md` : ce que seul Saliou peut faire. Ne le fais pas à sa place.
 
 ## 2. Où on en est (22/12/2026)
@@ -19,8 +19,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
 - **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
-- **Prochaine étape** : retours de Saliou sur les points C et D, puis `BRIEF-PHASE-6.md` quand il le demande.
-- Phase 6 : pas encore de brief. Rédige `BRIEF-PHASE-6.md` sur le même modèle, avec ses questions, quand Saliou le demande.
+- Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, aucun code.
+- **Prochaine étape** : réponses de Saliou aux questions Q1 à Q13 du brief (tableau dans le journal), puis `PROPOSITION-PHASE-6.md` à faire valider avant de coder F1. Les points C et D de la phase 5 attendent encore ses retours.
 
 ## 3. Règles qui ne se discutent pas
 
@@ -60,7 +60,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Fait : mémorisation (M1 à M3), téléchargement par juz (A7), recette (Q5).
 - En cours : rien.
 - À savoir : l'item de mémorisation porte `memo_refs` et non `choice_refs`, qui marquerait les versets comme découverts dans l'épreuve. Dans un test d'écran, prépare en temps réel (`tester.runAsync`) tout ce que la page mettra en cache : sinon elle reste sur le chargement.
-- Prochaine étape : retours de Saliou, puis le brief de la phase 6 s'il le demande.
+- Fait ensuite : `BRIEF-PHASE-6.md`, à la demande de Saliou. Sa section 4 liste quatre pièges trouvés dans le code et le contenu.
+- Prochaine étape : réponses aux questions Q1 à Q13 du brief, puis `PROPOSITION-PHASE-6.md`.
 
 ### 21/12/2026 · Claude Code (Opus 5.6)
 

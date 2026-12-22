@@ -59,6 +59,10 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Après acceptation de la 1.7.0** : activer la vague 3 et `jeux.collection`, `jeux.epreuve`, `jeux.memorisation` dans `regles.json`, reconstruire et publier le contenu.
 - [ ] **Avant la sortie de la 1.7.0** : relire les 63 sens de noms du pack `sourates` (les 114 numéros et noms sont contrôlés par script, 21/12).
 
+## Phase 6 (1.8.0)
+
+- [ ] **Répondre aux questions Q1 à Q13** de `BRIEF-PHASE-6.md`. Bloquant pour la proposition technique.
+
 ## Plus tard
 
 - [ ] Vérifier les 432 questions du pack `sourates` (toutes `verifie: false`) avant de les mettre dans la question du jour (Q1).
