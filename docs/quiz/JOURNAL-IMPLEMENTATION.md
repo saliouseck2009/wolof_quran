@@ -293,7 +293,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | M2 | Générateur de questions | Fait, point C à valider | a0881c7 | `MemoGenerator`, testé sur les 6 236 versets : bon verset toujours présent, trois textes différents, zones d'une seule sourate, refrains, versets identiques ailleurs. 13 tests d'acceptation, 11 tests d'enregistrement et de révision. |
 | M3 | Écrans et bilan de mémorisation | Fait, point C à valider | a0881c7 | Même commit que M1 et M2 (fichiers communs). FunMemoSourate, FunMemoSuite, FunMemoBilan, cartes `memo:` en révision, tuile de l'accueil, ligne de « Tout recommencer ». 8 tests d'écrans, dont 320 de large et texte ×2 autour de 2:282. |
 | A7 | Téléchargement par juz | Fait, point C à valider | 2cb2615 | File existante, `purpose: juz`, un groupe `juz-NN`. `QuizAudioStorageRepository.downloadJuz`, section « MÉMORISATION · PAR JUZ » de FunAudioStockage, FunAudioJuz, ligne de récitation de FunMemoZone. 8 tests de stockage, 1 de file, 2 d'écrans. Essai réel sur simulateur : juz 28, 128 versets et 14,2 Mo en 21 s environ, tous d'EveryAyah, aucun échec. |
-| Q5 | Recette | Fait sur simulateur iOS et en tests, point D à valider | COMMIT_Q5 | Voir « Points d'arrêt C et D ». Android et appareil réel restent à Saliou. |
+| Q5 | Recette | Fait sur simulateur iOS et en tests, point D à valider | f0c879a | Voir « Points d'arrêt C et D ». Android et appareil réel restent à Saliou. |
 
 ### Points d'arrêt C et D · fin de la phase 5 (22/12/2026)
 
