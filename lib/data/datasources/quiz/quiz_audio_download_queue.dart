@@ -41,6 +41,7 @@ class QuizAudioDownloadQueue {
   final Future<void> Function(Duration) _pauseBetweenGroups;
   StreamSubscription<List<ConnectivityResult>>? _networkSubscription;
   Future<void>? _running;
+  Timer? _retry;
 
   Future<void> start() async {
     await database.update(QuizSchema.audioDownloadQueue, {
@@ -72,6 +73,47 @@ class QuizAudioDownloadQueue {
       'created_at': now,
       'updated_at': now,
     }, conflictAlgorithm: ConflictAlgorithm.ignore);
+    if (_networkSubscription != null) unawaited(runReady());
+  }
+
+  /// Queues many verses at once (a juz): the ones already queued in
+  /// [groupId] stay, the failed ones start over.
+  Future<void> enqueueGroup({
+    required Iterable<QuizAudioKey> keys,
+    required String groupId,
+    required String purpose,
+    required int priority,
+    required bool wifiOnly,
+  }) async {
+    final now = _now().millisecondsSinceEpoch;
+    final batch = database.batch();
+    for (final key in keys) {
+      batch.insert(QuizSchema.audioDownloadQueue, {
+        'id': '${key.value}:$purpose:$groupId',
+        'cache_key': key.value,
+        'group_id': groupId,
+        'purpose': purpose,
+        'priority': priority,
+        'wifi_only': wifiOnly ? 1 : 0,
+        'state': 'queued',
+        'attempts': 0,
+        'created_at': now,
+        'updated_at': now,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
+    }
+    batch.update(
+      QuizSchema.audioDownloadQueue,
+      {
+        'state': 'queued',
+        'attempts': 0,
+        'next_attempt_at': null,
+        'wifi_only': wifiOnly ? 1 : 0,
+        'updated_at': now,
+      },
+      where: "group_id = ? AND purpose = ? AND state != 'running'",
+      whereArgs: [groupId, purpose],
+    );
+    await batch.commit(noResult: true);
     if (_networkSubscription != null) unawaited(runReady());
   }
 
@@ -142,12 +184,32 @@ class QuizAudioDownloadQueue {
         orderBy: 'priority DESC, created_at ASC',
         limit: 4,
       );
-      if (rows.isEmpty) return;
+      if (rows.isEmpty) return _scheduleRetry(now);
       await Future.wait(rows.map(_process));
-      if (rows.every((row) => row['purpose'] == 'level')) {
+      if (rows.every((row) => row['purpose'] != 'series')) {
         await _pauseBetweenGroups(const Duration(milliseconds: 500));
       }
     }
+  }
+
+  /// Comes back for the verses that failed, without waiting for the next
+  /// launch or change of network.
+  Future<void> _scheduleRetry(int now) async {
+    if (_networkSubscription == null) return;
+    final rows = await database.rawQuery(
+      'SELECT MIN(next_attempt_at) AS next '
+      'FROM ${QuizSchema.audioDownloadQueue} '
+      "WHERE state = 'waiting' AND next_attempt_at > ?",
+      [now],
+    );
+    final next = rows.single['next'] as int?;
+    _retry?.cancel();
+    _retry = next == null
+        ? null
+        : Timer(
+            Duration(milliseconds: next - now + 100),
+            () => unawaited(runReady()),
+          );
   }
 
   Future<void> _process(Map<String, Object?> row) async {
@@ -199,6 +261,8 @@ class QuizAudioDownloadQueue {
 
   Future<void> dispose() async {
     await _networkSubscription?.cancel();
+    _networkSubscription = null;
     await _running;
+    _retry?.cancel();
   }
 }

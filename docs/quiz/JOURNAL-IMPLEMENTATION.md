@@ -292,7 +292,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | M1 | Zones de mémorisation | Fait, point C à valider | a0881c7 | Pack `memorisation` installé par l'app. `MemoCatalog`, `MemoZone`, `MemorisationRepository`, `LoadMemorisationUseCase`. FunMemoZone : 5 onglets, plusieurs cases, petites zones avec élargissement, partie en cours. |
 | M2 | Générateur de questions | Fait, point C à valider | a0881c7 | `MemoGenerator`, testé sur les 6 236 versets : bon verset toujours présent, trois textes différents, zones d'une seule sourate, refrains, versets identiques ailleurs. 13 tests d'acceptation, 11 tests d'enregistrement et de révision. |
 | M3 | Écrans et bilan de mémorisation | Fait, point C à valider | a0881c7 | Même commit que M1 et M2 (fichiers communs). FunMemoSourate, FunMemoSuite, FunMemoBilan, cartes `memo:` en révision, tuile de l'accueil, ligne de « Tout recommencer ». 8 tests d'écrans, dont 320 de large et texte ×2 autour de 2:282. |
-| A7 | Téléchargement par juz | À faire | |  |
+| A7 | Téléchargement par juz | Fait, point C à valider | COMMIT_A7 | File existante, `purpose: juz`, un groupe `juz-NN`. `QuizAudioStorageRepository.downloadJuz`, section « MÉMORISATION · PAR JUZ » de FunAudioStockage, FunAudioJuz, ligne de récitation de FunMemoZone. 8 tests de stockage, 1 de file, 2 d'écrans. Essai réel sur simulateur : juz 28, 128 versets et 14,2 Mo en 21 s environ, tous d'EveryAyah, aucun échec. |
 | Q5 | Recette | À faire | |  |
 
 ### Point d'arrêt B · phase 5 (21/12/2026)
@@ -323,6 +323,11 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (22/12, A7) FunAudioJuz est proposé une seule fois par juz, avant une partie sur ce juz seul et avec du réseau. Ensuite, il s'ouvre depuis la ligne « Récitation » ou les réglages. Fermer la feuille sans répondre ne lance rien.
+- (22/12, A7) La taille annoncée est celle qui reste : les versets déjà venus de Devine ne sont pas redemandés. La durée est comptée en minutes, avec les pauses qui ménagent les serveurs.
+- (22/12, A7) Un verset en échec est repris tout seul après son délai (30 s puis 1 min) au lieu d'attendre le prochain lancement. Cela vaut aussi pour Devine. Au bout de 3 échecs, le juz affiche « à reprendre ».
+- (22/12, A7) Les juz demandés et déjà proposés sont gardés dans les préférences (`QuizSettings`), sans changement de base. « Vider le cache » les oublie.
+- (22/12, A7) Pas de bouton pour annuler un juz en cours : « Vider le cache audio » l'arrête, mais efface aussi le reste. À ajouter si Saliou le souhaite.
 - (22/12, M2) « Quel verset vient après ? » est posée seulement si le verset suivant est aussi dans la zone. Un refrain est montré avec le verset d'avant. Les textes sont comparés par leurs lettres seules : deux versets qui ne diffèrent que par une voyelle ou un signe de pause ne sont jamais proposés ensemble.
 - (22/12, M2) Les deux formats sont tirés à parts égales quand la zone le permet. Une nouvelle série sur la même zone garde les versets de la précédente pour la fin.
 - (22/12, M1) Petite zone (moins de 5 questions) : élargir est proposé, la série réduite reste jouable. Al-Ikhlas donne 3 questions, Al-Kawthar 2.
@@ -476,6 +481,28 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `audio.stockage_groupe_juz` | MÉMORISATION · PAR JUZ | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.stockage_juz_tous` | Les 30 juz | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.stockage_juz_total` | {taille} en tout | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.stockage_juz_voir` | Voir | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.stockage_juz_reduire` | Réduire | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.stockage_juz_partiel` | {n} versets · à reprendre | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_titre` | Juz {n} pas encore téléchargé | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_titre_partiel` | Juz {n} téléchargé en partie | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_texte_jeu` | Tu peux le télécharger pour jouer partout, ou jouer tout de suite : chaque verset se charge quand tu l'écoutes. | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_texte` | Une fois téléchargé, tu écoutes ses versets sans connexion. | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_detail` | {taille} · {n} versets · {recitateur} | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_wifi` | En Wi-Fi : environ {n} min | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_attente` | Tu n'es pas en Wi-Fi : le téléchargement commencera dès que tu le seras. | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_mobile` | Tu es en données mobiles : {taille} seront utilisés. | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_telecharger` | Télécharger le juz {n} | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_jouer` | Jouer en ligne maintenant | FunAudioJuz, FunAudioStockage (A7) |
+| `audio.juz_plus_tard` | Plus tard | FunAudioJuz, FunAudioStockage (A7) |
+| `memorisation.recitation_ecoute` | Chaque verset se charge quand tu l'écoutes | FunMemoZone (A7) |
+| `memorisation.recitation_pret` | Juz {n} téléchargé | FunMemoZone (A7) |
+| `memorisation.recitation_a_telecharger` | Juz {n} à télécharger · {taille} | FunMemoZone (A7) |
+| `memorisation.recitation_en_cours` | Juz {n} en cours · {fait} / {total} | FunMemoZone (A7) |
+| `memorisation.recitation_attente` | Juz {n} · attend le Wi-Fi | FunMemoZone (A7) |
 | `memorisation.titre` | Mémorisation | Mémorisation (M1 à M3) |
 | `memorisation.arabe` | حفظ | Mémorisation (M1 à M3) |
 | `memorisation.retour` | Revenir à ma partie | Mémorisation (M1 à M3) |

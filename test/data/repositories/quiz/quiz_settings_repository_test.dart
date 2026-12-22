@@ -16,11 +16,18 @@ void main() {
     expect(settings.keepListenedVerses, isTrue);
 
     await repository.save(
-      settings.copyWith(audioWifiOnly: false, keepListenedVerses: false),
+      settings.copyWith(
+        audioWifiOnly: false,
+        keepListenedVerses: false,
+        downloadedJuz: {30, 2},
+        offeredJuz: {28},
+      ),
     );
     settings = await repository.settings();
     expect(settings.wifiOnly(true), isFalse);
     expect(settings.keepListenedVerses, isFalse);
+    expect(settings.downloadedJuz, {2, 30});
+    expect(settings.offeredJuz, {28});
 
     await repository.reset();
     settings = await repository.settings();

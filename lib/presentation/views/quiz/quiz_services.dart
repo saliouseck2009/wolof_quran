@@ -2,6 +2,7 @@ import '../../../core/quiz/quiz_clock.dart';
 import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
+import '../../../domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
 import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
@@ -122,10 +123,14 @@ class MemorisationServices {
   /// The recitation; null when it is not available (tests).
   final ReminderAudio? Function() audio;
 
+  /// The recitation files, to offer the juz; null when there are none.
+  final Future<QuizAudioStorageRepository?> Function() storage;
+
   const MemorisationServices({
     required this.load,
     required this.start,
     required this.audio,
+    required this.storage,
   });
 }
 

@@ -442,6 +442,7 @@ void _registerQuiz(SharedPreferences prefs) {
         audio: () => locator.isRegistered<ReminderAudio>()
             ? locator<ReminderAudio>()
             : null,
+        storage: installedQuizAudioStorage,
       ),
       surahTests: SurahTestServices(
         repository: surahTests,
@@ -637,6 +638,19 @@ Future<void> initializeBackgroundAudio() async {
   unawaited(initializeQuizAudioDownloads().onError((_, __) {}));
 }
 
+/// The recitation files of the quiz, or null while the `audio` pack is not
+/// installed.
+Future<QuizAudioStorageRepository?> installedQuizAudioStorage() async {
+  try {
+    await initializeQuizAudioDownloads();
+  } catch (_) {
+    return null;
+  }
+  return locator.isRegistered<QuizAudioStorageRepository>()
+      ? locator<QuizAudioStorageRepository>()
+      : null;
+}
+
 /// Restarts persisted quiz audio work when the audio pack is installed.
 Future<void> initializeQuizAudioDownloads() async {
   if (locator.isRegistered<QuizAudioDownloadQueue>()) return;
@@ -676,6 +690,8 @@ Future<void> initializeQuizAudioDownloads() async {
     cache: cache,
     queue: queue,
     lots: QuizAudioLotRefs.devineLots(pack),
+    juz: QuizAudioLotRefs.juzLots(pack),
+    settings: locator<QuizSettingsRepository>(),
     expectedBytes: lengths,
     reciterId: 'basfar',
     bitrateKbps: 32,

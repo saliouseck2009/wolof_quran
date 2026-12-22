@@ -187,4 +187,44 @@ void main() {
     expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
     await queue.dispose();
   });
+
+  test('a verse that failed is tried again on its own', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork()..value = [ConnectivityResult.wifi];
+    addTearDown(() async {
+      await db.dispose();
+      await network.dispose();
+    });
+    // The clock jumps the 30 s of the first wait.
+    var now = DateTime(2026, 12, 22);
+    var calls = 0;
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      now: () => now,
+      downloadVerse: (_) async => ++calls > 1,
+    );
+    await queue.start();
+    await db.db.insert(QuizSchema.audioDownloadQueue, {
+      'id': 'x',
+      'cache_key': key.value,
+      'group_id': 'juz-01',
+      'purpose': 'juz',
+      'priority': 20,
+      'wifi_only': 1,
+      'state': 'waiting',
+      'attempts': 1,
+      'next_attempt_at': now.millisecondsSinceEpoch + 100,
+      'created_at': 0,
+      'updated_at': 0,
+    });
+    calls = 1;
+    await queue.runReady();
+    expect(calls, 1, reason: 'not yet');
+    now = now.add(const Duration(minutes: 1));
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    expect(calls, 2);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
+    await queue.dispose();
+  });
 }

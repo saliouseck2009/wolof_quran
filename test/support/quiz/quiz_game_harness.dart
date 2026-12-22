@@ -26,6 +26,7 @@ import 'package:wolof_quran/domain/usecases/quiz/surah_test_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
+import 'package:wolof_quran/domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
@@ -114,6 +115,9 @@ class QuizGameHarness {
   /// The recitation the screens use; none by default.
   ReminderAudio? audio;
 
+  /// The recitation files; none by default.
+  QuizAudioStorageRepository? audioStorage;
+
   late final MemorisationServices memorisation = MemorisationServices(
     load: LoadMemorisationUseCase(memorisationRepository, surahFacts, progress),
     start: StartMemorisationUseCase(
@@ -126,6 +130,7 @@ class QuizGameHarness {
       random: Random(29),
     ),
     audio: () => audio,
+    storage: () async => audioStorage,
   );
   late final StartCollectionUseCase startCollection = StartCollectionUseCase(
     surahFacts,

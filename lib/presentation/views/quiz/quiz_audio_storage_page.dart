@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
@@ -12,39 +14,29 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_settings_rows.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'quiz_juz_sheet.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 
-/// Finds the recitation files of the quiz, or null when Devine is not
-/// offered (the « Récitation » group of FunReglages is then hidden).
+/// Finds the recitation files of the quiz, or null when neither Devine nor
+/// the memorisation is offered (the « Récitation » group of FunReglages is then hidden).
 typedef QuizAudioStorageLoader =
     Future<QuizAudioStorageRepository?> Function(QuizRules rules);
 
-/// The registered storage, once the `audio` pack is installed and Devine
-/// is switched on.
+/// The registered storage, once the `audio` pack is installed and a game
+/// that uses it is switched on.
 Future<QuizAudioStorageRepository?> registeredQuizAudioStorage(
   QuizRules rules,
 ) async {
-  if (!QuizFeatures(rules).isAvailable(QuizFeature.guessSurah)) return null;
-  try {
-    await initializeQuizAudioDownloads();
-  } catch (_) {
-    return null;
-  }
-  return locator.isRegistered<QuizAudioStorageRepository>()
-      ? locator<QuizAudioStorageRepository>()
+  final features = QuizFeatures(rules);
+  return features.isAvailable(QuizFeature.guessSurah) ||
+          features.isAvailable(QuizFeature.memorisation)
+      ? installedQuizAudioStorage()
       : null;
 }
 
-/// « 9,4 Mo »: decimal megabytes, one decimal, French comma.
-String quizMegabytes(QuizTexts texts, int bytes) =>
-    texts.of(QuizTextKeys.audioMo, {'n': quizMegabyteNumber(bytes)});
-
-String quizMegabyteNumber(int bytes) =>
-    (bytes / 1000000).toStringAsFixed(1).replaceAll('.', ',');
-
-/// FunAudioStockage without the juz section (phase 5): place used, the
-/// Devine lots, « Seulement en Wi-Fi », « Garder les versets écoutés » and
+/// FunAudioStockage: place used, the Devine lots, the juz of the
+/// memorisation, « Seulement en Wi-Fi », « Garder les versets écoutés » and
 /// « Vider le cache audio ».
 class QuizAudioStoragePage extends StatelessWidget {
   static const String routeName = '/quiz-audio-stockage';
@@ -143,19 +135,11 @@ class _StorageView extends StatelessWidget {
     return texts.of(QuizTextKeys.audioStockageVersets, n);
   }
 
-  String _lotSize(QuizAudioLot lot) => lot.complete
-      ? texts.of(QuizTextKeys.audioStockageTaille, {
-          'taille': quizMegabytes(texts, lot.totalBytes),
-        })
-      : texts.of(QuizTextKeys.audioStockageTaillePartielle, {
-          'fait': quizMegabyteNumber(lot.cachedBytes),
-          'total': quizMegabytes(texts, lot.totalBytes),
-        });
-
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final used = quizMegabytes(texts, state.usedBytes);
+    final features = QuizFeatures(rules);
     return Scaffold(
       backgroundColor: c.background,
       body: SafeArea(
@@ -223,7 +207,8 @@ class _StorageView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (state.lots.isNotEmpty)
+                  if (state.lots.isNotEmpty &&
+                      features.isAvailable(QuizFeature.guessSurah))
                     QuizSettingsGroup(
                       title: texts.of(QuizTextKeys.audioStockageGroupeDevine),
                       rows: [
@@ -232,12 +217,21 @@ class _StorageView extends StatelessWidget {
                             key: ValueKey('lot-${lot.level}'),
                             title: _levelName(lot.level),
                             subtitle: _lotLine(lot),
-                            action: _lotSize(lot),
+                            action: _lotSize(lot, texts),
                             actionColor: lot.complete
                                 ? c.green
                                 : c.inkSecondary,
                           ),
                       ],
+                    ),
+                  if (state.juz.isNotEmpty &&
+                      features.isAvailable(QuizFeature.memorisation))
+                    _JuzGroup(
+                      state: state,
+                      storage: storage,
+                      wifiOnly: settings.wifiOnly(rules.audioWifiOnlyByDefault),
+                      texts: texts,
+                      reload: reload,
                     ),
                   QuizSettingsGroup(
                     title: texts.of(QuizTextKeys.audioStockageGroupeOptions),
@@ -279,6 +273,136 @@ class _StorageView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+String _lotSize(QuizAudioLot lot, QuizTexts texts) => lot.complete
+    ? texts.of(QuizTextKeys.audioStockageTaille, {
+        'taille': quizMegabytes(texts, lot.totalBytes),
+      })
+    : texts.of(QuizTextKeys.audioStockageTaillePartielle, {
+        'fait': quizMegabyteNumber(lot.cachedBytes),
+        'total': quizMegabytes(texts, lot.totalBytes),
+      });
+
+/// « MÉMORISATION · PAR JUZ »: the juz downloaded or under way, then the
+/// 30 on demand.
+class _JuzGroup extends StatefulWidget {
+  const _JuzGroup({
+    required this.state,
+    required this.storage,
+    required this.wifiOnly,
+    required this.texts,
+    required this.reload,
+  });
+
+  final QuizAudioStorageState state;
+  final QuizAudioStorageRepository storage;
+  final bool wifiOnly;
+  final QuizTexts texts;
+  final VoidCallback reload;
+
+  @override
+  State<_JuzGroup> createState() => _JuzGroupState();
+}
+
+class _JuzGroupState extends State<_JuzGroup> {
+  bool _all = false;
+  Timer? _progress;
+
+  QuizTexts get _texts => widget.texts;
+
+  @override
+  void initState() {
+    super.initState();
+    _follow();
+  }
+
+  @override
+  void didUpdateWidget(_JuzGroup old) {
+    super.didUpdateWidget(old);
+    _follow();
+  }
+
+  @override
+  void dispose() {
+    _progress?.cancel();
+    super.dispose();
+  }
+
+  /// The sizes move on while a juz downloads.
+  void _follow() {
+    _progress?.cancel();
+    final moving = widget.state.juz.any((l) => l.pending && !l.waitingWifi);
+    _progress = moving
+        ? Timer(const Duration(seconds: 2), widget.reload)
+        : null;
+  }
+
+  Future<void> _open(QuizAudioLot lot) async {
+    final choice = await showQuizJuzSheet(
+      context,
+      lot: lot,
+      storage: widget.state,
+      wifiOnly: widget.wifiOnly,
+      texts: _texts,
+    );
+    if (choice != QuizJuzChoice.download) return;
+    await widget.storage.downloadJuz(lot.juz!, wifiOnly: widget.wifiOnly);
+    widget.reload();
+  }
+
+  String _line(QuizAudioLot lot) => _texts.of(
+    lot.complete
+        ? QuizTextKeys.audioStockageVersets
+        : lot.waitingWifi
+        ? QuizTextKeys.audioStockageVersetsAttenteWifi
+        : lot.pending
+        ? QuizTextKeys.audioStockageVersetsEnCours
+        : lot.requested
+        ? QuizTextKeys.audioStockageJuzPartiel
+        : QuizTextKeys.audioStockageVersets,
+    {'n': lot.verseCount},
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final juz = widget.state.juz;
+    return QuizSettingsGroup(
+      title: _texts.of(QuizTextKeys.audioStockageGroupeJuz),
+      rows: [
+        for (final lot in juz)
+          if (_all || lot.complete || lot.pending || lot.requested)
+            QuizActionRow(
+              key: ValueKey('lot-${lot.level}'),
+              title: _texts.of(QuizTextKeys.memorisationZoneJuz, {
+                'n': lot.juz!,
+              }),
+              subtitle: _line(lot),
+              action: _lotSize(lot, _texts),
+              actionColor: lot.complete ? c.green : c.inkSecondary,
+              onTap: lot.complete || lot.pending ? null : () => _open(lot),
+            ),
+        QuizActionRow(
+          key: const ValueKey('juz-all'),
+          title: _texts.of(QuizTextKeys.audioStockageJuzTous),
+          subtitle: _texts.of(QuizTextKeys.audioStockageJuzTotal, {
+            'taille': _texts.of(QuizTextKeys.audioMo, {
+              'n': (juz.fold<int>(0, (sum, l) => sum + l.totalBytes) / 1000000)
+                  .round(),
+            }),
+          }),
+          action: _texts.of(
+            _all
+                ? QuizTextKeys.audioStockageJuzReduire
+                : QuizTextKeys.audioStockageJuzVoir,
+          ),
+          actionColor: c.green,
+          onTap: () => setState(() => _all = !_all),
+        ),
+      ],
     );
   }
 }

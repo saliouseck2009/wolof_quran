@@ -47,6 +47,13 @@ class FakeAudioStorage implements QuizAudioStorageRepository {
   @override
   Future<void> setWifiOnly(bool wifiOnly) async => wifiCalls.add(wifiOnly);
 
+  final juzCalls = <(int, bool)>[];
+
+  @override
+  Future<void> downloadJuz(int juz, {required bool wifiOnly}) async {
+    juzCalls.add((juz, wifiOnly));
+  }
+
   @override
   Future<int> removeListenedVerses() async => ++removedListened;
 
@@ -83,7 +90,9 @@ void main() {
   }
 
   Future<void> openSettings(WidgetTester tester) async {
-    await tester.runAsync(() async => h = await QuizGameHarness.create());
+    await tester.runAsync(
+      () async => h = await QuizGameHarness.create(enabledGames: {'devine'}),
+    );
     addTearDown(() => tester.runAsync(h.dispose));
     storage = FakeAudioStorage();
     tester.view.physicalSize = const Size(390, 900);
@@ -172,6 +181,79 @@ void main() {
     expect(storage.cleared, 1);
     await settle(tester);
     expect(find.text('Vider le cache audio (0,0 Mo)'), findsOneWidget);
+  });
+
+  testWidgets('« MÉMORISATION · PAR JUZ »: the juz here, the 30 on demand, '
+      'the size before the download', (tester) async {
+    await tester.runAsync(
+      () async => h = await QuizGameHarness.create(
+        packIds: ['regles', 'textes', 'recits', 'sourates', 'memorisation'],
+        enabledGames: {'memorisation'},
+      ),
+    );
+    addTearDown(() => tester.runAsync(h.dispose));
+    storage = FakeAudioStorage()
+      ..value = QuizAudioStorageState(
+        usedBytes: 15000000,
+        lots: const [],
+        juz: [
+          for (var n = 1; n <= 30; n++)
+            QuizAudioLot(
+              level: 'juz-${'$n'.padLeft(2, '0')}',
+              verseCount: 200,
+              cachedVerses: n == 30
+                  ? 200
+                  : n == 29
+                  ? 50
+                  : 0,
+              totalBytes: 15000000,
+              cachedBytes: n == 30
+                  ? 15000000
+                  : n == 29
+                  ? 4000000
+                  : 0,
+              requested: n >= 29,
+            ),
+        ],
+      );
+    tester.view.physicalSize = const Size(390, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizAudioStoragePage(services: h.services, storage: storage),
+      ),
+    );
+    await pumpUntilFound(tester, find.text('MÉMORISATION · PAR JUZ'));
+    expect(find.text('DEVINE LA SOURATE'), findsNothing);
+    expect(find.text('Juz 30'), findsOneWidget);
+    expect(find.text('200 versets · à reprendre'), findsOneWidget);
+    expect(find.text('Juz 28'), findsNothing);
+    expect(find.text('450 Mo en tout'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('juz-all')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('lot-juz-28')));
+    await pumpUntilFound(tester, find.text('Juz 28 pas encore téléchargé'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('15,0 Mo · 200 versets · Abdallah Basfar'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('juz-later')));
+    await tester.pumpAndSettle();
+    expect(storage.juzCalls, isEmpty);
+
+    await tester.tap(find.byKey(const ValueKey('lot-juz-29')));
+    await pumpUntilFound(tester, find.text('Juz 29 téléchargé en partie'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('11,0 Mo · 150 versets · Abdallah Basfar'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('juz-download')));
+    await settle(tester);
+    expect(storage.juzCalls, [(29, true)]);
   });
 
   testWidgets('recette D3: FunReglages and FunAudioStockage fit 320 wide '

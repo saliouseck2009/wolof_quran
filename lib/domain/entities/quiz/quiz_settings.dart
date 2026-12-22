@@ -41,6 +41,13 @@ class QuizSettings extends Equatable {
   /// belong to no Devine lot.
   final bool keepListenedVerses;
 
+  /// Juz downloaded on purpose (FunAudioJuz): kept whatever
+  /// [keepListenedVerses] says.
+  final Set<int> downloadedJuz;
+
+  /// Juz whose download was offered before a game: never twice.
+  final Set<int> offeredJuz;
+
   const QuizSettings({
     this.reminderEnabled = false,
     this.reminderMoment = ReminderMoment.fajr,
@@ -50,6 +57,8 @@ class QuizSettings extends Equatable {
     this.medalsSeen = const {},
     this.audioWifiOnly,
     this.keepListenedVerses = true,
+    this.downloadedJuz = const {},
+    this.offeredJuz = const {},
   });
 
   /// « Seulement en Wi-Fi » as it applies, with the rules' default.
@@ -64,6 +73,8 @@ class QuizSettings extends Equatable {
     Set<String>? medalsSeen,
     bool? audioWifiOnly,
     bool? keepListenedVerses,
+    Set<int>? downloadedJuz,
+    Set<int>? offeredJuz,
   }) => QuizSettings(
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMoment: reminderMoment ?? this.reminderMoment,
@@ -73,6 +84,8 @@ class QuizSettings extends Equatable {
     medalsSeen: medalsSeen ?? this.medalsSeen,
     audioWifiOnly: audioWifiOnly ?? this.audioWifiOnly,
     keepListenedVerses: keepListenedVerses ?? this.keepListenedVerses,
+    downloadedJuz: downloadedJuz ?? this.downloadedJuz,
+    offeredJuz: offeredJuz ?? this.offeredJuz,
   );
 
   @override
@@ -85,5 +98,7 @@ class QuizSettings extends Equatable {
     medalsSeen,
     audioWifiOnly,
     keepListenedVerses,
+    downloadedJuz,
+    offeredJuz,
   ];
 }

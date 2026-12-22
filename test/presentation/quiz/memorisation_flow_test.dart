@@ -6,6 +6,7 @@ import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
 import 'package:wolof_quran/core/services/tafsir_verse_player.dart';
 import 'package:wolof_quran/domain/entities/quiz/memorisation.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_audio_storage.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
@@ -15,6 +16,7 @@ import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import 'quiz_audio_storage_test.dart' show FakeAudioStorage;
 
 class _FakeAudio implements ReminderAudio {
   final ValueNotifier<String?> _playing = ValueNotifier(null);
@@ -340,6 +342,50 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the recitation of the juz: offered once, never imposed', (
+    tester,
+  ) async {
+    await create(tester);
+    final files = FakeAudioStorage()
+      ..value = const QuizAudioStorageState(
+        usedBytes: 0,
+        lots: [],
+        wifi: false,
+        juz: [
+          QuizAudioLot(
+            level: 'juz-30',
+            verseCount: 564,
+            cachedVerses: 0,
+            totalBytes: 15000000,
+            cachedBytes: 0,
+          ),
+        ],
+      );
+    h.audioStorage = files;
+    screen(tester, const Size(390, 1300));
+    await open(tester, MemorisationPage.routeName);
+    await pumpUntilFound(tester, find.text('Juz 30 à télécharger · 15,0 Mo'));
+    final sheet = find.text('Juz 30 pas encore téléchargé');
+    await tapAndSettle(tester, start, until: sheet);
+    expect(find.textContaining("Tu n'es pas en Wi-Fi"), findsOneWidget);
+    // Closed without an answer: nothing starts, nothing is downloaded.
+    await tester.tapAt(const Offset(200, 60));
+    await tester.pumpAndSettle();
+    expect(start, findsOneWidget);
+    expect(files.juzCalls, isEmpty);
+
+    // Not offered again before a game, still there on the line.
+    final line = find.byKey(const ValueKey('memo-recitation'));
+    await tapAndSettle(tester, line, until: sheet);
+    await tapAndSettle(
+      tester,
+      find.byKey(const ValueKey('juz-download')),
+      until: start,
+    );
+    expect(files.juzCalls, [(30, true)]);
+    await tapAndSettle(tester, start, until: question);
   });
 
   testWidgets('« Tout recommencer » says how many verses go', (tester) async {

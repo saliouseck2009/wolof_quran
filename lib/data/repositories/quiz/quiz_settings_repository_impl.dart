@@ -13,6 +13,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _medalsSeen = 'quiz_medals_seen';
   static const _audioWifiOnly = 'quiz_audio_wifi_only';
   static const _keepListened = 'quiz_audio_keep_listened';
+  static const _downloadedJuz = 'quiz_audio_downloaded_juz';
+  static const _offeredJuz = 'quiz_audio_offered_juz';
 
   static const _keys = [
     _reminderEnabled,
@@ -23,6 +25,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     _medalsSeen,
     _audioWifiOnly,
     _keepListened,
+    _downloadedJuz,
+    _offeredJuz,
   ];
 
   final SharedPreferences _prefs;
@@ -42,8 +46,20 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
       audioWifiOnly: _prefs.getBool(_audioWifiOnly),
       keepListenedVerses:
           _prefs.getBool(_keepListened) ?? defaults.keepListenedVerses,
+      downloadedJuz: _numbers(_downloadedJuz),
+      offeredJuz: _numbers(_offeredJuz),
     );
   }
+
+  Set<int> _numbers(String key) => {
+    for (final value in _prefs.getStringList(key) ?? const <String>[])
+      ?int.tryParse(value),
+  };
+
+  Future<void> _saveNumbers(String key, Set<int> numbers) =>
+      _prefs.setStringList(key, [
+        for (final number in numbers.toList()..sort()) '$number',
+      ]);
 
   @override
   Future<void> save(QuizSettings settings) async {
@@ -59,6 +75,8 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     final wifiOnly = settings.audioWifiOnly;
     if (wifiOnly != null) await _prefs.setBool(_audioWifiOnly, wifiOnly);
     await _prefs.setBool(_keepListened, settings.keepListenedVerses);
+    await _saveNumbers(_downloadedJuz, settings.downloadedJuz);
+    await _saveNumbers(_offeredJuz, settings.offeredJuz);
   }
 
   @override

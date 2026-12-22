@@ -1,16 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/memorisation.dart';
+import '../../../domain/entities/quiz/quiz_audio_storage.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/repositories/quiz/quiz_audio_storage_repository.dart';
+import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'memorisation_game_page.dart';
+import 'quiz_juz_sheet.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 
@@ -50,16 +56,38 @@ class MemorisationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(MemorisationOverview, QuizTexts, QuizRules)>(
+    return QuizLoading<
+      (
+        MemorisationOverview,
+        QuizTexts,
+        QuizRules,
+        QuizAudioStorageRepository?,
+        QuizAudioStorageState?,
+      )
+    >(
       reloadOnReturn: true,
-      load: () async => (
-        await services.memorisation!.load() ??
-            (throw StateError('Memorisation pack unavailable')),
-        await services.textsRepository.texts(),
-        await services.rules.rules(),
+      load: () async {
+        final overview = await services.memorisation!.load();
+        if (overview == null) {
+          throw StateError('Memorisation pack unavailable');
+        }
+        final storage = await services.memorisation!.storage();
+        return (
+          overview,
+          await services.textsRepository.texts(),
+          await services.rules.rules(),
+          storage,
+          await storage?.state(),
+        );
+      },
+      builder: (context, value, _) => _ZoneView(
+        overview: value.$1,
+        texts: value.$2,
+        rules: value.$3,
+        storage: value.$4,
+        files: value.$5,
+        settings: services.settings,
       ),
-      builder: (context, value, _) =>
-          _ZoneView(overview: value.$1, texts: value.$2, rules: value.$3),
     );
   }
 }
@@ -69,11 +97,19 @@ class _ZoneView extends StatefulWidget {
     required this.overview,
     required this.texts,
     required this.rules,
+    required this.storage,
+    required this.files,
+    required this.settings,
   });
 
   final MemorisationOverview overview;
   final QuizTexts texts;
   final QuizRules rules;
+
+  /// The recitation files, null when there are none.
+  final QuizAudioStorageRepository? storage;
+  final QuizAudioStorageState? files;
+  final QuizSettingsRepository settings;
 
   @override
   State<_ZoneView> createState() => _ZoneViewState();
@@ -90,12 +126,16 @@ class _ZoneViewState extends State<_ZoneView> {
   late MemoZoneSummary _summary;
   late int _possible;
 
+  QuizAudioStorageState? _files;
+  Timer? _progress;
+
   QuizTexts get _texts => widget.texts;
   MemoCatalog get _catalog => widget.overview.catalog;
 
   @override
   void initState() {
     super.initState();
+    _setFiles(widget.files);
     final last = widget.overview.last;
     final counts = widget.rules.memorisationQuestionCounts;
     _traps = last?.traps ?? false;
@@ -103,6 +143,71 @@ class _ZoneViewState extends State<_ZoneView> {
         ? last.requested
         : counts.first;
     _select(last?.zone ?? const MemoZone(MemoZoneKind.juz, [30]));
+  }
+
+  @override
+  void didUpdateWidget(_ZoneView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.files, widget.files)) _setFiles(widget.files);
+  }
+
+  @override
+  void dispose() {
+    _progress?.cancel();
+    super.dispose();
+  }
+
+  void _setFiles(QuizAudioStorageState? files) {
+    _files = files;
+    _progress?.cancel();
+    final moving =
+        files?.juz.any((lot) => lot.pending && !lot.waitingWifi) ?? false;
+    _progress = moving
+        ? Timer(const Duration(seconds: 2), () => unawaited(_refreshFiles()))
+        : null;
+  }
+
+  Future<void> _refreshFiles() async {
+    final files = await widget.storage?.state();
+    if (mounted) setState(() => _setFiles(files));
+  }
+
+  /// The juz whose recitation serves the whole zone, or null.
+  QuizAudioLot? get _juz {
+    final numbers = <int>{};
+    for (final verse in _catalog.verses) {
+      if (_zone.contains(verse)) numbers.add(verse.juz);
+      if (numbers.length > 1) return null;
+    }
+    return numbers.isEmpty ? null : _files?.juzLot(numbers.single);
+  }
+
+  /// FunAudioJuz. True when the game can go on.
+  Future<bool> _offerJuz(QuizAudioLot lot, {required bool atStart}) async {
+    final files = _files!;
+    final settings = await widget.settings.settings();
+    if (!mounted) return false;
+    if (atStart) {
+      if (settings.offeredJuz.contains(lot.juz)) return true;
+      await widget.settings.save(
+        settings.copyWith(offeredJuz: {...settings.offeredJuz, lot.juz!}),
+      );
+      if (!mounted) return false;
+    }
+    final wifiOnly = settings.wifiOnly(widget.rules.audioWifiOnlyByDefault);
+    final choice = await showQuizJuzSheet(
+      context,
+      lot: lot,
+      storage: files,
+      wifiOnly: wifiOnly,
+      texts: _texts,
+      atStart: atStart,
+    );
+    if (choice == QuizJuzChoice.download) {
+      await widget.storage!.downloadJuz(lot.juz!, wifiOnly: wifiOnly);
+      await _refreshFiles();
+    }
+    return choice != null;
   }
 
   void _select(MemoZone zone) {
@@ -136,6 +241,10 @@ class _ZoneViewState extends State<_ZoneView> {
       );
       if (fresh == null || !mounted) return;
       if (!fresh) return _resume();
+    }
+    final juz = _zone.kind == MemoZoneKind.juz ? _juz : null;
+    if (juz != null && !juz.complete && !juz.pending && _files!.online) {
+      if (!await _offerJuz(juz, atStart: true)) return;
     }
     if (!mounted) return;
     await Navigator.of(context).pushNamed(
@@ -208,6 +317,10 @@ class _ZoneViewState extends State<_ZoneView> {
                   ),
                 const SizedBox(height: 10),
                 _summaryCard(c),
+                if (_chosen && _files != null) ...[
+                  const SizedBox(height: 10),
+                  _recitation(c),
+                ],
                 if (_chosen && _possible < MemoGenerator.smallZone) ...[
                   const SizedBox(height: 10),
                   _smallZone(c),
@@ -416,6 +529,78 @@ class _ZoneViewState extends State<_ZoneView> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  /// Whose recitation, and the juz to download.
+  Widget _recitation(QuizColors c) {
+    final lot = _juz;
+    final canDownload = lot != null && !lot.complete && !lot.pending;
+    final n = {'n': lot?.juz ?? 0};
+    final line = lot == null
+        ? _texts.of(QuizTextKeys.memorisationRecitationEcoute)
+        : lot.complete
+        ? _texts.of(QuizTextKeys.memorisationRecitationPret, n)
+        : lot.waitingWifi
+        ? _texts.of(QuizTextKeys.memorisationRecitationAttente, n)
+        : lot.pending
+        ? _texts.of(QuizTextKeys.memorisationRecitationEnCours, {
+            ...n,
+            'fait': quizMegabyteNumber(lot.cachedBytes),
+            'total': quizMegabytes(_texts, lot.totalBytes),
+          })
+        : _texts.of(QuizTextKeys.memorisationRecitationATelecharger, {
+            ...n,
+            'taille': quizMegabytes(_texts, lot.totalBytes - lot.cachedBytes),
+          });
+    return Semantics(
+      button: canDownload,
+      child: InkWell(
+        key: const ValueKey('memo-recitation'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: canDownload ? () => _offerJuz(lot, atStart: false) : null,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.headphones_rounded, color: c.green, size: 22),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _texts.of(QuizTextKeys.memorisationRecitation, {
+                        'recitateur': _texts.of(
+                          QuizTextKeys.reglagesRecitateurDefaut,
+                        ),
+                      }),
+                      style: QuizTextStyles.poppins(
+                        size: 13.5,
+                        weight: FontWeight.w600,
+                        color: c.ink,
+                      ),
+                    ),
+                    Text(
+                      line,
+                      style: QuizTextStyles.poppins(
+                        size: 13,
+                        color: c.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (canDownload)
+                Icon(Icons.download_rounded, color: c.green, size: 22),
+            ],
+          ),
+        ),
       ),
     );
   }

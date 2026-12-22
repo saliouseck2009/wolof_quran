@@ -17,8 +17,80 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
-  static const dialoguesResetMemorisationUn = QuizTextKey('dialogues', 'reset_memorisation_un');
-  static const dialoguesResetMemorisation = QuizTextKey('dialogues', 'reset_memorisation', {'n'});
+  static const memorisationRecitationAttente = QuizTextKey(
+    'memorisation',
+    'recitation_attente',
+    {'n'},
+  );
+  static const memorisationRecitationEnCours = QuizTextKey(
+    'memorisation',
+    'recitation_en_cours',
+    {'fait', 'n', 'total'},
+  );
+  static const memorisationRecitationATelecharger = QuizTextKey(
+    'memorisation',
+    'recitation_a_telecharger',
+    {'n', 'taille'},
+  );
+  static const memorisationRecitationPret = QuizTextKey(
+    'memorisation',
+    'recitation_pret',
+    {'n'},
+  );
+  static const memorisationRecitationEcoute = QuizTextKey(
+    'memorisation',
+    'recitation_ecoute',
+  );
+  static const audioJuzPlusTard = QuizTextKey('audio', 'juz_plus_tard');
+  static const audioJuzJouer = QuizTextKey('audio', 'juz_jouer');
+  static const audioJuzTelecharger = QuizTextKey('audio', 'juz_telecharger', {
+    'n',
+  });
+  static const audioJuzMobile = QuizTextKey('audio', 'juz_mobile', {'taille'});
+  static const audioJuzAttente = QuizTextKey('audio', 'juz_attente');
+  static const audioJuzWifi = QuizTextKey('audio', 'juz_wifi', {'n'});
+  static const audioJuzDetail = QuizTextKey('audio', 'juz_detail', {
+    'n',
+    'recitateur',
+    'taille',
+  });
+  static const audioJuzTexte = QuizTextKey('audio', 'juz_texte');
+  static const audioJuzTexteJeu = QuizTextKey('audio', 'juz_texte_jeu');
+  static const audioJuzTitrePartiel = QuizTextKey(
+    'audio',
+    'juz_titre_partiel',
+    {'n'},
+  );
+  static const audioJuzTitre = QuizTextKey('audio', 'juz_titre', {'n'});
+  static const audioStockageJuzPartiel = QuizTextKey(
+    'audio',
+    'stockage_juz_partiel',
+    {'n'},
+  );
+  static const audioStockageJuzReduire = QuizTextKey(
+    'audio',
+    'stockage_juz_reduire',
+  );
+  static const audioStockageJuzVoir = QuizTextKey('audio', 'stockage_juz_voir');
+  static const audioStockageJuzTotal = QuizTextKey(
+    'audio',
+    'stockage_juz_total',
+    {'taille'},
+  );
+  static const audioStockageJuzTous = QuizTextKey('audio', 'stockage_juz_tous');
+  static const audioStockageGroupeJuz = QuizTextKey(
+    'audio',
+    'stockage_groupe_juz',
+  );
+  static const dialoguesResetMemorisationUn = QuizTextKey(
+    'dialogues',
+    'reset_memorisation_un',
+  );
+  static const dialoguesResetMemorisation = QuizTextKey(
+    'dialogues',
+    'reset_memorisation',
+    {'n'},
+  );
   static const memorisationRetour = QuizTextKey('memorisation', 'retour');
   static const memorisationArabe = QuizTextKey('memorisation', 'arabe');
   static const memorisationChanger = QuizTextKey('memorisation', 'changer');
@@ -1612,6 +1684,28 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    memorisationRecitationAttente,
+    memorisationRecitationEnCours,
+    memorisationRecitationATelecharger,
+    memorisationRecitationPret,
+    memorisationRecitationEcoute,
+    audioJuzPlusTard,
+    audioJuzJouer,
+    audioJuzTelecharger,
+    audioJuzMobile,
+    audioJuzAttente,
+    audioJuzWifi,
+    audioJuzDetail,
+    audioJuzTexte,
+    audioJuzTexteJeu,
+    audioJuzTitrePartiel,
+    audioJuzTitre,
+    audioStockageJuzPartiel,
+    audioStockageJuzReduire,
+    audioStockageJuzVoir,
+    audioStockageJuzTotal,
+    audioStockageJuzTous,
+    audioStockageGroupeJuz,
     dialoguesResetMemorisationUn,
     dialoguesResetMemorisation,
     memorisationRetour,
