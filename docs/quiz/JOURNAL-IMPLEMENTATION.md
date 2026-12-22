@@ -368,7 +368,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | F1 | Défi 3 vies | Fait, point A validé le 22/12 | e84ae03 | Base v10. `QuestionPool` (443 savoirs, commun avec le Duel), `StartChallengeUseCase` (lots de 30), `RecordChallengeAnswerUseCase`, `FinishChallengeUseCase`, `ChallengeGame`. FunDefi, FunDefiQ, FunDefiVie, FunQuitDefi, FunDefiFin, tuile, chrono dans FunReglages, révision des 12 faits généraux. 17 tests d'acceptation sur le vrai contenu, 4 de règles et réglages, 10 d'écrans dont 320 de large et police ×2, migration v9 → v10. |
-| U1 | Duel face à face | Fait, point B à valider | COMMIT_U1 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
+| U1 | Duel face à face | Fait, point B à valider | 0914683 | `DuelMatch` (machine à états, Dart pur), `DrawDuelUseCase`, `SaveDuelUseCase`, `DuelRepository`. `DuelPage` et `DuelGamePage` : FunDuel, FunDuelPret, FunDuelVis, FunDuelVisRes, FunDuelPause, FunDuelFin, revanche, tuile. `duel.chrono_s: 20` dans `regles.json`. 13 tests d'acceptation sur le vrai contenu, 3 de règles et réglages, 9 d'écrans. |
 | P1 | Mes performances | À faire | |  |
 | P2 | Badges | À faire | |  |
 | Q6 | Recette | À faire | |  |
