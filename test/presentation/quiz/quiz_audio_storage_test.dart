@@ -307,4 +307,62 @@ void main() {
     await tester.pumpAndSettle();
     // Overflows are reported by the framework and fail the test.
   });
+
+  testWidgets('recette Q5: the 30 juz and FunAudioJuz fit 320 wide with a '
+      'doubled font', (tester) async {
+    await tester.runAsync(
+      () async => h = await QuizGameHarness.create(
+        packIds: ['regles', 'textes', 'recits', 'sourates', 'memorisation'],
+        enabledGames: {'memorisation'},
+      ),
+    );
+    addTearDown(() => tester.runAsync(h.dispose));
+    storage = FakeAudioStorage()
+      ..value = QuizAudioStorageState(
+        usedBytes: 15000000,
+        lots: const [],
+        wifi: false,
+        juz: [
+          for (var n = 1; n <= 30; n++)
+            QuizAudioLot(
+              level: 'juz-${'$n'.padLeft(2, '0')}',
+              verseCount: 564,
+              cachedVerses: 100,
+              totalBytes: 15000000,
+              cachedBytes: 2000000,
+              requested: true,
+              pending: n.isEven,
+              waitingWifi: n.isEven,
+            ),
+        ],
+      );
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: const TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: QuizAudioStoragePage(services: h.services, storage: storage),
+      ),
+    );
+    await pumpUntilFound(tester, find.text('MÉMORISATION · PAR JUZ'));
+    final lot = find.byKey(const ValueKey('lot-juz-29'));
+    await tester.ensureVisible(lot);
+    await tester.pumpAndSettle();
+    await tester.tap(lot);
+    final download = find.byKey(const ValueKey('juz-download'));
+    await pumpUntilFound(tester, download);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(download);
+    await tester.pumpAndSettle();
+    await tester.tap(download);
+    await settle(tester);
+    expect(storage.juzCalls, [(29, true)]);
+    // Overflows are reported by the framework and fail the test.
+  });
 }

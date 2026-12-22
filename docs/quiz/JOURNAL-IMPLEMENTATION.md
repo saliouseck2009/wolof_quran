@@ -293,7 +293,27 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | M2 | Générateur de questions | Fait, point C à valider | a0881c7 | `MemoGenerator`, testé sur les 6 236 versets : bon verset toujours présent, trois textes différents, zones d'une seule sourate, refrains, versets identiques ailleurs. 13 tests d'acceptation, 11 tests d'enregistrement et de révision. |
 | M3 | Écrans et bilan de mémorisation | Fait, point C à valider | a0881c7 | Même commit que M1 et M2 (fichiers communs). FunMemoSourate, FunMemoSuite, FunMemoBilan, cartes `memo:` en révision, tuile de l'accueil, ligne de « Tout recommencer ». 8 tests d'écrans, dont 320 de large et texte ×2 autour de 2:282. |
 | A7 | Téléchargement par juz | Fait, point C à valider | 2cb2615 | File existante, `purpose: juz`, un groupe `juz-NN`. `QuizAudioStorageRepository.downloadJuz`, section « MÉMORISATION · PAR JUZ » de FunAudioStockage, FunAudioJuz, ligne de récitation de FunMemoZone. 8 tests de stockage, 1 de file, 2 d'écrans. Essai réel sur simulateur : juz 28, 128 versets et 14,2 Mo en 21 s environ, tous d'EveryAyah, aucun échec. |
-| Q5 | Recette | À faire | |  |
+| Q5 | Recette | Fait sur simulateur iOS et en tests, point D à valider | COMMIT_Q5 | Voir « Points d'arrêt C et D ». Android et appareil réel restent à Saliou. |
+
+### Points d'arrêt C et D · fin de la phase 5 (22/12/2026)
+
+- **Fait** : mémorisation (M1 à M3), téléchargement par juz (A7), recette (Q5). `fvm flutter analyze` vert ; suite complète : 1 411 tests réussis, seul l'échec connu `AyahPlayButton`. Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
+- **Vu sur simulateur** : série « Juz 30 · Pièges » avec les deux formats, une erreur entre 82:6 et 84:6 et le bilan qui les met côte à côte ; partie quittée, app relancée, partie reprise ; récitation d'un verset ; juz 28 téléchargé depuis FunMemoZone, puis affiché dans « Hors connexion ». La partie a été raccourcie à 3 questions dans la base du simulateur pour arriver au bilan.
+- **Vérifié par des tests, pas à l'écran** : série sur Al-Ikhlas (3 questions, élargissement), série sur un seul quart (autour de 2:282), révision d'une erreur le lendemain, versets d'un juz trouvés dans le cache sans réseau, juz repris après redémarrage, « Tout recommencer », passage d'une base v8 à v9, 320 de large avec texte ×2.
+- **Corrigé pendant la recette** : légende « Déjà travaillé » affichée sans rien de travaillé ; « téléchargé en partie » pour un juz jamais demandé ; texte de « Hors connexion » qui ne parlait que de Devine.
+- **Non vérifié** : Android, appareil réel, son à l'oreille, vrai mode avion, tafsir après une réponse (aucune sourate téléchargée sur ce simulateur), lecteur d'écran réel.
+
+#### Réestimation de la phase 6
+
+| Tâche | Plan | Réestimé | Pourquoi |
+| --- | --- | --- | --- |
+| F1 · Défi | 2 j | 2 j | Le chrono et les vies sont nouveaux. |
+| U1 · Duel | 2,5 j | 2,5 j | Écran partagé et moitié retournée : rien d'existant à reprendre. |
+| P1 · Mes performances | 1,5 j | 1,5 j | Les chiffres existent, le calendrier est à faire. |
+| P2 · Badges | 1 j | 0,5 j | Sourates complétées, réussites en mémorisation et jours de pratique se lisent déjà ; écrans de médaille réutilisables. |
+| P3 · Entretien (facultatif) | 0,5 j | 0,5 j | |
+| Q6 · Recette | 1 j | 1 j | |
+| **Total** | 8,5 j | **8 j** | Même total qu'au point D de la phase 3. |
 
 ### Point d'arrêt B · phase 5 (21/12/2026)
 
@@ -578,6 +598,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 | `memorisation.changer` | Changer de zone | Mémorisation (M1 à M3) |
 | `dialogues.reset_memorisation` / `_un` | {n} versets testés en mémorisation / 1 verset testé en mémorisation | FunReset |
 | `reglages.groupe_recitation` (modifiée) | RÉCITATION DANS LES JEUX | FunReglages |
+| `reglages.hors_connexion_texte_lots` (modifiée) | Extraits de Devine et juz téléchargés | FunReglages |
 | `epreuve.titre` | Épreuve de la sourate | Épreuve et médaille (C2, C3) |
 | `epreuve.a_gagner` | MÉDAILLE À GAGNER | Épreuve et médaille (C2, C3) |
 | `epreuve.regle` | {n} questions sur ses versets. Réussis-en au moins {seuil} pour gagner la médaille. | Épreuve et médaille (C2, C3) |

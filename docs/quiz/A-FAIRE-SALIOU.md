@@ -54,6 +54,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Relire les décisions C2 et C3** du journal et les 79 clés de l'épreuve (`epreuve.*`, `partage.*`, `bilans.*`, `dialogues.reset_*`).
 - [ ] **Traduction de 36:70** : « pour qu'ils avertisse » (faute dans le texte source). La corriger dans le pack `epreuve` ?
 - [ ] **Recette de l'épreuve sur appareil** : récitation et tafsir après une réponse, partage de la médaille vers WhatsApp, Android.
+- [ ] **Relire les décisions M1 à M3 et A7** du journal (22/12) et les clés `memorisation.*` et `audio.*juz*`.
+- [ ] **Recette de la mémorisation sur appareil** : récitation d'un verset, juz téléchargé puis écouté en vrai mode avion, Android.
+- [ ] **Après acceptation de la 1.7.0** : activer la vague 3 et `jeux.collection`, `jeux.epreuve`, `jeux.memorisation` dans `regles.json`, reconstruire et publier le contenu.
 - [ ] **Avant la sortie de la 1.7.0** : relire les 63 sens de noms du pack `sourates` (les 114 numéros et noms sont contrôlés par script, 21/12).
 
 ## Plus tard

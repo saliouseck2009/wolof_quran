@@ -10,7 +10,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 4. Le brief de la phase en cours (aujourd'hui `docs/quiz/BRIEF-PHASE-5.md`, collection, épreuve et mémorisation), puis les règles de travail des briefs précédents qu'il reprend : `BRIEF-CLAUDE-CODE.md` section 3, `BRIEF-PHASE-2.md` section 5, `BRIEF-PHASE-3.md` section 5.
 5. `docs/quiz/A-FAIRE-SALIOU.md` : ce que seul Saliou peut faire. Ne le fais pas à sa place.
 
-## 2. Où on en est (21/12/2026)
+## 2. Où on en est (22/12/2026)
 
 - Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20261217-e99c68fa`.
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
@@ -18,7 +18,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
 - **Phase 4 finie le 19/12** (point d'arrêt C ; revue validée dans `REVUE-PHASE-4-R1-R6.md`). Contenu local `20261219-79142780`, non publié ; rappels et invocations restent coupés dans `regles.json` (`active: false`, `langues: ["fr"]`).
 - Phase 5 (1.7.0) : `BRIEF-PHASE-5.md` rédigé le 21/12, Q1 à Q13 validées le jour même.
-- **Prochaine étape** : C1, C2 et C3 faites (point d'arrêt B, journal). Après l'accord de Saliou, bloc M (M1 à M3, mémorisation) et A7. Contenu local `20261221-709829b0`, non publié.
+- **Phase 5 codée et recettée sur simulateur le 22/12** (journal : « Points d'arrêt C et D · fin de la phase 5 »). Contenu local `20261222-aeb12e3d`, non publié ; `collection`, `epreuve` et `memorisation` restent coupés dans `regles.json`.
+- **Prochaine étape** : retours de Saliou sur les points C et D, puis `BRIEF-PHASE-6.md` quand il le demande.
 - Phase 6 : pas encore de brief. Rédige `BRIEF-PHASE-6.md` sur le même modèle, avec ses questions, quand Saliou le demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -53,6 +54,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 22/12/2026 · Claude Code (Opus 5.6) · fin de la phase 5
+
+- Fait : mémorisation (M1 à M3), téléchargement par juz (A7), recette (Q5).
+- En cours : rien.
+- À savoir : l'item de mémorisation porte `memo_refs` et non `choice_refs`, qui marquerait les versets comme découverts dans l'épreuve. Dans un test d'écran, prépare en temps réel (`tester.runAsync`) tout ce que la page mettra en cache : sinon elle reste sur le chargement.
+- Prochaine étape : retours de Saliou, puis le brief de la phase 6 s'il le demande.
 
 ### 21/12/2026 · Claude Code (Opus 5.6)
 
