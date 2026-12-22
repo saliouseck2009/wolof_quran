@@ -121,57 +121,40 @@ class _DuelViewState extends State<_DuelView> {
               ),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 4),
                   children: [
-                    _PlayerCard(
-                      number: 1,
-                      title: _texts.of(QuizTextKeys.duelJoueur1),
-                      label: _texts.of(QuizTextKeys.duelPrenom),
-                      hint: _texts.of(QuizTextKeys.duelNom1),
-                      controller: _one,
-                      longest: _longestName,
-                    ),
-                    Center(
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 6),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [c.gold, c.goldDeep],
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: c.goldStroke,
-                              offset: const Offset(0, 4),
+                    // « VS » sits across the two cards, clear of their texts.
+                    Stack(
+                      alignment: const Alignment(0.9, 0),
+                      children: [
+                        Column(
+                          spacing: 8,
+                          children: [
+                            _PlayerCard(
+                              number: 1,
+                              title: _texts.of(QuizTextKeys.duelJoueur1),
+                              label: _texts.of(QuizTextKeys.duelPrenom),
+                              hint: _texts.of(QuizTextKeys.duelNom1),
+                              controller: _one,
+                              longest: _longestName,
+                            ),
+                            _PlayerCard(
+                              number: 2,
+                              title: _texts.of(QuizTextKeys.duelJoueur2),
+                              label: _texts.of(QuizTextKeys.duelPrenom),
+                              hint: _texts.of(QuizTextKeys.duelNom2),
+                              controller: _two,
+                              longest: _longestName,
                             ),
                           ],
                         ),
-                        child: Text(
-                          _texts.of(QuizTextKeys.duelVs),
-                          style: QuizTextStyles.poppins(
-                            size: 18,
-                            weight: FontWeight.w800,
-                            color: c.goldInk,
-                          ),
-                        ),
-                      ),
+                        _Versus(text: _texts.of(QuizTextKeys.duelVs)),
+                      ],
                     ),
-                    _PlayerCard(
-                      number: 2,
-                      title: _texts.of(QuizTextKeys.duelJoueur2),
-                      label: _texts.of(QuizTextKeys.duelPrenom),
-                      hint: _texts.of(QuizTextKeys.duelNom2),
-                      controller: _two,
-                      longest: _longestName,
-                    ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 12),
                     Wrap(
                       spacing: 18,
-                      runSpacing: 16,
+                      runSpacing: 12,
                       children: [
                         _choices(c, QuizTextKeys.duelQuestions, [
                           for (final count in widget.counts)
@@ -181,7 +164,7 @@ class _DuelViewState extends State<_DuelView> {
                               selected: _count == count,
                               onTap: () => setState(() => _count = count),
                             ),
-                        ]),
+                        ], inline: true),
                         _choices(c, QuizTextKeys.duelTheme, [
                           for (final (theme, key) in const [
                             (QuestionTheme.mixed, QuizTextKeys.defiThemeTout),
@@ -203,9 +186,12 @@ class _DuelViewState extends State<_DuelView> {
                         ]),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: quizCardDecoration(c),
                       child: Row(
                         children: [
@@ -215,8 +201,8 @@ class _DuelViewState extends State<_DuelView> {
                             child: Text(
                               _texts.of(QuizTextKeys.duelConsigne),
                               style: QuizTextStyles.poppins(
-                                size: 13.5,
-                                height: 1.45,
+                                size: 12.5,
+                                height: 1.35,
                                 color: c.ink,
                               ),
                             ),
@@ -228,7 +214,7 @@ class _DuelViewState extends State<_DuelView> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
                 child: QuizPrimaryButton(
                   key: const ValueKey('duel-start'),
                   icon: Icons.play_arrow_rounded,
@@ -243,22 +229,63 @@ class _DuelViewState extends State<_DuelView> {
     );
   }
 
-  Widget _choices(QuizColors c, QuizTextKey title, List<Widget> chips) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            _texts.of(title),
-            style: QuizTextStyles.poppins(
-              size: 14,
-              weight: FontWeight.w700,
-              color: c.ink,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: chips),
-        ],
-      );
+  /// The title above its choices or, for a few short ones, beside them.
+  Widget _choices(
+    QuizColors c,
+    QuizTextKey title,
+    List<Widget> chips, {
+    bool inline = false,
+  }) {
+    final label = Text(
+      _texts.of(title),
+      style: QuizTextStyles.poppins(
+        size: 14,
+        weight: FontWeight.w700,
+        color: c.ink,
+      ),
+    );
+    final choices = Wrap(spacing: 8, runSpacing: 8, children: chips);
+    return inline
+        ? Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [label, choices],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 6,
+            children: [label, choices],
+          );
+  }
+}
+
+class _Versus extends StatelessWidget {
+  const _Versus({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [c.gold, c.goldDeep]),
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [BoxShadow(color: c.goldStroke, offset: const Offset(0, 3))],
+      ),
+      child: Text(
+        text,
+        textScaler: TextScaler.noScaling,
+        style: QuizTextStyles.poppins(
+          size: 15,
+          weight: FontWeight.w800,
+          color: c.goldInk,
+        ),
+      ),
+    );
+  }
 }
 
 class _PlayerCard extends StatelessWidget {
@@ -283,64 +310,69 @@ class _PlayerCard extends StatelessWidget {
     final c = QuizColors.of(context);
     final (background, ink) = QuizColors.recitTiles[number - 1];
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              DuelAvatar(text: '$number', color: ink, size: 36),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
+          DuelAvatar(text: '$number', color: ink, size: 40),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
                   title,
                   style: QuizTextStyles.poppins(
-                    size: 13,
+                    size: 12,
                     weight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: ink,
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: QuizTextStyles.poppins(
-              size: 13,
-              weight: FontWeight.w600,
-              color: c.inkSecondary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          TextField(
-            key: ValueKey('duel-name-$number'),
-            controller: controller,
-            textCapitalization: TextCapitalization.words,
-            autocorrect: false,
-            textInputAction: number == 1
-                ? TextInputAction.next
-                : TextInputAction.done,
-            inputFormatters: [LengthLimitingTextInputFormatter(longest)],
-            style: QuizTextStyles.poppins(
-              size: 17,
-              weight: FontWeight.w700,
-              color: c.ink,
-            ),
-            decoration: InputDecoration(
-              hintText: hint,
-              hintStyle: QuizTextStyles.poppins(size: 17, color: c.inkMuted),
-              filled: true,
-              fillColor: c.surface,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
-              ),
+                const SizedBox(height: 4),
+                Semantics(
+                  label: label,
+                  child: TextField(
+                    key: ValueKey('duel-name-$number'),
+                    controller: controller,
+                    textCapitalization: TextCapitalization.words,
+                    autocorrect: false,
+                    textInputAction: number == 1
+                        ? TextInputAction.next
+                        : TextInputAction.done,
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(longest),
+                    ],
+                    style: QuizTextStyles.poppins(
+                      size: 16,
+                      weight: FontWeight.w700,
+                      color: c.ink,
+                    ),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      constraints: const BoxConstraints(minHeight: 44),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      hintText: hint,
+                      hintStyle: QuizTextStyles.poppins(
+                        size: 16,
+                        color: c.inkMuted,
+                      ),
+                      filled: true,
+                      fillColor: c.surface,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

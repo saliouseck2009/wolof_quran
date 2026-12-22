@@ -661,6 +661,12 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - Au-delà de 10 questions : dizaine par dizaine, avec « 13 / 20 » à côté.
 - Inchangés : question du jour (une seule question), Défi (vies, sans fin connue), Duel (écran partagé, peu de place).
 
+## Duel plus compact (22/12)
+
+- Demande de Saliou : rien ne doit dépasser de l'écran. Départ : prénoms sur une ligne, « VS » à cheval entre les deux cartes, consigne plus petite.
+- Partie : trois tailles selon la hauteur de chaque moitié (serrée, normale, large). Serrée : verset plus petit, sans le rappel « Le plus rapide… ».
+- `duel_fit_test.dart` vérifie, avec les vraies polices, le départ et les 532 questions des récits et des sourates (question puis résultat) sur 7 écrans, de 360 × 640 à 430 × 932. Avec une grande police, la page défile toujours.
+
 ## Clés de textes ajoutées à `textes-quiz.json`
 
 À relire par Saliou (style).

@@ -258,7 +258,7 @@ class _DuelGameState extends State<_DuelGame>
     };
     return SizedBox(
       width: 228,
-      height: 64,
+      height: 56,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -299,13 +299,20 @@ class _DuelGameState extends State<_DuelGame>
       color: background,
       width: double.infinity,
       // Clear of the pill in the middle, and of the notch.
-      padding: EdgeInsets.fromLTRB(18, 34, 18, 10 + edge),
+      padding: EdgeInsets.fromLTRB(16, 26, 16, 4 + edge),
       child: _match.paused
           ? _paused(ink)
           : switch (_match.phase) {
               DuelPhase.ready => _ready(player, ink),
               DuelPhase.finished => _finished(player, ink),
-              _ => _playing(player, ink),
+              _ => LayoutBuilder(
+                builder: (context, constraints) => _playing(
+                  player,
+                  ink,
+                  tight: constraints.maxHeight < _tightHalf,
+                  roomy: constraints.maxHeight >= _roomyHalf,
+                ),
+              ),
             },
     );
   }
@@ -369,7 +376,7 @@ class _DuelGameState extends State<_DuelGame>
       player == DuelPlayer.one ? QuizButtonTone.green : QuizButtonTone.revision;
 
   Widget _paused(Color ink) => _centered([
-    Icon(Icons.pause_circle_filled_rounded, size: 56, color: ink),
+    Icon(Icons.pause_circle_filled_rounded, size: 44, color: ink),
     _title(_texts.of(QuizTextKeys.dialoguesDuelPause), ink),
     _caption(
       _texts.of(QuizTextKeys.dialoguesDuelPauseTexte, {
@@ -450,7 +457,19 @@ class _DuelGameState extends State<_DuelGame>
     return won ? SurahConfetti(child: view) : view;
   }
 
-  Widget _playing(DuelPlayer player, Color ink) {
+  /// Under this height, a half gives up its comfort to show a verse and
+  /// its three answers without scrolling.
+  static const _tightHalf = 330.0;
+
+  /// From this height, larger answers and verses.
+  static const _roomyHalf = 385.0;
+
+  Widget _playing(
+    DuelPlayer player,
+    Color ink, {
+    required bool tight,
+    required bool roomy,
+  }) {
     final c = QuizColors.of(context);
     final item = _match.item;
     final result = _match.phase == DuelPhase.result;
@@ -461,13 +480,15 @@ class _DuelGameState extends State<_DuelGame>
         Row(
           spacing: 8,
           children: [
-            DuelAvatar(text: _initial(player), color: ink, size: 28),
+            DuelAvatar(text: _initial(player), color: ink, size: 24),
             Expanded(
               child: Text(
                 _name(player),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: QuizTextStyles.poppins(
+                  size: 15,
+                  height: 1.3,
                   weight: FontWeight.w700,
                   color: c.ink,
                 ),
@@ -481,20 +502,27 @@ class _DuelGameState extends State<_DuelGame>
               '${_match.score(player)}',
               key: ValueKey('duel-score-${player.index + 1}'),
               style: QuizTextStyles.poppins(
-                size: 20,
+                size: 19,
                 weight: FontWeight.w800,
+                height: 1.3,
                 color: ink,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: tight ? 2 : 4),
         Flexible(
           child: SingleChildScrollView(
             key: ValueKey('duel-scroll-${player.index + 1}-${_match.number}'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
+              spacing: roomy
+                  ? 9
+                  : !tight
+                  ? 6
+                  : result
+                  ? 2
+                  : 4,
               children: [
                 if (item.game == 'devine')
                   Text(
@@ -509,14 +537,21 @@ class _DuelGameState extends State<_DuelGame>
                     key: ValueKey('duel-verse-${player.index + 1}'),
                     textDirection: TextDirection.rtl,
                     textAlign: TextAlign.center,
-                    style: QuizTextStyles.arabic(size: 23, color: c.ink),
+                    style: QuizTextStyles.arabic(
+                      size: tight
+                          ? 18
+                          : roomy
+                          ? 23
+                          : 21,
+                      color: c.ink,
+                    ).copyWith(height: tight ? 1.4 : 1.5),
                   ),
                 Text(
                   item.question,
                   style: QuizTextStyles.poppins(
-                    size: 15.5,
+                    size: 15,
                     weight: FontWeight.w700,
-                    height: 1.35,
+                    height: 1.3,
                     color: c.ink,
                   ),
                 ),
@@ -527,6 +562,12 @@ class _DuelGameState extends State<_DuelGame>
                     ),
                     letter: String.fromCharCode(65 + index),
                     text: option.text,
+                    // Nothing to touch any more: room for the result.
+                    minHeight: tight && result
+                        ? 38
+                        : roomy
+                        ? 50
+                        : 44,
                     // The choice stays hidden until the result: the other
                     // player sees this half too.
                     state: !result
@@ -542,12 +583,11 @@ class _DuelGameState extends State<_DuelGame>
                         ? null
                         : (at) => _answer(player, index, at),
                   ),
-                const SizedBox(height: 0),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: tight ? 2 : 4),
         if (result)
           _resultBar(c, player, choice)
         else if (choice != null)
@@ -555,7 +595,7 @@ class _DuelGameState extends State<_DuelGame>
             _texts.of(QuizTextKeys.duelEnvoyee, {'nom': _name(player.other)}),
             ink,
           )
-        else if (widget.rules.speedBonus > 0)
+        else if (widget.rules.speedBonus > 0 && !tight)
           _hint(
             _texts.of(QuizTextKeys.duelRapidite, {
               'n': widget.rules.speedBonus,
@@ -569,7 +609,7 @@ class _DuelGameState extends State<_DuelGame>
   Widget _hint(String text, Color color) => Text(
     text,
     style: QuizTextStyles.poppins(
-      size: 13,
+      size: 12,
       weight: FontWeight.w600,
       color: color,
     ),
@@ -579,13 +619,14 @@ class _DuelGameState extends State<_DuelGame>
     final points = _match.points(player);
     final right = points.right > 0;
     final style = QuizTextStyles.poppins(
-      size: 15,
+      size: 14,
       weight: FontWeight.w700,
+      height: 1.3,
       color: c.surface,
     );
     return Container(
       key: ValueKey('duel-result-${player.index + 1}'),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         color: right ? c.onSuccess : c.onError,
         borderRadius: BorderRadius.circular(14),
@@ -701,13 +742,13 @@ class _Pill extends StatelessWidget {
       ),
     );
     return Container(
-      width: 120,
-      height: 60,
+      width: 116,
+      height: 52,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: [c.gold, c.goldDeep]),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: c.surface, width: 4),
+        border: Border.all(color: c.surface, width: 3),
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -743,12 +784,14 @@ class _Answer extends StatefulWidget {
     super.key,
     required this.letter,
     required this.text,
+    required this.minHeight,
     required this.state,
     required this.onAnswer,
   });
 
   final String letter;
   final String text;
+  final double minHeight;
   final _AnswerState state;
 
   /// Called with the time the finger touched the screen.
@@ -809,8 +852,8 @@ class _AnswerWidgetState extends State<_Answer> {
           child: Opacity(
             opacity: widget.state == _AnswerState.dimmed ? 0.45 : 1,
             child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              constraints: BoxConstraints(minHeight: widget.minHeight),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: fill,
                 borderRadius: BorderRadius.circular(14),
@@ -820,8 +863,8 @@ class _AnswerWidgetState extends State<_Answer> {
                 spacing: 10,
                 children: [
                   Container(
-                    width: 28,
-                    height: 28,
+                    width: 26,
+                    height: 26,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: badge,
@@ -841,8 +884,9 @@ class _AnswerWidgetState extends State<_Answer> {
                     child: Text(
                       widget.text,
                       style: QuizTextStyles.poppins(
-                        size: 15,
+                        size: 14,
                         weight: FontWeight.w600,
+                        height: 1.3,
                         color: c.ink,
                       ),
                     ),
