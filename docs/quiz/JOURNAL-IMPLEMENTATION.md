@@ -661,6 +661,10 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - Au-delà de 10 questions : dizaine par dizaine, avec « 13 / 20 » à côté.
 - Inchangés : question du jour (une seule question), Défi (vies, sans fin connue), Duel (écran partagé, peu de place).
 
+## Page de lancement du Défi, plus soignée (22/12)
+
+Saliou préfère la page existante à trois maquettes nouvelles : même organisation, dessin amélioré. En-tête aux coins arrondis, cœur du milieu plus grand, record en pastille dorée ; modes et questions en cases de même largeur avec cœurs ou icône ; chrono avec son icône. L'en-tête garde la même hauteur dans les deux modes. Aucun texte ajouté. Moins d'espaces sous 780 de haut. `challenge_fit_test` vérifie que tout tient sans défiler de 360 × 640 à 430 × 932 (outils partagés avec le Duel dans `fit_phones.dart`).
+
 ## Duel plus compact (22/12)
 
 - Demande de Saliou : rien ne doit dépasser de l'écran. Départ : prénoms sur une ligne, « VS » à cheval entre les deux cartes, consigne plus petite.

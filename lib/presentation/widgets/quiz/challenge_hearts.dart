@@ -13,12 +13,18 @@ class ChallengeHearts extends StatelessWidget {
     required this.total,
     required this.texts,
     this.size = 26,
+    this.raised = false,
   });
 
   final int left;
   final int total;
   final QuizTexts texts;
   final double size;
+
+  /// The hearts in the middle are larger and higher (the start page).
+  final bool raised;
+
+  bool _isRaised(int i) => raised && total > 2 && i > 0 && i < total - 1;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -28,14 +34,22 @@ class ChallengeHearts extends StatelessWidget {
     }),
     child: Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: raised
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.center,
       children: [
         for (var i = 0; i < total; i++)
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: size * 0.1),
+            padding: EdgeInsets.fromLTRB(
+              size * 0.1,
+              0,
+              size * 0.1,
+              _isRaised(i) ? size * 0.25 : 0,
+            ),
             child: Icon(
               i < left ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               color: red,
-              size: size,
+              size: _isRaised(i) ? size * 1.3 : size,
             ),
           ),
       ],

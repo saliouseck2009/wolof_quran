@@ -9,8 +9,7 @@ import '../../../domain/usecases/quiz/question_pool.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
-import '../../widgets/quiz/quiz_choice_chip.dart';
-import '../../widgets/quiz/quiz_settings_rows.dart';
+import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'challenge_game_page.dart';
 import 'quiz_loading.dart';
@@ -81,6 +80,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
     final c = QuizColors.of(context);
     final rules = widget.overview.rules;
     final timer = widget.settings.timed(rules.challengeTimerByDefault);
+    final roomy = MediaQuery.sizeOf(context).height >= 780;
     return Scaffold(
       backgroundColor: c.background,
       body: QuizStatusBar(
@@ -91,77 +91,91 @@ class _ChallengeViewState extends State<_ChallengeView> {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  _header(c),
+                  _header(c, roomy),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                    padding: EdgeInsets.fromLTRB(20, roomy ? 20 : 12, 20, 4),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _label(c, QuizTextKeys.defiMode),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
+                        _ChoiceRow(
                           children: [
-                            QuizChoiceChip(
-                              key: const ValueKey('defi-mode-vies'),
-                              label: _texts.of(QuizTextKeys.defiModeVies, {
-                                'n': rules.challengeLives,
-                              }),
-                              selected: _mode == ChallengeMode.lives,
-                              onTap: () =>
-                                  setState(() => _mode = ChallengeMode.lives),
-                            ),
-                            QuizChoiceChip(
-                              key: const ValueKey('defi-mode-sans-faute'),
-                              label: _texts.of(QuizTextKeys.defiModeSansFaute),
-                              selected: _mode == ChallengeMode.flawless,
-                              onTap: () => setState(
-                                () => _mode = ChallengeMode.flawless,
+                            for (final (mode, id, lives, label) in [
+                              (
+                                ChallengeMode.lives,
+                                'vies',
+                                rules.challengeLives,
+                                _texts.of(QuizTextKeys.defiModeVies, {
+                                  'n': rules.challengeLives,
+                                }),
                               ),
-                            ),
+                              (
+                                ChallengeMode.flawless,
+                                'sans-faute',
+                                1,
+                                _texts.of(QuizTextKeys.defiModeSansFaute),
+                              ),
+                            ])
+                              _ChoiceTile(
+                                key: ValueKey('defi-mode-$id'),
+                                leading: ExcludeSemantics(
+                                  child: ChallengeHearts(
+                                    left: lives,
+                                    total: lives,
+                                    texts: _texts,
+                                    size: 24,
+                                  ),
+                                ),
+                                label: label,
+                                selected: _mode == mode,
+                                onTap: () => setState(() => _mode = mode),
+                              ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: roomy ? 20 : 12),
                         _label(c, QuizTextKeys.defiQuestions),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
+                        _ChoiceRow(
+                          flexes: const [5, 4, 4],
                           children: [
-                            for (final theme in QuestionTheme.values)
-                              QuizChoiceChip(
+                            for (final (theme, icon, key) in const [
+                              (
+                                QuestionTheme.mixed,
+                                Icons.shuffle_rounded,
+                                QuizTextKeys.defiThemeTout,
+                              ),
+                              (
+                                QuestionTheme.stories,
+                                Icons.auto_stories_rounded,
+                                QuizTextKeys.defiThemeRecits,
+                              ),
+                              (
+                                QuestionTheme.surahs,
+                                Icons.grid_view_rounded,
+                                QuizTextKeys.defiThemeSourates,
+                              ),
+                            ])
+                              _ChoiceTile(
                                 key: ValueKey('defi-theme-${theme.id}'),
-                                label: _texts.of(switch (theme) {
-                                  QuestionTheme.mixed =>
-                                    QuizTextKeys.defiThemeTout,
-                                  QuestionTheme.stories =>
-                                    QuizTextKeys.defiThemeRecits,
-                                  QuestionTheme.surahs =>
-                                    QuizTextKeys.defiThemeSourates,
-                                }),
+                                leading: Icon(icon, size: 24, color: c.green),
+                                label: _texts.of(key),
                                 selected: _theme == theme,
                                 onTap: () => setState(() => _theme = theme),
                               ),
                           ],
                         ),
-                        const SizedBox(height: 16),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: c.surface,
-                            borderRadius: BorderRadius.circular(16),
+                        SizedBox(height: roomy ? 20 : 12),
+                        _TimerCard(
+                          key: const ValueKey('defi-chrono'),
+                          title: _texts.of(QuizTextKeys.defiChrono, {
+                            's': rules.challengeTimerSeconds,
+                          }),
+                          subtitle: _texts.of(
+                            timer
+                                ? QuizTextKeys.defiChronoOui
+                                : QuizTextKeys.defiChronoNon,
                           ),
-                          child: QuizSwitchRow(
-                            key: const ValueKey('defi-chrono'),
-                            title: _texts.of(QuizTextKeys.defiChrono, {
-                              's': rules.challengeTimerSeconds,
-                            }),
-                            subtitle: _texts.of(
-                              timer
-                                  ? QuizTextKeys.defiChronoOui
-                                  : QuizTextKeys.defiChronoNon,
-                            ),
-                            value: timer,
-                            onChanged: widget.onTimer,
-                          ),
+                          value: timer,
+                          onChanged: widget.onTimer,
                         ),
                       ],
                     ),
@@ -172,7 +186,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
             SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                padding: EdgeInsets.fromLTRB(20, 8, 20, roomy ? 20 : 12),
                 child: QuizPrimaryButton(
                   key: const ValueKey('defi-start'),
                   icon: Icons.play_arrow_rounded,
@@ -195,7 +209,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
   }
 
   Widget _label(QuizColors c, QuizTextKey key) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: 6),
     child: Text(
       _texts.of(key),
       style: QuizTextStyles.poppins(
@@ -206,7 +220,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
     ),
   );
 
-  Widget _header(QuizColors c) {
+  Widget _header(QuizColors c, bool roomy) {
     final flawless = _mode == ChallengeMode.flawless;
     final lives = flawless ? 1 : widget.overview.rules.challengeLives;
     final record = widget.overview.records[_mode] ?? 0;
@@ -217,40 +231,42 @@ class _ChallengeViewState extends State<_ChallengeView> {
           end: Alignment.bottomCenter,
           colors: [c.greenDark, c.green],
         ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
       child: SafeArea(
         bottom: false,
-        child: Column(
+        child: Stack(
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(
-                  Icons.chevron_left_rounded,
-                  color: c.surface,
-                  size: 30,
-                ),
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-              ),
-            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+              padding: EdgeInsets.fromLTRB(
+                24,
+                roomy ? 18 : 6,
+                24,
+                roomy ? 26 : 18,
+              ),
               child: Column(
                 children: [
-                  ChallengeHearts(
-                    left: lives,
-                    total: lives,
-                    texts: _texts,
-                    size: 42,
+                  // The same height for one heart: nothing moves with the mode.
+                  SizedBox(
+                    height: roomy ? 74 : 62,
+                    child: Center(
+                      child: ChallengeHearts(
+                        left: lives,
+                        total: lives,
+                        texts: _texts,
+                        size: roomy ? 46 : 38,
+                        raised: true,
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: roomy ? 8 : 2),
                   Text(
                     _texts.of(QuizTextKeys.jeuxDefiTitre),
                     textAlign: TextAlign.center,
                     style: QuizTextStyles.poppins(
-                      size: 30,
+                      size: roomy ? 30 : 26,
                       weight: FontWeight.w800,
+                      height: 1.25,
                       color: c.surface,
                     ),
                   ),
@@ -261,26 +277,36 @@ class _ChallengeViewState extends State<_ChallengeView> {
                         : _texts.of(QuizTextKeys.defiIntro, {'n': lives}),
                     textAlign: TextAlign.center,
                     style: QuizTextStyles.poppins(
-                      size: 14.5,
-                      height: 1.45,
+                      size: roomy ? 14.5 : 13.5,
+                      height: 1.4,
                       color: c.onGreenSoft,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: roomy ? 18 : 12),
                   Container(
                     key: const ValueKey('defi-record'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: roomy ? 9 : 6,
                     ),
                     decoration: BoxDecoration(
-                      color: c.surface.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(16),
+                      color: c.gold,
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: c.goldStroke,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.emoji_events_outlined, color: c.goldSoft),
+                        Icon(
+                          Icons.emoji_events_rounded,
+                          size: 22,
+                          color: c.goldInk,
+                        ),
                         const SizedBox(width: 10),
                         Flexible(
                           child: Text(
@@ -294,7 +320,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                             style: QuizTextStyles.poppins(
                               size: 15,
                               weight: FontWeight.w700,
-                              color: c.surface,
+                              color: c.goldInk,
                             ),
                           ),
                         ),
@@ -304,7 +330,177 @@ class _ChallengeViewState extends State<_ChallengeView> {
                 ],
               ),
             ),
+            Positioned(
+              top: 0,
+              left: 0,
+              child: IconButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: Icon(
+                  Icons.chevron_left_rounded,
+                  color: c.surface,
+                  size: 30,
+                ),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Choices of the same width that fill the line, or one per line with a
+/// large font.
+class _ChoiceRow extends StatelessWidget {
+  const _ChoiceRow({required this.children, this.flexes});
+
+  final List<Widget> children;
+
+  /// Shares of the line, when the labels differ in length.
+  final List<int>? flexes;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: children,
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: [
+          for (final (i, child) in children.indexed)
+            Expanded(flex: flexes?[i] ?? 1, child: child),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChoiceTile extends StatelessWidget {
+  const _ChoiceTile({
+    super.key,
+    required this.leading,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final Widget leading;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          decoration: quizChoiceDecoration(c, selected: selected, radius: 18),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              leading,
+              const SizedBox(height: 6),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: QuizTextStyles.poppins(
+                  size: 13,
+                  weight: FontWeight.w700,
+                  height: 1.25,
+                  color: selected ? c.green : c.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The timer: its icon, what it does and its switch.
+class _TimerCard extends StatelessWidget {
+  const _TimerCard({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final radius = BorderRadius.circular(18);
+    return MergeSemantics(
+      child: Material(
+        color: c.surface,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: () => onChanged(!value),
+          excludeFromSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 18,
+                  backgroundColor: c.halo,
+                  child: Icon(Icons.timer_outlined, size: 20, color: c.onGold),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: QuizTextStyles.poppins(
+                          size: 14,
+                          weight: FontWeight.w700,
+                          height: 1.3,
+                          color: c.ink,
+                        ),
+                      ),
+                      Text(
+                        subtitle,
+                        style: QuizTextStyles.poppins(
+                          size: 12,
+                          height: 1.3,
+                          color: c.inkSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Switch(
+                  value: value,
+                  onChanged: onChanged,
+                  activeThumbColor: c.surface,
+                  activeTrackColor: c.green,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
