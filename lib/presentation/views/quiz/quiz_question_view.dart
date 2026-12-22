@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quran/quran.dart' as quran;
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/verse_text_service.dart';
@@ -305,21 +306,34 @@ class QuizQuestionView extends StatelessWidget {
     QuizItem item,
     int i, {
     required bool enabled,
-  }) => QuizAnswerButton(
-    key: ValueKey('answer-$i'),
-    letter: _letters[i],
-    text: item.choices[i].text,
-    // Format B of the surah tests: « Quel est ce verset en arabe ? »
-    arabic: item.game == 'epreuve' && item.context['format'] == 'B',
-    compact: item.choices.any((choice) => choice.text.length > 100),
-    state: _answerState(state, item, i),
-    onTap:
-        enabled &&
-            state.phase == QuizGamePhase.answering &&
-            state.help.removedChoice != i
-        ? () => context.read<QuizGameCubit>().answer(i)
-        : null,
-  );
+  }) {
+    // « De quelle sourate vient ce verset ? »: its number, its Arabic name.
+    final surah =
+        item.game == 'memorisation' && item.context['format'] == 'sourate'
+        ? int.tryParse((item.context['memo_refs'] ?? '').split(',')[i])
+        : null;
+    return QuizAnswerButton(
+      key: ValueKey('answer-$i'),
+      subtitle: surah == null
+          ? null
+          : texts.of(QuizTextKeys.memorisationSourateNumero, {'n': surah}),
+      arabicName: surah == null ? null : quran.getSurahNameArabic(surah),
+      letter: _letters[i],
+      text: item.choices[i].text,
+      // Format B of the surah tests: « Quel est ce verset en arabe ? »
+      arabic:
+          (item.game == 'epreuve' && item.context['format'] == 'B') ||
+          (item.game == 'memorisation' && item.context['format'] == 'suite'),
+      compact: item.choices.any((choice) => choice.text.length > 100),
+      state: _answerState(state, item, i),
+      onTap:
+          enabled &&
+              state.phase == QuizGamePhase.answering &&
+              state.help.removedChoice != i
+          ? () => context.read<QuizGameCubit>().answer(i)
+          : null,
+    );
+  }
 
   static QuizAnswerState _answerState(
     QuizGameState state,

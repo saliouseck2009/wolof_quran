@@ -96,6 +96,7 @@ void main() {
       'devine',
       'audio',
       'sourates',
+      'memorisation',
       'rappels',
       'invocations',
     ]);
@@ -132,6 +133,7 @@ void main() {
         'devine.json',
         'audio.json',
         'sourates.json',
+        'memorisation.json',
         'rappels.json',
         'invocations.json',
       ]),
@@ -302,6 +304,7 @@ void main() {
           'devine',
           'audio',
           'sourates',
+          'memorisation',
           'rappels',
           'invocations',
         ]);

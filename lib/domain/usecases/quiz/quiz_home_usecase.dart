@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../core/quiz/quiz_clock.dart';
 import '../../entities/practice/practice_summary.dart';
+import '../../entities/quiz/memorisation.dart';
 import '../../entities/quiz/progress/answer_outcome.dart';
 import '../../entities/quiz/quiz_features.dart';
 import '../../entities/quiz/session/quiz_session.dart';
@@ -11,6 +12,7 @@ import '../../repositories/quiz/recits_repository.dart';
 import '../practice_activity_usecases.dart';
 import 'collection_usecases.dart';
 import 'daily_question_usecases.dart';
+import 'memorisation_usecases.dart';
 import 'quiz_game_usecases.dart';
 import 'recit_overview_usecase.dart';
 
@@ -48,6 +50,9 @@ class QuizHome extends Equatable {
   /// installed.
   final int? completedSurahs;
 
+  /// The zone worked last and its success, with the names of the surahs.
+  final (MemoZone, MemoSuccess, Map<int, String>)? memorisation;
+
   const QuizHome({
     required this.state,
     required this.practice,
@@ -57,6 +62,7 @@ class QuizHome extends Equatable {
     required this.recits,
     required this.features,
     this.completedSurahs,
+    this.memorisation,
   });
 
   @override
@@ -69,6 +75,8 @@ class QuizHome extends Equatable {
     recits,
     features,
     completedSurahs,
+    memorisation?.$1,
+    memorisation?.$2,
   ];
 }
 
@@ -81,6 +89,7 @@ class LoadQuizHomeUseCase {
   final CountDueReviewsUseCase _countDue;
   final PickDailyQuestionUseCase _pickDaily;
   final LoadCollectionUseCase? _collection;
+  final LoadMemorisationUseCase? _memorisation;
 
   LoadQuizHomeUseCase(
     this._recits,
@@ -89,7 +98,9 @@ class LoadQuizHomeUseCase {
     this._clock,
     this._practice, {
     LoadCollectionUseCase? collection,
+    LoadMemorisationUseCase? memorisation,
   }) : _collection = collection,
+       _memorisation = memorisation,
        _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
        _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
 
@@ -123,6 +134,9 @@ class LoadQuizHomeUseCase {
       features: features,
       completedSurahs: features.isAvailable(QuizFeature.collection)
           ? (await _collection?.call())?.completedCount
+          : null,
+      memorisation: features.isAvailable(QuizFeature.memorisation)
+          ? await _memorisation?.lastZone()
           : null,
     );
   }

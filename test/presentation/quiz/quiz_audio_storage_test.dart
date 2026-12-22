@@ -105,7 +105,7 @@ void main() {
   ) async {
     await openSettings(tester);
 
-    expect(find.text('RÉCITATION (DEVINE LA SOURATE)'), findsOneWidget);
+    expect(find.text('RÉCITATION DANS LES JEUX'), findsOneWidget);
     expect(
       find.text("Abdallah Basfar · d'autres récitateurs bientôt"),
       findsOneWidget,

@@ -23,6 +23,9 @@ import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.d
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/surah_test_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/surah_test_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
+import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
+import 'package:wolof_quran/core/services/reminder_audio.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/medal_usecases.dart';
@@ -63,6 +66,9 @@ class QuizGameHarness {
     progress,
     clock,
     surahFacts: surahFacts,
+    memorisation: memorisationRepository,
+    epreuve: epreuve,
+    texts: QuizTextsRepositoryImpl(dist.store),
     random: Random(11),
   );
   late final SurahFactsRepositoryImpl surahFacts = SurahFactsRepositoryImpl(
@@ -101,6 +107,25 @@ class QuizGameHarness {
     ),
     mistakes: LoadSurahTestMistakesUseCase(progress),
     audio: () => null,
+  );
+  late final MemorisationRepositoryImpl memorisationRepository =
+      MemorisationRepositoryImpl(dist.store);
+
+  /// The recitation the screens use; none by default.
+  ReminderAudio? audio;
+
+  late final MemorisationServices memorisation = MemorisationServices(
+    load: LoadMemorisationUseCase(memorisationRepository, surahFacts, progress),
+    start: StartMemorisationUseCase(
+      memorisationRepository,
+      surahFacts,
+      QuizTextsRepositoryImpl(dist.store),
+      rules,
+      progress,
+      clock,
+      random: Random(29),
+    ),
+    audio: () => audio,
   );
   late final StartCollectionUseCase startCollection = StartCollectionUseCase(
     surahFacts,
@@ -215,10 +240,12 @@ extension QuizGameHarnessServices on QuizGameHarness {
         this.clock,
         practice,
         collection: collection,
+        memorisation: memorisation.load,
       ),
       collection: collection,
       startCollection: startCollection,
       surahTests: surahTests,
+      memorisation: memorisation,
       settings: settings,
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),

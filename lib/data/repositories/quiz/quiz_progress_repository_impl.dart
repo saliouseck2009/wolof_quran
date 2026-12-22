@@ -82,6 +82,10 @@ class QuizProgressRepositoryImpl implements QuizProgressRepository {
       _local.correctKnowledgeKeys(prefix);
 
   @override
+  Future<Map<String, bool>> lastAnswers(String prefix) =>
+      _local.lastAnswers(prefix);
+
+  @override
   Future<void> abandon(String sessionId) =>
       _local.abandon(sessionId, _clock.nowUtc().millisecondsSinceEpoch);
 

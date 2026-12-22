@@ -11,6 +11,7 @@ import '../../../domain/usecases/practice_activity_usecases.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
+import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
@@ -47,6 +48,7 @@ class QuizServices {
   final LoadCollectionUseCase? collection;
   final StartCollectionUseCase? startCollection;
   final SurahTestServices? surahTests;
+  final MemorisationServices? memorisation;
 
   const QuizServices({
     required this.textsRepository,
@@ -71,6 +73,7 @@ class QuizServices {
     this.collection,
     this.startCollection,
     this.surahTests,
+    this.memorisation,
   });
 
   static QuizServices get registered => locator<QuizServices>();
@@ -107,6 +110,21 @@ class SurahTestServices {
     required this.load,
     required this.start,
     required this.mistakes,
+    required this.audio,
+  });
+}
+
+/// What the memorisation game uses besides the engine.
+class MemorisationServices {
+  final LoadMemorisationUseCase load;
+  final StartMemorisationUseCase start;
+
+  /// The recitation; null when it is not available (tests).
+  final ReminderAudio? Function() audio;
+
+  const MemorisationServices({
+    required this.load,
+    required this.start,
     required this.audio,
   });
 }

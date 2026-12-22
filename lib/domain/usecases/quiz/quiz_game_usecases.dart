@@ -18,7 +18,9 @@ import '../../repositories/quiz/quiz_texts_repository.dart';
 import '../../repositories/quiz/devine_repository.dart';
 import '../../repositories/quiz/epreuve_repository.dart';
 import '../../repositories/quiz/surah_facts_repository.dart';
+import '../../repositories/quiz/memorisation_repository.dart';
 import 'collection_usecases.dart';
+import 'memorisation_usecases.dart';
 import '../../repositories/quiz/recits_repository.dart';
 import 'quiz_review_variants.dart';
 
@@ -192,6 +194,7 @@ class StartRevisionUseCase {
   final EpreuveRepository? _epreuve;
   final QuizTextsRepository? _texts;
   final SurahFactsRepository? _surahFacts;
+  final MemorisationRepository? _memorisation;
   final Random _random;
   final Uuid _uuid;
 
@@ -204,12 +207,14 @@ class StartRevisionUseCase {
     EpreuveRepository? epreuve,
     QuizTextsRepository? texts,
     SurahFactsRepository? surahFacts,
+    MemorisationRepository? memorisation,
     Random? random,
     Uuid uuid = const Uuid(),
   }) : _devine = devine,
        _epreuve = epreuve,
        _texts = texts,
        _surahFacts = surahFacts,
+       _memorisation = memorisation,
        _random = random ?? Random(),
        _uuid = uuid;
 
@@ -262,6 +267,23 @@ class StartRevisionUseCase {
         final item = facts == null
             ? null
             : surahReviewItem(card, facts, _random);
+        if (item != null) items.add(item);
+        continue;
+      }
+      if (value.startsWith('memo:') &&
+          _memorisation != null &&
+          _surahFacts != null &&
+          _texts != null) {
+        final catalog = await _memorisation.catalog();
+        final item = catalog == null
+            ? null
+            : memoReviewItem(
+                card,
+                catalog,
+                await memoSurahNames(_surahFacts),
+                await _texts.texts(),
+                _random,
+              );
         if (item != null) items.add(item);
         continue;
       }

@@ -125,7 +125,7 @@ class _RevisionCueState extends State<RevisionCue> {
       );
     }
     final item = widget.item;
-    final lead = item.game == 'epreuve'
+    final lead = item.context.containsKey('revision_lead')
         ? item.context['revision_lead'] ?? ''
         : [
             for (var ayah = item.link.ayah; ayah <= item.link.ayahEnd; ayah++)

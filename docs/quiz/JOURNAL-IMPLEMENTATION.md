@@ -289,9 +289,9 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 | C1 | Collection | Fait, point A à valider | 6c53844 | Base v9 (`createVersion9`, migration v8 testée avec une partie en cours, un rappel gardé et un record). `SurahFactsRepository`, `LoadCollectionUseCase`, `StartCollectionUseCase`. FunColl, FunCollVide, FunCollFiche, FunCollQ, FunCollFin, tuile de l'accueil, cartes `sourate:` en révision. 10 tests d'acceptation sur le vrai contenu, 8 tests d'écrans dont 320 de large et police ×2. |
 | C2 | Épreuve | Fait, point B à valider | 088cdf2 | `SurahTestPlan` (parties, tirage), `SurahTestRepository`, `LoadSurahTestUseCase`, `StartSurahTestUseCase`, `LoadSurahTestMistakesUseCase`. FunEpreuve, FunEpreuveParts, FunEpreuveQ1/Q2 et leurs résultats, FunEpreuveFin, FunEpreuveRate, « Mes erreurs ». 19 tests de règles et d'enregistrement sur le vrai contenu, 8 tests d'écrans dont 320 de large et police ×2. |
 | C3 | Médaille de sourate | Fait, point B à valider | 088cdf2 | Même commit que C2 (fichiers communs). Pages de médaille et de partage communes aux récits et aux sourates, groupe « Sourates du Coran » de FunMedailles, carte de la fiche, cadre doré dans la grille, bilan de « Recommencer à zéro ». |
-| M1 | Zones de mémorisation | À faire | |  |
-| M2 | Générateur de questions | À faire | |  |
-| M3 | Écrans et bilan de mémorisation | À faire | |  |
+| M1 | Zones de mémorisation | Fait, point C à valider | COMMIT_M | Pack `memorisation` installé par l'app. `MemoCatalog`, `MemoZone`, `MemorisationRepository`, `LoadMemorisationUseCase`. FunMemoZone : 5 onglets, plusieurs cases, petites zones avec élargissement, partie en cours. |
+| M2 | Générateur de questions | Fait, point C à valider | COMMIT_M | `MemoGenerator`, testé sur les 6 236 versets : bon verset toujours présent, trois textes différents, zones d'une seule sourate, refrains, versets identiques ailleurs. 13 tests d'acceptation, 11 tests d'enregistrement et de révision. |
+| M3 | Écrans et bilan de mémorisation | Fait, point C à valider | COMMIT_M | Même commit que M1 et M2 (fichiers communs). FunMemoSourate, FunMemoSuite, FunMemoBilan, cartes `memo:` en révision, tuile de l'accueil, ligne de « Tout recommencer ». 8 tests d'écrans, dont 320 de large et texte ×2 autour de 2:282. |
 | A7 | Téléchargement par juz | À faire | |  |
 | Q5 | Recette | À faire | |  |
 
@@ -323,6 +323,16 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
 
+- (22/12, M2) « Quel verset vient après ? » est posée seulement si le verset suivant est aussi dans la zone. Un refrain est montré avec le verset d'avant. Les textes sont comparés par leurs lettres seules : deux versets qui ne diffèrent que par une voyelle ou un signe de pause ne sont jamais proposés ensemble.
+- (22/12, M2) Les deux formats sont tirés à parts égales quand la zone le permet. Une nouvelle série sur la même zone garde les versets de la précédente pour la fin.
+- (22/12, M1) Petite zone (moins de 5 questions) : élargir est proposé, la série réduite reste jouable. Al-Ikhlas donne 3 questions, Al-Kawthar 2.
+- (22/12, M1) Une seule partie de mémorisation en cours. En commencer une autre demande confirmation et arrête la première ; ses réponses restent enregistrées.
+- (22/12, M3) « Réussite aux exercices » compte la dernière réponse à chaque verset, quel que soit le format. Le second essai d'une révision ne compte pas, la réponse vient d'être montrée.
+- (22/12, M3) La note « Attention, des versets se ressemblent » n'apparaît que si c'est vrai, la note « toutes de la zone » aussi. La maquette les affiche toujours.
+- (22/12, M3) « Confusion à travailler » montre au plus trois paires, et seulement des versets qui se ressemblent vraiment.
+- (22/12, M3) Avant la réponse, seule la récitation est proposée : le tafsir en wolof pourrait donner la sourate. Il revient avec le résultat.
+- (22/12, M3) Les versets s'affichent en entier dans les réponses, même les très longs (2:282 dépasse l'écran). Couper le texte pourrait cacher la différence entre deux versets.
+- (22/12, M3) Le groupe des réglages s'appelle « RÉCITATION DANS LES JEUX » au lieu de « RÉCITATION (DEVINE LA SOURATE) ».
 - (21/12, C3) « Mes médailles » montre seulement les médailles de sourates **gagnées** : 114 pièces grises cacheraient les autres. Ouverte depuis la collection, la page met les sourates avant les récits.
 - (21/12, C3) Une sourate avec médaille a un cadre doré dans la grille des 114.
 - (21/12, C2) Une épreuve ratée bloque l'essai suivant tant que ses versets ne sont pas relus, même si l'on quitte l'écran. Les versets se lisent un par un ; l'écoute est proposée, pas obligatoire.
@@ -466,6 +476,81 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `memorisation.titre` | Mémorisation | Mémorisation (M1 à M3) |
+| `memorisation.arabe` | حفظ | Mémorisation (M1 à M3) |
+| `memorisation.retour` | Revenir à ma partie | Mémorisation (M1 à M3) |
+| `memorisation.tuile_texte` | Teste ce que tu connais par cœur | Mémorisation (M1 à M3) |
+| `memorisation.tuile_zone` | {zone} · {p} % de réussite | Mémorisation (M1 à M3) |
+| `memorisation.ou` | Où veux-tu te tester ? | Mémorisation (M1 à M3) |
+| `memorisation.onglet_sourates` | Sourates | Mémorisation (M1 à M3) |
+| `memorisation.onglet_juz` | Juz | Mémorisation (M1 à M3) |
+| `memorisation.onglet_hizb` | Hizb | Mémorisation (M1 à M3) |
+| `memorisation.onglet_quart` | Quart | Mémorisation (M1 à M3) |
+| `memorisation.onglet_tout` | Tout | Mémorisation (M1 à M3) |
+| `memorisation.zone_juz` | Juz {n} | Mémorisation (M1 à M3) |
+| `memorisation.zone_hizb` | Hizb {n} | Mémorisation (M1 à M3) |
+| `memorisation.zone_quart` | Quart {n} | Mémorisation (M1 à M3) |
+| `memorisation.zone_tout` | Tout le Coran | Mémorisation (M1 à M3) |
+| `memorisation.zone_juz_plusieurs` | {n} juz | Mémorisation (M1 à M3) |
+| `memorisation.zone_hizb_plusieurs` | {n} hizb | Mémorisation (M1 à M3) |
+| `memorisation.zone_quart_plusieurs` | {n} quarts | Mémorisation (M1 à M3) |
+| `memorisation.zone_sourates_plusieurs` | {n} sourates | Mémorisation (M1 à M3) |
+| `memorisation.resume_sourates` | {n} sourates | Mémorisation (M1 à M3) |
+| `memorisation.resume_sourates_une` | 1 sourate | Mémorisation (M1 à M3) |
+| `memorisation.resume_versets` | {n} versets | Mémorisation (M1 à M3) |
+| `memorisation.deja_travaille` | Déjà travaillé | Mémorisation (M1 à M3) |
+| `memorisation.choisir` | Choisis au moins une zone | Mémorisation (M1 à M3) |
+| `memorisation.recitation` | Récitation : {recitateur} | Mémorisation (M1 à M3) |
+| `memorisation.niveau` | Niveau | Mémorisation (M1 à M3) |
+| `memorisation.normal` | Normal | Mémorisation (M1 à M3) |
+| `memorisation.normal_texte` | Mauvaises réponses prises dans la zone | Mémorisation (M1 à M3) |
+| `memorisation.pieges` | Pièges | Mémorisation (M1 à M3) |
+| `memorisation.pieges_texte` | Des versets qui se ressemblent | Mémorisation (M1 à M3) |
+| `memorisation.nombre` | Nombre de questions | Mémorisation (M1 à M3) |
+| `memorisation.possibles` | {n} questions possibles sur cette zone. | Mémorisation (M1 à M3) |
+| `memorisation.possibles_une` | 1 question possible sur cette zone. | Mémorisation (M1 à M3) |
+| `memorisation.aucune` | Cette zone est trop courte pour poser une question. | Mémorisation (M1 à M3) |
+| `memorisation.elargir` | Elle est toute petite. Tu peux l'élargir : | Mémorisation (M1 à M3) |
+| `memorisation.elargir_voisines` | Ajouter les sourates voisines | Mémorisation (M1 à M3) |
+| `memorisation.elargir_zone` | Prendre {zone} | Mémorisation (M1 à M3) |
+| `memorisation.commencer` | Commencer · {zone} · {n} questions | Mémorisation (M1 à M3) |
+| `memorisation.commencer_une` | Commencer · {zone} · 1 question | Mémorisation (M1 à M3) |
+| `memorisation.en_cours_titre` | Tu as une partie en cours | Mémorisation (M1 à M3) |
+| `memorisation.en_cours_texte` | {zone} · question {q} sur {total} | Mémorisation (M1 à M3) |
+| `memorisation.reprendre` | Reprendre | Mémorisation (M1 à M3) |
+| `memorisation.nouvelle` | Nouvelle partie | Mémorisation (M1 à M3) |
+| `memorisation.nouvelle_texte` | La partie en cours s'arrêtera là. Tes réponses déjà données restent enregistrées. | Mémorisation (M1 à M3) |
+| `memorisation.question_sourate` | De quelle sourate vient ce verset ? | Mémorisation (M1 à M3) |
+| `memorisation.question_suite` | Quel verset vient après ? | Mémorisation (M1 à M3) |
+| `memorisation.sourate_numero` | Sourate {n} | Mémorisation (M1 à M3) |
+| `memorisation.note_zone` | Les propositions viennent toutes de la zone choisie. | Mémorisation (M1 à M3) |
+| `memorisation.note_pieges` | Attention, des versets se ressemblent. | Mémorisation (M1 à M3) |
+| `memorisation.note_refrain` | Ce verset revient plusieurs fois : le verset d'avant est affiché aussi. | Mémorisation (M1 à M3) |
+| `memorisation.verset_avant` | Le verset d'avant | Mémorisation (M1 à M3) |
+| `memorisation.suite_bon` | C'est bien le verset {ref}. | Mémorisation (M1 à M3) |
+| `memorisation.suite_faux` | La suite était le verset {ref}. | Mémorisation (M1 à M3) |
+| `memorisation.sourate_bon` | C'est bien {sourate}, verset {n}. | Mémorisation (M1 à M3) |
+| `memorisation.sourate_faux` | Il vient de {sourate}, verset {n}. | Mémorisation (M1 à M3) |
+| `memorisation.verset_affiche` | LE VERSET | Mémorisation (M1 à M3) |
+| `memorisation.verset_suivant` | LA SUITE | Mémorisation (M1 à M3) |
+| `memorisation.explication_suite` | Après {avant} vient {apres}. | Mémorisation (M1 à M3) |
+| `memorisation.explication_sourate` | C'est le verset {n} de {sourate}. | Mémorisation (M1 à M3) |
+| `memorisation.bilan_titre` | {zone} · niveau {niveau} | Mémorisation (M1 à M3) |
+| `memorisation.bilan_reussite` | Réussite aux exercices : {p} % | Mémorisation (M1 à M3) |
+| `memorisation.bilan_ecart_plus` | (+{n}) | Mémorisation (M1 à M3) |
+| `memorisation.bilan_ecart_moins` | (−{n}) | Mémorisation (M1 à M3) |
+| `memorisation.bilan_vus` | sur {vus} versets vus, zone de {total} | Mémorisation (M1 à M3) |
+| `memorisation.bilan_vus_un` | sur 1 verset vu, zone de {total} | Mémorisation (M1 à M3) |
+| `memorisation.bilan_par_sourate` | Par sourate | Mémorisation (M1 à M3) |
+| `memorisation.bilan_confusion` | CONFUSION À TRAVAILLER | Mémorisation (M1 à M3) |
+| `memorisation.bilan_confusions` | CONFUSIONS À TRAVAILLER | Mémorisation (M1 à M3) |
+| `memorisation.bilan_erreurs` | {n} versets ratés sont envoyés dans ta révision. | Mémorisation (M1 à M3) |
+| `memorisation.bilan_erreurs_une` | 1 verset raté est envoyé dans ta révision. | Mémorisation (M1 à M3) |
+| `memorisation.bilan_sans_faute` | Aucune erreur : rien à revoir. | Mémorisation (M1 à M3) |
+| `memorisation.recommencer` | Rejouer cette zone | Mémorisation (M1 à M3) |
+| `memorisation.changer` | Changer de zone | Mémorisation (M1 à M3) |
+| `dialogues.reset_memorisation` / `_un` | {n} versets testés en mémorisation / 1 verset testé en mémorisation | FunReset |
+| `reglages.groupe_recitation` (modifiée) | RÉCITATION DANS LES JEUX | FunReglages |
 | `epreuve.titre` | Épreuve de la sourate | Épreuve et médaille (C2, C3) |
 | `epreuve.a_gagner` | MÉDAILLE À GAGNER | Épreuve et médaille (C2, C3) |
 | `epreuve.regle` | {n} questions sur ses versets. Réussis-en au moins {seuil} pour gagner la médaille. | Épreuve et médaille (C2, C3) |

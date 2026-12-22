@@ -12,6 +12,7 @@ import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/surah_test_verse_card.dart';
 import 'collection_page.dart';
@@ -225,63 +226,21 @@ class _SurahTestGameState extends State<_SurahTestGame> {
             key: ValueKey('result-${item.questionId}'),
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
             children: [
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: right ? c.successBackground : c.errorBackground,
-                  borderRadius: BorderRadius.circular(18),
+              QuizResultBanner(
+                right: right,
+                title: _texts.of(
+                  right
+                      ? QuizTextKeys.epreuveResultatBon
+                      : QuizTextKeys.epreuveResultatFaux,
                 ),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: right ? c.success : c.error,
-                      child: Icon(
-                        right ? Icons.check_rounded : Icons.close_rounded,
-                        color: c.surface,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _texts.of(
-                              right
-                                  ? QuizTextKeys.epreuveResultatBon
-                                  : QuizTextKeys.epreuveResultatFaux,
-                            ),
-                            style: QuizTextStyles.poppins(
-                              size: 20,
-                              weight: FontWeight.w700,
-                              color: right ? c.onSuccess : c.onError,
-                            ),
-                          ),
-                          Text(
-                            right
-                                ? _texts.of(
-                                    QuizTextKeys.epreuveResultatBonTexte,
-                                    {
-                                      'sourate': _name(item.link.surah),
-                                      'n': item.link.ayah,
-                                    },
-                                  )
-                                : _texts.of(
-                                    QuizTextKeys.epreuveResultatFauxTexte,
-                                    {'lettre': 'ABC'[item.correctIndex]},
-                                  ),
-                            style: QuizTextStyles.poppins(
-                              size: 13.5,
-                              weight: FontWeight.w600,
-                              color: right ? c.onSuccess : c.onError,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                text: right
+                    ? _texts.of(QuizTextKeys.epreuveResultatBonTexte, {
+                        'sourate': _name(item.link.surah),
+                        'n': item.link.ayah,
+                      })
+                    : _texts.of(QuizTextKeys.epreuveResultatFauxTexte, {
+                        'lettre': 'ABC'[item.correctIndex],
+                      }),
               ),
               const SizedBox(height: 12),
               card(item.correctIndex),

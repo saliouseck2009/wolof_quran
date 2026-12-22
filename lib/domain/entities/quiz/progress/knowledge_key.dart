@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../memorisation.dart';
+
 /// What a review card is about: one piece of knowledge, whatever the
 /// wording that presents it. Variants of a question are only
 /// presentations of the same knowledge and share its card.
@@ -33,6 +35,11 @@ class KnowledgeKey extends Equatable {
   factory KnowledgeKey.sourate(String factId) =>
       KnowledgeKey._('sourate:$factId');
 
+  /// A verse of the memorisation game: which surah it is from, or which
+  /// verse follows it: `memo:<surah>:<ayah>:<sourate|suite>`.
+  factory KnowledgeKey.memo(int surah, int ayah, MemoFormat format) =>
+      KnowledgeKey._('memo:$surah:$ayah:${format.id}');
+
   /// Reads a stored key. Throws [FormatException] for an unknown kind.
   factory KnowledgeKey.parse(String value) {
     final separator = value.indexOf(':');
@@ -48,6 +55,7 @@ class KnowledgeKey extends Equatable {
     'epreuve': 'epreuve',
     'devine': 'devine',
     'sourate': 'sourates',
+    'memo': 'memorisation',
   };
 
   /// The game the knowledge comes from (`recits` for `recit:…`).

@@ -38,6 +38,12 @@ class QuizAnswerButton extends StatelessWidget {
   /// Smaller text: a long verse among the answers.
   final bool compact;
 
+  /// Under the text (« Sourate 78 »).
+  final String? subtitle;
+
+  /// At the end of the line: the Arabic name of a surah.
+  final String? arabicName;
+
   const QuizAnswerButton({
     super.key,
     required this.letter,
@@ -46,6 +52,8 @@ class QuizAnswerButton extends StatelessWidget {
     this.onTap,
     this.arabic = false,
     this.compact = false,
+    this.subtitle,
+    this.arabicName,
   });
 
   @override
@@ -94,7 +102,7 @@ class QuizAnswerButton extends StatelessWidget {
       button: true,
       enabled: onTap != null,
       selected: state == QuizAnswerState.selected,
-      label: '$letter. $text',
+      label: subtitle == null ? '$letter. $text' : '$letter. $text, $subtitle',
       excludeSemantics: true,
       child: GestureDetector(
         onTap: onTap,
@@ -127,22 +135,45 @@ class QuizAnswerButton extends StatelessWidget {
               ),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(
-                  text,
-                  textDirection: arabic ? TextDirection.rtl : null,
-                  textAlign: arabic ? TextAlign.right : null,
-                  style: arabic
-                      ? QuizTextStyles.arabic(size: 23, color: textInk)
-                      : QuizTextStyles.poppins(
-                          size: compact ? 14 : 16,
-                          weight: FontWeight.w600,
-                          color: textInk,
-                          decoration: removed
-                              ? TextDecoration.lineThrough
-                              : null,
+                child: Column(
+                  crossAxisAlignment: arabic
+                      ? CrossAxisAlignment.stretch
+                      : CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      text,
+                      textDirection: arabic ? TextDirection.rtl : null,
+                      textAlign: arabic ? TextAlign.right : null,
+                      style: arabic
+                          ? QuizTextStyles.arabic(size: 23, color: textInk)
+                          : QuizTextStyles.poppins(
+                              size: compact ? 14 : 16,
+                              weight: FontWeight.w600,
+                              color: textInk,
+                              decoration: removed
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                    ),
+                    if (subtitle case final subtitle?)
+                      Text(
+                        subtitle,
+                        style: QuizTextStyles.poppins(
+                          size: 12.5,
+                          color: removed ? textInk : c.inkSecondary,
                         ),
+                      ),
+                  ],
                 ),
               ),
+              if (arabicName case final name?) ...[
+                const SizedBox(width: 10),
+                Text(
+                  name,
+                  textDirection: TextDirection.rtl,
+                  style: QuizTextStyles.arabic(size: 22, color: textInk),
+                ),
+              ],
             ],
           ),
         ),

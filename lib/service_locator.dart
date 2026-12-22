@@ -90,6 +90,7 @@ import 'data/repositories/quiz/quiz_texts_repository_impl.dart';
 import 'data/repositories/quiz/recits_repository_impl.dart';
 import 'data/repositories/quiz/devine_repository_impl.dart';
 import 'data/repositories/quiz/epreuve_repository_impl.dart';
+import 'data/repositories/quiz/memorisation_repository_impl.dart';
 import 'data/repositories/quiz/quiz_audio_storage_repository_impl.dart';
 import 'data/datasources/daily_activity_local_data_source.dart';
 import 'data/repositories/practice_activity_repository_impl.dart';
@@ -106,6 +107,8 @@ import 'domain/repositories/quiz/recits_repository.dart';
 import 'domain/repositories/quiz/devine_repository.dart';
 import 'domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import 'domain/repositories/quiz/epreuve_repository.dart';
+import 'domain/repositories/quiz/memorisation_repository.dart';
+import 'domain/usecases/quiz/memorisation_usecases.dart';
 import 'domain/usecases/quiz/prepare_quiz_content_usecase.dart';
 import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/medal_usecases.dart';
@@ -328,6 +331,9 @@ void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<SurahFactsRepository>(
     () => SurahFactsRepositoryImpl(locator<QuizContentStore>()),
   );
+  locator.registerLazySingleton<MemorisationRepository>(
+    () => MemorisationRepositoryImpl(locator<QuizContentStore>()),
+  );
   locator.registerLazySingleton<EpreuveRepository>(
     () => EpreuveRepositoryImpl(locator<QuizContentStore>()),
   );
@@ -399,6 +405,11 @@ void _registerQuiz(SharedPreferences prefs) {
       progress,
       surahTests,
     );
+    final memorisation = LoadMemorisationUseCase(
+      locator<MemorisationRepository>(),
+      locator<SurahFactsRepository>(),
+      progress,
+    );
     return QuizServices(
       textsRepository: locator<QuizTextsRepository>(),
       recits: recits,
@@ -415,8 +426,23 @@ void _registerQuiz(SharedPreferences prefs) {
         epreuve: locator<EpreuveRepository>(),
         texts: locator<QuizTextsRepository>(),
         surahFacts: locator<SurahFactsRepository>(),
+        memorisation: locator<MemorisationRepository>(),
       ),
       collection: collection,
+      memorisation: MemorisationServices(
+        load: memorisation,
+        start: StartMemorisationUseCase(
+          locator<MemorisationRepository>(),
+          locator<SurahFactsRepository>(),
+          locator<QuizTextsRepository>(),
+          rules,
+          progress,
+          clock,
+        ),
+        audio: () => locator.isRegistered<ReminderAudio>()
+            ? locator<ReminderAudio>()
+            : null,
+      ),
       surahTests: SurahTestServices(
         repository: surahTests,
         epreuve: locator<EpreuveRepository>(),
@@ -462,6 +488,7 @@ void _registerQuiz(SharedPreferences prefs) {
         clock,
         locator<LoadPracticeSummaryUseCase>(),
         collection: collection,
+        memorisation: memorisation,
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),

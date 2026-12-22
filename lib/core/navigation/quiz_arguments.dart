@@ -1,3 +1,4 @@
+import '../../domain/entities/quiz/memorisation.dart';
 import '../../domain/entities/quiz/session/quiz_session.dart';
 import '../../domain/entities/quiz/surah_test.dart';
 
@@ -68,6 +69,31 @@ class SurahTestEndArguments {
   final QuizSession session;
 
   const SurahTestEndArguments(this.session);
+}
+
+class MemorisationGameArguments {
+  /// The zone of a new game; the game in progress when null.
+  final MemoZone? zone;
+  final int count;
+  final bool traps;
+
+  const MemorisationGameArguments({
+    required MemoZone this.zone,
+    required this.count,
+    required this.traps,
+  });
+
+  const MemorisationGameArguments.resume()
+    : zone = null,
+      count = 0,
+      traps = false;
+}
+
+class MemorisationEndArguments {
+  /// The finished game.
+  final QuizSession session;
+
+  const MemorisationEndArguments(this.session);
 }
 
 class CollectionGameArguments {

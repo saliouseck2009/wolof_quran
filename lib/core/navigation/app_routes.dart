@@ -26,6 +26,8 @@ import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
@@ -238,6 +240,23 @@ class AppRoutes {
         if (args is! SurahTestEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: SurahTestEndPage(session: args.session),
+          settings: settings,
+        );
+      case MemorisationPage.routeName:
+        return _materialRoute(
+          view: const MemorisationPage(),
+          settings: settings,
+        );
+      case MemorisationGamePage.routeName:
+        if (args is! MemorisationGameArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MemorisationGamePage(arguments: args),
+          settings: settings,
+        );
+      case MemorisationEndPage.routeName:
+        if (args is! MemorisationEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MemorisationEndPage(session: args.session),
           settings: settings,
         );
       case CollectionPage.routeName:

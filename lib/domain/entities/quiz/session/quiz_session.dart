@@ -27,7 +27,10 @@ enum QuizSessionKind {
   collection('collection'),
 
   /// The test on the verses of a surah, or of one of its parts.
-  surahTest('epreuve');
+  surahTest('epreuve'),
+
+  /// Verses of a zone the player knows by heart: one game at a time.
+  memorisation('memorisation');
 
   final String storageName;
 
@@ -100,6 +103,8 @@ class QuizGameParams extends Equatable {
   static const QuizGameParams collection = devine;
 
   static const QuizGameParams surahTest = devine;
+
+  static const QuizGameParams memorisation = devine;
 
   static const QuizGameParams revision = QuizGameParams(
     helpsAllowed: true,

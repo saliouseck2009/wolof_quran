@@ -19,7 +19,7 @@ class SurahTestVerseCard extends StatelessWidget {
     required this.surah,
     required this.ayah,
     required this.reference,
-    required this.french,
+    this.french,
     required this.texts,
     required this.audio,
     this.tone = SurahTestVerseTone.plain,
@@ -31,7 +31,9 @@ class SurahTestVerseCard extends StatelessWidget {
 
   /// « Al-Mulk · 67:3 ».
   final String reference;
-  final String french;
+
+  /// Its translation, when the game has it.
+  final String? french;
   final QuizTexts texts;
   final ReminderAudio? audio;
   final SurahTestVerseTone tone;
@@ -98,15 +100,17 @@ class SurahTestVerseCard extends StatelessWidget {
             textAlign: TextAlign.right,
             style: QuizTextStyles.arabic(size: 24, color: c.ink),
           ),
-          const SizedBox(height: 6),
-          Text(
-            french,
-            style: QuizTextStyles.poppins(
-              size: 14,
-              color: c.inkBody,
-              height: 1.5,
+          if (french case final french?) ...[
+            const SizedBox(height: 6),
+            Text(
+              french,
+              style: QuizTextStyles.poppins(
+                size: 14,
+                color: c.inkBody,
+                height: 1.5,
+              ),
             ),
-          ),
+          ],
           if (audio case final audio?)
             Padding(
               padding: const EdgeInsets.only(top: 10),
@@ -131,6 +135,7 @@ class SurahTestVerseAudio extends StatefulWidget {
     required this.ayah,
     required this.texts,
     required this.audio,
+    this.tafsir = true,
   });
 
   final int surah;
@@ -138,15 +143,17 @@ class SurahTestVerseAudio extends StatefulWidget {
   final QuizTexts texts;
   final ReminderAudio audio;
 
+  /// Offers the tafsir too: it would give away an answer to come.
+  final bool tafsir;
+
   @override
   State<SurahTestVerseAudio> createState() => _SurahTestVerseAudioState();
 }
 
 class _SurahTestVerseAudioState extends State<SurahTestVerseAudio> {
-  late final Future<TafsirVerseFile?> _tafsir = widget.audio.tafsirFile(
-    widget.surah,
-    widget.ayah,
-  );
+  late final Future<TafsirVerseFile?> _tafsir = widget.tafsir
+      ? widget.audio.tafsirFile(widget.surah, widget.ayah)
+      : Future.value();
 
   String get _key => '${widget.surah}:${widget.ayah}';
 

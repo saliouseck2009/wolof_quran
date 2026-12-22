@@ -4,6 +4,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_settings_rows.dart';
@@ -268,12 +269,16 @@ class ResetSummary {
   final int surahs;
   final int surahMedals;
 
+  /// Verses asked in the memorisation game.
+  final int memorisedVerses;
+
   const ResetSummary({
     required this.medals,
     required this.stars,
     required this.dueReviews,
     this.surahs = 0,
     this.surahMedals = 0,
+    this.memorisedVerses = 0,
   });
 
   static Future<ResetSummary> load(QuizServices services) async {
@@ -290,6 +295,9 @@ class ResetSummary {
       surahs: collection?.completedCount ?? 0,
       surahMedals:
           collection?.surahs.where((s) => s.medalAt != null).length ?? 0,
+      memorisedVerses: memoLastByVerse(
+        await services.progress.lastAnswers('memo:'),
+      ).length,
     );
   }
 }
@@ -324,6 +332,12 @@ class ResetSheet extends StatelessWidget {
             ? texts.of(QuizTextKeys.dialoguesResetMedaillesSouratesUne)
             : texts.of(QuizTextKeys.dialoguesResetMedaillesSourates, {
                 'n': s.surahMedals,
+              }),
+      if (s.memorisedVerses > 0)
+        s.memorisedVerses == 1
+            ? texts.of(QuizTextKeys.dialoguesResetMemorisationUn)
+            : texts.of(QuizTextKeys.dialoguesResetMemorisation, {
+                'n': s.memorisedVerses,
               }),
       texts.of(QuizTextKeys.dialoguesResetRevisions),
     ];

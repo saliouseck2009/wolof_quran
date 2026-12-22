@@ -170,6 +170,11 @@ abstract class QuizProgressRepository {
   /// without help, in a game or a revision.
   Future<Set<String>> correctKnowledgeKeys(String prefix);
 
+  /// Whether the last answer to each question starting with [prefix] was
+  /// right, by knowledge key, the oldest first. The second try of a
+  /// revision does not count: the answer has just been shown.
+  Future<Map<String, bool>> lastAnswers(String prefix);
+
   /// Gives up a game in progress: it is never resumed.
   Future<void> abandon(String sessionId);
 

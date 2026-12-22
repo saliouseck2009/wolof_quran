@@ -10,6 +10,9 @@ class QuizGameRule extends Equatable {
   final int? questionCount;
   final int? promotionScore;
 
+  /// Sizes to choose from (`memorisation.questions`: `[10, 20, 40]`).
+  final List<int>? questionCounts;
+
   /// Verses to hear before questions (`apres_ecoute.versets_min`).
   final int? minVerses;
 
@@ -21,6 +24,7 @@ class QuizGameRule extends Equatable {
     required this.active,
     this.wave,
     this.questionCount,
+    this.questionCounts,
     this.promotionScore,
     this.minVerses,
     this.languages,
@@ -31,6 +35,7 @@ class QuizGameRule extends Equatable {
     active,
     wave,
     questionCount,
+    questionCounts,
     promotionScore,
     minVerses,
     languages,
@@ -179,6 +184,12 @@ class QuizRules extends Equatable {
   int get collectionQuestionCount {
     final count = games['collection']?.questionCount;
     return count != null && count > 0 ? count : 10;
+  }
+
+  /// Sizes of a memorisation series (`jeux.memorisation.questions`).
+  List<int> get memorisationQuestionCounts {
+    final counts = games['memorisation']?.questionCounts;
+    return counts != null && counts.isNotEmpty ? counts : const [10, 20, 40];
   }
 
   int get devineQuestionCount {

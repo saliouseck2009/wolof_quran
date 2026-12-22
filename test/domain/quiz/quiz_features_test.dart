@@ -75,6 +75,7 @@ void main() {
         'devine',
         'audio',
         'sourates',
+        'memorisation',
         'rappels',
         'invocations',
       ]);

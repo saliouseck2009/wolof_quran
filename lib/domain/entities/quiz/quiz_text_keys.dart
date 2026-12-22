@@ -17,6 +17,275 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const dialoguesResetMemorisationUn = QuizTextKey('dialogues', 'reset_memorisation_un');
+  static const dialoguesResetMemorisation = QuizTextKey('dialogues', 'reset_memorisation', {'n'});
+  static const memorisationRetour = QuizTextKey('memorisation', 'retour');
+  static const memorisationArabe = QuizTextKey('memorisation', 'arabe');
+  static const memorisationChanger = QuizTextKey('memorisation', 'changer');
+  static const memorisationRecommencer = QuizTextKey(
+    'memorisation',
+    'recommencer',
+  );
+  static const memorisationBilanSansFaute = QuizTextKey(
+    'memorisation',
+    'bilan_sans_faute',
+  );
+  static const memorisationBilanErreursUne = QuizTextKey(
+    'memorisation',
+    'bilan_erreurs_une',
+  );
+  static const memorisationBilanErreurs = QuizTextKey(
+    'memorisation',
+    'bilan_erreurs',
+    {'n'},
+  );
+  static const memorisationBilanConfusions = QuizTextKey(
+    'memorisation',
+    'bilan_confusions',
+  );
+  static const memorisationBilanConfusion = QuizTextKey(
+    'memorisation',
+    'bilan_confusion',
+  );
+  static const memorisationBilanParSourate = QuizTextKey(
+    'memorisation',
+    'bilan_par_sourate',
+  );
+  static const memorisationBilanVusUn = QuizTextKey(
+    'memorisation',
+    'bilan_vus_un',
+    {'total'},
+  );
+  static const memorisationBilanVus = QuizTextKey('memorisation', 'bilan_vus', {
+    'total',
+    'vus',
+  });
+  static const memorisationBilanEcartMoins = QuizTextKey(
+    'memorisation',
+    'bilan_ecart_moins',
+    {'n'},
+  );
+  static const memorisationBilanEcartPlus = QuizTextKey(
+    'memorisation',
+    'bilan_ecart_plus',
+    {'n'},
+  );
+  static const memorisationBilanReussite = QuizTextKey(
+    'memorisation',
+    'bilan_reussite',
+    {'p'},
+  );
+  static const memorisationBilanTitre = QuizTextKey(
+    'memorisation',
+    'bilan_titre',
+    {'niveau', 'zone'},
+  );
+  static const memorisationExplicationSourate = QuizTextKey(
+    'memorisation',
+    'explication_sourate',
+    {'n', 'sourate'},
+  );
+  static const memorisationExplicationSuite = QuizTextKey(
+    'memorisation',
+    'explication_suite',
+    {'apres', 'avant'},
+  );
+  static const memorisationVersetSuivant = QuizTextKey(
+    'memorisation',
+    'verset_suivant',
+  );
+  static const memorisationVersetAffiche = QuizTextKey(
+    'memorisation',
+    'verset_affiche',
+  );
+  static const memorisationSourateFaux = QuizTextKey(
+    'memorisation',
+    'sourate_faux',
+    {'n', 'sourate'},
+  );
+  static const memorisationSourateBon = QuizTextKey(
+    'memorisation',
+    'sourate_bon',
+    {'n', 'sourate'},
+  );
+  static const memorisationSuiteFaux = QuizTextKey(
+    'memorisation',
+    'suite_faux',
+    {'ref'},
+  );
+  static const memorisationSuiteBon = QuizTextKey('memorisation', 'suite_bon', {
+    'ref',
+  });
+  static const memorisationVersetAvant = QuizTextKey(
+    'memorisation',
+    'verset_avant',
+  );
+  static const memorisationNoteRefrain = QuizTextKey(
+    'memorisation',
+    'note_refrain',
+  );
+  static const memorisationNotePieges = QuizTextKey(
+    'memorisation',
+    'note_pieges',
+  );
+  static const memorisationNoteZone = QuizTextKey('memorisation', 'note_zone');
+  static const memorisationSourateNumero = QuizTextKey(
+    'memorisation',
+    'sourate_numero',
+    {'n'},
+  );
+  static const memorisationQuestionSuite = QuizTextKey(
+    'memorisation',
+    'question_suite',
+  );
+  static const memorisationQuestionSourate = QuizTextKey(
+    'memorisation',
+    'question_sourate',
+  );
+  static const memorisationNouvelleTexte = QuizTextKey(
+    'memorisation',
+    'nouvelle_texte',
+  );
+  static const memorisationNouvelle = QuizTextKey('memorisation', 'nouvelle');
+  static const memorisationReprendre = QuizTextKey('memorisation', 'reprendre');
+  static const memorisationEnCoursTexte = QuizTextKey(
+    'memorisation',
+    'en_cours_texte',
+    {'q', 'total', 'zone'},
+  );
+  static const memorisationEnCoursTitre = QuizTextKey(
+    'memorisation',
+    'en_cours_titre',
+  );
+  static const memorisationCommencerUne = QuizTextKey(
+    'memorisation',
+    'commencer_une',
+    {'zone'},
+  );
+  static const memorisationCommencer = QuizTextKey(
+    'memorisation',
+    'commencer',
+    {'n', 'zone'},
+  );
+  static const memorisationElargirZone = QuizTextKey(
+    'memorisation',
+    'elargir_zone',
+    {'zone'},
+  );
+  static const memorisationElargirVoisines = QuizTextKey(
+    'memorisation',
+    'elargir_voisines',
+  );
+  static const memorisationElargir = QuizTextKey('memorisation', 'elargir');
+  static const memorisationAucune = QuizTextKey('memorisation', 'aucune');
+  static const memorisationPossiblesUne = QuizTextKey(
+    'memorisation',
+    'possibles_une',
+  );
+  static const memorisationPossibles = QuizTextKey(
+    'memorisation',
+    'possibles',
+    {'n'},
+  );
+  static const memorisationNombre = QuizTextKey('memorisation', 'nombre');
+  static const memorisationPiegesTexte = QuizTextKey(
+    'memorisation',
+    'pieges_texte',
+  );
+  static const memorisationPieges = QuizTextKey('memorisation', 'pieges');
+  static const memorisationNormalTexte = QuizTextKey(
+    'memorisation',
+    'normal_texte',
+  );
+  static const memorisationNormal = QuizTextKey('memorisation', 'normal');
+  static const memorisationNiveau = QuizTextKey('memorisation', 'niveau');
+  static const memorisationRecitation = QuizTextKey(
+    'memorisation',
+    'recitation',
+    {'recitateur'},
+  );
+  static const memorisationChoisir = QuizTextKey('memorisation', 'choisir');
+  static const memorisationDejaTravaille = QuizTextKey(
+    'memorisation',
+    'deja_travaille',
+  );
+  static const memorisationResumeVersets = QuizTextKey(
+    'memorisation',
+    'resume_versets',
+    {'n'},
+  );
+  static const memorisationResumeSouratesUne = QuizTextKey(
+    'memorisation',
+    'resume_sourates_une',
+  );
+  static const memorisationResumeSourates = QuizTextKey(
+    'memorisation',
+    'resume_sourates',
+    {'n'},
+  );
+  static const memorisationZoneSouratesPlusieurs = QuizTextKey(
+    'memorisation',
+    'zone_sourates_plusieurs',
+    {'n'},
+  );
+  static const memorisationZoneQuartPlusieurs = QuizTextKey(
+    'memorisation',
+    'zone_quart_plusieurs',
+    {'n'},
+  );
+  static const memorisationZoneHizbPlusieurs = QuizTextKey(
+    'memorisation',
+    'zone_hizb_plusieurs',
+    {'n'},
+  );
+  static const memorisationZoneJuzPlusieurs = QuizTextKey(
+    'memorisation',
+    'zone_juz_plusieurs',
+    {'n'},
+  );
+  static const memorisationZoneTout = QuizTextKey('memorisation', 'zone_tout');
+  static const memorisationZoneQuart = QuizTextKey(
+    'memorisation',
+    'zone_quart',
+    {'n'},
+  );
+  static const memorisationZoneHizb = QuizTextKey('memorisation', 'zone_hizb', {
+    'n',
+  });
+  static const memorisationZoneJuz = QuizTextKey('memorisation', 'zone_juz', {
+    'n',
+  });
+  static const memorisationOngletTout = QuizTextKey(
+    'memorisation',
+    'onglet_tout',
+  );
+  static const memorisationOngletQuart = QuizTextKey(
+    'memorisation',
+    'onglet_quart',
+  );
+  static const memorisationOngletHizb = QuizTextKey(
+    'memorisation',
+    'onglet_hizb',
+  );
+  static const memorisationOngletJuz = QuizTextKey(
+    'memorisation',
+    'onglet_juz',
+  );
+  static const memorisationOngletSourates = QuizTextKey(
+    'memorisation',
+    'onglet_sourates',
+  );
+  static const memorisationOu = QuizTextKey('memorisation', 'ou');
+  static const memorisationTuileZone = QuizTextKey(
+    'memorisation',
+    'tuile_zone',
+    {'p', 'zone'},
+  );
+  static const memorisationTuileTexte = QuizTextKey(
+    'memorisation',
+    'tuile_texte',
+  );
+  static const memorisationTitre = QuizTextKey('memorisation', 'titre');
   static const partageMessageSourate = QuizTextKey(
     'partage',
     'message_sourate',
@@ -1343,6 +1612,81 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    dialoguesResetMemorisationUn,
+    dialoguesResetMemorisation,
+    memorisationRetour,
+    memorisationArabe,
+    memorisationChanger,
+    memorisationRecommencer,
+    memorisationBilanSansFaute,
+    memorisationBilanErreursUne,
+    memorisationBilanErreurs,
+    memorisationBilanConfusions,
+    memorisationBilanConfusion,
+    memorisationBilanParSourate,
+    memorisationBilanVusUn,
+    memorisationBilanVus,
+    memorisationBilanEcartMoins,
+    memorisationBilanEcartPlus,
+    memorisationBilanReussite,
+    memorisationBilanTitre,
+    memorisationExplicationSourate,
+    memorisationExplicationSuite,
+    memorisationVersetSuivant,
+    memorisationVersetAffiche,
+    memorisationSourateFaux,
+    memorisationSourateBon,
+    memorisationSuiteFaux,
+    memorisationSuiteBon,
+    memorisationVersetAvant,
+    memorisationNoteRefrain,
+    memorisationNotePieges,
+    memorisationNoteZone,
+    memorisationSourateNumero,
+    memorisationQuestionSuite,
+    memorisationQuestionSourate,
+    memorisationNouvelleTexte,
+    memorisationNouvelle,
+    memorisationReprendre,
+    memorisationEnCoursTexte,
+    memorisationEnCoursTitre,
+    memorisationCommencerUne,
+    memorisationCommencer,
+    memorisationElargirZone,
+    memorisationElargirVoisines,
+    memorisationElargir,
+    memorisationAucune,
+    memorisationPossiblesUne,
+    memorisationPossibles,
+    memorisationNombre,
+    memorisationPiegesTexte,
+    memorisationPieges,
+    memorisationNormalTexte,
+    memorisationNormal,
+    memorisationNiveau,
+    memorisationRecitation,
+    memorisationChoisir,
+    memorisationDejaTravaille,
+    memorisationResumeVersets,
+    memorisationResumeSouratesUne,
+    memorisationResumeSourates,
+    memorisationZoneSouratesPlusieurs,
+    memorisationZoneQuartPlusieurs,
+    memorisationZoneHizbPlusieurs,
+    memorisationZoneJuzPlusieurs,
+    memorisationZoneTout,
+    memorisationZoneQuart,
+    memorisationZoneHizb,
+    memorisationZoneJuz,
+    memorisationOngletTout,
+    memorisationOngletQuart,
+    memorisationOngletHizb,
+    memorisationOngletJuz,
+    memorisationOngletSourates,
+    memorisationOu,
+    memorisationTuileZone,
+    memorisationTuileTexte,
+    memorisationTitre,
     partageMessageSourate,
     bilansEpreuveRateeTexte,
     bilansEpreuveRateeTitre,

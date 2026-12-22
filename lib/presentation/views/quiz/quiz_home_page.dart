@@ -17,6 +17,7 @@ import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
 import 'after_listening_pages.dart';
 import 'collection_page.dart';
+import 'memorisation_page.dart';
 import 'devine_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
@@ -193,10 +194,33 @@ class _HomeView extends StatelessWidget {
                 ],
                 if (home.completedSurahs != null) ...[
                   const SizedBox(height: 14),
-                  _CollectionTile(
-                    texts: texts,
-                    completed: home.completedSurahs!,
+                  _GameTile(
+                    key: const ValueKey('home-collection'),
+                    icon: Icons.grid_view_rounded,
+                    title: texts.of(QuizTextKeys.jeuxCollectionTitre),
+                    subtitle:
+                        '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
+                        '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': home.completedSurahs!, 'total': SurahFactsCatalog.surahCount})}',
                     onTap: () => open(CollectionPage.routeName),
+                  ),
+                ],
+                if (features.isAvailable(QuizFeature.memorisation)) ...[
+                  const SizedBox(height: 14),
+                  _GameTile(
+                    key: const ValueKey('home-memorisation'),
+                    icon: Icons.menu_book_rounded,
+                    title: texts.of(QuizTextKeys.memorisationTitre),
+                    subtitle: switch (home.memorisation) {
+                      (final zone, final success, final names) => texts.of(
+                        QuizTextKeys.memorisationTuileZone,
+                        {
+                          'zone': memoZoneName(zone, names, texts),
+                          'p': success.percent,
+                        },
+                      ),
+                      null => texts.of(QuizTextKeys.memorisationTuileTexte),
+                    },
+                    onTap: () => open(MemorisationPage.routeName),
                   ),
                 ],
                 if (kDebugMode || quizPrototypeEnabled) ...[
@@ -908,14 +932,17 @@ class _DevineTile extends StatelessWidget {
   }
 }
 
-class _CollectionTile extends StatelessWidget {
-  final QuizTexts texts;
-  final int completed;
+class _GameTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
   final VoidCallback onTap;
 
-  const _CollectionTile({
-    required this.texts,
-    required this.completed,
+  const _GameTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
     required this.onTap,
   });
 
@@ -925,7 +952,6 @@ class _CollectionTile extends StatelessWidget {
     return Semantics(
       button: true,
       child: GestureDetector(
-        key: const ValueKey('home-collection'),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(16),
@@ -936,22 +962,21 @@ class _CollectionTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.grid_view_rounded, color: c.green, size: 30),
+              Icon(icon, color: c.green, size: 30),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      texts.of(QuizTextKeys.jeuxCollectionTitre),
+                      title,
                       style: QuizTextStyles.poppins(
                         weight: FontWeight.w700,
                         color: c.green,
                       ),
                     ),
                     Text(
-                      '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
-                      '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': completed, 'total': SurahFactsCatalog.surahCount})}',
+                      subtitle,
                       style: QuizTextStyles.poppins(
                         size: 12.5,
                         color: c.inkSecondary,

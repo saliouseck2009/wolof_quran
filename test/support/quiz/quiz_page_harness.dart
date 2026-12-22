@@ -7,6 +7,8 @@ import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quick_round_page.dart';
@@ -74,6 +76,15 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     SurahTestEndPage.routeName => SurahTestEndPage(
       session: (args! as SurahTestEndArguments).session,
+      services: services,
+    ),
+    MemorisationPage.routeName => MemorisationPage(services: services),
+    MemorisationGamePage.routeName => MemorisationGamePage(
+      arguments: args! as MemorisationGameArguments,
+      services: services,
+    ),
+    MemorisationEndPage.routeName => MemorisationEndPage(
+      session: (args! as MemorisationEndArguments).session,
       services: services,
     ),
     CollectionPage.routeName => CollectionPage(services: services),

@@ -500,6 +500,26 @@ class QuizProgressLocalDataSource {
     return {for (final row in rows) row['knowledge_key']! as String};
   }
 
+  Future<Map<String, bool>> lastAnswers(String prefix) async {
+    final db = await _database();
+    final rows = await db.query(
+      QuizSchema.answers,
+      columns: ['knowledge_key', 'outcome'],
+      where: 'attempt = 1 AND knowledge_key LIKE ?',
+      whereArgs: ['$prefix%'],
+      orderBy: 'id ASC',
+    );
+    final last = <String, bool>{};
+    for (final row in rows) {
+      final key = row['knowledge_key']! as String;
+      // Moves the key to the end: the map keeps the order of the answers.
+      last
+        ..remove(key)
+        ..[key] = row['outcome'] != AnswerOutcome.wrong.storageName;
+    }
+    return last;
+  }
+
   Future<void> abandon(String sessionId, int nowMs) async {
     final db = await _database();
     await db.update(

@@ -67,6 +67,12 @@ class QuizRulesModel {
                         _intOrNull(
                           (entry.value as Map)['entrainement_questions'],
                         ),
+                    questionCounts: (entry.value as Map)['questions'] is List
+                        ? ((entry.value as Map)['questions'] as List)
+                              .whereType<int>()
+                              .where((n) => n > 0)
+                              .toList()
+                        : null,
                     promotionScore: _intOrNull(
                       (entry.value as Map)['passage_niveau_suivant'],
                     ),
