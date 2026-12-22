@@ -647,12 +647,34 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (16/12, V13) Non vérifié par un test automatique : l'écriture du PNG (`path_provider` n'existe pas dans les tests) ; à essayer à la main (partage vers WhatsApp, `A-FAIRE-SALIOU.md`).
 - (16/12, V13) `bilans.medaille_progression` passe aux pluriels (« 3 manches sur 3 », clé `_une`). `jeux.recit_progression` (« 1 manche(s) sur 3 · 3 étoile(s) sur 9 ») garde ses « (s) » : 4 combinaisons de pluriels, à reprendre si Saliou le veut.
 
+## Devine la sourate : nouveau bilan (22/12)
+
+- Maquette de Saliou « Devine : bilan » : score sur une pièce dorée, record, meilleure série, une case par sourate, barre vers le niveau suivant, extraits ratés avec la sourate choisie à la place, « Nouvelle série », « Retour au quiz ». Fichier : `devine_end_page.dart`.
+- Ajout à la maquette : une ligne sous la barre rappelle la vraie règle (8 sur 10, deux séries de suite, avec au moins 7 extraits nouveaux ; ce dernier point n'est pas écrit).
+- Tous les extraits ratés sont montrés, pas seulement deux. En lecture, « Relire » ouvre la page du mushaf ; en écoute, « Réécouter » rejoue l'extrait.
+- Contenu `20261222-785beeeb` construit dans `dist/`, **pas publié** : à publier avant d'ouvrir Devine, sinon les nouveaux textes manquent.
+
 ## Clés de textes ajoutées à `textes-quiz.json`
 
 À relire par Saliou (style).
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `devine.fin_entete` | Devine la sourate · Série terminée | Bilan de Devine (22/12) |
+| `devine.fin_record_egale` | Record égalé | Bilan de Devine (22/12) |
+| `devine.fin_serie_x` | Meilleure série x{n} | Bilan de Devine (22/12) |
+| `devine.fin_vers_niveau` | Vers le niveau {niveau} | Bilan de Devine (22/12) |
+| `devine.fin_niveau_regle` | Il faut {seuil} sur {total}, deux séries de suite. | Bilan de Devine (22/12) |
+| `devine.fin_niveau_encore` | Encore une série à {seuil} ou plus. | Bilan de Devine (22/12) |
+| `devine.fin_niveau_gagne` | Niveau {niveau} débloqué ! | Bilan de Devine (22/12) |
+| `devine.fin_niveau_retour` | Prochaine série au niveau {niveau} | Bilan de Devine (22/12) |
+| `devine.fin_relire_titre` | À relire tranquillement | Bilan de Devine (22/12) |
+| `devine.fin_relire` | Relire | Bilan de Devine (22/12) |
+| `devine.fin_reecouter` | Réécouter | Bilan de Devine (22/12) |
+| `devine.fin_prise_pour` | prise pour {autre} | Bilan de Devine (22/12) |
+| `devine.fin_nouvelle_serie` | Nouvelle série | Bilan de Devine (22/12) |
+| `devine.fin_case_trouvee` | {sourate}, trouvée | Bilan de Devine (22/12) |
+| `devine.fin_case_ratee` | {sourate}, ratée | Bilan de Devine (22/12) |
 | `defi.intro` | Réponds juste le plus longtemps possible. Au bout de {n} erreurs, c'est fini. | FunDefi (F1) |
 | `defi.intro_sans_faute` | Réponds juste le plus longtemps possible. À la première erreur, c'est fini. | FunDefi (F1) |
 | `defi.record` | Ton record : {n} bonnes réponses | FunDefi (F1) |

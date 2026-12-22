@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_devine_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/devine_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/start_devine_usecase.dart';
+import 'package:wolof_quran/presentation/views/quiz/devine_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_verse_box.dart';
@@ -87,13 +88,89 @@ void main() {
       );
     }
     expect(find.text('Série terminée !'), findsOneWidget);
-    await pumpUntilFound(tester, find.textContaining('Record :'));
+    // The summary: the score, one tile per surah, the way to the next level
+    // and the missed excerpts with the surah chosen instead.
+    await pumpUntilFound(tester, find.byKey(const ValueKey('devine-level')));
+    final view = tester.widget<DevineEndView>(find.byType(DevineEndView));
+    final score = view.session.firstOutcomes
+        .where((outcome) => outcome!.isCorrect)
+        .length;
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('devine-score')))
+          .textSpan!
+          .toPlainText(),
+      '$score/10',
+    );
+    expect(find.text('Vers le niveau moyen'), findsOneWidget);
+    expect(find.text('Relire', skipOffstage: false), findsWidgets);
+    expect(
+      find.textContaining('prise pour', skipOffstage: false),
+      findsWidgets,
+    );
     final stats = await tester.runAsync(
       () => locator.getAsync<QuizDevineLocalDataSource>().then(
         (source) => source.currentStats('lecture'),
       ),
     );
     expect(stats!.level, 'facile');
+    expect(stats.bestScore, score);
+
+    // « Nouvelle série » starts again in the same mode.
+    await tester.tap(find.byKey(const ValueKey('devine-again')));
+    await pumpUntilFound(tester, find.text('NIVEAU FACILE · 1 / 10'));
+
+    // A small phone with a font twice as large, for each level outcome.
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final (next, listening, title) in [
+      ('moyen', false, 'Vers le niveau difficile'),
+      ('difficile', true, 'Niveau difficile débloqué !'),
+      ('facile', true, 'Prochaine série au niveau facile'),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 568),
+              textScaler: TextScaler.linear(2),
+            ),
+            child: DevineEndView(
+              texts: view.texts,
+              session: view.session,
+              listening: listening,
+              level: DevineLevelResult(
+                previousRecord: 9,
+                playedLevel: 'moyen',
+                nextLevel: next,
+                qualifyingStreak: next == 'moyen' ? 1 : 0,
+                promotionScore: 8,
+              ),
+              onReplay: (_) {},
+              onNewSeries: () {},
+              onClose: () {},
+            ),
+          ),
+        ),
+      );
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text(title),
+        120,
+        scrollable: scrollable,
+      );
+      for (var i = 0; i < 12; i++) {
+        await tester.drag(scrollable, const Offset(0, -250));
+        await tester.pump();
+      }
+      expect(
+        find.text(listening ? 'Réécouter' : 'Relire').hitTestable(),
+        findsWidgets,
+      );
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('recette D3: choice, question and result fit 320 wide with a '

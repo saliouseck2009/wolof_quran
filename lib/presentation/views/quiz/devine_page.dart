@@ -3,7 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quran/quran.dart' as quran;
 
+import '../../../core/navigation/mushaf_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/services/audio_coordinator.dart';
 import '../../../core/services/quiz_recitation_player.dart';
@@ -17,7 +19,9 @@ import '../../widgets/quiz/hudhud.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_box.dart';
+import '../mushaf_page.dart';
 import 'devine_audio_controller.dart';
+import 'devine_end_page.dart';
 import 'quiz_audio_views.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
@@ -48,7 +52,7 @@ class _DevinePageState extends State<DevinePage> {
     totalBytes: 0,
     ready: false,
   );
-  QuizDevineStats? finalStats;
+  DevineLevelResult? levelResult;
   bool? listening;
   bool preparing = false;
   bool audioReady = false;
@@ -73,7 +77,7 @@ class _DevinePageState extends State<DevinePage> {
       preparing = false;
       audioReady = false;
       playingIndex = null;
-      finalStats = null;
+      levelResult = null;
       recordStarted = false;
     });
     await preparationSubscription?.cancel();
@@ -233,19 +237,32 @@ class _DevinePageState extends State<DevinePage> {
       );
     }
     try {
-      final stats = await (await locator.getAsync<QuizDevineLocalDataSource>())
-          .recordSeries(
-            mode: session.ref,
-            level: session.items.first.context['level'] ?? 'facile',
-            score: score,
-            streak: bestStreak,
-            freshExcerpts: session.items
-                .where((item) => item.context['fresh'] == 'true')
-                .length,
-            promotionScore: (await services.rules.rules()).devinePromotionScore,
-            confusions: confusions,
-          );
-      if (mounted) setState(() => finalStats = stats);
+      final source = await locator.getAsync<QuizDevineLocalDataSource>();
+      final level = session.items.first.context['level'] ?? 'facile';
+      final before = await source.currentStats(session.ref);
+      final promotionScore =
+          (await services.rules.rules()).devinePromotionScore;
+      final stats = await source.recordSeries(
+        mode: session.ref,
+        level: level,
+        score: score,
+        streak: bestStreak,
+        freshExcerpts: session.items
+            .where((item) => item.context['fresh'] == 'true')
+            .length,
+        promotionScore: promotionScore,
+        confusions: confusions,
+      );
+      if (!mounted) return;
+      setState(
+        () => levelResult = DevineLevelResult(
+          previousRecord: before.level == level ? before.bestScore : 0,
+          playedLevel: level,
+          nextLevel: stats.level,
+          qualifyingStreak: stats.qualifyingStreak,
+          promotionScore: promotionScore,
+        ),
+      );
     } catch (e) {
       if (mounted) setState(() => error = '$e');
     }
@@ -503,89 +520,43 @@ class _DevinePageState extends State<DevinePage> {
     );
   }
 
-  Widget _end(QuizTexts copy, QuizGameState state) {
-    final c = QuizColors.of(context);
-    final session = state.session;
-    final score = session.answers.where((a) => a.outcome.isCorrect).length;
-    return Scaffold(
-      backgroundColor: c.greenDark,
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            const Center(child: Hudhud(size: 96)),
-            const SizedBox(height: 18),
-            Text(
-              copy.of(QuizTextKeys.devineFinTitre),
-              textAlign: TextAlign.center,
-              style: QuizTextStyles.poppins(
-                size: 25,
-                weight: FontWeight.w700,
-                color: c.surface,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              copy.of(QuizTextKeys.devineFinScore, {
-                'score': score,
-                'total': session.items.length,
-              }),
-              textAlign: TextAlign.center,
-              style: QuizTextStyles.poppins(size: 20, color: c.surface),
-            ),
-            if (finalStats != null) ...[
-              const SizedBox(height: 10),
-              Text(
-                copy.of(QuizTextKeys.devineFinRecord, {
-                  'score': finalStats!.bestScore,
-                  'total': session.items.length,
-                }),
-                textAlign: TextAlign.center,
-                style: QuizTextStyles.poppins(size: 15, color: c.goldSoft),
-              ),
-              Text(
-                copy.of(QuizTextKeys.devineFinSerie, {
-                  'n': finalStats!.bestStreak,
-                }),
-                textAlign: TextAlign.center,
-                style: QuizTextStyles.poppins(size: 15, color: c.goldSoft),
-              ),
-            ],
-            const SizedBox(height: 24),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final outcome in session.firstOutcomes)
-                  Icon(
-                    outcome?.isCorrect == true
-                        ? Icons.check_circle_rounded
-                        : Icons.cancel_rounded,
-                    color: outcome?.isCorrect == true
-                        ? c.successOnDark
-                        : c.error,
-                    size: 29,
-                  ),
-              ],
-            ),
-            const SizedBox(height: 22),
-            Text(
-              copy.of(QuizTextKeys.devineFinRevoir),
-              textAlign: TextAlign.center,
-              style: QuizTextStyles.poppins(size: 15, color: c.onGreenSoft),
-            ),
-            const SizedBox(height: 28),
-            QuizPrimaryButton(
-              label: copy.of(QuizTextKeys.devineFinTerminer),
-              tone: QuizButtonTone.gold,
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            if (error != null) Text(error!, style: TextStyle(color: c.error)),
-          ],
+  Widget _end(QuizTexts copy, QuizGameState state) => DevineEndView(
+    texts: copy,
+    session: state.session,
+    listening: listening == true,
+    level: levelResult,
+    onReplay: (item) => unawaited(_replay(copy, item)),
+    onNewSeries: levelResult == null && error == null
+        ? null
+        : () => unawaited(_start(listening == true)),
+    onClose: () => Navigator.of(context).pop(),
+    error: error,
+  );
+
+  /// A missed excerpt again: heard here, or read on its page.
+  Future<void> _replay(QuizTexts copy, QuizItem item) async {
+    if (listening != true) {
+      await Navigator.of(context).pushNamed(
+        MushafPage.routeName,
+        arguments: MushafArguments(
+          initialPage: quran.getPageNumber(item.link.surah, item.link.ayah),
         ),
-      ),
-    );
+      );
+      return;
+    }
+    try {
+      final paths = await audio?.paths(item);
+      if (paths == null) throw StateError('Excerpt unavailable');
+      lease ??= await locator<AudioCoordinator>().requestQuizAudio();
+      await locator<QuizRecitationPlayer>().playFiles(paths);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(copy.of(QuizTextKeys.epreuveSonIndisponible))),
+        );
+    }
   }
 }
 

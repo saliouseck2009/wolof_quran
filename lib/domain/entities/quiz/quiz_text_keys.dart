@@ -17,6 +17,54 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const bilansDefiNouveauRecord = QuizTextKey(
+    'bilans',
+    'defi_nouveau_record',
+  );
+  static const devineFinCaseRatee = QuizTextKey('devine', 'fin_case_ratee', {
+    'sourate',
+  });
+  static const devineFinCaseTrouvee = QuizTextKey(
+    'devine',
+    'fin_case_trouvee',
+    {'sourate'},
+  );
+  static const devineFinNouvelleSerie = QuizTextKey(
+    'devine',
+    'fin_nouvelle_serie',
+  );
+  static const devineFinPrisePour = QuizTextKey('devine', 'fin_prise_pour', {
+    'autre',
+  });
+  static const devineFinReecouter = QuizTextKey('devine', 'fin_reecouter');
+  static const devineFinRelire = QuizTextKey('devine', 'fin_relire');
+  static const devineFinRelireTitre = QuizTextKey('devine', 'fin_relire_titre');
+  static const devineFinNiveauRetour = QuizTextKey(
+    'devine',
+    'fin_niveau_retour',
+    {'niveau'},
+  );
+  static const devineFinNiveauGagne = QuizTextKey(
+    'devine',
+    'fin_niveau_gagne',
+    {'niveau'},
+  );
+  static const devineFinNiveauEncore = QuizTextKey(
+    'devine',
+    'fin_niveau_encore',
+    {'seuil'},
+  );
+  static const devineFinNiveauRegle = QuizTextKey(
+    'devine',
+    'fin_niveau_regle',
+    {'seuil', 'total'},
+  );
+  static const devineFinVersNiveau = QuizTextKey('devine', 'fin_vers_niveau', {
+    'niveau',
+  });
+  static const devineFinSerieX = QuizTextKey('devine', 'fin_serie_x', {'n'});
+  static const devineFinRecordEgale = QuizTextKey('devine', 'fin_record_egale');
+  static const devineFinEntete = QuizTextKey('devine', 'fin_entete');
   static const etatsVidesPerformancesInfo = QuizTextKey(
     'etats_vides',
     'performances_info',
@@ -2167,6 +2215,22 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    bilansDefiNouveauRecord,
+    devineFinCaseRatee,
+    devineFinCaseTrouvee,
+    devineFinNouvelleSerie,
+    devineFinPrisePour,
+    devineFinReecouter,
+    devineFinRelire,
+    devineFinRelireTitre,
+    devineFinNiveauRetour,
+    devineFinNiveauGagne,
+    devineFinNiveauEncore,
+    devineFinNiveauRegle,
+    devineFinVersNiveau,
+    devineFinSerieX,
+    devineFinRecordEgale,
+    devineFinEntete,
     etatsVidesPerformancesInfo,
     etatsVidesPerformancesTexte,
     etatsVidesPerformancesTitre,
