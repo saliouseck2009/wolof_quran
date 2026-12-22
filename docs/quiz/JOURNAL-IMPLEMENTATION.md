@@ -349,19 +349,19 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | Une bonne réponse du Défi fait gagner le savoir dans la collection | En attente |
-| Q2 | Moitié récits, moitié sourates ; 10 premières questions de niveau 1 | En attente |
-| Q3 | Quitter garde le score ; 5 minutes d'absence ou app fermée terminent la partie | En attente |
-| Q4 | Duel : 20 secondes par question (`duel.chrono_s`) | En attente |
-| Q5 | +5 à la bonne réponse la plus rapide, même seul à avoir juste | En attente |
-| Q6 | Duel sans les 8 questions trop longues, agrandissement du texte limité à ×1,3 | En attente |
-| Q7 | Un Duel fait compter la journée, sans toucher aux chiffres ni à la révision | En attente |
-| Q8 | « Mes performances » pour le quiz ; la page des objectifs devient « Ma lecture » | En attente |
-| Q9 | Chiffres de lecture limités aux objectifs ; journal de lecture libre plus tard | En attente |
-| Q10 | Badges acquis ; la remise à zéro garde « Une semaine » et « Un mois » | En attente |
-| Q11 | Nouveau badge : une feuille simple, au retour sur l'accueil du quiz | En attente |
-| Q12 | P3 (entretien) reportée | En attente |
-| Q13 | Pas d'étiquettes NOUVEAU ni SIGNATURE sur les tuiles | En attente |
+| Q1 | Une bonne réponse du Défi fait gagner le savoir dans la collection | Validée (22/12) |
+| Q2 | Moitié récits, moitié sourates ; 10 premières questions de niveau 1 | Validée (22/12) |
+| Q3 | Quitter garde le score ; 5 minutes d'absence ou app fermée terminent la partie | Validée (22/12) |
+| Q4 | Duel : 20 secondes par question (`duel.chrono_s`) | Validée (22/12) |
+| Q5 | +5 à la bonne réponse la plus rapide, même seul à avoir juste | Validée (22/12) |
+| Q6 | Duel sans les 8 questions trop longues, agrandissement du texte limité à ×1,3 | Validée (22/12) |
+| Q7 | Un Duel fait compter la journée, sans toucher aux chiffres ni à la révision | Validée (22/12) |
+| Q8 | « Mes performances » pour le quiz ; la page des objectifs devient « Ma lecture » | Validée (22/12) |
+| Q9 | Chiffres de lecture limités aux objectifs ; journal de lecture libre plus tard | Validée (22/12) |
+| Q10 | Badges acquis ; la remise à zéro garde « Une semaine » et « Un mois » | Validée (22/12) |
+| Q11 | Nouveau badge : une feuille simple, au retour sur l'accueil du quiz | Validée (22/12) |
+| Q12 | P3 (entretien) reportée | Validée (22/12) |
+| Q13 | Pas d'étiquettes NOUVEAU ni SIGNATURE sur les tuiles | Validée (22/12) |
 
 ### État des tâches
 

@@ -61,7 +61,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## Phase 6 (1.8.0)
 
-- [ ] **Répondre aux questions Q1 à Q13** de `BRIEF-PHASE-6.md`. Bloquant pour la proposition technique.
+- [x] Questions Q1 à Q13 de `BRIEF-PHASE-6.md` validées le 22/12.
+- [ ] **Valider `PROPOSITION-PHASE-6.md`** (base version 10, Défi par lots, `duel.chrono_s`). Bloquant pour coder F1.
+- [ ] **Essayer le Duel à deux sur un vrai téléphone** après le point B (réponses simultanées, confort de la moitié haute).
 
 ## Plus tard
 
