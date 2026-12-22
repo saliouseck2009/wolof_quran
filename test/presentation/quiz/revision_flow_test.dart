@@ -96,7 +96,7 @@ void main() {
     );
     expect(find.text('مراجعة'), findsOneWidget);
     expect(find.text('FORMULÉE AUTREMENT'), findsOneWidget);
-    expect(find.text('1 / 1'), findsOneWidget);
+    expect(findStep(1, 1), findsOneWidget);
     // The answer itself may be Musa: only the chrome must stay neutral.
     expectNeutral(allowAnswerMusa: true);
 
@@ -157,7 +157,7 @@ void main() {
     await tapAndSettle(
       tester,
       find.text('Commencer la révision'),
-      until: find.text('1 / 2'),
+      until: findStep(1, 2),
     );
     var session = (await tester.runAsync<QuizSession?>(
       () => h.progress.inProgress(QuizSessionKind.revision, 'revision'),
@@ -170,7 +170,7 @@ void main() {
       until: find.text('Presque !'),
     );
     await tester.tap(find.text('Continuer'));
-    await pumpUntilFound(tester, find.text('2 / 3'));
+    await pumpUntilFound(tester, findStep(2, 3));
 
     // The second one with « Retirer une réponse »: with help.
     session = (await tester.runAsync<QuizSession?>(
@@ -187,7 +187,7 @@ void main() {
       until: find.text('Trouvé avec un indice'),
     );
     await tester.tap(find.text('Continuer'));
-    await pumpUntilFound(tester, find.text('3 / 3'));
+    await pumpUntilFound(tester, findStep(3, 3));
 
     // The retry of the first one, right this time.
     await tapAndSettle(

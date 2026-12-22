@@ -102,7 +102,6 @@ class _RevisionQuestionState extends State<_RevisionQuestion> {
                 },
               ),
         tone: QuizCardTone.revision,
-        segmented: false,
       ),
       onClose: () => Navigator.of(context).pop(),
     );

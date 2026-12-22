@@ -18,6 +18,7 @@ import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_story_card.dart';
 
 import '../../support/quiz/fake_quiz_progress_repository.dart';
+import '../../support/quiz/quiz_page_harness.dart';
 
 final QuizTexts _texts = sourceTexts();
 
@@ -229,7 +230,7 @@ void main() {
     expect(find.text('Trouvé avec un indice'), findsOneWidget);
   });
 
-  testWidgets('a revision shows « Formulée autrement » and the counter', (
+  testWidgets('a revision shows « Formulée autrement » and the progress', (
     tester,
   ) async {
     await _pump(
@@ -243,14 +244,13 @@ void main() {
         cardLabel: (_) => _texts.get('question', 'revision_label'),
         cardArabic: (_) => _texts.get('question', 'revision_arabe'),
         tone: QuizCardTone.revision,
-        segmented: false,
       ),
     );
 
     expect(find.text('RÉVISION'), findsOneWidget);
     expect(find.text('مراجعة'), findsOneWidget);
     expect(find.text('FORMULÉE AUTREMENT'), findsOneWidget);
-    expect(find.text('1 / 2'), findsOneWidget);
+    expect(findStep(1, 2), findsOneWidget);
   });
 
   testWidgets('the last answer ends the game', (tester) async {

@@ -134,7 +134,7 @@ void main() {
     expect(find.text('Commencer · Juz 30 · 10 questions'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('memo-traps')));
     await tapAndSettle(tester, start, until: question);
-    expect(find.text('1 / 10'), findsOneWidget);
+    expect(findStep(1, 10), findsOneWidget);
     expect(find.text('JUZ 30 · PIÈGES'), findsOneWidget);
 
     for (var i = 0; i < 10; i++) {
@@ -208,7 +208,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('memo-sourate-113')));
     await tester.pump();
     await tapAndSettle(tester, start, until: question);
-    expect(find.text('1 / 3'), findsOneWidget);
+    expect(findStep(1, 3), findsOneWidget);
     expect(find.text('Quel verset vient après ?'), findsOneWidget);
   });
 

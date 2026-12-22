@@ -29,6 +29,15 @@ import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_stepper.dart';
+
+/// The progress dots at question [current] of [total].
+Finder findStep(int current, int total) => find.byWidgetPredicate(
+  (widget) =>
+      widget is QuizStepper &&
+      widget.current == current &&
+      widget.total == total,
+);
 
 /// Routes of the quiz pages with injected [services].
 Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {

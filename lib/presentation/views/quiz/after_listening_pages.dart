@@ -311,7 +311,6 @@ class _AfterListeningGameState extends State<_AfterListeningGame> {
               onAnswerReady: (_) {},
             ),
             // A bar and « 1 / 2 », as in FunEcoute.
-            segmented: false,
             secondHelp: (context, state, item) => _ReplayVerseHelp(
               key: ValueKey('help-replay-${item.questionId}'),
               state: state,

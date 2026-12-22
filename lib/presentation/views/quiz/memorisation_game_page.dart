@@ -124,7 +124,6 @@ class _MemorisationGameState extends State<_MemorisationGame> {
         verses: widget.resources.verses,
         chrome: QuizQuestionChrome(
           helpsEnabled: false,
-          segmented: false,
           vibrations: widget.resources.vibrations,
           cardLabel: (_) =>
               '${memoZoneName(widget.game.zone, widget.names, _texts)} · ${_level(widget.game, _texts)}'

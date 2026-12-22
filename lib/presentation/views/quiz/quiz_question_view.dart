@@ -13,7 +13,7 @@ import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_pill.dart';
-import '../../widgets/quiz/quiz_progress_segments.dart';
+import '../../widgets/quiz/quiz_stepper.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
@@ -29,10 +29,6 @@ class QuizQuestionChrome {
   final String Function(QuizItem item) cardArabic;
 
   final QuizCardTone tone;
-
-  /// One segment per question (a round), or a bar with « 1 / N » (a
-  /// revision, whose length can grow with retries).
-  final bool segmented;
 
   /// Replaces the bar with the close button and the progress (the
   /// question of the day has a header of its own).
@@ -107,7 +103,6 @@ class QuizQuestionChrome {
     required this.cardLabel,
     required this.cardArabic,
     this.tone = QuizCardTone.story,
-    this.segmented = true,
     this.header,
     this.questionLead,
     this.answerEnabled,
@@ -469,41 +464,11 @@ class _TopBar extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: chrome.segmented
-                ? QuizProgressSegments(
-                    outcomes: [
-                      for (final i in session.activeItemIndices)
-                        ?session.firstOutcomes[i],
-                    ],
-                    total: session.activeItemIndices.length,
-                  )
-                : Row(
-                    children: [
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(5),
-                          child: LinearProgressIndicator(
-                            value: state.number / session.queue.length,
-                            minHeight: 10,
-                            color: c.gold,
-                            backgroundColor: c.track,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        texts.of(QuizTextKeys.jeuxRevisionCompteur, {
-                          'n': state.number,
-                          'total': session.queue.length,
-                        }),
-                        style: QuizTextStyles.poppins(
-                          size: 14,
-                          weight: FontWeight.w700,
-                          color: c.inkSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+            // One dot per turn: a revision grows with its retries.
+            child: QuizStepper(
+              outcomes: session.turnOutcomes,
+              current: state.number,
+            ),
           ),
           if (streak >= 2) ...[
             const SizedBox(width: 10),

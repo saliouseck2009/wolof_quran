@@ -8,7 +8,7 @@ import 'package:wolof_quran/presentation/widgets/quiz/hudhud.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_buttons.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_pill.dart';
-import 'package:wolof_quran/presentation/widgets/quiz/quiz_progress_segments.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_stepper.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_result_panel.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_settings_rows.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_sheet.dart';
@@ -58,10 +58,11 @@ BoxDecoration _decorationOf(WidgetTester tester, Finder finder) =>
 
 Widget _everything() => Column(
   children: [
-    const QuizProgressSegments(
-      outcomes: [AnswerOutcome.alone, AnswerOutcome.withHelp],
-      total: 4,
+    const QuizStepper(
+      outcomes: [AnswerOutcome.alone, AnswerOutcome.withHelp, null, null],
+      current: 3,
     ),
+    QuizStepper(outcomes: List.filled(40, null), current: 40),
     const QuizStreakPill(streak: 2),
     QuizStoryCard(
       label: 'Récit de Musa · 2/4',
@@ -170,33 +171,48 @@ void main() {
     });
   });
 
-  testWidgets('segments: outcome colours, gold current, grey to come', (
+  testWidgets('stepper: outcome of each question, the current one numbered', (
     tester,
   ) async {
     await _pump(
       tester,
-      const QuizProgressSegments(
+      const QuizStepper(
         outcomes: [
           AnswerOutcome.alone,
           AnswerOutcome.withHelp,
           AnswerOutcome.wrong,
+          null,
+          null,
         ],
-        total: 5,
+        current: 4,
       ),
     );
 
     Color colorAt(int i) =>
-        (tester
-                    .widget<Container>(find.byKey(ValueKey('segment-$i')))
-                    .decoration!
-                as BoxDecoration)
-            .color!;
+        _decorationOf(tester, find.byKey(ValueKey('step-$i'))).color!;
 
     expect(colorAt(0), _c.success);
     expect(colorAt(1), _c.goldDeep);
     expect(colorAt(2), _c.error);
-    expect(colorAt(3), _c.gold);
+    expect(colorAt(3), _c.surface);
     expect(colorAt(4), _c.track);
+    expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+    expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('5'), findsNothing);
+  });
+
+  testWidgets('stepper: a long game goes on ten by ten', (tester) async {
+    await _pump(
+      tester,
+      QuizStepper(outcomes: List.filled(20, null), current: 12),
+    );
+
+    expect(find.byKey(const ValueKey('step-9')), findsNothing);
+    expect(find.byKey(const ValueKey('step-10')), findsOneWidget);
+    expect(find.byKey(const ValueKey('step-19')), findsOneWidget);
+    expect(find.text('12'), findsOneWidget);
+    expect(find.text('12 / 20'), findsOneWidget);
   });
 
   testWidgets('result panel: Bravo in green, Presque with its note', (

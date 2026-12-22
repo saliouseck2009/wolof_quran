@@ -133,7 +133,7 @@ void main() {
         tester,
         find.text('Continuer'),
         until: question == 0
-            ? find.text('2 / 2')
+            ? findStep(2, 2)
             : find.byKey(const ValueKey('after-listening-score')),
       );
     }
@@ -242,7 +242,7 @@ void main() {
         tester,
         find.text('Continuer'),
         until: question == 0
-            ? find.text('2 / 2')
+            ? findStep(2, 2)
             : find.byType(AfterListeningEndPage),
       );
     }

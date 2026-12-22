@@ -382,6 +382,16 @@ class QuizSession extends Equatable {
     return outcomes;
   }
 
+  /// Outcome of each turn of the queue, retries included, null when not
+  /// answered.
+  List<AnswerOutcome?> get turnOutcomes {
+    final outcomes = {
+      for (final answer in answers)
+        QueueEntry(answer.itemIndex, answer.attempt): answer.outcome,
+    };
+    return [for (final entry in queue) outcomes[entry]];
+  }
+
   /// Right answers given so far (« 1 bonne réponse gardée »).
   int get correctAnswers =>
       answers.where((answer) => answer.outcome.isCorrect).length;

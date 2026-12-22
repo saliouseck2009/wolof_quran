@@ -654,6 +654,13 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - Tous les extraits ratés sont montrés, pas seulement deux. En lecture, « Relire » ouvre la page du mushaf ; en écoute, « Réécouter » rejoue l'extrait.
 - Contenu `20261222-785beeeb` construit dans `dist/`, **pas publié** : à publier avant d'ouvrir Devine, sinon les nouveaux textes manquent.
 
+## Progression commune à pastilles (22/12)
+
+- Demande de Saliou : la même progression dans les quiz. `QuizStepper` (`quiz_stepper.dart`) remplace les segments (récits, manche rapide, Devine, collection, épreuve) et la barre avec compteur (révision, après l'écoute, mémorisation).
+- Une pastille par question : coche verte (trouvée seul), coche dorée (avec un indice), croix rouge (erreur), numéro dans un anneau doré (en cours), gris (à venir).
+- Au-delà de 10 questions : dizaine par dizaine, avec « 13 / 20 » à côté.
+- Inchangés : question du jour (une seule question), Défi (vies, sans fin connue), Duel (écran partagé, peu de place).
+
 ## Clés de textes ajoutées à `textes-quiz.json`
 
 À relire par Saliou (style).
