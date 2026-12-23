@@ -5,7 +5,7 @@
 ## Recommandées avant la sortie
 
 **I1. Faire relire le contenu, et un bouton « Signaler une erreur ».**
-- À relire par une personne : 495 rappels sur 499, les 63 sens de noms et les 39 questions générales du pack `sourates`, 5 éléments des récits. Les 114 numéros et noms sont déjà contrôlés par un script.
+- À relire par une personne : 495 rappels sur 499, les 63 sens de noms et les 12 questions générales posées du pack `sourates`, 5 éléments des récits. Les 114 numéros et noms sont déjà contrôlés par un script.
 - Aucun moyen aujourd'hui de signaler une erreur dans une question. Le bouton, dans le panneau de résultat, ouvre un message prérempli avec le numéro de la question. Rien ne part sans que l'utilisateur l'envoie. Une question fausse se retire déjà à distance.
 
 **I2. Essai avec 10 à 20 vraies personnes**, une à deux semaines, par les canaux de test de Google Play et TestFlight. Presque pas de code. À faire une fois les parcours finis : seul un vrai joueur dira si 90 questions sur Al-Mulk donnent envie de continuer.
