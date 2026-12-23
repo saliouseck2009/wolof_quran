@@ -111,7 +111,7 @@ Aucun seuil en dur dans le code : lire les paliers et la règle de l'indice dans
 
 ### Pack `textes`
 
-Sections `hudhud`, `accueil`, `jeux`, `question`, `bilans`, `etats_vides`, `dialogues`, `notifications`, `reglages`, `partage`. Les variables s'écrivent `{prophete}`, `{n}`, `{m}`, `{total}`, `{reponse}`… Prévoir un petit formateur qui remplace les variables et signale en debug une variable manquante.
+Sections `messages`, `accueil`, `jeux`, `question`, `bilans`, `etats_vides`, `dialogues`, `notifications`, `reglages`, `partage`. Les variables s'écrivent `{prophete}`, `{n}`, `{m}`, `{total}`, `{reponse}`… Prévoir un petit formateur qui remplace les variables et signale en debug une variable manquante.
 
 ### Textes du Coran (décision P0-5, déjà prise)
 
@@ -242,7 +242,7 @@ Dans `domain/` : clé de connaissance, issue d'une réponse, carte de révision,
 
 ### T5 · Kit d'interface (3 j)
 
-Dans `presentation/widgets/quiz/` : bouton de réponse en relief (lettre A/B/C ; états normal, choisi, juste, faux, retiré), panneau résultat (Bravo, Presque !), barre de progression en segments (couleur par issue), pastille (« x2 », « 2 à revoir »), carte d'en-tête du récit (dégradé vert, nom arabe en or), feuille du bas (FunQVerset, FunQuitManche), Hudhud. Hudhud est un SVG simple dans le HTML des maquettes (cherche `aria-label="Hudhud, la huppe"`, viewBox 120 × 120) : le redessiner en `CustomPainter` ; si c'est trop long, demander l'ajout de `flutter_svg`. Icônes : équivalents Material des icônes à trait des maquettes. Zones tactiles d'au moins 44 points ; pas de texte coupé à 320 de large ni avec une grande police système. Tests de widgets sur les états.
+Dans `presentation/widgets/quiz/` : bouton de réponse en relief (lettre A/B/C ; états normal, choisi, juste, faux, retiré), panneau résultat (Bravo, Presque !), barre de progression en segments (couleur par issue), pastille (« x2 », « 2 à revoir »), carte d'en-tête du récit (dégradé vert, nom arabe en or), feuille du bas (FunQVerset, FunQuitManche), emblème (une icône dans un rond : aucun être vivant dessiné). Icônes : équivalents Material des icônes à trait des maquettes. Zones tactiles d'au moins 44 points ; pas de texte coupé à 320 de large ni avec une grande police système. Tests de widgets sur les états.
 
 ### T6 · Moteur de question (3 j)
 
@@ -258,7 +258,7 @@ Un Cubit de partie qui reçoit une session et des paramètres de jeu (coups de p
 
 - FunRecitNew (jamais joué : « Pas encore commencé · 9 étoiles à gagner », « Commencer le récit ») et FunRecit (progression « 1 manche sur 3 · 2 étoiles sur 9 », frise des 3 manches avec titre, accroche, nombre de questions, étoiles, verrou « Après la manche N », bouton « Jouer la manche N » qui reprend une partie en cours, puces « Lire le récit dans les sourates » : 7, 20, 26, 28).
 - Les puces ouvrent le Mushaf à la page de la sourate si c'est direct (`MushafArguments(initialPage: quran.getPageNumber(sourate, 1))`) ; sinon les afficher sans action et le noter (V9).
-- Boucle de manche, pause (FunQuitManche), reprise, FunBilan (« RÉCIT DE MUSA · MANCHE 1 », étoiles, phrase de Hudhud, trouvées seul / avec un indice / à revoir, progression « Médaille de Musa · 1 manche sur 3 », bouton vers la manche suivante ou « Retour au quiz »). Il n'y a pas de phrase de bilan par manche dans le contenu : prends une phrase générique du pack (à ajouter si besoin) et note le manque. Dernière manche : FunBilanFin, sans le bouton « Recevoir ma médaille » (médaille = V13).
+- Boucle de manche, pause (FunQuitManche), reprise, FunBilan (« RÉCIT DE MUSA · MANCHE 1 », étoiles, une phrase, trouvées seul / avec un indice / à revoir, progression « Médaille de Musa · 1 manche sur 3 », bouton vers la manche suivante ou « Retour au quiz »). Il n'y a pas de phrase de bilan par manche dans le contenu : prends une phrase générique du pack (à ajouter si besoin) et note le manque. Dernière manche : FunBilanFin, sans le bouton « Recevoir ma médaille » (médaille = V13).
 - Tests : quitter à la question 2 puis revenir reprend à la question 2 ; la manche 3 reste verrouillée tant que la 2 n'est pas finie ; la meilleure note est gardée ; tuer l'app pendant le bilan ne perd pas les étoiles.
 
 → **Point d'arrêt 3.**

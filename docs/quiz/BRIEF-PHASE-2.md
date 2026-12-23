@@ -64,7 +64,7 @@ C'est la première version publique du quiz. Elle contient les récits, la quest
 | Partie sauvegardée et écriture unique | `lib/domain/entities/quiz/session/quiz_session.dart`, `QuizProgressLocalDataSource.recordAnswer` (une transaction) |
 | Use cases | `lib/domain/usecases/quiz/` (`StartManche`, `StartRevision`, `RecordAnswer`, `SaveHelp`, `LoadRecitOverview`) |
 | Moteur de question, indépendant des jeux | `QuizGameCubit`, `QuizQuestionView` (FunQuestion, FunQVerset, FunBravo, FunOups) |
-| Kit d'interface | `lib/presentation/widgets/quiz/` (boutons, segments, pastilles, cartes, feuille, Hudhud, frise des paliers) |
+| Kit d'interface | `lib/presentation/widgets/quiz/` (boutons, segments, pastilles, cartes, feuille, emblème, frise des paliers) |
 | Écrans du prototype | `lib/presentation/views/quiz/` : fiche récit, manche, bilan, révision (FunRev, FunRevQ, FunRevFin) |
 | Routes | `/quiz-prototype`, `/quiz-recit`, `/quiz-manche`, `/quiz-manche-bilan`, `/quiz-revision`, `/quiz-revision-game`, `/quiz-revision-end` |
 | Tests | `test/support/quiz/` (vrai `dist/`, base sqflite_common_ffi, `quiz_page_harness` pour les parcours en widgets) |
@@ -220,7 +220,7 @@ Estimations en jours effectifs, tests compris. Total : 19,5 j (la réestimation 
 #### V8 · Question du jour (2 j)
 
 - Règle de choix et stockage (section 6). Si le stockage passe par une table, la proposition de schéma v6 se valide avant de coder.
-- `FunQdj`, `FunQdjFin` (« Jour validé · N jours », phrase de Hudhud quand elle existe pour la question, explication, référence), `FunQdjOups` (« Jour validé quand même », « La question revient demain dans ta révision »), relecture en lecture seule.
+- `FunQdj`, `FunQdjFin` (« Jour validé · N jours », une phrase d'encouragement, explication, référence), `FunQdjOups` (« Jour validé quand même », « La question revient demain dans ta révision »), relecture en lecture seule.
 - Suites : « Encore 3 questions sur … » ou « Rattrape-toi : 3 questions » (manche rapide du même récit), « Terminer » (accueil, état fait).
 - « Écouter le tafsir » : hors 1.5.0 (`TODO(A0)`), comme au prototype.
 - **Tests** : même question toute la journée et dans la notification prévue ; un deuxième essai le même jour est impossible ; quitter avant de répondre ne compte rien ; une erreur valide le jour et revient en révision le lendemain ; à minuit, nouvelle question.
@@ -280,7 +280,7 @@ Estimations en jours effectifs, tests compris. Total : 19,5 j (la réestimation 
 - **FunBilanFin** : bouton « Recevoir ma médaille » vers `FunMedUnlock` (pièce animée, « Nouvelle médaille », progression « N sur 18 »), puis vers `FunMedaille` (date d'obtention, résumé, 3 chiffres, « Partager ma médaille », « Rejouer le récit »), puis vers `FunMedShare`.
 - **`MedShareImage`** : image 9:16 rendue hors écran (`RepaintBoundary` → PNG dans un fichier temporaire). Elle contient la pièce avec le nom arabe, le nom, la date, l'icône de l'app, « Coran Wolof », et la mention des stores ou un QR code (`qr_flutter`). Partage avec `share_plus` : l'image et `partage.message_recit`.
 - `FunMedailles` simple, selon Q4.
-- Relire `hudhud.recit_fini` : la médaille existe maintenant, la phrase devient juste.
+- Relire `messages.recit_fini` : la médaille existe maintenant, la phrase devient juste.
 - **Tests** : la médaille n'apparaît qu'après la dernière manche ; « Nouvelle médaille » ne s'affiche qu'une fois ; l'image a le bon ratio et n'est pas vide ; le message contient les deux liens. À essayer à la main : partage vers WhatsApp sur Android et iOS.
 
 #### V15 · Vibrations (et sons selon Q6) (0,5 j)

@@ -1,10 +1,9 @@
 {
   "_info": "Textes de l'interface du quiz Coran Wolof (français). Clés prêtes pour un fichier ARB Flutter. {x} = valeur insérée par l'app. Rédigé par Claude le 28/11/2026, à relire par Saliou.",
-  "hudhud": {
-    "bienvenue": "Salam ! Moi c'est Hudhud. Une question par jour, des récits à découvrir, et tes progrès apparaissent ici.",
+  "messages": {
+    "bienvenue": "Salam ! Une question par jour, des récits à découvrir, et tes progrès apparaissent ici.",
     "bienvenue_court": "Salam ! Prêt pour ta première question ?",
     "qdj_bonne": "Bien vu ! À demain, inch'Allah.",
-    "qdj_bonne_sulayman": "C'était moi, Hudhud la huppe !",
     "qdj_mauvaise": "Pas grave : on apprend en se trompant. Elle reviendra en révision.",
     "retour_apres_pause": "Te revoilà ! On reprend là où tu t'étais arrêté ?",
     "jours_3": "3 jours de suite, machaAllah !",
@@ -15,7 +14,7 @@
     "encouragement_echec": "Presque ! Réécoute le passage, tu y es presque.",
     "jour_de_grace": "Hier, tu n'as pas pu pratiquer : ton jour de grâce a gardé ta série.",
     "manche_finie": "Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}.",
-    "rappel_proposition": "Belle première manche ! Je te fais signe demain ?"
+    "rappel_proposition": "Belle première manche ! Veux-tu un rappel demain ?"
   },
   "accueil": {
     "titre": "Quiz",

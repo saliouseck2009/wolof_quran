@@ -21,7 +21,7 @@ Le détail de l'implémentation, flow par flow, est dans l'onglet Implémentatio
 
 ## Vue d'ensemble
 
-Le quiz est une « salle de jeux » dans l'app : 8 jeux, une progression commune, et deux rubriques hors quiz (rappels et invocations). Hudhud, la huppe du récit de Sulayman, sert de guide ; aucun humain ni prophète n'est dessiné.
+Le quiz est une « salle de jeux » dans l'app : 8 jeux, une progression commune, et deux rubriques hors quiz (rappels et invocations). Aucun être vivant n'est dessiné, ni humain ni animal : seulement des icônes et le nom en arabe.
 
 | Jeu ou rubrique | Principe | Lancement |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Les 15 lignes du canvas couvrent chaque jeu de bout en bout, y compris les état
 | 11 bis · Médaille | Bilan de la dernière manche, nouvelle médaille, détail, image de partage 9:16 | Texte du message de partage |
 | 12 · Mémorisation | Choix de la zone et du niveau, « De quelle sourate ? », « Verset suivant » (pièges), bilan des confusions | Niveau Pièges |
 | 13 · Rappels et invocations | Accueil de l'app, carte à l'ouverture, fil continu, tafsir, favoris, partage, liste et carte d'invocation | Remplacement du « verset du jour » |
-| 14 · Audio et hors connexion | Préparation de la première partie (environ 1 Mo), lecture silencieuse, erreur audio, réglages hors connexion, juz à télécharger | Tailles affichées, texte de Hudhud |
+| 14 · Audio et hors connexion | Préparation de la première partie (environ 1 Mo), lecture silencieuse, erreur audio, réglages hors connexion, juz à télécharger | Tailles affichées, texte d'attente |
 
 - [ ] Parcourir les 15 lignes du canvas et noter toute correction en commentaire
 
@@ -105,7 +105,7 @@ Tout le contenu du lancement existe et a été vérifié par l'IA (Quran.ai, Ham
 | Index des versets (mémorisation) | `devine/index-versets.json` | 6 236 | Refrains répétés à gérer dans l'app |
 | Rappels | `rappels/rappels_v2.json` | 499 cartes | Quelques titres à relire (41:49, 36:82) |
 | Invocations | `rappels/duaas_v2.json` | 71 | Al-Falaq et An-Nas gardées en exception |
-| Textes de l'interface | `textes/textes-quiz.json` | ≈ 150 | Tout est à relire (Hudhud, notifications, partage) |
+| Textes de l'interface | `textes/textes-quiz.json` | ≈ 150 | Tout est à relire (messages, notifications, partage) |
 | Audio | `audio/` (tailles, lots, récitateurs, rapport) | 6 236 versets | Écoute de contrôle à faire |
 
 Dans l'app, les textes arabes et français s'affichent depuis la base de l'app à partir des références : il faudra vérifier que l'arabe des fichiers correspond bien à celui de l'app.
@@ -167,7 +167,7 @@ Ces pièges ont été repérés pendant la conception ; aucun n'apparaît dans l
 | Bascule de CDN | En cas d'échec sur EveryAyah, URL Islamic Network avec N = position globale (1:1 → 1, 2:1 → 8, 114:6 → 6 236) |
 | Épreuve | Nouveau tirage à chaque passage ; plafonner la réutilisation d'un même verset en mauvaise réponse (99:4) |
 | Textes affichés | Toujours depuis la base de l'app à partir des références, pas depuis le texte des fichiers |
-| Coup de pouce | Jamais Hudhud pour donner un indice (il serait la réponse aux questions sur la huppe) : une ampoule |
+| Coup de pouce | Une ampoule |
 | Recommencer à zéro | Efface jours, médailles, collection et révisions du quiz, rien d'autre dans l'app |
 | Question du jour ratée | Le jour est validé quand même |
 

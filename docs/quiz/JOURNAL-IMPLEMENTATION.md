@@ -454,6 +454,15 @@ La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :
 
 **Proposition** : le code est complet et chaque jeu s'ouvre à distance. Une seule version sur les stores peut donc tout contenir, au lieu de quatre (1.5.0 à 1.8.0) ; les jeux s'ouvrent ensuite un par un en publiant le contenu. **Validée par Saliou le 22/12 : une seule version.** Liste à suivre : `A-FAIRE-SALIOU.md`, réécrit pour cette version unique.
 
+## Aucun être vivant dessiné (22/12, demande de Saliou)
+
+- **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
+- Écrans changés : préparation du contenu et hors connexion, accueil (question du jour, bienvenue), panneau de la question du jour, bilans de manche et de manche rapide, choix du mode et préparation audio de Devine, révision vide, proposition de rappel, feuille des badges (sans illustration, les badges suffisent).
+- Textes : la section `hudhud` s'appelle `messages`. `qdj_bonne_sulayman` est supprimé ; `bienvenue` et `rappel_proposition` ne font plus parler l'oiseau. **Contenu à publier avec l'app** : l'ancien pack en ligne n'a pas la section `messages`.
+- La huppe reste dans les questions, explications et traductions du récit de Sulayman (27:20-28) : c'est du texte du Coran, pas un dessin.
+- Maquettes : les 11 écrans qui montraient l'oiseau et leurs captures sont refaits dans le dépôt. Le canvas claude.ai d'origine n'est pas modifié.
+- Les lignes plus anciennes de ce journal qui citent Hudhud racontent l'historique et ne s'appliquent plus.
+
 ## Décisions à valider
 
 Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou répond ici ou dans la conversation.
@@ -1165,7 +1174,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `bilans.revision_prochaine_demain` | Prochaine révision demain | FunRevFin |
 | `bilans.revision_maitrisee` | Maîtrisée : elle ne reviendra plus | FunRevFin |
 | `bilans.terminer` | Terminer | FunRevFin |
-| `hudhud.manche_finie` | Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}. | FunBilan, FunBilanFin |
+| `messages.manche_finie` | Belle manche ! Chaque réponse t’aide à mieux connaître le récit de {prophete}. | FunBilan, FunBilanFin |
 | `contenu.titre` | Quiz | FunContenuPrep, FunContenuHorsLigne |
 | `contenu.prep_titre` | Je prépare tes questions… | FunContenuPrep |
 | `contenu.prep_sous_titre` | Une seule fois, quelques secondes. | FunContenuPrep |
@@ -1212,7 +1221,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `accueil.qdj_faite_titre_erreur` | Jour validé. La prochaine arrive demain | FunHubFait (après une erreur) |
 | `notifications.revision_titre_une` | 1 question à revoir | Notification |
 | `notifications.qdj_fajr_texte_sans` / `midi` / `soir` | Textes sans avant-goût (question trop longue) | Notification |
-| `hudhud.rappel_proposition` | Belle première manche ! Je te fais signe demain ? | FunRappel |
+| `messages.rappel_proposition` | Belle première manche ! Veux-tu un rappel demain ? | FunRappel |
 | `reglages.rappel_titre` | À quel moment de la journée ? | FunRappel |
 | `reglages.rappel_vers` | vers {heure} | FunRappel |
 | `reglages.rappel_apercu` | TU RECEVRAS QUELQUE CHOSE COMME : | FunRappel |

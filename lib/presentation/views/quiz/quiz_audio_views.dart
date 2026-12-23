@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_card.dart';
@@ -56,7 +56,9 @@ class QuizAudioPrepPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const Center(child: Hudhud(size: 92)),
+            const Center(
+              child: QuizEmblem(icon: Icons.headphones_rounded, size: 92),
+            ),
             const SizedBox(height: 20),
             Text(
               texts.of(QuizTextKeys.audioPrepTitre),

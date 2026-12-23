@@ -5,7 +5,7 @@ import '../../../domain/entities/quiz/quiz_reminder_plan.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_card.dart';
@@ -21,7 +21,7 @@ String reminderTimeText(int minutesOfDay) {
       : '$hour h ${minute.toString().padLeft(2, '0')}';
 }
 
-/// FunRappel. [offer]: after the first round, with Hudhud's question and
+/// FunRappel. [offer]: after the first round, with a short question and
 /// « Plus tard »; otherwise the moment is changed from the settings.
 /// Activating asks for the notification permission; refused, the reminder
 /// stays off and the sheet says how to allow it.
@@ -33,7 +33,7 @@ Future<void> showReminderSheet(
 }) async {
   final settings = await services.settings.settings();
   final rules = await services.rules.rules();
-  // The preview shows tomorrow's reminder (« Je te fais signe demain »).
+  // The preview shows tomorrow's reminder (« Veux-tu un rappel demain ? »).
   final day = await services.syncReminder.day(
     services.clock.today().addDays(1),
   );
@@ -110,38 +110,10 @@ class _ReminderSheetState extends State<ReminderSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (widget.offer) ...[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const Hudhud(size: 56),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: c.background,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(18),
-                      topRight: Radius.circular(18),
-                      bottomRight: Radius.circular(18),
-                      bottomLeft: Radius.circular(4),
-                    ),
-                  ),
-                  child: Text(
-                    texts.of(QuizTextKeys.hudhudRappelProposition),
-                    style: QuizTextStyles.poppins(
-                      size: 14.5,
-                      height: 1.4,
-                      color: c.ink,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          QuizMessageCard(
+            icon: Icons.notifications_active_rounded,
+            text: texts.of(QuizTextKeys.messagesRappelProposition),
+            background: c.background,
           ),
           const SizedBox(height: 14),
         ],

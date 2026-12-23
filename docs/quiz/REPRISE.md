@@ -31,6 +31,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - `fvm flutter …` toujours. `fvm dart format` **seulement sur les fichiers que tu as touchés** : un formatage large a déjà modifié des widgets hors quiz.
 - Avant de dire qu'une tâche est finie : `fvm flutter analyze` sans nouvel avertissement, `fvm flutter test` vert. Échec connu, présent aussi sur `main`, à ignorer : `AyahPlayButton opens modal…`.
 - Aucune nouvelle dépendance sans accord. Tout changement de schéma de base, de l'audio ou des notifications existants : proposition écrite validée avant de coder.
+- **Aucun être vivant dessiné** (humain ou animal) dans l'app, les maquettes ou les visuels : demande de Saliou du 22/12. Pour illustrer un écran : `QuizEmblem` avec une icône d'objet. Seule exception : le logo de la marque Wave (page de soutien), gardé par décision de Saliou.
 - Textes du quiz : jamais en dur. Nouvelle clé dans `docs/quiz/textes/textes-quiz.json`, puis `python3 docs/quiz/tools/build_content.py`, puis `python3 docs/quiz/tools/add_text_keys.py "$PWD" section.cle …` (ajoute la constante à `QuizTextKeys`), puis la clé dans le tableau « Clés de textes ajoutées » du journal.
 - Ne modifie ni le contenu source (autre que `textes-quiz.json`) ni les maquettes.
 - Mettre le contenu en ligne (repo `wolof_quran_content`) : seulement quand Saliou le demande (procédure en tête du journal).
@@ -56,6 +57,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 22/12/2026 · Claude Code (Opus 5.6) · Hudhud retiré
+
+- Fait : Hudhud retiré de l'app, des textes, des maquettes et des briefs, à la demande de Saliou. Voir « Aucun être vivant dessiné » dans le journal.
+- À savoir : contenu local `20261222-6a00092f` non publié ; il doit l'être avec cette version de l'app (section `messages`).
+- App « Quiz TEST » reconstruite le 22/12 à 23 h 30 avec tout le code non commité (sans Hudhud, vibrations, statistiques coupées par `ANALYTICS=false`), installée sur l'iPhone 13 et le Galaxy A16. Dans la copie, retirer aussi la phase « Upload Crashlytics Symbols » du projet Xcode, et rendre facultatives les clés de `key.properties`.
+- Prochaine étape : publication du contenu, quand Saliou le demande.
 
 ### 22/12/2026 · Claude Code (Opus 5.6) · version de test
 

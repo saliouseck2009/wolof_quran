@@ -13,7 +13,7 @@ import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
@@ -481,7 +481,7 @@ class _DailyCard extends StatelessWidget {
         key: const ValueKey('daily-card'),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
+          padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
           decoration: BoxDecoration(
             gradient: done
                 ? null
@@ -501,8 +501,12 @@ class _DailyCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Hudhud(size: 72),
-              const SizedBox(width: 8),
+              QuizEmblem(
+                icon: Icons.quiz_rounded,
+                size: 52,
+                background: done ? c.halo : c.hintBackground,
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -564,41 +568,8 @@ class _Welcome extends StatelessWidget {
   const _Welcome({required this.texts});
 
   @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        const Hudhud(size: 64),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(20),
-                topRight: Radius.circular(20),
-                bottomRight: Radius.circular(20),
-                bottomLeft: Radius.circular(4),
-              ),
-              boxShadow: [
-                BoxShadow(color: c.warmShadow, offset: const Offset(0, 3)),
-              ],
-            ),
-            child: Text(
-              texts.of(QuizTextKeys.hudhudBienvenue),
-              style: QuizTextStyles.poppins(
-                size: 14.5,
-                height: 1.45,
-                color: c.ink,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) =>
+      QuizMessageCard(text: texts.of(QuizTextKeys.messagesBienvenue));
 }
 
 /// The 7 days of the week and « N à revoir ».

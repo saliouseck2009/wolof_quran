@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_colors.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_widgets.dart';
-import 'package:wolof_quran/presentation/widgets/quiz/hudhud.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_emblem.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_buttons.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_pill.dart';
@@ -93,7 +93,7 @@ Widget _everything() => Column(
       continueLabel: 'Continuer',
       onContinue: () {},
     ),
-    const HudhudBubble(text: 'Le bébé confié au fleuve, sauvé par Allah.'),
+    const QuizMessageCard(text: 'Le bébé confié au fleuve, sauvé par Allah.'),
   ],
 );
 
@@ -386,10 +386,10 @@ void main() {
     expect(band, findsNothing);
   });
 
-  testWidgets('Hudhud is labelled for screen readers', (tester) async {
-    await _pump(tester, const Hudhud(size: 80));
+  testWidgets('the emblem is an icon in a circle', (tester) async {
+    await _pump(tester, const QuizEmblem(icon: Icons.bolt_rounded, size: 80));
 
-    expect(find.bySemanticsLabel('Hudhud, la huppe'), findsOneWidget);
-    expect(tester.getSize(find.byType(Hudhud)), const Size(80, 80));
+    expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
+    expect(tester.getSize(find.byType(QuizEmblem)), const Size(80, 80));
   });
 }

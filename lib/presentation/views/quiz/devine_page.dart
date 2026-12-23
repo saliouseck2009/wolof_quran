@@ -15,7 +15,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/start_devine_usecase.dart';
 import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_box.dart';
@@ -360,7 +360,9 @@ class _DevinePageState extends State<DevinePage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Center(child: Hudhud(size: 96)),
+                  const Center(
+                    child: QuizEmblem(icon: Icons.headphones_rounded, size: 96),
+                  ),
                   const SizedBox(height: 24),
                   Text(
                     copy.of(QuizTextKeys.devineTitre),

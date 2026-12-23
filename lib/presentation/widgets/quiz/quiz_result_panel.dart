@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
-import 'hudhud.dart';
 import 'quiz_buttons.dart';
 import 'quiz_text_styles.dart';
 
@@ -34,8 +33,8 @@ class QuizResultPanel extends StatelessWidget {
   /// Icon before [subtitle] (the flame of « Jour validé »).
   final IconData? subtitleIcon;
 
-  /// What Hudhud says, in a bubble (question of the day).
-  final String? hudhudText;
+  /// A short word of encouragement (question of the day).
+  final String? message;
 
   /// A text button under the main one (« Terminer »).
   final String? secondaryLabel;
@@ -62,7 +61,7 @@ class QuizResultPanel extends StatelessWidget {
     this.note,
     this.noteTitle,
     this.subtitleIcon,
-    this.hudhudText,
+    this.message,
     this.secondaryLabel,
     this.tafsir,
     this.verse,
@@ -151,40 +150,25 @@ class QuizResultPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              if (hudhudText != null) ...[
+              if (message case final message?) ...[
                 const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    const Hudhud(size: 52),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: c.surface,
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(16),
-                            topRight: Radius.circular(16),
-                            bottomRight: Radius.circular(16),
-                            bottomLeft: Radius.circular(4),
-                          ),
-                        ),
-                        child: Text(
-                          hudhudText!,
-                          style: QuizTextStyles.poppins(
-                            size: 14,
-                            weight: FontWeight.w600,
-                            color: c.ink,
-                          ),
-                        ),
-                      ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    message,
+                    style: QuizTextStyles.poppins(
+                      size: 14,
+                      weight: FontWeight.w600,
+                      color: c.ink,
                     ),
-                  ],
+                  ),
                 ),
               ],
               if (verse case final verse?) ...[

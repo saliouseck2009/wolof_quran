@@ -5,7 +5,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_page.dart';
@@ -180,11 +180,11 @@ class _BilanView extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   // No sentence per round in the content: a generic one.
-                  HudhudBubble(
+                  QuizMessageCard(
                     text: texts.of(
                       isLast
-                          ? QuizTextKeys.hudhudRecitFini
-                          : QuizTextKeys.hudhudMancheFinie,
+                          ? QuizTextKeys.messagesRecitFini
+                          : QuizTextKeys.messagesMancheFinie,
                       {'prophete': recit.character},
                     ),
                   ),

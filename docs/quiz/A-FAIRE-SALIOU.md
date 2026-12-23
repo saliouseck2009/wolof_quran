@@ -17,6 +17,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - mémorisation : récitation d'un verset, juz téléchargé puis écouté en vrai mode avion ;
   - Devine : pas de basmala avant 2:1 ni avant un extrait, pas de blanc entre deux versets, casque, appel pendant une récitation, « Continuer en lecture ? » en mode avion ;
   - rappels et invocations : écoute au casque, puis en mode avion.
+- [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 

@@ -6,7 +6,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_bilan_page.dart';
@@ -165,7 +165,14 @@ class _QuickRoundEnd extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  const Center(child: Hudhud(size: 96)),
+                  Center(
+                    child: QuizEmblem(
+                      icon: session.kind == QuizSessionKind.collection
+                          ? Icons.grid_view_rounded
+                          : Icons.bolt_rounded,
+                      size: 96,
+                    ),
+                  ),
                   const SizedBox(height: 14),
                   Text(
                     total == 1

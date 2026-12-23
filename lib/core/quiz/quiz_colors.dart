@@ -128,10 +128,10 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Body text of the content and empty screens.
   final Color inkBody;
 
-  /// Circle behind Hudhud, and notices.
+  /// Circle behind the icon of a page, and notices.
   final Color halo;
 
-  /// Circle behind Hudhud when something is missing.
+  /// Circle behind the icon of a page when something is missing.
   final Color haloMuted;
 
   /// A main button that is not ready yet.

@@ -1750,8 +1750,8 @@ abstract final class QuizTextKeys {
     'heure',
   });
   static const reglagesRappelTitre = QuizTextKey('reglages', 'rappel_titre');
-  static const hudhudRappelProposition = QuizTextKey(
-    'hudhud',
+  static const messagesRappelProposition = QuizTextKey(
+    'messages',
     'rappel_proposition',
   );
   static const notificationsQdjSoirTexteSans = QuizTextKey(
@@ -1806,7 +1806,7 @@ abstract final class QuizTextKeys {
     'revision_titre',
     {'n'},
   );
-  static const hudhudBienvenue = QuizTextKey('hudhud', 'bienvenue');
+  static const messagesBienvenue = QuizTextKey('messages', 'bienvenue');
   static const accueilRecitsSousTitreEnCours = QuizTextKey(
     'accueil',
     'recits_sous_titre_en_cours',
@@ -1878,12 +1878,8 @@ abstract final class QuizTextKeys {
     'recit_vu_qdj',
   );
   static const questionPasCetteFois = QuizTextKey('question', 'pas_cette_fois');
-  static const hudhudQdjMauvaise = QuizTextKey('hudhud', 'qdj_mauvaise');
-  static const hudhudQdjBonneSulayman = QuizTextKey(
-    'hudhud',
-    'qdj_bonne_sulayman',
-  );
-  static const hudhudQdjBonne = QuizTextKey('hudhud', 'qdj_bonne');
+  static const messagesQdjMauvaise = QuizTextKey('messages', 'qdj_mauvaise');
+  static const messagesQdjBonne = QuizTextKey('messages', 'qdj_bonne');
   static const accueilJoursUn = QuizTextKey('accueil', 'jours_un');
   static const accueilJours = QuizTextKey('accueil', 'jours', {'n'});
   static const questionQdjRattrape = QuizTextKey('question', 'qdj_rattrape', {
@@ -2095,10 +2091,10 @@ abstract final class QuizTextKeys {
     'etats_vides',
     'revision_titre',
   );
-  static const hudhudMancheFinie = QuizTextKey('hudhud', 'manche_finie', {
+  static const messagesMancheFinie = QuizTextKey('messages', 'manche_finie', {
     'prophete',
   });
-  static const hudhudRecitFini = QuizTextKey('hudhud', 'recit_fini', {
+  static const messagesRecitFini = QuizTextKey('messages', 'recit_fini', {
     'prophete',
   });
   static const jeuxCommencerRecit = QuizTextKey('jeux', 'commencer_recit');
@@ -2839,7 +2835,7 @@ abstract final class QuizTextKeys {
     reglagesRappelApercu,
     reglagesRappelVers,
     reglagesRappelTitre,
-    hudhudRappelProposition,
+    messagesRappelProposition,
     notificationsQdjSoirTexteSans,
     notificationsQdjSoirTexte,
     notificationsQdjSoirTitre,
@@ -2852,7 +2848,7 @@ abstract final class QuizTextKeys {
     notificationsRevisionTexte,
     notificationsRevisionTitreUne,
     notificationsRevisionTitre,
-    hudhudBienvenue,
+    messagesBienvenue,
     accueilRecitsSousTitreEnCours,
     accueilRecitsSousTitreDebut,
     accueilChoisisTonJeu,
@@ -2876,9 +2872,8 @@ abstract final class QuizTextKeys {
     etatsVidesRevisionProchaineTitre,
     etatsVidesRecitVuQdj,
     questionPasCetteFois,
-    hudhudQdjMauvaise,
-    hudhudQdjBonneSulayman,
-    hudhudQdjBonne,
+    messagesQdjMauvaise,
+    messagesQdjBonne,
     accueilJoursUn,
     accueilJours,
     questionQdjRattrape,
@@ -2947,8 +2942,8 @@ abstract final class QuizTextKeys {
     etatsVidesRevisionProchaine,
     etatsVidesRevisionTexte,
     etatsVidesRevisionTitre,
-    hudhudMancheFinie,
-    hudhudRecitFini,
+    messagesMancheFinie,
+    messagesRecitFini,
     jeuxCommencerRecit,
     jeuxCommencerRevision,
     jeuxJouerManche,

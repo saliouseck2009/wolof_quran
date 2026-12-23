@@ -308,13 +308,6 @@ class _DailyResultPanel extends StatelessWidget {
     required this.withActions,
   });
 
-  /// Hudhud speaks of himself when the question is about the hoopoe.
-  bool get _aboutHudhud {
-    final item = start.item;
-    final text = '${item.question} ${item.correctChoice.text}'.toLowerCase();
-    return text.contains('huppe');
-  }
-
   void _playMore(BuildContext context) =>
       Navigator.of(context).pushReplacementNamed(
         QuickRoundPage.routeName,
@@ -333,13 +326,6 @@ class _DailyResultPanel extends StatelessWidget {
     final days = withActions
         ? start.streakAfterAnswer
         : start.practice.currentStreak;
-    final hudhud = _aboutHudhud
-        ? texts.of(QuizTextKeys.hudhudQdjBonneSulayman)
-        : texts.of(
-            success
-                ? QuizTextKeys.hudhudQdjBonne
-                : QuizTextKeys.hudhudQdjMauvaise,
-          );
     final count = start.quickRoundCount;
     final String continueLabel;
     if (!withActions) {
@@ -366,7 +352,11 @@ class _DailyResultPanel extends StatelessWidget {
               'reponse': item.correctChoice.text,
             }),
       subtitleIcon: success ? Icons.local_fire_department_rounded : null,
-      hudhudText: hudhud,
+      message: texts.of(
+        success
+            ? QuizTextKeys.messagesQdjBonne
+            : QuizTextKeys.messagesQdjMauvaise,
+      ),
       explanation: item.explanation,
       reference: start.resources.verses.reference(
         link.surah,

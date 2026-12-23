@@ -11,7 +11,7 @@ import '../../../domain/entities/quiz/quiz_bootstrap_texts.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/repositories/quiz/quiz_content_repository.dart';
 import '../../../service_locator.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_home_page.dart';
@@ -138,12 +138,14 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
                   ready: _step == _Step.ready,
                 ),
                 _Step.offline => _Missing(
+                  icon: Icons.cloud_off_rounded,
                   title: texts.of(QuizTextKeys.contenuHorsLigneTitre),
                   text: texts.of(QuizTextKeys.contenuHorsLigneTexte),
                   notice: texts.of(QuizTextKeys.contenuHorsLigneBadge),
                   noticeIcon: Icons.wifi_off_rounded,
                 ),
                 _Step.appTooOld => _Missing(
+                  icon: Icons.system_update_rounded,
                   title: texts.of(QuizTextKeys.contenuMajTitre),
                   text: texts.of(QuizTextKeys.contenuMajTexte, {
                     'version': _minVersion ?? '',
@@ -250,21 +252,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _HudhudHalo extends StatelessWidget {
-  final Color color;
-
-  const _HudhudHalo({required this.color});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 150,
-    height: 150,
-    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-    alignment: Alignment.center,
-    child: const Hudhud(size: 120),
-  );
-}
-
 class _Preparing extends StatelessWidget {
   final QuizTexts texts;
   final int doneBytes;
@@ -292,7 +279,7 @@ class _Preparing extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           children: [
-            _HudhudHalo(color: c.halo),
+            const QuizEmblem(icon: Icons.cloud_download_rounded, size: 150),
             const SizedBox(height: 18),
             Text(
               texts.of(QuizTextKeys.contenuPrepTitre),
@@ -411,12 +398,14 @@ class _Line extends StatelessWidget {
 }
 
 class _Missing extends StatelessWidget {
+  final IconData icon;
   final String title;
   final String text;
   final String? notice;
   final IconData? noticeIcon;
 
   const _Missing({
+    required this.icon,
     required this.title,
     required this.text,
     this.notice,
@@ -431,7 +420,12 @@ class _Missing extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 28),
         child: Column(
           children: [
-            _HudhudHalo(color: c.haloMuted),
+            QuizEmblem(
+              icon: icon,
+              size: 150,
+              background: c.haloMuted,
+              foreground: c.inkMuted,
+            ),
             const SizedBox(height: 18),
             Text(
               title,

@@ -62,7 +62,7 @@ void main() {
 
     expect(find.text('TA PREMIÈRE QUESTION · 30 S'), findsOneWidget);
     expect(find.text('Jour 1'), findsOneWidget);
-    expect(find.textContaining('Salam ! Moi c'), findsOneWidget);
+    expect(find.textContaining('Salam ! Une question par jour'), findsOneWidget);
     expect(find.text('Commence par Adam'), findsOneWidget);
     expect(find.text('Manche rapide'), findsOneWidget);
     expect(find.text('à revoir'), findsNothing);

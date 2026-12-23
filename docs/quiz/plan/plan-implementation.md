@@ -58,7 +58,7 @@ Un seul récit jouable avec le contenu local : une manche, la sauvegarde, l’ex
 | T2 | Service « texte d’un verset » : arabe par `quran.getVerse`, français par `textes_fr` du pack (édition Quran.ai de Hamidullah) | 3 | P0-5 | 0,5 | À faire |
 | T3 | Base locale v4 → v5 : réponses, cartes de révision par connaissance, étoiles, activité quotidienne, parties sauvegardées ; écritures groupées en transactions | — | P0-1 | 1,5 | À faire |
 | T4 | Contrat de progression extensible : une carte par connaissance (`fait_id` pour les récits ; plus tard référence + format A/B pour l’épreuve, sourate + écoute/lecture pour Devine), les variantes ne sont que des présentations ; erreur = nouvelle tentative quelques questions plus loin, puis palier 1 ; réussite avec aide ≠ réussite seul ; variante retirée remplacée par une variante valide | 7 | T3 | 1,5 | À faire |
-| T5 | Kit d’interface : Hudhud, bouton de réponse en relief, panneaux, barre, pastille, carte, feuille du bas | 1 à 3 | P0-3 | 3 | À faire |
+| T5 | Kit d’interface : emblème, bouton de réponse en relief, panneaux, barre, pastille, carte, feuille du bas | 1 à 3 | P0-3 | 3 | À faire |
 | T6 | Moteur de question : 3 réponses, coups de pouce (« Voir le verset » caché sans indice), panneaux Bravo / Presque ! ; une seule transaction enregistre la réponse, la position dans la partie, la révision et l’activité du jour, et une tentative n’est comptée qu’une fois | 3 | T2, T4, T5 | 3 | À faire |
 | T7 | Un récit : fiche, une manche (accroche, boucle, pause), sauvegarde qui fige la version du contenu, les règles de notation, les questions et l’ordre des choix, bilan et étoiles | 3 | T1, T6 | 2 | À faire |
 | T8 | Révision de ce récit : FunRev, FunRevQ (bandeau neutre), FunRevFin | 7 | T4, T6 | 1 | À faire |

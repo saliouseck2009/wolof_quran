@@ -42,7 +42,7 @@ Huit briques servent à tous les jeux ; elles se codent avant le premier écran 
 - [ ] Schéma de la base locale et migrations
 - [ ] Service « texte d'un verset » branché sur la base existante, avec vérification que l'arabe des fichiers correspond
 - [ ] Thème du quiz (couleurs, Poppins, police arabe de l'app), composants : bouton de réponse en relief, panneau résultat, barre de progression, pastille, carte, feuille du bas, médaille
-- [ ] Hudhud en composant (tailles, états)
+- [ ] Emblème en composant (une icône dans un rond, aucun être vivant)
 - [ ] Service de progression (calcul du jour, grâce, paliers)
 - [ ] Service audio et cache
 - [ ] Service de notifications locales
@@ -134,7 +134,7 @@ L'accueil a trois états calculés à l'ouverture : première visite, journée e
 **Étapes**
 
 1. Calculer l'état :
-   1. Aucune réponse enregistrée → **FunHubNew** : pastille « Jour 1 », carte dorée « Ta première question », message de bienvenue de Hudhud, tuile Récits « Commence par Adam », pas de ligne semaine ni de révision, Performances et Collection en état vide.
+   1. Aucune réponse enregistrée → **FunHubNew** : pastille « Jour 1 », carte dorée « Ta première question », message de bienvenue, tuile Récits « Commence par Adam », pas de ligne semaine ni de révision, Performances et Collection en état vide.
    2. Question du jour pas encore jouée → **FunHub** : carte dorée avec un avant-goût de la question, ligne semaine (7 pastilles), bouton « N à revoir ».
    3. Question du jour jouée → **FunHubFait** : carte « Question du jour · faite », « Touche pour revoir ta réponse », compteur de révision à jour.
 2. En-tête : retour vers l'app, titre, icône réglages (→ FunReglages), pastille « N jours » (→ FunPerf).
@@ -165,7 +165,7 @@ Une question par jour, sans chrono ; la jouer valide le jour, qu'elle soit réus
 
 1. Choisir la question du jour (une fois par jour, mémorisée pour que l'accueil et la notification montrent la même) et ouvrir **FunQdj** : date, pastille de jours, carte du récit (nom arabe), question, 3 réponses, coups de pouce.
 2. Coups de pouce possibles : « Retirer une réponse », « Voir le verset » (feuille FunQVerset).
-3. Bonne réponse → **FunQdjFin** : « Bravo ! », « Jour validé · N jours », phrase de Hudhud si la question le concerne, explication, référence (ex. An-Naml 27:20-22), « Écouter le tafsir », puis :
+3. Bonne réponse → **FunQdjFin** : « Bravo ! », « Jour validé · N jours », une phrase d'encouragement, explication, référence (ex. An-Naml 27:20-22), « Écouter le tafsir », puis :
    1. « Encore 3 questions sur Sulayman » → manche rapide de 3 questions du même récit (FunQuestion).
    2. « Terminer » → FunHubFait.
 4. Mauvaise réponse → **FunQdjOups** : « Pas cette fois ! », bonne réponse, explication, référence, « Jour validé quand même », « La question revient demain dans ta révision », puis « Rattrape-toi : 3 questions » ou « Terminer ».
@@ -407,7 +407,7 @@ Le service audio sert Devine, la Mémorisation et l'épreuve (format traduction 
 
 **Écrans**
 
-- **FunAudioPrep** : Hudhud, « Je prépare ta partie… », « Ta première partie · 10 extraits », progression en Mo, réseau et durée estimée, « Commencer · bientôt prêt » (actif à 100 %), « Jouer en silence en attendant ».
+- **FunAudioPrep** : icône de casque, « Je prépare ta partie… », « Ta première partie · 10 extraits », progression en Mo, réseau et durée estimée, « Commencer · bientôt prêt » (actif à 100 %), « Jouer en silence en attendant ».
 - **FunAudioSilence** : bascule sur « Lire en silence », bandeau « Pas de connexion : on joue en lisant », extrait en arabe. Retour automatique à « Écouter » quand le réseau revient et que le son est prêt (sans changer la question en cours).
 - **FunAudioErreur** : « Le son ne charge pas », « Réessayer », « Lire le verset » ; réponses grisées ; question non comptée ; chrono du Défi en pause.
 - **FunAudioStockage** : récitateur et place utilisée, lots Devine (fait, en cours avec progression, en attente du Wi-Fi), juz téléchargés ou à télécharger, « Les 30 juz », options (Seulement en Wi-Fi, Garder les versets écoutés), « Vider le cache audio » avec confirmation.

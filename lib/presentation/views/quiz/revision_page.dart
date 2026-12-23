@@ -9,7 +9,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
-import '../../widgets/quiz/hudhud.dart';
+import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -190,7 +190,12 @@ class _RevisionView extends StatelessWidget {
                           ),
                           const SizedBox(height: 16),
                           if (empty)
-                            const Hudhud(size: 96)
+                            QuizEmblem(
+                              icon: Icons.check_rounded,
+                              size: 96,
+                              background: c.success,
+                              foreground: c.surface,
+                            )
                           else
                             Container(
                               width: 96,

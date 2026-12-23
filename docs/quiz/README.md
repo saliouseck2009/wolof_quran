@@ -42,7 +42,7 @@ Ajouter son identifiant dans `config/retraits.json`, reconstruire, publier. L'ap
 | Pack | Source | Contenu |
 | --- | --- | --- |
 | `regles` | `config/regles.json` | Règles modifiables à distance |
-| `textes` | `textes/textes-quiz.json` | Textes de l'interface (Hudhud, accueil, bilans, notifications, partage…) |
+| `textes` | `textes/textes-quiz.json` | Textes de l'interface (messages, accueil, bilans, notifications, partage…) |
 | `recits` | `variantes/questions-personnages_v6.json`, `verification/manches_v2.json`, `config/recits.json` | Liste des 18 récits (ordre, nom arabe, manches, sourates), 280 questions (140 faits × 2 formulations, 5 formulations de révision retirées), 33 manches et la traduction française des versets affichés (`textes_fr`) |
 | `sourates` | `verification/questions-theme1-sourates_v2.json`, `verification/questions-sourates-sens-numeros_v2.json` | 432 questions de savoirs |
 | `epreuve` | `juz-amma/`, `juz-01-29/`, `sourates-longues/` (114 fichiers `epreuve_s{N}.json`), `textes/hamidullah-fr-quranai.json` | 11 284 questions en références, avec la traduction française des versets cités (`textes_fr`) ; l'arabe vient du package `quran` de l'app |

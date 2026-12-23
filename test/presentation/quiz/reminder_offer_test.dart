@@ -54,7 +54,7 @@ void main() {
     await openBilan(tester);
 
     expect(
-      find.text('Belle première manche ! Je te fais signe demain ?'),
+      find.text('Belle première manche ! Veux-tu un rappel demain ?'),
       findsOneWidget,
     );
     expect(find.text('vers 6 h 30'), findsOneWidget);

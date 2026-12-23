@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
-import 'hudhud.dart';
 import 'performance_widgets.dart';
 import 'quiz_buttons.dart';
 import 'quiz_sheet.dart';
@@ -113,8 +112,6 @@ Future<bool> showBadgeSheet(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Center(child: Hudhud(size: 88)),
-            const SizedBox(height: 10),
             Text(
               one
                   ? texts.of(QuizTextKeys.badgesNouveau)
