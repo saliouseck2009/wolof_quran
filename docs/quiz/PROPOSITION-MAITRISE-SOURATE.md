@@ -134,7 +134,7 @@ Une seule table suffit : ranger la découverte par verset, et non par étape, pe
 
 ## 11. Demande suivante : maîtriser les numéros des sourates
 
-Statut : **idée de Saliou du 23/12/2026, rien de tranché ni de codé.** À reprendre avec P2.
+Statut : **demande de Saliou du 23/12/2026, rien de codé.** N1 tranchée, N2 à N4 à valider. À reprendre avec P2.
 
 **Aujourd'hui, dans la collection**
 - Un savoir (numéro, nom, sens) est acquis dès la première bonne réponse, pour toujours, même trouvée dans un Défi.
@@ -150,9 +150,9 @@ Soit 342 questions sans erreur pour les 114 sourates.
 
 **Ce qui existe déjà** : `VerseMastery` et `MasterySeries` conviennent tels quels (deux sens, puis un autre jour). La saisie n'oblige pas à changer `QuizItem` : la question peut porter les 114 numéros comme choix, et le clavier désigne l'un d'eux. À écrire : le choix des voisines, l'écran de saisie, les états de la collection.
 
-| # | Question | Recommandation |
+| # | Question | Décision (N1) ou recommandation (N2 à N4) |
 | --- | --- | --- |
-| N1 | Confirmer en tapant le numéro ? | Oui. |
+| N1 | Confirmer en tapant le numéro ? | **Oui, au clavier** (Saliou, 23/12). |
 | N2 | Une bonne réponse du Défi fait-elle toujours gagner un savoir (Q1 de la phase 6) ? | Non : elle marque la sourate comme vue. Seule la confirmation prouve qu'elle est sue. |
 | N3 | Et le sens des 63 noms ? | Gardé dans la collection, sans être exigé pour le numéro : 51 sourates n'en ont pas. |
 | N4 | Quelle récompense ? | Une case pleine par sourate sue ; « Demi-collection » (57) ne compte plus que celles-là ; un nouveau badge pour les 114. |
