@@ -100,7 +100,7 @@ Migration additive `QuizSchema.createVersion11()`, sans UPSERT.
 | --- | --- | --- |
 | `quiz_verse_mastery` | clé (`surah`, `ayah`) ; `discovered_at`, `right_in_row`, `learned_on`, `confirmed_on`, `lapses`, `updated_at` | L'état de chaque verset. Un texte répété est rangé sous son premier verset. Une étape est découverte quand tous ses versets à savoir le sont |
 
-**À revoir avant P2** : la section 11 demande la même chose pour les numéros. La table doit alors être rangée par savoir (`verset:67:3`, `numero:67`) et non par verset, pour servir aux deux.
+**À revoir avant P2** : la section 11 demande la même chose pour les numéros. La table doit alors être rangée par savoir (`verset:67:3`, `numero:67`) et non par verset, pour servir aux deux. Le catalogue doit aussi accepter une autre langue que le français (`PROPOSITION-TRADUCTIONS.md`).
 
 Une seule table suffit : ranger la découverte par verset, et non par étape, permet de changer la taille des étapes à distance sans rien faire relire.
 
