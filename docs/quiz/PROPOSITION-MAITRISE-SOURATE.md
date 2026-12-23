@@ -100,6 +100,8 @@ Migration additive `QuizSchema.createVersion11()`, sans UPSERT.
 | --- | --- | --- |
 | `quiz_verse_mastery` | clé (`surah`, `ayah`) ; `discovered_at`, `right_in_row`, `learned_on`, `confirmed_on`, `lapses`, `updated_at` | L'état de chaque verset. Un texte répété est rangé sous son premier verset. Une étape est découverte quand tous ses versets à savoir le sont |
 
+**À revoir avant P2** : la section 11 demande la même chose pour les numéros. La table doit alors être rangée par savoir (`verset:67:3`, `numero:67`) et non par verset, pour servir aux deux.
+
 Une seule table suffit : ranger la découverte par verset, et non par étape, permet de changer la taille des étapes à distance sans rien faire relire.
 
 - `recordAnswer` reste la seule écriture : l'état du verset et la médaille changent dans la même transaction que la réponse. Fermer l'app ne perd rien.
@@ -129,3 +131,28 @@ Une seule table suffit : ranger la découverte par verset, et non par étape, pe
 2. **P2** · Base version 11 et enregistrement.
 3. **P3** · Écrans. → **Point B** : An-Nas de bout en bout sur simulateur, sur deux jours, jusqu'à la médaille.
 4. **P4** · Accueil du quiz, collection, sourate suivante, retrait des écrans de l'ancienne épreuve. → **Point C** : recette, Ya-Sin et Al-Baqara comprises.
+
+## 11. Demande suivante : maîtriser les numéros des sourates
+
+Statut : **idée de Saliou du 23/12/2026, rien de tranché ni de codé.** À reprendre avec P2.
+
+**Aujourd'hui, dans la collection**
+- Un savoir (numéro, nom, sens) est acquis dès la première bonne réponse, pour toujours, même trouvée dans un Défi.
+- 3 propositions, toujours les mêmes : au hasard, une sourate à deux savoirs est complétée d'un coup 1 fois sur 9. Un joueur qui touche n'importe quoi remplit les 114 sourates en 873 questions environ, contre 291 pour quelqu'un qui sait tout.
+- 21 numéros sur 114 n'ont aucune mauvaise réponse à moins de 5 du bon : l'ordre de grandeur suffit.
+
+**Le même principe**
+1. **Découvrir** : des groupes de 6 sourates qui se suivent (19 groupes), avec numéro, nom et sens.
+2. **S'exercer** : nom → numéro, puis numéro → nom, 4 propositions prises parmi les voisines. Deux bonnes réponses de suite, comme pour un verset.
+3. **Confirmer un autre jour** : le nom est affiché et le joueur **tape le numéro** au clavier, sans propositions. Le hasard tombe à 1 sur 114, et c'est un vrai rappel de mémoire, ce que la traduction ne permet pas.
+
+Soit 342 questions sans erreur pour les 114 sourates.
+
+**Ce qui existe déjà** : `VerseMastery` et `MasterySeries` conviennent tels quels (deux sens, puis un autre jour). La saisie n'oblige pas à changer `QuizItem` : la question peut porter les 114 numéros comme choix, et le clavier désigne l'un d'eux. À écrire : le choix des voisines, l'écran de saisie, les états de la collection.
+
+| # | Question | Recommandation |
+| --- | --- | --- |
+| N1 | Confirmer en tapant le numéro ? | Oui. |
+| N2 | Une bonne réponse du Défi fait-elle toujours gagner un savoir (Q1 de la phase 6) ? | Non : elle marque la sourate comme vue. Seule la confirmation prouve qu'elle est sue. |
+| N3 | Et le sens des 63 noms ? | Gardé dans la collection, sans être exigé pour le numéro : 51 sourates n'en ont pas. |
+| N4 | Quelle récompense ? | Une case pleine par sourate sue ; « Demi-collection » (57) ne compte plus que celles-là ; un nouveau badge pour les 114. |
