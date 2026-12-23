@@ -3,11 +3,17 @@ package com.saliouseck.wolofquran
 import android.os.Bundle
 import androidx.core.view.WindowCompat
 import com.ryanheise.audioservice.AudioServiceActivity
+import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : AudioServiceActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        QuizHaptics(applicationContext).register(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     // Back on the first screen would finish the activity, and audio_service

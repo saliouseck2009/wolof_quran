@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_haptics.dart';
 import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -127,9 +127,9 @@ class QuizQuestionChrome {
 void quizAnswerHaptic(AnswerOutcome? outcome) {
   if (outcome == null) return;
   if (outcome.isCorrect) {
-    HapticFeedback.lightImpact();
+    QuizHaptics.light();
   } else {
-    HapticFeedback.heavyImpact();
+    QuizHaptics.strong();
   }
 }
 

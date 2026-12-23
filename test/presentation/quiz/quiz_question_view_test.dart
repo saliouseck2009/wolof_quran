@@ -3,10 +3,10 @@ import 'dart:math';
 
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
+import 'package:wolof_quran/core/quiz/quiz_haptics.dart';
 import 'package:wolof_quran/core/quiz/verse_text_service.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_texts.dart';
@@ -270,17 +270,15 @@ void main() {
     setUp(() {
       haptics = [];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-            if (call.method == 'HapticFeedback.vibrate') {
-              haptics.add('${call.arguments}');
-            }
+          .setMockMethodCallHandler(QuizHaptics.channel, (call) async {
+            haptics.add(call.method);
             return null;
           });
     });
 
     tearDown(
       () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, null),
+          .setMockMethodCallHandler(QuizHaptics.channel, null),
     );
 
     QuizQuestionChrome chrome({required bool vibrations}) => QuizQuestionChrome(
@@ -301,14 +299,14 @@ void main() {
       final right = session.items[0].correctIndex;
       await tester.tap(find.byKey(ValueKey('answer-$right')));
       await tester.pumpAndSettle();
-      expect(haptics, ['HapticFeedbackType.lightImpact']);
+      expect(haptics, ['light']);
 
       cubit.next();
       await tester.pumpAndSettle();
       final wrong = session.items[1].choices.indexWhere((c) => !c.correct);
       await tester.tap(find.byKey(ValueKey('answer-$wrong')));
       await tester.pumpAndSettle();
-      expect(haptics.last, 'HapticFeedbackType.heavyImpact');
+      expect(haptics.last, 'strong');
     });
 
     testWidgets('switched off: no vibration', (tester) async {

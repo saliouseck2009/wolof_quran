@@ -519,6 +519,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (22/12, M3) Avant la réponse, seule la récitation est proposée : le tafsir en wolof pourrait donner la sourate. Il revient avec le résultat.
 - (22/12, M3) Les versets s'affichent en entier dans les réponses, même les très longs (2:282 dépasse l'écran). Couper le texte pourrait cacher la différence entre deux versets.
 - (22/12, M3) Le groupe des réglages s'appelle « RÉCITATION DANS LES JEUX » au lieu de « RÉCITATION (DEVINE LA SOURATE) ».
+- (22/12, V15) Vibrations sur Android : le Galaxy A16 refuse les effets prédéfinis de `HapticFeedback` (`ignored_unsupported`, vu dans `dumpsys vibrator_manager`). `QuizHaptics` (Dart et Kotlin) joue l'effet prédéfini si le téléphone le déclare, sinon une vibration simple : 40 ms (bonne réponse), 100 ms (erreur). Nouvelle permission `VIBRATE` (accordée d'office, rien n'est demandé) ; le réglage de vibration au toucher du téléphone reste respecté. iPhone inchangé. Vérifié sur émulateur ; à sentir sur l'A16.
 - (21/12, C3) « Mes médailles » montre seulement les médailles de sourates **gagnées** : 114 pièces grises cacheraient les autres. Ouverte depuis la collection, la page met les sourates avant les récits.
 - (21/12, C3) Une sourate avec médaille a un cadre doré dans la grille des 114.
 - (21/12, C2) Une épreuve ratée bloque l'essai suivant tant que ses versets ne sont pas relus, même si l'on quitte l'écran. Les versets se lisent un par un ; l'écoute est proposée, pas obligatoire.
