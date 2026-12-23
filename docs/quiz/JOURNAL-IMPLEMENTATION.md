@@ -454,6 +454,40 @@ La liste à cocher est dans `A-FAIRE-SALIOU.md`. En résumé :
 
 **Proposition** : le code est complet et chaque jeu s'ouvre à distance. Une seule version sur les stores peut donc tout contenir, au lieu de quatre (1.5.0 à 1.8.0) ; les jeux s'ouvrent ensuite un par un en publiant le contenu. **Validée par Saliou le 22/12 : une seule version.** Liste à suivre : `A-FAIRE-SALIOU.md`, réécrit pour cette version unique.
 
+## Parcours de maîtrise d'une sourate (23/12, demande de Saliou)
+
+Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit prouver que le joueur connaît la traduction de tous ses versets. Le parcours remplace l'épreuve, jamais ouverte sur les stores.
+
+### Règles M1 à M8
+
+| # | Règle | Réponse |
+| --- | --- | --- |
+| M1 | La médaille demande une confirmation un autre jour, même pour 3 versets | Validée (23/12) |
+| M2 | Écoute proposée à chaque verset, jamais obligatoire | Validée (23/12) |
+| M3 | Ordre conseillé à partir d'An-Nas, toutes les sourates ouvertes | Validée (23/12) |
+| M4 | Numéro, nom et sens de la sourate plus exigés avant de commencer | Sans réponse : recommandation appliquée, à valider |
+| M5 | Une médaille gagnée ne se perd pas | Déjà décidé en phase 5 (Q8) |
+| M6 | Les erreurs du parcours ne vont pas dans la révision générale | Sans réponse : recommandation appliquée, à valider |
+| M7 | L'épreuve est remplacée ; nouvel identifiant distant `maitrise`, `epreuve` reste fermée | Sans réponse : recommandation appliquée, à valider |
+| M8 | Avant ou après la sortie | **Changée (23/12) : la sortie du quiz attend le parcours** |
+
+### État des tâches
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | COMMIT_P1 | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
+| P2 | Base version 11 et enregistrement | À faire | | |
+| P3 | Écrans | À faire | | |
+| P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | À faire | | |
+
+### Point d'arrêt A · parcours de maîtrise (23/12/2026)
+
+- **Fait** : P1. `fvm flutter analyze` vert ; suite complète : 1 854 tests réussis, aucun échec. Contenu local `20261223-2f0ccd36`, non publié (packs `epreuve` et `regles` changés).
+- **Vérifié sur les 114 sourates** : 6 122 versets à savoir, chacun dans une étape et une seule ; dans les deux sens, une seule bonne réponse et jamais deux propositions semblables ; mauvaises réponses de la même sourate, sauf une dans 103, 108 et 110 ; médaille en deux jours, avec le nombre de questions annoncé, pour qui sait tout.
+- **Vérifié par simulation** : 1 000 joueurs qui répondent au hasard à Al-Mulk pendant cinq jours, aucune médaille.
+- **À savoir** : quatre refrains ont deux formulations françaises selon l'endroit (5:10 et 5:86, 26:153 et 26:185, 37:40 avec 37:128 et 37:160), pour un arabe identique à la voyelle près. Le verset n'est demandé qu'une fois, avec la formulation de sa première place ; « Découvrir » montre les deux.
+- **Limite vue sur An-Nas** : dans une très courte sourate, un mot reconnu suffit parfois (« djinn » en 114:6). C'est le prix de propositions prises dans la même sourate ; la confirmation du lendemain reste demandée.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

@@ -21,6 +21,7 @@
   "etoiles": {"3": "tout trouvé seul", "2": "au moins un coup de pouce, aucune erreur", "1": "au moins une erreur"},
   "jours_de_pratique": {"grace_par_semaine": 1},
   "epreuve": {"seuil": 0.8, "arrondi": "haut", "tous_jusqu_a_versets": 11, "questions": 8, "taille_partie_versets": 60},
+  "maitrise": {"versets_par_etape": 7, "mots_par_etape": 90, "propositions": 4, "propositions_verset_long": 3, "verset_long_mots": 30},
   "badges": {"une_semaine": 7, "defi_reussi": 10, "memoire_solide": 20, "un_mois": [15, 30], "demi_collection": 57, "champion_duel": 5},
   "rappel_heures": {"fajr": "06:30", "midi": "13:00", "soir": "20:30"},
   "audio": {"recitateur_defaut": "basfar", "recitateurs_actifs": ["basfar"], "telechargements_paralleles": 4, "premiere_partie_extraits": 10, "wifi_seulement_par_defaut": true}

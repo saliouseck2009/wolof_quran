@@ -21,11 +21,17 @@ class EpreuveCatalog {
     required this.contentVersion,
     required this.questions,
     required this.frenchVerses,
+    this.isolatedLetters = const {},
   });
 
   final String contentVersion;
   final List<EpreuveReviewQuestion> questions;
+
+  /// The translation of every verse of the Quran.
   final Map<String, String> frenchVerses;
+
+  /// Verses made of letters only (`2:1`).
+  final Set<String> isolatedLetters;
 
   static final _bySurah = Expando<Map<int, List<EpreuveReviewQuestion>>>();
   static final _byId = Expando<Map<String, EpreuveReviewQuestion>>();

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-22T23:14:23",
+ "genere_le": "2026-12-23T21:58:14",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -12,11 +12,11 @@
  "packs": [
   {
    "id": "regles",
-   "version": "8dc285aee1d5",
-   "fichier": "packs/regles-8dc285aee1d5.json.gz",
-   "sha256_json": "8dc285aee1d5d1e5683b4c10cd459964eed87ad9f1dcdaff2811b1973513f40f",
-   "octets_gz": 763,
-   "octets_json": 1638,
+   "version": "eb04f6bc9931",
+   "fichier": "packs/regles-eb04f6bc9931.json.gz",
+   "sha256_json": "eb04f6bc99318feee6ea2ee7fc7d1e89bfc6b8918116939775578981366d555c",
+   "octets_gz": 809,
+   "octets_json": 1761,
    "requis_des_vague": 0
   },
   {
@@ -48,11 +48,11 @@
   },
   {
    "id": "epreuve",
-   "version": "cfd7ddfac906",
-   "fichier": "packs/epreuve-cfd7ddfac906.json.gz",
-   "sha256_json": "cfd7ddfac9065c339513eef82f7f71e23a683c848fe3c37fb50dcc4425b45fd4",
-   "octets_gz": 423284,
-   "octets_json": 1840295,
+   "version": "124cf527d2ea",
+   "fichier": "packs/epreuve-124cf527d2ea.json.gz",
+   "sha256_json": "124cf527d2ea34210a17b12a8f2383d41adb1a65ad0170edf3a3982e917626b7",
+   "octets_gz": 458849,
+   "octets_json": 1949757,
    "requis_des_vague": 1
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261222-6a00092f"
+ "version_contenu": "20261223-2f0ccd36"
 }

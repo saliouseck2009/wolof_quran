@@ -102,6 +102,39 @@ class SurahTestRules extends Equatable {
   ];
 }
 
+/// The mastery path of a surah (`maitrise`): the size of a step and the
+/// choices of a question. What it takes to know a verse is not a setting.
+class MasteryRules extends Equatable {
+  /// A step holds at most this many verses…
+  final int stepVerses;
+
+  /// … and this many Arabic words, unless a single verse has more.
+  final int stepWords;
+
+  final int choices;
+
+  /// Choices for a verse of more than [longVerseWords] Arabic words.
+  final int longChoices;
+  final int longVerseWords;
+
+  const MasteryRules({
+    this.stepVerses = 7,
+    this.stepWords = 90,
+    this.choices = 4,
+    this.longChoices = 3,
+    this.longVerseWords = 30,
+  });
+
+  @override
+  List<Object?> get props => [
+    stepVerses,
+    stepWords,
+    choices,
+    longChoices,
+    longVerseWords,
+  ];
+}
+
 /// The rules of the `regles` pack used by the app. Every threshold comes
 /// from here; [QuizRules.defaults] holds the same values for when the pack
 /// is missing.
@@ -131,6 +164,8 @@ class QuizRules extends Equatable {
 
   final SurahTestRules surahTest;
 
+  final MasteryRules mastery;
+
   /// What it takes to earn each badge (`badges`).
   final BadgeRules badges;
 
@@ -149,6 +184,7 @@ class QuizRules extends Equatable {
     this.reminderMinutes = _defaultReminderMinutes,
     this.audioWifiOnlyByDefault = true,
     this.surahTest = const SurahTestRules(),
+    this.mastery = const MasteryRules(),
     this.badges = const BadgeRules(),
   });
 
@@ -297,6 +333,7 @@ class QuizRules extends Equatable {
     reminderMinutes,
     audioWifiOnlyByDefault,
     surahTest,
+    mastery,
     badges,
   ];
 }

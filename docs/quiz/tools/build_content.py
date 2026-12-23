@@ -129,14 +129,17 @@ for q in recits:
     vi = q.get('verset_indice')
     if vi: refs_recits.add(f"{vi['surah']}:{vi['ayah']}")
 fr_recits = textes_fr(refs_recits, 'recits')
-fr_epreuve = textes_fr({r for q in epr for r in q['c']}, 'epreuve')
+# Les 6 236 versets : le parcours de maîtrise les demande tous, pas seulement ceux des questions.
+fr_epreuve = textes_fr(REFS, 'epreuve')
+# Versets faits seulement de lettres (الم) : montrés par le parcours, jamais demandés.
+lettres = [v['ref'] for v in index if v.get('lettres_isolees')]
 
 packs = {
     'regles': L('config/regles.json'),
     'textes': L('textes/textes-quiz.json'),
     'recits': {'recits': liste_recits, 'questions': recits, 'manches': manches, 'textes_fr': fr_recits},
     'sourates': {'questions': sour},
-    'epreuve': {'questions': epr, 'textes_fr': fr_epreuve},
+    'epreuve': {'questions': epr, 'textes_fr': fr_epreuve, 'lettres_isolees': lettres},
     'devine': {'extraits': dev},
     'memorisation': {'versets': index},
     'rappels': {'rappels': rap},

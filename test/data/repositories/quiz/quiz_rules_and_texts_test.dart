@@ -47,6 +47,18 @@ void main() {
       );
     });
 
+    test('the mastery path: an absurd size keeps its default', () {
+      MasteryRules of(Object? json) =>
+          QuizRulesModel.fromJson({'maitrise': json}).mastery;
+      const defaults = MasteryRules();
+      expect(of(null), defaults);
+      expect(of({'versets_par_etape': 0, 'propositions': 9}), defaults);
+      // Two choices would be won by luck, five do not fit the screen.
+      expect(of({'propositions': 2, 'propositions_verset_long': 5}), defaults);
+      expect(of({'versets_par_etape': 5}).stepVerses, 5);
+      expect(of({'propositions': 3}).choices, 3);
+    });
+
     test('the defaults match the published pack', () async {
       expect(
         await QuizRulesRepositoryImpl(dist.store).rules(),

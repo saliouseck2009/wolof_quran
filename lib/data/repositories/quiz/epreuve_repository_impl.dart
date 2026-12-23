@@ -24,6 +24,9 @@ class EpreuveRepositoryImpl implements EpreuveRepository {
           frenchVerses: (json['textes_fr'] as Map).map(
             (key, value) => MapEntry('$key', value as String),
           ),
+          isolatedLetters: {
+            ...(json['lettres_isolees'] as List? ?? const []).cast<String>(),
+          },
         );
       });
 

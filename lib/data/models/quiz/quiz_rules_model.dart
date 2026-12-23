@@ -105,6 +105,7 @@ class QuizRulesModel {
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
       reminderMinutes: _reminderMinutes(json['rappel_heures']),
       surahTest: _surahTest(json['epreuve']),
+      mastery: _mastery(json['maitrise']),
       badges: _badges(json['badges']),
       audioWifiOnlyByDefault: wifiOnly is bool
           ? wifiOnly
@@ -129,6 +130,32 @@ class QuizRulesModel {
       allUpToVerses: positive('tous_jusqu_a_versets', defaults.allUpToVerses),
       questionCount: positive('questions', defaults.questionCount),
       partVerses: positive('taille_partie_versets', defaults.partVerses),
+    );
+  }
+
+  /// `maitrise`; a missing or absurd value keeps its default. Never under
+  /// three choices, nor over the four the question screen can show.
+  static MasteryRules _mastery(Object? json) {
+    const defaults = MasteryRules();
+    if (json is! Map) return defaults;
+    int within(String key, int fallback, {int min = 1, int? max}) {
+      final value = _intOrNull(json[key]);
+      return value != null && value >= min && (max == null || value <= max)
+          ? value
+          : fallback;
+    }
+
+    return MasteryRules(
+      stepVerses: within('versets_par_etape', defaults.stepVerses),
+      stepWords: within('mots_par_etape', defaults.stepWords),
+      choices: within('propositions', defaults.choices, min: 3, max: 4),
+      longChoices: within(
+        'propositions_verset_long',
+        defaults.longChoices,
+        min: 3,
+        max: 4,
+      ),
+      longVerseWords: within('verset_long_mots', defaults.longVerseWords),
     );
   }
 
