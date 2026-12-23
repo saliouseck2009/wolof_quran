@@ -22,7 +22,7 @@ Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Rien ne se cod
 | Chantier | Détail |
 | --- | --- |
 | Lecture libre comptée dans « Mes performances » (I6) | `PROPOSITIONS-AMELIORATION.md` |
-| Maîtrise à l'oreille, en wolof (I4) | idem |
+| Maîtrise à l'oreille, en wolof (I4) | idem. La découpe de l'audio peut avancer dès maintenant avec un autre agent : `decoupe-wolof/BRIEF.md` |
 | Les mots du Coran (I5) | idem |
 
 ## À prévoir dès la base version 11
