@@ -1,0 +1,56 @@
+# Animer le quiz comme un vrai jeu
+
+Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : rien de codé.
+
+## 1. Aujourd'hui
+
+- Aucune animation dans les écrans du quiz (`views/quiz`, `widgets/quiz`), à part le chrono du Duel et celui du Défi. Le résultat remplace la question d'un coup, dans la même image.
+- La pièce de la médaille et les confettis sont des dessins fixes, alors que les briefs prévoyaient une pièce animée (V13, `BRIEF-PHASE-2.md`).
+- Les pages s'ouvrent avec la transition ordinaire du système.
+- Vibrations présentes. Sons repoussés depuis la phase 2 (Q6).
+
+Dix jeux partagent le même écran de question (`QuizQuestionView`) : l'animer une fois les anime tous, parcours de maîtrise compris. Le Duel a le sien.
+
+## 2. Ce qui sera animé
+
+| Moment | Animation |
+| --- | --- |
+| **Répondre** | Le bouton s'enfonce, court suspense (0,3 s), puis la couleur le remplit. Juste : coche qui se dessine et légère impulsion. Faux : le cadre tremble, puis la bonne réponse s'allume. |
+| **Résultat** | Le panneau monte du bas, le titre rebondit, le compteur de série saute d'un cran. |
+| **Question suivante** | L'ancienne glisse dehors, la nouvelle entre, les réponses arrivent l'une après l'autre. La barre avance en glissant. |
+| **Pages** | Une transition propre au quiz. La tuile, la case de la sourate ou la médaille touchée grandit jusqu'à sa page. |
+| **Fin de partie** | Le score défile jusqu'à sa valeur, les lignes du bilan arrivent une par une. |
+| **Médailles et badges** | La pièce tourne, les rayons s'ouvrent, les confettis tombent vraiment. |
+| **Parcours de maîtrise** | Le verset appris rejoint sa place dans l'étape, l'étape se remplit, le verset confirmé devient doré, le chemin avance jusqu'à la suivante. |
+| **Numéros des sourates** | Les chiffres tapés rebondissent, la case de la sourate se retourne quand elle est sue. |
+| **Défi et Duel** | Le cœur perdu se brise, le record clignote une fois ; dans le Duel, le point file vers le camp du joueur. |
+| **Accueil du quiz** | Les tuiles arrivent en cascade à l'ouverture, les barres se remplissent. |
+
+## 3. Règles
+
+1. **Jamais d'attente** : moins de 0,5 s pour tout ce qui se répète, et un toucher passe à la suite. Seule une médaille prend 2 s environ. Une partie d'An-Naba a 120 questions : 1 s de trop par question ferait 2 minutes.
+2. **Le texte du Coran ne rebondit pas et ne tremble pas** : il apparaît en fondu, seul le cadre autour bouge.
+3. **Les confettis restent rares** : médaille, badge, sourate complétée, record. Les rayons restent réservés aux médailles (décision du 21/12).
+4. « Réduire les animations » du téléphone est respecté : tout devient un simple fondu.
+5. Le temps du Défi et du Duel ne s'écoule pas pendant une animation.
+6. Aucun être vivant dessiné.
+7. Rien à installer : les outils de Flutter suffisent. Durées et courbes au même endroit (`QuizMotion`), pour garder un seul style.
+8. Fluide sur le Galaxy A16, mesuré en mode profil.
+
+## 4. Ordre
+
+En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. Avant la sortie, sauf avis contraire de Saliou.
+
+1. **N1** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). **Point d'arrêt** : Saliou l'essaie sur ses téléphones et règle le style (plus vif, plus calme) avant la suite.
+2. **N2** : pages, accueil, fins de partie, médailles et badges.
+3. **N3** : parcours de maîtrise, numéros, Défi, Duel.
+4. **N4** : sons, si A2 est validée.
+
+Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune ne doit donc tourner sans fin, et chaque écran est aussi testé avec les animations réduites.
+
+## 5. À trancher
+
+| # | Question | Recommandation |
+| --- | --- | --- |
+| A1 | Style ? | Vif sur les boutons et les récompenses, calme sur les versets. À régler au point d'arrêt de N1. |
+| A2 | Des sons courts (juste, faux, médaille) ? | Oui, discrets et sans musique (bois, papier), avec un réglage pour les couper, jamais pendant une récitation. Fichiers libres de droits, choisis par Saliou à l'écoute. |
