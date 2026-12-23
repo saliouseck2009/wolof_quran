@@ -19,6 +19,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - Devine : pas de basmala avant 2:1 ni avant un extrait, pas de blanc entre deux versets, casque, appel pendant une récitation, « Continuer en lecture ? » en mode avion ;
   - rappels et invocations : écoute au casque, puis en mode avion.
 - [ ] **Parcours de maîtrise d'une sourate** fini par Claude Code, puis testé sur tes téléphones (décision du 23/12 : la sortie l'attend). Règles et avancement : `PROPOSITION-MAITRISE-SOURATE.md` et journal.
+- [ ] **Sauvegarde de la progression** (décision du 23/12) : sauvegarde automatique réparée et fichier de sauvegarde, codés par Claude Code, puis essayés sur un Android et un iPhone réels. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.

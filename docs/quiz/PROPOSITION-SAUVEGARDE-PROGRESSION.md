@@ -1,6 +1,6 @@
 # Garder la progression
 
-Demande de Saliou du 23/12/2026. Statut : **rien de tranché ni de codé.** Concerne toute l'app (quiz, objectifs de lecture, signets), pas seulement le quiz.
+Demande de Saliou du 23/12/2026. Statut : **A et B validées le même jour, sans compte. Rien de codé.** Concerne toute l'app (quiz, objectifs de lecture, signets), pas seulement le quiz.
 
 ## 1. Ce qui se passe aujourd'hui
 
@@ -39,14 +39,16 @@ Les utilisateurs les plus assidus sont donc ceux qui ne sont pas sauvegardés. L
 - il faut proposer aussi la connexion Apple, la suppression du compte, et gérer les conflits entre deux téléphones ;
 - un serveur à surveiller et à payer si l'app grandit.
 
-## 3. À trancher
+## 3. Décisions (Saliou, 23/12)
 
-| # | Question | Recommandation |
+| # | Question | Décision (S1 à S3) ou recommandation (S4) |
 | --- | --- | --- |
-| S1 | Réparer la sauvegarde automatique (A) ? | Oui, avant la sortie. |
-| S2 | Ajouter le fichier (B) et la dépendance `file_picker` ? | Oui, dans la même version. |
-| S3 | Un compte (C) ? | Pas maintenant. À revoir si des utilisateurs demandent plusieurs téléphones. |
-| S4 | Restaurer sur une app qui a déjà une progression ? | Remplacer, après avoir montré les deux dates et demandé une confirmation. |
+| S1 | Réparer la sauvegarde automatique (A) ? | **Oui**, avant la sortie. |
+| S2 | Ajouter le fichier (B) et la dépendance `file_picker` ? | **Oui**, dans la même version. |
+| S3 | Un compte (C) ? | **Non.** À revoir si des utilisateurs demandent plusieurs téléphones. |
+| S4 | Restaurer sur une app qui a déjà une progression ? | Remplacer, après avoir montré les deux dates et demandé une confirmation. À confirmer par Saliou. |
+
+**Ordre** : A d'abord, elle ne touche pas à la base. B après les deux parcours de maîtrise, quand les tables ne bougent plus : le fichier copie ces tables.
 
 ## 4. Conséquence pour le parcours de maîtrise (P2)
 
