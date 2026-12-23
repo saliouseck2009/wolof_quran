@@ -178,6 +178,10 @@ class QuizQuestionView extends StatelessWidget {
               // A header of its own paints under the status bar.
               top: chrome.header == null,
               bottom: !showingResult,
+              // The header and the result panel paint up to the edges: each
+              // block keeps its own content clear of the notch.
+              left: false,
+              right: false,
               child: Column(
                 children: [
                   chrome.header?.call(context, state) ??
@@ -188,18 +192,28 @@ class QuizQuestionView extends StatelessWidget {
                         onClose: onClose,
                       ),
                   if (showingResult && chrome.resultBody != null)
-                    Expanded(child: chrome.resultBody!(context, state, item))
+                    Expanded(
+                      child: SafeArea(
+                        top: false,
+                        bottom: false,
+                        child: chrome.resultBody!(context, state, item),
+                      ),
+                    )
                   else
                     // The helps sit at the bottom when there is room and
                     // scroll with the answers when the text is large.
                     Expanded(
-                      child: _questionBody(
-                        context,
-                        state,
-                        item,
-                        lead: lead,
-                        showingResult: showingResult,
-                        keepsCard: keepsCard,
+                      child: SafeArea(
+                        top: false,
+                        bottom: false,
+                        child: _questionBody(
+                          context,
+                          state,
+                          item,
+                          lead: lead,
+                          showingResult: showingResult,
+                          keepsCard: keepsCard,
+                        ),
                       ),
                     ),
                   if (showingResult && chrome.resultBody == null)

@@ -63,7 +63,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ### 23/12/2026 · Claude Code (Opus 5.6) · petits et grands écrans
 
 - Fait : toutes les pages du quiz ajustées pour les petits téléphones, le téléphone couché et les tablettes. Voir « Petits et grands écrans » dans le journal, et la règle « Largeur des pages du quiz » de la section 3.
-- Commité à part, rien de poussé. L'app « Quiz TEST » des deux téléphones date d'avant ces ajustements.
+- Commité à part (`60a883f`), rien de poussé. Corrigé ensuite : les fonds de la question et du résultat s'arrêtaient à l'encoche sur un téléphone couché.
+- App « Quiz TEST » reconstruite le 23/12 à 8 h 06 avec tout cela, installée sur l'iPhone 13 et le Galaxy A16.
 
 ### 23/12/2026 · Claude Code (Opus 5.6) · thème sombre
 

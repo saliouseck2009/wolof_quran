@@ -141,6 +141,28 @@ void main() {
     expect(first.left, greaterThan(card.right));
     expect(first.top, card.top);
     expect(find.byType(QuizAnswerButton).hitTestable(), findsNWidgets(3));
+
+    // The colours reach the edges of the window, past the notch.
+    void fillsTheWidth(Finder block) {
+      final rect = tester.getRect(block);
+      expect((rect.left, rect.right), (0, 844));
+    }
+
+    fillsTheWidth(
+      find
+          .ancestor(
+            of: find.byKey(const ValueKey('quiz-close')),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    await tapAndSettle(
+      tester,
+      find.byType(QuizAnswerButton).first,
+      until: find.byType(QuizResultPanel),
+    );
+    fillsTheWidth(find.byType(QuizResultPanel));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('phone held upright: the answers are under the question', (

@@ -696,11 +696,11 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 
 - Demande de Saliou : vérifier l'affichage du quiz sur les petits et les grands écrans. Toutes les pages capturées à 360 × 640, 740 × 360, 820 × 1180 et 1180 × 820. Aucun débordement, mais des ajustements à faire.
 - **Tablettes** : les pages s'étiraient d'un bord à l'autre. Le contenu est maintenant centré, 640 au plus pour les questions, bilans et réglages, 760 pour les listes de cartes (les largeurs du reste de l'app) ; les fonds gardent toute la largeur. Jeux de l'accueil sur deux colonnes, récits sur trois, médailles sur quatre. Duel : textes agrandis de 30 %, la tablette est posée à plat entre les joueurs.
-- **Téléphone couché** (moins de 500 de haut, au moins 600 de large) : la question à gauche, les réponses à droite ; contenu hors de l'encoche. Le Duel reste debout.
+- **Téléphone couché** (moins de 500 de haut, au moins 600 de large) : la question à gauche, les réponses à droite ; contenu hors de l'encoche, mais les fonds (bandeau de la question du jour, panneau du résultat) vont d'un bord à l'autre. Le Duel reste debout.
 - **Petits téléphones** : dans le panneau du résultat, « Continuer » reste visible et l'explication défile au-dessus (avant, il fallait défiler jusqu'au bouton). Si le texte est si grand qu'il ne resterait plus de place à l'explication, tout défile comme avant.
 - **Partout** : plus de « ? » seul à la ligne (`frenchSpaces`, espace insécable au moment d'afficher, les packs ne changent pas) ; lettres A, B, C entières avec un grand texte ; les trois cases des bilans à la même hauteur ; pastille « à revoir » et « Après la manche » alignées à droite.
 - Outils : `quiz_layout.dart` (`QuizColumn` pour un bloc, `QuizLayout.padding` pour une liste ou sous un widget qui mesure son contenu). `quiz_screen_sizes_test.dart` ouvre 16 pages à six tailles, la fenêtre changeant sous la page comme lors d'une rotation.
-- Pas vérifié sur une vraie tablette.
+- Regardé sur le Galaxy A16, debout et couché : accueil et question du jour. C'est là que le bandeau coupé au niveau de la caméra a été vu ; corrigé, testé et revu sur l'appareil, couché des deux côtés. Pas vérifié sur une vraie tablette.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 

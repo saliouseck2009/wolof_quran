@@ -147,54 +147,51 @@ class _DailyReview extends StatelessWidget {
     final answer = start.session.answers.first;
     return Scaffold(
       backgroundColor: c.background,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: Column(
-          children: [
-            _DailyHeader(start: start, days: start.practice.currentStreak),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: QuizLayout.padding(
-                  context,
-                  const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      frenchSpaces(item.question),
-                      style: QuizTextStyles.poppins(
-                        size: 18,
-                        weight: FontWeight.w700,
-                        color: c.ink.withValues(alpha: 0.55),
-                      ),
+      body: Column(
+        children: [
+          _DailyHeader(start: start, days: start.practice.currentStreak),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                safeSides: true,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    frenchSpaces(item.question),
+                    style: QuizTextStyles.poppins(
+                      size: 18,
+                      weight: FontWeight.w700,
+                      color: c.ink.withValues(alpha: 0.55),
                     ),
-                    const SizedBox(height: 12),
-                    for (var i = 0; i < item.choices.length; i++) ...[
-                      if (i > 0) const SizedBox(height: 12),
-                      QuizAnswerButton(
-                        letter: _letters[i],
-                        text: item.choices[i].text,
-                        state: item.choices[i].correct
-                            ? QuizAnswerState.correct
-                            : i == answer.chosenIndex
-                            ? QuizAnswerState.wrong
-                            : QuizAnswerState.removed,
-                        onTap: null,
-                      ),
-                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  for (var i = 0; i < item.choices.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 12),
+                    QuizAnswerButton(
+                      letter: _letters[i],
+                      text: item.choices[i].text,
+                      state: item.choices[i].correct
+                          ? QuizAnswerState.correct
+                          : i == answer.chosenIndex
+                          ? QuizAnswerState.wrong
+                          : QuizAnswerState.removed,
+                      onTap: null,
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
-            _DailyResultPanel(
-              start: start,
-              outcome: answer.outcome,
-              withActions: false,
-            ),
-          ],
-        ),
+          ),
+          _DailyResultPanel(
+            start: start,
+            outcome: answer.outcome,
+            withActions: false,
+          ),
+        ],
       ),
     );
   }
