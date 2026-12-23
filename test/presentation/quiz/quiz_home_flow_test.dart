@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_home_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -60,14 +61,20 @@ void main() {
       },
     );
 
-    expect(find.text('TA PREMIÈRE QUESTION · 30 S'), findsOneWidget);
+    expect(
+      find.text(frenchSpaces('TA PREMIÈRE QUESTION · 30 S')),
+      findsOneWidget,
+    );
     expect(find.text('Jour 1'), findsOneWidget);
-    expect(find.textContaining('Salam ! Une question par jour'), findsOneWidget);
+    expect(
+      find.textContaining('Salam ! Une question par jour'),
+      findsOneWidget,
+    );
     expect(find.text('Commence par Adam'), findsOneWidget);
     expect(find.text('Manche rapide'), findsOneWidget);
     expect(find.text('à revoir'), findsNothing);
     // The question of the day shows in the gold card.
-    expect(find.text(dailyText), findsOneWidget);
+    expect(find.text(frenchSpaces(dailyText)), findsOneWidget);
 
     await tapAndSettle(
       tester,
@@ -92,7 +99,10 @@ void main() {
     );
 
     // FunHubFait, without restarting.
-    expect(find.text('Bravo ! La prochaine arrive demain'), findsOneWidget);
+    expect(
+      find.text(frenchSpaces('Bravo ! La prochaine arrive demain')),
+      findsOneWidget,
+    );
     expect(find.text('Touche pour revoir ta réponse'), findsOneWidget);
     expect(find.text('1 jour'), findsOneWidget);
     expect(find.text('à revoir'), findsOneWidget);
@@ -113,7 +123,7 @@ void main() {
       },
     );
 
-    expect(find.text('QUESTION DU JOUR · 30 S'), findsOneWidget);
+    expect(find.text(frenchSpaces('QUESTION DU JOUR · 30 S')), findsOneWidget);
     expect(find.text('1 jour'), findsOneWidget);
     expect(find.text('Musa · manche 2 sur 3'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);

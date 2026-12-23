@@ -8,6 +8,7 @@ import 'package:wolof_quran/domain/usecases/quiz/start_devine_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_end_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_verse_box.dart';
 import 'package:wolof_quran/service_locator.dart';
 
@@ -47,7 +48,7 @@ void main() {
     await tester.tap(find.text('Lire en silence'));
     await pumpUntilFound(
       tester,
-      find.text('De quelle sourate vient cet extrait ?'),
+      find.text(frenchSpaces('De quelle sourate vient cet extrait ?')),
     );
     for (var question = 1; question <= 10; question++) {
       expect(find.text('NIVEAU FACILE · $question / 10'), findsOneWidget);

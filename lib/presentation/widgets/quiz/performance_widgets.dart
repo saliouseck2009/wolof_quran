@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_layout.dart';
 import 'quiz_status_bar.dart';
 import 'quiz_text_styles.dart';
 
@@ -40,7 +41,7 @@ class PerformanceScaffold extends StatelessWidget {
               ),
               child: SafeArea(
                 bottom: false,
-                child: Padding(
+                child: QuizColumn(
                   padding: const EdgeInsets.fromLTRB(8, 8, 16, 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,7 +83,7 @@ class PerformanceScaffold extends StatelessWidget {
             ),
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

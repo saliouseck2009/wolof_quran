@@ -15,6 +15,7 @@ import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'memorisation_game_page.dart';
 import 'quiz_juz_sheet.dart';
@@ -293,7 +294,11 @@ class _ZoneViewState extends State<_ZoneView> {
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                safeSides: true,
+              ),
               children: [
                 if (running != null) ...[
                   _RunningCard(
@@ -377,7 +382,7 @@ class _ZoneViewState extends State<_ZoneView> {
           ),
           SafeArea(
             top: false,
-            child: Padding(
+            child: QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
               child: SizedBox(
                 width: double.infinity,

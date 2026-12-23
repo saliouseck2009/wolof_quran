@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -116,7 +117,10 @@ void main() {
     await pumpUntilFound(tester, find.text('Tu as retrouvé la réponse !'));
     await pumpUntilFound(tester, find.text('Prochaine révision dans 3 jours'));
     expect(find.text('موسى'), findsOneWidget);
-    expect(find.text(session.items.single.question), findsOneWidget);
+    expect(
+      find.text(frenchSpaces(session.items.single.question)),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey('step-0-passed')), findsOneWidget);
     expect(find.byKey(const ValueKey('step-1-current')), findsOneWidget);
   });

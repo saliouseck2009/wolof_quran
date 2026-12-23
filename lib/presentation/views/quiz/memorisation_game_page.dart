@@ -14,6 +14,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/surah_test_verse_card.dart';
@@ -241,7 +242,10 @@ class _MemorisationGameState extends State<_MemorisationGame> {
         Expanded(
           child: ListView(
             key: ValueKey('result-${item.questionId}'),
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            padding: QuizLayout.padding(
+              context,
+              const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            ),
             children: [
               QuizResultBanner(
                 right: right,
@@ -289,7 +293,7 @@ class _MemorisationGameState extends State<_MemorisationGame> {
             ],
           ),
         ),
-        Padding(
+        QuizColumn(
           padding: EdgeInsets.fromLTRB(
             20,
             8,
@@ -379,7 +383,7 @@ class _EndView extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: [
                   _header(context, c, game),
-                  Padding(
+                  QuizColumn(
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -435,7 +439,7 @@ class _EndView extends StatelessWidget {
             ),
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -484,7 +488,7 @@ class _EndView extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Padding(
+        child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(22, 4, 22, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

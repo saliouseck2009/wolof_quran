@@ -12,6 +12,7 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'challenge_game_page.dart';
 import 'quiz_home_page.dart';
@@ -82,7 +83,7 @@ class _EndView extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: [
                   _header(c),
-                  Padding(
+                  QuizColumn(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -143,7 +144,7 @@ class _EndView extends StatelessWidget {
                             const SizedBox(height: 10),
                             _Line(
                               icon: Icons.replay_rounded,
-                              text: item.question,
+                              text: frenchSpaces(item.question),
                               title: item.correctChoice.text,
                             ),
                           ],
@@ -156,7 +157,7 @@ class _EndView extends StatelessWidget {
             ),
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -248,7 +249,7 @@ class _EndView extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Padding(
+        child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
           child: celebrated
               ? SurahConfetti(child: content)

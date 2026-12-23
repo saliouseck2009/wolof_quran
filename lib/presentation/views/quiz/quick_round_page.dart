@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_bilan_page.dart';
 import 'manche_page.dart';
@@ -147,7 +148,10 @@ class _QuickRoundEnd extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 32, 20, 12),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 32, 20, 12),
+                ),
                 children: [
                   Text(
                     texts
@@ -202,31 +206,34 @@ class _QuickRoundEnd extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 22),
-                  Row(
-                    children: [
-                      BilanCount(
-                        value: result?.alone ?? 0,
-                        label: texts.of(QuizTextKeys.bilansTrouveesSeul),
-                        color: c.successOnDark,
-                      ),
-                      const SizedBox(width: 10),
-                      BilanCount(
-                        value: result?.withHelp ?? 0,
-                        label: texts.of(QuizTextKeys.bilansAvecIndice),
-                        color: c.goldSoft,
-                      ),
-                      const SizedBox(width: 10),
-                      BilanCount(
-                        value: wrong,
-                        label: texts.of(QuizTextKeys.bilansARevoir),
-                        color: QuizColors.coral,
-                      ),
-                    ],
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        BilanCount(
+                          value: result?.alone ?? 0,
+                          label: texts.of(QuizTextKeys.bilansTrouveesSeul),
+                          color: c.successOnDark,
+                        ),
+                        const SizedBox(width: 10),
+                        BilanCount(
+                          value: result?.withHelp ?? 0,
+                          label: texts.of(QuizTextKeys.bilansAvecIndice),
+                          color: c.goldSoft,
+                        ),
+                        const SizedBox(width: 10),
+                        BilanCount(
+                          value: wrong,
+                          label: texts.of(QuizTextKeys.bilansARevoir),
+                          color: QuizColors.coral,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
               child: QuizPrimaryButton(
                 label: texts.of(QuizTextKeys.bilansTerminer),

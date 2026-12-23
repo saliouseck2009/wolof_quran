@@ -12,6 +12,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_stepper.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
@@ -192,114 +193,13 @@ class QuizQuestionView extends StatelessWidget {
                     // The helps sit at the bottom when there is room and
                     // scroll with the answers when the text is large.
                     Expanded(
-                      child: CustomScrollView(
-                        slivers: [
-                          SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    20,
-                                    8,
-                                    20,
-                                    20,
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      if (lead != null) ...[
-                                        lead,
-                                        const SizedBox(height: 16),
-                                      ],
-                                      if (showingResult && !keepsCard)
-                                        Text(
-                                          item.question,
-                                          style: QuizTextStyles.poppins(
-                                            size: 19,
-                                            weight: FontWeight.w700,
-                                            color: c.ink.withValues(
-                                              alpha: 0.55,
-                                            ),
-                                          ),
-                                        )
-                                      else
-                                        _QuestionCard(
-                                          state: state,
-                                          item: item,
-                                          chrome: chrome,
-                                          texts: texts,
-                                        ),
-                                      const SizedBox(height: 18),
-                                      for (
-                                        var i = 0;
-                                        i < item.choices.length;
-                                        i++
-                                      ) ...[
-                                        if (i > 0) const SizedBox(height: 12),
-                                        if (chrome.answerEnabled == null)
-                                          _answerButton(
-                                            context,
-                                            state,
-                                            item,
-                                            i,
-                                            enabled: true,
-                                          )
-                                        else
-                                          ValueListenableBuilder<bool>(
-                                            valueListenable:
-                                                chrome.answerEnabled!,
-                                            builder: (context, enabled, _) =>
-                                                _answerButton(
-                                                  context,
-                                                  state,
-                                                  item,
-                                                  i,
-                                                  enabled: enabled,
-                                                ),
-                                          ),
-                                      ],
-                                      if (!showingResult &&
-                                          chrome.footer != null) ...[
-                                        const SizedBox(height: 18),
-                                        chrome.footer!(context, item) ??
-                                            const SizedBox.shrink(),
-                                      ],
-                                      if (state.error != null) ...[
-                                        const SizedBox(height: 12),
-                                        Text(
-                                          state.error!,
-                                          style: QuizTextStyles.poppins(
-                                            size: 12,
-                                            color: c.danger,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                                if (!showingResult &&
-                                    state.session.params.helpsAllowed &&
-                                    chrome.helpsEnabled) ...[
-                                  const Spacer(),
-                                  _HelpBar(
-                                    state: state,
-                                    item: item,
-                                    texts: texts,
-                                    verses: verses,
-                                    secondHelp: chrome.secondHelp?.call(
-                                      context,
-                                      state,
-                                      item,
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
+                      child: _questionBody(
+                        context,
+                        state,
+                        item,
+                        lead: lead,
+                        showingResult: showingResult,
+                        keepsCard: keepsCard,
                       ),
                     ),
                   if (showingResult && chrome.resultBody == null)
@@ -311,6 +211,116 @@ class QuizQuestionView extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  /// The question above its answers, or next to them on a phone held
+  /// sideways.
+  Widget _questionBody(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item, {
+    required Widget? lead,
+    required bool showingResult,
+    required bool keepsCard,
+  }) {
+    final c = QuizColors.of(context);
+    final question = [
+      if (lead != null) ...[lead, const SizedBox(height: 16)],
+      if (showingResult && !keepsCard)
+        Text(
+          frenchSpaces(item.question),
+          style: QuizTextStyles.poppins(
+            size: 19,
+            weight: FontWeight.w700,
+            color: c.ink.withValues(alpha: 0.55),
+          ),
+        )
+      else
+        _QuestionCard(state: state, item: item, chrome: chrome, texts: texts),
+    ];
+    final answers = [
+      for (var i = 0; i < item.choices.length; i++) ...[
+        if (i > 0) const SizedBox(height: 12),
+        if (chrome.answerEnabled == null)
+          _answerButton(context, state, item, i, enabled: true)
+        else
+          ValueListenableBuilder<bool>(
+            valueListenable: chrome.answerEnabled!,
+            builder: (context, enabled, _) =>
+                _answerButton(context, state, item, i, enabled: enabled),
+          ),
+      ],
+      if (!showingResult && chrome.footer != null) ...[
+        const SizedBox(height: 18),
+        chrome.footer!(context, item) ?? const SizedBox.shrink(),
+      ],
+      if (state.error != null) ...[
+        const SizedBox(height: 12),
+        Text(
+          state.error!,
+          style: QuizTextStyles.poppins(size: 12, color: c.danger),
+        ),
+      ],
+    ];
+    return CustomScrollView(
+      slivers: [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Not a QuizColumn: the sliver measures its child first, and
+              // only a padding narrows that measure.
+              Padding(
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                  maxWidth: QuizLayout.question(context),
+                ),
+                child: QuizLayout.isSideways(context)
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (i, side) in [
+                            question,
+                            answers,
+                          ].indexed) ...[
+                            if (i > 0) const SizedBox(width: 20),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: side,
+                              ),
+                            ),
+                          ],
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ...question,
+                          const SizedBox(height: 18),
+                          ...answers,
+                        ],
+                      ),
+              ),
+              if (!showingResult &&
+                  state.session.params.helpsAllowed &&
+                  chrome.helpsEnabled) ...[
+                const Spacer(),
+                _HelpBar(
+                  state: state,
+                  item: item,
+                  texts: texts,
+                  verses: verses,
+                  secondHelp: chrome.secondHelp?.call(context, state, item),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -451,7 +461,8 @@ class _TopBar extends StatelessWidget {
     final c = QuizColors.of(context);
     final session = state.session;
     final streak = session.streak;
-    return Padding(
+    return QuizColumn(
+      maxWidth: QuizLayout.question(context),
       padding: const EdgeInsets.fromLTRB(8, 8, 20, 8),
       child: Row(
         children: [
@@ -521,7 +532,7 @@ class _QuestionCard extends StatelessWidget {
             const SizedBox(height: 14),
           ],
           Text(
-            item.question,
+            frenchSpaces(item.question),
             style: QuizTextStyles.poppins(
               size: 21,
               weight: FontWeight.w700,
@@ -558,7 +569,11 @@ class _HelpBar extends StatelessWidget {
     final answering = state.phase == QuizGamePhase.answering;
     final hint = item.hint;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      padding: QuizLayout.padding(
+        context,
+        const EdgeInsets.fromLTRB(20, 4, 20, 16),
+        maxWidth: QuizLayout.question(context),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

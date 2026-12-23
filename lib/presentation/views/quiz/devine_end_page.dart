@@ -10,6 +10,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 
 /// Where the series left the player between two levels of Devine.
@@ -104,7 +105,10 @@ class DevineEndView extends StatelessWidget {
               Expanded(
                 child: ListView(
                   key: const ValueKey('devine-end'),
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                  ),
                   children: [
                     SurahConfetti(
                       child: Column(
@@ -225,7 +229,7 @@ class DevineEndView extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
+              QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                 child: Column(
                   children: [

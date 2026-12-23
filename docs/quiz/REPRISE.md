@@ -33,6 +33,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Aucune nouvelle dépendance sans accord. Tout changement de schéma de base, de l'audio ou des notifications existants : proposition écrite validée avant de coder.
 - **Aucun être vivant dessiné** (humain ou animal) dans l'app, les maquettes ou les visuels : demande de Saliou du 22/12. Pour illustrer un écran : `QuizEmblem` avec une icône d'objet. Seule exception : le logo de la marque Wave (page de soutien), gardé par décision de Saliou.
 - **Couleurs du quiz** : toujours `QuizColors.of(context)`, jamais en dur, et le bon rôle (`onFill` pour un texte sur un fond coloré, `surface` pour une carte) : le quiz suit le thème clair ou sombre de l'app. Une couleur ajoutée a ses deux valeurs, et son contraste est vérifié dans `quiz_colors_test.dart`.
+- **Largeur des pages du quiz** : un bloc dans `QuizColumn`, une liste avec `QuizLayout.padding`, jamais une marge seule : sinon la page s'étire sur tablette. Une page ajoutée va aussi dans `quizScreens` (`test/support/quiz/quiz_screens.dart`), que les tests ouvrent en sombre et à six tailles. Une question s'affiche avec `frenchSpaces`.
 - Textes du quiz : jamais en dur. Nouvelle clé dans `docs/quiz/textes/textes-quiz.json`, puis `python3 docs/quiz/tools/build_content.py`, puis `python3 docs/quiz/tools/add_text_keys.py "$PWD" section.cle …` (ajoute la constante à `QuizTextKeys`), puis la clé dans le tableau « Clés de textes ajoutées » du journal.
 - Ne modifie ni le contenu source (autre que `textes-quiz.json`) ni les maquettes.
 - Mettre le contenu en ligne (repo `wolof_quran_content`) : seulement quand Saliou le demande (procédure en tête du journal).
@@ -58,6 +59,11 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 23/12/2026 · Claude Code (Opus 5.6) · petits et grands écrans
+
+- Fait : toutes les pages du quiz ajustées pour les petits téléphones, le téléphone couché et les tablettes. Voir « Petits et grands écrans » dans le journal, et la règle « Largeur des pages du quiz » de la section 3.
+- Commité à part, rien de poussé. L'app « Quiz TEST » des deux téléphones date d'avant ces ajustements.
 
 ### 23/12/2026 · Claude Code (Opus 5.6) · thème sombre
 

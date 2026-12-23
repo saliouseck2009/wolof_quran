@@ -128,6 +128,10 @@ class QuizAnswerButton extends StatelessWidget {
                 ),
                 child: Text(
                   letter,
+                  // A mark, not a text to read: it stays in its square.
+                  textScaler: MediaQuery.textScalerOf(
+                    context,
+                  ).clamp(maxScaleFactor: 1.3),
                   style: QuizTextStyles.poppins(
                     weight: FontWeight.w700,
                     color: letterInk,
@@ -143,7 +147,7 @@ class QuizAnswerButton extends StatelessWidget {
                         : CrossAxisAlignment.start,
                     children: [
                       Text(
-                        text,
+                        arabic ? text : frenchSpaces(text),
                         textDirection: arabic ? TextDirection.rtl : null,
                         textAlign: arabic ? TextAlign.right : null,
                         style: arabic

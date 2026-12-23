@@ -8,6 +8,7 @@ import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_question_view.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -150,7 +151,10 @@ void main() {
       find.byKey(const ValueKey('surah-find')),
       until: find.byType(QuizQuestionView),
     );
-    expect(find.text('Quelle est la sourate numéro 67 ?'), findsOneWidget);
+    expect(
+      find.text(frenchSpaces('Quelle est la sourate numéro 67 ?')),
+      findsOneWidget,
+    );
     expect(find.text(quran.getSurahNameArabic(67)), findsNothing);
   });
 
@@ -164,7 +168,7 @@ void main() {
       until: find.byType(QuizQuestionView),
     );
     expect(
-      find.text('Quel est le numéro de la sourate Al-Mulk ?'),
+      find.text(frenchSpaces('Quel est le numéro de la sourate Al-Mulk ?')),
       findsOneWidget,
     );
     final withNumber = tester

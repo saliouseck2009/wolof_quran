@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
@@ -304,7 +305,8 @@ class _ChallengeState extends State<_Challenge> {
         bottom: false,
         child: Column(
           children: [
-            Padding(
+            QuizColumn(
+              maxWidth: QuizLayout.question(context),
               padding: const EdgeInsets.fromLTRB(8, 8, 16, 4),
               child: Row(
                 children: [
@@ -517,7 +519,11 @@ class _TimerBar extends StatelessWidget {
         final color = shown <= 5 ? c.danger : c.green;
         return Padding(
           key: const ValueKey('defi-timer'),
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+          padding: QuizLayout.padding(
+            context,
+            const EdgeInsets.fromLTRB(20, 0, 20, 4),
+            maxWidth: QuizLayout.question(context),
+          ),
           child: Row(
             children: [
               Icon(Icons.timer_outlined, size: 18, color: color),

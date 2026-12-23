@@ -17,6 +17,7 @@ import '../../../service_locator.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_box.dart';
 import '../mushaf_page.dart';
@@ -348,7 +349,7 @@ class _DevinePageState extends State<DevinePage> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: QuizLayout.padding(context, const EdgeInsets.all(24)),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 minHeight: (constraints.maxHeight - 48).clamp(

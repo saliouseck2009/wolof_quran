@@ -11,6 +11,7 @@ import '../../../domain/usecases/quiz/quiz_game_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/review_steps_track.dart';
@@ -149,7 +150,7 @@ class _RevisionView extends StatelessWidget {
                   color: c.revisionBand,
                   child: SafeArea(
                     bottom: false,
-                    child: Padding(
+                    child: QuizColumn(
                       padding: const EdgeInsets.fromLTRB(8, 4, 20, 24),
                       child: Column(
                         children: [
@@ -177,13 +178,17 @@ class _RevisionView extends StatelessWidget {
                                 ),
                               ),
                               Flexible(
-                                child: QuizPill(
-                                  text: texts.of(
-                                    QuizTextKeys.jeuxRevisionARevoir,
-                                    {'n': remaining},
+                                child: Align(
+                                  alignment: Alignment.centerRight,
+                                  heightFactor: 1,
+                                  child: QuizPill(
+                                    text: texts.of(
+                                      QuizTextKeys.jeuxRevisionARevoir,
+                                      {'n': remaining},
+                                    ),
+                                    background: c.surface,
+                                    foreground: c.ink,
                                   ),
-                                  background: c.surface,
-                                  foreground: c.ink,
                                 ),
                               ),
                             ],
@@ -256,7 +261,7 @@ class _RevisionView extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                QuizColumn(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -320,7 +325,7 @@ class _RevisionView extends StatelessWidget {
           if (!empty)
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                 child: QuizPrimaryButton(
                   key: const ValueKey('start-revision'),

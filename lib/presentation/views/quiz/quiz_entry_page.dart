@@ -13,6 +13,7 @@ import '../../../domain/repositories/quiz/quiz_content_repository.dart';
 import '../../../service_locator.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_home_page.dart';
 
@@ -153,7 +154,7 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
                 ),
               },
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 26),
               child: switch (_step) {
                 _Step.checking => const SizedBox.shrink(),
@@ -228,7 +229,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return Padding(
+    return QuizColumn(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
       child: Row(
         children: [
@@ -276,7 +277,10 @@ class _Preparing extends StatelessWidget {
         : doneBytes / total;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+        padding: QuizLayout.padding(
+          context,
+          const EdgeInsets.symmetric(horizontal: 24),
+        ),
         child: Column(
           children: [
             const QuizEmblem(icon: Icons.cloud_download_rounded, size: 150),
@@ -417,7 +421,10 @@ class _Missing extends StatelessWidget {
     final c = QuizColors.of(context);
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 28),
+        padding: QuizLayout.padding(
+          context,
+          const EdgeInsets.symmetric(horizontal: 28),
+        ),
         child: Column(
           children: [
             QuizEmblem(

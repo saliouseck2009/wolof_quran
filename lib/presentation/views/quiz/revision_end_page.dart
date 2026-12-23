@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/review_steps_track.dart';
 import 'quiz_loading.dart';
@@ -91,7 +92,7 @@ class _RevisionEndView extends StatelessWidget {
             color: c.revisionBand,
             child: SafeArea(
               bottom: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
                 child: Column(
                   children: [
@@ -132,7 +133,11 @@ class _RevisionEndView extends StatelessWidget {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(20),
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.all(20),
+                safeSides: true,
+              ),
               children: [
                 for (final i in active) ...[
                   _ItemCard(
@@ -149,7 +154,7 @@ class _RevisionEndView extends StatelessWidget {
           ),
           SafeArea(
             top: false,
-            child: Padding(
+            child: QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: QuizPrimaryButton(
                 label: texts.of(QuizTextKeys.bilansTerminer),
@@ -226,7 +231,7 @@ class _ItemCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.question,
+                      frenchSpaces(item.question),
                       style: QuizTextStyles.poppins(
                         size: 13.5,
                         color: c.inkSecondary,

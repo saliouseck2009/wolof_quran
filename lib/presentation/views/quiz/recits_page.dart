@@ -4,6 +4,7 @@ import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'medal_pages.dart';
 import 'quiz_counted_texts.dart';
@@ -58,13 +59,20 @@ class _RecitsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final inProgress = list.inProgress;
+    final columns = QuizLayout.columns(
+      context,
+      tile: 200,
+      atLeast: 2,
+      atMost: 3,
+    );
     return Scaffold(
       backgroundColor: c.listBackground,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: Padding(
+              child: QuizColumn(
+                maxWidth: QuizLayout.cards,
                 padding: const EdgeInsets.fromLTRB(8, 10, 16, 8),
                 child: Row(
                   children: [
@@ -148,7 +156,11 @@ class _RecitsView extends StatelessWidget {
             ),
             if (inProgress != null)
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 8, 20, 6),
+                  maxWidth: QuizLayout.cards,
+                ),
                 sliver: SliverToBoxAdapter(
                   child: _InProgressCard(
                     overview: inProgress,
@@ -158,7 +170,11 @@ class _RecitsView extends StatelessWidget {
                 ),
               ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                maxWidth: QuizLayout.cards,
+              ),
               sliver: SliverToBoxAdapter(
                 child: Text(
                   texts.of(QuizTextKeys.jeuxRecitsOrdre),
@@ -171,11 +187,15 @@ class _RecitsView extends StatelessWidget {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              // Rows of two tiles of the same height, each as tall as its
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                maxWidth: QuizLayout.cards,
+              ),
+              // Rows of tiles of the same height, each as tall as its
               // text needs (a large system font wraps the lines).
               sliver: SliverList.separated(
-                itemCount: (list.recits.length + 1) ~/ 2,
+                itemCount: (list.recits.length / columns).ceil(),
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, row) {
                   Widget tile(int index) => index < list.recits.length
@@ -190,9 +210,10 @@ class _RecitsView extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(child: tile(row * 2)),
-                        const SizedBox(width: 12),
-                        Expanded(child: tile(row * 2 + 1)),
+                        for (var i = 0; i < columns; i++) ...[
+                          if (i > 0) const SizedBox(width: 12),
+                          Expanded(child: tile(row * columns + i)),
+                        ],
                       ],
                     ),
                   );

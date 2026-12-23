@@ -16,6 +16,7 @@ import 'package:wolof_quran/presentation/cubits/quiz/quiz_game_cubit.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_question_view.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_story_card.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/fake_quiz_progress_repository.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -76,7 +77,7 @@ void main() {
 
     expect(find.text('RÉCIT DE MUSA · 1/2'), findsOneWidget);
     expect(find.text('موسى'), findsOneWidget);
-    expect(find.text('Question 1 ?'), findsOneWidget);
+    expect(find.text(frenchSpaces('Question 1 ?')), findsOneWidget);
     expect(find.byType(QuizAnswerButton), findsNWidgets(3));
     expect(find.text('Un coup de pouce ?'), findsOneWidget);
     expect(find.text('Retirer une réponse'), findsOneWidget);
@@ -128,7 +129,7 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Question 2 ?'), findsOneWidget);
+    expect(find.text(frenchSpaces('Question 2 ?')), findsOneWidget);
     expect(find.text('RÉCIT DE MUSA · 2/2'), findsOneWidget);
   });
 

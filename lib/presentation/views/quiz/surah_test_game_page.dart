@@ -12,6 +12,7 @@ import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/surah_test_verse_card.dart';
@@ -224,7 +225,10 @@ class _SurahTestGameState extends State<_SurahTestGame> {
         Expanded(
           child: ListView(
             key: ValueKey('result-${item.questionId}'),
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            padding: QuizLayout.padding(
+              context,
+              const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            ),
             children: [
               QuizResultBanner(
                 right: right,
@@ -282,7 +286,7 @@ class _SurahTestGameState extends State<_SurahTestGame> {
             ],
           ),
         ),
-        Padding(
+        QuizColumn(
           padding: EdgeInsets.fromLTRB(
             20,
             8,
@@ -471,7 +475,10 @@ class _MedalWon extends StatelessWidget {
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.symmetric(horizontal: 24),
+                  ),
                   child: Column(
                     children: [
                       const SizedBox(height: 30),
@@ -520,7 +527,7 @@ class _MedalWon extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
+              QuizColumn(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -570,7 +577,10 @@ class _PartPassed extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 40, 24, 12),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(24, 40, 24, 12),
+                ),
                 children: [
                   Center(
                     child: CircleAvatar(
@@ -633,7 +643,7 @@ class _PartPassed extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
               child: SizedBox(
                 width: double.infinity,
@@ -679,7 +689,7 @@ class _Failed extends StatelessWidget {
                   ),
                   child: SafeArea(
                     bottom: false,
-                    child: Padding(
+                    child: QuizColumn(
                       padding: const EdgeInsets.fromLTRB(8, 8, 20, 24),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -735,7 +745,7 @@ class _Failed extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                QuizColumn(
                   padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -819,7 +829,7 @@ class _Failed extends StatelessWidget {
           ),
           SafeArea(
             top: false,
-            child: Padding(
+            child: QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               child: SizedBox(
                 width: double.infinity,

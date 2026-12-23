@@ -15,6 +15,7 @@ import 'package:wolof_quran/data/datasources/quiz/quiz_devine_local_data_source.
 import 'package:wolof_quran/data/repositories/quiz/devine_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/start_devine_usecase.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 import 'package:wolof_quran/service_locator.dart';
 
 import '../../data/datasources/quiz/quiz_audio_download_queue_test.dart'
@@ -121,7 +122,7 @@ void main() {
       await tester.tap(find.text('Continuer en lecture'));
       await pumpUntilFound(
         tester,
-        find.text('De quelle sourate vient cet extrait ?'),
+        find.text(frenchSpaces('De quelle sourate vient cet extrait ?')),
       );
       expect(find.text('NIVEAU FACILE · 1 / 10'), findsOneWidget);
       if (connection == ConnectivityResult.none) {

@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
@@ -280,7 +281,7 @@ class SurahCompletedPage extends StatelessWidget {
                     ),
                     child: SafeArea(
                       bottom: false,
-                      child: Padding(
+                      child: QuizColumn(
                         padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                         child: Column(
                           children: [
@@ -327,7 +328,7 @@ class SurahCompletedPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Padding(
+                  QuizColumn(
                     padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -410,7 +411,7 @@ class SurahCompletedPage extends StatelessWidget {
             ),
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

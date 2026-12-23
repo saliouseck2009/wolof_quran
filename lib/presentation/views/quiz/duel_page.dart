@@ -10,6 +10,7 @@ import '../../../domain/usecases/quiz/question_pool.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_choice_chip.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'duel_game_page.dart';
 import 'quiz_loading.dart';
@@ -98,30 +99,35 @@ class _DuelViewState extends State<_DuelView> {
         child: SafeArea(
           child: Column(
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.of(context).maybePop(),
-                    icon: Icon(Icons.close_rounded, color: c.inkSecondary),
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                  ),
-                  Expanded(
-                    child: Text(
-                      _texts.of(QuizTextKeys.duelTitre),
-                      style: QuizTextStyles.poppins(
-                        size: 18,
-                        weight: FontWeight.w700,
-                        color: c.ink,
+              QuizColumn(
+                child: Row(
+                  children: [
+                    IconButton(
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: Icon(Icons.close_rounded, color: c.inkSecondary),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                    ),
+                    Expanded(
+                      child: Text(
+                        _texts.of(QuizTextKeys.duelTitre),
+                        style: QuizTextStyles.poppins(
+                          size: 18,
+                          weight: FontWeight.w700,
+                          color: c.ink,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 4),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 2, 20, 4),
+                  ),
                   children: [
                     // « VS » sits across the two cards, clear of their texts.
                     Stack(
@@ -213,7 +219,7 @@ class _DuelViewState extends State<_DuelView> {
                   ],
                 ),
               ),
-              Padding(
+              QuizColumn(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
                 child: QuizPrimaryButton(
                   key: const ValueKey('duel-start'),

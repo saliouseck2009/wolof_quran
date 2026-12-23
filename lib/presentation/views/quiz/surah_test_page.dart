@@ -10,6 +10,7 @@ import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/surah_test_verse_card.dart';
 import 'quiz_loading.dart';
@@ -88,7 +89,11 @@ class _WholeTest extends StatelessWidget {
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+              padding: QuizLayout.padding(
+                context,
+                const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                safeSides: true,
+              ),
               children: [
                 ClipRect(
                   child: MedalRays(
@@ -177,7 +182,7 @@ class _WholeTest extends StatelessWidget {
           ),
           SafeArea(
             top: false,
-            child: Padding(
+            child: QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               child: SizedBox(
                 width: double.infinity,
@@ -306,7 +311,7 @@ class _PartsTest extends StatelessWidget {
               ),
               child: SafeArea(
                 bottom: false,
-                child: Padding(
+                child: QuizColumn(
                   padding: const EdgeInsets.fromLTRB(8, 8, 20, 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,7 +426,7 @@ class _PartsTest extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -634,7 +639,11 @@ class _SurahTestReviewPageState extends State<SurahTestReviewPage> {
               Expanded(
                 child: ListView(
                   key: ValueKey('mistake-$_index'),
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                    safeSides: true,
+                  ),
                   children: [
                     Text(
                       texts.of(QuizTextKeys.epreuveRevisionTexte),
@@ -659,7 +668,7 @@ class _SurahTestReviewPageState extends State<SurahTestReviewPage> {
               ),
               SafeArea(
                 top: false,
-                child: Padding(
+                child: QuizColumn(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

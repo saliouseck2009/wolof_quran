@@ -12,6 +12,7 @@ import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
 import 'medal_pages.dart';
@@ -87,7 +88,8 @@ class _CollectionPageState extends State<CollectionPage> {
                       SliverToBoxAdapter(child: _Legend(texts: texts)),
                       if (shown.isEmpty)
                         SliverToBoxAdapter(
-                          child: Padding(
+                          child: QuizColumn(
+                            maxWidth: QuizLayout.cards,
                             padding: const EdgeInsets.all(24),
                             child: Text(
                               texts.of(QuizTextKeys.collectionFiltreVide),
@@ -101,7 +103,12 @@ class _CollectionPageState extends State<CollectionPage> {
                         )
                       else
                         SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                          padding: QuizLayout.padding(
+                            context,
+                            const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                            maxWidth: QuizLayout.cards,
+                            safeSides: true,
+                          ),
                           sliver: SliverGrid.builder(
                             gridDelegate:
                                 const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -128,7 +135,8 @@ class _CollectionPageState extends State<CollectionPage> {
                 ),
                 SafeArea(
                   top: false,
-                  child: Padding(
+                  child: QuizColumn(
+                    maxWidth: QuizLayout.cards,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
                     child: QuizPrimaryButton(
                       key: const ValueKey('collection-train'),
@@ -160,7 +168,12 @@ class _CollectionPageState extends State<CollectionPage> {
 
   Widget _filters(QuizTexts texts, QuizColors c) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.fromLTRB(16, 16, 8, 8),
+    padding: QuizLayout.padding(
+      context,
+      const EdgeInsets.fromLTRB(16, 16, 8, 8),
+      maxWidth: QuizLayout.cards,
+      safeSides: true,
+    ),
     child: Row(
       children: [
         for (final (filter, key) in [
@@ -240,7 +253,8 @@ class _Header extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Padding(
+        child: QuizColumn(
+          maxWidth: QuizLayout.cards,
           padding: const EdgeInsets.fromLTRB(8, 8, 16, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -358,61 +372,64 @@ class _HowTo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            texts.of(QuizTextKeys.collectionCommentTitre),
-            style: QuizTextStyles.poppins(
-              weight: FontWeight.w700,
-              color: c.ink,
-            ),
-          ),
-          for (final (i, key) in [
-            QuizTextKeys.collectionCommentNumero,
-            QuizTextKeys.collectionCommentNom,
-            QuizTextKeys.collectionCommentSens,
-          ].indexed)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 12,
-                    backgroundColor: c.gold,
-                    child: Text(
-                      '${i + 1}',
-                      textScaler: TextScaler.noScaling,
-                      style: QuizTextStyles.poppins(
-                        size: 12,
-                        weight: FontWeight.w700,
-                        color: c.goldInk,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      texts.of(key),
-                      style: QuizTextStyles.poppins(size: 14, color: c.ink),
-                    ),
-                  ),
-                ],
+    return QuizColumn(
+      maxWidth: QuizLayout.cards,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              texts.of(QuizTextKeys.collectionCommentTitre),
+              style: QuizTextStyles.poppins(
+                weight: FontWeight.w700,
+                color: c.ink,
               ),
             ),
-          const SizedBox(height: 10),
-          Text(
-            texts.of(QuizTextKeys.collectionCommentNote),
-            style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
-          ),
-        ],
+            for (final (i, key) in [
+              QuizTextKeys.collectionCommentNumero,
+              QuizTextKeys.collectionCommentNom,
+              QuizTextKeys.collectionCommentSens,
+            ].indexed)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 12,
+                      backgroundColor: c.gold,
+                      child: Text(
+                        '${i + 1}',
+                        textScaler: TextScaler.noScaling,
+                        style: QuizTextStyles.poppins(
+                          size: 12,
+                          weight: FontWeight.w700,
+                          color: c.goldInk,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        texts.of(key),
+                        style: QuizTextStyles.poppins(size: 14, color: c.ink),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 10),
+            Text(
+              texts.of(QuizTextKeys.collectionCommentNote),
+              style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -426,7 +443,8 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return Padding(
+    return QuizColumn(
+      maxWidth: QuizLayout.cards,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
       child: Wrap(
         spacing: 14,
@@ -645,7 +663,7 @@ class SurahCardPage extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     children: [
                       _SurahCardHeader(card: card, texts: texts),
-                      Padding(
+                      QuizColumn(
                         padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -696,7 +714,7 @@ class SurahCardPage extends StatelessWidget {
                 ),
                 SafeArea(
                   top: false,
-                  child: Padding(
+                  child: QuizColumn(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -810,7 +828,7 @@ class _SurahCardHeader extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Padding(
+        child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(8, 8, 20, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

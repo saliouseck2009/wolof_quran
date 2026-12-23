@@ -6,6 +6,7 @@ import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 
 /// « 9,4 »: decimal megabytes with one decimal and a French comma, as in
@@ -46,7 +47,10 @@ class QuizAudioPrepPage extends StatelessWidget {
       backgroundColor: c.background,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+          padding: QuizLayout.padding(
+            context,
+            const EdgeInsets.fromLTRB(24, 12, 24, 24),
+          ),
           children: [
             Align(
               alignment: Alignment.centerLeft,

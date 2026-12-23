@@ -6,6 +6,7 @@ import '../../../core/reading/local_date.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_day_format.dart';
@@ -57,7 +58,7 @@ class RevisionEmptyView extends StatelessWidget {
                   ),
                   child: SafeArea(
                     bottom: false,
-                    child: Padding(
+                    child: QuizColumn(
                       padding: const EdgeInsets.fromLTRB(8, 4, 16, 30),
                       child: Column(
                         children: [
@@ -144,7 +145,7 @@ class RevisionEmptyView extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
+                QuizColumn(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -204,7 +205,7 @@ class RevisionEmptyView extends StatelessWidget {
           ),
           SafeArea(
             top: false,
-            child: Padding(
+            child: QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: QuizPrimaryButton(
                 label: texts.of(QuizTextKeys.bilansRetourQuiz),

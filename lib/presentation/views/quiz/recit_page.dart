@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../mushaf_page.dart';
 import 'manche_page.dart';
@@ -78,7 +79,7 @@ class _RecitView extends StatelessWidget {
           padding: EdgeInsets.zero,
           children: [
             _Header(overview: overview, texts: texts, seenInDaily: seenInDaily),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               child: Column(
                 children: [
@@ -100,7 +101,7 @@ class _RecitView extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +181,7 @@ class _Header extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Padding(
+        child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(8, 4, 20, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,12 +408,13 @@ class _MancheRow extends StatelessWidget {
                             ],
                           )
                         else if (locked)
-                          Flexible(
+                          Expanded(
                             child: Text(
                               texts.of(
                                 QuizTextKeys.etatsVidesMancheVerrouillee,
                                 {'m': manche.number - 1},
                               ),
+                              textAlign: TextAlign.end,
                               style: QuizTextStyles.poppins(
                                 size: 12,
                                 color: c.inkSecondary,

@@ -13,6 +13,7 @@ import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_game_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -209,7 +210,10 @@ void main() {
     await tester.pump();
     await tapAndSettle(tester, start, until: question);
     expect(findStep(1, 3), findsOneWidget);
-    expect(find.text('Quel verset vient après ?'), findsOneWidget);
+    expect(
+      find.text(frenchSpaces('Quel verset vient après ?')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a game in progress: resumed, or given up for a new one', (

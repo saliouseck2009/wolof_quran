@@ -11,6 +11,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/repositories/quiz/quiz_audio_storage_repository.dart';
 import '../../../service_locator.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_settings_rows.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -144,7 +145,10 @@ class _StorageView extends StatelessWidget {
       backgroundColor: c.background,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
+          padding: QuizLayout.padding(
+            context,
+            const EdgeInsets.fromLTRB(8, 8, 8, 24),
+          ),
           children: [
             Row(
               children: [

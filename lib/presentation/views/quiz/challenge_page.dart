@@ -10,6 +10,7 @@ import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'challenge_game_page.dart';
 import 'quiz_loading.dart';
@@ -92,7 +93,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                 padding: EdgeInsets.zero,
                 children: [
                   _header(c, roomy),
-                  Padding(
+                  QuizColumn(
                     padding: EdgeInsets.fromLTRB(20, roomy ? 20 : 12, 20, 4),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,7 +186,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
             ),
             SafeArea(
               top: false,
-              child: Padding(
+              child: QuizColumn(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, roomy ? 20 : 12),
                 child: QuizPrimaryButton(
                   key: const ValueKey('defi-start'),
@@ -237,7 +238,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
         bottom: false,
         child: Stack(
           children: [
-            Padding(
+            QuizColumn(
               padding: EdgeInsets.fromLTRB(
                 24,
                 roomy ? 18 : 6,

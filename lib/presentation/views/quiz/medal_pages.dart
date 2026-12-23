@@ -20,6 +20,7 @@ import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
 import 'quiz_loading.dart';
@@ -212,7 +213,10 @@ class MedalUnlockPage extends StatelessWidget {
                   ),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      padding: QuizLayout.padding(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 24),
+                      ),
                       child: Column(
                         children: [
                           const SizedBox(height: 40),
@@ -282,7 +286,7 @@ class MedalUnlockPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Padding(
+                  QuizColumn(
                     padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -341,34 +345,39 @@ class MedalPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: Icon(
-                          Icons.chevron_left_rounded,
-                          color: c.ink,
-                          size: 28,
-                        ),
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
-                      ),
-                      Flexible(
-                        child: Text(
-                          texts.of(QuizTextKeys.bilansMedailleTitrePage),
-                          style: QuizTextStyles.poppins(
-                            size: 18,
-                            weight: FontWeight.w700,
+                  QuizColumn(
+                    child: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.chevron_left_rounded,
                             color: c.ink,
+                            size: 28,
+                          ),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                        ),
+                        Flexible(
+                          child: Text(
+                            texts.of(QuizTextKeys.bilansMedailleTitrePage),
+                            style: QuizTextStyles.poppins(
+                              size: 18,
+                              weight: FontWeight.w700,
+                              color: c.ink,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      padding: QuizLayout.padding(
+                        context,
+                        const EdgeInsets.symmetric(horizontal: 24),
+                      ),
                       child: Column(
                         children: [
                           const SizedBox(height: 30),
@@ -404,20 +413,23 @@ class MedalPage extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 18),
-                          Row(
-                            children: [
-                              for (final (i, (value, label))
-                                  in medal.figures.indexed) ...[
-                                if (i > 0) const SizedBox(width: 8),
-                                _Figure(value: value, label: label),
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final (i, (value, label))
+                                    in medal.figures.indexed) ...[
+                                  if (i > 0) const SizedBox(width: 8),
+                                  _Figure(value: value, label: label),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  Padding(
+                  QuizColumn(
                     padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -506,35 +518,42 @@ class MedalsPage extends StatelessWidget {
             child: CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
-                  child: Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: Icon(
-                          Icons.chevron_left_rounded,
-                          color: c.ink,
-                          size: 28,
-                        ),
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
-                      ),
-                      Flexible(
-                        child: Text(
-                          texts.of(QuizTextKeys.bilansMedaillesTitre),
-                          style: QuizTextStyles.poppins(
-                            size: 20,
-                            weight: FontWeight.w700,
+                  child: QuizColumn(
+                    maxWidth: QuizLayout.cards,
+                    child: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.chevron_left_rounded,
                             color: c.ink,
+                            size: 28,
+                          ),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                        ),
+                        Flexible(
+                          child: Text(
+                            texts.of(QuizTextKeys.bilansMedaillesTitre),
+                            style: QuizTextStyles.poppins(
+                              size: 20,
+                              weight: FontWeight.w700,
+                              color: c.ink,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 if (surahsFirst) ...surahMedals,
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                    maxWidth: QuizLayout.cards,
+                  ),
                   sliver: SliverToBoxAdapter(
                     child: Container(
                       padding: const EdgeInsets.all(16),
@@ -621,10 +640,14 @@ class MedalsPage extends StatelessWidget {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.all(20),
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.all(20),
+                    maxWidth: QuizLayout.cards,
+                  ),
                   sliver: SliverGrid(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
+                      crossAxisCount: _medalColumns(context),
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
                       mainAxisExtent: MediaQuery.textScalerOf(
@@ -672,7 +695,11 @@ class MedalsPage extends StatelessWidget {
     ];
     return [
       SliverPadding(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+        padding: QuizLayout.padding(
+          context,
+          const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          maxWidth: QuizLayout.cards,
+        ),
         sliver: SliverToBoxAdapter(
           child: Container(
             padding: const EdgeInsets.all(16),
@@ -725,10 +752,14 @@ class MedalsPage extends StatelessWidget {
         ),
       ),
       SliverPadding(
-        padding: const EdgeInsets.all(20),
+        padding: QuizLayout.padding(
+          context,
+          const EdgeInsets.all(20),
+          maxWidth: QuizLayout.cards,
+        ),
         sliver: SliverGrid.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
+            crossAxisCount: _medalColumns(context),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
             mainAxisExtent: MediaQuery.textScalerOf(
@@ -924,30 +955,32 @@ class _MedalSharePageState extends State<MedalSharePage> {
             // Scrolls when a large system font leaves no room.
             child: ListView(
               children: [
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: Icon(
-                        Icons.chevron_left_rounded,
-                        color: c.ink,
-                        size: 28,
-                      ),
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).backButtonTooltip,
-                    ),
-                    Flexible(
-                      child: Text(
-                        texts.of(QuizTextKeys.partageEcranTitre),
-                        style: QuizTextStyles.poppins(
-                          size: 18,
-                          weight: FontWeight.w700,
+                QuizColumn(
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: Icon(
+                          Icons.chevron_left_rounded,
                           color: c.ink,
+                          size: 28,
+                        ),
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
+                      ),
+                      Flexible(
+                        child: Text(
+                          texts.of(QuizTextKeys.partageEcranTitre),
+                          style: QuizTextStyles.poppins(
+                            size: 18,
+                            weight: FontWeight.w700,
+                            color: c.ink,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 SizedBox(
                   height: MediaQuery.sizeOf(context).height * 0.55,
@@ -967,7 +1000,7 @@ class _MedalSharePageState extends State<MedalSharePage> {
                     ),
                   ),
                 ),
-                Padding(
+                QuizColumn(
                   padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
                   child: Text(
                     texts.of(QuizTextKeys.partageEcranTexte),
@@ -978,7 +1011,7 @@ class _MedalSharePageState extends State<MedalSharePage> {
                     ),
                   ),
                 ),
-                Padding(
+                QuizColumn(
                   padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
                   child: QuizPrimaryButton(
                     key: _buttonKey,
@@ -1133,6 +1166,10 @@ class MedalShareImage extends StatelessWidget {
     );
   }
 }
+
+/// Three medals per row on a phone, more on a wide window.
+int _medalColumns(BuildContext context) =>
+    QuizLayout.columns(context, tile: 150, atLeast: 3, atMost: 4);
 
 class _Figure extends StatelessWidget {
   final String value;

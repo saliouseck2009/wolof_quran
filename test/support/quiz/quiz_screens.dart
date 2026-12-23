@@ -1,0 +1,72 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
+import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
+
+import 'quiz_game_harness.dart';
+
+/// Every page of the quiz that opens on its own: route, arguments and a text
+/// that shows it is ready.
+const quizScreens = <String, (Object?, String)>{
+  QuizHomePage.routeName: (null, 'Choisis ton jeu'),
+  DailyQuestionPage.routeName: (null, 'QUESTION DU JOUR'),
+  RecitsPage.routeName: (null, 'Récits du Coran'),
+  RecitPage.routeName: (RecitArguments('musa'), 'Musa'),
+  MedalsPage.routeName: (null, 'Mes médailles'),
+  MedalPage.routeName: (MedalArguments('adam'), 'Rejouer le récit'),
+  QuizSettingsPage.routeName: (null, 'Réglages du quiz'),
+  ChallengePage.routeName: (null, 'Lancer le défi'),
+  DuelPage.routeName: (null, 'est parti'),
+  MemorisationPage.routeName: (null, 'Mémorisation'),
+  CollectionPage.routeName: (null, 'Les 114 sourates'),
+  SurahCardPage.routeName: (SurahCardArguments(112), 'Al-Ikhlas'),
+  PerformancePage.routeName: (null, 'Mes performances'),
+  PerformanceCalendarPage.routeName: (null, 'Mon calendrier'),
+  PerformanceAchievementsPage.routeName: (null, 'Mes réussites'),
+  PerformanceFiguresPage.routeName: (null, 'Tous mes chiffres'),
+};
+
+/// A harness with every game open and the story of Adam finished, for
+/// [quizScreens].
+Future<QuizGameHarness> openQuizScreens(WidgetTester tester) async {
+  late QuizGameHarness h;
+  await tester.runAsync(() async {
+    h = await QuizGameHarness.create(
+      packIds: [
+        'regles',
+        'textes',
+        'recits',
+        'sourates',
+        'epreuve',
+        'devine',
+        'memorisation',
+      ],
+      enabledGames: {'defi', 'duel', 'collection', 'epreuve', 'memorisation'},
+    );
+    h.settings.value = const QuizSettings(reminderOffered: true);
+    var game = await h.startManche('m-adam-1');
+    while (game.current != null) {
+      game = (await h.answer(game, correct: true)).session;
+    }
+    // Cached futures must start outside the fake clock.
+    await h.services.quizHome();
+    await h.challenge.load();
+    await h.memorisation.load();
+    await h.services.resources();
+  });
+  addTearDown(() => tester.runAsync(h.dispose));
+  return h;
+}

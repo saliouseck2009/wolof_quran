@@ -9,6 +9,7 @@ import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
@@ -35,7 +36,7 @@ void main() {
       for (final theme in [QuestionTheme.stories, QuestionTheme.surahs]) {
         for (final item in await h.duel.draw(theme: theme, count: 1000)) {
           if (item.game == 'devine') continue;
-          answers[item.question] = item.correctChoice.text;
+          answers[frenchSpaces(item.question)] = item.correctChoice.text;
         }
       }
       final facts = (await h.surahFacts.catalog())!;
@@ -43,7 +44,7 @@ void main() {
       for (var surah = 1; surah <= 114; surah++) {
         for (final kind in SurahFactKind.values) {
           for (final wording in facts.questionsOf(surah, kind)) {
-            answers[wording.question] = wording.choices
+            answers[frenchSpaces(wording.question)] = wording.choices
                 .firstWhere((c) => c.correct)
                 .text;
           }

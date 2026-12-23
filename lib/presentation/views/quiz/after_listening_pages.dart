@@ -14,6 +14,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../surah_audio_list_page.dart';
 import 'after_listening_services.dart';
@@ -101,112 +102,114 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return Container(
-      key: const ValueKey('after-listening-card'),
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      texts.of(QuizTextKeys.ecouteCarteLabel, {
-                        'n': passage.questionIds.length,
-                      }).toUpperCase(),
-                      style: QuizTextStyles.poppins(
-                        size: 11.5,
-                        weight: FontWeight.w700,
-                        color: c.brownInk,
+    return QuizColumn(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: Container(
+        key: const ValueKey('after-listening-card'),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 18,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        texts.of(QuizTextKeys.ecouteCarteLabel, {
+                          'n': passage.questionIds.length,
+                        }).toUpperCase(),
+                        style: QuizTextStyles.poppins(
+                          size: 11.5,
+                          weight: FontWeight.w700,
+                          color: c.brownInk,
+                        ),
                       ),
+                      const SizedBox(height: 4),
+                      Text(
+                        texts.of(QuizTextKeys.ecouteCarteQuestion, {
+                          'debut': passage.startAyah,
+                          'fin': passage.endAyah,
+                        }),
+                        style: QuizTextStyles.poppins(
+                          size: 17,
+                          weight: FontWeight.w700,
+                          color: c.ink,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 110),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      quran.getSurahNameArabic(passage.surah),
+                      textDirection: TextDirection.rtl,
+                      style: QuizTextStyles.arabic(size: 34, color: c.green),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      texts.of(QuizTextKeys.ecouteCarteQuestion, {
-                        'debut': passage.startAyah,
-                        'fin': passage.endAyah,
-                      }),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              texts.of(QuizTextKeys.ecouteCarteInfo),
+              style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: QuizPrimaryButton(
+                    key: const ValueKey('after-listening-answer'),
+                    label: texts.of(QuizTextKeys.ecouteRepondre),
+                    onPressed: onAnswer,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('after-listening-later'),
+                    onPressed: onLater,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(44, 52),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      side: BorderSide(color: c.border, width: 2),
+                    ),
+                    child: Text(
+                      texts.of(QuizTextKeys.ecoutePlusTard),
+                      textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(
-                        size: 17,
+                        size: 15,
                         weight: FontWeight.w700,
                         color: c.ink,
                       ),
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 110),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    quran.getSurahNameArabic(passage.surah),
-                    textDirection: TextDirection.rtl,
-                    style: QuizTextStyles.arabic(size: 34, color: c.green),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            texts.of(QuizTextKeys.ecouteCarteInfo),
-            style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: QuizPrimaryButton(
-                  key: const ValueKey('after-listening-answer'),
-                  label: texts.of(QuizTextKeys.ecouteRepondre),
-                  onPressed: onAnswer,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton(
-                  key: const ValueKey('after-listening-later'),
-                  onPressed: onLater,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(44, 52),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    side: BorderSide(color: c.border, width: 2),
-                  ),
-                  child: Text(
-                    texts.of(QuizTextKeys.ecoutePlusTard),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 15,
-                      weight: FontWeight.w700,
-                      color: c.ink,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -497,7 +500,10 @@ class _AfterListeningEnd extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 28, 20, 12),
+                ),
                 children: [
                   Text(
                     texts.of(QuizTextKeys.ecouteFinTitre).toUpperCase(),
@@ -558,7 +564,7 @@ class _AfterListeningEnd extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
+            QuizColumn(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -707,7 +713,7 @@ class AfterListeningTile extends StatelessWidget {
     builder: (sheetContext) {
       final c = QuizColors.of(sheetContext);
       return SafeArea(
-        child: Padding(
+        child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,

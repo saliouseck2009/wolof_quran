@@ -12,6 +12,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -154,12 +155,15 @@ class _DailyReview extends StatelessWidget {
             _DailyHeader(start: start, days: start.practice.currentStreak),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      item.question,
+                      frenchSpaces(item.question),
                       style: QuizTextStyles.poppins(
                         size: 18,
                         weight: FontWeight.w700,
@@ -214,81 +218,83 @@ class _DailyHeader extends StatelessWidget {
         ),
       ),
       // Below the status bar: the gradient goes up to the top.
-      padding: EdgeInsets.fromLTRB(
-        8,
-        8 + MediaQuery.paddingOf(context).top,
-        16,
-        10,
+      padding: EdgeInsets.only(
+        top: 8 + MediaQuery.paddingOf(context).top,
+        bottom: 10,
       ),
-      child: Row(
-        children: [
-          IconButton(
-            key: const ValueKey('quiz-close'),
-            onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.close_rounded, color: c.brownInk),
-            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  start.texts.of(QuizTextKeys.questionQdjTitre),
-                  style: QuizTextStyles.poppins(
-                    size: 11.5,
-                    weight: FontWeight.w700,
-                    letterSpacing: 0.9,
-                    color: c.onHint,
-                  ),
-                ),
-                Text(
-                  quizFullDay(start.today),
-                  style: QuizTextStyles.poppins(
-                    weight: FontWeight.w700,
-                    color: c.brownInk,
-                  ),
-                ),
-              ],
+      child: QuizColumn(
+        maxWidth: QuizLayout.question(context),
+        padding: const EdgeInsets.only(left: 8, right: 16),
+        child: Row(
+          children: [
+            IconButton(
+              key: const ValueKey('quiz-close'),
+              onPressed: () => Navigator.of(context).pop(),
+              icon: Icon(Icons.close_rounded, color: c.brownInk),
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             ),
-          ),
-          if (days > 0)
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 150),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
+            const SizedBox(width: 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    start.texts.of(QuizTextKeys.questionQdjTitre),
+                    style: QuizTextStyles.poppins(
+                      size: 11.5,
+                      weight: FontWeight.w700,
+                      letterSpacing: 0.9,
+                      color: c.onHint,
+                    ),
                   ),
-                  decoration: BoxDecoration(
-                    color: c.surface,
-                    borderRadius: BorderRadius.circular(999),
+                  Text(
+                    quizFullDay(start.today),
+                    style: QuizTextStyles.poppins(
+                      weight: FontWeight.w700,
+                      color: c.brownInk,
+                    ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.local_fire_department_rounded,
-                        size: 18,
-                        color: c.streakStroke,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        daysText(start.texts, days),
-                        style: QuizTextStyles.poppins(
-                          weight: FontWeight.w700,
-                          color: c.onStreak,
+                ],
+              ),
+            ),
+            if (days > 0)
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 150),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: c.surface,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_rounded,
+                          size: 18,
+                          color: c.streakStroke,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Text(
+                          daysText(start.texts, days),
+                          style: QuizTextStyles.poppins(
+                            weight: FontWeight.w700,
+                            color: c.onStreak,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

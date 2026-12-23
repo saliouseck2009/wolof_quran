@@ -16,6 +16,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -44,8 +45,10 @@ class DuelGamePage extends StatelessWidget {
         await services.textsRepository.texts(),
       ),
       builder: (context, value, _) =>
-          // Half a screen each: larger text would hide the answers.
+          // Half a screen each: larger text would hide the answers. On a
+          // tablet, flat between the players, small text is hard to read.
           MediaQuery.withClampedTextScaling(
+            minScaleFactor: _isTablet(context) ? 1.3 : 0,
             maxScaleFactor: 1.3,
             child: _DuelGame(
               arguments: arguments,
@@ -57,6 +60,11 @@ class DuelGamePage extends StatelessWidget {
           ),
     );
   }
+}
+
+bool _isTablet(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  return size.width >= 600 && size.height >= 900;
 }
 
 class _DuelGame extends StatefulWidget {
@@ -299,7 +307,10 @@ class _DuelGameState extends State<_DuelGame>
       color: background,
       width: double.infinity,
       // Clear of the pill in the middle, and of the notch.
-      padding: EdgeInsets.fromLTRB(16, 26, 16, 4 + edge),
+      padding: QuizLayout.padding(
+        context,
+        EdgeInsets.fromLTRB(16, 26, 16, 4 + edge),
+      ),
       child: _match.paused
           ? _paused(ink)
           : switch (_match.phase) {
@@ -547,7 +558,7 @@ class _DuelGameState extends State<_DuelGame>
                     ).copyWith(height: tight ? 1.4 : 1.5),
                   ),
                 Text(
-                  item.question,
+                  frenchSpaces(item.question),
                   style: QuizTextStyles.poppins(
                     size: 15,
                     weight: FontWeight.w700,
