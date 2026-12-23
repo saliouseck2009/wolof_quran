@@ -349,7 +349,7 @@ Réponses de Saliou à écrire ici. Sans réponse quand une tâche en dépend : 
 
 | # | Sujet (recommandation) | Réponse |
 | --- | --- | --- |
-| Q1 | Une bonne réponse du Défi fait gagner le savoir dans la collection | Validée (22/12) |
+| Q1 | Une bonne réponse du Défi fait gagner le savoir dans la collection | Validée (22/12), puis changée le 23/12 : elle marquera seulement la sourate comme vue (`PROPOSITION-MAITRISE-SOURATE.md`, N2, pas encore codé) |
 | Q2 | Moitié récits, moitié sourates ; 10 premières questions de niveau 1 | Validée (22/12) |
 | Q3 | Quitter garde le score ; 5 minutes d'absence ou app fermée terminent la partie | Validée (22/12) |
 | Q4 | Duel : 20 secondes par question (`duel.chrono_s`) | Validée (22/12) |
