@@ -1,6 +1,6 @@
 # Le quiz dans les autres langues de l'app
 
-Demande de Saliou du 23/12/2026 : « ajouter les traductions sur le plan ». Compris comme : le quiz en anglais et en arabe, les deux autres langues de l'app. Statut : rien de codé.
+Demande de Saliou du 23/12/2026 : « ajouter les traductions sur le plan ». **Décision du même jour : français d'abord, puis l'anglais. L'arabe n'est pas prévu** ; à revoir plus tard, si le besoin est réel. Statut : rien de codé.
 
 ## 1. Aujourd'hui
 
@@ -20,7 +20,7 @@ Les nouveaux textes des parcours, de la sauvegarde et des animations s'y ajouter
 
 **Rien à traduire pour les versets** : en anglais, la traduction Saheeh International est déjà dans l'app (package `quran`), comme pour les rappels.
 
-## 2. L'arabe est un cas à part
+## 2. Pourquoi l'arabe demanderait un travail à part (non prévu)
 
 - « Retrouver la traduction d'un verset » n'a pas de sens pour qui a choisi l'arabe : il n'y a pas de traduction. Cela touche le parcours de maîtrise des versets et une partie de la mémorisation.
 - « Que signifie Al-Mulk ? » donne presque sa réponse en arabe (63 savoirs).
@@ -28,18 +28,17 @@ Les nouveaux textes des parcours, de la sauvegarde et des animations s'y ajouter
 
 ## 3. Proposition
 
-1. **Pendant les parcours (P2, P3)** : écrire le nouveau code pour plusieurs langues dès le départ. Le catalogue reçoit la traduction de la langue choisie au lieu de `french`, les dates suivent la langue. L'état d'un verset ne dépend pas de la langue : changer de langue ne fait rien perdre.
+1. **Pendant les parcours (P2, P3)** : écrire le nouveau code pour le français et l'anglais dès le départ. Le catalogue reçoit la traduction de la langue choisie au lieu de `french`, les dates suivent la langue. L'état d'un verset ne dépend pas de la langue : changer de langue ne fait rien perdre.
 2. **Une fois les textes stables** (après les parcours et la sauvegarde) : traduire. Même méthode que les rappels : traductions écrites par Claude dans `docs/quiz/<contenu>/traductions/`, fusionnées par `build_content.py`, avec un contrôle qu'aucun texte ne manque.
 3. **Relecture humaine** avant d'ouvrir une langue. Le texte touche au Coran et aux prophètes : rien ne s'ouvre sans elle.
-4. **Ouverture à distance, langue par langue**, comme pour les rappels (`jeux.<jeu>.langues`), sans nouvelle version.
-5. Tant qu'une langue n'est pas ouverte, le quiz reste en français et le dit à l'entrée.
+4. **Ouverture à distance de l'anglais**, comme pour les rappels (`jeux.<jeu>.langues`), sans nouvelle version.
+5. Tant que l'anglais n'est pas ouvert, le quiz reste en français et le dit à l'entrée. De même quand l'app est en arabe.
 
-## 4. À trancher
+## 4. Décisions (Saliou, 23/12)
 
-| # | Question | Recommandation |
+| # | Question | Réponse |
 | --- | --- | --- |
-| L1 | La sortie attend-elle les traductions ? | Non : sortir en français, avec le code prêt pour les autres langues, puis les ouvrir à distance une fois relues. |
-| L2 | Quelle langue d'abord ? | L'anglais, puis l'arabe, qui demande la revue de tous les écrans. |
-| L3 | Que devient le parcours de maîtrise en arabe ? | Le joueur choisit la langue de la traduction à apprendre, français ou anglais. Une explication courte en arabe à la place demanderait un nouveau contenu et ses droits. |
-| L4 | Qui relit ? | Une personne à l'aise dans chaque langue, à trouver par Saliou. Les rappels attendent déjà la même relecture. |
-| L5 | Le wolof écrit ? | Pas maintenant : aucune traduction écrite du Coran en wolof dans l'app, seulement l'audio. |
+| L1 | La sortie attend-elle les traductions ? | **Non** : sortie en français, l'anglais s'ouvre ensuite à distance. |
+| L2 | Quelles langues ? | **L'anglais.** L'arabe n'est pas prévu : pas de traduction, pas de revue des écrans de droite à gauche. |
+| L3 | Qui relit l'anglais ? | À trouver par Saliou. Les rappels en anglais attendent la même relecture. |
+| L4 | Le wolof écrit ? | Pas prévu : aucune traduction écrite du Coran en wolof dans l'app, seulement l'audio. |

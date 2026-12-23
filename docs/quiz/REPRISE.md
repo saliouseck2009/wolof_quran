@@ -24,7 +24,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Point D validé le 22/12 : une seule version sur les stores contient tout le quiz** (1.5.0 proposé, à confirmer) ; les numéros 1.6.0 à 1.8.0 des briefs ne sont plus des sorties. Les jeux s'ouvrent ensuite à distance.
 - **Parcours de maîtrise d'une sourate** (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). P1 codé, **en pause** jusqu'à ce que Saliou demande P2 ; suite dans `PROPOSITION-MAITRISE-SOURATE.md`, section 10.
 - **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, pas encore codés. À lire avant P2, la taille de la base compte.
-- **Quiz en anglais et en arabe** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`, L1 à L5 à trancher. À lire avant P2 : le nouveau code doit accepter plusieurs langues.
+- **Quiz en anglais** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`. Sortie en français, puis l'anglais ; l'arabe n'est pas prévu. À lire avant P2 : le nouveau code doit accepter les deux langues.
 - **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`, à coder en dernier, après les parcours et la sauvegarde.
 - **Ensuite** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
