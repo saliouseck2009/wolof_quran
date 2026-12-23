@@ -475,7 +475,7 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | COMMIT_P1 | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
+| P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | ffabcda | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
 | P2 | Base version 11 et enregistrement | À faire | | |
 | P3 | Écrans | À faire | | |
 | P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | À faire | | |
