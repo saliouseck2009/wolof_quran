@@ -1,11 +1,11 @@
 # Propositions d'amélioration
 
-À la demande de Saliou (23/12/2026), la sortie n'étant pas urgente. Statut : **rien de tranché ni de codé.** Classées par intérêt, chiffres relevés le 23/12.
+À la demande de Saliou (23/12/2026), la sortie n'étant pas urgente. Statut : **les six validées le même jour, rien de codé.** Classées par intérêt, chiffres relevés le 23/12.
 
 ## Recommandées avant la sortie
 
 **I1. Faire relire le contenu, et un bouton « Signaler une erreur ».**
-- 432 questions sur les sourates et 495 rappels sur 499 ne sont relus par personne (`verifie: false`), ainsi que 5 éléments des récits. Les 114 numéros et noms se contrôlent par un script ; les sens des noms et les rappels demandent une personne qui connaît le sujet.
+- À relire par une personne : 495 rappels sur 499, les 63 sens de noms et les 39 questions générales du pack `sourates`, 5 éléments des récits. Les 114 numéros et noms sont déjà contrôlés par un script.
 - Aucun moyen aujourd'hui de signaler une erreur dans une question. Le bouton, dans le panneau de résultat, ouvre un message prérempli avec le numéro de la question. Rien ne part sans que l'utilisateur l'envoie. Une question fausse se retire déjà à distance.
 
 **I2. Essai avec 10 à 20 vraies personnes**, une à deux semaines, par les canaux de test de Google Play et TestFlight. Presque pas de code. À faire une fois les parcours finis : seul un vrai joueur dira si 90 questions sur Al-Mulk donnent envie de continuer.
@@ -14,8 +14,10 @@
 
 ## Grandes idées, après la sortie
 
-**I4. La maîtrise à l'oreille, en wolof.** Le parcours actuel demande de lire le français. Or le tafsir wolof existe pour les 114 sourates, un fichier par verset : on écoute l'explication et on retrouve le verset. Pas de traduction à écrire.
-- **À vérifier d'abord** : si l'imam récite le verset en arabe dans son explication, la réponse s'entend. Il faudrait alors couper ce passage ou poser la question autrement.
+**I4. La maîtrise à l'oreille, en wolof.** Le parcours actuel demande de lire le français. Or l'audio wolof existe pour les 114 sourates, un fichier par verset : l'imam récite le verset, puis donne sa **traduction** en wolof (Saliou, 23/12). C'est donc l'équivalent exact du texte français, sans rien à écrire.
+- **Découvrir** : le fichier entier, tel quel. Possible dès le premier parcours, l'écoute y est déjà proposée.
+- **Interroger** : seulement la partie en wolof, sinon la récitation donne la réponse. Il faut l'instant où elle commence, pour chaque verset.
+- **Premier essai sur Al-Fatiha** : 1 à 3 pauses de 0,25 à 0,7 s à l'intérieur de chaque verset. Coupé à la première pause ; à juger à l'oreille par Saliou. Dans un long verset, l'imam reprend sûrement son souffle en récitant : la première pause ne suffira pas partout. Prévoir un calcul une fois pour toutes sur ordinateur, contrôlé à l'oreille en commençant par les petites sourates, puis publié comme une simple liste d'instants.
 - Poids : 0,6 Mo pour An-Nas, 6,4 pour Al-Mulk, 185 pour Al-Baqara. Les longues sourates se téléchargent par étape.
 
 **I5. Les mots du Coran.** Les 300 formes écrites les plus fréquentes font 52 % des 77 429 mots du Coran (100 : 38 %, 1 000 : 66 %). Même principe : apprendre, s'exercer, confirmer un autre jour. Il faut le sens de chaque mot : contenu à écrire et à faire relire, ou source libre de droits à trouver.

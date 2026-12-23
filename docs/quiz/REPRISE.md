@@ -22,6 +22,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A à C validés. Contenu `20261222-1de59332`, publié le 22/12.
 - **Recette de la phase 6 (Q6) faite le 22/12**, Android compris (émulateur) : journal, « Point d'arrêt D · fin de la phase 6 ». Le plan de développement du quiz est terminé.
 - **Point D validé le 22/12 : une seule version sur les stores contient tout le quiz** (1.5.0 proposé, à confirmer) ; les numéros 1.6.0 à 1.8.0 des briefs ne sont plus des sorties. Les jeux s'ouvrent ensuite à distance.
+- **Ordre de tous les chantiers : `PLAN-PROCHAINE-VERSION.md`** (décidé le 23/12). En pause : attendre que Saliou dise de reprendre.
 - **Parcours de maîtrise d'une sourate** (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). P1 codé, **en pause** jusqu'à ce que Saliou demande P2 ; suite dans `PROPOSITION-MAITRISE-SOURATE.md`, section 10.
 - **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, pas encore codés. À lire avant P2, la taille de la base compte.
 - **Quiz en anglais** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`. Sortie en français, puis l'anglais ; l'arabe n'est pas prévu. À lire avant P2 : le nouveau code doit accepter les deux langues.
