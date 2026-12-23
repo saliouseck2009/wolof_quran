@@ -292,7 +292,7 @@ class _PartsTest extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.background,
       body: QuizStatusBar(
-        color: c.green,
+        color: c.greenHeader,
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
@@ -301,7 +301,7 @@ class _PartsTest extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [c.green, c.greenDark],
+                  colors: [c.greenHeader, c.greenDark],
                 ),
               ),
               child: SafeArea(
@@ -315,7 +315,7 @@ class _PartsTest extends StatelessWidget {
                         onPressed: () => Navigator.of(context).maybePop(),
                         icon: Icon(
                           Icons.chevron_left_rounded,
-                          color: c.surface,
+                          color: c.onFill,
                           size: 28,
                         ),
                         tooltip: MaterialLocalizations.of(
@@ -351,7 +351,7 @@ class _PartsTest extends StatelessWidget {
                                         style: QuizTextStyles.poppins(
                                           size: 26,
                                           weight: FontWeight.w700,
-                                          color: c.surface,
+                                          color: c.onFill,
                                         ),
                                       ),
                                       Text(
@@ -395,7 +395,7 @@ class _PartsTest extends StatelessWidget {
                                 value: passed / test.parts.length,
                                 minHeight: 8,
                                 color: c.gold,
-                                backgroundColor: c.surface.withValues(
+                                backgroundColor: c.onFill.withValues(
                                   alpha: 0.2,
                                 ),
                               ),
@@ -410,7 +410,7 @@ class _PartsTest extends StatelessWidget {
                               ),
                               style: QuizTextStyles.poppins(
                                 size: 13.5,
-                                color: c.surface,
+                                color: c.onFill,
                               ),
                             ),
                           ],
@@ -490,7 +490,7 @@ class _PartTile extends StatelessWidget {
                 radius: 17,
                 backgroundColor: done ? c.success : c.gold,
                 child: done
-                    ? Icon(Icons.check_rounded, size: 20, color: c.surface)
+                    ? Icon(Icons.check_rounded, size: 20, color: c.onFill)
                     : Text(
                         '$number',
                         textScaler: TextScaler.noScaling,

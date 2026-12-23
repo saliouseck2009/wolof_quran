@@ -229,7 +229,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [c.greenDark, c.green],
+          colors: [c.greenDark, c.greenHeader],
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
@@ -267,7 +267,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                       size: roomy ? 30 : 26,
                       weight: FontWeight.w800,
                       height: 1.25,
-                      color: c.surface,
+                      color: c.onFill,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -294,7 +294,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                       borderRadius: BorderRadius.circular(999),
                       boxShadow: [
                         BoxShadow(
-                          color: c.goldStroke,
+                          color: c.goldShadow,
                           offset: const Offset(0, 4),
                         ),
                       ],
@@ -337,7 +337,7 @@ class _ChallengeViewState extends State<_ChallengeView> {
                 onPressed: () => Navigator.of(context).maybePop(),
                 icon: Icon(
                   Icons.chevron_left_rounded,
-                  color: c.surface,
+                  color: c.onFill,
                   size: 30,
                 ),
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -495,8 +495,10 @@ class _TimerCard extends StatelessWidget {
                 Switch(
                   value: value,
                   onChanged: onChanged,
-                  activeThumbColor: c.surface,
-                  activeTrackColor: c.green,
+                  activeThumbColor: c.onFill,
+                  activeTrackColor: c.greenFill,
+                  inactiveThumbColor: c.inkMuted,
+                  inactiveTrackColor: c.track,
                 ),
               ],
             ),

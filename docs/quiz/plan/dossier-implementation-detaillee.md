@@ -671,7 +671,7 @@ Ces contrôles valent pour toutes les vagues et se refont à chaque sortie, en p
 
 - [ ] Arabe : rendu correct de tous les versets (pas de caractère manquant), même texte que le lecteur
 - [ ] Petits écrans (largeur 320) et grande taille de police système : pas de texte coupé dans les badges, boutons et réponses
-- [ ] Thème sombre de l'app, si elle en a un
+- [x] Thème sombre de l'app (23/12, `quiz_dark_theme_test.dart`)
 - [ ] Accessibilité : boutons d'au moins 44 points, lecteur d'écran sur les réponses et les résultats
 
 **Contenu**

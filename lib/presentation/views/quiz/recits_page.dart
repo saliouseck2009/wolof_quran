@@ -59,7 +59,7 @@ class _RecitsView extends StatelessWidget {
     final c = QuizColors.of(context);
     final inProgress = list.inProgress;
     return Scaffold(
-      backgroundColor: QuizColors.listBackground,
+      backgroundColor: c.listBackground,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -181,8 +181,7 @@ class _RecitsView extends StatelessWidget {
                   Widget tile(int index) => index < list.recits.length
                       ? _RecitTile(
                           overview: list.recits[index],
-                          colors: QuizColors
-                              .recitTiles[index % QuizColors.recitTiles.length],
+                          colors: c.recitTiles[index % c.recitTiles.length],
                           texts: texts,
                           onTap: () => onOpen(list.recits[index].recit.id),
                         )
@@ -232,11 +231,11 @@ class _InProgressCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [c.green, c.greenDark],
+              colors: [c.greenHeader, c.greenDark],
             ),
             borderRadius: BorderRadius.circular(24),
-            boxShadow: const [
-              BoxShadow(color: QuizColors.greenShadow, offset: Offset(0, 5)),
+            boxShadow: [
+              BoxShadow(color: c.greenShadow, offset: const Offset(0, 5)),
             ],
           ),
           child: Row(
@@ -268,7 +267,7 @@ class _InProgressCard extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 18,
                         weight: FontWeight.w700,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                     Text(

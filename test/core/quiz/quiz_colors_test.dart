@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_colors.dart';
 
@@ -18,43 +21,80 @@ void main() {
     expect(c.onError, const Color(0xFFA63A26));
   });
 
-  Future<QuizColors> resolve(WidgetTester tester, ThemeData theme) async {
-    late QuizColors colors;
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: theme,
-        home: Builder(
-          builder: (context) {
-            colors = QuizColors.of(context);
-            return const SizedBox();
-          },
+  testWidgets('follows the theme of the app', (tester) async {
+    Future<QuizColors> resolve(ThemeData theme) async {
+      late QuizColors colors;
+      await tester.pumpWidget(
+        Theme(
+          data: theme,
+          child: Builder(
+            builder: (context) {
+              colors = QuizColors.of(context);
+              return const SizedBox();
+            },
+          ),
         ),
+      );
+      return colors;
+    }
+
+    expect(await resolve(ThemeData.light()), same(QuizColors.light));
+    expect(await resolve(ThemeData.dark()), same(QuizColors.dark));
+  });
+
+  test('the clock of the phone is readable over the background', () {
+    expect(QuizColors.light.statusBar, SystemUiOverlayStyle.dark);
+    expect(QuizColors.dark.statusBar, SystemUiOverlayStyle.light);
+  });
+
+  // WCAG AA: 4.5 for a text. The light palette comes from the mockups; the
+  // dark one is ours, so every text is checked on each fill that carries it.
+  test('every text of the dark palette is readable on its fills', () {
+    const c = QuizColors.dark;
+    final pages = [c.background, c.listBackground, c.surface];
+    final warm = [c.hintBackground, c.revisionBand, c.halo, c.goldPill];
+    final pairs = <String, (Color, List<Color>)>{
+      'ink': (c.ink, [...pages, ...warm, c.greenLight, c.storyTile]),
+      'inkBody': (c.inkBody, pages),
+      'inkSecondary': (c.inkSecondary, [...pages, ...warm, c.greenLight]),
+      'inkMuted': (c.inkMuted, pages),
+      'green': (c.green, [...pages, c.greenLight, c.storyTile]),
+      'greenInk': (c.greenInk, [c.surface, c.greenLight, c.progressFill]),
+      'onGreenSoft': (c.onGreenSoft, [c.greenHeader, c.greenDark]),
+      'goldSoft': (c.goldSoft, [c.greenHeader, c.greenDark]),
+      'successOnDark': (c.successOnDark, [c.greenHeader, c.greenDark]),
+      'goldInk': (c.goldInk, [c.gold, c.goldDeep]),
+      'brownInk': (c.brownInk, [...warm, c.goldHeader]),
+      'onGold': (c.onGold, [...pages, ...warm]),
+      'onHint': (c.onHint, warm),
+      'onNotice': (c.onNotice, [c.halo]),
+      'onSuccess': (c.onSuccess, [c.surface, c.successBackground, c.rightCard]),
+      'onError': (c.onError, [c.surface, c.errorBackground, c.wrongCard]),
+      'danger': (c.danger, pages),
+      'onStreak': (c.onStreak, [c.streakBackground]),
+      'onDisabled': (c.onDisabled, [c.disabled]),
+      'onFill': (
+        c.onFill,
+        [c.greenFill, c.greenHeader, c.success, c.error, c.revisionHeader],
       ),
-    );
-    return colors;
-  }
-
-  testWidgets('falls back to the light palette, in dark mode too', (
-    tester,
-  ) async {
-    expect(await resolve(tester, ThemeData.light()), QuizColors.light);
-    expect(await resolve(tester, ThemeData.dark()), QuizColors.light);
+      'onPractice': (c.onPractice, [c.practice.reading, c.practice.quiz]),
+      'tab': (c.green, [c.tab]),
+      for (final (i, (fill, ink)) in c.recitTiles.indexed)
+        'recitTiles[$i]': (ink, [fill]),
+    };
+    pairs.forEach((name, pair) {
+      for (final fill in pair.$2) {
+        expect(
+          _contrast(pair.$1, fill),
+          greaterThanOrEqualTo(4.5),
+          reason: '$name on $fill',
+        );
+      }
+    });
   });
+}
 
-  testWidgets('a registered extension wins', (tester) async {
-    final custom = QuizColors.light.copyWith(background: Colors.black);
-    final colors = await resolve(
-      tester,
-      ThemeData.light().copyWith(extensions: [custom]),
-    );
-    expect(colors.background, Colors.black);
-    expect(colors.ink, QuizColors.light.ink);
-  });
-
-  test('lerp goes from one palette to the other', () {
-    final other = QuizColors.light.copyWith(ink: Colors.white);
-    expect(QuizColors.light.lerp(other, 0).ink, QuizColors.light.ink);
-    expect(QuizColors.light.lerp(other, 1).ink, Colors.white);
-    expect(QuizColors.light.lerp(null, 0.5), QuizColors.light);
-  });
+double _contrast(Color a, Color b) {
+  final (x, y) = (a.computeLuminance(), b.computeLuminance());
+  return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
 }

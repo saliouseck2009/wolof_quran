@@ -98,7 +98,7 @@ class _QuizLoadingState<T> extends State<QuizLoading<T>> with ReloadOnReturn {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       '${snapshot.error}',
-                      style: QuizTextStyles.poppins(size: 13, color: c.error),
+                      style: QuizTextStyles.poppins(size: 13, color: c.danger),
                     ),
                   )
                 : const CircularProgressIndicator(),

@@ -148,13 +148,13 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
         final data = snapshot.data;
         if (data == null) {
           return Scaffold(
-            backgroundColor: QuizColors.listBackground,
+            backgroundColor: c.listBackground,
             appBar: AppBar(backgroundColor: c.greenDark),
             body: Center(
               child: snapshot.hasError
                   ? Text(
                       '${snapshot.error}',
-                      style: QuizTextStyles.poppins(size: 13, color: c.error),
+                      style: QuizTextStyles.poppins(size: 13, color: c.danger),
                     )
                   : const CircularProgressIndicator(),
             ),
@@ -184,7 +184,7 @@ class _HomeView extends StatelessWidget {
     final first = home.state == QuizHomeState.firstVisit;
     final features = home.features;
     return Scaffold(
-      backgroundColor: QuizColors.listBackground,
+      backgroundColor: c.listBackground,
       body: QuizStatusBar(
         color: c.greenDark,
         child: ListView(
@@ -337,7 +337,7 @@ class _Header extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [c.greenDark, c.green],
+          colors: [c.greenDark, c.greenHeader],
         ),
       ),
       child: SafeArea(
@@ -353,7 +353,7 @@ class _Header extends StatelessWidget {
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: Icon(
                       Icons.chevron_left_rounded,
-                      color: c.surface,
+                      color: c.onFill,
                       size: 28,
                     ),
                     tooltip: MaterialLocalizations.of(
@@ -366,14 +366,14 @@ class _Header extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 22,
                         weight: FontWeight.w700,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                   ),
                   IconButton(
                     key: const ValueKey('quiz-settings'),
                     onPressed: () => open(QuizSettingsPage.routeName),
-                    icon: Icon(Icons.settings_outlined, color: c.surface),
+                    icon: Icon(Icons.settings_outlined, color: c.onFill),
                     tooltip: texts.of(QuizTextKeys.reglagesTitre),
                   ),
                   Semantics(
@@ -395,7 +395,7 @@ class _Header extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: c.surface.withValues(alpha: 0.14),
+                                color: c.onFill.withValues(alpha: 0.14),
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Row(
@@ -413,7 +413,7 @@ class _Header extends StatelessWidget {
                                         : daysText(texts, days),
                                     style: QuizTextStyles.poppins(
                                       weight: FontWeight.w700,
-                                      color: c.surface,
+                                      color: c.onFill,
                                     ),
                                   ),
                                 ],
@@ -494,7 +494,7 @@ class _DailyCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: done ? c.hintBorder : c.goldStroke,
+                color: done ? c.hintBorder : c.goldShadow,
                 offset: const Offset(0, 5),
               ),
             ],
@@ -527,7 +527,7 @@ class _DailyCard extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         weight: FontWeight.w700,
                         height: 1.3,
-                        color: c.goldInk,
+                        color: done ? c.brownInk : c.goldInk,
                       ),
                     ),
                     if (done)
@@ -551,7 +551,7 @@ class _DailyCard extends StatelessWidget {
                 ),
                 child: Icon(
                   done ? Icons.check_rounded : Icons.play_arrow_rounded,
-                  color: done ? c.surface : c.gold,
+                  color: done ? c.onFill : c.gold,
                 ),
               ),
             ],
@@ -700,20 +700,10 @@ class _DayDot extends StatelessWidget {
         c.streakStroke,
         c.streakStroke,
         null,
-        c.surface,
+        c.onFill,
       ),
-      PracticeDayStatus.missed => (
-        const Color(0xFFF1F3F2),
-        c.border,
-        null,
-        c.inkMuted,
-      ),
-      PracticeDayStatus.upcoming => (
-        const Color(0xFFF1F3F2),
-        c.border,
-        null,
-        c.inkMuted,
-      ),
+      PracticeDayStatus.missed => (c.dayEmpty, c.border, null, c.inkMuted),
+      PracticeDayStatus.upcoming => (c.dayEmpty, c.border, null, c.inkMuted),
     };
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -780,7 +770,7 @@ class _RecitsTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFFD7EEE7),
+            color: c.storyTile,
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(

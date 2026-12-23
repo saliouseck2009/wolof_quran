@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
-import 'performance_widgets.dart';
 import 'quiz_buttons.dart';
 import 'quiz_sheet.dart';
 import 'quiz_text_styles.dart';
@@ -82,13 +81,13 @@ class BadgeIcon extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: earned ? color : PracticeColors.none,
+        color: earned ? color : c.practice.none,
         borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: Icon(
         icon,
         size: size * 0.52,
-        color: earned ? c.surface : c.inkMuted,
+        color: earned ? c.onFill : c.inkMuted,
       ),
     );
   }

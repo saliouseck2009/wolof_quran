@@ -194,7 +194,7 @@ class _RevisionView extends StatelessWidget {
                               icon: Icons.check_rounded,
                               size: 96,
                               background: c.success,
-                              foreground: c.surface,
+                              foreground: c.onFill,
                             )
                           else
                             Container(
@@ -381,7 +381,7 @@ class _CardRow extends StatelessWidget {
             textDirection: TextDirection.rtl,
             style: QuizTextStyles.arabic(
               size: 22,
-              color: c.revisionHeader,
+              color: c.onGold,
             ).copyWith(height: 1.3),
           ),
           const SizedBox(width: 14),

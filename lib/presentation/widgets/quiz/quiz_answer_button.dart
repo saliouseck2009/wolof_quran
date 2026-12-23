@@ -70,22 +70,22 @@ class QuizAnswerButton extends StatelessWidget {
       QuizAnswerState.selected => (
         c.green,
         c.greenLight,
-        c.green,
-        c.surface,
+        c.greenFill,
+        c.onFill,
         c.ink,
       ),
       QuizAnswerState.correct => (
         c.success,
         c.successBackground,
         c.success.withValues(alpha: 0.55),
-        c.surface,
+        c.onFill,
         c.ink.withValues(alpha: 0.6),
       ),
       QuizAnswerState.wrong => (
         c.error,
         c.errorBackground,
         c.error.withValues(alpha: 0.55),
-        c.surface,
+        c.onFill,
         c.ink.withValues(alpha: 0.6),
       ),
       QuizAnswerState.removed => (

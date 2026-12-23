@@ -175,7 +175,7 @@ class _BilanView extends StatelessWidget {
                     style: QuizTextStyles.poppins(
                       size: 30,
                       weight: FontWeight.w800,
-                      color: c.surface,
+                      color: c.onFill,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -206,7 +206,7 @@ class _BilanView extends StatelessWidget {
                       BilanCount(
                         value: result?.wrong ?? 0,
                         label: texts.of(QuizTextKeys.bilansARevoir),
-                        color: const Color(0xFFF2A07B),
+                        color: QuizColors.coral,
                       ),
                     ],
                   ),
@@ -214,7 +214,7 @@ class _BilanView extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: c.surface.withValues(alpha: 0.1),
+                      color: c.onFill.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -257,7 +257,7 @@ class _BilanView extends StatelessWidget {
                                 style: QuizTextStyles.poppins(
                                   size: 15,
                                   weight: FontWeight.w700,
-                                  color: c.surface,
+                                  color: c.onFill,
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -267,7 +267,7 @@ class _BilanView extends StatelessWidget {
                                   value: overview.finishedCount / total,
                                   minHeight: 7,
                                   color: c.gold,
-                                  backgroundColor: c.surface.withValues(
+                                  backgroundColor: c.onFill.withValues(
                                     alpha: 0.15,
                                   ),
                                 ),
@@ -314,7 +314,7 @@ class _BilanView extends StatelessWidget {
                     ),
                   QuizTextButton(
                     label: texts.of(QuizTextKeys.bilansRetourQuiz),
-                    color: c.surface,
+                    color: c.onFill,
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -346,7 +346,7 @@ class BilanCount extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
         decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: 0.1),
+          color: c.onFill.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(

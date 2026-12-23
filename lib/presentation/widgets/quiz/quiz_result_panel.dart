@@ -106,7 +106,7 @@ class QuizResultPanel extends StatelessWidget {
                     ),
                     child: Icon(
                       success ? Icons.check_rounded : Icons.close_rounded,
-                      color: c.surface,
+                      color: c.onFill,
                       size: 30,
                     ),
                   ),

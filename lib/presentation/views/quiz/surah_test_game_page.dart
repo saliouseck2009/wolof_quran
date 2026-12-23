@@ -208,12 +208,12 @@ class _SurahTestGameState extends State<_SurahTestGame> {
               (
                 _texts.of(QuizTextKeys.epreuveBonneReponse),
                 c.success,
-                c.surface,
+                c.onFill,
               ),
             if (!correct && !_seen.contains(refs[i]))
               (_texts.of(QuizTextKeys.epreuveNouveau), c.gold, c.goldInk),
             if (!correct && chosen)
-              (_texts.of(QuizTextKeys.epreuveTonChoix), c.error, c.surface),
+              (_texts.of(QuizTextKeys.epreuveTonChoix), c.error, c.onFill),
           ],
         ),
       );
@@ -429,7 +429,7 @@ class _Chips extends StatelessWidget {
       runSpacing: 8,
       children: [
         if (data.discovered > 0)
-          chip(data.discoveredText, c.surface, c.greenDark),
+          chip(data.discoveredText, c.surface, c.greenInk),
         if (count > 0)
           chip(
             count == 1
@@ -579,7 +579,7 @@ class _PartPassed extends StatelessWidget {
                       child: Icon(
                         Icons.check_rounded,
                         size: 56,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                   ),

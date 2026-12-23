@@ -292,7 +292,7 @@ class _DevinePageState extends State<DevinePage> {
             backgroundColor: c.background,
             body: Center(
               child: snapshot.hasError
-                  ? Text('${snapshot.error}', style: TextStyle(color: c.error))
+                  ? Text('${snapshot.error}', style: TextStyle(color: c.danger))
                   : const CircularProgressIndicator(),
             ),
           );
@@ -305,7 +305,7 @@ class _DevinePageState extends State<DevinePage> {
         body: Center(
           child: error == null
               ? const CircularProgressIndicator()
-              : Text(error!, style: TextStyle(color: c.error)),
+              : Text(error!, style: TextStyle(color: c.danger)),
         ),
       );
     }
@@ -394,7 +394,7 @@ class _DevinePageState extends State<DevinePage> {
                     onPressed: () => unawaited(_start(false)),
                   ),
                   if (error != null)
-                    Text(error!, style: TextStyle(color: c.error)),
+                    Text(error!, style: TextStyle(color: c.danger)),
                 ],
               ),
             ),

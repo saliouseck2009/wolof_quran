@@ -1014,6 +1014,8 @@ Future<File?> renderMedalImage(GlobalKey key, String recitId) async {
 }
 
 /// MedShareImage: the 9:16 picture shared (270 × 480, captured at 4×).
+/// Always in the light colours: whoever receives it does not know the theme
+/// of the sender.
 class MedalShareImage extends StatelessWidget {
   final MedalView medal;
   final QuizTexts texts;
@@ -1022,100 +1024,106 @@ class MedalShareImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
+    const c = QuizColors.light;
     // A picture: its layout never follows the system font size, and its
     // rays stay inside it.
-    return ClipRect(
-      child: MediaQuery.withNoTextScaling(
-        child: SizedBox(
-          width: _MedalSharePageState.imageSize.width,
-          height: _MedalSharePageState.imageSize.height,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [c.background, const Color(0xFFFFF4D6)],
-              ),
-            ),
-            child: MedalRays(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 20,
+    return Theme(
+      data: ThemeData.light(),
+      child: ClipRect(
+        child: MediaQuery.withNoTextScaling(
+          child: SizedBox(
+            width: _MedalSharePageState.imageSize.width,
+            height: _MedalSharePageState.imageSize.height,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [c.background, c.halo],
                 ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: Image.asset(
-                            'assets/icon/app_icon.png',
-                            width: 22,
-                            height: 22,
+              ),
+              child: MedalRays(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 20,
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: Image.asset(
+                              'assets/icon/app_icon.png',
+                              width: 22,
+                              height: 22,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          texts.of(QuizTextKeys.partageImageApp),
-                          style: QuizTextStyles.poppins(
-                            size: 13,
-                            weight: FontWeight.w700,
-                            color: c.greenDark,
+                          const SizedBox(width: 6),
+                          Text(
+                            texts.of(QuizTextKeys.partageImageApp),
+                            style: QuizTextStyles.poppins(
+                              size: 13,
+                              weight: FontWeight.w700,
+                              color: c.greenInk,
+                            ),
                           ),
+                        ],
+                      ),
+                      const Spacer(),
+                      MedalCoin(
+                        arabic: medal.arabic,
+                        number: medal.surah,
+                        size: 140,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        texts.of(QuizTextKeys.partageImageTitre),
+                        style: QuizTextStyles.poppins(
+                          size: 10,
+                          weight: FontWeight.w700,
+                          letterSpacing: 1.2,
+                          color: c.onGold,
                         ),
-                      ],
-                    ),
-                    const Spacer(),
-                    MedalCoin(
-                      arabic: medal.arabic,
-                      number: medal.surah,
-                      size: 140,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      texts.of(QuizTextKeys.partageImageTitre),
-                      style: QuizTextStyles.poppins(
-                        size: 10,
-                        weight: FontWeight.w700,
-                        letterSpacing: 1.2,
-                        color: c.onGold,
                       ),
-                    ),
-                    Text(
-                      medal.title,
-                      style: QuizTextStyles.poppins(
-                        size: 28,
-                        weight: FontWeight.w800,
-                        color: c.ink,
+                      Text(
+                        medal.title,
+                        style: QuizTextStyles.poppins(
+                          size: 28,
+                          weight: FontWeight.w800,
+                          color: c.ink,
+                        ),
                       ),
-                    ),
-                    Text(
-                      medal.imageLine,
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(size: 11, color: c.inkBody),
-                    ),
-                    const Spacer(),
-                    Text(
-                      medal.imageDiscover,
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 10,
-                        color: c.inkMuted,
+                      Text(
+                        medal.imageLine,
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 11,
+                          color: c.inkBody,
+                        ),
                       ),
-                    ),
-                    Text(
-                      texts.of(QuizTextKeys.partageImageBas),
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 11,
-                        weight: FontWeight.w700,
-                        color: c.greenDark,
+                      const Spacer(),
+                      Text(
+                        medal.imageDiscover,
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 10,
+                          color: c.inkMuted,
+                        ),
                       ),
-                    ),
-                  ],
+                      Text(
+                        texts.of(QuizTextKeys.partageImageBas),
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 11,
+                          weight: FontWeight.w700,
+                          color: c.greenInk,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1150,7 +1158,7 @@ class _Figure extends StatelessWidget {
                 style: QuizTextStyles.poppins(
                   size: 20,
                   weight: FontWeight.w800,
-                  color: c.greenDark,
+                  color: c.greenInk,
                 ),
               ),
             ),

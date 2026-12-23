@@ -260,7 +260,7 @@ class _SettingsView extends StatelessWidget {
                           QuizTextKeys.reglagesRecommencerTexte,
                         ),
                         action: texts.of(QuizTextKeys.reglagesEffacer),
-                        actionColor: const Color(0xFFC0402B),
+                        actionColor: c.danger,
                         onTap: () => _reset(context),
                       ),
                     ],

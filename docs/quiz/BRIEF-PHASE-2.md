@@ -296,7 +296,7 @@ Estimations en jours effectifs, tests compris. Total : 19,5 j (la réestimation 
 - **Liste « Recette » du dossier**, sans la partie réseau et son de l'audio :
   - temps et dates : minuit, fuseau, grâce ;
   - cycle de vie : arrière-plan, app tuée, mise à jour du contenu, remise à zéro ;
-  - affichage : arabe, largeur 320, grande police, thème sombre de l'app (le quiz reste clair), 44 points, lecteur d'écran sur les réponses ;
+  - affichage : arabe, largeur 320, grande police, thème sombre de l'app (le quiz le suit depuis le 23/12), 44 points, lecteur d'écran sur les réponses ;
   - contenu : tous les textes du pack, partage.
 - Sur simulateur iOS et sur émulateur Android (petit et grand écran). Les captures vont dans le journal. Le build iOS se fait depuis une copie du dépôt.
 - Le parcours de la section 1, de bout en bout, avec l'horloge de debug.

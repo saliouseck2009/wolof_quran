@@ -441,7 +441,7 @@ class _ZoneViewState extends State<_ZoneView> {
                       alignment: Alignment.center,
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
-                        color: _zone.kind == kind ? c.surface : null,
+                        color: _zone.kind == kind ? c.tab : null,
                         borderRadius: BorderRadius.circular(13),
                       ),
                       child: Text(
@@ -512,7 +512,7 @@ class _ZoneViewState extends State<_ZoneView> {
                   width: 14,
                   height: 14,
                   decoration: BoxDecoration(
-                    color: _workedFill,
+                    color: c.progressFill,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -649,9 +649,6 @@ class _ZoneViewState extends State<_ZoneView> {
 String memoSuccessText(MemoSuccess success, int verses, QuizTexts texts) =>
     '${texts.of(QuizTextKeys.memorisationBilanReussite, {'p': success.percent})} '
     '${success.seen == 1 ? texts.of(QuizTextKeys.memorisationBilanVusUn, {'total': verses}) : texts.of(QuizTextKeys.memorisationBilanVus, {'vus': success.seen, 'total': verses})}';
-
-/// A zone with a verse already asked.
-const Color _workedFill = Color(0xFFCFE7E0);
 
 class _Label extends StatelessWidget {
   const _Label(this.text);
@@ -802,9 +799,9 @@ class _Cell extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: start ? 12 : 2),
           decoration: BoxDecoration(
             color: selected
-                ? c.green
+                ? c.greenFill
                 : worked
-                ? _workedFill
+                ? c.progressFill
                 : c.surface,
             borderRadius: BorderRadius.circular(12),
           ),
@@ -815,7 +812,7 @@ class _Cell extends StatelessWidget {
             style: QuizTextStyles.poppins(
               size: 14,
               weight: FontWeight.w700,
-              color: selected ? c.surface : c.ink,
+              color: selected ? c.onFill : c.ink,
             ),
           ),
         ),
@@ -903,7 +900,7 @@ class _RunningCard extends StatelessWidget {
             style: QuizTextStyles.poppins(
               size: 15,
               weight: FontWeight.w700,
-              color: c.greenDark,
+              color: c.greenInk,
             ),
           ),
           Text(

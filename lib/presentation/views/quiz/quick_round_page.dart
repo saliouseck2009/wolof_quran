@@ -187,7 +187,7 @@ class _QuickRoundEnd extends StatelessWidget {
                     style: QuizTextStyles.poppins(
                       size: 26,
                       weight: FontWeight.w800,
-                      color: c.surface,
+                      color: c.onFill,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -219,7 +219,7 @@ class _QuickRoundEnd extends StatelessWidget {
                       BilanCount(
                         value: wrong,
                         label: texts.of(QuizTextKeys.bilansARevoir),
-                        color: const Color(0xFFF2A07B),
+                        color: QuizColors.coral,
                       ),
                     ],
                   ),

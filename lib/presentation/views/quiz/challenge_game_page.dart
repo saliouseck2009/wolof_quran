@@ -299,7 +299,7 @@ class _ChallengeState extends State<_Challenge> {
     final showingResult = state.phase == QuizGamePhase.result;
     final lost = showingResult && !(state.outcome?.isCorrect ?? true);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: c.statusBar,
       child: SafeArea(
         bottom: false,
         child: Column(
@@ -514,7 +514,7 @@ class _TimerBar extends StatelessWidget {
       valueListenable: remaining,
       builder: (context, left, _) {
         final shown = (left.inMilliseconds / 1000).ceil();
-        final color = shown <= 5 ? c.error : c.green;
+        final color = shown <= 5 ? c.danger : c.green;
         return Padding(
           key: const ValueKey('defi-timer'),
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
@@ -572,7 +572,7 @@ class _RightStrip extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.check_circle_rounded, color: c.success),
+                Icon(Icons.check_circle_rounded, color: c.onSuccess),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(

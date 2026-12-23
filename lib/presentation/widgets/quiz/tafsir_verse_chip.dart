@@ -94,7 +94,7 @@ class _TafsirVerseChipState extends State<TafsirVerseChip> {
                             ? Icons.stop_rounded
                             : Icons.headphones_rounded,
                         size: 18,
-                        color: c.greenDark,
+                        color: c.greenInk,
                       ),
                       const SizedBox(width: 6),
                       Flexible(
@@ -103,7 +103,7 @@ class _TafsirVerseChipState extends State<TafsirVerseChip> {
                           style: QuizTextStyles.poppins(
                             size: 13,
                             weight: FontWeight.w700,
-                            color: c.greenDark,
+                            color: c.greenInk,
                           ),
                         ),
                       ),

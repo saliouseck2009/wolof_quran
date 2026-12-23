@@ -103,7 +103,7 @@ class _RevisionEndView extends StatelessWidget {
                             ? Icons.check_rounded
                             : Icons.replay_rounded,
                         size: 44,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -216,7 +216,7 @@ class _ItemCard extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: QuizTextStyles.arabic(
                     size: 26,
-                    color: c.revisionHeader,
+                    color: c.onGold,
                   ).copyWith(height: 1.3),
                 ),
                 const SizedBox(width: 12),

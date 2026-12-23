@@ -4,14 +4,6 @@ import '../../../core/quiz/quiz_colors.dart';
 import 'quiz_status_bar.dart';
 import 'quiz_text_styles.dart';
 
-/// Colours of the days in Mes performances (FunPerfCal).
-abstract final class PracticeColors {
-  static const both = Color(0xFF00695F);
-  static const reading = Color(0xFF7FB8AC);
-  static const quiz = Color(0xFFE8B83A);
-  static const none = Color(0xFFEDE9DC);
-}
-
 /// A page of Mes performances: the green header with its title, then the
 /// content on cream.
 class PerformanceScaffold extends StatelessWidget {
@@ -43,7 +35,7 @@ class PerformanceScaffold extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [c.greenDark, c.green],
+                  colors: [c.greenDark, c.greenHeader],
                 ),
               ),
               child: SafeArea(
@@ -59,7 +51,7 @@ class PerformanceScaffold extends StatelessWidget {
                             onPressed: () => Navigator.of(context).maybePop(),
                             icon: Icon(
                               Icons.chevron_left_rounded,
-                              color: c.surface,
+                              color: c.onFill,
                               size: 28,
                             ),
                             tooltip: MaterialLocalizations.of(
@@ -75,7 +67,7 @@ class PerformanceScaffold extends StatelessWidget {
                                 style: QuizTextStyles.poppins(
                                   size: 20,
                                   weight: FontWeight.w700,
-                                  color: c.surface,
+                                  color: c.onFill,
                                 ),
                               ),
                             ),

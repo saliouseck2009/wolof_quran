@@ -38,6 +38,7 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Défi avec et sans chrono ; le record reste après avoir fermé l'app.
 - [ ] Mes performances : la journée est comptée.
 - [ ] TalkBack ou VoiceOver : choisir une réponse, ouvrir une case des 114 sourates.
+- [ ] Thème sombre (réglages de l'app) : ouvrir chaque jeu, tous les textes se lisent bien.
 - [ ] Taille de texte du téléphone au maximum : rien n'est coupé dans l'accueil du quiz, une question, un duel.
 - [ ] Tout recommencer (réglages du quiz) : la progression s'efface.
 

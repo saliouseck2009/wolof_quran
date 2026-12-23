@@ -210,7 +210,7 @@ class _DailyHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [c.gold, c.background],
+          colors: [c.goldHeader, c.background],
         ),
       ),
       // Below the status bar: the gradient goes up to the top.
@@ -225,7 +225,7 @@ class _DailyHeader extends StatelessWidget {
           IconButton(
             key: const ValueKey('quiz-close'),
             onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.close_rounded, color: c.goldInk),
+            icon: Icon(Icons.close_rounded, color: c.brownInk),
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           ),
@@ -247,7 +247,7 @@ class _DailyHeader extends StatelessWidget {
                   quizFullDay(start.today),
                   style: QuizTextStyles.poppins(
                     weight: FontWeight.w700,
-                    color: c.goldInk,
+                    color: c.brownInk,
                   ),
                 ),
               ],

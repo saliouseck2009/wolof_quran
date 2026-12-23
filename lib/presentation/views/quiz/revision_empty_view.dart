@@ -68,7 +68,7 @@ class RevisionEmptyView extends StatelessWidget {
                                     Navigator.of(context).maybePop(),
                                 icon: Icon(
                                   Icons.close_rounded,
-                                  color: c.goldInk,
+                                  color: c.brownInk,
                                 ),
                                 tooltip: MaterialLocalizations.of(
                                   context,
@@ -105,14 +105,14 @@ class RevisionEmptyView extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30),
                               boxShadow: [
                                 BoxShadow(
-                                  color: c.onSuccess,
+                                  color: c.successDeep,
                                   offset: const Offset(0, 6),
                                 ),
                               ],
                             ),
                             child: Icon(
                               Icons.check_rounded,
-                              color: c.surface,
+                              color: c.onFill,
                               size: 64,
                             ),
                           ),
@@ -271,7 +271,7 @@ class _NextRevision extends StatelessWidget {
                   style: QuizTextStyles.poppins(
                     size: 18,
                     weight: FontWeight.w800,
-                    color: c.goldInk,
+                    color: c.brownInk,
                     height: 1,
                   ),
                 ),

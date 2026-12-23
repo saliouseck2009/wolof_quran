@@ -74,7 +74,7 @@ class _EndView extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.background,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark,
+        value: c.statusBar,
         child: Column(
           children: [
             Expanded(
@@ -228,13 +228,13 @@ class _EndView extends StatelessWidget {
             size: 64,
             weight: FontWeight.w800,
             height: 1.15,
-            color: c.goldInk,
+            color: c.brownInk,
           ),
         ),
         Text(
           '${texts.of(game.score < 2 ? QuizTextKeys.defiFinScoreUn : QuizTextKeys.defiFinScore)}$previous',
           textAlign: TextAlign.center,
-          style: QuizTextStyles.poppins(size: 15, color: c.goldInk),
+          style: QuizTextStyles.poppins(size: 15, color: c.brownInk),
         ),
       ],
     );
@@ -243,7 +243,7 @@ class _EndView extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [celebrated ? c.gold : c.halo, c.background],
+          colors: [celebrated ? c.goldHeader : c.halo, c.background],
         ),
       ),
       child: SafeArea(

@@ -58,7 +58,7 @@ class _View extends StatelessWidget {
     String counted(int n, QuizTextKey one, QuizTextKey many) =>
         countedText(texts, n, one: one, many: many);
     final green = (c.greenLight, c.green);
-    const gold = (Color(0xFFF0EBDC), Color(0xFF7A5F12));
+    final gold = (c.haloMuted, c.onGold);
     final quiz = [
       _Figure(
         icon: Icons.help_outline_rounded,
@@ -91,7 +91,7 @@ class _View extends StatelessWidget {
         _Figure(
           key: const ValueKey('perf-challenge'),
           icon: Icons.favorite_border_rounded,
-          colors: (c.errorBackground, c.error),
+          colors: (c.errorBackground, c.danger),
           value: record == 0 ? '—' : '$record',
           label: texts.of(QuizTextKeys.performancesRecordDefi),
         ),

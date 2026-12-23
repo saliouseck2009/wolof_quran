@@ -98,7 +98,7 @@ class _View extends StatelessWidget {
           children: [
             _WeekCard(
               key: const ValueKey('perf-week-questions'),
-              color: const Color(0xFFF8EDCF),
+              color: c.recitTiles[1].$1,
               value: week.questions,
               label: countedText(
                 texts,
@@ -117,7 +117,7 @@ class _View extends StatelessWidget {
             if (features.isAvailable(QuizFeature.revision))
               _WeekCard(
                 key: const ValueKey('perf-week-recovered'),
-                color: const Color(0xFFE3F1EC),
+                color: c.recitTiles[0].$1,
                 value: week.recovered,
                 label: countedText(
                   texts,
@@ -316,7 +316,7 @@ class _HeaderFigure extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: 0.14),
+          color: c.onFill.withValues(alpha: 0.14),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -327,7 +327,7 @@ class _HeaderFigure extends StatelessWidget {
               style: QuizTextStyles.poppins(
                 size: 18,
                 weight: FontWeight.w700,
-                color: gold ? c.goldSoft : c.surface,
+                color: gold ? c.goldSoft : c.onFill,
               ),
             ),
             Text(
@@ -368,7 +368,7 @@ class _Ring extends StatelessWidget {
                 strokeWidth: 7,
                 strokeCap: StrokeCap.round,
                 color: c.goldSoft,
-                backgroundColor: c.surface.withValues(alpha: 0.16),
+                backgroundColor: c.onFill.withValues(alpha: 0.16),
               ),
             ),
             Padding(
@@ -388,7 +388,7 @@ class _Ring extends StatelessWidget {
                         size: 44,
                         weight: FontWeight.w700,
                         height: 1.1,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                     Text(
@@ -396,7 +396,7 @@ class _Ring extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 13,
                         weight: FontWeight.w600,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                   ],
@@ -455,7 +455,7 @@ class _Dot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final faint = c.surface.withValues(alpha: 0.14);
+    final faint = c.onFill.withValues(alpha: 0.14);
     final (
       Color fill,
       Color border,
@@ -474,12 +474,12 @@ class _Dot extends StatelessWidget {
         Icons.shield_outlined,
         c.goldSoft,
       ),
-      PracticeDayStatus.today => (c.surface, c.streakStroke, null, c.ink),
+      PracticeDayStatus.today => (c.onFill, c.streakStroke, null, c.ink),
       PracticeDayStatus.missed || PracticeDayStatus.upcoming => (
         faint,
-        c.surface.withValues(alpha: 0.35),
+        c.onFill.withValues(alpha: 0.35),
         null,
-        c.surface,
+        c.onFill,
       ),
     };
     return Column(
@@ -501,7 +501,7 @@ class _Dot extends StatelessWidget {
           style: QuizTextStyles.poppins(
             size: 11,
             weight: FontWeight.w700,
-            color: c.surface,
+            color: c.onFill,
           ),
         ),
       ],
@@ -642,7 +642,7 @@ class _EmptyView extends StatelessWidget {
               style: QuizTextStyles.poppins(
                 size: 20,
                 weight: FontWeight.w700,
-                color: c.surface,
+                color: c.onFill,
               ),
             ),
             const SizedBox(height: 4),
@@ -766,7 +766,7 @@ class _BlankCoin extends StatelessWidget {
       height: 52,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: PracticeColors.none,
+        color: c.practice.none,
         shape: BoxShape.circle,
         border: Border.all(color: c.warmBorder, width: 3),
       ),

@@ -123,7 +123,7 @@ class _Dot extends StatelessWidget {
           ? Icon(
               outcome.isCorrect ? Icons.check_rounded : Icons.close_rounded,
               size: size * 0.68,
-              color: c.surface,
+              color: c.onFill,
             )
           : waiting
           ? FittedBox(
@@ -135,7 +135,7 @@ class _Dot extends StatelessWidget {
                   size: size * 0.52,
                   weight: FontWeight.w800,
                   height: 1,
-                  color: c.goldInk,
+                  color: c.brownInk,
                 ),
               ),
             )

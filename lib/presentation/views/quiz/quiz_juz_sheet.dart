@@ -107,7 +107,7 @@ class _JuzSheet extends StatelessWidget {
                 style: QuizTextStyles.poppins(
                   size: 14,
                   weight: FontWeight.w700,
-                  color: c.greenDark,
+                  color: c.greenInk,
                 ),
               ),
               const SizedBox(height: 4),

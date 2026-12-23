@@ -41,18 +41,18 @@ class QuizStoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final (start, end, arabicColor, relief) = switch (tone) {
-      QuizCardTone.story => (c.green, c.greenDark, c.goldSoft, c.border),
+      QuizCardTone.story => (c.greenHeader, c.greenDark, c.goldSoft, c.border),
       QuizCardTone.revision => (
         c.revisionHeader,
         c.revisionHeaderEnd,
-        c.surface,
+        c.onFill,
         c.hintBorder,
       ),
       QuizCardTone.daily => (
-        c.goldStroke,
-        c.onGold,
-        c.surface,
-        const Color(0xFFE3D6B4),
+        c.goldShadow,
+        c.revisionHeader,
+        c.onFill,
+        c.hintBorder,
       ),
     };
 
@@ -94,7 +94,7 @@ class QuizStoryCard extends StatelessWidget {
                       size: 11,
                       weight: FontWeight.w700,
                       color: switch (tone) {
-                        QuizCardTone.story => c.greenDark,
+                        QuizCardTone.story => c.greenInk,
                         QuizCardTone.revision => c.onGold,
                         QuizCardTone.daily => c.goldStroke,
                       },

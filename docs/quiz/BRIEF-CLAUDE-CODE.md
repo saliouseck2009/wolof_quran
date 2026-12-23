@@ -196,7 +196,7 @@ Toute lecture de l'heure passe par une horloge injectable (`package:clock` ou un
 
 - Ajouter Poppins Medium (500) et SemiBold (600) dans `fonts/` et `pubspec.yaml` (dépôt `google/fonts`, licence OFL). Les maquettes utilisent 400, 500, 600 et 700.
 - L'arabe des maquettes est en Amiri : dans l'app, utiliser `Hafs`.
-- Couleurs relevées dans les maquettes, à mettre dans une `ThemeExtension` du quiz (réutiliser `AppColor` quand la valeur est la même) : fond `#F7F4EC`, texte `#1C2B28`, texte secondaire `#55605D`, vert `#00695F` (l'app : `#006E62`), vert foncé `#004D40`, vert clair `#DCEBE7` / `#CFE6E1`, bordures `#E3E7E6` / `#E6E2D6`, or `#F6D06A` / `#E8B83A` / `#F2D27A`, texte sur or `#7A5F12`, succès `#2E9E6A`, erreur `#D2553F` / `#A63A26`. Vérifie chaque valeur dans le HTML de l'écran concerné. Prototype en thème clair ; ne rien casser en thème sombre.
+- Couleurs relevées dans les maquettes, à mettre dans une `ThemeExtension` du quiz (réutiliser `AppColor` quand la valeur est la même) : fond `#F7F4EC`, texte `#1C2B28`, texte secondaire `#55605D`, vert `#00695F` (l'app : `#006E62`), vert foncé `#004D40`, vert clair `#DCEBE7` / `#CFE6E1`, bordures `#E3E7E6` / `#E6E2D6`, or `#F6D06A` / `#E8B83A` / `#F2D27A`, texte sur or `#7A5F12`, succès `#2E9E6A`, erreur `#D2553F` / `#A63A26`. Vérifie chaque valeur dans le HTML de l'écran concerné. Prototype en thème clair ; ne rien casser en thème sombre. (Depuis le 23/12, le quiz a sa palette sombre : journal, « Thème sombre ».)
 
 ### P0-4 · Horloge et tests de dates (0,5 j)
 

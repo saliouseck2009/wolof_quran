@@ -273,7 +273,7 @@ class QuizQuestionView extends StatelessWidget {
                                           state.error!,
                                           style: QuizTextStyles.poppins(
                                             size: 12,
-                                            color: c.error,
+                                            color: c.danger,
                                           ),
                                         ),
                                       ],
@@ -509,7 +509,7 @@ class _QuestionCard extends StatelessWidget {
               text: texts
                   .of(QuizTextKeys.questionFormuleeAutrement)
                   .toUpperCase(),
-              background: c.gold.withValues(alpha: 0.6),
+              background: c.goldPill,
               foreground: c.onGold,
               icon: Icons.replay_rounded,
               fontSize: 11,
@@ -667,7 +667,7 @@ class QuizVerseSheet extends StatelessWidget {
             QuizPill(
               text: verses.reference(surah, ayah),
               background: c.greenLight,
-              foreground: c.greenDark,
+              foreground: c.greenInk,
             ),
           ],
         ),

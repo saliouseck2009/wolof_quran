@@ -33,22 +33,26 @@ class _QuizPrimaryButtonState extends State<QuizPrimaryButton> {
   Widget build(BuildContext context) {
     final colors = QuizColors.of(context);
     final (background, shadow, foreground) = switch (widget.tone) {
-      QuizButtonTone.green => (colors.green, colors.greenDark, colors.surface),
+      QuizButtonTone.green => (
+        colors.greenFill,
+        colors.greenDark,
+        colors.onFill,
+      ),
       QuizButtonTone.gold => (
         colors.goldDeep,
-        colors.goldStroke,
+        colors.goldShadow,
         colors.goldInk,
       ),
       QuizButtonTone.success => (
         colors.success,
-        colors.onSuccess,
-        colors.surface,
+        colors.successDeep,
+        colors.onFill,
       ),
-      QuizButtonTone.error => (colors.error, colors.onError, colors.surface),
+      QuizButtonTone.error => (colors.error, colors.errorDeep, colors.onFill),
       QuizButtonTone.revision => (
         colors.revisionHeader,
         colors.revisionHeaderEnd,
-        colors.surface,
+        colors.onFill,
       ),
     };
     final enabled = widget.onPressed != null;

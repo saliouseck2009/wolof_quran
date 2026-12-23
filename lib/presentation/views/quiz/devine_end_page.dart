@@ -94,7 +94,7 @@ class DevineEndView extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [c.green, c.greenDark],
+            colors: [c.greenHeader, c.greenDark],
             stops: const [0, 0.6],
           ),
         ),
@@ -130,7 +130,7 @@ class DevineEndView extends StatelessWidget {
                             style: QuizTextStyles.poppins(
                               size: 27,
                               weight: FontWeight.w800,
-                              color: c.surface,
+                              color: c.onFill,
                             ),
                           ),
                         ],
@@ -240,7 +240,7 @@ class DevineEndView extends StatelessWidget {
                     QuizTextButton(
                       key: const ValueKey('devine-home'),
                       label: texts.of(QuizTextKeys.bilansRetourQuiz),
-                      color: c.surface,
+                      color: c.onFill,
                       onPressed: onClose,
                     ),
                   ],
@@ -317,7 +317,7 @@ class _ScoreCoin extends StatelessWidget {
         color: c.gold,
         shape: BoxShape.circle,
         border: Border.all(color: c.halo, width: 5),
-        boxShadow: [BoxShadow(color: c.goldStroke, offset: const Offset(0, 6))],
+        boxShadow: [BoxShadow(color: c.goldShadow, offset: const Offset(0, 6))],
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -419,7 +419,7 @@ class _SurahResult extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(5, 6, 5, 6),
             decoration: BoxDecoration(
               color: found
-                  ? c.surface.withValues(alpha: 0.12)
+                  ? c.onFill.withValues(alpha: 0.12)
                   : c.error.withValues(alpha: 0.32),
               borderRadius: BorderRadius.circular(14),
             ),
@@ -432,7 +432,7 @@ class _SurahResult extends StatelessWidget {
                     textDirection: TextDirection.rtl,
                     style: QuizTextStyles.arabic(
                       size: 19,
-                      color: found ? c.goldSoft : c.errorBackground,
+                      color: found ? c.goldSoft : QuizColors.coralPale,
                     ).copyWith(height: 1.35),
                   ),
                   Text(
@@ -455,7 +455,7 @@ class _SurahResult extends StatelessWidget {
               child: Icon(
                 found ? Icons.check_rounded : Icons.close_rounded,
                 size: 14,
-                color: c.surface,
+                color: c.onFill,
               ),
             ),
           ),
@@ -514,7 +514,7 @@ class _LevelProgress extends StatelessWidget {
                   style: QuizTextStyles.poppins(
                     size: 14,
                     weight: FontWeight.w700,
-                    color: c.surface,
+                    color: c.onFill,
                   ),
                 ),
               ),
@@ -533,7 +533,7 @@ class _LevelProgress extends StatelessWidget {
                 value: next > played ? 1 : (score / goal).clamp(0.0, 1.0),
                 minHeight: 10,
                 color: c.gold,
-                backgroundColor: c.surface.withValues(alpha: 0.18),
+                backgroundColor: c.onFill.withValues(alpha: 0.18),
               ),
             ),
           ],

@@ -118,8 +118,10 @@ class QuizSwitchRow extends StatelessWidget {
               Switch(
                 value: value,
                 onChanged: onChanged,
-                activeThumbColor: c.surface,
-                activeTrackColor: c.green,
+                activeThumbColor: c.onFill,
+                activeTrackColor: c.greenFill,
+                inactiveThumbColor: c.inkMuted,
+                inactiveTrackColor: c.track,
               ),
             ],
           ),

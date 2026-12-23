@@ -1,21 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-/// Colours of the quiz screens, read from the design mockups
-/// (`docs/quiz/maquettes/*.dc.html`).
+/// Colours of the quiz screens: [light] is read from the design mockups
+/// (`docs/quiz/maquettes/*.dc.html`), [dark] has the same roles on the dark
+/// surfaces of the app. [QuizColors.of] follows the theme of the app.
 ///
-/// The quiz is designed in light colours only. [QuizColors.of] falls back
-/// to [QuizColors.light] when the theme does not register the extension, so
-/// the app themes need no change and the quiz looks the same in dark mode.
+/// One role, one use: a colour that is both a fill and a text cannot work in
+/// both themes, hence [green] and [greenFill], [surface] and [onFill].
 @immutable
-class QuizColors extends ThemeExtension<QuizColors> {
+class QuizColors {
   /// Screen background (cream).
   final Color background;
 
-  /// Cards, answers and sheets.
+  /// Background of the home and of the story list (grey).
+  final Color listBackground;
+
+  /// Cards, answers and sheets. Never a text: on a coloured fill, use
+  /// [onFill].
   final Color surface;
 
   /// Main text.
   final Color ink;
+
+  /// Body text of the content and empty screens.
+  final Color inkBody;
 
   /// Secondary text.
   final Color inkSecondary;
@@ -23,17 +31,37 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Captions and hints.
   final Color inkMuted;
 
-  /// Quiz green (the app primary is #006E62).
+  /// Quiz green for texts, icons, outlines and progress bars. Filled with a
+  /// text on it: [greenFill].
   final Color green;
 
-  /// Dark green of the story header gradient.
+  /// Green under an [onFill] text: buttons, badges.
+  final Color greenFill;
+
+  /// Light end of the green gradients, under white, gold and pale green
+  /// texts.
+  final Color greenHeader;
+
+  /// Dark green of the headers and relief of the green buttons.
   final Color greenDark;
+
+  /// Dark green texts, on [surface] or [greenLight].
+  final Color greenInk;
+
+  /// Relief of the « En cours » card.
+  final Color greenShadow;
 
   /// Light green fills.
   final Color greenLight;
 
   /// Soft text on dark green.
   final Color onGreenSoft;
+
+  /// A surah or a zone in progress, between not started and complete.
+  final Color progressFill;
+
+  /// The tile of the stories on the home.
+  final Color storyTile;
 
   /// Answer border and relief shadow.
   final Color border;
@@ -47,38 +75,62 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Relief shadow of cream cards.
   final Color warmShadow;
 
+  /// A day of the week with nothing done.
+  final Color dayEmpty;
+
   /// Stars and badges.
   final Color gold;
 
-  /// Gold buttons and their relief.
+  /// Gold buttons.
   final Color goldDeep;
+
+  /// Relief of the gold buttons and pills.
+  final Color goldShadow;
 
   /// Arabic names and gold on dark green.
   final Color goldSoft;
 
-  /// Text on gold.
-  final Color onGold;
-
-  /// Dark text on gold circles.
+  /// Text on a gold fill. Elsewhere: [brownInk].
   final Color goldInk;
 
-  /// Outline of gold icons.
+  /// Gold icons.
   final Color goldStroke;
 
-  /// « Un coup de pouce ? » button fill.
+  /// Fill of the « Formulée autrement » label.
+  final Color goldPill;
+
+  /// Top of the gold headers, which fade into [background].
+  final Color goldHeader;
+
+  /// Strong brown text, on the gold headers and the warm fills.
+  final Color brownInk;
+
+  /// Brown captions, on [surface] and the warm fills.
+  final Color onGold;
+
+  /// Cream fills: a verse, a card already done.
   final Color hintBackground;
 
-  /// « Un coup de pouce ? » border and relief.
+  /// Relief of the cream cards.
   final Color hintBorder;
 
-  /// « Un coup de pouce ? » text.
+  /// Text on [hintBackground] and [revisionBand].
   final Color onHint;
 
   /// Neutral revision band (مراجعة).
   final Color revisionBand;
 
-  /// Right answer.
+  /// Revision brown under an [onFill] text.
+  final Color revisionHeader;
+
+  /// Revision header gradient end, relief of the brown buttons.
+  final Color revisionHeaderEnd;
+
+  /// Right answer: outline, and fill under an [onFill] text.
   final Color success;
+
+  /// Relief of [success], and its darker fill.
+  final Color successDeep;
 
   /// Right answer and « Bravo » panel fill.
   final Color successBackground;
@@ -89,14 +141,27 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Success figures on dark green.
   final Color successOnDark;
 
-  /// Wrong answer.
+  /// A verse card with the right answer.
+  final Color rightCard;
+
+  /// Wrong answer: outline, and fill under an [onFill] text.
   final Color error;
+
+  /// Relief of [error], and its darker fill.
+  final Color errorDeep;
 
   /// Wrong answer and « Presque » panel fill.
   final Color errorBackground;
 
   /// Text of the « Presque » panel.
   final Color onError;
+
+  /// A verse card with the wrong answer.
+  final Color wrongCard;
+
+  /// Red texts and icons out of a red fill: an error message, the last
+  /// seconds, « Effacer ».
+  final Color danger;
 
   /// Removed answer fill.
   final Color disabled;
@@ -116,299 +181,307 @@ class QuizColors extends ThemeExtension<QuizColors> {
   /// Streak pill text.
   final Color onStreak;
 
-  /// Revision header gradient start.
-  final Color revisionHeader;
-
-  /// Revision header gradient end.
-  final Color revisionHeaderEnd;
-
-  /// « Écouter le tafsir » chip text.
-  final Color referenceInk;
-
-  /// Body text of the content and empty screens.
-  final Color inkBody;
-
   /// Circle behind the icon of a page, and notices.
   final Color halo;
 
   /// Circle behind the icon of a page when something is missing.
   final Color haloMuted;
 
-  /// A main button that is not ready yet.
-  final Color buttonWaiting;
+  /// The lives of a challenge.
+  final Color heart;
+
+  /// The chosen tab, on [haloMuted].
+  final Color tab;
 
   /// Text of a notice on [halo].
   final Color onNotice;
 
+  /// A main button that is not ready yet.
+  final Color buttonWaiting;
+
+  /// Colours of the story tiles (FunRecits) and of the two players of a
+  /// duel, in turn: background and ink.
+  final List<(Color, Color)> recitTiles;
+
+  /// A medal still to win: edge, shadow of the edge, and the two ends of
+  /// the gradient of its face.
+  final (Color, Color, Color, Color) mutedCoin;
+
+  /// Days of the calendar of Mes performances (FunPerfCal).
+  final PracticeColors practice;
+
   const QuizColors({
-    required this.referenceInk,
-    required this.inkBody,
-    required this.halo,
-    required this.haloMuted,
-    required this.buttonWaiting,
-    required this.onNotice,
-    required this.revisionHeaderEnd,
-    required this.revisionHeader,
-    required this.onStreak,
-    required this.streakBackground,
     required this.background,
+    required this.listBackground,
     required this.surface,
     required this.ink,
+    required this.inkBody,
     required this.inkSecondary,
     required this.inkMuted,
     required this.green,
+    required this.greenFill,
+    required this.greenHeader,
     required this.greenDark,
+    required this.greenInk,
+    required this.greenShadow,
     required this.greenLight,
     required this.onGreenSoft,
+    required this.progressFill,
+    required this.storyTile,
     required this.border,
     required this.track,
     required this.warmBorder,
     required this.warmShadow,
+    required this.dayEmpty,
     required this.gold,
     required this.goldDeep,
+    required this.goldShadow,
     required this.goldSoft,
-    required this.onGold,
     required this.goldInk,
     required this.goldStroke,
+    required this.goldPill,
+    required this.goldHeader,
+    required this.brownInk,
+    required this.onGold,
     required this.hintBackground,
     required this.hintBorder,
     required this.onHint,
     required this.revisionBand,
+    required this.revisionHeader,
+    required this.revisionHeaderEnd,
     required this.success,
+    required this.successDeep,
     required this.successBackground,
     required this.onSuccess,
     required this.successOnDark,
+    required this.rightCard,
     required this.error,
+    required this.errorDeep,
     required this.errorBackground,
     required this.onError,
+    required this.wrongCard,
+    required this.danger,
     required this.disabled,
     required this.onDisabled,
     required this.streak,
     required this.streakStroke,
+    required this.streakBackground,
+    required this.onStreak,
+    required this.halo,
+    required this.haloMuted,
+    required this.heart,
+    required this.tab,
+    required this.onNotice,
+    required this.buttonWaiting,
+    required this.recitTiles,
+    required this.mutedCoin,
+    required this.practice,
   });
 
   static const QuizColors light = QuizColors(
-    referenceInk: Color(0xFF3A4A9E),
-    revisionHeaderEnd: Color(0xFF5A4510),
-    revisionHeader: Color(0xFF7A5F12),
-    onStreak: Color(0xFFB5521E),
-    streakBackground: Color(0xFFFFF1DC),
     background: Color(0xFFF7F4EC),
+    listBackground: Color(0xFFF4F4F4),
     surface: Color(0xFFFFFFFF),
     ink: Color(0xFF1C2B28),
+    inkBody: Color(0xFF3E4A47),
     inkSecondary: Color(0xFF55605D),
     inkMuted: Color(0xFF6B7572),
     green: Color(0xFF00695F),
+    greenFill: Color(0xFF00695F),
+    greenHeader: Color(0xFF00695F),
     greenDark: Color(0xFF004D40),
+    greenInk: Color(0xFF004D40),
+    greenShadow: Color(0xFF00332B),
     greenLight: Color(0xFFDCEBE7),
     onGreenSoft: Color(0xFFCFE6E1),
+    progressFill: Color(0xFFCFE7E0),
+    storyTile: Color(0xFFD7EEE7),
     border: Color(0xFFDDE3E1),
     track: Color(0xFFE1E6E4),
     warmBorder: Color(0xFFE3DCC8),
     warmShadow: Color(0xFFE6E2D6),
+    dayEmpty: Color(0xFFF1F3F2),
     gold: Color(0xFFF6D06A),
     goldDeep: Color(0xFFE8B83A),
+    goldShadow: Color(0xFFB8861A),
     goldSoft: Color(0xFFF2D27A),
-    onGold: Color(0xFF7A5F12),
     goldInk: Color(0xFF3A2A08),
     goldStroke: Color(0xFFB8861A),
+    goldPill: Color(0xFFFAE3A6),
+    goldHeader: Color(0xFFF6D06A),
+    brownInk: Color(0xFF3A2A08),
+    onGold: Color(0xFF7A5F12),
     hintBackground: Color(0xFFFFF8E6),
     hintBorder: Color(0xFFE8D9B5),
     onHint: Color(0xFF5A4510),
     revisionBand: Color(0xFFF8EBC4),
+    revisionHeader: Color(0xFF7A5F12),
+    revisionHeaderEnd: Color(0xFF5A4510),
     success: Color(0xFF2E9E6A),
+    successDeep: Color(0xFF1E7A50),
     successBackground: Color(0xFFDDF3E8),
     onSuccess: Color(0xFF1E7A50),
     successOnDark: Color(0xFF7FE0B5),
+    rightCard: Color(0xFFF0FAF4),
     error: Color(0xFFD2553F),
+    errorDeep: Color(0xFFA63A26),
     errorBackground: Color(0xFFFDE6E2),
     onError: Color(0xFFA63A26),
+    wrongCard: Color(0xFFFFF4F2),
+    danger: Color(0xFFC0402B),
     disabled: Color(0xFFEEF1F0),
     onDisabled: Color(0xFFA3ACA9),
     streak: Color(0xFFF6B34A),
     streakStroke: Color(0xFFE8763A),
-    inkBody: Color(0xFF3E4A47),
+    streakBackground: Color(0xFFFFF1DC),
+    onStreak: Color(0xFFB5521E),
     halo: Color(0xFFFFF4D6),
     haloMuted: Color(0xFFECE8DC),
-    buttonWaiting: Color(0xFFC9D6D2),
+    heart: Color(0xFFD5453A),
+    tab: Color(0xFFFFFFFF),
     onNotice: Color(0xFF4A3A10),
+    buttonWaiting: Color(0xFFC9D6D2),
+    recitTiles: [
+      (Color(0xFFE3F1EC), Color(0xFF00695F)),
+      (Color(0xFFF8EDCF), Color(0xFF7A5F12)),
+      (Color(0xFFF6E7DC), Color(0xFF8A4B2A)),
+      (Color(0xFFE2ECF5), Color(0xFF2F5F8A)),
+    ],
+    mutedCoin: (
+      Color(0xFFDCD6C8),
+      Color(0xFFC9C2B2),
+      Color(0xFFF1EEE6),
+      Color(0xFFE3DED2),
+    ),
+    practice: PracticeColors(
+      both: Color(0xFF00695F),
+      reading: Color(0xFF7FB8AC),
+      quiz: Color(0xFFE8B83A),
+      none: Color(0xFFEDE9DC),
+    ),
   );
 
-  /// Tiles of the story list (FunRecits), in turn: background and ink.
-  static const List<(Color, Color)> recitTiles = [
-    (Color(0xFFE3F1EC), Color(0xFF00695F)),
-    (Color(0xFFF8EDCF), Color(0xFF7A5F12)),
-    (Color(0xFFF6E7DC), Color(0xFF8A4B2A)),
-    (Color(0xFFE2ECF5), Color(0xFF2F5F8A)),
-  ];
+  static const QuizColors dark = QuizColors(
+    background: Color(0xFF101612),
+    listBackground: Color(0xFF101612),
+    surface: Color(0xFF1E2A25),
+    ink: Color(0xFFE6EBE5),
+    inkBody: Color(0xFFCBD5D0),
+    inkSecondary: Color(0xFFAEBAB5),
+    inkMuted: Color(0xFF9AA7A2),
+    green: Color(0xFF5FCBB8),
+    greenFill: Color(0xFF00796B),
+    greenHeader: Color(0xFF00594F),
+    greenDark: Color(0xFF003D34),
+    greenInk: Color(0xFFA6E5D8),
+    greenShadow: Color(0xFF00261F),
+    greenLight: Color(0xFF1C423A),
+    onGreenSoft: Color(0xFFCFE6E1),
+    progressFill: Color(0xFF1F4F45),
+    storyTile: Color(0xFF17362E),
+    border: Color(0xFF3B4A43),
+    track: Color(0xFF394842),
+    warmBorder: Color(0xFF44443A),
+    warmShadow: Color(0xFF0A0E0C),
+    dayEmpty: Color(0xFF2A3630),
+    gold: Color(0xFFE9C25C),
+    goldDeep: Color(0xFFD9AA38),
+    goldShadow: Color(0xFF8A6412),
+    goldSoft: Color(0xFFF2D27A),
+    goldInk: Color(0xFF3A2A08),
+    goldStroke: Color(0xFFD9A93F),
+    goldPill: Color(0xFF4A3C14),
+    goldHeader: Color(0xFF54400F),
+    brownInk: Color(0xFFF6E3B0),
+    onGold: Color(0xFFE6C670),
+    hintBackground: Color(0xFF2C2715),
+    hintBorder: Color(0xFF4D4220),
+    onHint: Color(0xFFECD59B),
+    revisionBand: Color(0xFF3A3115),
+    revisionHeader: Color(0xFF7A5F12),
+    revisionHeaderEnd: Color(0xFF4A390D),
+    success: Color(0xFF23855A),
+    successDeep: Color(0xFF16603F),
+    successBackground: Color(0xFF17362A),
+    onSuccess: Color(0xFF8FE3BC),
+    successOnDark: Color(0xFF7FE0B5),
+    rightCard: Color(0xFF162A21),
+    error: Color(0xFFC74C37),
+    errorDeep: Color(0xFF8A2F1F),
+    errorBackground: Color(0xFF43221C),
+    onError: Color(0xFFFFB8A8),
+    wrongCard: Color(0xFF33201C),
+    danger: Color(0xFFF39A87),
+    disabled: Color(0xFF232E29),
+    onDisabled: Color(0xFF8B9892),
+    streak: Color(0xFFF6B34A),
+    streakStroke: Color(0xFFF0843F),
+    streakBackground: Color(0xFF40280F),
+    onStreak: Color(0xFFFFBC8F),
+    halo: Color(0xFF3A3013),
+    haloMuted: Color(0xFF28332E),
+    heart: Color(0xFFFF8073),
+    tab: Color(0xFF1C423A),
+    onNotice: Color(0xFFF0DDA8),
+    buttonWaiting: Color(0xFF3A4B44),
+    recitTiles: [
+      (Color(0xFF17362E), Color(0xFF7FD8C7)),
+      (Color(0xFF352C12), Color(0xFFE6C670)),
+      (Color(0xFF3A281C), Color(0xFFEBB08E)),
+      (Color(0xFF1B2D3D), Color(0xFF9CC7EC)),
+    ],
+    mutedCoin: (
+      Color(0xFF46524C),
+      Color(0xFF36413C),
+      Color(0xFF2F3A35),
+      Color(0xFF252F2A),
+    ),
+    practice: PracticeColors(
+      both: Color(0xFF00796B),
+      reading: Color(0xFF7FB8AC),
+      quiz: Color(0xFFE8B83A),
+      none: Color(0xFF303C36),
+    ),
+  );
 
-  /// Grey background of the story list.
-  static const Color listBackground = Color(0xFFF4F4F4);
+  /// Texts and icons on the coloured fills ([greenFill], [success],
+  /// [error], [revisionHeader]), and veils on dark green.
+  Color get onFill => const Color(0xFFFFFFFF);
+
+  /// Text on the two pale days of [practice], in both themes.
+  Color get onPractice => const Color(0xFF1C2B28);
 
   /// Second line of the « En cours » card.
   static const Color onGreenMuted = Color(0xFFD5ECE7);
 
-  /// Relief of the « En cours » card.
-  static const Color greenShadow = Color(0xFF00332B);
+  /// A mistake on dark green, in both themes.
+  static const Color coral = Color(0xFFF2A07B);
+
+  /// The name of a surah missed, on dark green.
+  static const Color coralPale = Color(0xFFFDE6E2);
+
+  /// The clock and the battery over [background].
+  SystemUiOverlayStyle get statusBar =>
+      ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+      ? SystemUiOverlayStyle.light
+      : SystemUiOverlayStyle.dark;
 
   static QuizColors of(BuildContext context) =>
-      Theme.of(context).extension<QuizColors>() ?? light;
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+}
 
-  @override
-  QuizColors copyWith({
-    Color? referenceInk,
-    Color? inkBody,
-    Color? halo,
-    Color? haloMuted,
-    Color? buttonWaiting,
-    Color? onNotice,
-    Color? revisionHeaderEnd,
-    Color? revisionHeader,
-    Color? onStreak,
-    Color? streakBackground,
-    Color? background,
-    Color? surface,
-    Color? ink,
-    Color? inkSecondary,
-    Color? inkMuted,
-    Color? green,
-    Color? greenDark,
-    Color? greenLight,
-    Color? onGreenSoft,
-    Color? border,
-    Color? track,
-    Color? warmBorder,
-    Color? warmShadow,
-    Color? gold,
-    Color? goldDeep,
-    Color? goldSoft,
-    Color? onGold,
-    Color? goldInk,
-    Color? goldStroke,
-    Color? hintBackground,
-    Color? hintBorder,
-    Color? onHint,
-    Color? revisionBand,
-    Color? success,
-    Color? successBackground,
-    Color? onSuccess,
-    Color? successOnDark,
-    Color? error,
-    Color? errorBackground,
-    Color? onError,
-    Color? disabled,
-    Color? onDisabled,
-    Color? streak,
-    Color? streakStroke,
-  }) {
-    return QuizColors(
-      referenceInk: referenceInk ?? this.referenceInk,
-      inkBody: inkBody ?? this.inkBody,
-      halo: halo ?? this.halo,
-      haloMuted: haloMuted ?? this.haloMuted,
-      buttonWaiting: buttonWaiting ?? this.buttonWaiting,
-      onNotice: onNotice ?? this.onNotice,
-      revisionHeaderEnd: revisionHeaderEnd ?? this.revisionHeaderEnd,
-      revisionHeader: revisionHeader ?? this.revisionHeader,
-      onStreak: onStreak ?? this.onStreak,
-      streakBackground: streakBackground ?? this.streakBackground,
-      background: background ?? this.background,
-      surface: surface ?? this.surface,
-      ink: ink ?? this.ink,
-      inkSecondary: inkSecondary ?? this.inkSecondary,
-      inkMuted: inkMuted ?? this.inkMuted,
-      green: green ?? this.green,
-      greenDark: greenDark ?? this.greenDark,
-      greenLight: greenLight ?? this.greenLight,
-      onGreenSoft: onGreenSoft ?? this.onGreenSoft,
-      border: border ?? this.border,
-      track: track ?? this.track,
-      warmBorder: warmBorder ?? this.warmBorder,
-      warmShadow: warmShadow ?? this.warmShadow,
-      gold: gold ?? this.gold,
-      goldDeep: goldDeep ?? this.goldDeep,
-      goldSoft: goldSoft ?? this.goldSoft,
-      onGold: onGold ?? this.onGold,
-      goldInk: goldInk ?? this.goldInk,
-      goldStroke: goldStroke ?? this.goldStroke,
-      hintBackground: hintBackground ?? this.hintBackground,
-      hintBorder: hintBorder ?? this.hintBorder,
-      onHint: onHint ?? this.onHint,
-      revisionBand: revisionBand ?? this.revisionBand,
-      success: success ?? this.success,
-      successBackground: successBackground ?? this.successBackground,
-      onSuccess: onSuccess ?? this.onSuccess,
-      successOnDark: successOnDark ?? this.successOnDark,
-      error: error ?? this.error,
-      errorBackground: errorBackground ?? this.errorBackground,
-      onError: onError ?? this.onError,
-      disabled: disabled ?? this.disabled,
-      onDisabled: onDisabled ?? this.onDisabled,
-      streak: streak ?? this.streak,
-      streakStroke: streakStroke ?? this.streakStroke,
-    );
-  }
+/// See [QuizColors.practice].
+@immutable
+class PracticeColors {
+  final Color both;
+  final Color reading;
+  final Color quiz;
+  final Color none;
 
-  @override
-  QuizColors lerp(ThemeExtension<QuizColors>? other, double t) {
-    if (other is! QuizColors) return this;
-    return QuizColors(
-      referenceInk: Color.lerp(referenceInk, other.referenceInk, t)!,
-      inkBody: Color.lerp(inkBody, other.inkBody, t)!,
-      halo: Color.lerp(halo, other.halo, t)!,
-      haloMuted: Color.lerp(haloMuted, other.haloMuted, t)!,
-      buttonWaiting: Color.lerp(buttonWaiting, other.buttonWaiting, t)!,
-      onNotice: Color.lerp(onNotice, other.onNotice, t)!,
-      revisionHeaderEnd: Color.lerp(
-        revisionHeaderEnd,
-        other.revisionHeaderEnd,
-        t,
-      )!,
-      revisionHeader: Color.lerp(revisionHeader, other.revisionHeader, t)!,
-      onStreak: Color.lerp(onStreak, other.onStreak, t)!,
-      streakBackground: Color.lerp(
-        streakBackground,
-        other.streakBackground,
-        t,
-      )!,
-      background: Color.lerp(background, other.background, t)!,
-      surface: Color.lerp(surface, other.surface, t)!,
-      ink: Color.lerp(ink, other.ink, t)!,
-      inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
-      inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
-      green: Color.lerp(green, other.green, t)!,
-      greenDark: Color.lerp(greenDark, other.greenDark, t)!,
-      greenLight: Color.lerp(greenLight, other.greenLight, t)!,
-      onGreenSoft: Color.lerp(onGreenSoft, other.onGreenSoft, t)!,
-      border: Color.lerp(border, other.border, t)!,
-      track: Color.lerp(track, other.track, t)!,
-      warmBorder: Color.lerp(warmBorder, other.warmBorder, t)!,
-      warmShadow: Color.lerp(warmShadow, other.warmShadow, t)!,
-      gold: Color.lerp(gold, other.gold, t)!,
-      goldDeep: Color.lerp(goldDeep, other.goldDeep, t)!,
-      goldSoft: Color.lerp(goldSoft, other.goldSoft, t)!,
-      onGold: Color.lerp(onGold, other.onGold, t)!,
-      goldInk: Color.lerp(goldInk, other.goldInk, t)!,
-      goldStroke: Color.lerp(goldStroke, other.goldStroke, t)!,
-      hintBackground: Color.lerp(hintBackground, other.hintBackground, t)!,
-      hintBorder: Color.lerp(hintBorder, other.hintBorder, t)!,
-      onHint: Color.lerp(onHint, other.onHint, t)!,
-      revisionBand: Color.lerp(revisionBand, other.revisionBand, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      successBackground: Color.lerp(
-        successBackground,
-        other.successBackground,
-        t,
-      )!,
-      onSuccess: Color.lerp(onSuccess, other.onSuccess, t)!,
-      successOnDark: Color.lerp(successOnDark, other.successOnDark, t)!,
-      error: Color.lerp(error, other.error, t)!,
-      errorBackground: Color.lerp(errorBackground, other.errorBackground, t)!,
-      onError: Color.lerp(onError, other.onError, t)!,
-      disabled: Color.lerp(disabled, other.disabled, t)!,
-      onDisabled: Color.lerp(onDisabled, other.onDisabled, t)!,
-      streak: Color.lerp(streak, other.streak, t)!,
-      streakStroke: Color.lerp(streakStroke, other.streakStroke, t)!,
-    );
-  }
+  const PracticeColors({
+    required this.both,
+    required this.reading,
+    required this.quiz,
+    required this.none,
+  });
 }

@@ -94,7 +94,7 @@ class _DuelViewState extends State<_DuelView> {
     return Scaffold(
       backgroundColor: c.background,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark,
+        value: c.statusBar,
         child: SafeArea(
           child: Column(
             children: [
@@ -273,7 +273,7 @@ class _Versus extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: [c.gold, c.goldDeep]),
         borderRadius: BorderRadius.circular(30),
-        boxShadow: [BoxShadow(color: c.goldStroke, offset: const Offset(0, 3))],
+        boxShadow: [BoxShadow(color: c.goldShadow, offset: const Offset(0, 3))],
       ),
       child: Text(
         text,
@@ -308,7 +308,7 @@ class _PlayerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final (background, ink) = QuizColors.recitTiles[number - 1];
+    final (background, ink) = c.recitTiles[number - 1];
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(

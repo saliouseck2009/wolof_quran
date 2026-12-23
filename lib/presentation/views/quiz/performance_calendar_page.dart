@@ -137,11 +137,11 @@ class _MonthCardState extends State<_MonthCard> {
     CalendarDayState state,
     QuizColors c,
   ) => switch (state) {
-    CalendarDayState.both => (PracticeColors.both, c.surface),
-    CalendarDayState.reading => (PracticeColors.reading, c.ink),
-    CalendarDayState.quiz => (PracticeColors.quiz, c.ink),
+    CalendarDayState.both => (c.practice.both, c.onFill),
+    CalendarDayState.reading => (c.practice.reading, c.onPractice),
+    CalendarDayState.quiz => (c.practice.quiz, c.onPractice),
     CalendarDayState.grace => (c.greenLight, c.green),
-    CalendarDayState.none => (PracticeColors.none, c.inkSecondary),
+    CalendarDayState.none => (c.practice.none, c.inkSecondary),
     CalendarDayState.upcoming => (Colors.transparent, c.inkMuted),
   };
 

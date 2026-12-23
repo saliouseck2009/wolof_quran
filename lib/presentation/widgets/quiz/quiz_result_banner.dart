@@ -33,7 +33,7 @@ class QuizResultBanner extends StatelessWidget {
             backgroundColor: right ? c.success : c.error,
             child: Icon(
               right ? Icons.check_rounded : Icons.close_rounded,
-              color: c.surface,
+              color: c.onFill,
             ),
           ),
           const SizedBox(width: 12),

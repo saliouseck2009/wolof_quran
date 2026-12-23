@@ -221,7 +221,7 @@ class _MomentCard extends StatelessWidget {
     final (IconData icon, Color iconColor) = switch (moment) {
       ReminderMoment.fajr => (Icons.wb_twilight_rounded, c.goldDeep),
       ReminderMoment.midi => (Icons.wb_sunny_rounded, c.streak),
-      ReminderMoment.soir => (Icons.nightlight_round, const Color(0xFF2F5F8A)),
+      ReminderMoment.soir => (Icons.nightlight_round, c.recitTiles[3].$2),
     };
     return Semantics(
       button: true,
@@ -281,7 +281,7 @@ class _NotificationPreview extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [c.greenDark, c.green]),
+        gradient: LinearGradient(colors: [c.greenDark, c.greenHeader]),
         borderRadius: BorderRadius.circular(22),
       ),
       child: Container(
@@ -297,10 +297,10 @@ class _NotificationPreview extends StatelessWidget {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: c.green,
+                color: c.greenFill,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(Icons.menu_book_outlined, color: c.surface),
+              child: Icon(Icons.menu_book_outlined, color: c.onFill),
             ),
             const SizedBox(width: 12),
             Expanded(

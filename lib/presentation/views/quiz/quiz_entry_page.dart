@@ -511,7 +511,7 @@ class _WaitingButton extends StatelessWidget {
           style: QuizTextStyles.poppins(
             size: 17,
             weight: FontWeight.w700,
-            color: c.surface,
+            color: c.onFill,
           ),
         ),
       ),

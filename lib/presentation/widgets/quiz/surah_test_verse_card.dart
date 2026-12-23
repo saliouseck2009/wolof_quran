@@ -46,8 +46,8 @@ class SurahTestVerseCard extends StatelessWidget {
     final c = QuizColors.of(context);
     final (border, fill) = switch (tone) {
       SurahTestVerseTone.plain => (null, c.surface),
-      SurahTestVerseTone.right => (c.success, const Color(0xFFF0FAF4)),
-      SurahTestVerseTone.wrong => (c.error, const Color(0xFFFFF4F2)),
+      SurahTestVerseTone.right => (c.success, c.rightCard),
+      SurahTestVerseTone.wrong => (c.error, c.wrongCard),
     };
     return Container(
       padding: const EdgeInsets.all(14),
@@ -238,7 +238,7 @@ class _SurahTestVerseAudioState extends State<SurahTestVerseAudio> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 18, color: c.greenDark),
+              Icon(icon, size: 18, color: c.greenInk),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -246,7 +246,7 @@ class _SurahTestVerseAudioState extends State<SurahTestVerseAudio> {
                   style: QuizTextStyles.poppins(
                     size: 13,
                     weight: FontWeight.w700,
-                    color: c.greenDark,
+                    color: c.greenInk,
                   ),
                 ),
               ),

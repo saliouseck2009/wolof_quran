@@ -272,7 +272,7 @@ class SurahCompletedPage extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [c.green, c.greenDark],
+                        colors: [c.greenHeader, c.greenDark],
                       ),
                       borderRadius: const BorderRadius.vertical(
                         bottom: Radius.circular(28),
@@ -308,7 +308,7 @@ class SurahCompletedPage extends StatelessWidget {
                               style: QuizTextStyles.poppins(
                                 size: 26,
                                 weight: FontWeight.w700,
-                                color: c.surface,
+                                color: c.onFill,
                               ),
                             ),
                             Text(
@@ -468,7 +468,7 @@ class _SurahBlock extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.gold,
         borderRadius: BorderRadius.circular(32),
-        boxShadow: [BoxShadow(color: c.goldStroke, offset: const Offset(0, 6))],
+        boxShadow: [BoxShadow(color: c.goldShadow, offset: const Offset(0, 6))],
       ),
       child: Column(
         children: [

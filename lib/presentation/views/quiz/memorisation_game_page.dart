@@ -271,18 +271,18 @@ class _MemorisationGameState extends State<_MemorisationGame> {
                 card(shown, SurahTestVerseTone.plain, (
                   _texts.of(QuizTextKeys.memorisationVersetAffiche),
                   c.greenLight,
-                  c.greenDark,
+                  c.greenInk,
                 )),
                 card(answer, SurahTestVerseTone.right, (
                   _texts.of(QuizTextKeys.memorisationVersetSuivant),
                   c.success,
-                  c.surface,
+                  c.onFill,
                 )),
                 if (!right && chosen != null)
                   card(refs[chosen], SurahTestVerseTone.wrong, (
                     _texts.of(QuizTextKeys.epreuveTonChoix),
                     c.error,
-                    c.surface,
+                    c.onFill,
                   )),
               ] else
                 card(shown, SurahTestVerseTone.right),
@@ -478,7 +478,7 @@ class _EndView extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [c.green, c.greenDark],
+          colors: [c.greenHeader, c.greenDark],
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
@@ -493,7 +493,7 @@ class _EndView extends StatelessWidget {
                 offset: const Offset(-12, 0),
                 child: IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: Icon(Icons.close_rounded, color: c.surface),
+                  icon: Icon(Icons.close_rounded, color: c.onFill),
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 ),
               ),
@@ -530,7 +530,7 @@ class _EndView extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 46,
                         weight: FontWeight.w800,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                   ),
@@ -565,7 +565,7 @@ class _EndView extends StatelessWidget {
                 style: QuizTextStyles.poppins(
                   size: 14.5,
                   weight: FontWeight.w600,
-                  color: c.surface,
+                  color: c.onFill,
                 ),
               ),
               Text(

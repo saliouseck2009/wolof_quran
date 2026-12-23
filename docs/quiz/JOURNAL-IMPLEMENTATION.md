@@ -585,7 +585,7 @@ Décisions prises seul faute de règle, ou écarts avec les maquettes. Saliou r�
 - (15/12, P0-2) Un `schema` de manifeste différent de 1 est refusé (l'installé reste). `app_version_min` est lu mais pas encore appliqué (V1).
 - (15/12, P0-3) Ajout de Poppins **ExtraBold (800)** en plus de 500 et 600 : les maquettes l'utilisent (24 fois dans les 13 écrans du prototype, 212 fois en tout : « Bravo ! », « Presque ! », chiffres du bilan). Le brief ne citait que 400 à 700.
 - (15/12, P0-3) Les nouveaux poids sont en version 4.004 (google/fonts actuel) ; Regular et Bold déjà embarqués sont en 3.010. Même dessin ; à surveiller si un écart de chasse se voit.
-- (15/12, P0-3) `QuizColors` n'est pas enregistré dans les thèmes de l'app : `QuizColors.of(context)` renvoie la palette claire si l'extension manque. Aucun changement dans `theme.dart`, et le quiz garde ses couleurs claires en thème sombre (prototype en clair seulement).
+- (15/12, P0-3) `QuizColors` n'est pas enregistré dans les thèmes de l'app : `QuizColors.of(context)` renvoie la palette claire si l'extension manque. Aucun changement dans `theme.dart`, et le quiz garde ses couleurs claires en thème sombre (prototype en clair seulement). **Remplacé le 23/12** : voir « Thème sombre ».
 - (15/12, P0-3) Bordure des réponses : `#DDE3E1` (35 usages dans les écrans du prototype). `#E3E7E6` cité par le brief n'apparaît que dans FunColl et FunCollVide ; `#E6E2D6` seulement dans FunRevVide (ombre des cartes crème, gardée sous le nom `warmShadow`).
 - (15/12, fin de phase 0) Le téléchargement du quiz utilise son propre client Dio avec un `connectTimeout` de 10 s (le client partagé de l'app n'en a pas). Vu sur simulateur : un hôte injoignable laissait la page en chargement plusieurs secondes.
 - (15/12, P0-4) Le changement de fuseau ne peut pas se simuler dans un test Dart déjà lancé (le fuseau est lu au démarrage). Les tests de dates passent quel que soit le fuseau, et ont été lancés sous 6 valeurs de `TZ` : `TZ=Pacific/Kiritimati fvm flutter test test/core/quiz/quiz_clock_test.dart`. La règle qui protège d'un changement de fuseau : le jour d'une réponse est enregistré en `YYYY-MM-DD` au moment de la réponse, jamais recalculé depuis l'instant UTC.
@@ -680,6 +680,17 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 - Demande de Saliou : rien ne doit dépasser de l'écran. Départ : prénoms sur une ligne, « VS » à cheval entre les deux cartes, consigne plus petite.
 - Partie : trois tailles selon la hauteur de chaque moitié (serrée, normale, large). Serrée : verset plus petit, sans le rappel « Le plus rapide… ».
 - `duel_fit_test.dart` vérifie, avec les vraies polices, le départ et les 532 questions des récits et des sourates (question puis résultat) sur 7 écrans, de 360 × 640 à 430 × 932. Avec une grande police, la page défile toujours.
+
+## Thème sombre (23/12)
+
+- Demande de Saliou : le quiz restait clair quand l'app est en sombre. Tous les écrans suivent maintenant le thème choisi dans l'app.
+- `QuizColors` a deux palettes, `light` (les maquettes) et `dark` ; `QuizColors.of(context)` choisit selon la luminosité du thème. Ce n'est plus une `ThemeExtension` : elle n'était enregistrée nulle part, `copyWith` et `lerp` ne servaient à rien.
+- **Un rôle, un usage.** Une couleur à la fois fond et texte ne marche pas dans les deux thèmes : `greenFill` (sous un texte) et `green` (texte, icône), `onFill` (texte sur un fond coloré) et `surface` (carte), `goldInk` (texte sur l'or) et `brownInk` (texte brun ailleurs), `error` (fond) et `danger` (texte).
+- **L'image de partage d'une médaille reste claire** : celui qui la reçoit a son propre thème.
+- Contrastes : au moins 4,5 pour chaque texte de la palette sombre sur ses fonds (`quiz_colors_test.dart`). Exception voulue : ce qui est désactivé ou écarté (réponse retirée, bouton en attente) est estompé.
+- `quiz_dark_theme_test.dart` ouvre 16 pages en sombre et échoue si une surface claire y reste.
+- Thème clair : 953 écrans des tests comparés avant et après, identiques sauf de petits changements voulus : textes d'erreur, chrono et « Effacer » un peu plus foncés (`#C0402B`), rail des interrupteurs coupés un peu plus gris, deux nuances de crème.
+- Les couleurs des badges, des pièces dorées et des confettis sont les mêmes dans les deux thèmes.
 
 ## Clés de textes ajoutées à `textes-quiz.json`
 

@@ -207,9 +207,6 @@ class _CollectionPageState extends State<CollectionPage> {
   );
 }
 
-/// The fill of a surah in progress, between « à découvrir » and complete.
-const Color _inProgressFill = Color(0xFFCFE7E0);
-
 class _Header extends StatelessWidget {
   const _Header({
     required this.collection,
@@ -238,7 +235,7 @@ class _Header extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [c.greenDark, c.green],
+          colors: [c.greenDark, c.greenHeader],
         ),
       ),
       child: SafeArea(
@@ -254,7 +251,7 @@ class _Header extends StatelessWidget {
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: Icon(
                       Icons.chevron_left_rounded,
-                      color: c.surface,
+                      color: c.onFill,
                       size: 28,
                     ),
                     tooltip: MaterialLocalizations.of(
@@ -267,7 +264,7 @@ class _Header extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 20,
                         weight: FontWeight.w700,
-                        color: c.surface,
+                        color: c.onFill,
                       ),
                     ),
                   ),
@@ -300,7 +297,7 @@ class _Header extends StatelessWidget {
                           value: count / collection.surahs.length,
                           strokeWidth: 8,
                           color: c.gold,
-                          backgroundColor: c.surface.withValues(alpha: 0.2),
+                          backgroundColor: c.onFill.withValues(alpha: 0.2),
                         ),
                         Center(
                           child: Text(
@@ -309,7 +306,7 @@ class _Header extends StatelessWidget {
                             style: QuizTextStyles.poppins(
                               size: 18,
                               weight: FontWeight.w800,
-                              color: c.surface,
+                              color: c.onFill,
                             ),
                           ),
                         ),
@@ -326,7 +323,7 @@ class _Header extends StatelessWidget {
                           style: QuizTextStyles.poppins(
                             size: 18,
                             weight: FontWeight.w700,
-                            color: c.surface,
+                            color: c.onFill,
                           ),
                         ),
                         Text(
@@ -436,8 +433,8 @@ class _Legend extends StatelessWidget {
         runSpacing: 6,
         children: [
           for (final (color, key) in [
-            (c.green, QuizTextKeys.collectionLegendeCompletee),
-            (_inProgressFill, QuizTextKeys.collectionFiltreEnCours),
+            (c.greenFill, QuizTextKeys.collectionLegendeCompletee),
+            (c.progressFill, QuizTextKeys.collectionFiltreEnCours),
             (c.surface, QuizTextKeys.collectionFiltreADecouvrir),
           ])
             Row(
@@ -485,9 +482,9 @@ class _SurahCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final (background, number, found, missing) = switch (surah.state) {
-      SurahCollectionState.completed => (c.green, c.surface, c.gold, c.gold),
+      SurahCollectionState.completed => (c.greenFill, c.onFill, c.gold, c.gold),
       SurahCollectionState.inProgress => (
-        _inProgressFill,
+        c.progressFill,
         c.ink,
         c.green,
         c.green.withValues(alpha: 0.2),
@@ -640,7 +637,7 @@ class SurahCardPage extends StatelessWidget {
         return Scaffold(
           backgroundColor: c.background,
           body: QuizStatusBar(
-            color: c.green,
+            color: c.greenHeader,
             child: Column(
               children: [
                 Expanded(
@@ -808,7 +805,7 @@ class _SurahCardHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [c.green, c.greenDark],
+          colors: [c.greenHeader, c.greenDark],
         ),
       ),
       child: SafeArea(
@@ -822,7 +819,7 @@ class _SurahCardHeader extends StatelessWidget {
                 onPressed: () => Navigator.of(context).maybePop(),
                 icon: Icon(
                   Icons.chevron_left_rounded,
-                  color: c.surface,
+                  color: c.onFill,
                   size: 28,
                 ),
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -851,7 +848,7 @@ class _SurahCardHeader extends StatelessWidget {
                             style: QuizTextStyles.poppins(
                               size: 26,
                               weight: FontWeight.w700,
-                              color: c.surface,
+                              color: c.onFill,
                             ),
                           ),
                           Text(
@@ -896,7 +893,7 @@ class _SurahCardHeader extends StatelessWidget {
                     SurahFactDots(
                       facts: card.facts.values.toList(),
                       found: c.gold,
-                      missing: c.surface.withValues(alpha: 0.3),
+                      missing: c.onFill.withValues(alpha: 0.3),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -912,7 +909,7 @@ class _SurahCardHeader extends StatelessWidget {
                               }),
                         style: QuizTextStyles.poppins(
                           size: 13.5,
-                          color: c.surface,
+                          color: c.onFill,
                         ),
                       ),
                     ),
@@ -963,7 +960,7 @@ class SurahFactTile extends StatelessWidget {
               icon ??
                   (found ? Icons.check_rounded : Icons.question_mark_rounded),
               size: 20,
-              color: found ? c.surface : c.onHint,
+              color: found ? c.onFill : c.onHint,
             ),
           ),
           const SizedBox(width: 12),

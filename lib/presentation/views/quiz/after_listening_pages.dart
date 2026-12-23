@@ -134,7 +134,7 @@ class _Card extends StatelessWidget {
                       style: QuizTextStyles.poppins(
                         size: 11.5,
                         weight: FontWeight.w700,
-                        color: c.goldInk,
+                        color: c.brownInk,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -525,7 +525,7 @@ class _AfterListeningEnd extends StatelessWidget {
                     style: QuizTextStyles.poppins(
                       size: 28,
                       weight: FontWeight.w800,
-                      color: c.surface,
+                      color: c.onFill,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -589,7 +589,7 @@ class _AfterListeningEnd extends StatelessWidget {
                       label: texts.of(QuizTextKeys.ecouteVoirRecit, {
                         'prophete': recit.character,
                       }),
-                      color: c.surface,
+                      color: c.onFill,
                       onPressed: () =>
                           Navigator.of(context).pushReplacementNamed(
                             RecitPage.routeName,
@@ -599,7 +599,7 @@ class _AfterListeningEnd extends StatelessWidget {
                   else if (next != null)
                     QuizTextButton(
                       label: texts.of(QuizTextKeys.bilansTerminer),
-                      color: c.surface,
+                      color: c.onFill,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                 ],
@@ -630,14 +630,14 @@ class _VerseLine extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.08),
+        color: c.onFill.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           Icon(
             right ? Icons.check_rounded : Icons.close_rounded,
-            color: right ? c.successOnDark : const Color(0xFFF2A07B),
+            color: right ? c.successOnDark : QuizColors.coral,
             size: 20,
           ),
           const SizedBox(width: 10),
@@ -652,7 +652,7 @@ class _VerseLine extends StatelessWidget {
                   TextSpan(text: ' · « $excerpt »'),
                 ],
               ),
-              style: QuizTextStyles.poppins(size: 13.5, color: c.surface),
+              style: QuizTextStyles.poppins(size: 13.5, color: c.onFill),
             ),
           ),
         ],

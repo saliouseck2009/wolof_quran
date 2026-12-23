@@ -45,7 +45,7 @@ class MedalCoin extends StatelessWidget {
           ),
           CustomPaint(
             size: Size.square(size),
-            painter: _CoinPainter(muted: muted),
+            painter: _CoinPainter(muted: muted ? c.mutedCoin : null),
           ),
           SizedBox(
             width: size,
@@ -85,7 +85,7 @@ class MedalCoin extends StatelessWidget {
                   style: QuizTextStyles.poppins(
                     size: size * 0.085,
                     weight: FontWeight.w700,
-                    color: c.surface,
+                    color: c.onFill,
                   ),
                 ),
               ),
@@ -97,7 +97,8 @@ class MedalCoin extends StatelessWidget {
 }
 
 class _CoinPainter extends CustomPainter {
-  final bool muted;
+  /// The colours of a medal still to win, null for the gold ones.
+  final (Color, Color, Color, Color)? muted;
 
   _CoinPainter({required this.muted});
 
@@ -105,11 +106,14 @@ class _CoinPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.width / 2;
-    final rim = muted ? const Color(0xFFDCD6C8) : const Color(0xFFD9A43A);
-    final rimDark = muted ? const Color(0xFFC9C2B2) : const Color(0xFFB8861A);
-    final face = muted
-        ? [const Color(0xFFF1EEE6), const Color(0xFFE3DED2)]
-        : [const Color(0xFFFBE7A6), const Color(0xFFE8B83A)];
+    final (rim, rimDark, faceStart, faceEnd) =
+        muted ??
+        const (
+          Color(0xFFD9A43A),
+          Color(0xFFB8861A),
+          Color(0xFFFBE7A6),
+          Color(0xFFE8B83A),
+        );
 
     canvas.drawCircle(
       center.translate(0, radius * 0.06),
@@ -139,7 +143,7 @@ class _CoinPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: face,
+          colors: [faceStart, faceEnd],
         ).createShader(faceRect),
     );
     canvas.drawCircle(

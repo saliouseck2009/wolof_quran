@@ -203,7 +203,7 @@ class _DuelGameState extends State<_DuelGame>
       child: Scaffold(
         backgroundColor: c.surface,
         body: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.dark,
+          value: c.statusBar,
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -293,7 +293,7 @@ class _DuelGameState extends State<_DuelGame>
   });
 
   Widget _half(DuelPlayer player, double edge) {
-    final (background, ink) = QuizColors.recitTiles[player.index];
+    final (background, ink) = QuizColors.of(context).recitTiles[player.index];
     return Container(
       key: ValueKey('duel-half-${player.index + 1}'),
       color: background,
@@ -622,13 +622,13 @@ class _DuelGameState extends State<_DuelGame>
       size: 14,
       weight: FontWeight.w700,
       height: 1.3,
-      color: c.surface,
+      color: c.onFill,
     );
     return Container(
       key: ValueKey('duel-result-${player.index + 1}'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: right ? c.onSuccess : c.onError,
+        color: right ? c.successDeep : c.errorDeep,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -636,7 +636,7 @@ class _DuelGameState extends State<_DuelGame>
         children: [
           Icon(
             right ? Icons.check_rounded : Icons.close_rounded,
-            color: c.surface,
+            color: c.onFill,
             size: 20,
           ),
           Expanded(
@@ -828,9 +828,9 @@ class _AnswerWidgetState extends State<_Answer> {
         c.successBackground,
         c.success,
         c.success,
-        c.surface,
+        c.onFill,
       ),
-      _AnswerState.wrong => (c.errorBackground, c.error, c.error, c.surface),
+      _AnswerState.wrong => (c.errorBackground, c.error, c.error, c.onFill),
       _ => (c.surface, c.border, c.greenLight, c.green),
     };
     final onAnswer = widget.onAnswer;

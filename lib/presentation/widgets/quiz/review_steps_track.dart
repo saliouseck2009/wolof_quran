@@ -58,7 +58,7 @@ class ReviewStepsTrack extends StatelessWidget {
               ),
             ),
             child: passed
-                ? Icon(Icons.check_rounded, size: 18, color: c.surface)
+                ? Icon(Icons.check_rounded, size: 18, color: c.onFill)
                 : null,
           ),
           const SizedBox(height: 6),

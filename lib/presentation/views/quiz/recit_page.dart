@@ -73,7 +73,7 @@ class _RecitView extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.background,
       body: QuizStatusBar(
-        color: c.green,
+        color: c.greenHeader,
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
@@ -175,7 +175,7 @@ class _Header extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [c.green, c.greenDark],
+          colors: [c.greenHeader, c.greenDark],
         ),
       ),
       child: SafeArea(
@@ -187,7 +187,7 @@ class _Header extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.arrow_back_ios_new_rounded, color: c.surface),
+                icon: Icon(Icons.arrow_back_ios_new_rounded, color: c.onFill),
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               ),
               Padding(
@@ -217,7 +217,7 @@ class _Header extends StatelessWidget {
                                 style: QuizTextStyles.poppins(
                                   size: 28,
                                   weight: FontWeight.w700,
-                                  color: c.surface,
+                                  color: c.onFill,
                                 ),
                               ),
                               Text(
@@ -279,7 +279,7 @@ class _Header extends StatelessWidget {
                           value: progress,
                           minHeight: 8,
                           color: c.gold,
-                          backgroundColor: c.surface.withValues(alpha: 0.2),
+                          backgroundColor: c.onFill.withValues(alpha: 0.2),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -335,8 +335,8 @@ class _MancheRow extends StatelessWidget {
     final Widget marker = round.finished
         ? CircleAvatar(
             radius: 22,
-            backgroundColor: c.green,
-            child: Icon(Icons.check_rounded, color: c.surface),
+            backgroundColor: c.greenFill,
+            child: Icon(Icons.check_rounded, color: c.onFill),
           )
         : CircleAvatar(
             radius: 22,

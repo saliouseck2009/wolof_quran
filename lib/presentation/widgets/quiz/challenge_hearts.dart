@@ -5,8 +5,6 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 
 /// The lives of a challenge: full hearts, then outlined ones.
 class ChallengeHearts extends StatelessWidget {
-  static const Color red = Color(0xFFD5453A);
-
   const ChallengeHearts({
     super.key,
     required this.left,
@@ -48,7 +46,7 @@ class ChallengeHearts extends StatelessWidget {
             ),
             child: Icon(
               i < left ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-              color: red,
+              color: QuizColors.of(context).heart,
               size: _isRaised(i) ? size * 1.3 : size,
             ),
           ),
@@ -59,6 +57,9 @@ class ChallengeHearts extends StatelessWidget {
 
 /// The red « -1 » next to the hearts after a mistake.
 class LostLifeBadge extends StatelessWidget {
+  /// Under a white text, readable in both themes.
+  static const Color _red = Color(0xFFD5453A);
+
   const LostLifeBadge({super.key});
 
   @override
@@ -66,7 +67,7 @@ class LostLifeBadge extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: ChallengeHearts.red,
+        color: _red,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -74,7 +75,7 @@ class LostLifeBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w700,
-          color: QuizColors.of(context).surface,
+          color: QuizColors.of(context).onFill,
         ),
       ),
     ),

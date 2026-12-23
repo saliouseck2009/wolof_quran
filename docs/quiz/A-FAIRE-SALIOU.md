@@ -11,6 +11,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
   - vibrations ;
+  - thème sombre de l'app : chaque jeu, au soleil et le soir, textes bien lisibles ;
   - TalkBack et VoiceOver : choisir une réponse, une case des 114 sourates ;
   - Duel à deux : réponses simultanées, confort de la moitié haute, 20 secondes suffisantes pour lire un verset ;
   - épreuve : récitation et tafsir après une réponse ;
