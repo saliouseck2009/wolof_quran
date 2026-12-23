@@ -44,13 +44,13 @@ En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. A
 1. **N1** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). **Point d'arrêt** : Saliou l'essaie sur ses téléphones et règle le style (plus vif, plus calme) avant la suite.
 2. **N2** : pages, accueil, fins de partie, médailles et badges.
 3. **N3** : parcours de maîtrise, numéros, Défi, Duel.
-4. **N4** : sons, si A2 est validée.
+4. **N4** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
 
 Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune ne doit donc tourner sans fin, et chaque écran est aussi testé avec les animations réduites.
 
 ## 5. À trancher
 
-| # | Question | Recommandation |
+| # | Question | Décision (A2) ou recommandation (A1) |
 | --- | --- | --- |
 | A1 | Style ? | Vif sur les boutons et les récompenses, calme sur les versets. À régler au point d'arrêt de N1. |
-| A2 | Des sons courts (juste, faux, médaille) ? | Oui, discrets et sans musique (bois, papier), avec un réglage pour les couper, jamais pendant une récitation. Fichiers libres de droits, choisis par Saliou à l'écoute. |
+| A2 | Des sons courts (juste, faux, médaille) ? | **Oui, discrets** (Saliou, 23/12) : sans musique (bois, papier), avec un réglage pour les couper, jamais pendant une récitation. Fichiers libres de droits, choisis par Saliou à l'écoute. |
