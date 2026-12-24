@@ -132,7 +132,6 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('Espérance'), findsOneWidget);
     expect(find.text('La difficulté vient avec la facilité'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -166,7 +165,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Open'));
+    await tester.tap(find.text('Titre'));
     expect(opened, isTrue);
   });
 }

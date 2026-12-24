@@ -394,6 +394,13 @@ void _registerQuiz(SharedPreferences prefs) {
       locator<QuizClock>(),
     ),
   );
+  locator.registerLazySingleton<LoadDailyQuestionStatusUseCase>(
+    () => LoadDailyQuestionStatusUseCase(
+      locator<QuizRulesRepository>(),
+      locator<QuizProgressRepository>(),
+      locator<QuizClock>(),
+    ),
+  );
   locator.registerLazySingleton<QuizSettingsRepository>(
     () => QuizSettingsRepositoryImpl(prefs),
   );

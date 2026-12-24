@@ -813,22 +813,22 @@ void main() {
           audioManagementCubit: audioManagementCubit,
         );
 
+        // Above the app, as in main.dart: the download sheet opens on
+        // its own route and reads the same cubits.
         await tester.pumpWidget(
-          _buildLocalizedApp(
-            MultiBlocProvider(
-              providers: [
-                BlocProvider<QuranSettingsCubit>.value(
-                  value: quranSettingsCubit,
-                ),
-                BlocProvider<AudioManagementCubit>.value(
-                  value: audioManagementCubit,
-                ),
-                BlocProvider<AudioAvailabilityCubit>.value(
-                  value: availabilityCubit,
-                ),
-                BlocProvider<AyahPlaybackCubit>.value(value: ayahPlaybackCubit),
-              ],
-              child: const AyahPlayButton(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider<QuranSettingsCubit>.value(value: quranSettingsCubit),
+              BlocProvider<AudioManagementCubit>.value(
+                value: audioManagementCubit,
+              ),
+              BlocProvider<AudioAvailabilityCubit>.value(
+                value: availabilityCubit,
+              ),
+              BlocProvider<AyahPlaybackCubit>.value(value: ayahPlaybackCubit),
+            ],
+            child: _buildLocalizedApp(
+              const AyahPlayButton(
                 surahNumber: 2,
                 ayahNumber: 5,
                 surahName: 'Al-Baqara',
@@ -847,7 +847,9 @@ void main() {
         );
 
         await tester.tap(find.text('Download'));
-        await tester.pumpAndSettle();
+        // The sheet now shows an endless progress bar: no pumpAndSettle.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
 
         expect(audioManagementCubit.downloadCallCount, 1);
         expect(audioManagementCubit.lastReciterId, reciter.id);

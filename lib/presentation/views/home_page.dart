@@ -9,18 +9,24 @@ import '../../core/layout/content_constraint.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/bookmark_cubit.dart';
-import '../cubits/reading_goals_cubit.dart';
+import '../cubits/last_read_page_cubit.dart';
+import '../cubits/quiz/daily_question_status_cubit.dart';
+import '../../data/repositories/mushaf_repository.dart';
 import '../../domain/repositories/bookmark_repository.dart';
 import '../../service_locator.dart';
 import '../../domain/repositories/reminder_repository.dart';
 import '../../domain/repositories/quiz/quiz_rules_repository.dart';
+import '../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../cubits/reminder_home_cubit.dart';
 import '../widgets/reminder_home_entry.dart';
 import '../widgets/home_header.dart';
 import '../widgets/home_actions_grid.dart';
+import '../widgets/quiz/home_daily_question_card.dart';
 import '../widgets/reading_goals/home_reading_card.dart';
 import '../widgets/seasonal/ramadan_banner.dart';
 import '../utils/audio_error_formatter.dart';
+import '../utils/quiz_entry_visibility.dart';
+import 'quiz/quiz_loading.dart';
 import '../widgets/snackbar.dart';
 
 class HomePage extends StatelessWidget {
@@ -49,6 +55,14 @@ class HomePage extends StatelessWidget {
             locator<ReminderRepository>(),
             locator<QuizRulesRepository>(),
           )..load(locale),
+        ),
+        BlocProvider(
+          create: (_) => LastReadPageCubit(MushafRepository())..load(),
+        ),
+        BlocProvider(
+          create: (_) => DailyQuestionStatusCubit(
+            locator<LoadDailyQuestionStatusUseCase>(),
+          )..load(),
         ),
         BlocProvider(
           create: (context) => DailyInspirationCubit(
@@ -90,65 +104,109 @@ class HomePage extends StatelessWidget {
         ],
         child: Scaffold(
           backgroundColor: colorScheme.surface,
-          body: const SafeArea(child: _HomeBody()),
+          // The content scrolls up to the bottom edge of the screen.
+          body: const SafeArea(
+            bottom: false,
+            child: _HomeReload(child: _HomeBody()),
+          ),
         ),
       ),
     );
   }
 }
 
-/// The home content, laid out for the width of the window.
+/// Reads the reading position and the question of the day again when the
+/// home is back on screen: both change in the pages opened from here, and
+/// the question also changes with the day.
+class _HomeReload extends StatefulWidget {
+  final Widget child;
+
+  const _HomeReload({required this.child});
+
+  @override
+  State<_HomeReload> createState() => _HomeReloadState();
+}
+
+class _HomeReloadState extends State<_HomeReload> with ReloadOnReturn {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: onReturn);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  void onReturn() {
+    context.read<LastReadPageCubit>().load();
+    context.read<DailyQuestionStatusCubit>().load();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// The home content, laid out for the width of the window: the reading to
+/// resume, the menu, then what is new today.
 ///
 /// Compact and medium windows stack everything in one column; an
-/// expanded one (a tablet in landscape) puts the verse and the reading
-/// card beside the menu, so the whole home fits without scrolling.
+/// expanded one (a tablet in landscape) puts today's cards beside the
+/// reading card and the menu, so the whole home fits without scrolling.
 class _HomeBody extends StatelessWidget {
   const _HomeBody();
 
   static const double _margin = 24;
 
+  /// Between the reading card, the menu and today's cards.
+  static const double _gap = 22;
+
   @override
   Widget build(BuildContext context) {
     final sizeClass = WindowSizeClass.of(context);
-    final menu = BlocSelector<ReadingGoalsCubit, ReadingGoalsState, int?>(
-      selector: (state) => state.isLoading ? null : state.ongoing.length,
-      builder: (context, ongoingGoals) =>
-          HomeActionsGrid(ongoingGoals: ongoingGoals),
-    );
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
         _section(top: 16, child: const HomeHeader()),
         if (SeasonalTheme.of(context) == SeasonalTheme.ramadan)
-          _section(top: 20, child: const RamadanBanner()),
+          _section(top: 16, child: const RamadanBanner()),
         if (sizeClass == WindowSizeClass.expanded)
           _section(
-            top: 24,
-            child: Row(
+            top: 16,
+            child: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ReminderOrDailyCard(),
-                      SizedBox(height: 16),
                       HomeReadingCard(),
+                      SizedBox(height: _gap),
+                      HomeActionsGrid(),
                     ],
                   ),
                 ),
-                const SizedBox(width: 24),
-                Expanded(child: menu),
+                SizedBox(width: 24),
+                Expanded(child: _Today()),
               ],
             ),
           )
         else ...[
-          _section(top: 24, child: const ReminderOrDailyCard()),
           _section(top: 16, child: const HomeReadingCard()),
-          _section(top: 24, child: menu),
+          _section(top: _gap, child: const HomeActionsGrid()),
+          _section(top: _gap, child: const _Today()),
         ],
-        const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+        SliverPadding(
+          padding: EdgeInsets.only(
+            bottom: 40 + MediaQuery.paddingOf(context).bottom,
+          ),
+        ),
       ],
     );
   }
@@ -160,6 +218,39 @@ class _HomeBody extends StatelessWidget {
         padding: EdgeInsets.only(top: top),
         sliver: SliverToBoxAdapter(child: child),
       ),
+    );
+  }
+}
+
+/// « Aujourd'hui »: the question of the day, then the reminder (or the verse of
+/// the day). The question comes first: the verse can be long, and would push
+/// it off the screen.
+class _Today extends StatelessWidget {
+  const _Today();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            AppLocalizations.of(context)!.today,
+            style: TextStyle(
+              fontFamily: 'Poppins',
+              fontSize: 17,
+              height: 1.35,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.2,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (isQuizEntryVisible()) const HomeDailyQuestionCard(),
+        const ReminderOrDailyCard(),
+      ],
     );
   }
 }

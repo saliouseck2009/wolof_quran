@@ -376,7 +376,6 @@ void main() {
       );
       expect(find.text('Your daily reminder'), findsOneWidget);
       expect(find.text('Ease comes with hardship'), findsOneWidget);
-      expect(find.text('Hope · Ash Sharh 94:5-6'), findsOneWidget);
       expect(find.text('verse of day'), findsNothing);
     });
 

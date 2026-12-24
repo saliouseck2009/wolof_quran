@@ -2458,18 +2458,6 @@ abstract class AppLocalizations {
   /// **'Reading in progress'**
   String get homeReadingTitle;
 
-  /// Home card title when no goal exists
-  ///
-  /// In en, this message translates to:
-  /// **'Plan your Quran reading'**
-  String get homeReadingEmptyTitle;
-
-  /// Home card body when no goal exists
-  ///
-  /// In en, this message translates to:
-  /// **'Set a goal and know each day how many pages to read.'**
-  String get homeReadingEmptyBody;
-
   /// Link from the home card to the goals screen
   ///
   /// In en, this message translates to:
@@ -3226,30 +3214,6 @@ abstract class AppLocalizations {
   /// **'Choose an end date'**
   String get pickEndDateAction;
 
-  /// Short form of the pages still to read today, for the compact home strip
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 page today} other{{count} pages today}}'**
-  String readingPagesToday(int count);
-
-  /// Number of surahs, under the Surahs home tile
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 surah} other{{count} surahs}}'**
-  String surahCountLabel(int count);
-
-  /// Number of mushaf pages, under the Mushaf home tile
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
-  String mushafPageCountLabel(int count);
-
-  /// Number of ongoing reading goals, under the goals home tile
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 in progress} other{{count} in progress}}'**
-  String ongoingGoalsCount(int count);
-
   /// Label of the home card showing a random verse
   ///
   /// In en, this message translates to:
@@ -3453,12 +3417,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your daily reminder'**
   String get dailyReminderTitle;
-
-  /// No description provided for @dailyReminderOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get dailyReminderOpen;
 
   /// No description provided for @dailyReminderUnavailable.
   ///
@@ -3854,6 +3812,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Acceptance of deeds'**
   String get reminderThemeAcceptationDesOeuvres;
+
+  /// Name of the reading goals in the home menu, under its icon
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get homeGoals;
+
+  /// Small label of the home reading card before the first page
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading'**
+  String get startReading;
+
+  /// Button of the home reading card before the first page
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startReadingAction;
+
+  /// Button of the home reading card: reopens the mushaf where the reading stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeReading;
+
+  /// Title of the home card that opens the quiz question of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Question of the day'**
+  String get dailyQuestionTitle;
+
+  /// Under the question of the day card while it is not answered
+  ///
+  /// In en, this message translates to:
+  /// **'A new question is waiting for you'**
+  String get dailyQuestionWaiting;
+
+  /// Under the question of the day card once it is answered
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get dailyQuestionDone;
 }
 
 class _AppLocalizationsDelegate

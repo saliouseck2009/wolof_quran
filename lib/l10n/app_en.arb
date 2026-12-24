@@ -1787,14 +1787,6 @@
   "@homeReadingTitle": {
     "description": "Header of the home card showing the followed goal"
   },
-  "homeReadingEmptyTitle": "Plan your Quran reading",
-  "@homeReadingEmptyTitle": {
-    "description": "Home card title when no goal exists"
-  },
-  "homeReadingEmptyBody": "Set a goal and know each day how many pages to read.",
-  "@homeReadingEmptyBody": {
-    "description": "Home card body when no goal exists"
-  },
   "seeAllGoals": "All goals",
   "@seeAllGoals": {
     "description": "Link from the home card to the goals screen"
@@ -2153,14 +2145,6 @@
   "@pagesPerDayApprox": {"description": "Average pages per day, short", "placeholders": {"pages": {"type": "String"}}},
   "chooseShort": "Choose",
   "pickEndDateAction": "Choose an end date",
-  "readingPagesToday": "{count, plural, =1{1 page today} other{{count} pages today}}",
-  "@readingPagesToday": {"description": "Short form of the pages still to read today, for the compact home strip", "placeholders": {"count": {"type": "int"}}},
-  "surahCountLabel": "{count, plural, =1{1 surah} other{{count} surahs}}",
-  "@surahCountLabel": {"description": "Number of surahs, under the Surahs home tile", "placeholders": {"count": {"type": "int"}}},
-  "mushafPageCountLabel": "{count, plural, =1{1 page} other{{count} pages}}",
-  "@mushafPageCountLabel": {"description": "Number of mushaf pages, under the Mushaf home tile", "placeholders": {"count": {"type": "int"}}},
-  "ongoingGoalsCount": "{count, plural, =1{1 in progress} other{{count} in progress}}",
-  "@ongoingGoalsCount": {"description": "Number of ongoing reading goals, under the goals home tile", "placeholders": {"count": {"type": "int"}}},
   "verseOfTheDay": "Verse of the day",
   "@verseOfTheDay": {"description": "Label of the home card showing a random verse"},
   "listenAction": "Listen",
@@ -2228,7 +2212,6 @@
   "shareVideoCreate": "Create the video",
   "@shareVideoCreate": {"description": "Button once the surah audio is downloaded: goes on to build the verse video"},
   "dailyReminderTitle": "Your daily reminder",
-  "dailyReminderOpen": "Open",
   "dailyReminderUnavailable": "Reminder unavailable",
   "dailyReminderInvocationsTab": "Invocations",
   "reminderTabReminders": "Reminders",
@@ -2356,5 +2339,19 @@
   "reminderThemeParents": "Parents",
   "@reminderThemeParents": {"description": "Label of the reminder theme `parents`"},
   "reminderThemeAcceptationDesOeuvres": "Acceptance of deeds",
-  "@reminderThemeAcceptationDesOeuvres": {"description": "Label of the reminder theme `acceptation_des_oeuvres`"}
+  "@reminderThemeAcceptationDesOeuvres": {"description": "Label of the reminder theme `acceptation_des_oeuvres`"},
+  "homeGoals": "Goals",
+  "@homeGoals": {"description": "Name of the reading goals in the home menu, under its icon"},
+  "startReading": "Start reading",
+  "@startReading": {"description": "Small label of the home reading card before the first page"},
+  "startReadingAction": "Start",
+  "@startReadingAction": {"description": "Button of the home reading card before the first page"},
+  "resumeReading": "Resume",
+  "@resumeReading": {"description": "Button of the home reading card: reopens the mushaf where the reading stopped"},
+  "dailyQuestionTitle": "Question of the day",
+  "@dailyQuestionTitle": {"description": "Title of the home card that opens the quiz question of the day"},
+  "dailyQuestionWaiting": "A new question is waiting for you",
+  "@dailyQuestionWaiting": {"description": "Under the question of the day card while it is not answered"},
+  "dailyQuestionDone": "Done for today",
+  "@dailyQuestionDone": {"description": "Under the question of the day card once it is answered"}
 }

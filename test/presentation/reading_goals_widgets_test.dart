@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/config/theme/seasonal_theme.dart';
 import 'package:wolof_quran/core/config/theme/theme.dart';
 import 'package:wolof_quran/core/reading/local_date.dart';
+import 'package:wolof_quran/data/repositories/mushaf_repository.dart';
 import 'package:wolof_quran/domain/entities/reading_goal.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
+import 'package:wolof_quran/presentation/cubits/last_read_page_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/reading_goals_cubit.dart';
 import 'package:wolof_quran/presentation/views/reading_goals_page.dart';
 import 'package:wolof_quran/presentation/widgets/reading_goals/home_reading_card.dart';
@@ -49,29 +52,15 @@ void main() {
   );
 
   group('HomeReadingCard', () {
-    testWidgets('invites to create a goal when none exists', (tester) async {
-      final cubit = ReadingGoalsCubit(
-        repository: FakeReadingGoalRepository(),
-        today: () => today,
-        totalPages: 604,
-      );
-      addTearDown(cubit.close);
-      await cubit.load();
-
-      await tester.pumpWidget(
-        _wrap(cubit, const Scaffold(body: HomeReadingCard())),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Planifiez votre lecture du Coran'), findsOneWidget);
-      expect(find.text('Créer un objectif'), findsOneWidget);
-    });
-
-    testWidgets('shows the followed goal with today\'s quota', (tester) async {
-      final repository = FakeReadingGoalRepository()
-        ..goals['g1'] = goal('g1', 'Khatm Ramadan')
-        ..pages['g1'] = {for (var p = 1; p <= 10; p++) p: now}
-        ..activeGoalId = 'g1';
+    Future<void> pumpCard(
+      WidgetTester tester,
+      FakeReadingGoalRepository repository, {
+      int? lastPage,
+      ThemeData? theme,
+    }) async {
+      SharedPreferences.setMockInitialValues({
+        'mushaf_last_read_page': ?lastPage,
+      });
       final cubit = ReadingGoalsCubit(
         repository: repository,
         today: () => today,
@@ -79,55 +68,84 @@ void main() {
       );
       addTearDown(cubit.close);
       await cubit.load();
-
-      await tester.pumpWidget(
-        _wrap(cubit, const Scaffold(body: HomeReadingCard())),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Khatm Ramadan'), findsOneWidget);
-      expect(find.text('1 %'), findsOneWidget);
-      // Target 21, read 10 → 11 left.
-      expect(find.text('11 pages aujourd\'hui'), findsOneWidget);
-      expect(find.text('Page 11'), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.byType(MoonPhaseProgress), findsNothing);
-    });
-
-    testWidgets('fills a moon instead of the ring during Ramadan', (
-      tester,
-    ) async {
-      final repository = FakeReadingGoalRepository()
-        ..goals['g1'] = goal('g1', 'Khatm Ramadan')
-        ..pages['g1'] = {for (var p = 1; p <= 302; p++) p: now}
-        ..activeGoalId = 'g1';
-      final cubit = ReadingGoalsCubit(
-        repository: repository,
-        today: () => today,
-        totalPages: 604,
-      );
-      addTearDown(cubit.close);
-      await cubit.load();
-
       await tester.pumpWidget(
         _wrap(
           cubit,
-          const Scaffold(body: HomeReadingCard()),
-          theme: const MaterialTheme(season: SeasonalTheme.ramadan).light(),
+          BlocProvider(
+            create: (_) => LastReadPageCubit(MushafRepository())..load(),
+            child: const Scaffold(body: HomeReadingCard()),
+          ),
+          theme: theme,
         ),
       );
       await tester.pumpAndSettle();
+    }
+
+    FakeReadingGoalRepository khatm({required int pagesRead}) =>
+        FakeReadingGoalRepository()
+          ..goals['g1'] = goal('g1', 'Khatm Ramadan')
+          ..pages['g1'] = {for (var p = 1; p <= pagesRead; p++) p: now}
+          ..activeGoalId = 'g1';
+
+    testWidgets('without a goal, resumes the last page of the mushaf', (
+      tester,
+    ) async {
+      await pumpCard(tester, FakeReadingGoalRepository(), lastPage: 294);
+
+      expect(find.text('Continuer la lecture'), findsOneWidget);
+      expect(find.text('Al Kahf'), findsOneWidget);
+      expect(find.text('Page 294 · Lecture libre'), findsOneWidget);
+      expect(find.text('Reprendre'), findsOneWidget);
+      expect(find.text('Créer un objectif'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+    });
+
+    testWidgets('invites to start before the first page', (tester) async {
+      await pumpCard(tester, FakeReadingGoalRepository());
+
+      expect(find.text('Commencer la lecture'), findsOneWidget);
+      expect(find.text('Commencer'), findsOneWidget);
+      expect(find.text('Page 1 · Lecture libre'), findsOneWidget);
+    });
+
+    testWidgets('shows where the followed goal stands', (tester) async {
+      await pumpCard(tester, khatm(pagesRead: 293), lastPage: 12);
+
+      // The goal wins over the last page seen.
+      expect(find.text('Al Kahf'), findsOneWidget);
+      expect(find.text('Page 294 · Khatm Ramadan'), findsOneWidget);
+      expect(find.text('Reprendre'), findsOneWidget);
+      expect(find.text('Créer un objectif'), findsNothing);
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, closeTo(293 / 604, 0.001));
+      // Read aloud with the texts of the card.
+      expect(
+        find.bySemanticsLabel(RegExp(r'Al Kahf[^]*48\s%')),
+        findsOneWidget,
+      );
+      expect(find.byType(MoonPhaseProgress), findsNothing);
+    });
+
+    testWidgets('fills a moon instead of the bar during Ramadan', (
+      tester,
+    ) async {
+      await pumpCard(
+        tester,
+        khatm(pagesRead: 302),
+        theme: const MaterialTheme(season: SeasonalTheme.ramadan).light(),
+      );
 
       final moon = tester.widget<MoonPhaseProgress>(
         find.byType(MoonPhaseProgress),
       );
       expect(moon.fraction, 0.5);
-      // It carries the same localized percent as the ring.
+      // It carries the same localized percent as the bar.
       expect(moon.label, startsWith('50'));
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      // The rest of the strip does not change.
-      expect(find.text('Khatm Ramadan'), findsOneWidget);
-      expect(find.text('Page 303'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      // The rest of the card does not change.
+      expect(find.text('Page 303 · Khatm Ramadan'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

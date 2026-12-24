@@ -1438,13 +1438,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeReadingTitle => 'قراءة جارية';
 
   @override
-  String get homeReadingEmptyTitle => 'خطّط لقراءتك للقرآن';
-
-  @override
-  String get homeReadingEmptyBody =>
-      'حدد هدفًا واعرف كل يوم عدد الصفحات التي تقرؤها.';
-
-  @override
   String get seeAllGoals => 'كل الأهداف';
 
   @override
@@ -1917,58 +1910,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickEndDateAction => 'اختيار تاريخ الانتهاء';
 
   @override
-  String readingPagesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count صفحة اليوم',
-      few: '$count صفحات اليوم',
-      two: 'صفحتان اليوم',
-      one: 'صفحة واحدة اليوم',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String surahCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count سورة',
-      few: '$count سور',
-      two: 'سورتان',
-      one: 'سورة واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mushafPageCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count صفحة',
-      few: '$count صفحات',
-      two: 'صفحتان',
-      one: 'صفحة واحدة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ongoingGoalsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count هدفًا جاريًا',
-      few: '$count أهداف جارية',
-      two: 'هدفان جاريان',
-      one: 'هدف واحد جارٍ',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get verseOfTheDay => 'آية اليوم';
 
   @override
@@ -2088,9 +2029,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyReminderTitle => 'تذكيرك اليومي';
-
-  @override
-  String get dailyReminderOpen => 'فتح';
 
   @override
   String get dailyReminderUnavailable => 'التذكير غير متاح';
@@ -2317,4 +2255,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderThemeAcceptationDesOeuvres => 'قبول الأعمال';
+
+  @override
+  String get homeGoals => 'الأهداف';
+
+  @override
+  String get startReading => 'ابدأ القراءة';
+
+  @override
+  String get startReadingAction => 'ابدأ';
+
+  @override
+  String get resumeReading => 'متابعة';
+
+  @override
+  String get dailyQuestionTitle => 'سؤال اليوم';
+
+  @override
+  String get dailyQuestionWaiting => 'سؤال جديد في انتظارك';
+
+  @override
+  String get dailyQuestionDone => 'أجبت عن سؤال اليوم';
 }

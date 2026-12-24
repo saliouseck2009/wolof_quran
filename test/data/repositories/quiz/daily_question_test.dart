@@ -5,7 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_rules.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
+import 'package:wolof_quran/domain/repositories/quiz/quiz_rules_repository.dart';
+import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 
 import '../../../support/quiz/quiz_game_harness.dart';
 
@@ -88,11 +91,46 @@ void main() {
     expect(after.knowledgeKey, isNot(KnowledgeKey.recit('adam-AD01')));
   });
 
+  test('the app home follows the question of the day', () async {
+    final rules = _Rules(active: true);
+    final status = LoadDailyQuestionStatusUseCase(rules, h.progress, h.clock);
+    expect(await status(), DailyQuestionStatus.waiting);
+    // Asking does not pick the question.
+    expect(await h.progress.dailyPick(h.clock.today()), isNull);
+
+    final game = await h.startDaily();
+    expect(await status(), DailyQuestionStatus.waiting);
+    await h.answer(game, correct: false);
+    expect(await status(), DailyQuestionStatus.done);
+
+    h.nextDay();
+    expect(await status(), DailyQuestionStatus.waiting);
+
+    rules.active = false;
+    expect(await status(), DailyQuestionStatus.unavailable);
+  });
+
   test('the picks are erased with the quiz progress', () async {
     await h.pickDaily(h.clock.today());
     await h.progress.clear();
     expect(await h.progress.dailyPick(h.clock.today()), isNull);
   });
+}
+
+class _Rules implements QuizRulesRepository {
+  bool active;
+
+  _Rules({required this.active});
+
+  @override
+  Future<QuizRules> rules() async => QuizRules(
+    reviewStepsDays: const [1],
+    errorReturnStep: 1,
+    hintKeepsStep: true,
+    stars: const {},
+    games: {'question_du_jour': QuizGameRule(active: active, wave: 1)},
+    activeWaves: const {1},
+  );
 }
 
 Future<void> _withdraw(QuizGameHarness h, Set<String> ids) async {

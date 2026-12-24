@@ -7,6 +7,7 @@ import '../../../core/reading/local_date.dart';
 import '../../entities/quiz/progress/answer_outcome.dart';
 import '../../entities/quiz/progress/knowledge_key.dart';
 import '../../entities/quiz/progress/progress_rules.dart';
+import '../../entities/quiz/quiz_features.dart';
 import '../../entities/quiz/recits_catalog.dart';
 import '../../entities/quiz/session/quiz_session.dart';
 import '../../repositories/quiz/quiz_progress_repository.dart';
@@ -158,5 +159,41 @@ class StartDailyQuestionUseCase {
         updatedAt: now,
       ),
     );
+  }
+}
+
+/// Where the user stands with today's question.
+enum DailyQuestionStatus {
+  /// Switched off in the rules.
+  unavailable,
+
+  /// Not answered yet.
+  waiting,
+
+  /// Answered today.
+  done,
+}
+
+/// Tells the app home about today's question. It never picks the question,
+/// so it also works before the quiz content is installed.
+class LoadDailyQuestionStatusUseCase {
+  final QuizRulesRepository _rules;
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+
+  LoadDailyQuestionStatusUseCase(this._rules, this._progress, this._clock);
+
+  Future<DailyQuestionStatus> call() async {
+    final features = QuizFeatures(await _rules.rules());
+    if (!features.isAvailable(QuizFeature.dailyQuestion)) {
+      return DailyQuestionStatus.unavailable;
+    }
+    final session = await _progress.latestSession(
+      QuizSessionKind.dailyQuestion,
+      _clock.today().toIso(),
+    );
+    return session != null && session.answers.isNotEmpty
+        ? DailyQuestionStatus.done
+        : DailyQuestionStatus.waiting;
   }
 }

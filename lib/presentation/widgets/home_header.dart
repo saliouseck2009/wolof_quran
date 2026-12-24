@@ -12,25 +12,27 @@ class HomeHeader extends StatelessWidget {
 
     return Row(
       children: [
-        // AppIcon(accentGreen: accentGreen, colorScheme: colorScheme),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Icon(
-            Icons.auto_stories_outlined,
-            size: 50,
-            color: homeAccentColor(colorScheme),
-          ),
+        Icon(
+          Icons.auto_stories_outlined,
+          size: 34,
+          color: homeAccentColor(colorScheme),
         ),
-
-        const SizedBox(width: 12),
+        const SizedBox(width: 10),
         Expanded(
-          child: Text(
-            localizations.appTitle,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: colorScheme.onSurface,
-              letterSpacing: -0.3,
+          // On one line, whatever the screen and the text size.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              localizations.appTitle,
+              style: TextStyle(
+                fontFamily: 'Poppins',
+                fontSize: 20,
+                height: 1.3,
+                fontWeight: FontWeight.w700,
+                color: colorScheme.onSurface,
+                letterSpacing: -0.3,
+              ),
             ),
           ),
         ),
@@ -39,7 +41,8 @@ class HomeHeader extends StatelessWidget {
           tooltip: localizations.search,
           routeName: '/search',
         ),
-        const SizedBox(width: 8),
+        // 8 between the tiles: each has 2 more on its sides to tap.
+        const SizedBox(width: 4),
         _HeaderButton(
           icon: Icons.settings_outlined,
           tooltip: localizations.settings,
@@ -70,7 +73,7 @@ class _HeaderButton extends StatelessWidget {
       tooltip: tooltip,
       icon: Icon(
         icon,
-        color: colorScheme.onSurface.withValues(alpha: 0.75),
+        color: colorScheme.onSurface.withValues(alpha: 0.78),
         size: 20,
       ),
       style: IconButton.styleFrom(

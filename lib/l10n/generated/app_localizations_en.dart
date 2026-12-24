@@ -1422,13 +1422,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeReadingTitle => 'Reading in progress';
 
   @override
-  String get homeReadingEmptyTitle => 'Plan your Quran reading';
-
-  @override
-  String get homeReadingEmptyBody =>
-      'Set a goal and know each day how many pages to read.';
-
-  @override
   String get seeAllGoals => 'All goals';
 
   @override
@@ -1901,50 +1894,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickEndDateAction => 'Choose an end date';
 
   @override
-  String readingPagesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pages today',
-      one: '1 page today',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String surahCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count surahs',
-      one: '1 surah',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mushafPageCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pages',
-      one: '1 page',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ongoingGoalsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count in progress',
-      one: '1 in progress',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get verseOfTheDay => 'Verse of the day';
 
   @override
@@ -2065,9 +2014,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyReminderTitle => 'Your daily reminder';
-
-  @override
-  String get dailyReminderOpen => 'Open';
 
   @override
   String get dailyReminderUnavailable => 'Reminder unavailable';
@@ -2294,4 +2240,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderThemeAcceptationDesOeuvres => 'Acceptance of deeds';
+
+  @override
+  String get homeGoals => 'Goals';
+
+  @override
+  String get startReading => 'Start reading';
+
+  @override
+  String get startReadingAction => 'Start';
+
+  @override
+  String get resumeReading => 'Resume';
+
+  @override
+  String get dailyQuestionTitle => 'Question of the day';
+
+  @override
+  String get dailyQuestionWaiting => 'A new question is waiting for you';
+
+  @override
+  String get dailyQuestionDone => 'Done for today';
 }
