@@ -518,7 +518,8 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 - Suite complète : 1 969 tests réussis, aucun échec ; `fvm flutter analyze` vert. Après ce passage, une seule retouche (l'anneau de la collection, muet pour les lecteurs d'écran), vérifiée par 54 tests de pages.
 - Simulateur iPhone, thème sombre, contenu local avec tous les jeux ouverts : Al-Falaq (découvrir, mauvaise réponse, signaler), numéros 1 à 6 (mauvaise réponse, page de fin, retour à la collection), Al-Baqara (liste des étapes et première découverte, sans attente visible), sauvegarde et restauration.
 - Émulateur Android : installation, restauration du fichier de l'iPhone, création d'un fichier. Les parcours n'y ont pas été joués.
-- Pas fait : vrais téléphones, sauvegarde Google de la nuit, VoiceOver et TalkBack à l'oreille, version release.
+- App « Quiz TEST » reconstruite le 24/12 au matin (version release, `maitrise` ouverte, `epreuve` fermée) : sur l'émulateur Android, parcours, signalement, création et restauration d'un fichier marchent.
+- Pas fait : vrais téléphones, sauvegarde Google de la nuit, VoiceOver et TalkBack à l'oreille.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
