@@ -36,6 +36,7 @@ import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
 import 'quiz_prototype_page.dart';
 import 'quiz_settings_page.dart';
+import 'quiz_day_format.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recits_page.dart';
@@ -652,12 +653,11 @@ class _WeekLine extends StatelessWidget {
     required this.onRevision,
   });
 
-  static const _letters = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final due = home.dueReviews;
+    final letters = quizWeekLetters(texts.language);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -683,7 +683,7 @@ class _WeekLine extends StatelessWidget {
                     for (var i = 0; i < 7; i++)
                       _DayDot(
                         status: home.practice.week[i],
-                        letter: _letters[i],
+                        letter: letters[i],
                       ),
                   ],
                 ),

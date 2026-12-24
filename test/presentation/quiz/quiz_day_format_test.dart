@@ -26,6 +26,11 @@ void main() {
     expect(quizDayName(const LocalDate(2027, 1, 4), monday, 'fr'), '4 janvier');
   });
 
+  test('the letters of the week follow the language of the quiz', () {
+    expect(quizWeekLetters('fr').join(), 'LMMJVSD');
+    expect(quizWeekLetters('en').join(), 'MTWTFSS');
+  });
+
   test('the dates follow the language of the quiz', () {
     const from = LocalDate(2026, 11, 21);
     const to = LocalDate(2026, 11, 27);

@@ -26,6 +26,13 @@ String quizWeekdayShort(LocalDate day, String language) => DateFormat.E(
 String quizWeekdayLetter(DateTime day, String language) =>
     DateFormat('EEEEE', language).format(day).toUpperCase();
 
+/// The letters of a week, from Monday to Sunday.
+List<String> quizWeekLetters(String language) => [
+  // Monday 5 January 2026 and the days after it.
+  for (var i = 0; i < 7; i++)
+    quizWeekdayLetter(DateTime(2026, 1, 5 + i), language),
+];
+
 /// « 11 novembre », "November 11".
 String quizDate(DateTime day, String language) =>
     DateFormat.MMMMd(language).format(day);

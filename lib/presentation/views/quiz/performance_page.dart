@@ -410,10 +410,9 @@ class _WeekDots extends StatelessWidget {
 
   const _WeekDots({required this.week, required this.texts});
 
-  static const _letters = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-
   @override
   Widget build(BuildContext context) {
+    final letters = quizWeekLetters(texts.language);
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 8,
@@ -433,7 +432,7 @@ class _WeekDots extends StatelessWidget {
                   PracticeDayStatus.upcoming => QuizTextKeys.performancesJourAVenir,
                 })}',
             excludeSemantics: true,
-            child: _Dot(status: week[i], letter: _letters[i]),
+            child: _Dot(status: week[i], letter: letters[i]),
           ),
       ],
     );

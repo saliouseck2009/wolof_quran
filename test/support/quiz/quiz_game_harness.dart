@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
@@ -329,6 +330,8 @@ class QuizGameHarness {
     Set<String> enabledGames = const {},
   }) async {
     registerFakeBackups();
+    // As in main.dart: the home writes the letters of the days.
+    await initializeDateFormatting();
     return QuizGameHarness._(
       await InstalledDist.create(packIds: packIds, enabledGames: enabledGames),
       await TestDatabase.open(),
