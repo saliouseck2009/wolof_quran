@@ -14,7 +14,7 @@ class MemorisationRepositoryImpl implements MemorisationRepository {
     : _loader = InstalledPackLoader(
         store,
         'memorisation',
-        (json, content) => (
+        (json, content, _) => (
           content.contentVersion,
           [
             for (final row

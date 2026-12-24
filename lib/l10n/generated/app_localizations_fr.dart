@@ -1097,6 +1097,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quizLanguageNotice => 'Le quiz est en français pour l’instant.';
+
+  @override
   String get quizTile => 'Quiz';
 
   @override

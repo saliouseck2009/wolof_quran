@@ -7,26 +7,27 @@ import 'package:quran/quran.dart' as quran;
 ///
 /// - Arabic: the `quran` package (same text as the verified source, only
 ///   the encoding differs), shown with the `Hafs` font.
-/// - French: the `textes_fr` of the content pack (Hamidullah, Quran.ai
-///   edition), never the translation of the `quran` package, which is
-///   another edition. A missing French text is left out and logged.
+/// - Translation, in the language of the quiz. In French, the `textes_fr`
+///   of the content pack (Hamidullah, Quran.ai edition), never the one of
+///   the `quran` package, which is another edition; in English, Saheeh
+///   International. A missing translation is left out and logged.
 class VerseTextService {
-  final String? Function(int surah, int ayah) _frenchVerse;
-  final void Function(int surah, int ayah) _onMissingFrench;
+  final String? Function(int surah, int ayah) _translation;
+  final void Function(int surah, int ayah) _onMissing;
 
-  /// [frenchVerse] usually is `RecitsCatalog.frenchVerse`.
+  /// [translation] usually is `RecitsCatalog.translation`.
   VerseTextService({
-    required String? Function(int surah, int ayah) frenchVerse,
-    void Function(int surah, int ayah)? onMissingFrench,
-  }) : _frenchVerse = frenchVerse,
-       _onMissingFrench = onMissingFrench ?? _logMissingFrench;
+    required String? Function(int surah, int ayah) translation,
+    void Function(int surah, int ayah)? onMissing,
+  }) : _translation = translation,
+       _onMissing = onMissing ?? _logMissing;
 
   String arabic(int surah, int ayah) => quran.getVerse(surah, ayah);
 
-  /// Null when the pack has no French text for this verse.
-  String? french(int surah, int ayah) {
-    final text = _frenchVerse(surah, ayah);
-    if (text == null) _onMissingFrench(surah, ayah);
+  /// Null when the content has no translation of this verse.
+  String? translation(int surah, int ayah) {
+    final text = _translation(surah, ayah);
+    if (text == null) _onMissing(surah, ayah);
     return text;
   }
 
@@ -46,12 +47,12 @@ class VerseTextService {
         surah: surah,
         ayah: current,
         arabic: arabic(surah, current),
-        french: french(surah, current),
+        translation: translation(surah, current),
       ),
   ];
 
-  static void _logMissingFrench(int surah, int ayah) {
-    if (kDebugMode) log('VerseTextService: no French text for $surah:$ayah');
+  static void _logMissing(int surah, int ayah) {
+    if (kDebugMode) log('VerseTextService: no translation of $surah:$ayah');
   }
 }
 
@@ -62,13 +63,13 @@ class QuizVerseText {
   final int ayah;
   final String arabic;
 
-  /// Null when the content has no French text for this verse.
-  final String? french;
+  /// Null when the content has no translation of this verse.
+  final String? translation;
 
   const QuizVerseText({
     required this.surah,
     required this.ayah,
     required this.arabic,
-    required this.french,
+    required this.translation,
   });
 }

@@ -100,7 +100,7 @@ String numberStateText(QuizTexts texts, CollectedSurah surah) =>
       ),
       final number when number.isConfirmed => texts.of(
         QuizTextKeys.numerosFicheSu,
-        {'date': medalDate(number.confirmedOn!.toDateTime())},
+        {'date': medalDate(number.confirmedOn!.toDateTime(), texts)},
       ),
       final number when number.isLearned => texts.of(
         QuizTextKeys.numerosFicheAConfirmer,

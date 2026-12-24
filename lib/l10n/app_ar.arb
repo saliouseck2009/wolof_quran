@@ -330,6 +330,10 @@
   "chooseLastVerse": "اختر الآية الأخيرة",
   "searchSurahOrNumber": "ابحث عن سورة أو رقم",
   "verseCountShort": "{count} آية",
+  "quizLanguageNotice": "الاختبار بالفرنسية فقط في الوقت الحالي.",
+  "@quizLanguageNotice": {
+    "description": "At the top of the quiz, when the app is in a language the quiz does not have yet"
+  },
   "quizTile": "اختبار",
   "readingGoals": "أهدافي",
   "readingGoalsSubtitle": "خطّط لختمتك",

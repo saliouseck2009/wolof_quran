@@ -10,6 +10,7 @@ import '../../../domain/entities/quiz/installed_quiz_content.dart';
 import '../../../domain/entities/quiz/quiz_bootstrap_texts.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/repositories/quiz/quiz_content_repository.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../service_locator.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
@@ -121,7 +122,10 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    const texts = quizBootstrapTexts;
+    // No rules yet to say the language of the quiz: the one of the app.
+    final texts = quizBootstrapTexts(
+      AppLocalizations.of(context)?.localeName ?? 'fr',
+    );
     return Scaffold(
       backgroundColor: c.background,
       body: SafeArea(
@@ -207,17 +211,22 @@ class _QuizEntryPageState extends State<QuizEntryPage> {
   }
 }
 
-/// Megabytes as the mockup writes them: one decimal, French comma. A size
+/// Megabytes as the mockup writes them: one decimal, « 1,8 » or "1.8". A size
 /// to download shows at least « 0,1 » ([atLeastATenth]); bytes already
 /// downloaded are rounded down, so the count never runs ahead of the bar.
-String formatQuizMegabytes(int bytes, {bool atLeastATenth = true}) {
+String formatQuizMegabytes(
+  int bytes, {
+  bool atLeastATenth = true,
+  String language = 'fr',
+}) {
   if (bytes <= 0) return '0';
   final tenths = atLeastATenth
       ? (bytes / 100000).round().clamp(1, 1 << 30)
       : bytes ~/ 100000;
   final whole = tenths ~/ 10;
   final decimal = tenths % 10;
-  return decimal == 0 ? '$whole' : '$whole,$decimal';
+  if (decimal == 0) return '$whole';
+  return language == 'fr' ? '$whole,$decimal' : '$whole.$decimal';
 }
 
 class _Header extends StatelessWidget {
@@ -325,12 +334,19 @@ class _Preparing extends StatelessWidget {
                         Text(
                           texts.of(QuizTextKeys.contenuPrepTaille, {
                             'fait': ready
-                                ? formatQuizMegabytes(total)
+                                ? formatQuizMegabytes(
+                                    total,
+                                    language: texts.language,
+                                  )
                                 : formatQuizMegabytes(
                                     doneBytes,
                                     atLeastATenth: false,
+                                    language: texts.language,
                                   ),
-                            'total': formatQuizMegabytes(total),
+                            'total': formatQuizMegabytes(
+                              total,
+                              language: texts.language,
+                            ),
                           }),
                           style: QuizTextStyles.poppins(
                             size: 13.5,

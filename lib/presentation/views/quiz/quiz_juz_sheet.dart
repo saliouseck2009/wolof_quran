@@ -6,13 +6,13 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'quiz_day_format.dart';
 
-/// « 9,4 Mo »: decimal megabytes, one decimal, French comma.
-String quizMegabytes(QuizTexts texts, int bytes) =>
-    texts.of(QuizTextKeys.audioMo, {'n': quizMegabyteNumber(bytes)});
-
-String quizMegabyteNumber(int bytes) =>
-    (bytes / 1000000).toStringAsFixed(1).replaceAll('.', ',');
+/// « 9,4 Mo ».
+String quizMegabytes(QuizTexts texts, int bytes) => texts.of(
+  QuizTextKeys.audioMo,
+  {'n': quizMegabyteNumber(bytes, texts.language)},
+);
 
 enum QuizJuzChoice { download, play }
 

@@ -74,6 +74,7 @@ import 'core/services/reading_reminder_service.dart';
 import 'data/datasources/remote_config_service.dart';
 
 // Quiz
+import 'core/config/localization/localization_service.dart';
 import 'core/quiz/quiz_clock.dart';
 import 'core/mushaf/mushaf_fonts.dart';
 import 'core/services/app_info_service.dart';
@@ -128,6 +129,7 @@ import 'domain/usecases/quiz/daily_question_usecases.dart';
 import 'domain/usecases/quiz/medal_usecases.dart';
 import 'domain/usecases/quiz/quiz_game_usecases.dart';
 import 'domain/usecases/quiz/quiz_home_usecase.dart';
+import 'domain/usecases/quiz/quiz_language_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/collection_usecases.dart';
 import 'domain/usecases/quiz/mastery_usecases.dart';
@@ -359,11 +361,23 @@ void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<QuizRulesRepository>(
     () => QuizRulesRepositoryImpl(locator<QuizContentStore>()),
   );
+  locator.registerLazySingleton<QuizLanguageUseCase>(
+    () => QuizLanguageUseCase(
+      () async => (await LocalizationService.getCurrentLocale()).languageCode,
+      locator<QuizRulesRepository>(),
+    ),
+  );
   locator.registerLazySingleton<QuizTextsRepository>(
-    () => QuizTextsRepositoryImpl(locator<QuizContentStore>()),
+    () => QuizTextsRepositoryImpl(
+      locator<QuizContentStore>(),
+      language: locator<QuizLanguageUseCase>().call,
+    ),
   );
   locator.registerLazySingleton<RecitsRepository>(
-    () => RecitsRepositoryImpl(locator<QuizContentStore>()),
+    () => RecitsRepositoryImpl(
+      locator<QuizContentStore>(),
+      language: locator<QuizLanguageUseCase>().call,
+    ),
   );
   locator.registerLazySingleton<DevineRepository>(
     () => DevineRepositoryImpl(locator<QuizContentStore>()),
@@ -375,13 +389,19 @@ void _registerQuiz(SharedPreferences prefs) {
     ),
   );
   locator.registerLazySingleton<SurahFactsRepository>(
-    () => SurahFactsRepositoryImpl(locator<QuizContentStore>()),
+    () => SurahFactsRepositoryImpl(
+      locator<QuizContentStore>(),
+      language: locator<QuizLanguageUseCase>().call,
+    ),
   );
   locator.registerLazySingleton<MemorisationRepository>(
     () => MemorisationRepositoryImpl(locator<QuizContentStore>()),
   );
   locator.registerLazySingleton<EpreuveRepository>(
-    () => EpreuveRepositoryImpl(locator<QuizContentStore>()),
+    () => EpreuveRepositoryImpl(
+      locator<QuizContentStore>(),
+      language: locator<QuizLanguageUseCase>().call,
+    ),
   );
   locator.registerLazySingletonAsync<QuizDevineLocalDataSource>(
     () async =>

@@ -8,11 +8,7 @@ import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-
-/// « 9,4 »: decimal megabytes with one decimal and a French comma, as in
-/// the mockups (9 381 600 bytes).
-String quizMegabyteNumber(int bytes) =>
-    (bytes / 1000000).toStringAsFixed(1).replaceAll('.', ',');
+import 'quiz_day_format.dart';
 
 /// The first series is playable as soon as its excerpts are cached.
 class QuizAudioPrepPage extends StatelessWidget {
@@ -97,8 +93,11 @@ class QuizAudioPrepPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   Semantics(
                     label: texts.of(QuizTextKeys.audioPrepTaille, {
-                      'fait': quizMegabyteNumber(downloadedBytes),
-                      'total': quizMegabyteNumber(totalBytes),
+                      'fait': quizMegabyteNumber(
+                        downloadedBytes,
+                        texts.language,
+                      ),
+                      'total': quizMegabyteNumber(totalBytes, texts.language),
                     }),
                     child: LinearProgressIndicator(
                       value: progress,
@@ -111,8 +110,11 @@ class QuizAudioPrepPage extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     texts.of(QuizTextKeys.audioPrepTaille, {
-                      'fait': quizMegabyteNumber(downloadedBytes),
-                      'total': quizMegabyteNumber(totalBytes),
+                      'fait': quizMegabyteNumber(
+                        downloadedBytes,
+                        texts.language,
+                      ),
+                      'total': quizMegabyteNumber(totalBytes, texts.language),
                     }),
                     textAlign: TextAlign.end,
                     style: QuizTextStyles.poppins(size: 13, color: c.inkMuted),

@@ -18,6 +18,7 @@ import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'memorisation_game_page.dart';
+import 'quiz_day_format.dart';
 import 'quiz_juz_sheet.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -553,7 +554,7 @@ class _ZoneViewState extends State<_ZoneView> {
         : lot.pending
         ? _texts.of(QuizTextKeys.memorisationRecitationEnCours, {
             ...n,
-            'fait': quizMegabyteNumber(lot.cachedBytes),
+            'fait': quizMegabyteNumber(lot.cachedBytes, _texts.language),
             'total': quizMegabytes(_texts, lot.totalBytes),
           })
         : _texts.of(QuizTextKeys.memorisationRecitationATelecharger, {
@@ -638,8 +639,12 @@ class _ZoneViewState extends State<_ZoneView> {
               key: ValueKey('memo-widen-${zone.kind.id}'),
               label: zone.kind == MemoZoneKind.surah
                   ? _texts.of(QuizTextKeys.memorisationElargirVoisines)
+                  : zone.kind == MemoZoneKind.juz && zone.numbers.length == 1
+                  ? _texts.of(QuizTextKeys.memorisationElargirJuz, {
+                      'n': zone.numbers.single,
+                    })
                   : _texts.of(QuizTextKeys.memorisationElargirZone, {
-                      'zone': _name(zone).replaceFirst('Juz', 'le juz'),
+                      'zone': _name(zone),
                     }),
               color: c.green,
               onPressed: () => setState(() => _select(zone)),

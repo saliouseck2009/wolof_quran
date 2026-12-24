@@ -33,7 +33,19 @@ class QuizJson {
     throw FormatException('$where: "$key" must be a list');
   }
 
-  /// The French text of a `{"fr": …}` object.
-  static String french(Map json, String key, String where) =>
-      string(map(json, key, where), 'fr', '$where.$key');
+  /// The text of a `{"fr": …, "en": …}` object in [language], in French
+  /// when it is not translated.
+  static String text(Map json, String key, String language, String where) =>
+      ofLanguage(map(json, key, where), language, '$where.$key');
+
+  static String ofLanguage(Map texts, String language, String where) {
+    final translated = texts[language];
+    return translated is String ? translated : string(texts, 'fr', where);
+  }
+
+  /// A field whose translation stands next to it: `titre`, `titre_en`.
+  static String field(Map json, String key, String language, String where) {
+    final translated = json['${key}_$language'];
+    return translated is String ? translated : string(json, key, where);
+  }
 }

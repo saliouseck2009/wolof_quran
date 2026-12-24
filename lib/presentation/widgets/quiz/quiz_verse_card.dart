@@ -33,7 +33,7 @@ class QuizVerseCard extends StatelessWidget {
     required this.surah,
     required this.ayah,
     required this.reference,
-    this.french,
+    this.translation,
     required this.texts,
     required this.audio,
     this.tone = QuizVerseTone.plain,
@@ -47,7 +47,7 @@ class QuizVerseCard extends StatelessWidget {
   final String reference;
 
   /// Its translation, when the game has it.
-  final String? french;
+  final String? translation;
   final QuizTexts texts;
   final ReminderAudio? audio;
   final QuizVerseTone tone;
@@ -105,10 +105,10 @@ class QuizVerseCard extends StatelessWidget {
             textAlign: TextAlign.right,
             style: QuizTextStyles.arabic(size: 24, color: c.ink),
           ),
-          if (french case final french?) ...[
+          if (translation case final translation?) ...[
             const SizedBox(height: 6),
             Text(
-              french,
+              translation,
               style: QuizTextStyles.poppins(
                 size: 14,
                 color: c.inkBody,

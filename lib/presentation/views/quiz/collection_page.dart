@@ -898,7 +898,7 @@ class SurahCardPage extends StatelessWidget {
 String _medalText(MasteryOverview path, QuizTexts texts) =>
     switch (path.medalAt) {
       final earned? => texts.of(QuizTextKeys.maitriseFicheGagnee, {
-        'date': medalDate(earned),
+        'date': medalDate(earned, texts),
       }),
       null when path.started => confirmedText(
         texts,

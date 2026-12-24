@@ -23,6 +23,7 @@ import '../../widgets/quiz/quiz_verse_box.dart';
 import '../mushaf_page.dart';
 import 'devine_audio_controller.dart';
 import 'devine_end_page.dart';
+import 'devine_level_name.dart';
 import 'quiz_audio_views.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
@@ -418,7 +419,10 @@ class _DevinePageState extends State<DevinePage> {
         answerEnabled: AlwaysStoppedAnimation(!isListening || audioReady),
         cardLabel: (state) {
           final level = copy.of(QuizTextKeys.devineNiveau, {
-            'niveau': state.item?.context['level'] ?? 'facile',
+            'niveau': devineLevelInText(
+              copy,
+              state.item?.context['level'] ?? 'facile',
+            ),
           });
           final count = copy.of(QuizTextKeys.devineCompteur, {
             'n': state.number,

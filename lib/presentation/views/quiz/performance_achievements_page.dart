@@ -295,7 +295,7 @@ class _BadgeTile extends StatelessWidget {
                   if (earnedAt != null)
                     Text(
                       texts.of(QuizTextKeys.performancesBadgeObtenu, {
-                        'date': medalDate(earnedAt),
+                        'date': medalDate(earnedAt, texts),
                       }),
                       style: QuizTextStyles.poppins(
                         size: 12.5,

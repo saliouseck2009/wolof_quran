@@ -10,12 +10,16 @@ class QuizTextsRepositoryImpl implements QuizTextsRepository {
 
   final InstalledPackLoader<QuizTexts> _loader;
 
-  QuizTextsRepositoryImpl(QuizContentStore store)
-    : _loader = InstalledPackLoader(
-        store,
-        packId,
-        (json, _) => QuizTextsModel.fromJson(json),
-      );
+  QuizTextsRepositoryImpl(
+    QuizContentStore store, {
+    QuizLanguageReader? language,
+  }) : _loader = InstalledPackLoader(
+         store,
+         packId,
+         (json, _, language) =>
+             QuizTextsModel.fromJson(json, language: language),
+         language: language,
+       );
 
   @override
   Future<QuizTexts> texts() async =>

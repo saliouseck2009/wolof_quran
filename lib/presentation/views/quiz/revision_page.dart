@@ -269,7 +269,11 @@ class _RevisionView extends StatelessWidget {
                       if (empty && start.nextDue != null)
                         Text(
                           texts.of(QuizTextKeys.etatsVidesRevisionProchaine, {
-                            'jour': quizDayName(start.nextDue!, start.today),
+                            'jour': quizDayName(
+                              start.nextDue!,
+                              start.today,
+                              texts.language,
+                            ),
                             'n': start.nextDueCount,
                           }),
                           key: const ValueKey('next-revision'),
@@ -348,7 +352,7 @@ class _RevisionView extends StatelessWidget {
         if (card.lastWrongDate != null) card.lastWrongDate!,
     ]..sort();
     if (days.isEmpty) return '';
-    final day = quizDayName(days.last, start.today);
+    final day = quizDayName(days.last, start.today, texts.language);
     return start.due.length == 1
         ? texts.of(QuizTextKeys.jeuxRevisionManqueeUne, {'jour': day})
         : texts.of(QuizTextKeys.jeuxRevisionManquees, {'jour': day});
@@ -405,7 +409,7 @@ class _CardRow extends StatelessWidget {
                 if (missed != null)
                   Text(
                     texts.of(QuizTextKeys.jeuxRevisionLigneManquee, {
-                      'jour': quizDayName(missed, today),
+                      'jour': quizDayName(missed, today, texts.language),
                     }),
                     style: QuizTextStyles.poppins(size: 14, color: c.ink),
                   ),

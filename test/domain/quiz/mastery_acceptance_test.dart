@@ -14,6 +14,14 @@ import 'package:wolof_quran/domain/entities/quiz/quiz_rules.dart';
 import '../../support/quiz/installed_dist.dart';
 
 void main() {
+  // The state of a verse does not depend on the language, but its wrong
+  // answers do: two verses may read the same in one of them only.
+  for (final language in ['fr', 'en']) {
+    group('In $language:', () => _path(language));
+  }
+}
+
+void _path(String language) {
   late InstalledDist dist;
   late MasteryCatalog catalog;
   late MasteryPlan plan;
@@ -23,9 +31,12 @@ void main() {
 
   setUpAll(() async {
     dist = await InstalledDist.create(packIds: ['regles', 'textes', 'epreuve']);
-    final epreuve = await EpreuveRepositoryImpl(dist.store).catalog();
+    final epreuve = await EpreuveRepositoryImpl(
+      dist.store,
+      language: () async => language,
+    ).catalog();
     catalog = MasteryCatalog(
-      translation: epreuve.frenchVerses,
+      translation: epreuve.translations,
       isolatedLetters: epreuve.isolatedLetters,
     );
     plan = MasteryPlan(catalog, rules);

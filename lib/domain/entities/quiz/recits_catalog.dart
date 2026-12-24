@@ -166,7 +166,7 @@ class RecitsCatalog {
   /// Questions in the pack before the withdrawals.
   final int packQuestionCount;
 
-  final Map<String, String> _frenchVerses;
+  final Map<String, String> _translations;
   final Map<String, Recit> _recitsById;
   final Map<String, Manche> _manchesById;
   final Map<String, RecitQuestion> _questionsById;
@@ -177,11 +177,11 @@ class RecitsCatalog {
     required this.manches,
     required this.questions,
     required this.packQuestionCount,
-    required Map<String, String> frenchVerses,
+    required Map<String, String> translations,
   }) : recits = List.unmodifiable(
          [...recits]..sort((a, b) => a.order.compareTo(b.order)),
        ),
-       _frenchVerses = frenchVerses,
+       _translations = translations,
        _recitsById = {for (final recit in recits) recit.id: recit},
        _manchesById = {for (final manche in manches) manche.id: manche},
        _questionsById = {
@@ -221,7 +221,7 @@ class RecitsCatalog {
       if (question.factId == factId) question,
   ]..sort((a, b) => a.variant.compareTo(b.variant));
 
-  /// French text of a verse (Hamidullah, Quran.ai edition), or null when
+  /// Translation of a verse in the language of the quiz, or null when
   /// the pack does not carry it.
-  String? frenchVerse(int surah, int ayah) => _frenchVerses['$surah:$ayah'];
+  String? translation(int surah, int ayah) => _translations['$surah:$ayah'];
 }

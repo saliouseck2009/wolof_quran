@@ -5,7 +5,7 @@ import '../../datasources/quiz/quiz_content_store.dart';
 
 class DevineRepositoryImpl implements DevineRepository {
   DevineRepositoryImpl(QuizContentStore store)
-    : _loader = InstalledPackLoader(store, 'devine', (json, content) {
+    : _loader = InstalledPackLoader(store, 'devine', (json, content, _) {
         final raw = json['extraits'] as List;
         return DevineCatalog(
           contentVersion: content.contentVersion,

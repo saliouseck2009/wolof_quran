@@ -677,7 +677,7 @@ class _HelpBar extends StatelessWidget {
   }
 }
 
-/// FunQVerset: the hint verse in Arabic and French.
+/// FunQVerset: the hint verse in Arabic and its translation.
 class QuizVerseSheet extends StatelessWidget {
   final int surah;
   final int ayah;
@@ -695,7 +695,7 @@ class QuizVerseSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final french = verses.french(surah, ayah);
+    final translation = verses.translation(surah, ayah);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -734,10 +734,10 @@ class QuizVerseSheet extends StatelessWidget {
                 textDirection: TextDirection.rtl,
                 style: QuizTextStyles.arabic(size: 24, color: c.ink),
               ),
-              if (french != null) ...[
+              if (translation != null) ...[
                 Divider(color: c.warmBorder, height: 24),
                 Text(
-                  french,
+                  translation,
                   style: QuizTextStyles.poppins(
                     size: 14.5,
                     color: c.ink,

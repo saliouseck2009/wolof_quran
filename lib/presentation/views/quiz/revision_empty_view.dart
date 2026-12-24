@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/reading/local_date.dart';
@@ -237,10 +236,7 @@ class _NextRevision extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final weekday = DateFormat(
-      'EEE',
-      'fr',
-    ).format(day.toDateTime()).replaceAll('.', '').toUpperCase();
+    final weekday = quizWeekdayShort(day, texts.language);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -286,7 +282,7 @@ class _NextRevision extends StatelessWidget {
               children: [
                 Text(
                   texts.of(QuizTextKeys.etatsVidesRevisionProchaineTitre, {
-                    'jour': quizDayName(day, today),
+                    'jour': quizDayName(day, today, texts.language),
                   }),
                   style: QuizTextStyles.poppins(
                     weight: FontWeight.w700,

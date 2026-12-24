@@ -304,7 +304,7 @@ class _Message extends StatelessWidget {
         surah.medalAt == null
             ? null
             : texts.of(QuizTextKeys.maitriseGagnee, {
-                'date': medalDate(surah.medalAt!),
+                'date': medalDate(surah.medalAt!, texts),
               }),
         texts.of(QuizTextKeys.maitriseGagneeTexte),
       ),
@@ -725,7 +725,7 @@ class _DiscoverState extends State<_Discover> {
                   surah: surah,
                   ayah: _ayah,
                   reference: '${widget.verses.name} · $ref',
-                  french: catalog.translation[ref],
+                  translation: catalog.translation[ref],
                   texts: texts,
                   audio: _audio,
                 ),

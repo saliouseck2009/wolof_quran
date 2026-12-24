@@ -56,8 +56,14 @@ class QuizGameHarness {
   final TestDatabase database;
   DateTime now;
 
+  /// The language of the quiz, read at each load as in the app.
+  String language = 'fr';
+
   late final QuizClock clock = QuizClock(clock: Clock(() => now));
-  late final RecitsRepositoryImpl recits = RecitsRepositoryImpl(dist.store);
+  late final RecitsRepositoryImpl recits = RecitsRepositoryImpl(
+    dist.store,
+    language: () async => language,
+  );
   late final QuizRulesRepositoryImpl rules = QuizRulesRepositoryImpl(
     dist.store,
   );
@@ -85,6 +91,7 @@ class QuizGameHarness {
   );
   late final SurahFactsRepositoryImpl surahFacts = SurahFactsRepositoryImpl(
     dist.store,
+    language: () async => language,
   );
   late final LoadCollectionUseCase collection = LoadCollectionUseCase(
     surahFacts,
@@ -93,7 +100,10 @@ class QuizGameHarness {
     rules,
     clock,
   );
-  late final EpreuveRepositoryImpl epreuve = EpreuveRepositoryImpl(dist.store);
+  late final EpreuveRepositoryImpl epreuve = EpreuveRepositoryImpl(
+    dist.store,
+    language: () async => language,
+  );
 
   /// Seed of the games of the mastery path.
   int masterySeed = 41;
@@ -133,6 +143,7 @@ class QuizGameHarness {
   /// One for every game, as in the app: its texts are read once.
   late final QuizTextsRepositoryImpl textsRepository = QuizTextsRepositoryImpl(
     dist.store,
+    language: () async => language,
   );
 
   late final NumberItems numberItems = NumberItems(

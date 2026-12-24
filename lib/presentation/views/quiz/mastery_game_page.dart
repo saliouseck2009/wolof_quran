@@ -261,7 +261,7 @@ class _MasteryGameState extends State<_MasteryGame> {
         reference: surah == item.link.surah
             ? '${_game.name} · ${refs[i]}'
             : '${quran.getSurahName(surah)} · ${refs[i]}',
-        french: _game.translation[refs[i]],
+        translation: _game.translation[refs[i]],
         texts: _texts,
         audio: _audio,
         tone: tone,

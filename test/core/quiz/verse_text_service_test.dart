@@ -21,17 +21,20 @@ void main() {
   setUp(() {
     missing = [];
     service = VerseTextService(
-      frenchVerse: catalog.frenchVerse,
-      onMissingFrench: (surah, ayah) => missing.add('$surah:$ayah'),
+      translation: catalog.translation,
+      onMissing: (surah, ayah) => missing.add('$surah:$ayah'),
     );
   });
 
   test('28:9: Arabic from the package, French from the pack', () {
     expect(service.arabic(28, 9), quran.getVerse(28, 9));
-    expect(service.french(28, 9), startsWith('Et la femme de Pharaon dit'));
+    expect(
+      service.translation(28, 9),
+      startsWith('Et la femme de Pharaon dit'),
+    );
     // Never the package translation: another edition.
     expect(
-      service.french(28, 9),
+      service.translation(28, 9),
       isNot(
         quran.getVerseTranslation(
           28,
@@ -53,12 +56,12 @@ void main() {
     expect(verses.map((v) => v.arabic), [
       for (var ayah = 7; ayah <= 9; ayah++) quran.getVerse(28, ayah),
     ]);
-    expect(verses.every((v) => v.french != null), isTrue);
+    expect(verses.every((v) => v.translation != null), isTrue);
   });
 
   test('a verse missing from the pack: no French, reported', () {
-    expect(service.french(1, 1), isNull);
-    expect(service.verses(1, 1).single.french, isNull);
+    expect(service.translation(1, 1), isNull);
+    expect(service.verses(1, 1).single.translation, isNull);
     expect(missing, ['1:1', '1:1']);
   });
 }

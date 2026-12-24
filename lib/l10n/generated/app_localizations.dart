@@ -1966,6 +1966,12 @@ abstract class AppLocalizations {
   /// **'{count} v.'**
   String verseCountShort(int count);
 
+  /// At the top of the quiz, when the app is in a language the quiz does not have yet
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz is only in French for now.'**
+  String get quizLanguageNotice;
+
   /// Home tile that opens the quiz
   ///
   /// In en, this message translates to:

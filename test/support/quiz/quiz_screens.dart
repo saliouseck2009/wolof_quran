@@ -73,8 +73,11 @@ final quizScreens = <String, (Object?, String)>{
 };
 
 /// A harness with every game open and the story of Adam finished, for
-/// [quizScreens].
-Future<QuizGameHarness> openQuizScreens(WidgetTester tester) async {
+/// [quizScreens]. A game keeps the [language] it was started in.
+Future<QuizGameHarness> openQuizScreens(
+  WidgetTester tester, {
+  String language = 'fr',
+}) async {
   late QuizGameHarness h;
   await tester.runAsync(() async {
     h = await QuizGameHarness.create(
@@ -89,6 +92,7 @@ Future<QuizGameHarness> openQuizScreens(WidgetTester tester) async {
       ],
       enabledGames: {'defi', 'duel', 'collection', 'maitrise', 'memorisation'},
     );
+    h.language = language;
     h.settings.value = const QuizSettings(reminderOffered: true);
     var game = await h.startManche('m-adam-1');
     while (game.current != null) {

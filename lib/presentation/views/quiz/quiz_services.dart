@@ -99,7 +99,7 @@ class QuizServices {
     return QuizResources(
       texts: await textsRepository.texts(),
       catalog: catalog,
-      verses: VerseTextService(frenchVerse: catalog.frenchVerse),
+      verses: VerseTextService(translation: catalog.translation),
       helpsEnabled: quizSettings.helps,
       vibrations: quizSettings.vibrations,
     );

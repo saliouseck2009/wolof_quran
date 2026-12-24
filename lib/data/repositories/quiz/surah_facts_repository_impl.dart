@@ -4,20 +4,25 @@ import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/repositories/quiz/surah_facts_repository.dart';
 import '../../datasources/quiz/installed_pack_loader.dart';
 import '../../datasources/quiz/quiz_content_store.dart';
+import '../../models/quiz/quiz_json.dart';
 
 class SurahFactsRepositoryImpl implements SurahFactsRepository {
   final InstalledPackLoader<SurahFactsCatalog> _loader;
 
-  SurahFactsRepositoryImpl(QuizContentStore store)
-    : _loader = InstalledPackLoader(
-        store,
-        'sourates',
-        (json, content) => parse(
-          json,
-          contentVersion: content.contentVersion,
-          withdrawals: content.withdrawals,
-        ),
-      );
+  SurahFactsRepositoryImpl(
+    QuizContentStore store, {
+    QuizLanguageReader? language,
+  }) : _loader = InstalledPackLoader(
+         store,
+         'sourates',
+         (json, content, language) => parse(
+           json,
+           contentVersion: content.contentVersion,
+           withdrawals: content.withdrawals,
+           language: language,
+         ),
+         language: language,
+       );
 
   @override
   Future<SurahFactsCatalog?> catalog() => _loader.load();
@@ -28,6 +33,7 @@ class SurahFactsRepositoryImpl implements SurahFactsRepository {
     Map<String, dynamic> json, {
     required String contentVersion,
     Set<String> withdrawals = const {},
+    String language = 'fr',
   }) {
     final names = <int, String>{};
     final meanings = <int, String>{};
@@ -37,7 +43,7 @@ class SurahFactsRepositoryImpl implements SurahFactsRepository {
         in (json['questions'] as List).cast<Map<String, dynamic>>()) {
       final match = _factId.firstMatch(row['fait_id'] as String);
       if (match == null) {
-        final fact = _general(row);
+        final fact = _general(row, language);
         if (fact != null && !withdrawals.contains(fact.id)) general.add(fact);
         continue;
       }
@@ -48,7 +54,7 @@ class SurahFactsRepositoryImpl implements SurahFactsRepository {
           : first
           ? SurahFactKind.number
           : SurahFactKind.name;
-      final choices = _choices(row);
+      final choices = _choices(row, language);
       // The names stay known even when a question is withdrawn.
       final answer = choices.firstWhere((choice) => choice.correct).text;
       if (kind == SurahFactKind.name) names[surah] = answer;
@@ -59,9 +65,14 @@ class SurahFactsRepositoryImpl implements SurahFactsRepository {
           id: row['id'] as String,
           surah: surah,
           kind: kind,
-          question: (row['question'] as Map)['fr'] as String,
+          question: QuizJson.text(row, 'question', language, '${row['id']}'),
           choices: choices,
-          explanation: (row['explication'] as Map)['fr'] as String,
+          explanation: QuizJson.text(
+            row,
+            'explication',
+            language,
+            '${row['id']}',
+          ),
           link: _link(row),
           namesSurah: first,
           level: row['niveau'] as int? ?? 1,
@@ -88,27 +99,28 @@ class SurahFactsRepositoryImpl implements SurahFactsRepository {
 
   /// A question about the whole Quran, in its first wording; null for the
   /// meanings, already asked by `sens-NNN`.
-  static GeneralSurahFact? _general(Map<String, dynamic> row) {
+  static GeneralSurahFact? _general(Map<String, dynamic> row, String language) {
     final factId = row['fait_id'] as String;
     if (row['variante'] != 1 || factId.endsWith('-sens')) return null;
     return GeneralSurahFact(
       id: row['id'] as String,
       factId: factId,
-      question: (row['question'] as Map)['fr'] as String,
-      choices: _choices(row),
-      explanation: (row['explication'] as Map)['fr'] as String,
+      question: QuizJson.text(row, 'question', language, '${row['id']}'),
+      choices: _choices(row, language),
+      explanation: QuizJson.text(row, 'explication', language, '${row['id']}'),
       link: _link(row),
       level: row['niveau'] as int? ?? 1,
     );
   }
 
-  static List<QuizChoice> _choices(Map<String, dynamic> row) => [
-    for (final choice in (row['choix'] as List).cast<Map>())
-      QuizChoice(
-        text: choice['fr'] as String,
-        correct: choice['correct'] == true,
-      ),
-  ];
+  static List<QuizChoice> _choices(Map<String, dynamic> row, String language) =>
+      [
+        for (final choice in (row['choix'] as List).cast<Map>())
+          QuizChoice(
+            text: QuizJson.ofLanguage(choice, language, '${row['id']}'),
+            correct: choice['correct'] == true,
+          ),
+      ];
 
   static QuizVerseRange _link(Map<String, dynamic> row) {
     final link = row['lien'] as Map;

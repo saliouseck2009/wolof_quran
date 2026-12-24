@@ -11,7 +11,10 @@ export 'quiz_text_keys.dart';
 class QuizTexts {
   final Map<String, Map<String, String>> _sections;
 
-  const QuizTexts(this._sections);
+  /// The language of the texts, for the dates and numbers put in them.
+  final String language;
+
+  const QuizTexts(this._sections, {this.language = 'fr'});
 
   static const QuizTexts empty = QuizTexts({});
 
@@ -30,7 +33,7 @@ class QuizTexts {
       _reportInDebug('missing text $section.$key');
       return '$section.$key';
     }
-    final template = elideBeforeVowel(raw, variables);
+    final template = agreeWithName(raw, variables, language);
     return formatQuizText(
       template,
       variables,
@@ -61,11 +64,42 @@ class QuizTexts {
   }
 }
 
-/// French elision before a name that starts with a vowel: « de {prophete} »
-/// becomes « d’{prophete} » when the name is Adam, Ibrahim, Ayyub… (« Récit
-/// d’Adam », never « Récit de Adam »). Only « de » followed directly by a
-/// variable is touched.
-String elideBeforeVowel(String template, Map<String, Object> variables) {
+/// The words before a name follow it, which a template cannot know.
+///
+/// - French: « de {prophete} » becomes « d’{prophete} » before a vowel
+///   (« Récit d’Adam »), and « des », « avec les » or « sur les » before
+///   « Gens de la caverne ».
+/// - English: "of {prophete}" becomes "of the {prophete}" before "People of
+///   the Cave".
+///
+/// Only a word followed directly by a variable is touched.
+String agreeWithName(
+  String template,
+  Map<String, Object> variables,
+  String language,
+) {
+  if (language == 'en') {
+    return template.replaceAllMapped(
+      RegExp(r'\b(of|on|with) \{(\w+)\}'),
+      (match) => '${variables[match.group(2)!] ?? ''}'.startsWith('People ')
+          ? '${match.group(1)} the {${match.group(2)}}'
+          : match.group(0)!,
+    );
+  }
+  final plural = template.replaceAllMapped(
+    RegExp(r'\b(de|avec|sur) \{(\w+)\}'),
+    (match) {
+      if (!'${variables[match.group(2)!] ?? ''}'.startsWith('Gens ')) {
+        return match.group(0)!;
+      }
+      final before = match.group(1)!;
+      return '${before == 'de' ? 'des' : '$before les'} {${match.group(2)}}';
+    },
+  );
+  return _elideBeforeVowel(plural, variables);
+}
+
+String _elideBeforeVowel(String template, Map<String, Object> variables) {
   return template.replaceAllMapped(RegExp(r'\b([dD])e \{(\w+)\}'), (match) {
     final value = '${variables[match.group(2)!] ?? ''}';
     final startsWithVowel = RegExp(

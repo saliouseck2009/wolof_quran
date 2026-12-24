@@ -247,7 +247,7 @@ class _DailyHeader extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    quizFullDay(start.today),
+                    quizFullDay(start.today, start.texts.language),
                     style: QuizTextStyles.poppins(
                       weight: FontWeight.w700,
                       color: c.brownInk,

@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/reading/local_date.dart';
@@ -155,7 +154,7 @@ class _MonthCardState extends State<_MonthCard> {
     final back = _back.clamp(0, oldest);
     final shown = DateTime(today.year, today.month - back);
     final month = widget.calendar.month(shown.year, shown.month);
-    final name = DateFormat('MMMM yyyy', 'fr').format(shown);
+    final name = quizMonth(shown, texts.language);
     final monday = DateTime(2026, 1, 5);
     return PerformanceCard(
       child: Column(
@@ -227,10 +226,10 @@ class _MonthCardState extends State<_MonthCard> {
                 for (var i = 0; i < 7; i++)
                   Expanded(
                     child: Text(
-                      DateFormat(
-                        'EEEEE',
-                        'fr',
-                      ).format(monday.add(Duration(days: i))).toUpperCase(),
+                      quizWeekdayLetter(
+                        monday.add(Duration(days: i)),
+                        texts.language,
+                      ),
                       textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(
                         size: 11,
@@ -259,7 +258,7 @@ class _MonthCardState extends State<_MonthCard> {
                   colors: _colors(day.state, c),
                   today: day.date == today,
                   label:
-                      '${DateFormat('EEEE d MMMM', 'fr').format(day.date.toDateTime())}, '
+                      '${quizDateWithWeekday(day.date, texts.language)}, '
                       '${texts.of(_label(day.state))}',
                 ),
             ],
@@ -465,7 +464,7 @@ class _QuestionsCardState extends State<_QuestionsCard> {
                     children: [
                       Flexible(
                         child: Text(
-                          quizShortDay(days.first.$1),
+                          quizShortDay(days.first.$1, texts.language),
                           style: caption,
                         ),
                       ),

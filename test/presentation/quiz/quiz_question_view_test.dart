@@ -45,8 +45,8 @@ Future<(QuizGameCubit, FakeQuizProgressRepository)> _pump(
         child: QuizQuestionView(
           texts: _texts,
           verses: VerseTextService(
-            frenchVerse: (s, a) => 'Et la femme de Pharaon dit',
-            onMissingFrench: (_, _) {},
+            translation: (s, a) => 'Et la femme de Pharaon dit',
+            onMissing: (_, _) {},
           ),
           chrome:
               chrome ??

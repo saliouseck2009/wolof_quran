@@ -52,7 +52,7 @@ class _View extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final (:performance, :reading, :texts) = data;
-    final numbers = NumberFormat.decimalPattern('fr');
+    final numbers = NumberFormat.decimalPattern(texts.language);
     final percent = performance.total.alonePercent;
     final time = reading.activeReadingTime;
     String counted(int n, QuizTextKey one, QuizTextKey many) =>
@@ -149,7 +149,10 @@ class _View extends StatelessWidget {
       _Figure(
         icon: Icons.speed_rounded,
         colors: gold,
-        value: NumberFormat('0.#', 'fr').format(reading.averagePerDayLast30),
+        value: NumberFormat(
+          '0.#',
+          texts.language,
+        ).format(reading.averagePerDayLast30),
         label: texts.of(QuizTextKeys.performancesMoyenne),
       ),
     ];

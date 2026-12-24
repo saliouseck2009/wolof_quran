@@ -12,7 +12,11 @@ Future<T?> showQuizSheet<T>({
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (context) => QuizSheet(child: builder(context)),
+    // Above the routes: it does not get their reading direction.
+    builder: (context) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: QuizSheet(child: builder(context)),
+    ),
   );
 }
 

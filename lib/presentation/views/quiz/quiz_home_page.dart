@@ -12,6 +12,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
@@ -203,6 +204,9 @@ class _HomeView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (AppLocalizations.of(context) case final app?
+                      when app.localeName != texts.language)
+                    _LanguageNotice(app),
                   if (first)
                     _Welcome(texts: texts)
                   else
@@ -344,6 +348,38 @@ class _HomeView extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Says why the quiz is not in the language of the app: that language is
+/// not open yet.
+class _LanguageNotice extends StatelessWidget {
+  final AppLocalizations app;
+
+  const _LanguageNotice(this.app);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Padding(
+      key: const ValueKey('quiz-language-notice'),
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        children: [
+          Icon(Icons.translate_rounded, size: 18, color: c.inkSecondary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              app.quizLanguageNotice,
+              textDirection: app.localeName == 'ar'
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+              style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
+            ),
+          ),
+        ],
       ),
     );
   }

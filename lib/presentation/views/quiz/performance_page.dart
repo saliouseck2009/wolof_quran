@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
@@ -19,6 +18,7 @@ import 'daily_question_page.dart';
 import 'performance_achievements_page.dart';
 import 'performance_calendar_page.dart';
 import 'performance_figures_page.dart';
+import 'quiz_day_format.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recit_page.dart';
@@ -90,7 +90,11 @@ class _View extends StatelessWidget {
         PerformanceSectionTitle(
           title: texts.of(QuizTextKeys.performancesTaSemaine),
           trailing: Text(
-            _range(performance.weekStart, performance.weekEnd),
+            quizDateRange(
+              performance.weekStart,
+              performance.weekEnd,
+              texts.language,
+            ),
             style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
           ),
         ),
@@ -236,15 +240,6 @@ class _View extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  /// « 21 – 27 novembre », « 30 novembre – 6 décembre ».
-  static String _range(LocalDate from, LocalDate to) {
-    final start = DateFormat(
-      from.month == to.month ? 'd' : 'd MMMM',
-      'fr',
-    ).format(from.toDateTime());
-    return '$start – ${DateFormat('d MMMM', 'fr').format(to.toDateTime())}';
   }
 }
 
@@ -429,7 +424,7 @@ class _WeekDots extends StatelessWidget {
             container: true,
             label:
                 // Monday 5 January 2026 and the days after it.
-                '${DateFormat('EEEE', 'fr').format(DateTime(2026, 1, 5 + i))}, '
+                '${quizWeekday(LocalDate(2026, 1, 5 + i), texts.language)}, '
                 '${texts.of(switch (week[i]) {
                   PracticeDayStatus.done => QuizTextKeys.performancesJourFait,
                   PracticeDayStatus.grace => QuizTextKeys.performancesJourGrace,

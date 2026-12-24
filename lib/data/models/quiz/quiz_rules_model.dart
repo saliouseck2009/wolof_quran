@@ -102,6 +102,11 @@ class QuizRulesModel {
       activeWaves: waves is List
           ? waves.whereType<int>().toSet()
           : defaults.activeWaves,
+      languages: {
+        ...defaults.languages,
+        if (json['langues'] case final List languages)
+          ...languages.whereType<String>(),
+      },
       gracePerWeek: validGrace ? grace : defaults.gracePerWeek,
       reminderMinutes: _reminderMinutes(json['rappel_heures']),
       mastery: _mastery(json['maitrise']),

@@ -135,18 +135,18 @@ void main() {
       final link = question.link;
       for (var ayah = link.ayah; ayah <= link.ayahEnd; ayah++) {
         expect(
-          catalog.frenchVerse(link.surah, ayah),
+          catalog.translation(link.surah, ayah),
           isNotNull,
           reason: '${question.id} ${link.surah}:$ayah',
         );
       }
       final hint = question.hint;
       if (hint != null) {
-        expect(catalog.frenchVerse(hint.surah, hint.ayah), isNotNull);
+        expect(catalog.translation(hint.surah, hint.ayah), isNotNull);
       }
     }
     expect(
-      catalog.frenchVerse(28, 9),
+      catalog.translation(28, 9),
       startsWith('Et la femme de Pharaon dit'),
     );
   });

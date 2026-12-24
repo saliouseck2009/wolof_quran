@@ -429,7 +429,10 @@ class AppRoutes {
     final quiz = settings.name?.startsWith('/quiz') ?? false;
     return MaterialPageRoute(
       settings: settings,
-      builder: (_) => quiz ? view : GlobalMiniPlayerShell(child: view),
+      // Its texts are French or English, also when the app is in Arabic.
+      builder: (_) => quiz
+          ? Directionality(textDirection: TextDirection.ltr, child: view)
+          : GlobalMiniPlayerShell(child: view),
     );
   }
 

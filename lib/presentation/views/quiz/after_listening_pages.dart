@@ -539,7 +539,7 @@ class _AfterListeningEnd extends StatelessWidget {
                     texts.of(QuizTextKeys.ecouteFinTexte, {
                       'debut': passage.startAyah,
                       'fin': passage.endAyah,
-                      'sourate': quran.getSurahNameFrench(passage.surah),
+                      'sourate': _surahName(passage.surah, texts),
                     }),
                     textAlign: TextAlign.center,
                     style: QuizTextStyles.poppins(
@@ -628,10 +628,10 @@ class _VerseLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final right = outcome?.isCorrect ?? false;
-    final french = item.explanation;
-    final excerpt = french.length > 48
-        ? '${french.substring(0, 48).trimRight()}…'
-        : french;
+    final translation = item.explanation;
+    final excerpt = translation.length > 48
+        ? '${translation.substring(0, 48).trimRight()}…'
+        : translation;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -699,7 +699,7 @@ class AfterListeningTile extends StatelessWidget {
           ? texts.of(QuizTextKeys.ecouteTuileAttente, {
               'debut': passage.startAyah,
               'fin': passage.endAyah,
-              'sourate': quran.getSurahNameFrench(passage.surah),
+              'sourate': _surahName(passage.surah, texts),
             })
           : texts.of(QuizTextKeys.jeuxApresEcouteSousTitre),
       onTap: () => passage != null
@@ -712,32 +712,41 @@ class AfterListeningTile extends StatelessWidget {
     context: context,
     builder: (sheetContext) {
       final c = QuizColors.of(sheetContext);
-      return SafeArea(
-        child: QuizColumn(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                texts.of(QuizTextKeys.ecouteTuileVide),
-                key: const ValueKey('after-listening-empty'),
-                textAlign: TextAlign.center,
-                style: QuizTextStyles.poppins(size: 16, color: c.ink),
-              ),
-              const SizedBox(height: 16),
-              QuizPrimaryButton(
-                label: texts.of(QuizTextKeys.ecouteTuileVideBouton),
-                icon: Icons.headphones_rounded,
-                onPressed: () {
-                  Navigator.of(sheetContext).pop();
-                  open(SurahAudioListPage.routeName);
-                },
-              ),
-            ],
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: SafeArea(
+          child: QuizColumn(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  texts.of(QuizTextKeys.ecouteTuileVide),
+                  key: const ValueKey('after-listening-empty'),
+                  textAlign: TextAlign.center,
+                  style: QuizTextStyles.poppins(size: 16, color: c.ink),
+                ),
+                const SizedBox(height: 16),
+                QuizPrimaryButton(
+                  label: texts.of(QuizTextKeys.ecouteTuileVideBouton),
+                  icon: Icons.headphones_rounded,
+                  onPressed: () {
+                    Navigator.of(sheetContext).pop();
+                    open(SurahAudioListPage.routeName);
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       );
     },
   );
 }
+
+/// « La vache » in French, as in the rest of the app; the transliterated
+/// name in the other languages.
+String _surahName(int surah, QuizTexts texts) => texts.language == 'fr'
+    ? quran.getSurahNameFrench(surah)
+    : quran.getSurahName(surah);

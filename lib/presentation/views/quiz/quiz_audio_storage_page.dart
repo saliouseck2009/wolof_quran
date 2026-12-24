@@ -15,6 +15,8 @@ import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_settings_rows.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'devine_level_name.dart';
+import 'quiz_day_format.dart';
 import 'quiz_juz_sheet.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -114,13 +116,6 @@ class _StorageView extends StatelessWidget {
     reload();
   }
 
-  String _levelName(String level) => switch (level) {
-    'facile' => texts.of(QuizTextKeys.audioStockageFacile),
-    'moyen' => texts.of(QuizTextKeys.audioStockageMoyen),
-    'difficile' => texts.of(QuizTextKeys.audioStockageDifficile),
-    _ => level,
-  };
-
   String _lotLine(QuizAudioLot lot) {
     final n = {'n': lot.verseCount};
     if (lot.complete) return texts.of(QuizTextKeys.audioStockageVersets, n);
@@ -219,7 +214,7 @@ class _StorageView extends StatelessWidget {
                         for (final lot in state.lots)
                           QuizActionRow(
                             key: ValueKey('lot-${lot.level}'),
-                            title: _levelName(lot.level),
+                            title: devineLevelName(texts, lot.level),
                             subtitle: _lotLine(lot),
                             action: _lotSize(lot, texts),
                             actionColor: lot.complete
@@ -286,7 +281,7 @@ String _lotSize(QuizAudioLot lot, QuizTexts texts) => lot.complete
         'taille': quizMegabytes(texts, lot.totalBytes),
       })
     : texts.of(QuizTextKeys.audioStockageTaillePartielle, {
-        'fait': quizMegabyteNumber(lot.cachedBytes),
+        'fait': quizMegabyteNumber(lot.cachedBytes, texts.language),
         'total': quizMegabytes(texts, lot.totalBytes),
       });
 

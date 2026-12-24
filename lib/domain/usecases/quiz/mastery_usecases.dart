@@ -67,7 +67,7 @@ class LoadMasteryContentUseCase {
     return _content = MasteryContent(
       contentVersion: source.contentVersion,
       catalog: MasteryCatalog(
-        translation: source.frenchVerses,
+        translation: source.translations,
         isolatedLetters: source.isolatedLetters,
       ),
       rules: rules,

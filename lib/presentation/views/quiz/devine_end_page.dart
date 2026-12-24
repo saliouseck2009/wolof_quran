@@ -12,6 +12,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import 'devine_level_name.dart';
 
 /// Where the series left the player between two levels of Devine.
 class DevineLevelResult {
@@ -495,14 +496,14 @@ class _LevelProgress extends StatelessWidget {
     }
     final title = next > played
         ? texts.of(QuizTextKeys.devineFinNiveauGagne, {
-            'niveau': level.nextLevel,
+            'niveau': devineLevelInText(texts, level.nextLevel),
           })
         : next < played
         ? texts.of(QuizTextKeys.devineFinNiveauRetour, {
-            'niveau': level.nextLevel,
+            'niveau': devineLevelInText(texts, level.nextLevel),
           })
         : texts.of(QuizTextKeys.devineFinVersNiveau, {
-            'niveau': devineLevels[played + 1],
+            'niveau': devineLevelInText(texts, devineLevels[played + 1]),
           });
     return Padding(
       key: const ValueKey('devine-level'),

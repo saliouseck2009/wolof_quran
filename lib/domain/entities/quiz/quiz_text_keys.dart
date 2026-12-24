@@ -17,6 +17,11 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const memorisationElargirJuz = QuizTextKey(
+    'memorisation',
+    'elargir_juz',
+    {'n'},
+  );
   static const partageSauvegarder = QuizTextKey('partage', 'sauvegarder');
   static const signalerCopie = QuizTextKey('signaler', 'copie', {'email'});
   static const signalerCorps = QuizTextKey('signaler', 'corps', {
@@ -2394,6 +2399,7 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    memorisationElargirJuz,
     partageSauvegarder,
     signalerCopie,
     signalerCorps,

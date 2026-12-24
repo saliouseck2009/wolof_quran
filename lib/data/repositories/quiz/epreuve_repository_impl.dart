@@ -1,17 +1,36 @@
 import '../../../domain/entities/quiz/epreuve_catalog.dart';
 import '../../../domain/repositories/quiz/epreuve_repository.dart';
+import '../../datasources/quiz/english_verses.dart';
 import '../../datasources/quiz/installed_pack_loader.dart';
 import '../../datasources/quiz/quiz_content_store.dart';
 
 class EpreuveRepositoryImpl implements EpreuveRepository {
-  EpreuveRepositoryImpl(QuizContentStore store)
-    : _loader = InstalledPackLoader(store, 'epreuve', (json, content) {
+  EpreuveRepositoryImpl(QuizContentStore store, {QuizLanguageReader? language})
+    : _loader = InstalledPackLoader(store, 'epreuve', (
+        json,
+        content,
+        language,
+      ) {
         final raw = json['questions'] as List;
+        final translations = language == 'en'
+            ? englishVerses
+            : {
+                for (final verse in (json['textes_fr'] as Map).entries)
+                  '${verse.key}': verse.value as String,
+              };
+        // Two verses may read the same in one language only: the question
+        // would then show two right answers.
+        bool distinct(List<String> choices) =>
+            {
+              for (final ref in choices) _plain(translations[ref] ?? ref),
+            }.length ==
+            choices.length;
         return EpreuveCatalog(
           contentVersion: content.contentVersion,
           questions: [
             for (final item in raw.cast<Map<String, dynamic>>())
-              if (!content.withdrawals.contains(item['id']))
+              if (!content.withdrawals.contains(item['id']) &&
+                  distinct((item['c'] as List).cast<String>()))
                 EpreuveReviewQuestion(
                   id: item['id'] as String,
                   surah: item['s'] as int,
@@ -21,14 +40,18 @@ class EpreuveRepositoryImpl implements EpreuveRepository {
                   correctIndex: item['ok'] as int,
                 ),
           ],
-          frenchVerses: (json['textes_fr'] as Map).map(
-            (key, value) => MapEntry('$key', value as String),
-          ),
+          translations: translations,
           isolatedLetters: {
             ...(json['lettres_isolees'] as List? ?? const []).cast<String>(),
           },
         );
-      });
+      }, language: language);
+
+  /// Letters and digits only, for comparing two translations.
+  static String _plain(String text) => text
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
+      .trim();
 
   final InstalledPackLoader<EpreuveCatalog> _loader;
 

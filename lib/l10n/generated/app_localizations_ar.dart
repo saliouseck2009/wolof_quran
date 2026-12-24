@@ -1080,6 +1080,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get quizLanguageNotice => 'الاختبار بالفرنسية فقط في الوقت الحالي.';
+
+  @override
   String get quizTile => 'اختبار';
 
   @override

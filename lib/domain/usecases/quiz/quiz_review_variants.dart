@@ -98,7 +98,7 @@ QuizItem epreuveItem(
     final s = int.parse(pair[0]);
     final v = int.parse(pair[1]);
     return formatA
-        ? (catalog.frenchVerses[reference] ?? '')
+        ? (catalog.translations[reference] ?? '')
         : quran.getVerse(s, v);
   }
 
@@ -119,14 +119,14 @@ QuizItem epreuveItem(
           correct: index == question.correctIndex,
         ),
     ],
-    explanation: catalog.frenchVerses['$surah:$ayah'] ?? '',
+    explanation: catalog.translations['$surah:$ayah'] ?? '',
     link: QuizVerseRange(surah: surah, ayah: ayah, ayahEnd: ayah),
     hint: hint,
     context: {
       'format': question.format,
       'revision_lead': formatA
           ? quran.getVerse(surah, ayah)
-          : catalog.frenchVerses['$surah:$ayah'] ?? '',
+          : catalog.translations['$surah:$ayah'] ?? '',
       'lead_is_arabic': '$formatA',
     },
   );

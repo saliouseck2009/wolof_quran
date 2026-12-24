@@ -13,7 +13,7 @@ class QuizRulesRepositoryImpl implements QuizRulesRepository {
     : _loader = InstalledPackLoader(
         store,
         'regles',
-        (json, _) => QuizRulesModel.fromJson(json),
+        (json, _, _) => QuizRulesModel.fromJson(json),
       );
 
   @override

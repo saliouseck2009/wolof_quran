@@ -142,6 +142,10 @@ class QuizRules extends Equatable {
   final Map<String, QuizGameRule> games;
   final Set<int> activeWaves;
 
+  /// Languages the quiz may be shown in (`langues`): one more is added
+  /// remotely once a person has read its translations.
+  final Set<String> languages;
+
   /// Missed days filled per calendar week (`jours_de_pratique`).
   final int gracePerWeek;
 
@@ -165,6 +169,7 @@ class QuizRules extends Equatable {
     required this.stars,
     required this.games,
     required this.activeWaves,
+    this.languages = const {'fr'},
     this.gracePerWeek = 1,
     this.reminderMinutes = _defaultReminderMinutes,
     this.audioWifiOnlyByDefault = true,
@@ -313,6 +318,7 @@ class QuizRules extends Equatable {
     stars,
     games,
     activeWaves,
+    languages,
     gracePerWeek,
     reminderMinutes,
     audioWifiOnlyByDefault,

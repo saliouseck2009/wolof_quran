@@ -321,6 +321,10 @@
   "chooseLastVerse": "Choisir le dernier verset",
   "searchSurahOrNumber": "Rechercher une sourate ou un numéro",
   "verseCountShort": "{count} v.",
+  "quizLanguageNotice": "Le quiz est en français pour l’instant.",
+  "@quizLanguageNotice": {
+    "description": "At the top of the quiz, when the app is in a language the quiz does not have yet"
+  },
   "quizTile": "Quiz",
   "readingGoals": "Mes objectifs",
   "readingGoalsSubtitle": "Planifiez votre Khatm",

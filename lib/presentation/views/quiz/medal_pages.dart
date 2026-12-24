@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
@@ -24,13 +23,14 @@ import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
 import 'mastery_page.dart';
+import 'quiz_day_format.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recit_page.dart';
 
 /// « 11 novembre ».
-String medalDate(DateTime at) =>
-    DateFormat('d MMMM', 'fr').format(at.toLocal());
+String medalDate(DateTime at, QuizTexts texts) =>
+    quizDate(at.toLocal(), texts.language);
 
 /// What the medal screens show, for a story or for a surah.
 class MedalView {
@@ -385,7 +385,10 @@ class MedalPage extends StatelessWidget {
                           if (earnedAt != null)
                             Text(
                               texts.of(QuizTextKeys.bilansMedailleObtenueLe, {
-                                'date': medalDate(earnedAt).toUpperCase(),
+                                'date': medalDate(
+                                  earnedAt,
+                                  texts,
+                                ).toUpperCase(),
                               }),
                               style: QuizTextStyles.poppins(
                                 size: 12,
@@ -782,7 +785,7 @@ class MedalsPage extends StatelessWidget {
             number: earned[i].surah,
             title: earned[i].name,
             subtitle: texts.of(QuizTextKeys.bilansMedailleObtenueCourt, {
-              'date': medalDate(earned[i].medalAt!),
+              'date': medalDate(earned[i].medalAt!, texts),
             }),
             onTap: () => Navigator.of(context).pushNamed(
               MedalPage.routeName,
@@ -810,7 +813,7 @@ class _MedalTile extends StatelessWidget {
         earnedAt == null
             ? texts.of(QuizTextKeys.bilansMedailleObtenue)
             : texts.of(QuizTextKeys.bilansMedailleObtenueCourt, {
-                'date': medalDate(earnedAt),
+                'date': medalDate(earnedAt, texts),
               }),
       MedalState.inProgress =>
         medal.mancheCount == 1

@@ -20,7 +20,7 @@ class EpreuveCatalog {
   const EpreuveCatalog({
     required this.contentVersion,
     required this.questions,
-    required this.frenchVerses,
+    required this.translations,
     this.isolatedLetters = const {},
   });
 
@@ -28,7 +28,7 @@ class EpreuveCatalog {
   final List<EpreuveReviewQuestion> questions;
 
   /// The translation of every verse of the Quran.
-  final Map<String, String> frenchVerses;
+  final Map<String, String> translations;
 
   /// Verses made of letters only (`2:1`).
   final Set<String> isolatedLetters;
