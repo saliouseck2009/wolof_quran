@@ -32,5 +32,36 @@ import UserNotifications
   // of in didFinishLaunching.
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BackupExclusions") {
+      BackupExclusions.register(with: registrar.messenger())
+    }
+  }
+}
+
+/// Keeps out of the iCloud backup the folders the app can download or build
+/// again (`BackupExclusions` in Dart gives them).
+enum BackupExclusions {
+  static func register(with messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(
+      name: "com.saliouseck.wolofquran/backup", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "exclude", let paths = call.arguments as? [String] else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var excluded = 0
+      for path in paths {
+        var url = URL(fileURLWithPath: path, isDirectory: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        do {
+          try url.setResourceValues(values)
+          excluded += 1
+        } catch {
+          NSLog("Not excluded from the backup: \(path) — \(error)")
+        }
+      }
+      result(excluded)
+    }
   }
 }

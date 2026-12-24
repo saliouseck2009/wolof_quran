@@ -488,6 +488,15 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 - **À savoir** : quatre refrains ont deux formulations françaises selon l'endroit (5:10 et 5:86, 26:153 et 26:185, 37:40 avec 37:128 et 37:160), pour un arabe identique à la voyelle près. Le verset n'est demandé qu'une fois, avec la formulation de sa première place ; « Découvrir » montre les deux.
 - **Limite vue sur An-Nas** : dans une très courte sourate, un mot reconnu suffit parfois (« djinn » en 114:6). C'est le prix de propositions prises dans la même sourate ; la confirmation du lendemain reste demandée.
 
+## Garder la progression (24/12, demande de Saliou)
+
+Proposition : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| S1 | Sauvegarde automatique du téléphone | Fait | COMMIT_S1 | Android : `res/xml/data_extraction_rules.xml` et `backup_rules.xml` ne prennent que la base et les réglages. iPhone : `BackupExclusions` exclut à chaque lancement ce que l'app sait retélécharger. `DownloadedFilesCheck` oublie les sourates dont les fichiers ne sont pas revenus. Essayé sur émulateur et simulateur |
+| S2 | Fichier de sauvegarde | À faire | | Après les tables de la maîtrise |
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

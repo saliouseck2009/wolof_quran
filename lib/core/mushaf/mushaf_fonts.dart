@@ -21,6 +21,9 @@ class MushafFonts {
   static final _loading = <int, Future<void>>{};
   static Directory? _directory;
 
+  /// In the documents of the app, and out of the backup of the phone.
+  static const String folderName = 'qcf_fonts';
+
   static bool isLoaded(int page) => _loaded.contains(page);
 
   /// Registers the font of [page]; cheap once loaded.
@@ -46,7 +49,7 @@ class MushafFonts {
       return cached;
     }
     final documents = await getApplicationDocumentsDirectory();
-    final directory = Directory('${documents.path}/qcf_fonts');
+    final directory = Directory('${documents.path}/$folderName');
     if (!directory.existsSync()) {
       directory.createSync(recursive: true);
     }

@@ -11,6 +11,7 @@ import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
 import 'package:wolof_quran/core/helpers/bloc_observer.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
+import 'package:wolof_quran/core/services/backup_exclusions.dart';
 import 'package:wolof_quran/domain/repositories/reciter_repository.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
@@ -65,6 +66,8 @@ void main() async {
   runApp(const MyApp());
   // Media-button launches can have no visible activity or first frame.
   unawaited(initializeBackgroundAudio());
+  // The downloaded audio stays out of the iCloud backup.
+  unawaited(BackupExclusions.apply(rebuildableDirectories));
   // Daily check of the quiz content, only for people who opened the quiz.
   unawaited(locator<QuizContentRepository>().refreshIfInstalled());
   // The quiz reminders of the next days (does nothing when off).

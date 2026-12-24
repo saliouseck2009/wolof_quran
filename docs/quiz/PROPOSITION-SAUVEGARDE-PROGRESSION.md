@@ -1,6 +1,6 @@
 # Garder la progression
 
-Demande de Saliou du 23/12/2026. Statut : **A et B validées le même jour, sans compte. Rien de codé.** Concerne toute l'app (quiz, objectifs de lecture, signets), pas seulement le quiz.
+Demande de Saliou du 23/12/2026. Statut : **A et B validées le même jour, sans compte. A est codée (24/12), B à faire.** Concerne toute l'app (quiz, objectifs de lecture, signets), pas seulement le quiz.
 
 ## 1. Ce qui se passe aujourd'hui
 
@@ -58,4 +58,9 @@ Une partie enregistrée garde le texte de ses questions (`items_json`), environ 
 
 - Android : `adb shell bmgr backupnow <app>`, désinstaller, réinstaller, retrouver la progression ; même essai avec plus de 25 Mo d'audio.
 - iPhone : fichiers exclus relus par `isExcludedFromBackup`.
+
+**Fait le 24/12 pour A**
+- Émulateur Android 16, transport de sauvegarde local, 40 Mo d'audio présents : sauvegarde acceptée (290 Ko), puis application désinstallée et réinstallée ; la base et les réglages sont revenus, ni l'audio ni les polices. La vraie sauvegarde Google, la nuit et en Wi-Fi, reste à voir sur un téléphone.
+- Simulateur iPhone : les quatre dossiers (`quran_audio`, `qcf_fonts`, `quiz_content`, `quiz_audio`) portent la marque d'exclusion, la base ne la porte pas.
+- Sourates dites téléchargées sans leurs fichiers : oubliées à la première lecture de la liste, par test automatique.
 - Fichier : aller-retour entre un Android et un iPhone, fichier abîmé refusé sans rien perdre, fichier d'une version plus récente refusé avec un message clair.

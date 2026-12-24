@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later. The cloud backup takes nothing at all from an app
+     above 25 MB: it only gets the progress and the settings, never the audio,
+     the Mushaf fonts nor the quiz content, which the app gets back by itself.
+     A transfer from phone to phone has no section here, so it takes
+     everything, the downloaded audio included. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="quran_downloads.db" />
+        <include domain="database" path="quran_downloads.db-journal" />
+        <include domain="database" path="quran_downloads.db-wal" />
+        <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </cloud-backup>
+</data-extraction-rules>

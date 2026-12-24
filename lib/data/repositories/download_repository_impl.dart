@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import '../../domain/repositories/download_repository.dart';
 import '../models/downloaded_surah.dart';
 import '../datasources/database_helper.dart';
@@ -6,7 +8,22 @@ class DownloadRepositoryImpl implements DownloadRepository {
   final DatabaseHelper _databaseHelper;
   final Set<String> _activeDownloads = <String>{};
 
-  DownloadRepositoryImpl(this._databaseHelper);
+  /// Runs once, before the first read of the downloads.
+  final Future<void> Function()? _beforeFirstRead;
+  Future<void>? _ready;
+
+  DownloadRepositoryImpl(
+    this._databaseHelper, {
+    Future<void> Function()? beforeFirstRead,
+  }) : _beforeFirstRead = beforeFirstRead;
+
+  Future<void> _prepared() => _ready ??= () async {
+    try {
+      await _beforeFirstRead?.call();
+    } catch (e) {
+      log('Downloads: files not checked — $e');
+    }
+  }();
 
   String _downloadKey(String reciterId, int surahNumber) =>
       '${reciterId}_$surahNumber';
@@ -33,6 +50,7 @@ class DownloadRepositoryImpl implements DownloadRepository {
 
   @override
   Future<bool> isSurahDownloaded(String reciterId, int surahNumber) async {
+    await _prepared();
     return await _databaseHelper.isSurahDownloaded(reciterId, surahNumber);
   }
 
@@ -73,6 +91,7 @@ class DownloadRepositoryImpl implements DownloadRepository {
 
   @override
   Future<List<DownloadedSurah>> getDownloadedSurahs(String reciterId) async {
+    await _prepared();
     return await _databaseHelper.getDownloadedSurahs(reciterId);
   }
 
@@ -81,11 +100,13 @@ class DownloadRepositoryImpl implements DownloadRepository {
     String reciterId,
     int surahNumber,
   ) async {
+    await _prepared();
     return await _databaseHelper.getDownloadedSurah(reciterId, surahNumber);
   }
 
   @override
   Future<Map<String, int>> getDownloadStats(String reciterId) async {
+    await _prepared();
     return await _databaseHelper.getDownloadStats(reciterId);
   }
 }

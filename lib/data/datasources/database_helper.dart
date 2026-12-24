@@ -10,6 +10,10 @@ import 'quiz/quiz_schema.dart';
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
   static Database? _database;
+
+  /// Also named in the backup rules of Android (`res/xml`).
+  static const String fileName = 'quran_downloads.db';
+
   static const String _downloadedSurahsTable = 'downloaded_surahs';
   static const String _bookmarksTable = 'bookmarks';
   static const String _downloadQueueTable = 'download_queue';
@@ -33,7 +37,7 @@ class DatabaseHelper {
   Future<Database> _initDatabase() async {
     try {
       final dbPath = await getDatabasesPath();
-      final path = join(dbPath, 'quran_downloads.db');
+      final path = join(dbPath, fileName);
 
       return await openDatabase(
         path,

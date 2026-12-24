@@ -18,6 +18,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'data/datasources/reciter_local_data_source.dart';
 import 'data/datasources/audio_local_data_source.dart';
 import 'data/datasources/database_helper.dart';
+import 'data/datasources/downloaded_files_check.dart';
 import 'data/datasources/audio_availability_local_data_source.dart';
 import 'data/datasources/audio_availability_remote_data_source.dart';
 import 'data/datasources/reading_goal_local_data_source.dart';
@@ -73,6 +74,7 @@ import 'data/datasources/remote_config_service.dart';
 
 // Quiz
 import 'core/quiz/quiz_clock.dart';
+import 'core/mushaf/mushaf_fonts.dart';
 import 'core/services/app_info_service.dart';
 import 'core/services/app_notifications.dart';
 import 'core/quiz/quiz_config.dart';
@@ -186,7 +188,13 @@ Future<void> setupDependencies() async {
     () => AudioRepositoryImpl(locator<AudioLocalDataSource>()),
   );
   locator.registerLazySingleton<DownloadRepository>(
-    () => DownloadRepositoryImpl(locator<DatabaseHelper>()),
+    () => DownloadRepositoryImpl(
+      locator<DatabaseHelper>(),
+      beforeFirstRead: DownloadedFilesCheck(
+        () => locator<DatabaseHelper>().database,
+        locator<AudioLocalDataSource>().getSurahAudioPath,
+      ).run,
+    ),
   );
   locator.registerLazySingleton<DownloadQueueRepository>(
     () => DownloadQueueRepositoryImpl(locator<DatabaseHelper>()),
@@ -286,12 +294,27 @@ Future<void> setupDependencies() async {
   _registerQuiz(prefs);
 }
 
+const _quizContentFolder = 'quiz_content';
+const _quizAudioFolder = 'quiz_audio';
+
+/// What the app can download or build again: out of the backup of the phone.
+Future<List<Directory>> rebuildableDirectories() async {
+  final documents = await getApplicationDocumentsDirectory();
+  final support = await getApplicationSupportDirectory();
+  return [
+    Directory(p.join(documents.path, AudioLocalDataSource.folderName)),
+    Directory(p.join(documents.path, MushafFonts.folderName)),
+    Directory(p.join(support.path, _quizContentFolder)),
+    Directory(p.join(support.path, _quizAudioFolder)),
+  ];
+}
+
 void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<QuizClock>(() => QuizClock());
   locator.registerLazySingleton<QuizContentStore>(
     () => QuizContentStore(() async {
       final support = await getApplicationSupportDirectory();
-      return Directory(p.join(support.path, 'quiz_content'));
+      return Directory(p.join(support.path, _quizContentFolder));
     }),
   );
   locator.registerLazySingleton<QuizContentRepository>(
@@ -754,7 +777,7 @@ Future<void> initializeQuizAudioDownloads() async {
   final support = await getApplicationSupportDirectory();
   final cache = QuizAudioCache(
     database: await locator<DatabaseHelper>().database,
-    directory: Directory(p.join(support.path, 'quiz_audio')),
+    directory: Directory(p.join(support.path, _quizAudioFolder)),
   );
   final source = QuizAudioVerseSource(
     client: QuizAudioDownloadClient(),

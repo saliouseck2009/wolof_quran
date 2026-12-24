@@ -19,7 +19,9 @@ class AudioLocalDataSource implements AudioDataSource {
   final Dio _dio;
   static const String _baseUrl =
       'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main';
-  static const String _audioFolderName = 'quran_audio';
+
+  /// In the documents of the app, and out of the backup of the phone.
+  static const String folderName = 'quran_audio';
   static const String _statusFileName = 'download_status.json';
   static const String _durationCacheFileName = 'durations_v1.json';
   static const int _durationCacheSchemaVersion = 1;
@@ -226,9 +228,7 @@ class AudioLocalDataSource implements AudioDataSource {
   /// Get the directory for a specific reciter
   Future<Directory> _getReciterDirectory(String reciterId) async {
     final appDocDir = await getApplicationDocumentsDirectory();
-    final audioDir = Directory(
-      p.join(appDocDir.path, _audioFolderName, reciterId),
-    );
+    final audioDir = Directory(p.join(appDocDir.path, folderName, reciterId));
 
     if (!audioDir.existsSync()) {
       audioDir.createSync(recursive: true);
