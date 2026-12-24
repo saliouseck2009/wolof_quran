@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `9d2b284`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `8060fa4`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -30,14 +30,16 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 **L'audio des autres apps (10 min, surtout sur l'iPhone, jamais essayé là)**
 
-L'app d'essai du commit `8f65c68` ne l'a pas encore : la reconstruire d'abord depuis `feat/quiz`.
-
 - [ ] Musique ou podcast en cours, fermer complètement l'app puis l'ouvrir : l'autre audio continue.
 - [ ] Lancer un tafsir : l'autre audio s'arrête, le tafsir démarre sans retard gênant, la toute première fois aussi.
 - [ ] Écran verrouillé : pause et lecture marchent, et la sourate suivante s'enchaîne toute seule.
 - [ ] Recevoir un appel pendant le tafsir : il se met en pause. Raccrocher : il reprend, comme avant.
 - [ ] Débrancher le casque pendant le tafsir : il se met en pause.
 - [ ] Musique en cours, écouter une récitation dans le quiz : la musique s'arrête à ce moment-là, pas avant.
+
+**Partager l'application (2 min, sur les deux téléphones)**
+
+- [ ] Réglages de l'app, « Partager l'application » : la feuille de partage s'ouvre. L'envoyer à toi-même sur WhatsApp : l'aperçu apparaît et le lien mène au bon store.
 
 **Le quiz en anglais**
 
