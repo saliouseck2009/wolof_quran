@@ -126,7 +126,7 @@ void main() {
     expect(await _names(v4, 'table'), isNot(contains('quiz_sessions')));
     await v4.close();
 
-    final v5 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    final v5 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
     addTearDown(v5.close);
 
     expect(await v5.getVersion(), DatabaseHelper.schemaVersion);
@@ -156,7 +156,7 @@ void main() {
     await v5.insert('quiz_sessions', _session('s1'));
     await v5.close();
 
-    final v6 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    final v6 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
     addTearDown(v6.close);
 
     expect(await v6.getVersion(), DatabaseHelper.schemaVersion);
@@ -194,7 +194,7 @@ void main() {
     });
     await v6.close();
 
-    final v7 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    final v7 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
     addTearDown(v7.close);
     expect(await v7.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v7, 'table'), containsAll(_quizTables));
@@ -316,7 +316,7 @@ void main() {
     });
     await v8.close();
 
-    final v9 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    final v9 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
     addTearDown(v9.close);
     expect(await v9.getVersion(), DatabaseHelper.schemaVersion);
     expect(await _names(v9, 'table'), containsAll(_quizTables));
@@ -356,7 +356,7 @@ void main() {
     });
     await v9.close();
 
-    final v10 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+    final v10 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
     addTearDown(v10.close);
     expect(await v10.getVersion(), 11);
     expect(await _names(v10, 'table'), containsAll(_quizTables));
@@ -389,7 +389,7 @@ void main() {
 
     // Opened twice: the second time, nothing is left to migrate.
     for (var i = 0; i < 2; i++) {
-      final v11 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+      final v11 = await DatabaseHelper.openAt(databaseFactoryFfi, path);
       expect(await v11.getVersion(), 11);
       expect(await _names(v11, 'table'), containsAll(_quizTables));
       expect((await v11.query(QuizSchema.sessions)).single['id'], 's');

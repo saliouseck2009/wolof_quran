@@ -20,7 +20,7 @@ void main() {
   setUp(() async {
     sqfliteFfiInit();
     root = await Directory.systemTemp.createTemp('reminder_languages');
-    db = await DatabaseHelper.openForTesting(
+    db = await DatabaseHelper.openAt(
       databaseFactoryFfi,
       p.join(root.path, 'app.db'),
     );

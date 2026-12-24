@@ -305,7 +305,8 @@
     "image_decouvre": "Découvre les récits du Coran avec le tafsir en wolof",
     "image_progression_sourates": "Versets appris · {n} médailles de sourates",
     "image_progression_sourates_une": "Versets appris · 1 médaille de sourate",
-    "image_decouvre_sourates": "Apprends les sourates du Coran avec le tafsir en wolof"
+    "image_decouvre_sourates": "Apprends les sourates du Coran avec le tafsir en wolof",
+    "sauvegarder": "Sauvegarder ma progression"
   },
   "audio": {
     "prep_titre": "Je prépare ta partie…",

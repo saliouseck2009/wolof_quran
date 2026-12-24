@@ -17,6 +17,7 @@ import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
+import '../../widgets/backup/backup_reminder_button.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
@@ -422,6 +423,11 @@ class MedalPage extends StatelessWidget {
                                 ],
                               ],
                             ),
+                          ),
+                          const SizedBox(height: 10),
+                          BackupReminderButton(
+                            label: texts.of(QuizTextKeys.partageSauvegarder),
+                            color: c.inkBody,
                           ),
                         ],
                       ),

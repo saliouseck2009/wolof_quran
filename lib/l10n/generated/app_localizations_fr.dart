@@ -671,7 +671,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'Ces données restent sur votre appareil :\n\n- Les fichiers audio téléchargés\n- Les signets, les objectifs et la progression de lecture\n- Vos réponses et votre progression dans le quiz\n- Vos préférences (langue, thème, taille de police, récitateur choisi)\n\nSi vous acceptez les statistiques, la langue, le thème, la traduction et le récitateur choisis y sont joints, avec des chiffres d\'usage comme le nombre de pages lues ou le score d\'une partie.';
+      'Ces données sont enregistrées sur votre appareil :\n\n- Les fichiers audio téléchargés\n- Les signets, les objectifs et la progression de lecture\n- Vos réponses et votre progression dans le quiz\n- Vos préférences (langue, thème, taille de police, récitateur choisi)\n\nSi la sauvegarde de votre téléphone est activée (Google ou iCloud), elle les contient aussi, sauf les fichiers audio. Vous pouvez en plus créer un fichier de sauvegarde et le ranger où vous voulez.\n\nSi vous acceptez les statistiques, la langue, le thème, la traduction et le récitateur choisis y sont joints, avec des chiffres d\'usage comme le nombre de pages lues ou le score d\'une partie.';
 
   @override
   String get privacyPolicyInternetTitle => 'Accès Internet';
@@ -2281,4 +2281,120 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyQuestionDone => 'C\'est fait pour aujourd\'hui';
+
+  @override
+  String get backupTitle => 'Sauvegarde de ma progression';
+
+  @override
+  String get backupSubtitle => 'Un fichier à garder où vous voulez';
+
+  @override
+  String get backupNever => 'Aucun fichier';
+
+  @override
+  String backupLast(String date) {
+    return 'Dernier fichier : $date';
+  }
+
+  @override
+  String get backupExplanation =>
+      'Un petit fichier avec votre quiz, vos objectifs, vos lectures, vos signets et vos réglages. Rangez-le où vous voulez : Drive, WhatsApp, e-mail… L\'audio téléchargé n\'y est pas.';
+
+  @override
+  String get backupSave => 'Sauvegarder ma progression';
+
+  @override
+  String get backupRestore => 'Restaurer un fichier';
+
+  @override
+  String get backupSaved => 'Progression sauvegardée';
+
+  @override
+  String get backupSaveFailed => 'Le fichier n\'a pas pu être créé.';
+
+  @override
+  String get backupUnreadable =>
+      'Ce fichier n\'est pas une sauvegarde de l\'application, ou il est abîmé. Rien n\'a changé.';
+
+  @override
+  String get backupNewer =>
+      'Ce fichier vient d\'une version plus récente. Mettez l\'application à jour, puis réessayez. Rien n\'a changé.';
+
+  @override
+  String get backupConfirmTitle => 'Restaurer ce fichier ?';
+
+  @override
+  String backupFileDate(String date) {
+    return 'Ce fichier, créé le $date';
+  }
+
+  @override
+  String backupPhoneDate(String date) {
+    return 'Ce téléphone, utilisé le $date';
+  }
+
+  @override
+  String get backupPhoneEmpty => 'Ce téléphone n\'a pas encore de progression.';
+
+  @override
+  String get backupReplaces =>
+      'La progression de ce téléphone sera remplacée. Vous ne pourrez pas la retrouver.';
+
+  @override
+  String get backupOlder => 'Ce fichier est plus ancien que ce téléphone.';
+
+  @override
+  String get backupReplaceAction => 'Remplacer';
+
+  @override
+  String get backupRestoreAction => 'Restaurer';
+
+  @override
+  String backupGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count objectifs',
+      one: '1 objectif',
+      zero: 'aucun objectif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupBookmarks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signets',
+      one: '1 signet',
+      zero: 'aucun signet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses au quiz',
+      one: '1 réponse au quiz',
+      zero: 'aucune réponse au quiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoredTitle => 'Progression restaurée';
+
+  @override
+  String get backupRestoredBody =>
+      'Tout ce que contenait le fichier est de retour.';
+
+  @override
+  String get backupFailedTitle => 'Restauration impossible';
+
+  @override
+  String get backupFailedBody => 'Votre progression n\'a pas changé.';
 }

@@ -1285,7 +1285,7 @@ abstract class AppLocalizations {
   /// Section body
   ///
   /// In en, this message translates to:
-  /// **'This data stays on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.'**
+  /// **'This data is stored on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf the backup of your phone is on (Google or iCloud), it also holds them, except the audio files. You can also create a backup file and keep it wherever you want.\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.'**
   String get privacyPolicyLocalDataBody;
 
   /// Section title
@@ -3854,6 +3854,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done for today'**
   String get dailyQuestionDone;
+
+  /// Settings entry and title of the backup sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Backup of my progress'**
+  String get backupTitle;
+
+  /// Under the backup settings entry
+  ///
+  /// In en, this message translates to:
+  /// **'A file to keep wherever you want'**
+  String get backupSubtitle;
+
+  /// Value of the backup entry before the first file
+  ///
+  /// In en, this message translates to:
+  /// **'No file yet'**
+  String get backupNever;
+
+  /// Value of the backup entry: when the last file was created
+  ///
+  /// In en, this message translates to:
+  /// **'Last file: {date}'**
+  String backupLast(String date);
+
+  /// Explains the backup file
+  ///
+  /// In en, this message translates to:
+  /// **'A small file with your quiz, goals, readings, bookmarks and settings. Keep it wherever you want: Drive, WhatsApp, email… Downloaded audio is not in it.'**
+  String get backupExplanation;
+
+  /// Button that creates the backup file
+  ///
+  /// In en, this message translates to:
+  /// **'Back up my progress'**
+  String get backupSave;
+
+  /// Button that picks a backup file
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a file'**
+  String get backupRestore;
+
+  /// Shown once the file was sent somewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Progress backed up'**
+  String get backupSaved;
+
+  /// The backup file could not be created
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be created.'**
+  String get backupSaveFailed;
+
+  /// The chosen file cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a backup of the app, or it is damaged. Nothing has changed.'**
+  String get backupUnreadable;
+
+  /// The chosen file was made by a later version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'This file comes from a newer version. Update the app, then try again. Nothing has changed.'**
+  String get backupNewer;
+
+  /// Title of the confirmation before a restoration
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this file?'**
+  String get backupConfirmTitle;
+
+  /// Confirmation: date of the file
+  ///
+  /// In en, this message translates to:
+  /// **'This file, created on {date}'**
+  String backupFileDate(String date);
+
+  /// Confirmation: last activity on this phone
+  ///
+  /// In en, this message translates to:
+  /// **'This phone, last used on {date}'**
+  String backupPhoneDate(String date);
+
+  /// Confirmation: nothing would be lost
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no progress yet.'**
+  String get backupPhoneEmpty;
+
+  /// Confirmation: what will be lost
+  ///
+  /// In en, this message translates to:
+  /// **'The progress of this phone will be replaced. You will not be able to get it back.'**
+  String get backupReplaces;
+
+  /// Confirmation: the file is older than the last activity
+  ///
+  /// In en, this message translates to:
+  /// **'This file is older than this phone.'**
+  String get backupOlder;
+
+  /// Confirms a restoration that replaces a progress
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get backupReplaceAction;
+
+  /// Confirms a restoration on a phone without progress
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreAction;
+
+  /// Reading goals in a backup
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no goal} =1{1 goal} other{{count} goals}}'**
+  String backupGoals(int count);
+
+  /// Bookmarks in a backup
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no bookmark} =1{1 bookmark} other{{count} bookmarks}}'**
+  String backupBookmarks(int count);
+
+  /// Quiz answers in a backup
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no quiz answer} =1{1 quiz answer} other{{count} quiz answers}}'**
+  String backupAnswers(int count);
+
+  /// Shown after a restoration
+  ///
+  /// In en, this message translates to:
+  /// **'Progress restored'**
+  String get backupRestoredTitle;
+
+  /// Shown after a restoration
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that was in the file is back.'**
+  String get backupRestoredBody;
+
+  /// The restoration failed
+  ///
+  /// In en, this message translates to:
+  /// **'Restoration failed'**
+  String get backupFailedTitle;
+
+  /// The restoration failed and nothing changed
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress has not changed.'**
+  String get backupFailedBody;
 }
 
 class _AppLocalizationsDelegate

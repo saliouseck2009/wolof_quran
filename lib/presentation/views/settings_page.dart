@@ -11,6 +11,7 @@ import 'privacy_policy_page.dart';
 import 'support_page.dart';
 import '../cubits/language_cubit.dart';
 import '../cubits/theme_cubit.dart';
+import '../widgets/backup/progress_backup_settings_item.dart';
 import '../widgets/settings/analytics_settings_item.dart';
 import '../widgets/settings/seasonal_theme_settings_item.dart';
 import '../widgets/settings/settings_choice_menu_item.dart';
@@ -179,6 +180,7 @@ class _SettingsMenu extends StatelessWidget {
           showArrow: true,
         ),
         const SizedBox(height: 16),
+        const ProgressBackupSettingsItem(),
         if (showSupport) ...[
           SettingsMenuItem(
             icon: Icons.favorite_outline,

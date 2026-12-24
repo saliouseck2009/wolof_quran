@@ -15,7 +15,7 @@ class TestDatabase {
   static Future<TestDatabase> open() async {
     sqfliteFfiInit();
     final dir = await Directory.systemTemp.createTemp('quiz_db');
-    final db = await DatabaseHelper.openForTesting(
+    final db = await DatabaseHelper.openAt(
       databaseFactoryFfi,
       p.join(dir.path, 'test.db'),
     );

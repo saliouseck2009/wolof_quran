@@ -134,7 +134,7 @@ Une seule table suffit : ranger la découverte par verset, et non par étape, pe
 
 ## 11. Demande suivante : maîtriser les numéros des sourates
 
-Statut : **demande de Saliou du 23/12/2026, rien de codé.** N1 à N4 validées le même jour. À reprendre avec P2.
+Statut : **demande de Saliou du 23/12/2026, codée le 24/12** (P5 du journal). N1 à N4 validées le 23/12.
 
 **Aujourd'hui, dans la collection**
 - Un savoir (numéro, nom, sens) est acquis dès la première bonne réponse, pour toujours, même trouvée dans un Défi.

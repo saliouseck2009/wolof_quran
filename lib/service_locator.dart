@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart' show databaseFactory;
 import 'package:audio_service/audio_service.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
@@ -136,6 +137,9 @@ import 'data/repositories/quiz/mastery_repository_impl.dart';
 import 'domain/repositories/quiz/surah_facts_repository.dart';
 import 'data/repositories/quiz/surah_facts_repository_impl.dart';
 import 'domain/usecases/quiz/reset_quiz_usecase.dart';
+import 'core/services/backup_files.dart';
+import 'data/repositories/progress_backup_repository_impl.dart';
+import 'presentation/widgets/backup/progress_backup_sheet.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
 import 'domain/usecases/quiz/start_devine_usecase.dart';
 import 'presentation/views/quiz/quiz_services.dart';
@@ -441,6 +445,20 @@ void _registerQuiz(SharedPreferences prefs) {
       progress: locator<QuizProgressRepository>(),
       clock: locator<QuizClock>(),
       sink: NotificationQuizReminderSink(locator<AppNotifications>()),
+    ),
+  );
+  locator.registerLazySingleton<ProgressBackupServices>(
+    () => ProgressBackupServices(
+      repository: ProgressBackupRepositoryImpl(
+        database: () => locator<DatabaseHelper>().database,
+        settings: prefs,
+        temporary: getTemporaryDirectory,
+        factory: databaseFactory,
+        now: DateTime.now,
+      ),
+      files: const DeviceBackupFiles(),
+      beforeRestore: () => locator<AudioPlayerService>().stop(),
+      afterRestore: () => _resumeReminders(prefs),
     ),
   );
   locator.registerLazySingleton<QuizServices>(() {
@@ -853,4 +871,15 @@ MasteryServices _masteryServices() {
     audio: () =>
         locator.isRegistered<ReminderAudio>() ? locator<ReminderAudio>() : null,
   );
+}
+
+/// After a restoration: a new phone was never asked for its permission to
+/// send the reminders that were on.
+Future<void> _resumeReminders(SharedPreferences prefs) async {
+  final quiz = await locator<QuizSettingsRepository>().settings();
+  final reading = prefs.getBool('reading_reminders_enabled') ?? false;
+  if (quiz.reminderEnabled || reading) {
+    await locator<AppNotifications>().requestPermission();
+  }
+  await locator<SyncQuizReminderUseCase>()();
 }

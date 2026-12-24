@@ -6,6 +6,7 @@ import '../../../domain/entities/reading_goal.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/reading_goals_cubit.dart';
 import '../../utils/reading_goal_formatting.dart';
+import '../backup/backup_reminder_button.dart';
 import 'reading_goal_actions.dart';
 
 /// Shows the completion sheet once when a goal reaches 100 %, whichever
@@ -170,6 +171,7 @@ class _GoalCompletedSheet extends StatelessWidget {
             },
             child: Text(localizations.viewHistory),
           ),
+          BackupReminderButton(label: localizations.backupSave),
         ],
       ),
     );

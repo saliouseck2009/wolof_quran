@@ -22,12 +22,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Phase 6 (1.8.0) : `BRIEF-PHASE-6.md` rédigé le 22/12, Q1 à Q13 validées le jour même. `PROPOSITION-PHASE-6.md` validée le 22/12. **F1 (Défi), U1 (Duel), P1 (Mes performances) et P2 (badges) codés**, base version 10 ; `defi` et `duel` restent coupés dans `regles.json`. Points A à C validés. Contenu `20261222-1de59332`, publié le 22/12.
 - **Recette de la phase 6 (Q6) faite le 22/12**, Android compris (émulateur) : journal, « Point d'arrêt D · fin de la phase 6 ». Le plan de développement du quiz est terminé.
 - **Point D validé le 22/12 : une seule version sur les stores contient tout le quiz** (1.5.0 proposé, à confirmer) ; les numéros 1.6.0 à 1.8.0 des briefs ne sont plus des sorties. Les jeux s'ouvrent ensuite à distance.
-- **Ordre de tous les chantiers : `PLAN-PROCHAINE-VERSION.md`** (décidé le 23/12). En pause : attendre que Saliou dise de reprendre.
+- **Ordre de tous les chantiers : `PLAN-PROCHAINE-VERSION.md`** (décidé le 23/12). **Lignes 1 à 5 codées dans la nuit du 23 au 24/12**, à la demande de Saliou ; la suite (anglais, animations, essai) attend son accord.
 - **`decoupe-wolof/` appartient à un autre agent** (découpe de l'audio wolof, 23/12) : ne pas y toucher.
-- **Parcours de maîtrise d'une sourate** (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). P1 codé, **en pause** jusqu'à ce que Saliou demande P2 ; suite dans `PROPOSITION-MAITRISE-SOURATE.md`, section 10.
-- **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, pas encore codés. À lire avant P2, la taille de la base compte.
+- **Parcours de maîtrise** d'une sourate et des numéros (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). **P1 à P5 codés le 24/12**, base version 11 (`quiz_mastery`) ; `maitrise` et `collection` restent coupés dans `regles.json`. À essayer sur les téléphones de Saliou.
+- **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, **codés le 24/12**. Une nouvelle table ou un nouveau réglage se range dans `BackupContents` (un test l'exige pour les tables). La taille de la base compte : 25 Mo au plus pour Android.
 - **Quiz en anglais** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`. Sortie en français, puis l'anglais ; l'arabe n'est pas prévu. À lire avant P2 : le nouveau code doit accepter les deux langues.
-- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`, à coder en dernier, après les parcours et la sauvegarde.
+- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`, à coder en dernier. Les parcours et la sauvegarde sont finis ; pas encore commencé.
 - **Ensuite** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -65,6 +65,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 24/12/2026 · Claude Code (Opus 5.6) · plan de la prochaine version, lignes 1 à 5
+
+- Fait, un commit par étape, rien de poussé ni publié : nouvel accueil de l'app, sauvegarde automatique (S1), parcours de maîtrise (P2 à P4, avec l'entretien I3), numéros des sourates (P5), « Signaler une erreur » (I1), fichier de sauvegarde (S2). Détails et vérifications dans le journal.
+- En cours : rien.
+- Prochaine étape : essai par Saliou sur ses téléphones, puis, sur son accord, l'anglais et les animations.
+- À savoir : le contenu local a changé (packs `regles`, `epreuve`, `textes`) et n'est pas publié ; à republier avant la sortie. Une page de quiz qui montre une progression utilise `QuizLoading(reloadOnReturn: true)`. Dans un test de page, lire les textes et le contenu une première fois dans `tester.runAsync`.
+- Sauvegarde : un fichier créé par la version 11 de la base n'est pas lisible par une app plus ancienne, qui le dit.
 
 ### 23/12/2026 · Claude Code (Opus 5.6) · parcours de maîtrise, point A
 

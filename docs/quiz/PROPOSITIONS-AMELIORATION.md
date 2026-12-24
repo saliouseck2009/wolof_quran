@@ -1,6 +1,6 @@
 # Propositions d'amélioration
 
-À la demande de Saliou (23/12/2026), la sortie n'étant pas urgente. Statut : **les six validées le même jour, rien de codé.** Classées par intérêt, chiffres relevés le 23/12.
+À la demande de Saliou (23/12/2026), la sortie n'étant pas urgente. Statut : **les six validées le même jour. I1 (le bouton) et I3 codées le 24/12.** Classées par intérêt, chiffres relevés le 23/12.
 
 ## Recommandées avant la sortie
 

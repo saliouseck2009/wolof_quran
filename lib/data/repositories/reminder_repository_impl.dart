@@ -4,6 +4,7 @@ import '../../domain/entities/reminders/reminder_card.dart';
 import '../../domain/repositories/reminder_repository.dart';
 import '../datasources/database_helper.dart';
 import '../datasources/quiz/quiz_content_store.dart';
+import '../datasources/quiz/quiz_schema.dart';
 
 class ReminderRepositoryImpl implements ReminderRepository {
   final DatabaseHelper databaseHelper;
@@ -39,7 +40,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
     if (rows.isEmpty) return null;
     final db = await databaseProvider();
     final existing = await db.query(
-      'reminder_daily',
+      QuizSchema.reminderDaily,
       where: 'local_date = ?',
       whereArgs: [localDate],
       limit: 1,
@@ -62,13 +63,13 @@ class ReminderRepositoryImpl implements ReminderRepository {
           row['id'] as String: row['viewed_at'] as int,
     };
     final dailyHistory = await db.query(
-      'reminder_daily',
+      QuizSchema.reminderDaily,
       orderBy: 'local_date DESC',
       limit: 3,
     );
     final recentThemes = dailyHistory.map((r) => '${r['theme']}').toSet();
     final dailyIds = (await db.query(
-      'reminder_daily',
+      QuizSchema.reminderDaily,
       columns: ['card_id'],
     )).map((r) => '${r['card_id']}').toSet();
     final eligible = rows.where((r) => r['type'] != 'mise_en_garde').toList();
@@ -103,7 +104,7 @@ class ReminderRepositoryImpl implements ReminderRepository {
       ..shuffle(random);
     if (selected.isEmpty) return null;
     final card = _parse(selected.first, locale);
-    await db.insert('reminder_daily', {
+    await db.insert(QuizSchema.reminderDaily, {
       'local_date': localDate,
       'card_id': card.id,
       'theme': card.theme,

@@ -655,7 +655,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'تبقى هذه البيانات على جهازك:\n\n- ملفات الصوت المحملة\n- العلامات المرجعية والأهداف وتقدم القراءة\n- إجاباتك وتقدمك في المسابقة\n- تفضيلاتك (اللغة، المظهر، حجم الخط، القارئ المختار)\n\nإذا وافقت على الإحصاءات، تُرفق بها اللغة والمظهر والترجمة والقارئ المختار، مع أرقام استخدام مثل عدد الصفحات المقروءة أو نتيجة لعبة.';
+      'تُحفظ هذه البيانات على جهازك:\n\n- ملفات الصوت المحملة\n- العلامات المرجعية والأهداف وتقدم القراءة\n- إجاباتك وتقدمك في المسابقة\n- تفضيلاتك (اللغة، المظهر، حجم الخط، القارئ المختار)\n\nإذا كان النسخ الاحتياطي لهاتفك مفعّلًا (Google أو iCloud) فإنه يشملها أيضًا، ما عدا ملفات الصوت. ويمكنك كذلك إنشاء ملف نسخة احتياطية وحفظه حيث تشاء.\n\nإذا وافقت على الإحصاءات، تُرفق بها اللغة والمظهر والترجمة والقارئ المختار، مع أرقام استخدام مثل عدد الصفحات المقروءة أو نتيجة لعبة.';
 
   @override
   String get privacyPolicyInternetTitle => 'الاتصال بالإنترنت';
@@ -2276,4 +2276,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyQuestionDone => 'أجبت عن سؤال اليوم';
+
+  @override
+  String get backupTitle => 'نسخة احتياطية من تقدمي';
+
+  @override
+  String get backupSubtitle => 'ملف تحفظه حيث تشاء';
+
+  @override
+  String get backupNever => 'لا يوجد ملف بعد';
+
+  @override
+  String backupLast(String date) {
+    return 'آخر ملف: $date';
+  }
+
+  @override
+  String get backupExplanation =>
+      'ملف صغير فيه مسابقتك وأهدافك وقراءاتك وعلاماتك المرجعية وإعداداتك. احفظه حيث تشاء: Drive أو واتساب أو البريد… لا يحتوي على الصوت المحمّل.';
+
+  @override
+  String get backupSave => 'حفظ تقدمي';
+
+  @override
+  String get backupRestore => 'استعادة ملف';
+
+  @override
+  String get backupSaved => 'تم حفظ تقدمك';
+
+  @override
+  String get backupSaveFailed => 'تعذر إنشاء الملف.';
+
+  @override
+  String get backupUnreadable =>
+      'هذا الملف ليس نسخة احتياطية من التطبيق، أو أنه تالف. لم يتغير شيء.';
+
+  @override
+  String get backupNewer =>
+      'هذا الملف من إصدار أحدث. حدّث التطبيق ثم حاول مجددًا. لم يتغير شيء.';
+
+  @override
+  String get backupConfirmTitle => 'هل تريد استعادة هذا الملف؟';
+
+  @override
+  String backupFileDate(String date) {
+    return 'هذا الملف، أُنشئ في $date';
+  }
+
+  @override
+  String backupPhoneDate(String date) {
+    return 'هذا الهاتف، آخر استخدام في $date';
+  }
+
+  @override
+  String get backupPhoneEmpty => 'لا يوجد تقدم على هذا الهاتف بعد.';
+
+  @override
+  String get backupReplaces =>
+      'سيُستبدل تقدم هذا الهاتف، ولن تتمكن من استرجاعه.';
+
+  @override
+  String get backupOlder => 'هذا الملف أقدم مما على هذا الهاتف.';
+
+  @override
+  String get backupReplaceAction => 'استبدال';
+
+  @override
+  String get backupRestoreAction => 'استعادة';
+
+  @override
+  String backupGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count هدفًا',
+      few: '$count أهداف',
+      two: 'هدفان',
+      one: 'هدف واحد',
+      zero: 'لا أهداف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupBookmarks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count علامة مرجعية',
+      few: '$count علامات مرجعية',
+      two: 'علامتان مرجعيتان',
+      one: 'علامة مرجعية واحدة',
+      zero: 'لا علامات مرجعية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إجابة في المسابقة',
+      few: '$count إجابات في المسابقة',
+      two: 'إجابتان في المسابقة',
+      one: 'إجابة واحدة في المسابقة',
+      zero: 'لا إجابات في المسابقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoredTitle => 'تمت استعادة تقدمك';
+
+  @override
+  String get backupRestoredBody => 'عاد كل ما كان في الملف.';
+
+  @override
+  String get backupFailedTitle => 'تعذرت الاستعادة';
+
+  @override
+  String get backupFailedBody => 'لم يتغير تقدمك.';
 }

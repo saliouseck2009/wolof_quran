@@ -1,6 +1,5 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../models/downloaded_surah.dart';
 import '../../domain/entities/bookmark.dart';
@@ -14,9 +13,9 @@ class DatabaseHelper {
   /// Also named in the backup rules of Android (`res/xml`).
   static const String fileName = 'quran_downloads.db';
 
-  static const String _downloadedSurahsTable = 'downloaded_surahs';
-  static const String _bookmarksTable = 'bookmarks';
-  static const String _downloadQueueTable = 'download_queue';
+  static const String downloadedSurahsTable = 'downloaded_surahs';
+  static const String bookmarksTable = 'bookmarks';
+  static const String downloadQueueTable = 'download_queue';
   static const String readingGoalsTable = 'reading_goals';
   static const String readingGoalPagesTable = 'reading_goal_pages';
   static const String readingValidationsTable = 'reading_validations';
@@ -39,13 +38,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(
-        path,
-        version: schemaVersion,
-        onCreate: _createTables,
-        onUpgrade: _onUpgrade,
-        onOpen: (db) async => QuizSchema.createVersion8(db),
-      );
+      return await openAt(databaseFactory, path);
     } catch (e) {
       // If sqflite is not available, throw a more descriptive error
       if (e is MissingPluginException) {
@@ -57,10 +50,9 @@ class DatabaseHelper {
     }
   }
 
-  /// Opens the database at [path] with [factory] and the app's schema and
-  /// migrations, for tests on a real sqlite (sqflite_common_ffi).
-  @visibleForTesting
-  static Future<Database> openForTesting(DatabaseFactory factory, String path) {
+  /// Opens the database at [path] with the app's schema and migrations: its
+  /// own, the one of a backup file, or a test's (sqflite_common_ffi).
+  static Future<Database> openAt(DatabaseFactory factory, String path) {
     return factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
@@ -178,7 +170,7 @@ class DatabaseHelper {
 
   Future<void> _createDownloadedSurahsTable(Database db) async {
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS $_downloadedSurahsTable (
+      CREATE TABLE IF NOT EXISTS $downloadedSurahsTable (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         reciter_id TEXT NOT NULL,
         surah_number INTEGER NOT NULL,
@@ -192,7 +184,7 @@ class DatabaseHelper {
 
   Future<void> _createBookmarksTable(Database db) async {
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS $_bookmarksTable (
+      CREATE TABLE IF NOT EXISTS $bookmarksTable (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         surah_number INTEGER NOT NULL,
         verse_number INTEGER NOT NULL,
@@ -208,7 +200,7 @@ class DatabaseHelper {
 
   Future<void> _createDownloadQueueTable(Database db) async {
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS $_downloadQueueTable (
+      CREATE TABLE IF NOT EXISTS $downloadQueueTable (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         reciter_id TEXT NOT NULL,
         surah_number INTEGER NOT NULL,
@@ -226,7 +218,7 @@ class DatabaseHelper {
   // Insert downloaded surah
   Future<int> insertDownloadedSurah(DownloadedSurah surah) async {
     final db = await database;
-    return await db.insert(_downloadedSurahsTable, {
+    return await db.insert(downloadedSurahsTable, {
       ...surah.toMap(),
       'downloaded_at': DateTime.now().millisecondsSinceEpoch,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
@@ -236,7 +228,7 @@ class DatabaseHelper {
   Future<bool> isSurahDownloaded(String reciterId, int surahNumber) async {
     final db = await database;
     final result = await db.query(
-      _downloadedSurahsTable,
+      downloadedSurahsTable,
       where: 'reciter_id = ? AND surah_number = ? AND is_complete = 1',
       whereArgs: [reciterId, surahNumber],
     );
@@ -250,7 +242,7 @@ class DatabaseHelper {
   ) async {
     final db = await database;
     final result = await db.query(
-      _downloadedSurahsTable,
+      downloadedSurahsTable,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
     );
@@ -265,7 +257,7 @@ class DatabaseHelper {
   Future<List<DownloadedSurah>> getDownloadedSurahs(String reciterId) async {
     final db = await database;
     final result = await db.query(
-      _downloadedSurahsTable,
+      downloadedSurahsTable,
       where: 'reciter_id = ? AND is_complete = 1',
       whereArgs: [reciterId],
       orderBy: 'surah_number ASC',
@@ -278,7 +270,7 @@ class DatabaseHelper {
   Future<int> deleteDownloadedSurah(String reciterId, int surahNumber) async {
     final db = await database;
     return await db.delete(
-      _downloadedSurahsTable,
+      downloadedSurahsTable,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
     );
@@ -292,7 +284,7 @@ class DatabaseHelper {
   ) async {
     final db = await database;
     return await db.update(
-      _downloadedSurahsTable,
+      downloadedSurahsTable,
       {'is_complete': isComplete ? 1 : 0},
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
@@ -307,7 +299,7 @@ class DatabaseHelper {
       SELECT 
         COUNT(*) as total_downloads,
         COUNT(CASE WHEN is_complete = 1 THEN 1 END) as completed_downloads
-      FROM $_downloadedSurahsTable 
+      FROM $downloadedSurahsTable 
       WHERE reciter_id = ?
     ''',
       [reciterId],
@@ -326,14 +318,14 @@ class DatabaseHelper {
     final db = await database;
     final now = DateTime.now().millisecondsSinceEpoch;
     final existing = await db.query(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
       limit: 1,
     );
 
     if (existing.isEmpty) {
-      await db.insert(_downloadQueueTable, {
+      await db.insert(downloadQueueTable, {
         'reciter_id': reciterId,
         'surah_number': surahNumber,
         'status': QueuedAudioDownloadStatus.queued.dbValue,
@@ -355,7 +347,7 @@ class DatabaseHelper {
     }
 
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       {
         'status': QueuedAudioDownloadStatus.queued.dbValue,
         'progress': 0.0,
@@ -374,7 +366,7 @@ class DatabaseHelper {
   ) async {
     final db = await database;
     final result = await db.query(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
       limit: 1,
@@ -390,7 +382,7 @@ class DatabaseHelper {
   }) async {
     final db = await database;
     final result = await db.query(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: reciterId == null ? null : 'reciter_id = ?',
       whereArgs: reciterId == null ? null : [reciterId],
       orderBy:
@@ -402,7 +394,7 @@ class DatabaseHelper {
   Future<QueuedAudioDownloadTask?> getNextQueuedDownloadTask() async {
     final db = await database;
     final result = await db.query(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: 'status = ?',
       whereArgs: [QueuedAudioDownloadStatus.queued.dbValue],
       orderBy: 'created_at ASC',
@@ -439,7 +431,7 @@ class DatabaseHelper {
     }
 
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       values,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
@@ -454,7 +446,7 @@ class DatabaseHelper {
     final db = await database;
     final now = DateTime.now().millisecondsSinceEpoch;
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       {
         'status': QueuedAudioDownloadStatus.downloading.dbValue,
         'progress': progress.clamp(0.0, 1.0),
@@ -472,7 +464,7 @@ class DatabaseHelper {
   ) async {
     final db = await database;
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       {
         'progress': progress.clamp(0.0, 1.0),
         'updated_at': DateTime.now().millisecondsSinceEpoch,
@@ -490,7 +482,7 @@ class DatabaseHelper {
   }) async {
     final db = await database;
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       {
         'status': QueuedAudioDownloadStatus.failed.dbValue,
         'attempt_count': attemptCount,
@@ -506,7 +498,7 @@ class DatabaseHelper {
   Future<void> removeQueueTask(String reciterId, int surahNumber) async {
     final db = await database;
     await db.delete(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: 'reciter_id = ? AND surah_number = ?',
       whereArgs: [reciterId, surahNumber],
     );
@@ -515,7 +507,7 @@ class DatabaseHelper {
   Future<void> clearFailedQueueTasks({String? reciterId}) async {
     final db = await database;
     await db.delete(
-      _downloadQueueTable,
+      downloadQueueTable,
       where: reciterId == null ? 'status = ?' : 'status = ? AND reciter_id = ?',
       whereArgs: reciterId == null
           ? [QueuedAudioDownloadStatus.failed.dbValue]
@@ -526,7 +518,7 @@ class DatabaseHelper {
   Future<void> requeueInterruptedQueueTasks() async {
     final db = await database;
     await db.update(
-      _downloadQueueTable,
+      downloadQueueTable,
       {
         'status': QueuedAudioDownloadStatus.queued.dbValue,
         'progress': 0.0,
@@ -568,7 +560,7 @@ class DatabaseHelper {
   // Bookmark operations
   Future<int> insertBookmark(BookmarkedAyah bookmark) async {
     final db = await database;
-    return await db.insert(_bookmarksTable, {
+    return await db.insert(bookmarksTable, {
       'surah_number': bookmark.surahNumber,
       'verse_number': bookmark.verseNumber,
       'surah_name': bookmark.surahName,
@@ -582,7 +574,7 @@ class DatabaseHelper {
   Future<bool> isBookmarked(int surahNumber, int verseNumber) async {
     final db = await database;
     final result = await db.query(
-      _bookmarksTable,
+      bookmarksTable,
       where: 'surah_number = ? AND verse_number = ?',
       whereArgs: [surahNumber, verseNumber],
     );
@@ -592,7 +584,7 @@ class DatabaseHelper {
   Future<int> deleteBookmark(int surahNumber, int verseNumber) async {
     final db = await database;
     return await db.delete(
-      _bookmarksTable,
+      bookmarksTable,
       where: 'surah_number = ? AND verse_number = ?',
       whereArgs: [surahNumber, verseNumber],
     );
@@ -600,7 +592,7 @@ class DatabaseHelper {
 
   Future<List<BookmarkedAyah>> getAllBookmarks() async {
     final db = await database;
-    final result = await db.query(_bookmarksTable, orderBy: 'created_at DESC');
+    final result = await db.query(bookmarksTable, orderBy: 'created_at DESC');
 
     return result
         .map(
@@ -621,13 +613,13 @@ class DatabaseHelper {
 
   Future<int> clearAllBookmarks() async {
     final db = await database;
-    return await db.delete(_bookmarksTable);
+    return await db.delete(bookmarksTable);
   }
 
   Future<int> getBookmarkCount() async {
     final db = await database;
     final result = await db.rawQuery(
-      'SELECT COUNT(*) as count FROM $_bookmarksTable',
+      'SELECT COUNT(*) as count FROM $bookmarksTable',
     );
     return result.first['count'] as int;
   }

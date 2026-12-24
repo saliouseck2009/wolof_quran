@@ -661,7 +661,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'This data stays on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.';
+      'This data is stored on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf the backup of your phone is on (Google or iCloud), it also holds them, except the audio files. You can also create a backup file and keep it wherever you want.\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.';
 
   @override
   String get privacyPolicyInternetTitle => 'Internet access';
@@ -2261,4 +2261,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyQuestionDone => 'Done for today';
+
+  @override
+  String get backupTitle => 'Backup of my progress';
+
+  @override
+  String get backupSubtitle => 'A file to keep wherever you want';
+
+  @override
+  String get backupNever => 'No file yet';
+
+  @override
+  String backupLast(String date) {
+    return 'Last file: $date';
+  }
+
+  @override
+  String get backupExplanation =>
+      'A small file with your quiz, goals, readings, bookmarks and settings. Keep it wherever you want: Drive, WhatsApp, email… Downloaded audio is not in it.';
+
+  @override
+  String get backupSave => 'Back up my progress';
+
+  @override
+  String get backupRestore => 'Restore a file';
+
+  @override
+  String get backupSaved => 'Progress backed up';
+
+  @override
+  String get backupSaveFailed => 'The file could not be created.';
+
+  @override
+  String get backupUnreadable =>
+      'This file is not a backup of the app, or it is damaged. Nothing has changed.';
+
+  @override
+  String get backupNewer =>
+      'This file comes from a newer version. Update the app, then try again. Nothing has changed.';
+
+  @override
+  String get backupConfirmTitle => 'Restore this file?';
+
+  @override
+  String backupFileDate(String date) {
+    return 'This file, created on $date';
+  }
+
+  @override
+  String backupPhoneDate(String date) {
+    return 'This phone, last used on $date';
+  }
+
+  @override
+  String get backupPhoneEmpty => 'This phone has no progress yet.';
+
+  @override
+  String get backupReplaces =>
+      'The progress of this phone will be replaced. You will not be able to get it back.';
+
+  @override
+  String get backupOlder => 'This file is older than this phone.';
+
+  @override
+  String get backupReplaceAction => 'Replace';
+
+  @override
+  String get backupRestoreAction => 'Restore';
+
+  @override
+  String backupGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals',
+      one: '1 goal',
+      zero: 'no goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupBookmarks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookmarks',
+      one: '1 bookmark',
+      zero: 'no bookmark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quiz answers',
+      one: '1 quiz answer',
+      zero: 'no quiz answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoredTitle => 'Progress restored';
+
+  @override
+  String get backupRestoredBody => 'Everything that was in the file is back.';
+
+  @override
+  String get backupFailedTitle => 'Restoration failed';
+
+  @override
+  String get backupFailedBody => 'Your progress has not changed.';
 }

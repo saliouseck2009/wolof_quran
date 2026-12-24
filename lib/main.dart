@@ -43,6 +43,7 @@ import 'core/config/theme/seasonal_theme.dart';
 import 'core/config/theme/theme.dart';
 import 'core/config/localization/localization_service.dart';
 import 'presentation/analytics/analytics_bloc_observer.dart';
+import 'presentation/app_restart.dart';
 import 'presentation/cubits/analytics_consent_cubit.dart';
 import 'presentation/cubits/language_cubit.dart';
 import 'presentation/cubits/seasonal_theme_cubit.dart';
@@ -63,7 +64,7 @@ void main() async {
   Bloc.observer = AnalyticsBlocObserver(
     next: kDebugMode ? SimpleBlocObserver() : null,
   );
-  runApp(const MyApp());
+  runApp(const AppRestart(child: MyApp()));
   // Media-button launches can have no visible activity or first frame.
   unawaited(initializeBackgroundAudio());
   // The downloaded audio stays out of the iCloud backup.

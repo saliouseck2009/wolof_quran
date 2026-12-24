@@ -44,6 +44,7 @@ import 'package:wolof_quran/data/repositories/quiz/performance_repository_impl.d
 import 'package:wolof_quran/domain/usecases/quiz/badge_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/performance_usecases.dart';
 
+import '../fake_progress_backup.dart';
 import '../fake_reading_goal_repository.dart';
 import 'fake_quiz_settings.dart';
 import 'installed_dist.dart';
@@ -315,11 +316,14 @@ class QuizGameHarness {
   static Future<QuizGameHarness> create({
     List<String> packIds = const ['regles', 'textes', 'recits'],
     Set<String> enabledGames = const {},
-  }) async => QuizGameHarness._(
-    await InstalledDist.create(packIds: packIds, enabledGames: enabledGames),
-    await TestDatabase.open(),
-    DateTime(2026, 12, 14, 10),
-  );
+  }) async {
+    registerFakeBackups();
+    return QuizGameHarness._(
+      await InstalledDist.create(packIds: packIds, enabledGames: enabledGames),
+      await TestDatabase.open(),
+      DateTime(2026, 12, 14, 10),
+    );
+  }
 
   Future<void> dispose() async {
     await database.dispose();

@@ -85,7 +85,7 @@ void main() {
       );
 
   Future<Database> openDb() =>
-      DatabaseHelper.openForTesting(databaseFactoryFfi, dbPath);
+      DatabaseHelper.openAt(databaseFactoryFfi, dbPath);
 
   setUp(() async {
     sqfliteFfiInit();

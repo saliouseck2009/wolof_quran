@@ -25,6 +25,7 @@ class QuizSchema {
   static const String devineStats = 'quiz_devine_stats';
   static const String devineConfusions = 'quiz_devine_confusions';
   static const String reminderCards = 'reminder_cards';
+  static const String reminderDaily = 'reminder_daily';
   static const String surahTests = 'quiz_surah_tests';
   static const String surahMedals = 'quiz_surah_medals';
   static const String discoveredVerses = 'quiz_discovered_verses';
@@ -334,7 +335,7 @@ class QuizSchema {
       ON $reminderCards (daily_date) WHERE daily_date IS NOT NULL
     ''');
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS reminder_daily (
+      CREATE TABLE IF NOT EXISTS $reminderDaily (
         local_date TEXT PRIMARY KEY,
         card_id TEXT NOT NULL,
         theme TEXT NOT NULL,

@@ -1,16 +1,16 @@
 # Plan de la prochaine version
 
-Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Rien ne se code avant que Saliou dise « on reprend ».** Une ligne par chantier, le détail est dans le document cité.
+Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Les lignes 1 à 5 sont codées** (nuit du 23 au 24/12, à la demande de Saliou). Les suivantes attendent son accord. Une ligne par chantier, le détail est dans le document cité.
 
 ## Avant la sortie, dans l'ordre
 
 | # | Chantier | État | Détail |
 | --- | --- | --- | --- |
-| 1 | Sauvegarde automatique du téléphone réparée | À coder | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, A |
-| 2 | Maîtrise des versets, avec l'entretien des médailles (I3) | Questions et règles codées (P1) ; base version 11, écrans et entretien à faire | `PROPOSITION-MAITRISE-SOURATE.md` |
-| 3 | Maîtrise des numéros de sourates | À coder | même document, section 11 |
-| 4 | Bouton « Signaler une erreur » (I1) | À coder | `PROPOSITIONS-AMELIORATION.md` |
-| 5 | Fichier de sauvegarde | À coder, après les tables | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, B |
+| 1 | Sauvegarde automatique du téléphone réparée | **Codé** ; à voir sur un vrai téléphone | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, A |
+| 2 | Maîtrise des versets, avec l'entretien des médailles (I3) | **Codé** (P1 à P4, base version 11) ; à essayer sur téléphone | `PROPOSITION-MAITRISE-SOURATE.md` |
+| 3 | Maîtrise des numéros de sourates | **Codé** (P5) ; à essayer sur téléphone | même document, section 11 |
+| 4 | Bouton « Signaler une erreur » (I1) | **Codé** | `PROPOSITIONS-AMELIORATION.md` |
+| 5 | Fichier de sauvegarde | **Codé** ; à essayer entre un Android et un iPhone | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, B |
 | 6 | Traduction en anglais | À faire ; ouverte à distance après relecture, ne retarde pas la sortie | `PROPOSITION-TRADUCTIONS.md` |
 | 7 | Animations, puis sons discrets | À coder, en dernier | `PROPOSITION-ANIMATIONS.md` |
 | 8 | Essai avec 10 à 20 personnes (I2), corrections | Après le reste | `PROPOSITIONS-AMELIORATION.md` |

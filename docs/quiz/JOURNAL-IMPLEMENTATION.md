@@ -496,7 +496,14 @@ Proposition : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | S1 | Sauvegarde automatique du téléphone | Fait | f5c45b3 | Android : `res/xml/data_extraction_rules.xml` et `backup_rules.xml` ne prennent que la base et les réglages. iPhone : `BackupExclusions` exclut à chaque lancement ce que l'app sait retélécharger. `DownloadedFilesCheck` oublie les sourates dont les fichiers ne sont pas revenus. Essayé sur émulateur et simulateur |
-| S2 | Fichier de sauvegarde | À faire | | Après les tables de la maîtrise |
+| S2 | Fichier de sauvegarde | Fait (24/12) | `COMMIT_S2` | Paramètres, « Sauvegarde de ma progression ». Le fichier (`coran-wolof-<date>.backup`) est une base de l'app compressée : tables de `BackupContents.tables`, réglages choisis un par un, jamais l'audio ni l'accord sur les statistiques. Version, intégrité et tables vérifiées avant de toucher au téléphone ; tout est remplacé en une seule transaction, ou rien. L'app se rouvre d'elle-même à l'accueil (`AppRestart`). Un ancien fichier est mis à jour par les migrations de l'app, un fichier plus récent est refusé. Rappel discret sur la page d'une médaille et à la fin d'un khatm, si aucun fichier depuis 30 jours. Nouvelle table : la ranger dans `BackupContents`, un test l'exige |
+
+**Vérifié pour S2 (24/12)**
+- Du simulateur iPhone à l'émulateur Android, puis d'Android à l'iPhone : les tables comparées sont identiques, ligne pour ligne. Fichier de 38 Ko. Fichier coupé : refusé, rien n'a changé.
+- Trouvé par les tests, corrigé : un fichier coupé près de sa fin était accepté (le décodeur gzip ne dit rien) ; la table `reminder_daily` manquait à la liste.
+- `file_picker` 11.0.3 ne compile pas avec les réglages Android du projet (Kotlin intégré coupé) : règle ajoutée dans `android/build.gradle.kts`. Les versions 12 et suivantes demanderaient de changer `share_plus` et d'autres.
+- `file_picker` contient des fonctions photo et musique que l'app n'utilise pas : Apple demande de les déclarer (`Info.plist`). `file_selector` (équipe Flutter) éviterait la règle Android et ces déclarations ; à décider par Saliou, seul `BackupFiles` changerait.
+- Pas essayé : version publiée (release) sur un vrai téléphone.
 
 ## Améliorations validées (24/12)
 
@@ -1376,6 +1383,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `numeros.fiche_en_cours` | En cours d'apprentissage | Numéros des sourates (P5) |
 | `numeros.fiche_a_confirmer` | Su, à confirmer un autre jour | Numéros des sourates (P5) |
 | `numeros.fiche_su` | Su par cœur depuis le {date} | Numéros des sourates (P5) |
+| `partage.sauvegarder` | Sauvegarder ma progression | Page d'une médaille (S2) |
 | `signaler.bouton` | Signaler une erreur | Tous les jeux (I1) |
 | `signaler.objet` | Quiz · erreur dans la question {id} | Tous les jeux (I1) |
 | `signaler.corps` | Écris ici ce qui ne va pas : … (question, réponse attendue, versions) | Tous les jeux (I1) |

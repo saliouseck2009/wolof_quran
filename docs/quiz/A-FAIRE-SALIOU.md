@@ -18,8 +18,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - mémorisation : récitation d'un verset, juz téléchargé puis écouté en vrai mode avion ;
   - Devine : pas de basmala avant 2:1 ni avant un extrait, pas de blanc entre deux versets, casque, appel pendant une récitation, « Continuer en lecture ? » en mode avion ;
   - rappels et invocations : écoute au casque, puis en mode avion.
-- [ ] **Parcours de maîtrise d'une sourate** fini par Claude Code, puis testé sur tes téléphones (décision du 23/12 : la sortie l'attend). Règles et avancement : `PROPOSITION-MAITRISE-SOURATE.md` et journal.
-- [ ] **Sauvegarde de la progression** (décision du 23/12) : sauvegarde automatique réparée et fichier de sauvegarde, codés par Claude Code, puis essayés sur un Android et un iPhone réels. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
+- [ ] **Parcours de maîtrise** (sourates et numéros), codé le 24/12 : l'essayer sur tes téléphones, sur deux jours (la médaille demande une confirmation le lendemain). Commencer par An-Nas, puis une sourate longue.
+- [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées en dernier par Claude Code, puis essayées sur tes téléphones : style et fluidité. Détails : `PROPOSITION-ANIMATIONS.md`.
 - [ ] **Essai avec 10 à 20 personnes**, une à deux semaines (Google Play et TestFlight), une fois tout codé. Tu peux déjà chercher des volontaires. Ordre complet : `PLAN-PROCHAINE-VERSION.md`.
 - [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
@@ -32,8 +32,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Événements vus dans DebugView** par Saliou le 22/12 (Android).
 - [ ] Regarder une fois dans Crashlytics que le plantage de test `CrashedByAdbException` est là, puis le fermer.
 - [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
-- [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques.
-- [ ] **Relire les textes arabes** de l'accord, du réglage et de la politique (`lib/l10n/app_ar.arb`, écrits par Claude).
+- [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques et, depuis le 24/12, de la sauvegarde du téléphone et du fichier.
+- [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*` dans `lib/l10n/app_ar.arb`, écrits par Claude).
 - [ ] Limiter les deux clés API Firebase à l'app Android et à l'app iOS (Google Cloud > Identifiants). Conseillé, non bloquant.
 
 ## 2. Une fois la version acceptée

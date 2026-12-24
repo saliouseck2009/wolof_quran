@@ -121,6 +121,7 @@ void main() {
       find.text('Adam'),
       until: find.text('Rejouer le récit'),
     );
+    expect(find.text('Sauvegarder ma progression'), findsOneWidget);
     expect(find.textContaining('OBTENUE LE'), findsOneWidget);
     expect(find.text('3 / 3'), findsOneWidget);
     expect(find.text('2 · 7'), findsOneWidget);

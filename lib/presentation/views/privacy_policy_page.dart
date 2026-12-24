@@ -9,7 +9,7 @@ import '../widgets/seasonal/night_sky.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   static const String routeName = '/privacy-policy';
-  static const String _lastUpdated = '22/12/2026';
+  static const String _lastUpdated = '24/12/2026';
   static const String _publisherName = 'Saliou Seck';
   static const String _onlinePolicyUrl =
       'https://www.privacypolicies.com/live/65b14f41-1cbe-4e47-ab04-211ff84a8c42';
