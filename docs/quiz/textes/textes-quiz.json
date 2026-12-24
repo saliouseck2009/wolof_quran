@@ -555,6 +555,7 @@
     "elargir": "Elle est toute petite. Tu peux l'élargir :",
     "elargir_voisines": "Ajouter les sourates voisines",
     "elargir_zone": "Prendre {zone}",
+    "elargir_juz": "Prendre le juz {n}",
     "commencer": "Commencer · {zone} · {n} questions",
     "commencer_une": "Commencer · {zone} · 1 question",
     "en_cours_titre": "Tu as une partie en cours",

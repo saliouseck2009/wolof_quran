@@ -1,8 +1,8 @@
 # Le quiz dans les autres langues de l'app
 
-Demande de Saliou du 23/12/2026 : « ajouter les traductions sur le plan ». **Décision du même jour : français d'abord, puis l'anglais. L'arabe n'est pas prévu** ; à revoir plus tard, si le besoin est réel. Statut : rien de codé.
+Demande de Saliou du 23/12/2026 : « ajouter les traductions sur le plan ». **Décision du même jour : français d'abord, puis l'anglais. L'arabe n'est pas prévu** ; à revoir plus tard, si le besoin est réel. Statut : **anglais codé et traduit le 24/12, fermé** jusqu'à sa relecture par une personne (`textes/traductions/A-RELIRE-EN.md`).
 
-## 1. Aujourd'hui
+## 1. Au 23/12, avant ce travail
 
 - L'app existe en français, anglais et arabe. **Le quiz n'existe qu'en français**, et il s'affiche quand même en français si l'app est en anglais ou en arabe (`isQuizEntryVisible` ne regarde pas la langue).
 - Seuls les rappels et invocations sont traduits dans les deux langues (19/12), encore à relire. Leur langue s'ouvre à distance (`jeux.rappels.langues`).
@@ -31,7 +31,7 @@ Les nouveaux textes des parcours, de la sauvegarde et des animations s'y ajouter
 1. **Pendant les parcours (P2, P3)** : écrire le nouveau code pour le français et l'anglais dès le départ. Le catalogue reçoit la traduction de la langue choisie au lieu de `french`, les dates suivent la langue. L'état d'un verset ne dépend pas de la langue : changer de langue ne fait rien perdre.
 2. **Une fois les textes stables** (après les parcours et la sauvegarde) : traduire. Même méthode que les rappels : traductions écrites par Claude dans `docs/quiz/<contenu>/traductions/`, fusionnées par `build_content.py`, avec un contrôle qu'aucun texte ne manque.
 3. **Relecture humaine** avant d'ouvrir une langue. Le texte touche au Coran et aux prophètes : rien ne s'ouvre sans elle.
-4. **Ouverture à distance de l'anglais**, comme pour les rappels (`jeux.<jeu>.langues`), sans nouvelle version.
+4. **Ouverture à distance de l'anglais**, sans nouvelle version : `"langues": ["fr", "en"]` dans `regles.json`. Un seul réglage pour tout le quiz, et non un par jeu comme prévu d'abord : les jeux partagent les mêmes textes.
 5. Tant que l'anglais n'est pas ouvert, le quiz reste en français et le dit à l'entrée. De même quand l'app est en arabe.
 
 ## 4. Décisions (Saliou, 23/12)

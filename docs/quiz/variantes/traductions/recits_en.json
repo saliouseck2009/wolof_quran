@@ -1,0 +1,2679 @@
+{
+ "_info": "English of the stories (questions-personnages_v6.json, manches_v2.json), written by Claude on 24/12/2026, to be reviewed by a person before the language opens (GLOSSAIRE-EN.md, A-RELIRE-EN.md).",
+ "personnages": {
+  "Adam": "Adam",
+  "Nuh": "Nuh",
+  "Hud": "Hud",
+  "Salih": "Salih",
+  "Ibrahim": "Ibrahim",
+  "Youssouf": "Yusuf",
+  "Ayyub": "Ayyub",
+  "Shu‘ayb": "Shuayb",
+  "Musa": "Musa",
+  "Musa et Al-Khidr": "Musa and Al-Khidr",
+  "Sulayman": "Sulayman",
+  "Yunus": "Yunus",
+  "Zakariya": "Zakariya",
+  "Maryam": "Maryam",
+  "‘Isa": "Isa",
+  "Luqman": "Luqman",
+  "Gens de la caverne": "People of the Cave",
+  "Dhoul-Qarnayn": "Dhul-Qarnayn"
+ },
+ "manches": {
+  "m-youssouf-1": {
+   "titre": "Yusuf’s dream",
+   "accroche": "A dream opens the story of Yusuf."
+  },
+  "m-youssouf-2": {
+   "titre": "From the well to the governor’s house",
+   "accroche": "Yusuf’s path takes him far from his family."
+  },
+  "m-youssouf-3": {
+   "titre": "Two dreams in prison",
+   "accroche": "Two companions turn to Yusuf in prison."
+  },
+  "m-youssouf-4": {
+   "titre": "The king’s dream and the famine",
+   "accroche": "The king seeks to understand the images of his dream."
+  },
+  "m-youssouf-5": {
+   "titre": "The brothers stand before Yusuf",
+   "accroche": "A journey for supplies brings the brothers together in Egypt."
+  },
+  "m-youssouf-6": {
+   "titre": "Yaqub’s grief and hope",
+   "accroche": "Yaqub keeps hope in the midst of hardship."
+  },
+  "m-youssouf-7": {
+   "titre": "The reunion",
+   "accroche": "Yusuf’s family is reunited after a long separation."
+  },
+  "m-luqman-1": {
+   "titre": "Wisdom and the first advice",
+   "accroche": "Luqman speaks to his son with words that guide him."
+  },
+  "m-luqman-2": {
+   "titre": "Parents and responsibility for one’s deeds",
+   "accroche": "The advice continues at the heart of family life."
+  },
+  "m-luqman-3": {
+   "titre": "Prayer, patience and good conduct",
+   "accroche": "Luqman speaks of how to behave in daily life."
+  },
+  "m-maryam-1": {
+   "titre": "The announcement and the birth",
+   "accroche": "In solitude, Maryam receives an unexpected announcement."
+  },
+  "m-maryam-2": {
+   "titre": "The return to her people",
+   "accroche": "Maryam comes back to her people with her child."
+  },
+  "m-ibrahim-1": {
+   "titre": "Facing the idols",
+   "accroche": "Ibrahim questions his people about what they worship."
+  },
+  "m-ibrahim-2": {
+   "titre": "The fire",
+   "accroche": "Ibrahim’s words provoke a reaction from his people."
+  },
+  "m-nuh-1": {
+   "titre": "Nuh’s call to his people",
+   "accroche": "Nuh continues his call despite his people’s refusal."
+  },
+  "m-nuh-2": {
+   "titre": "The ship and the great flood",
+   "accroche": "The water rises, and the ship carries those who take their place in it."
+  },
+  "m-yunus-1": {
+   "titre": "Yunus and the fish",
+   "accroche": "The journey of Yunus takes him from the sea to dry land."
+  },
+  "m-musa-1": {
+   "titre": "The childhood of Musa",
+   "accroche": "In the midst of the trial, Allah reassures the mother of Musa."
+  },
+  "m-musa-2": {
+   "titre": "Musa facing Pharaoh",
+   "accroche": "Musa is given a mission in the face of Pharaoh’s power."
+  },
+  "m-musa-3": {
+   "titre": "The departure from Egypt",
+   "accroche": "Musa’s pursuers draw near at the edge of the sea."
+  },
+  "m-adam-1": {
+   "titre": "Adam, the first man",
+   "accroche": "The story of Adam opens with an exchange with the angels."
+  },
+  "m-musa-et-al-khidr-1": {
+   "titre": "Musa and the learned servant",
+   "accroche": "Musa sets out on a journey to learn."
+  },
+  "m-gens-de-la-caverne-1": {
+   "titre": "Refuge in the cave",
+   "accroche": "Young believers make a decision together."
+  },
+  "m-gens-de-la-caverne-2": {
+   "titre": "The long sleep and its lessons",
+   "accroche": "The awakening of the youths raises new questions."
+  },
+  "m-sulayman-1": {
+   "titre": "Sulayman and the creatures",
+   "accroche": "The story of Sulayman goes from his army to the work of the jinn."
+  },
+  "m-sulayman-2": {
+   "titre": "Sulayman and the Queen of Sheba",
+   "accroche": "A letter from Sulayman opens an exchange with the Queen of Sheba."
+  },
+  "m-ayyub-1": {
+   "titre": "The patience of Ayyub",
+   "accroche": "Ayyub turns to Allah in the midst of his trial."
+  },
+  "m-zakariya-1": {
+   "titre": "Zakariya and the birth of Yahya",
+   "accroche": "An announcement answers Zakariya’s request."
+  },
+  "m-hud-1": {
+   "titre": "Hud and the people of ‘Ad",
+   "accroche": "Hud challenges his people about their conduct."
+  },
+  "m-salih-1": {
+   "titre": "Salih and the people of Thamud",
+   "accroche": "Salih invites the Thamud to listen to his warning."
+  },
+  "m-shuayb-1": {
+   "titre": "Shuayb and the people of Madyan",
+   "accroche": "Shuayb calls his people to act with justice."
+  },
+  "m-dhoul-qarnayn-1": {
+   "titre": "Dhul-Qarnayn and the barrier",
+   "accroche": "A people asks Dhul-Qarnayn for protection."
+  },
+  "m-isa-1": {
+   "titre": "The miracles and the mission of Isa",
+   "accroche": "The Quran tells of signs granted to Isa."
+  }
+ },
+ "questions": {
+  "youssouf-Y01-v1": {
+   "question": "In the story of Yusuf, whom does he tell about his dream at the beginning?",
+   "choix": [
+    "His father",
+    "The king",
+    "His brother"
+   ],
+   "explication": "Yusuf is speaking to his father when he tells him what he saw in a dream."
+  },
+  "youssouf-Y02-v1": {
+   "question": "How many stars does Yusuf see in his dream?",
+   "choix": [
+    "Eleven",
+    "Twelve",
+    "Seven"
+   ],
+   "explication": "The sun and the moon also appear. Yusuf distinguishes them from the eleven stars."
+  },
+  "youssouf-Y03-v1": {
+   "question": "In Yusuf’s dream, what do the stars, the sun and the moon do?",
+   "choix": [
+    "They fall around him",
+    "They prostrate to him",
+    "They disappear behind him"
+   ],
+   "explication": "In the dream he tells his father about, the stars, the sun and the moon prostrate to him."
+  },
+  "youssouf-Y04-v1": {
+   "question": "Why does Yaqub advise his son Yusuf to keep his dream secret from his brothers?",
+   "choix": [
+    "He is waiting for the dream to come again",
+    "He wants to consult the king first",
+    "He fears they will plot against him"
+   ],
+   "explication": "His father is thinking of how his brothers might react if they learned of the dream."
+  },
+  "youssouf-Y05-v1": {
+   "question": "Which forefathers does Yaqub mention to his son Yusuf when he speaks of Allah’s favors?",
+   "choix": [
+    "Musa and Harun",
+    "Dawud and Sulayman",
+    "Ibrahim and Ishaq"
+   ],
+   "explication": "Yusuf’s father reminds his son of a favor already granted to earlier generations."
+  },
+  "youssouf-Y06-v1": {
+   "question": "What do Yusuf’s brothers want to gain by trying to send him away?",
+   "choix": [
+    "Their father’s attention",
+    "Their family’s supplies",
+    "The leadership of a caravan"
+   ],
+   "explication": "The brothers believe they are loved less. They think that by sending Yusuf away, they will have their father’s attention."
+  },
+  "youssouf-Y07-v1": {
+   "question": "What solution does one of the brothers suggest to get Yusuf out of the way without killing him?",
+   "choix": [
+    "Sending him home alone",
+    "Leaving him in a well",
+    "Taking him to the king"
+   ],
+   "explication": "He imagines that some travelers passing by will be able to pick him up."
+  },
+  "youssouf-Y08-v1": {
+   "question": "To explain Yusuf’s disappearance, which of their father’s fears do the brothers repeat?",
+   "choix": [
+    "An attack by a wolf",
+    "A fall into a well",
+    "An encounter with a caravan"
+   ],
+   "explication": "Yaqub fears that a wolf will eat Yusuf. His sons repeat this fear when they tell of his disappearance."
+  },
+  "youssouf-Y09-v1": {
+   "question": "What object do Yusuf’s brothers show their father when they come back without him?",
+   "choix": [
+    "A shirt stained with blood",
+    "A torn bag of supplies",
+    "An abandoned bucket"
+   ],
+   "explication": "They bring the shirt with false blood on it. Their father doubts their story and chooses to be patient."
+  },
+  "youssouf-Y12-v1": {
+   "question": "What gifts does Allah grant Yusuf when he reaches maturity?",
+   "choix": [
+    "An army and a fleet",
+    "Judgment and knowledge",
+    "Gardens and herds"
+   ],
+   "explication": "The verse links these gifts to the reward of those who do good."
+  },
+  "youssouf-Y14-v1": {
+   "question": "In the matter of the governor’s wife, which detail of Yusuf’s shirt supports his words?",
+   "choix": [
+    "It is torn from the front",
+    "It is stained with blood",
+    "It is torn from the back"
+   ],
+   "explication": "The witness suggests looking at where the shirt is torn. The tear at the back supports Yusuf’s account."
+  },
+  "youssouf-Y51-v1": {
+   "question": "After seeing the proofs of Yusuf’s innocence, what do the people decide to do with him?",
+   "choix": [
+    "Imprison him for a time",
+    "Drive him out of Egypt",
+    "Sell him again"
+   ],
+   "explication": "Even after seeing the proofs of his innocence, they see fit to imprison him for a time."
+  },
+  "youssouf-Y17-v1": {
+   "question": "In prison, why do Yusuf’s two companions ask him to explain their dreams?",
+   "choix": [
+    "They think he is related to the king",
+    "They see him as a man who does good",
+    "They know that his father sent them"
+   ],
+   "explication": "The two men explain that they see Yusuf as a man who does good."
+  },
+  "youssouf-Y19-v1": {
+   "question": "Which forefathers does Yusuf say he follows when he speaks to his prison companions?",
+   "choix": [
+    "Dawud, Sulayman and Ayyub",
+    "Nuh, Musa and Harun",
+    "Ibrahim, Ishaq and Yaqub"
+   ],
+   "explication": "In speaking of his family, Yusuf also explains his faith to the two men."
+  },
+  "youssouf-Y20-v1": {
+   "question": "Before explaining the two prisoners’ dreams, what teaching does Yusuf pass on to them?",
+   "choix": [
+    "To share out the harvests",
+    "To worship Allah alone",
+    "To enter from different gates"
+   ],
+   "explication": "The conversation about their dreams also becomes an opportunity to speak to them of the oneness of Allah."
+  },
+  "youssouf-Y21-v1": {
+   "question": "What does Yusuf ask of the prison companion he thinks will go free?",
+   "choix": [
+    "To look for his brother at the well",
+    "To take his shirt to his father",
+    "To mention him before his master"
+   ],
+   "explication": "His request links the two places in the story, the prison and the court."
+  },
+  "youssouf-Y24-v1": {
+   "question": "When the king of Egypt seeks the meaning of his dream, who remembers Yusuf?",
+   "choix": [
+    "The traveler who had drawn the water",
+    "The witness who had examined the shirt",
+    "His former prison companion, now free"
+   ],
+   "explication": "The man offers to go and get the explanation, then speaks to Yusuf."
+  },
+  "youssouf-Y25-v1": {
+   "question": "What quality does the former prison companion recognize in Yusuf when he tells him about the king’s dream?",
+   "choix": [
+    "His truthfulness",
+    "His skill in managing harvests",
+    "His knowledge of the roads"
+   ],
+   "explication": "The former companion addresses Yusuf as a man of truth."
+  },
+  "youssouf-Y26-v1": {
+   "question": "In the explanation of the king’s dream, for how many years does Yusuf advise planting before the famine?",
+   "choix": [
+    "Three years",
+    "Seven years",
+    "Eleven years"
+   ],
+   "explication": "The advice begins with a period of continuous planting. That is when the reserves must be built up."
+  },
+  "youssouf-Y28-v1": {
+   "question": "In the explanation of the king’s dream, what will the reserves be used for during the seven difficult years?",
+   "choix": [
+    "To pay the travelers of the caravan",
+    "To feed the people during the famine",
+    "To fund the building of a palace"
+   ],
+   "explication": "These years will consume almost everything that was saved."
+  },
+  "youssouf-Y31-v1": {
+   "question": "What responsibility does Yusuf ask the king for?",
+   "choix": [
+    "Leading the king’s caravans",
+    "Commanding the guards of the city",
+    "Managing the storehouses of the land"
+   ],
+   "explication": "Yusuf points to his ability to guard what is entrusted to him and to his knowledge of this task."
+  },
+  "youssouf-Y32-v1": {
+   "question": "When Yusuf’s brothers arrive in Egypt to buy supplies, who recognizes whom?",
+   "choix": [
+    "The brothers recognize Yusuf, but he does not recognize them",
+    "They all recognize one another at once",
+    "Yusuf recognizes his brothers, but they do not recognize him"
+   ],
+   "explication": "The reader knows who Yusuf is while his brothers are still speaking to him as if to a stranger."
+  },
+  "youssouf-Y33-v1": {
+   "question": "Whom does Yusuf ask his brothers to bring on their next journey to Egypt?",
+   "choix": [
+    "Yusuf’s younger brother",
+    "Their father himself",
+    "The traveler who had found the well"
+   ],
+   "explication": "Yusuf asks them to bring their brother on their father’s side. He makes their next supplies depend on his coming."
+  },
+  "youssouf-Y35-v1": {
+   "question": "Before letting Yusuf’s younger brother leave for Egypt, what commitment does Yaqub ask of his sons?",
+   "choix": [
+    "To promise to bring back twice as many supplies",
+    "To swear by Allah to bring him back, unless they are surrounded",
+    "To promise to return that same evening"
+   ],
+   "explication": "Yaqub requires a promise by Allah before letting him leave. He allows for the case where his sons are surrounded."
+  },
+  "youssouf-Y37-v1": {
+   "question": "When Yusuf’s younger brother arrives in Egypt, what does Yusuf reveal to him when he takes him aside?",
+   "choix": [
+    "That the famine is over",
+    "That their father is on his way",
+    "That he is his brother"
+   ],
+   "explication": "Along with this news, Yusuf speaks words meant to comfort him."
+  },
+  "youssouf-Y41-v1": {
+   "question": "When Yusuf’s younger brother is held in Egypt, what do his older brothers suggest, pointing out that their father is very old?",
+   "choix": [
+    "That one of them stay in their brother’s place",
+    "That their brother pay for the bowl later",
+    "That their father come and live there"
+   ],
+   "explication": "Yusuf answers that holding anyone else would be unjust."
+  },
+  "youssouf-Y42-v1": {
+   "question": "When Yusuf’s younger brother is held in Egypt, what does the brother who speaks after their discussion decide?",
+   "choix": [
+    "To go home at once with all the others",
+    "To stay where he is",
+    "To ask their father to come to Egypt"
+   ],
+   "explication": "The brother says that he will stay until his father permits him to leave or Allah decides for him."
+  },
+  "youssouf-Y43-v1": {
+   "question": "After the loss of Yusuf and his younger brother, to whom does Yaqub say he confides his suffering and his grief?",
+   "choix": [
+    "To the king",
+    "To Allah",
+    "To the leader of the caravan"
+   ],
+   "explication": "In his words to his sons, Yaqub openly expresses his suffering and says to whom he turns."
+  },
+  "youssouf-Y45-v1": {
+   "question": "Struck by famine, Yusuf’s brothers come back to see him. What do they ask him for?",
+   "choix": [
+    "A full measure of supplies",
+    "A place at court and lands",
+    "Camels to leave before nightfall"
+   ],
+   "explication": "The brothers say that they have come with goods poor in quality. They ask for full measure and request charity."
+  },
+  "youssouf-Y46-v1": {
+   "question": "When his brothers finally recognize him in Egypt, which qualities does Yusuf mention together?",
+   "choix": [
+    "Courage and eloquence",
+    "Fear of Allah and patience",
+    "Strength and speed"
+   ],
+   "explication": "Yusuf reminds his brothers that Allah rewards those who do good."
+  },
+  "youssouf-Y47-v1": {
+   "question": "When Yusuf’s brothers admit their fault, how does he treat them?",
+   "choix": [
+    "He asks them to go back to the well",
+    "He asks them to pay him the price he was sold for",
+    "He spares them any blame"
+   ],
+   "explication": "Yusuf tells them that there will be no blame upon them that day. He also asks Allah to forgive them."
+  },
+  "youssouf-Y48-v1": {
+   "question": "When the bearer of good tidings casts Yusuf’s shirt over the face of his father Yaqub, what does Yaqub regain?",
+   "choix": [
+    "His sight",
+    "His hearing",
+    "His speech"
+   ],
+   "explication": "When the bearer of good tidings arrives, the shirt is cast over the face of Yaqub, who regains his sight."
+  },
+  "youssouf-Y49-v1": {
+   "question": "Which event does Yusuf himself link to his childhood dream?",
+   "choix": [
+    "The discovery of the bowl in the bag",
+    "The release of his prison companion",
+    "The prostration at the family reunion"
+   ],
+   "explication": "The story returns to the dream from the beginning. It is Yusuf who recognizes its fulfillment."
+  },
+  "luqman-L01-v1": {
+   "question": "In the story of Luqman (surah 31), what does Luqman receive from Allah?",
+   "choix": [
+    "A kingdom",
+    "A revealed book",
+    "Wisdom"
+   ],
+   "explication": "Allah grants Luqman wisdom and tells him to be grateful to Him."
+  },
+  "luqman-L02-v1": {
+   "question": "In the story of Luqman, who benefits from gratitude to Allah?",
+   "choix": [
+    "Allah, who needs it",
+    "Only the person’s family",
+    "The one who is grateful"
+   ],
+   "explication": "Whoever is grateful is grateful for his own benefit. Allah is Free of need and Praiseworthy."
+  },
+  "luqman-L03-v1": {
+   "question": "What advice does Luqman give his son at the beginning of their talk?",
+   "choix": [
+    "To associate nothing with Allah",
+    "To pray at night",
+    "To seek knowledge"
+   ],
+   "explication": "Luqman warns his son against associating other gods with Allah."
+  },
+  "luqman-L04-v1": {
+   "question": "In his advice to his son, how does Luqman describe associating other gods with Allah?",
+   "choix": [
+    "As a minor fault",
+    "As a great injustice",
+    "As a simple mistake"
+   ],
+   "explication": "Luqman tells his son that associating others with Allah is a great injustice."
+  },
+  "luqman-L05-v1": {
+   "question": "In Surah Luqman, Allah recalls the mother’s hardship. According to this verse, after how long does the child stop being breastfed?",
+   "choix": [
+    "Two years",
+    "Six months",
+    "Four years"
+   ],
+   "explication": "Allah enjoins kindness to parents. Verse 31:14 recalls the mother’s hardship and mentions a period of two years for weaning, that is, the end of breastfeeding."
+  },
+  "luqman-L06-v1": {
+   "question": "In the story of Luqman, to whom does Allah ask man to be grateful, after Him?",
+   "choix": [
+    "To his teachers",
+    "To his neighbors",
+    "To his parents"
+   ],
+   "explication": "Allah asks man to be grateful to Him and to his parents."
+  },
+  "luqman-L07-v1": {
+   "question": "If a person’s parents push him to worship other deities along with Allah, how should he act toward them in daily life?",
+   "choix": [
+    "Break all ties with them",
+    "Do what they ask to avoid conflict",
+    "Continue to treat them well"
+   ],
+   "explication": "The passage says not to obey them on this point and to continue to accompany them with appropriate kindness."
+  },
+  "luqman-L08-v1": {
+   "question": "What does Luqman say about a deed as small as a mustard seed?",
+   "choix": [
+    "It will be forgotten",
+    "Allah will bring it forth, even hidden in a rock",
+    "It counts only if other people see it"
+   ],
+   "explication": "Luqman explains that Allah will bring forth even what has the weight of a mustard seed, wherever it may be. According to the tafsir of Ibn Kathir, this applies to deeds, even tiny ones: nothing is hidden from Allah."
+  },
+  "luqman-L09-v1": {
+   "question": "Which act of worship does Luqman ask his son to perform?",
+   "choix": [
+    "Pilgrimage",
+    "Fasting",
+    "Prayer"
+   ],
+   "explication": "Luqman asks his son to establish prayer. He also advises him to enjoin what is right and to be patient in hardship."
+  },
+  "luqman-L10-v1": {
+   "question": "Which way of walking does Luqman advise his son against?",
+   "choix": [
+    "Walking slowly",
+    "Walking with pride",
+    "Walking in silence"
+   ],
+   "explication": "One must not turn one’s cheek in contempt toward people, nor walk with pride: Allah does not like those who are self-deluded and boastful."
+  },
+  "luqman-L11-v1": {
+   "question": "In his advice to his son, how does Luqman recommend speaking?",
+   "choix": [
+    "With a lowered voice",
+    "With the loudest voice possible",
+    "Without talking to strangers"
+   ],
+   "explication": "He asks him to be moderate in his pace and to lower his voice."
+  },
+  "luqman-L12-v1": {
+   "question": "In his advice to his son, which animal does Luqman link to the most disagreeable of sounds?",
+   "choix": [
+    "The dog",
+    "The crow",
+    "The donkey"
+   ],
+   "explication": "Luqman says that the most disagreeable of sounds is the voice of donkeys. According to the tafsir of Ibn Kathir, this example is a reminder that a voice raised too high is detestable."
+  },
+  "maryam-M01-v1": {
+   "question": "When Maryam, alone, sees a man appear to her, what does she tell him?",
+   "choix": [
+    "That she seeks refuge in the Most Merciful",
+    "That she is calling her family",
+    "That she invites him to come in"
+   ],
+   "explication": "Maryam seeks refuge in the Most Merciful. She speaks to the man, reminding him of the fear of Allah."
+  },
+  "maryam-M02-v1": {
+   "question": "What does the messenger who appeared to Maryam come to announce to her?",
+   "choix": [
+    "A kingdom",
+    "An exile",
+    "A pure boy"
+   ],
+   "explication": "The one sent to her says that he is the messenger of her Lord, come to give her a pure boy."
+  },
+  "maryam-M03-v1": {
+   "question": "Maryam is astonished to be told she will have a son. How does the messenger answer?",
+   "choix": [
+    "It is easy for Allah",
+    "It is impossible",
+    "It will depend on the people"
+   ],
+   "explication": "He answers that it will be so, that it is easy for Allah, and that the child will be a sign to the people."
+  },
+  "maryam-M04-v1": {
+   "question": "When Maryam is near the palm tree, what does the voice tell her to do to get dates?",
+   "choix": [
+    "Look for a well",
+    "Wait for someone to help her",
+    "Shake the trunk of the palm tree"
+   ],
+   "explication": "The voice tells her to shake the trunk to make ripe dates drop."
+  },
+  "maryam-M05-v1": {
+   "question": "After the birth of her child, what commitment must Maryam announce to those she meets?",
+   "choix": [
+    "That she is looking for water",
+    "That she is the sister of a prophet",
+    "That she will not speak that day"
+   ],
+   "explication": "Maryam announces that she has vowed abstention to the Most Merciful, and says that she will not speak to anyone that day."
+  },
+  "maryam-M06-v1": {
+   "question": "When Maryam returns with her baby and the people accuse her, who answers them?",
+   "choix": [
+    "Maryam, in a long speech",
+    "The child, in the cradle",
+    "A witness among the people"
+   ],
+   "explication": "Maryam points to the child. He speaks while he is still in the cradle."
+  },
+  "maryam-M07-v1": {
+   "question": "In the cradle, how does Maryam’s child present himself in his first words?",
+   "choix": [
+    "As a king sent by the people",
+    "As a wise man from elsewhere",
+    "As a servant of Allah"
+   ],
+   "explication": "The child first presents himself as a servant of Allah. He then says that Allah has given him the Scripture and made him a prophet."
+  },
+  "maryam-M08-v1": {
+   "question": "Which practice concerning wealth does Maryam’s child say he must observe all his life?",
+   "choix": [
+    "Trade",
+    "Lending",
+    "Zakah"
+   ],
+   "explication": "The child says that Allah has enjoined upon him zakah and prayer as long as he remains alive."
+  },
+  "ibrahim-I01-v1": {
+   "question": "When Ibrahim questions his people about the statues, how do they justify their worship?",
+   "choix": [
+    "A dream drove them to it",
+    "Their forefathers already worshiped them",
+    "A king ordered them to do it"
+   ],
+   "explication": "Ibrahim asks what these statues are. They answer that their forefathers already worshiped them."
+  },
+  "ibrahim-I02-v1": {
+   "question": "Facing his people, who worship statues, whom does Ibrahim declare to be their Lord?",
+   "choix": [
+    "The sun",
+    "The Lord of the heavens and the earth, who created them",
+    "The greatest of their gods"
+   ],
+   "explication": "Ibrahim declares that their Lord is the Lord of the heavens and the earth, who created them."
+  },
+  "ibrahim-I03-v1": {
+   "question": "In the story of Ibrahim and the idols, what does Ibrahim do with his people’s statues?",
+   "choix": [
+    "He hides them",
+    "He breaks them into pieces, except the largest",
+    "He burns them all"
+   ],
+   "explication": "Ibrahim breaks the statues and leaves one of them whole, the largest."
+  },
+  "ibrahim-I04-v1": {
+   "question": "When his people ask Ibrahim whether he broke the statues, how does he answer?",
+   "choix": [
+    "He refers them to the largest of the statues",
+    "He remains silent",
+    "He says yes, by order of the king"
+   ],
+   "explication": "Ibrahim puts the blame on the largest statue and invites the people to question the statues, if they can speak. In this way, he leads them to see that the statues do not speak."
+  },
+  "ibrahim-I05-v1": {
+   "question": "When Ibrahim tells his people to question the statues, what do they admit about their idols?",
+   "choix": [
+    "That they are stronger than Ibrahim",
+    "That they do not speak",
+    "That they have been stolen"
+   ],
+   "explication": "They admit that the idols do not speak. Ibrahim reproaches them for worshiping what can neither help nor harm."
+  },
+  "ibrahim-I06-v1": {
+   "question": "After his people admit that the idols do not speak, what does Ibrahim reproach them for?",
+   "choix": [
+    "Refusing to work",
+    "Worshiping what can neither benefit nor harm them",
+    "Looking down on strangers"
+   ],
+   "explication": "Ibrahim reproaches them for worshiping, instead of Allah, what can neither benefit them nor harm them."
+  },
+  "ibrahim-I07-v1": {
+   "question": "What fate do Ibrahim’s people decide on for him?",
+   "choix": [
+    "To burn him",
+    "To imprison him",
+    "To exile him"
+   ],
+   "explication": "His people propose burning him to support their gods."
+  },
+  "ibrahim-I08-v1": {
+   "question": "When Ibrahim’s people want to burn him, what does Allah tell the fire?",
+   "choix": [
+    "To be coolness and safety upon Ibrahim",
+    "To go out at once",
+    "To burn only the idols"
+   ],
+   "explication": "Allah commands the fire to be coolness and safety upon Ibrahim."
+  },
+  "nuh-N01-v1": {
+   "question": "According to the Quran, how long did the prophet Nuh remain among his people?",
+   "choix": [
+    "100 years",
+    "950 years",
+    "40 years"
+   ],
+   "explication": "The Quran says that Nuh remained among his people a thousand years minus fifty years, that is, 950 years, before the great flood."
+  },
+  "nuh-N02-v1": {
+   "question": "In Surah Nuh, how do his people react when Nuh calls them to Allah?",
+   "choix": [
+    "They ask him for a miracle, then follow him",
+    "They put their fingers in their ears",
+    "They all listen to him and follow him"
+   ],
+   "explication": "Nuh tells how the people put their fingers in their ears when he calls them. They also cover themselves with their garments."
+  },
+  "nuh-N03-v1": {
+   "question": "In Surah Nuh, what does Nuh ask his people to do so that Allah will send them rain, wealth and children?",
+   "choix": [
+    "Build a temple",
+    "Ask forgiveness of Allah",
+    "Offer sacrifices to their idols"
+   ],
+   "explication": "Nuh calls his people to ask forgiveness of their Lord. He then mentions the rain and the other favors that Allah can grant them."
+  },
+  "nuh-N05-v1": {
+   "question": "Before the great flood, what command does Allah give the prophet Nuh?",
+   "choix": [
+    "To leave the country by himself",
+    "To dig wells for his people",
+    "To build a ship"
+   ],
+   "explication": "Allah commands Nuh to build the ship under His observation and His inspiration, and to no longer address Him concerning those who have wronged."
+  },
+  "nuh-N06-v1": {
+   "question": "What do the leaders of Nuh’s people do when they pass by him as he builds the ship?",
+   "choix": [
+    "They destroy his work",
+    "They help him finish it",
+    "They ridicule him"
+   ],
+   "explication": "The leaders of his people ridicule him when they see him building the ship."
+  },
+  "nuh-N07-v1": {
+   "question": "At the time of the great flood, what does Allah command Nuh to load in pairs?",
+   "choix": [
+    "Animals",
+    "Tools",
+    "Stores of grain"
+   ],
+   "explication": "Allah commands him to load a pair of each species, as well as the believers and the members of his family included in the command."
+  },
+  "nuh-N08-v1": {
+   "question": "During the great flood, Nuh calls his son to come aboard the ship. What does the son answer?",
+   "choix": [
+    "That he will take refuge on a mountain",
+    "That he is waiting for his mother to return",
+    "That he will build his own ship"
+   ],
+   "explication": "The son thinks that a mountain will protect him from the water. Nuh answers that today no one is protected from the decree of Allah, except the one to whom He gives mercy."
+  },
+  "nuh-N09-v1": {
+   "question": "At the end of the great flood, on which mountain does Nuh’s ship come to rest?",
+   "choix": [
+    "Mount Sinai",
+    "Al-Judi",
+    "Mount Uhud"
+   ],
+   "explication": "The verse says that when the water subsides, the ship comes to rest on Al-Judi. The tafsir of Ibn Kathir explains that Al-Judi is a mountain."
+  },
+  "yunus-U01-v1": {
+   "question": "In the Quran, what title is given to the prophet Yunus?",
+   "choix": [
+    "Dhun-Nun, “the man of the fish”",
+    "Dhul-Qarnayn",
+    "Dhul-Kifl"
+   ],
+   "explication": "The verse uses the title Dhun-Nun. Ibn Kathir’s tafsir identifies him as Yunus, the prophet of the story of the fish."
+  },
+  "yunus-U02-v1": {
+   "question": "In the story of Yunus, where does he run away to before being swallowed by the fish?",
+   "choix": [
+    "To a laden ship",
+    "To the desert",
+    "To a cave in the mountain"
+   ],
+   "explication": "The passage says that Yunus ran away to a laden ship, before the drawing of lots and the episode of the fish."
+  },
+  "yunus-U03-v1": {
+   "question": "On the ship, how is Yunus chosen to be thrown into the sea?",
+   "choix": [
+    "By a drawing of lots that he loses",
+    "By the decision of the captain",
+    "By a vote of the passengers"
+   ],
+   "explication": "A drawing of lots singles out Yunus to be thrown into the sea. The next verse says that the fish swallowed him."
+  },
+  "yunus-U04-v1": {
+   "question": "Within the darknesses, what does Yunus acknowledge about his conduct?",
+   "choix": [
+    "That he has done nothing wrong",
+    "That he has been of the wrongdoers",
+    "That he has always obeyed in this trial"
+   ],
+   "explication": "Yunus exalts Allah and acknowledges his fault. Allah responds to his call and saves him from the distress."
+  },
+  "yunus-U05-v1": {
+   "question": "According to the Quran, why was Yunus able to come out of the belly of the fish?",
+   "choix": [
+    "His people came to look for him",
+    "Another ship picked him up",
+    "He was of those who exalt Allah"
+   ],
+   "explication": "Had he not been of those who exalt Allah, he would have remained in the belly of the fish until the Day of Resurrection."
+  },
+  "yunus-U07-v1": {
+   "question": "When Yunus is thrown onto the open shore while he is ill, what plant does Allah cause to grow over him?",
+   "choix": [
+    "A palm tree",
+    "A fig tree",
+    "A gourd vine"
+   ],
+   "explication": "Verse 145 describes the state of Yunus when he is thrown onto the shore. Saheeh International translates the plant in verse 146 as a gourd vine."
+  },
+  "musa-MS01-v1": {
+   "question": "In Surah Al-Qasas, when the mother of Musa fears for her baby, what does Allah inspire her to do?",
+   "choix": [
+    "Cast him into the river",
+    "Entrust him to a caravan",
+    "Hide him in a cave"
+   ],
+   "explication": "Allah inspires her to suckle him, then, if she fears for him, to cast him into the river, without fear or grief: He will return him to her and make him a messenger."
+  },
+  "musa-MS02-v1": {
+   "question": "Who picks up the baby Musa, carried by the river?",
+   "choix": [
+    "The family of Pharaoh",
+    "A passing caravan",
+    "A group of fishermen"
+   ],
+   "explication": "The family of Pharaoh picks up Musa after his mother has entrusted him to the water."
+  },
+  "musa-MS03-v1": {
+   "question": "In the house of Pharaoh, who asks that the baby Musa not be killed and that he be kept?",
+   "choix": [
+    "The minister Haman",
+    "The sister of Musa",
+    "The wife of Pharaoh"
+   ],
+   "explication": "The wife of Pharaoh asks that the child be spared and mentions the possibility of adopting him."
+  },
+  "musa-MS04-v1": {
+   "question": "When Musa does not take the milk of any wet nurse, who suggests a household to take care of him?",
+   "choix": [
+    "A servant of Pharaoh",
+    "His sister",
+    "The wife of Pharaoh"
+   ],
+   "explication": "The sister of Musa suggests a household that will take care of him. The passage then says that Allah restores him to his mother."
+  },
+  "musa-MS05-v1": {
+   "question": "When Allah asks him what is in his right hand, what does Musa answer?",
+   "choix": [
+    "His staff",
+    "A scroll",
+    "A lamp"
+   ],
+   "explication": "Musa answers that he is holding his staff. He explains that he leans upon it and uses it to bring down leaves for his sheep."
+  },
+  "musa-MS06-v1": {
+   "question": "Before going to Pharaoh, whom does Musa ask Allah to give him as a support?",
+   "choix": [
+    "His sister",
+    "A man from his people",
+    "His brother Harun"
+   ],
+   "explication": "Musa asks for someone from his family to support him. He names his brother Harun to share his task."
+  },
+  "musa-MS07-v1": {
+   "question": "How does Allah tell Musa and Harun to speak to Pharaoh?",
+   "choix": [
+    "With threats",
+    "With gentle speech",
+    "Only in writing"
+   ],
+   "explication": "Allah tells Musa and Harun to speak to Pharaoh with gentle speech, so that perhaps he may be reminded or fear Allah."
+  },
+  "musa-MS08-v1": {
+   "question": "Facing Pharaoh’s magicians, what does Musa’s staff do once it is thrown down?",
+   "choix": [
+    "It turns into a tree",
+    "It swallows up what the magicians have crafted",
+    "It breaks into pieces"
+   ],
+   "explication": "Allah tells Musa to throw what is in his right hand. Earlier in the surah, Musa had said that the object in his right hand was his staff."
+  },
+  "musa-MS09-v1": {
+   "question": "After seeing the sign of Musa, what do the magicians declare?",
+   "choix": [
+    "They say that they still follow Pharaoh",
+    "They declare that they believe in the Lord of Musa and Harun",
+    "They say that the contest must start again"
+   ],
+   "explication": "The magicians fall down in prostration and declare their belief in the Lord of Harun and Musa."
+  },
+  "musa-MS10-v1": {
+   "question": "As Pharaoh’s army draws near, what assurance does Musa give his companions?",
+   "choix": [
+    "Pharaoh’s army has already withdrawn",
+    "His Lord is with him and will guide him",
+    "The pursuers have not caught sight of them"
+   ],
+   "explication": "His companions think that they are about to be overtaken. Musa answers them that his Lord is with him and that He will guide him."
+  },
+  "musa-MS11-v1": {
+   "question": "At the edge of the sea, what command does Allah give Musa?",
+   "choix": [
+    "To strike the sea with his staff",
+    "To wait for the water to recede",
+    "To build boats"
+   ],
+   "explication": "Allah commands Musa to strike the sea with his staff. The sea parts, and each portion becomes like a great towering mountain."
+  },
+  "musa-MS12-v1": {
+   "question": "What happens to Pharaoh and his army, who pursue Musa into the sea?",
+   "choix": [
+    "They are taken prisoner by Musa",
+    "They turn back toward Egypt",
+    "They are drowned in the water"
+   ],
+   "explication": "Allah saves Musa and all those with him. The passage then relates that their pursuers are drowned."
+  },
+  "musa-MS13-v1": {
+   "question": "After the departure from Egypt, how many nights does Musa’s appointment with his Lord last?",
+   "choix": [
+    "One hundred nights",
+    "Seven nights",
+    "Forty nights"
+   ],
+   "explication": "Allah appoints thirty nights for Musa, then completes them with ten: forty nights. Musa entrusts his people to his brother Harun during this time."
+  },
+  "adam-AD01-v1": {
+   "question": "When Allah announces to the angels that He will make a successive authority upon the earth, what danger do they mention?",
+   "choix": [
+    "Corruption and bloodshed on earth",
+    "A refusal to pray",
+    "A strength greater than their own"
+   ],
+   "explication": "The angels mention corruption and bloodshed. Allah answers that He knows what they do not know."
+  },
+  "adam-AD02-v1": {
+   "question": "What does Allah teach Adam before putting the angels to the test?",
+   "choix": [
+    "The names of all things",
+    "The writing of books",
+    "The art of building houses"
+   ],
+   "explication": "Allah teaches Adam all the names. The angels acknowledge that they know only what Allah has taught them."
+  },
+  "adam-AD03-v1": {
+   "question": "When Allah commands the angels to prostrate before Adam, who refuses?",
+   "choix": [
+    "Iblis",
+    "Jibril",
+    "Mikail"
+   ],
+   "explication": "They all prostrate except Iblis, who refuses out of arrogance and becomes one of the disbelievers."
+  },
+  "adam-AD04-v1": {
+   "question": "What reason does Iblis give for refusing to prostrate before Adam?",
+   "choix": [
+    "He was busy worshiping Allah",
+    "He did not know Adam",
+    "He thinks he is better than Adam because of their origin"
+   ],
+   "explication": "Iblis says that he is better than Adam. He argues that he was created from fire, while Adam was created from clay."
+  },
+  "adam-AD05-v1": {
+   "question": "In Paradise, what does Allah forbid Adam and his wife to do?",
+   "choix": [
+    "To approach a certain tree",
+    "To leave the garden",
+    "To speak to the angels"
+   ],
+   "explication": "They may eat of everything they want, but must not approach this tree, lest they be among the wrongdoers."
+  },
+  "adam-AD06-v1": {
+   "question": "After their fault, what do Adam and his wife ask of Allah?",
+   "choix": [
+    "To give them a kingdom",
+    "To forgive them and have mercy upon them",
+    "To make the tree disappear"
+   ],
+   "explication": "Adam and his wife acknowledge their fault. They ask their Lord for forgiveness and mercy."
+  },
+  "musa-et-al-khidr-KH01-v1": {
+   "question": "In Surah Al-Kahf, to what place is Musa traveling with his young companion?",
+   "choix": [
+    "Mount Sinai",
+    "The junction of the two seas",
+    "The palace of Pharaoh"
+   ],
+   "explication": "Musa says that he will not cease traveling until he reaches the junction of the two seas, even if he must walk for a very long time."
+  },
+  "musa-et-al-khidr-KH02-v1": {
+   "question": "What sign lets Musa recognize the place to which he must return?",
+   "choix": [
+    "A star has risen",
+    "The fish they were carrying has gone into the sea",
+    "Their staff has blossomed"
+   ],
+   "explication": "The young companion had forgotten to say that the fish had slipped away into the sea. Musa understands that this is the place they were seeking and retraces his steps."
+  },
+  "musa-et-al-khidr-KH03-v1": {
+   "question": "What condition does the learned servant set for Musa to be able to follow him?",
+   "choix": [
+    "Not to speak to anyone on the way",
+    "To carry all his provisions",
+    "Not to ask him about anything until he mentions it himself"
+   ],
+   "explication": "The learned servant tells him to wait until he himself mentions what happens before asking him a question."
+  },
+  "musa-et-al-khidr-KH04-v1": {
+   "question": "Why does the learned servant tear open the ship of some poor people?",
+   "choix": [
+    "To keep it from the king who seized ships by force",
+    "To punish the sailors",
+    "To stop Musa from leaving"
+   ],
+   "explication": "The ship belonged to poor people working at sea. The servant damages it, because a king was seizing every ship by force. According to Ibn Kathir’s tafsir, this king took only the ships in good condition: the defect was meant to prevent the seizure."
+  },
+  "musa-et-al-khidr-KH05-v1": {
+   "question": "Why does the learned servant restore a wall in the town that refuses them hospitality?",
+   "choix": [
+    "To earn a payment",
+    "To thank the inhabitants",
+    "To preserve the treasure of two orphans"
+   ],
+   "explication": "The wall protects the treasure of two orphans until they reach the age when they can recover it."
+  },
+  "gens-de-la-caverne-KF01-v1": {
+   "question": "In Surah Al-Kahf, why do the youths take refuge in the cave?",
+   "choix": [
+    "To preserve their faith",
+    "To look for a treasure",
+    "To flee a famine"
+   ],
+   "explication": "These youths believed in their Lord. They withdraw from their people and from what their people worshiped, and seek refuge in the cave."
+  },
+  "gens-de-la-caverne-KF02-v1": {
+   "question": "When they take refuge in the cave, from whom do the youths hope to receive mercy and help?",
+   "choix": [
+    "From the people of the city",
+    "From Allah",
+    "From a traveler"
+   ],
+   "explication": "The youths turn to Allah. They ask Him for His mercy and for right guidance in their affair."
+  },
+  "gens-de-la-caverne-KF03-v1": {
+   "question": "In the story of the People of the Cave, which animal stays at the entrance of the cave?",
+   "choix": [
+    "A horse",
+    "A dog",
+    "A cat"
+   ],
+   "explication": "Their dog lies at the entrance, its forelegs stretched out, while they are asleep."
+  },
+  "gens-de-la-caverne-KF04-v1": {
+   "question": "What length of time does verse 25 of Al-Kahf give for the stay in the cave?",
+   "choix": [
+    "Three hundred and nine years",
+    "One thousand years",
+    "Forty years"
+   ],
+   "explication": "The passage gives three hundred years, to which nine years are added. The question is about this length of time as stated in the verse."
+  },
+  "gens-de-la-caverne-KF05-v1": {
+   "question": "When they awaken, what do the People of the Cave ask one of them to go and do in the city?",
+   "choix": [
+    "Tell the king of their return",
+    "Buy food discreetly",
+    "Find their families"
+   ],
+   "explication": "They send one of them to get something to eat in the city. They ask him to act with discretion."
+  },
+  "gens-de-la-caverne-KF06-v1": {
+   "question": "What does the Quran say about the exact number of the People of the Cave?",
+   "choix": [
+    "They were exactly twelve",
+    "They were exactly forty",
+    "Allah is most knowing of their number"
+   ],
+   "explication": "The verse mentions several estimates. The answer it tells us to give is that the Lord is most knowing of their number and that few people know it."
+  },
+  "gens-de-la-caverne-KF07-v1": {
+   "question": "In Surah Al-Kahf, what words does Allah tell us to add when we say that we will do something tomorrow?",
+   "choix": [
+    "“I swear it”",
+    "“If Allah wills” (in sha Allah)",
+    "“Without fail”"
+   ],
+   "explication": "The passage tells us to say “If Allah wills” when we announce what we will do the next day. It also invites us to remember our Lord when we forget."
+  },
+  "sulayman-SL01-v1": {
+   "question": "What special knowledge does the prophet Sulayman say he has received from Allah?",
+   "choix": [
+    "Reading minds",
+    "Flying through the air",
+    "The language of birds"
+   ],
+   "explication": "Sulayman says that he has been taught the language of birds. He presents this knowledge as an evident bounty."
+  },
+  "sulayman-SL02-v1": {
+   "question": "When Sulayman and his army come upon the valley of the ants, what does an ant tell the others to do?",
+   "choix": [
+    "To bring their provisions to the king",
+    "To enter their dwellings",
+    "To attack the army"
+   ],
+   "explication": "The ant tells them to take shelter so that Sulayman and his army do not crush them without realizing it."
+  },
+  "sulayman-SL03-v1": {
+   "question": "How do the jinn learn that Sulayman is dead?",
+   "choix": [
+    "A messenger announces it to them",
+    "The hoopoe tells them",
+    "A creature eats away his staff and he falls"
+   ],
+   "explication": "The jinn understand that he is dead when he falls after a creature has eaten away his staff. The passage shows that they did not know the unseen."
+  },
+  "sulayman-SL04-v1": {
+   "question": "Which bird brings Sulayman news of the kingdom of Sheba?",
+   "choix": [
+    "The crow",
+    "The eagle",
+    "The hoopoe"
+   ],
+   "explication": "Sulayman notices that the hoopoe is absent. It returns, saying that it knows something he does not know, about the kingdom of Sheba."
+  },
+  "sulayman-SL05-v1": {
+   "question": "According to the hoopoe, what do the Queen of Sheba and her people worship?",
+   "choix": [
+    "Fire",
+    "The moon",
+    "The sun"
+   ],
+   "explication": "The hoopoe reports that they prostrate to the sun instead of Allah, and that Satan has made their deeds pleasing to them."
+  },
+  "sulayman-SL06-v1": {
+   "question": "How does Sulayman react to the gift sent by the Queen of Sheba?",
+   "choix": [
+    "He shares it with his army",
+    "He accepts it and makes peace",
+    "He refuses the gift"
+   ],
+   "explication": "Sulayman declares that what Allah has given him is better than the wealth he is offered. According to Ibn Kathir’s tafsir, he sends the envoys back with their gift."
+  },
+  "sulayman-SL07-v1": {
+   "question": "How does the story of the Queen of Sheba end?",
+   "choix": [
+    "She returns to her former worship",
+    "She declares war on Sulayman",
+    "She submits to Allah"
+   ],
+   "explication": "The queen acknowledges that she has wronged herself, and submits with Sulayman to Allah, Lord of the worlds."
+  },
+  "ayyub-AY01-v1": {
+   "question": "To which attribute of Allah does Ayyub appeal during his trial?",
+   "choix": [
+    "To His power",
+    "To His justice",
+    "To His mercy"
+   ],
+   "explication": "Ayyub tells his Lord that adversity has touched him and appeals to His mercy."
+  },
+  "ayyub-AY02-v1": {
+   "question": "What action does Allah ask of Ayyub when He shows him water to wash with and drink?",
+   "choix": [
+    "To strike the ground with his foot",
+    "To fast for forty days",
+    "To set out on a journey"
+   ],
+   "explication": "Allah commands Ayyub to strike with his foot and shows him cool water to wash with and drink."
+  },
+  "ayyub-AY03-v1": {
+   "question": "After removing Ayyub’s adversity, what does Allah give him back?",
+   "choix": [
+    "A kingdom",
+    "Only his health",
+    "His family"
+   ],
+   "explication": "Allah removes the adversity that afflicted Ayyub and gives him back his family, and a like number with them."
+  },
+  "ayyub-AY04-v1": {
+   "question": "Which quality of Ayyub does Allah highlight in the Quran?",
+   "choix": [
+    "Strength",
+    "Patience",
+    "Wealth"
+   ],
+   "explication": "Allah praises Ayyub for his patience in the trial and presents him as an excellent servant who turns back to Him."
+  },
+  "zakariya-ZK01-v1": {
+   "question": "In Surah Maryam, how does Zakariya call upon Allah to ask for a child?",
+   "choix": [
+    "By crying out in front of all the people",
+    "In private",
+    "By writing down his request"
+   ],
+   "explication": "Zakariya calls to his Lord with a private supplication. He says that his bones have weakened and that his head has filled with white hair."
+  },
+  "zakariya-ZK03-v1": {
+   "question": "What name is announced to Zakariya for his son?",
+   "choix": [
+    "Ishaq",
+    "Yahya",
+    "Ismail"
+   ],
+   "explication": "The verse announces the birth of a son and gives his name, Yahya."
+  },
+  "zakariya-ZK02-v1": {
+   "question": "Why does Zakariya wonder how he can have a son?",
+   "choix": [
+    "He is old and his wife cannot have children",
+    "He already has ten sons",
+    "He is in prison"
+   ],
+   "explication": "Allah answers that it is easy for Him: He created him before, while he was nothing."
+  },
+  "zakariya-ZK04-v1": {
+   "question": "What sign does Allah give Zakariya to confirm the announcement of his son?",
+   "choix": [
+    "Seeing a new star",
+    "Hearing a voice every night",
+    "Being unable to speak to the people for three nights"
+   ],
+   "explication": "Allah tells him that he will not speak to the people for three nights, although he is in good health."
+  },
+  "zakariya-ZK05-v1": {
+   "question": "In Surah Maryam, how does Yahya behave toward his parents?",
+   "choix": [
+    "He is dutiful to his parents",
+    "He leaves them at a very young age",
+    "He often disobeys them"
+   ],
+   "explication": "Yahya fears Allah and is dutiful to his parents. The Quran adds that he was neither a tyrant nor disobedient."
+  },
+  "hud-HD01-v1": {
+   "question": "To which people is the prophet Hud sent?",
+   "choix": [
+    "The people of Madyan",
+    "The ‘Ad",
+    "The Thamud"
+   ],
+   "explication": "Hud is sent to his people, the ‘Ad, to call them to worship Allah alone."
+  },
+  "hud-HD02-v1": {
+   "question": "According to Surah Fussilat, what do the ‘Ad boast of?",
+   "choix": [
+    "Their strength",
+    "Their knowledge",
+    "Their boats"
+   ],
+   "explication": "The ‘Ad boast of their strength. The verse reminds them that Allah, who created them, is greater than them in strength."
+  },
+  "hud-HD03-v1": {
+   "question": "By what punishment are the people of ‘Ad destroyed?",
+   "choix": [
+    "A rain of stones",
+    "A screaming, violent wind",
+    "An earthquake"
+   ],
+   "explication": "The ‘Ad are destroyed by a screaming, violent wind, imposed upon them for seven nights and eight days in succession."
+  },
+  "salih-SH01-v1": {
+   "question": "To which people is the prophet Salih sent?",
+   "choix": [
+    "The Thamud",
+    "The ‘Ad",
+    "The people of Lut"
+   ],
+   "explication": "Salih is sent to his people, the Thamud, to call them to worship Allah alone."
+  },
+  "salih-SH02-v1": {
+   "question": "What do the Thamud, the people of the prophet Salih, know how to do in the mountains?",
+   "choix": [
+    "Raise horses",
+    "Carve homes",
+    "Build boats"
+   ],
+   "explication": "Salih reminds them of the favors of Allah: they build palaces on the plains and carve homes from the mountains."
+  },
+  "salih-SH03-v1": {
+   "question": "What sign does Allah send to the people of Salih?",
+   "choix": [
+    "A staff",
+    "A she-camel",
+    "A spring"
+   ],
+   "explication": "The she-camel of Allah is a sign for them. Salih asks them to leave her to eat within Allah’s land and not to touch her with harm."
+  },
+  "salih-SH04-v1": {
+   "question": "What rule does the prophet Salih give for the water, between his people and the she-camel?",
+   "choix": [
+    "The she-camel and the people drink on different days",
+    "She drinks only at night",
+    "She never drinks at the well"
+   ],
+   "explication": "Salih announces that the she-camel has a day to drink and that his people have another set day."
+  },
+  "salih-SH05-v1": {
+   "question": "What do the people of Salih do to the she-camel of Allah?",
+   "choix": [
+    "They let her go",
+    "They kill her",
+    "They sell her"
+   ],
+   "explication": "They kill the she-camel and disobey their Lord. The earthquake then seizes them."
+  },
+  "shuayb-SB01-v1": {
+   "question": "To which people is the prophet Shuayb sent?",
+   "choix": [
+    "The people of Madyan",
+    "The people of Thamud",
+    "The people of ‘Ad"
+   ],
+   "explication": "Shuayb is sent to his people of Madyan, to call them to worship Allah alone."
+  },
+  "shuayb-SB02-v1": {
+   "question": "For what wrong in trade does the prophet Shuayb particularly reproach his people?",
+   "choix": [
+    "Selling too far from home",
+    "Giving less than what is due when weighing or measuring",
+    "Refusing to trade"
+   ],
+   "explication": "Shuayb tells them to give full measure and weight in justice, and not to deprive the people of their due."
+  },
+  "shuayb-SB03-v1": {
+   "question": "According to Shuayb, on whom does the success of his mission depend?",
+   "choix": [
+    "On Allah",
+    "On the merchants of Madyan",
+    "On the chiefs of his people"
+   ],
+   "explication": "Shuayb says that he intends reform as much as he is able and that his success depends on Allah."
+  },
+  "dhoul-qarnayn-DQ01-v1": {
+   "question": "What help does Dhul-Qarnayn ask of the people who want to pay him to build a barrier?",
+   "choix": [
+    "To pay him a tribute",
+    "To take part in the work",
+    "To send messengers to the neighboring peoples"
+   ],
+   "explication": "Dhul-Qarnayn considers what his Lord has given him to be better than the payment offered. He asks them to assist him with their strength."
+  },
+  "dhoul-qarnayn-DQ02-v1": {
+   "question": "With what materials does Dhul-Qarnayn build the barrier against Gog and Magog?",
+   "choix": [
+    "Clay and straw",
+    "Sheets of iron covered with molten copper",
+    "Stones and wood"
+   ],
+   "explication": "He has sheets of iron piled up between the two mountains, has them heated, then pours molten copper over them."
+  },
+  "dhoul-qarnayn-DQ03-v1": {
+   "question": "Once the barrier is built, to whom does Dhul-Qarnayn attribute this success?",
+   "choix": [
+    "To his army",
+    "To his Lord",
+    "To his own strength"
+   ],
+   "explication": "Despite his power, Dhul-Qarnayn does not take the credit: he acknowledges that it is a mercy from his Lord."
+  },
+  "isa-IS01-v1": {
+   "question": "Isa shapes the form of a bird from clay and breathes into it. What happens to it, by permission of Allah?",
+   "choix": [
+    "It breaks on the ground",
+    "It becomes a living bird",
+    "It remains a form of clay"
+   ],
+   "explication": "Isa shapes the form of a bird from clay and breathes into it. It becomes a bird by permission of Allah."
+  },
+  "isa-IS02-v1": {
+   "question": "What sign do the disciples of Isa ask to receive from heaven?",
+   "choix": [
+    "A table spread with food",
+    "A fall of rain",
+    "A written book"
+   ],
+   "explication": "The disciples ask whether the Lord of Isa can send down to them a table spread with food from heaven."
+  },
+  "isa-IS03-v1": {
+   "question": "In Surah An-Nisa, what does the Quran say about the crucifixion of Isa?",
+   "choix": [
+    "He was crucified, then buried",
+    "He fled to Egypt",
+    "He was neither killed nor crucified"
+   ],
+   "explication": "The Quran affirms that they did not kill him, nor did they crucify him, but that it was made to appear so to them. Allah raised him to Himself."
+  },
+  "isa-IS04-v1": {
+   "question": "Which messenger does Isa announce after him?",
+   "choix": [
+    "Musa",
+    "A messenger named Ahmad",
+    "Yahya"
+   ],
+   "explication": "Isa confirms the Torah that came before him, and brings good tidings of a messenger to come after him, whose name is Ahmad."
+  },
+  "youssouf-Y01-v2": {
+   "question": "Who tells his father that stars, the sun and the moon prostrate to him in a dream?",
+   "choix": [
+    "Yusuf",
+    "Ishaq",
+    "Ibrahim"
+   ],
+   "explication": "Yusuf tells his father about his dream. In it, he sees stars, the sun and the moon prostrating to him."
+  },
+  "youssouf-Y02-v2": {
+   "question": "Yusuf tells his father about a dream in which stars, the sun and the moon prostrate to him. How many stars are there?",
+   "choix": [
+    "Eleven",
+    "Ten",
+    "Thirteen"
+   ],
+   "explication": "The sun and the moon also appear. Yusuf distinguishes them from the eleven stars."
+  },
+  "youssouf-Y03-v2": {
+   "question": "In the dream Yusuf tells his father about, how do the stars, the sun and the moon act toward him?",
+   "choix": [
+    "They prostrate to him",
+    "They bow to one another",
+    "They circle around him"
+   ],
+   "explication": "In the dream he tells his father about, the stars, the sun and the moon prostrate to him."
+  },
+  "youssouf-Y04-v2": {
+   "question": "What advice does Yaqub give Yusuf so that his brothers will not plot against him?",
+   "choix": [
+    "To keep his dream secret from them",
+    "To wait until they are together to tell them the dream",
+    "To ask them to explain the dream to him"
+   ],
+   "explication": "Yaqub advises Yusuf not to relate his dream to his brothers. He fears they will plot against him."
+  },
+  "youssouf-Y05-v2": {
+   "question": "Yaqub tells Yusuf that Allah will complete His favor upon him, as He did before for two of their forefathers. Which ones?",
+   "choix": [
+    "Ibrahim and Ishaq",
+    "Nuh and Hud",
+    "Ismail and Harun"
+   ],
+   "explication": "Yusuf’s father reminds his son of a favor already granted to earlier generations."
+  },
+  "youssouf-Y06-v2": {
+   "question": "Yusuf’s brothers feel that their father prefers him to them. What do they think they will gain by sending him away?",
+   "choix": [
+    "The attention their father gives them",
+    "Their place in the affairs of the land",
+    "The share of goods they receive"
+   ],
+   "explication": "The brothers believe they are loved less. They think that by sending Yusuf away, they will have their father’s attention."
+  },
+  "youssouf-Y07-v2": {
+   "question": "One brother hopes that some travelers will pick Yusuf up. Where does he suggest leaving him?",
+   "choix": [
+    "In a well",
+    "By the side of a road",
+    "In a shepherds’ shelter"
+   ],
+   "explication": "He imagines that some travelers passing by will be able to pick him up."
+  },
+  "youssouf-Y08-v2": {
+   "question": "To explain Yusuf’s disappearance to their father, what do his brothers say?",
+   "choix": [
+    "They say that a wolf ate him",
+    "They say that a wild dog attacked him",
+    "They say that he got lost following the flock"
+   ],
+   "explication": "The father fears that a wolf will eat Yusuf. The brothers repeat this fear to explain his disappearance."
+  },
+  "youssouf-Y09-v2": {
+   "question": "To support their story, Yusuf’s brothers use false blood. What did they put it on?",
+   "choix": [
+    "On Yusuf’s shirt",
+    "On a piece of their own clothing",
+    "On Yusuf’s staff"
+   ],
+   "explication": "They bring the shirt with false blood on it. Their father doubts their story and chooses to be patient."
+  },
+  "youssouf-Y12-v2": {
+   "question": "When Yusuf reaches maturity, Allah rewards him as He rewards the doers of good. What does He grant him?",
+   "choix": [
+    "Judgment and knowledge",
+    "Herds and lands",
+    "An army and horses"
+   ],
+   "explication": "The verse links these gifts to the reward of those who do good."
+  },
+  "youssouf-Y14-v2": {
+   "question": "According to the witness, whom does a shirt torn from the back prove right?",
+   "choix": [
+    "Yusuf",
+    "The governor’s wife",
+    "Neither of them"
+   ],
+   "explication": "A shirt torn from the back proves Yusuf right, according to the witness’s reasoning. The husband sees this tear."
+  },
+  "youssouf-Y51-v2": {
+   "question": "The proofs show that Yusuf is innocent. Yet where does he end up?",
+   "choix": [
+    "In prison",
+    "Locked in the governor’s house",
+    "Free, far from the city"
+   ],
+   "explication": "Even after seeing the proofs of his innocence, they see fit to imprison him for a time."
+  },
+  "youssouf-Y17-v2": {
+   "question": "In prison, two companions of Yusuf see him as a man who does good. What do they ask him?",
+   "choix": [
+    "To explain their dreams",
+    "To carry a request to the king",
+    "To tell them the length of their sentence"
+   ],
+   "explication": "The two companions tell Yusuf their dreams and ask him to interpret them. They see him as a man who does good."
+  },
+  "youssouf-Y19-v2": {
+   "question": "In prison, Yusuf tells his companions that he follows the religion of his forefathers. Which ones does he name?",
+   "choix": [
+    "Ibrahim, Ishaq and Yaqub",
+    "Adam, Nuh and Hud",
+    "Ismail, Ayyub and Zakariya"
+   ],
+   "explication": "In speaking of his family, Yusuf also explains his faith to the two men."
+  },
+  "youssouf-Y20-v2": {
+   "question": "Before explaining dreams, Yusuf calls those listening to him to worship Allah alone. Who are they?",
+   "choix": [
+    "His two prison companions",
+    "The king’s advisers",
+    "The men of the caravan"
+   ],
+   "explication": "Yusuf is speaking to his two prison companions. He reminds them that Allah alone deserves worship."
+  },
+  "youssouf-Y21-v2": {
+   "question": "Yusuf thinks that one of his prison companions will go free. What does he ask him to do once he is out?",
+   "choix": [
+    "To mention his case before his master",
+    "To ask the king to come and see him",
+    "To have a letter sent to his family"
+   ],
+   "explication": "His request links the two places in the story, the prison and the court."
+  },
+  "youssouf-Y24-v2": {
+   "question": "When does the former prison companion finally remember Yusuf?",
+   "choix": [
+    "When the king seeks the meaning of his dream",
+    "When a governor looks for a steward",
+    "When the people look for a place to store supplies"
+   ],
+   "explication": "The king looks for someone who can explain his dream. When the advisers say they are unable to interpret it, the former companion remembers Yusuf."
+  },
+  "youssouf-Y25-v2": {
+   "question": "The former prison companion comes back to see Yusuf to tell him about the king’s dream. What does he call him?",
+   "choix": [
+    "Yusuf, the man of truth",
+    "Yusuf, the man who settles disputes",
+    "Yusuf, the man known for generosity"
+   ],
+   "explication": "The former companion addresses Yusuf as a man of truth."
+  },
+  "youssouf-Y26-v2": {
+   "question": "In Yusuf’s plan, for how many years must people plant in order to build up reserves?",
+   "choix": [
+    "Seven years",
+    "Five years",
+    "Ten years"
+   ],
+   "explication": "The advice begins with a period of continuous planting. That is when the reserves must be built up."
+  },
+  "youssouf-Y28-v2": {
+   "question": "In Yusuf’s plan, why must the harvest be set aside before the seven difficult years?",
+   "choix": [
+    "To have food to eat during the famine",
+    "To make an offering of it to the king",
+    "To give most of it to the merchants"
+   ],
+   "explication": "These years will consume almost everything that was saved."
+  },
+  "youssouf-Y31-v2": {
+   "question": "Who asks the king to be appointed over the storehouses of the land, pointing to his ability to guard them?",
+   "choix": [
+    "Yusuf",
+    "An adviser of the king",
+    "A brother of Yusuf"
+   ],
+   "explication": "Yusuf asks the king to appoint him over the storehouses of the land. He explains that he will know how to guard and manage them."
+  },
+  "youssouf-Y32-v2": {
+   "question": "Yusuf’s brothers come to Egypt for the first time to buy supplies. Do they recognize him?",
+   "choix": [
+    "No, but he recognizes them",
+    "No, and he does not recognize them either",
+    "Yes, but they say nothing about it"
+   ],
+   "explication": "The reader knows who Yusuf is while his brothers are still speaking to him as if to a stranger."
+  },
+  "youssouf-Y33-v2": {
+   "question": "Yusuf sets a condition for his brothers’ next supplies: someone must come with them. Who?",
+   "choix": [
+    "Yusuf’s younger brother",
+    "One of the king’s servants",
+    "Another member of their caravan"
+   ],
+   "explication": "Yusuf asks them to bring their brother on their father’s side. He makes their next supplies depend on his coming."
+  },
+  "youssouf-Y35-v2": {
+   "question": "Yaqub makes his sons swear an oath before letting their younger brother leave. What do they promise him?",
+   "choix": [
+    "To bring him back to Yaqub, unless they are surrounded",
+    "To let him go home alone before them",
+    "To have him stay with the governor"
+   ],
+   "explication": "Yaqub requires a promise by Allah before letting him leave. He allows for the case where his sons are surrounded."
+  },
+  "youssouf-Y37-v2": {
+   "question": "To whom does Yusuf reveal in private that they are brothers, telling him not to despair?",
+   "choix": [
+    "To his younger brother",
+    "To the brother who speaks for the others",
+    "To the brother in charge of the supplies"
+   ],
+   "explication": "Yusuf takes his younger brother to himself and reveals their bond to him. He tells him not to despair over what the others did."
+  },
+  "youssouf-Y41-v2": {
+   "question": "When the brothers speak of their elderly father, what arrangement do they suggest to have Yusuf’s younger brother released?",
+   "choix": [
+    "Taking one of them in his place",
+    "Holding their whole caravan",
+    "Handing the matter to another judge"
+   ],
+   "explication": "Yusuf answers that holding anyone else would be unjust."
+  },
+  "youssouf-Y42-v2": {
+   "question": "Yusuf’s younger brother is held in Egypt. One of the brothers recalls the promise made to their father. What does he decide for himself?",
+   "choix": [
+    "To stay in Egypt",
+    "To go alone to find help",
+    "To go home by another road"
+   ],
+   "explication": "The brother says that he will stay until his father permits him to leave or Allah decides for him."
+  },
+  "youssouf-Y43-v2": {
+   "question": "In the story of Yusuf, who says that he complains of his grief only to Allah?",
+   "choix": [
+    "Yaqub",
+    "The king of Egypt",
+    "Yusuf’s younger brother"
+   ],
+   "explication": "Yaqub speaks to his sons of his grief. He tells them that he complains of it only to Allah."
+  },
+  "youssouf-Y45-v2": {
+   "question": "Yusuf’s brothers come with goods poor in quality. What quantity of supplies do they ask for all the same?",
+   "choix": [
+    "A full measure",
+    "Half a measure",
+    "Two measures per person"
+   ],
+   "explication": "The brothers say that they have come with goods poor in quality. They ask for full measure and request charity."
+  },
+  "youssouf-Y46-v2": {
+   "question": "In front of his brothers, Yusuf says that Allah rewards the one who is patient and who also has another quality. Which one?",
+   "choix": [
+    "Fear of Allah",
+    "Silence in front of others",
+    "Detachment from possessions"
+   ],
+   "explication": "Yusuf reminds his brothers that Allah rewards those who do good."
+  },
+  "youssouf-Y47-v2": {
+   "question": "What does Yusuf say to his brothers when they admit their fault?",
+   "choix": [
+    "That he does not blame them",
+    "That they must first make a new promise",
+    "That their father will decide"
+   ],
+   "explication": "Yusuf tells them that there will be no blame upon them that day. He also asks Allah to forgive them."
+  },
+  "youssouf-Y48-v2": {
+   "question": "What object is cast over Yaqub’s face at the moment he regains his sight?",
+   "choix": [
+    "Yusuf’s shirt",
+    "The cloak of the bearer of the news",
+    "A cloth brought by Yaqub"
+   ],
+   "explication": "The bearer of good tidings casts Yusuf’s shirt over Yaqub’s face. Yaqub regains his sight."
+  },
+  "youssouf-Y49-v2": {
+   "question": "When his family prostrates to him at the reunion, what does Yusuf see fulfilled?",
+   "choix": [
+    "His childhood dream",
+    "One of the prisoners’ dreams",
+    "The king’s dream"
+   ],
+   "explication": "Yusuf sees his family prostrate to him. He then recognizes the fulfillment of the dream he had when he was younger."
+  },
+  "luqman-L01-v2": {
+   "question": "In surah 31, to whom does Allah give wisdom, telling him to be grateful?",
+   "choix": [
+    "To Luqman",
+    "To his son",
+    "To his father"
+   ],
+   "explication": "Allah grants Luqman wisdom and tells him to be grateful to Him."
+  },
+  "luqman-L02-v2": {
+   "question": "According to Surah Luqman, when a person thanks Allah, who benefits from it?",
+   "choix": [
+    "The person who gives thanks",
+    "The people who hear it",
+    "The people being thanked"
+   ],
+   "explication": "Whoever is grateful is grateful for his own benefit. Allah is Free of need and Praiseworthy."
+  },
+  "luqman-L03-v2": {
+   "question": "What does Luqman tell his son is a great injustice?",
+   "choix": [
+    "Associating other deities with Allah",
+    "Failing to lower his voice",
+    "Failing to visit his relatives"
+   ],
+   "explication": "Luqman warns his son against associating other gods with Allah."
+  },
+  "luqman-L04-v2": {
+   "question": "Luqman warns his son against associating partners with Allah. How does he judge this act?",
+   "choix": [
+    "He sees it as a great injustice",
+    "He sees it as a lack of caution",
+    "He sees it as a mere family habit"
+   ],
+   "explication": "Luqman tells his son that associating others with Allah is a great injustice."
+  },
+  "luqman-L05-v2": {
+   "question": "Surah Luqman speaks of the mother who carries her child, then of a period of two years. What do these two years refer to?",
+   "choix": [
+    "The time when the child stops being breastfed",
+    "The age when the child starts to walk",
+    "The length of the care mentioned for the mother after the birth"
+   ],
+   "explication": "Verse 31:14 recalls the mother’s hardship during pregnancy and mentions a period of two years for weaning."
+  },
+  "luqman-L06-v2": {
+   "question": "In Surah Luqman, what does Allah ask of man, toward Him and toward his parents?",
+   "choix": [
+    "To be grateful",
+    "To make a donation",
+    "To keep silent"
+   ],
+   "explication": "Allah asks man to be grateful to Him and to his parents."
+  },
+  "luqman-L07-v2": {
+   "question": "According to Surah Luqman, we do not obey our parents if they push us to associate other deities with Allah. But how do we behave toward them?",
+   "choix": [
+    "We continue to treat them well",
+    "We treat them like strangers",
+    "We wait for their apology before speaking to them"
+   ],
+   "explication": "The passage says not to obey them on this point and to continue to accompany them with appropriate kindness."
+  },
+  "luqman-L08-v2": {
+   "question": "A tiny deed is hidden within a rock. According to Luqman’s advice, what happens despite this?",
+   "choix": [
+    "Allah will bring it forth",
+    "It no longer counts",
+    "It counts only if it is repeated"
+   ],
+   "explication": "Luqman explains that Allah will bring forth even what has the weight of a mustard seed, wherever it may be. According to the tafsir of Ibn Kathir, this applies to deeds, even tiny ones: nothing is hidden from Allah."
+  },
+  "luqman-L09-v2": {
+   "question": "Whom does Luqman tell to establish prayer and to stand firm in hardship?",
+   "choix": [
+    "His son",
+    "His father",
+    "His neighbors"
+   ],
+   "explication": "Luqman is speaking to his son. Among other things, he advises him to establish prayer and to be patient in hardship."
+  },
+  "luqman-L10-v2": {
+   "question": "When Luqman warns his son against a proud attitude in public, which everyday action does he take as an example?",
+   "choix": [
+    "His way of walking",
+    "His way of speaking",
+    "His way of receiving guests"
+   ],
+   "explication": "Luqman advises his son against walking with arrogance. Here, the advice is about the way of walking."
+  },
+  "luqman-L11-v2": {
+   "question": "Luqman advises his son to be moderate in his pace. What does he also tell him about his voice?",
+   "choix": [
+    "To speak less loudly",
+    "To always keep the same volume",
+    "To speak louder at first in order to be heard"
+   ],
+   "explication": "He asks him to be moderate in his pace and to lower his voice."
+  },
+  "luqman-L12-v2": {
+   "question": "Why does Luqman speak to his son about the donkey?",
+   "choix": [
+    "To show what a disagreeable voice is",
+    "To speak of walking too fast",
+    "To recall the care owed to animals"
+   ],
+   "explication": "Luqman recommends lowering the voice. According to the tafsir of Ibn Kathir, the voice of the donkey illustrates a voice that is too loud and disagreeable."
+  },
+  "maryam-M01-v2": {
+   "question": "Who seeks refuge in the Most Merciful from the man who appeared in her place of seclusion?",
+   "choix": [
+    "Maryam",
+    "The mother of Musa",
+    "The Queen of Sheba"
+   ],
+   "explication": "Maryam seeks refuge in the Most Merciful. She speaks to the man, reminding him of the fear of Allah."
+  },
+  "maryam-M02-v2": {
+   "question": "In Surah Maryam, the man says he is a messenger from her Lord. What gift does he announce?",
+   "choix": [
+    "A pure boy",
+    "A home hidden from view",
+    "A message meant for her whole family"
+   ],
+   "explication": "The one sent to her says that he is the messenger of her Lord, come to give her a pure boy."
+  },
+  "maryam-M03-v2": {
+   "question": "Maryam does not understand how she could have a child. What does the messenger answer her?",
+   "choix": [
+    "That it is easy for Allah",
+    "That it will only happen in several years",
+    "That the announcement is still to be confirmed"
+   ],
+   "explication": "He answers that it will be so, that it is easy for Allah, and that the child will be a sign to the people."
+  },
+  "maryam-M04-v2": {
+   "question": "What happens when Maryam shakes the trunk of the palm tree?",
+   "choix": [
+    "Ripe dates drop upon her",
+    "The branches bend down to her",
+    "A spring gushes out at the foot of the trunk"
+   ],
+   "explication": "Maryam is told to shake the trunk. Ripe, fresh dates are then to drop upon her."
+  },
+  "maryam-M05-v2": {
+   "question": "After the birth, Maryam must tell people that she has made a vow to the Most Merciful for that day. What is this vow?",
+   "choix": [
+    "Not to speak to anyone",
+    "To speak only to those close to her",
+    "To answer only when she is questioned"
+   ],
+   "explication": "Maryam announces that she has vowed abstention to the Most Merciful, and says that she will not speak to anyone that day."
+  },
+  "maryam-M06-v2": {
+   "question": "When her people question her about her baby, to whom does Maryam point?",
+   "choix": [
+    "Her child in the cradle",
+    "Maryam’s closest relative",
+    "The man who appeared to Maryam"
+   ],
+   "explication": "Maryam points to her child. He speaks to those questioning her while he is still in the cradle."
+  },
+  "maryam-M07-v2": {
+   "question": "In his cradle, what does Maryam’s child first say about himself?",
+   "choix": [
+    "That he is the servant of Allah",
+    "That he is an angel sent by Allah",
+    "That he is the judge of his people"
+   ],
+   "explication": "The child first presents himself as a servant of Allah. He then says that Allah has given him the Scripture and made him a prophet."
+  },
+  "maryam-M08-v2": {
+   "question": "Who says that Allah has enjoined upon him prayer and zakah as long as he remains alive?",
+   "choix": [
+    "Maryam’s child",
+    "Zakariya",
+    "Yahya"
+   ],
+   "explication": "The child says that Allah has enjoined upon him zakah and prayer as long as he remains alive."
+  },
+  "ibrahim-I01-v2": {
+   "question": "Ibrahim asks his people why they worship statues. Whom do they cite as an example?",
+   "choix": [
+    "Their forefathers",
+    "Their leaders",
+    "The people of a nearby town"
+   ],
+   "explication": "Ibrahim asks his people what the statues they worship are. The people answer that they found their forefathers worshiping them."
+  },
+  "ibrahim-I02-v2": {
+   "question": "Ibrahim tells his people that the statues are not their Lord. Who is their true Lord, according to him?",
+   "choix": [
+    "The One who created the heavens and the earth",
+    "The protector of a single city",
+    "A king chosen by the people"
+   ],
+   "explication": "Ibrahim declares that their Lord is the Lord of the heavens and the earth, who created them."
+  },
+  "ibrahim-I03-v2": {
+   "question": "Which of the statues does Ibrahim leave whole when he breaks the others?",
+   "choix": [
+    "The largest",
+    "The oldest",
+    "The closest to the entrance"
+   ],
+   "explication": "Ibrahim breaks the statues and leaves one of them whole, the largest."
+  },
+  "ibrahim-I04-v2": {
+   "question": "Ibrahim is asked whether he broke the statues. Whom does he point to as the culprit?",
+   "choix": [
+    "The largest of the statues",
+    "The keepers of the place",
+    "The elders of the people"
+   ],
+   "explication": "Ibrahim puts the blame on the largest statue and invites the people to question the statues, if they can speak. In this way, he leads them to see that the statues do not speak."
+  },
+  "ibrahim-I05-v2": {
+   "question": "What does Ibrahim suggest to his people to show that the statues do not speak?",
+   "choix": [
+    "To question them",
+    "To put them back in place",
+    "To wait for a sign in a dream"
+   ],
+   "explication": "Ibrahim suggests questioning the statues, if they can speak. The people admit that the statues are unable to do so."
+  },
+  "ibrahim-I06-v2": {
+   "question": "According to Ibrahim, what is the flaw of the statues his people worship?",
+   "choix": [
+    "They can neither benefit nor harm",
+    "They help only those who made them",
+    "They harm only those who move them"
+   ],
+   "explication": "Ibrahim reproaches them for worshiping, instead of Allah, what can neither benefit them nor harm them."
+  },
+  "ibrahim-I07-v2": {
+   "question": "To support their gods, how do Ibrahim’s people want to punish him?",
+   "choix": [
+    "By fire",
+    "By drowning",
+    "By imprisonment"
+   ],
+   "explication": "His people propose burning him to support their gods."
+  },
+  "ibrahim-I08-v2": {
+   "question": "For whom does Allah command the fire to be cool and safe?",
+   "choix": [
+    "For Ibrahim",
+    "For the crowd around him",
+    "For the person who lit the fire"
+   ],
+   "explication": "Allah commands the fire to be coolness and safety upon Ibrahim."
+  },
+  "nuh-N01-v2": {
+   "question": "In the story of Nuh, the Quran speaks of a period of “a thousand years minus fifty years.” What does it refer to?",
+   "choix": [
+    "The time spent among his people",
+    "The wait after the end of the flood",
+    "The length of the ship’s voyage"
+   ],
+   "explication": "The Quran says that Nuh remained among his people a thousand years minus fifty years, that is, 950 years, before the great flood."
+  },
+  "nuh-N02-v2": {
+   "question": "Nuh says that the people cover themselves with their garments when he calls them. What else do they do so as not to hear him?",
+   "choix": [
+    "They put their fingers in their ears",
+    "They move away to talk among themselves",
+    "They make noise to cover his voice"
+   ],
+   "explication": "Nuh tells how the people put their fingers in their ears when he calls them. They also cover themselves with their garments."
+  },
+  "nuh-N03-v2": {
+   "question": "What must Nuh’s people do to receive rain, wealth and children?",
+   "choix": [
+    "Ask forgiveness of their Lord",
+    "Move to another region",
+    "Share part of their harvest"
+   ],
+   "explication": "Nuh calls his people to ask forgiveness of their Lord. He then mentions the rain and the other favors that Allah can grant them."
+  },
+  "nuh-N05-v2": {
+   "question": "Whom does Allah command to build a ship?",
+   "choix": [
+    "Nuh",
+    "The leaders of his people",
+    "His son"
+   ],
+   "explication": "Allah commands Nuh to build the ship under His observation and His inspiration, and to no longer address Him concerning those who have wronged."
+  },
+  "nuh-N06-v2": {
+   "question": "Who ridicules Nuh when passing by him as he builds the ship?",
+   "choix": [
+    "The leaders of his people",
+    "The believers who board with him",
+    "The travelers who join him"
+   ],
+   "explication": "The leaders of his people ridicule him when they see him building the ship."
+  },
+  "nuh-N07-v2": {
+   "question": "How many animals of each species must Nuh load upon the ship?",
+   "choix": [
+    "Two, forming a pair",
+    "Four, forming two pairs",
+    "One, chosen from the youngest"
+   ],
+   "explication": "Allah commands Nuh to load a pair of each species, as well as the believers and the members of his family included in the command."
+  },
+  "nuh-N08-v2": {
+   "question": "Why does Nuh’s son intend to take refuge on a mountain?",
+   "choix": [
+    "He thinks it will protect him from the water",
+    "He is waiting there for a sign to join his father",
+    "He thinks he can guide the ship from up there"
+   ],
+   "explication": "The son refuses to come aboard the ship. He thinks that the mountain will protect him from the water."
+  },
+  "nuh-N09-v2": {
+   "question": "What happens on Mount Al-Judi when the waters subside?",
+   "choix": [
+    "The ship comes to rest there",
+    "Nuh begins building the ship there",
+    "The people board there for the first time"
+   ],
+   "explication": "When the waters subside, the ship comes to rest on Al-Judi. According to the tafsir of Ibn Kathir, Al-Judi is a mountain."
+  },
+  "yunus-U01-v2": {
+   "question": "Which prophet does the Quran call Dhun-Nun, “the man of the fish”?",
+   "choix": [
+    "Yunus",
+    "Nuh",
+    "Ayyub"
+   ],
+   "explication": "According to Ibn Kathir’s tafsir, Dhun-Nun refers to Yunus. The verse relates that he calls out to Allah within the darknesses."
+  },
+  "yunus-U02-v2": {
+   "question": "Before the drawing of lots, where did Yunus run away to?",
+   "choix": [
+    "To a laden ship",
+    "To an island near the shore",
+    "To a shelter by the water"
+   ],
+   "explication": "The passage says that Yunus ran away to a laden ship, before the drawing of lots and the episode of the fish."
+  },
+  "yunus-U03-v2": {
+   "question": "On the ship, lots are drawn. Who is chosen?",
+   "choix": [
+    "Yunus",
+    "The captain of the ship",
+    "Another passenger"
+   ],
+   "explication": "A drawing of lots singles out Yunus to be thrown into the sea. The next verse says that the fish swallowed him."
+  },
+  "yunus-U04-v2": {
+   "question": "Which prophet acknowledges, within the darknesses, that he has been of the wrongdoers?",
+   "choix": [
+    "Yunus",
+    "Nuh",
+    "Ayyub"
+   ],
+   "explication": "Yunus exalts Allah and acknowledges his fault. Allah responds to his call and saves him from the distress."
+  },
+  "yunus-U05-v2": {
+   "question": "What would have happened to Yunus had he not been of those who exalt Allah?",
+   "choix": [
+    "He would have remained in the fish until the resurrection",
+    "The fish would have cast him out sooner",
+    "He would have returned to the ship after a few days"
+   ],
+   "explication": "The passage says that Yunus would have remained in the fish until the Day of Resurrection had he not been of those who exalt Allah."
+  },
+  "yunus-U07-v2": {
+   "question": "After Yunus is saved, what does Allah cause to grow over him, while he is ill?",
+   "choix": [
+    "A gourd vine",
+    "An olive tree",
+    "A grapevine"
+   ],
+   "explication": "Verse 145 describes the state of Yunus when he is thrown onto the shore. Saheeh International translates the plant in verse 146 as a gourd vine."
+  },
+  "musa-MS01-v2": {
+   "question": "Allah tells the mother of Musa to suckle her baby. What must she do if she fears for him?",
+   "choix": [
+    "Cast him into the river",
+    "Hand him over to a wet nurse",
+    "Place him at the palace entrance"
+   ],
+   "explication": "Allah inspires her to suckle him, then, if she fears for him, to cast him into the river, without fear or grief: He will return him to her and make him a messenger."
+  },
+  "musa-MS02-v2": {
+   "question": "Which baby, cast into the river by his mother, is picked up by the family of Pharaoh?",
+   "choix": [
+    "Musa",
+    "Harun",
+    "Isa"
+   ],
+   "explication": "The family of Pharaoh picks up Musa after his mother has entrusted him to the water."
+  },
+  "musa-MS03-v2": {
+   "question": "What does the wife of Pharaoh ask concerning the baby found in the river?",
+   "choix": [
+    "That he not be killed",
+    "That he be put back on the water",
+    "That he be entrusted to travelers"
+   ],
+   "explication": "The wife of Pharaoh asks that the child be spared and mentions the possibility of adopting him."
+  },
+  "musa-MS04-v2": {
+   "question": "What does the sister of Musa offer to do when the child is not suckled by any wet nurse?",
+   "choix": [
+    "To direct them to a household that will take care of him",
+    "To look for another wet nurse in the palace",
+    "To wait until he accepts a wet nurse"
+   ],
+   "explication": "The sister of Musa offers to direct them to a household that will take care of him. Allah then restores him to his mother."
+  },
+  "musa-MS05-v2": {
+   "question": "What object does Musa use to lean upon and to bring down leaves for his sheep?",
+   "choix": [
+    "A staff",
+    "A branch he breaks off on the spot",
+    "A shepherd’s tool with a blade"
+   ],
+   "explication": "When Allah asks him what he is holding, Musa answers that it is his staff. He leans upon it and uses it to bring down leaves for his sheep."
+  },
+  "musa-MS06-v2": {
+   "question": "What role does Musa ask Allah to give his brother Harun?",
+   "choix": [
+    "To support him in his task",
+    "To carry a message to his family while he is away",
+    "To watch over his flock"
+   ],
+   "explication": "Musa asks for someone from his family to support him. He names his brother Harun to share his task."
+  },
+  "musa-MS07-v2": {
+   "question": "To whom must Musa and Harun speak gently, as Allah tells them to?",
+   "choix": [
+    "To Pharaoh",
+    "To the magicians",
+    "To their companions"
+   ],
+   "explication": "Allah tells Musa and Harun to speak to Pharaoh with gentle speech, so that perhaps he may be reminded or fear Allah."
+  },
+  "musa-MS08-v2": {
+   "question": "In the contest with the magicians, which object swallows up what they have crafted?",
+   "choix": [
+    "The staff thrown by Musa",
+    "A rope thrown by another participant",
+    "A wave that reaches the place of the contest"
+   ],
+   "explication": "Allah tells Musa to throw what is in his right hand. Earlier in the surah, Musa had said that the object in his right hand was his staff."
+  },
+  "musa-MS09-v2": {
+   "question": "After the sign of Musa, who announces that they believe in the Lord of Harun and Musa?",
+   "choix": [
+    "The magicians",
+    "The soldiers of Pharaoh",
+    "The chiefs who came to watch the contest"
+   ],
+   "explication": "The magicians fall down in prostration and declare their belief in the Lord of Harun and Musa."
+  },
+  "musa-MS10-v2": {
+   "question": "When his companions believe that they are about to be overtaken, who assures them that his Lord will guide him?",
+   "choix": [
+    "Musa",
+    "A companion at the head of the group",
+    "Pharaoh"
+   ],
+   "explication": "His companions think that they are about to be overtaken. Musa answers them that his Lord is with him and that He will guide him."
+  },
+  "musa-MS11-v2": {
+   "question": "Pursued by Pharaoh, Musa is commanded to strike something with his staff. What is it?",
+   "choix": [
+    "The sea",
+    "A rock at the water’s edge",
+    "The ground behind him"
+   ],
+   "explication": "Allah commands Musa to strike the sea with his staff. The sea parts."
+  },
+  "musa-MS12-v2": {
+   "question": "During the crossing of the sea, who is drowned in the water?",
+   "choix": [
+    "Pharaoh and his army",
+    "Musa and his companions",
+    "Both groups"
+   ],
+   "explication": "Allah saves Musa and those with him. Pharaoh and those pursuing Musa are drowned."
+  },
+  "musa-MS13-v2": {
+   "question": "Musa’s appointment with Allah lasts thirty nights, completed by ten more. How many nights in all?",
+   "choix": [
+    "Forty nights",
+    "Twenty nights",
+    "Fifty nights"
+   ],
+   "explication": "Allah appoints thirty nights for Musa, then completes them with ten: forty nights. Musa entrusts his people to his brother Harun during this time."
+  },
+  "adam-AD01-v2": {
+   "question": "Allah announces that He will make a successive authority upon the earth. Who asks Him whether He will place upon it one who causes corruption and sheds blood?",
+   "choix": [
+    "The angels",
+    "Adam and his wife",
+    "The descendants of Adam"
+   ],
+   "explication": "The angels mention corruption and bloodshed. Allah answers that He knows what they do not know."
+  },
+  "adam-AD02-v2": {
+   "question": "To whom did Allah teach all the names, while the angels acknowledged that their knowledge was limited?",
+   "choix": [
+    "To Adam",
+    "To one of the angels",
+    "To Iblis"
+   ],
+   "explication": "Allah teaches Adam all the names. The angels acknowledge that they know only what Allah has taught them."
+  },
+  "adam-AD03-v2": {
+   "question": "Which command of Allah does Iblis refuse to carry out?",
+   "choix": [
+    "To prostrate before Adam",
+    "To present the names of things to Adam",
+    "To leave the garden with Adam"
+   ],
+   "explication": "Allah commands the angels to prostrate before Adam. They all do so except Iblis."
+  },
+  "adam-AD04-v2": {
+   "question": "Iblis says: “I am better than him. You created me from fire and created him from clay.” What does he base his refusal on?",
+   "choix": [
+    "On their different origins",
+    "On a difference in knowledge",
+    "On an order received earlier"
+   ],
+   "explication": "Iblis says that he is better than Adam. He argues that he was created from fire, while Adam was created from clay."
+  },
+  "adam-AD05-v2": {
+   "question": "In the garden, who is forbidden to approach a certain tree?",
+   "choix": [
+    "Adam and his wife",
+    "Adam rather than his wife",
+    "The angels who are in the garden"
+   ],
+   "explication": "Adam and his wife may eat in the garden. However, Allah forbids them to approach one tree."
+  },
+  "adam-AD06-v2": {
+   "question": "In the story of the garden, who asks Allah for forgiveness and mercy after acknowledging that they wronged themselves?",
+   "choix": [
+    "Adam and his wife",
+    "Adam and Iblis",
+    "The angels"
+   ],
+   "explication": "Adam and his wife acknowledge their fault. They ask their Lord for forgiveness and mercy."
+  },
+  "musa-et-al-khidr-KH01-v2": {
+   "question": "Musa tells his young companion that he will walk for a long time if he must. What place does he want to reach?",
+   "choix": [
+    "The junction of the two seas",
+    "A village at the end of the road",
+    "The source of a river"
+   ],
+   "explication": "Musa says that he will not cease traveling until he reaches the junction of the two seas, even if he must walk for a very long time."
+  },
+  "musa-et-al-khidr-KH02-v2": {
+   "question": "When his companion tells him that the fish has gone into the sea, how does Musa understand this sign?",
+   "choix": [
+    "They have passed the place they were seeking",
+    "The place they are seeking is still ahead of them",
+    "They must search in another land"
+   ],
+   "explication": "Musa’s companion tells him that the fish took its course into the sea. Musa understands that this was the place they were seeking, and they return, following their footprints."
+  },
+  "musa-et-al-khidr-KH03-v2": {
+   "question": "Whom does the learned servant ask to be patient before questioning him?",
+   "choix": [
+    "Musa",
+    "Musa’s young companion",
+    "A man from the ship"
+   ],
+   "explication": "The learned servant allows Musa to follow him on one condition. Musa must wait for him to mention a matter before asking a question."
+  },
+  "musa-et-al-khidr-KH04-v2": {
+   "question": "The learned servant explains that the ship belongs to poor people. From what danger does he want to protect it by damaging it?",
+   "choix": [
+    "From being seized by a king",
+    "From a storm that is expected",
+    "From a theft of its cargo in port"
+   ],
+   "explication": "The ship belonged to poor people working at sea. The servant damages it, because a king was seizing every ship by force. According to Ibn Kathir’s tafsir, this king took only the ships in good condition: the defect was meant to prevent the seizure."
+  },
+  "musa-et-al-khidr-KH05-v2": {
+   "question": "Which action of the learned servant is meant to preserve the treasure of the two orphans?",
+   "choix": [
+    "Restoring their wall",
+    "Hiding the treasure in the ship",
+    "Putting a mark in front of the house"
+   ],
+   "explication": "The learned servant restores the wall. He explains that a treasure belonging to two orphans lies beneath it and must be preserved."
+  },
+  "gens-de-la-caverne-KF01-v2": {
+   "question": "The young believers withdraw from their people and from what their people worship. What are they trying to protect by taking refuge in the cave?",
+   "choix": [
+    "Their faith",
+    "Their possessions",
+    "Their place in the city"
+   ],
+   "explication": "These youths believed in their Lord. They withdraw from their people and from what their people worshiped, and seek refuge in the cave."
+  },
+  "gens-de-la-caverne-KF02-v2": {
+   "question": "Who asks Allah for mercy and right guidance when taking refuge in a cave?",
+   "choix": [
+    "The youths of the cave",
+    "Their fellow citizens who stayed in the city",
+    "The people who find the cave later"
+   ],
+   "explication": "The youths turn to Allah. They ask Him for His mercy and for right guidance in their affair."
+  },
+  "gens-de-la-caverne-KF03-v2": {
+   "question": "Where is the youths’ dog, its forelegs stretched out?",
+   "choix": [
+    "At the entrance of the cave",
+    "At the back of the cave",
+    "On the road to the city"
+   ],
+   "explication": "The verse describes the youths’ dog at the entrance of the cave, its forelegs stretched out."
+  },
+  "gens-de-la-caverne-KF04-v2": {
+   "question": "Surah Al-Kahf speaks of a period of three hundred years and nine more. What does it correspond to?",
+   "choix": [
+    "The stay of the youths in the cave",
+    "The time between their supplication and their departure from the city",
+    "The time between their awakening and their discovery"
+   ],
+   "explication": "The passage gives three hundred years, to which nine years are added, for the stay of the youths in the cave."
+  },
+  "gens-de-la-caverne-KF05-v2": {
+   "question": "For what task do the youths entrust money to one of them, asking him to be discreet?",
+   "choix": [
+    "To buy food in the city",
+    "To rent a room in the city",
+    "To pay someone to watch the entrance"
+   ],
+   "explication": "They send one of them to get something to eat in the city. They ask him to act with discretion."
+  },
+  "gens-de-la-caverne-KF06-v2": {
+   "question": "People put forward several figures for the number of the youths of the cave. Who is most knowing of their number?",
+   "choix": [
+    "Allah",
+    "The people of the city",
+    "The youth sent to buy food"
+   ],
+   "explication": "The verse mentions several estimates. The answer it tells us to give is that the Lord is most knowing of their number and that few people know it."
+  },
+  "gens-de-la-caverne-KF07-v2": {
+   "question": "In Al-Kahf, what must someone do when announcing that they intend to act the very next day?",
+   "choix": [
+    "Add “If Allah wills”",
+    "Give the time at which they plan to act",
+    "Confirm their intention that very morning"
+   ],
+   "explication": "The passage tells us to say “If Allah wills” when we announce what we will do the next day. It also invites us to remember our Lord when we forget."
+  },
+  "sulayman-SL01-v2": {
+   "question": "Who says that he has been taught the language of birds, and presents this knowledge as a bounty?",
+   "choix": [
+    "Sulayman",
+    "The king of Sheba",
+    "The father of Sulayman"
+   ],
+   "explication": "Sulayman says that he has been taught the language of birds. He presents this knowledge as an evident bounty."
+  },
+  "sulayman-SL02-v2": {
+   "question": "Why does an ant tell the others to enter their dwellings as Sulayman’s army passes?",
+   "choix": [
+    "So that the army does not crush them unknowingly",
+    "So that they can hide what they took from the army",
+    "So that they can wait for Sulayman to speak to them"
+   ],
+   "explication": "An ant calls the others to go back into their homes. It wants to keep the army from crushing them without realizing it."
+  },
+  "sulayman-SL03-v2": {
+   "question": "Sulayman falls because his staff has been eaten away. What do the jinn then understand?",
+   "choix": [
+    "They understand that he is dead",
+    "They understand that he is about to speak to them",
+    "They think that he is going to resume his work"
+   ],
+   "explication": "The jinn understand that he is dead when he falls after a creature has eaten away his staff. The passage shows that they did not know the unseen."
+  },
+  "sulayman-SL04-v2": {
+   "question": "From which kingdom does the hoopoe bring news to Sulayman?",
+   "choix": [
+    "From Sheba",
+    "From the kingdom of Pharaoh",
+    "From the land of Madyan"
+   ],
+   "explication": "The hoopoe returns to Sulayman and tells him that it has come from Sheba with certain news."
+  },
+  "sulayman-SL05-v2": {
+   "question": "According to the hoopoe, who prostrates to the sun instead of Allah?",
+   "choix": [
+    "The Queen of Sheba and her people",
+    "The queen alone",
+    "Sulayman and those with him"
+   ],
+   "explication": "The hoopoe reports that it found the queen and her people prostrating to the sun instead of Allah."
+  },
+  "sulayman-SL06-v2": {
+   "question": "What does Sulayman do with the gift of the Queen of Sheba, saying that Allah has given him better?",
+   "choix": [
+    "He refuses it",
+    "He keeps it for the time being",
+    "He asks for another one"
+   ],
+   "explication": "Sulayman declares that what Allah has given him is better than the wealth he is offered. According to Ibn Kathir’s tafsir, he sends the envoys back with their gift."
+  },
+  "sulayman-SL07-v2": {
+   "question": "In her final declaration, the Queen of Sheba acknowledges that she has wronged herself. What decision does she then make?",
+   "choix": [
+    "To submit to Allah",
+    "To rely on those who used to advise her",
+    "To go back to her former practices in secret"
+   ],
+   "explication": "The queen acknowledges that she has wronged herself, and submits with Sulayman to Allah, Lord of the worlds."
+  },
+  "ayyub-AY01-v2": {
+   "question": "Who speaks of the mercy of Allah, telling Him that adversity has touched him?",
+   "choix": [
+    "Ayyub",
+    "Nuh",
+    "Zakariya"
+   ],
+   "explication": "Ayyub tells his Lord that adversity has touched him and appeals to His mercy."
+  },
+  "ayyub-AY02-v2": {
+   "question": "Allah tells Ayyub to strike the ground with his foot. What does he then receive?",
+   "choix": [
+    "Cool water to wash with and drink",
+    "Hot water to treat himself with",
+    "Oil to massage himself with"
+   ],
+   "explication": "Allah commands Ayyub to strike with his foot. He then shows him cool water to wash with and drink."
+  },
+  "ayyub-AY03-v2": {
+   "question": "Which prophet is given back his family after Allah has removed the adversity that afflicted him?",
+   "choix": [
+    "Ayyub",
+    "Zakariya",
+    "Salih"
+   ],
+   "explication": "Allah removes the adversity that afflicted Ayyub and gives him back his family, and a like number with them."
+  },
+  "ayyub-AY04-v2": {
+   "question": "Of whom does Allah say that He found him truly patient?",
+   "choix": [
+    "Ayyub",
+    "Nuh",
+    "Musa"
+   ],
+   "explication": "The passage praises Ayyub for his patience during the trial. It describes him as a servant who turns back to Allah."
+  },
+  "zakariya-ZK01-v2": {
+   "question": "In Surah Maryam, which prophet makes a private supplication to his Lord before a birth is announced?",
+   "choix": [
+    "Zakariya",
+    "Yaqub",
+    "Ibrahim"
+   ],
+   "explication": "Zakariya calls to his Lord with a private supplication. He says that his bones have weakened and that his head has filled with white hair."
+  },
+  "zakariya-ZK03-v2": {
+   "question": "In Surah Maryam, who is told that his child will be named Yahya?",
+   "choix": [
+    "Zakariya",
+    "Nuh",
+    "Shuayb"
+   ],
+   "explication": "Allah announces to Zakariya the birth of a son and tells him his name, Yahya."
+  },
+  "zakariya-ZK02-v2": {
+   "question": "When he is told that he will have a son, what two reasons does Zakariya give for his astonishment?",
+   "choix": [
+    "His old age and his wife’s inability to have a child",
+    "The distance from his family and his coming return",
+    "His young age and the lack of a home"
+   ],
+   "explication": "Allah answers that it is easy for Him: He created him before, while he was nothing."
+  },
+  "zakariya-ZK04-v2": {
+   "question": "Zakariya will not be able to speak to the people for three nights, although he is in good health. Why?",
+   "choix": [
+    "It is the sign that confirms the announcement",
+    "It is the time of a journey",
+    "It is the wait before asking for a sign"
+   ],
+   "explication": "Zakariya asks for a sign. Allah answers that he will not be able to speak to the people for three nights, although he is in good health."
+  },
+  "zakariya-ZK05-v2": {
+   "question": "Toward whom is Yahya described as good and dutiful?",
+   "choix": [
+    "Toward his parents",
+    "Toward the chiefs of his people",
+    "Toward his traveling companions"
+   ],
+   "explication": "Yahya fears Allah and is dutiful to his parents. The Quran adds that he was neither a tyrant nor disobedient."
+  },
+  "hud-HD01-v2": {
+   "question": "Which prophet is presented as the brother of the ‘Ad when he calls them to worship only Allah?",
+   "choix": [
+    "Hud",
+    "Salih",
+    "Shuayb"
+   ],
+   "explication": "Hud is sent to his people, the ‘Ad, to call them to worship Allah alone."
+  },
+  "hud-HD02-v2": {
+   "question": "The ‘Ad are filled with arrogance. The Quran reminds them that Allah, who created them, is greater than them. In what way?",
+   "choix": [
+    "In strength",
+    "In number",
+    "In wealth"
+   ],
+   "explication": "The ‘Ad boast of their strength. The verse reminds them that Allah, who created them, is greater than them in strength."
+  },
+  "hud-HD03-v2": {
+   "question": "Which people is destroyed by a violent wind that blows for seven nights and eight days?",
+   "choix": [
+    "The ‘Ad",
+    "The people of Madyan",
+    "The people of Nuh"
+   ],
+   "explication": "The ‘Ad are struck by a screaming, violent wind. The passage specifies that it blows for seven nights and eight days in succession."
+  },
+  "salih-SH01-v2": {
+   "question": "Which prophet speaks to the Thamud, calling them to worship Allah alone?",
+   "choix": [
+    "Salih",
+    "Hud",
+    "Nuh"
+   ],
+   "explication": "Salih is sent to his people, the Thamud, to call them to worship Allah alone."
+  },
+  "salih-SH02-v2": {
+   "question": "Where do the Thamud, the people of Salih, carve their homes?",
+   "choix": [
+    "In the mountains",
+    "On the plains",
+    "On a riverbank"
+   ],
+   "explication": "Salih reminds his people that the Thamud build on the plains and carve homes from the mountains."
+  },
+  "salih-SH03-v2": {
+   "question": "To whom does Salih present the she-camel as a sign from Allah?",
+   "choix": [
+    "To the Thamud",
+    "To the ‘Ad",
+    "To the people of Madyan"
+   ],
+   "explication": "The she-camel of Allah is a sign for them. Salih asks them to leave her to eat within Allah’s land and not to touch her with harm."
+  },
+  "salih-SH04-v2": {
+   "question": "How does Salih share the water between the she-camel and his people?",
+   "choix": [
+    "Each has a day to drink",
+    "They drink together, on the same day",
+    "The people choose each day who drinks"
+   ],
+   "explication": "Salih announces that the she-camel has a day to drink and that his people have another set day."
+  },
+  "salih-SH05-v2": {
+   "question": "In the story of the Thamud, who kills the she-camel that Allah gave them as a sign?",
+   "choix": [
+    "The people of Salih",
+    "Salih himself",
+    "Travelers from elsewhere"
+   ],
+   "explication": "The people of Salih kill the she-camel. The story then tells of the punishment that seizes them."
+  },
+  "shuayb-SB01-v2": {
+   "question": "Which prophet calls the people of Madyan to worship Allah alone?",
+   "choix": [
+    "Shuayb",
+    "Hud",
+    "Yunus"
+   ],
+   "explication": "Shuayb is sent to his people of Madyan, to call them to worship Allah alone."
+  },
+  "shuayb-SB02-v2": {
+   "question": "In the story of Shuayb, on what point does the prophet tell the merchants to be just?",
+   "choix": [
+    "On weights and measures",
+    "On the order in which customers are served",
+    "On the price displayed for each product"
+   ],
+   "explication": "Shuayb tells them to give full measure and weight in justice. He calls his people not to deprive others of their due."
+  },
+  "shuayb-SB03-v2": {
+   "question": "Which prophet tells his people that his success depends on Allah alone?",
+   "choix": [
+    "Shuayb",
+    "Salih",
+    "Hud"
+   ],
+   "explication": "Shuayb says that he intends reform as much as he is able and that his success depends on Allah."
+  },
+  "dhoul-qarnayn-DQ01-v2": {
+   "question": "In Al-Kahf, what project does Dhul-Qarnayn ask the people to help him carry out?",
+   "choix": [
+    "Building a barrier",
+    "Laying out a path between the mountains",
+    "Putting up a shelter for travelers"
+   ],
+   "explication": "The people offer to pay Dhul-Qarnayn to make a barrier. He asks them to assist him with their strength."
+  },
+  "dhoul-qarnayn-DQ02-v2": {
+   "question": "To build his barrier between two mountains, which metals does Dhul-Qarnayn use?",
+   "choix": [
+    "Iron and copper",
+    "Bronze and wood",
+    "Lead and stone"
+   ],
+   "explication": "He has sheets of iron piled up between the two mountains, has them heated, then pours molten copper over them."
+  },
+  "dhoul-qarnayn-DQ03-v2": {
+   "question": "Which work does Dhul-Qarnayn call a mercy from his Lord?",
+   "choix": [
+    "The barrier built to protect the people",
+    "The payment offered by the inhabitants",
+    "The pass he has just gone through"
+   ],
+   "explication": "After the barrier is built, Dhul-Qarnayn presents it as a mercy from his Lord."
+  },
+  "isa-IS01-v2": {
+   "question": "In the story of Isa, what does he shape from clay before the form comes to life by permission of Allah?",
+   "choix": [
+    "The form of a bird",
+    "The form of a fish",
+    "The form of a sheep"
+   ],
+   "explication": "Isa shapes the form of a bird from clay and breathes into it. It becomes a bird by permission of Allah."
+  },
+  "isa-IS02-v2": {
+   "question": "Who asks whether the Lord of Isa can send down a table spread with food from heaven?",
+   "choix": [
+    "The disciples of Isa",
+    "The chiefs of his people",
+    "Maryam and her family"
+   ],
+   "explication": "The disciples ask Isa whether his Lord can send down to them a table spread with food from heaven."
+  },
+  "isa-IS03-v2": {
+   "question": "While some people claim to have killed Isa, what does Surah An-Nisa make clear about what they did?",
+   "choix": [
+    "They neither killed him nor crucified him",
+    "They killed him in another way",
+    "They crucified him without killing him"
+   ],
+   "explication": "The Quran affirms that they did not kill him, nor did they crucify him, but that it was made to appear so to them. Allah raised him to Himself."
+  },
+  "isa-IS04-v2": {
+   "question": "In the Quran, who announces that a messenger named Ahmad will come after him?",
+   "choix": [
+    "Isa",
+    "Ibrahim",
+    "Yusuf"
+   ],
+   "explication": "Isa confirms the Torah that came before him, and brings good tidings of a messenger to come after him, whose name is Ahmad."
+  }
+ }
+}

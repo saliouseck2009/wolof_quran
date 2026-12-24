@@ -1,0 +1,3893 @@
+{
+ "_info": "English of the surah questions, written by Claude on 24/12/2026, to be reviewed by a person before the language opens (GLOSSAIRE-EN.md).",
+ "questions": {
+  "sourates-002-sens-v1": {
+   "question": "What does Al-Baqarah mean?",
+   "choix": [
+    "The ant",
+    "The spider",
+    "The cow"
+   ],
+   "explication": "Al-Baqarah (surah 2) means “the cow”. See verse 2:67."
+  },
+  "sourates-002-sens-v2": {
+   "question": "Which surah is named after the cow?",
+   "choix": [
+    "Al-Ankabut",
+    "Al-Baqarah",
+    "An-Naml"
+   ],
+   "explication": "Al-Baqarah (surah 2) means “the cow”. See verse 2:67."
+  },
+  "sourates-016-sens-v1": {
+   "question": "What does An-Nahl mean?",
+   "choix": [
+    "Friday",
+    "The night",
+    "The bee"
+   ],
+   "explication": "An-Nahl (surah 16) means “the bee”. See verse 16:68."
+  },
+  "sourates-016-sens-v2": {
+   "question": "Which surah is named after the bee?",
+   "choix": [
+    "Al-Layl",
+    "Al-Jumu'a",
+    "An-Nahl"
+   ],
+   "explication": "An-Nahl (surah 16) means “the bee”. See verse 16:68."
+  },
+  "sourates-027-sens-v1": {
+   "question": "What does An-Naml mean?",
+   "choix": [
+    "The ant",
+    "The moon",
+    "Friday"
+   ],
+   "explication": "An-Naml (surah 27) means “the ant”. See verse 27:18."
+  },
+  "sourates-027-sens-v2": {
+   "question": "Which surah is named after the ant?",
+   "choix": [
+    "Al-Qamar",
+    "Al-Jumu'a",
+    "An-Naml"
+   ],
+   "explication": "An-Naml (surah 27) means “the ant”. See verse 27:18."
+  },
+  "sourates-029-sens-v1": {
+   "question": "What does Al-Ankabut mean?",
+   "choix": [
+    "The poets",
+    "The spider",
+    "The ant"
+   ],
+   "explication": "Al-Ankabut (surah 29) means “the spider”. See verse 29:41."
+  },
+  "sourates-029-sens-v2": {
+   "question": "Which surah is named after the spider?",
+   "choix": [
+    "Ash-Shu'ara",
+    "An-Naml",
+    "Al-Ankabut"
+   ],
+   "explication": "Al-Ankabut (surah 29) means “the spider”. See verse 29:41."
+  },
+  "sourates-105-sens-v1": {
+   "question": "What does Al-Fil mean?",
+   "choix": [
+    "The elephant",
+    "The prophets",
+    "The night"
+   ],
+   "explication": "Al-Fil (surah 105) means “the elephant”."
+  },
+  "sourates-105-sens-v2": {
+   "question": "Which surah is named after the elephant?",
+   "choix": [
+    "Al-Anbiya",
+    "Al-Layl",
+    "Al-Fil"
+   ],
+   "explication": "Al-Fil (surah 105) means “the elephant”."
+  },
+  "sourates-006-sens-v1": {
+   "question": "What does Al-An'am mean?",
+   "choix": [
+    "The ant",
+    "The prophets",
+    "The livestock"
+   ],
+   "explication": "Al-An'am (surah 6) means “the livestock”. See verse 6:142."
+  },
+  "sourates-006-sens-v2": {
+   "question": "Which surah is named after the livestock?",
+   "choix": [
+    "Al-An'am",
+    "An-Naml",
+    "Al-Anbiya"
+   ],
+   "explication": "Al-An'am (surah 6) means “the livestock”. See verse 6:142."
+  },
+  "sourates-024-sens-v1": {
+   "question": "What does An-Nur mean?",
+   "choix": [
+    "The dawn",
+    "The light",
+    "The prophets"
+   ],
+   "explication": "An-Nur (surah 24) means “the light”. See verse 24:35."
+  },
+  "sourates-024-sens-v2": {
+   "question": "Which surah is named after the light?",
+   "choix": [
+    "Al-Anbiya",
+    "Al-Fajr",
+    "An-Nur"
+   ],
+   "explication": "An-Nur (surah 24) means “the light”. See verse 24:35."
+  },
+  "sourates-018-sens-v1": {
+   "question": "What does Al-Kahf mean?",
+   "choix": [
+    "The cave",
+    "The spider",
+    "The livestock"
+   ],
+   "explication": "Al-Kahf (surah 18) means “the cave”. See verse 18:9."
+  },
+  "sourates-018-sens-v2": {
+   "question": "Which surah is named after the cave?",
+   "choix": [
+    "Al-Kahf",
+    "Al-An'am",
+    "Al-Ankabut"
+   ],
+   "explication": "Al-Kahf (surah 18) means “the cave”. See verse 18:9."
+  },
+  "sourates-017-sens-v1": {
+   "question": "What does Al-Isra mean?",
+   "choix": [
+    "The poets",
+    "The night journey",
+    "The pen"
+   ],
+   "explication": "Al-Isra (surah 17) means “the night journey”."
+  },
+  "sourates-017-sens-v2": {
+   "question": "Which surah is named after the night journey?",
+   "choix": [
+    "Al-Isra",
+    "Ash-Shu'ara",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Isra (surah 17) means “the night journey”."
+  },
+  "sourates-054-sens-v1": {
+   "question": "What does Al-Qamar mean?",
+   "choix": [
+    "The pen",
+    "The elephant",
+    "The moon"
+   ],
+   "explication": "Al-Qamar (surah 54) means “the moon”."
+  },
+  "sourates-054-sens-v2": {
+   "question": "Which surah is named after the moon?",
+   "choix": [
+    "Al-Qalam",
+    "Al-Fil",
+    "Al-Qamar"
+   ],
+   "explication": "Al-Qamar (surah 54) means “the moon”."
+  },
+  "sourates-053-sens-v1": {
+   "question": "What does An-Najm mean?",
+   "choix": [
+    "The light",
+    "The star",
+    "The pilgrimage"
+   ],
+   "explication": "An-Najm (surah 53) means “the star”."
+  },
+  "sourates-053-sens-v2": {
+   "question": "Which surah is named after the star?",
+   "choix": [
+    "An-Najm",
+    "An-Nur",
+    "Al-Hajj"
+   ],
+   "explication": "An-Najm (surah 53) means “the star”."
+  },
+  "sourates-091-sens-v1": {
+   "question": "What does Ash-Shams mean?",
+   "choix": [
+    "The sun",
+    "The prophets",
+    "The ant"
+   ],
+   "explication": "Ash-Shams (surah 91) means “the sun”."
+  },
+  "sourates-091-sens-v2": {
+   "question": "Which surah is named after the sun?",
+   "choix": [
+    "Ash-Shams",
+    "An-Naml",
+    "Al-Anbiya"
+   ],
+   "explication": "Ash-Shams (surah 91) means “the sun”."
+  },
+  "sourates-092-sens-v1": {
+   "question": "What does Al-Layl mean?",
+   "choix": [
+    "The poets",
+    "The night",
+    "The pen"
+   ],
+   "explication": "Al-Layl (surah 92) means “the night”."
+  },
+  "sourates-092-sens-v2": {
+   "question": "Which surah is named after the night?",
+   "choix": [
+    "Ash-Shu'ara",
+    "Al-Layl",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Layl (surah 92) means “the night”."
+  },
+  "sourates-089-sens-v1": {
+   "question": "What does Al-Fajr mean?",
+   "choix": [
+    "The dawn",
+    "The night journey",
+    "The ant"
+   ],
+   "explication": "Al-Fajr (surah 89) means “the dawn”."
+  },
+  "sourates-089-sens-v2": {
+   "question": "Which surah is named after the dawn?",
+   "choix": [
+    "An-Naml",
+    "Al-Fajr",
+    "Al-Isra"
+   ],
+   "explication": "Al-Fajr (surah 89) means “the dawn”."
+  },
+  "sourates-057-sens-v1": {
+   "question": "What does Al-Hadid mean?",
+   "choix": [
+    "Iron",
+    "The sun",
+    "The bee"
+   ],
+   "explication": "Al-Hadid (surah 57) means “iron”. See verse 57:25."
+  },
+  "sourates-057-sens-v2": {
+   "question": "Which surah is named after iron?",
+   "choix": [
+    "Al-Hadid",
+    "An-Nahl",
+    "Ash-Shams"
+   ],
+   "explication": "Al-Hadid (surah 57) means “iron”. See verse 57:25."
+  },
+  "sourates-068-sens-v1": {
+   "question": "What does Al-Qalam mean?",
+   "choix": [
+    "Iron",
+    "The pen",
+    "The Romans"
+   ],
+   "explication": "Al-Qalam (surah 68) means “the pen”."
+  },
+  "sourates-068-sens-v2": {
+   "question": "Which surah is named after the pen?",
+   "choix": [
+    "Ar-Rum",
+    "Al-Qalam",
+    "Al-Hadid"
+   ],
+   "explication": "Al-Qalam (surah 68) means “the pen”."
+  },
+  "sourates-062-sens-v1": {
+   "question": "What does Al-Jumu'a mean?",
+   "choix": [
+    "Friday",
+    "The livestock",
+    "The prophets"
+   ],
+   "explication": "Al-Jumu'a (surah 62) means “Friday”. See verse 62:9."
+  },
+  "sourates-062-sens-v2": {
+   "question": "Which surah is named after Friday?",
+   "choix": [
+    "Al-Jumu'a",
+    "Al-Anbiya",
+    "Al-An'am"
+   ],
+   "explication": "Al-Jumu'a (surah 62) means “Friday”. See verse 62:9."
+  },
+  "sourates-030-sens-v1": {
+   "question": "What does Ar-Rum mean?",
+   "choix": [
+    "The moon",
+    "The Romans",
+    "The poets"
+   ],
+   "explication": "Ar-Rum (surah 30) means “the Romans”. See verse 30:2."
+  },
+  "sourates-030-sens-v2": {
+   "question": "Which surah is named after the Romans?",
+   "choix": [
+    "Al-Qamar",
+    "Ar-Rum",
+    "Ash-Shu'ara"
+   ],
+   "explication": "Ar-Rum (surah 30) means “the Romans”. See verse 30:2."
+  },
+  "sourates-026-sens-v1": {
+   "question": "What does Ash-Shu'ara mean?",
+   "choix": [
+    "The poets",
+    "The pilgrimage",
+    "The light"
+   ],
+   "explication": "Ash-Shu'ara (surah 26) means “the poets”. See verse 26:224."
+  },
+  "sourates-026-sens-v2": {
+   "question": "Which surah is named after the poets?",
+   "choix": [
+    "Al-Hajj",
+    "An-Nur",
+    "Ash-Shu'ara"
+   ],
+   "explication": "Ash-Shu'ara (surah 26) means “the poets”. See verse 26:224."
+  },
+  "sourates-021-sens-v1": {
+   "question": "What does Al-Anbiya mean?",
+   "choix": [
+    "The dawn",
+    "The livestock",
+    "The prophets"
+   ],
+   "explication": "Al-Anbiya (surah 21) means “the prophets”."
+  },
+  "sourates-021-sens-v2": {
+   "question": "Which surah is named after the prophets?",
+   "choix": [
+    "Al-Anbiya",
+    "Al-An'am",
+    "Al-Fajr"
+   ],
+   "explication": "Al-Anbiya (surah 21) means “the prophets”."
+  },
+  "sourates-022-sens-v1": {
+   "question": "What does Al-Hajj mean?",
+   "choix": [
+    "The pilgrimage",
+    "The elephant",
+    "The cave"
+   ],
+   "explication": "Al-Hajj (surah 22) means “the pilgrimage”. See verse 22:27."
+  },
+  "sourates-022-sens-v2": {
+   "question": "Which surah is named after the pilgrimage?",
+   "choix": [
+    "Al-Fil",
+    "Al-Hajj",
+    "Al-Kahf"
+   ],
+   "explication": "Al-Hajj (surah 22) means “the pilgrimage”. See verse 22:27."
+  },
+  "sourates-total-v1": {
+   "question": "How many surahs does the Quran have?",
+   "choix": [
+    "114",
+    "110",
+    "120"
+   ],
+   "explication": "The Quran has 114 surahs, from Al-Fatiha to An-Nas."
+  },
+  "sourates-total-v2": {
+   "question": "How many chapters (surahs) make up the Quran?",
+   "choix": [
+    "99",
+    "124",
+    "114"
+   ],
+   "explication": "The Quran has 114 surahs, from Al-Fatiha to An-Nas."
+  },
+  "sourates-juz-v1": {
+   "question": "Into how many juz (parts) is the Quran divided?",
+   "choix": [
+    "40",
+    "30",
+    "20"
+   ],
+   "explication": "The Quran is commonly divided into 30 numbered parts, called juz."
+  },
+  "sourates-juz-v2": {
+   "question": "What is the number of the last part of the Quran, called a juz?",
+   "choix": [
+    "20",
+    "10",
+    "30"
+   ],
+   "explication": "The Quran is commonly divided into 30 numbered parts, called juz."
+  },
+  "sourates-premiere-v1": {
+   "question": "What is the first surah of the Quran?",
+   "choix": [
+    "Al-Fatiha",
+    "Al-Ikhlas",
+    "Al-Baqarah"
+   ],
+   "explication": "Al-Fatiha, “The Opening”, is the first surah."
+  },
+  "sourates-premiere-v2": {
+   "question": "Which surah opens the Quran, before Al-Baqarah?",
+   "choix": [
+    "Al-Fatiha",
+    "Al-Ikhlas",
+    "Ya-Sin"
+   ],
+   "explication": "Al-Fatiha, “The Opening”, is the first surah."
+  },
+  "sourates-derniere-v1": {
+   "question": "What is the last surah of the Quran?",
+   "choix": [
+    "Al-Ikhlas",
+    "An-Nas",
+    "Al-Falaq"
+   ],
+   "explication": "An-Nas (surah 114) is the last one; its name means “mankind”."
+  },
+  "sourates-derniere-v2": {
+   "question": "Which surah closes the Quran, right after Al-Falaq?",
+   "choix": [
+    "Al-Kawthar",
+    "An-Nas",
+    "Al-Ikhlas"
+   ],
+   "explication": "An-Nas (surah 114) is the last one; its name means “mankind”."
+  },
+  "sourates-longue-v1": {
+   "question": "Which surah of the Quran has the most verses?",
+   "choix": [
+    "Aal-i-Imran",
+    "Al-Baqarah",
+    "An-Nisa"
+   ],
+   "explication": "Al-Baqarah has 286 verses, the highest number of all the surahs."
+  },
+  "sourates-longue-v2": {
+   "question": "How many verses does Al-Baqarah have?",
+   "choix": [
+    "286",
+    "200",
+    "176"
+   ],
+   "explication": "Al-Baqarah has 286 verses, the highest number of all the surahs."
+  },
+  "sourates-courte-v1": {
+   "question": "Which surah has the fewest words in Arabic?",
+   "choix": [
+    "Al-Kawthar",
+    "Al-Ikhlas",
+    "Al-Fil"
+   ],
+   "explication": "Al-Kawthar has three verses and ten words in Arabic. In number of verses, Al-'Asr and An-Nasr also have three."
+  },
+  "sourates-courte-v2": {
+   "question": "Of these three surahs, which one has the fewest verses?",
+   "choix": [
+    "Quraysh",
+    "Al-Ikhlas",
+    "Al-Kawthar"
+   ],
+   "explication": "Al-Kawthar has three verses and ten words in Arabic. In number of verses, Al-'Asr and An-Nasr also have three."
+  },
+  "sourates-basmala-v1": {
+   "question": "Which is the only surah that does not begin with the Basmala?",
+   "choix": [
+    "Al-Anfal",
+    "Al-Fatiha",
+    "At-Tawba"
+   ],
+   "explication": "At-Tawba, the 9th surah, also called Bara’ah, does not begin with the Basmala."
+  },
+  "sourates-basmala-v2": {
+   "question": "Which surah does not open with “Bismillah”?",
+   "choix": [
+    "Al-Anfal",
+    "Al-Fatiha",
+    "At-Tawba"
+   ],
+   "explication": "At-Tawba, the 9th surah, also called Bara’ah, does not begin with the Basmala."
+  },
+  "sourates-verset-long-v1": {
+   "question": "Which verse of the Quran has the most words in Arabic?",
+   "choix": [
+    "Al-Baqarah, verse 255",
+    "Al-Baqarah, verse 282",
+    "An-Nisa, verse 176"
+   ],
+   "explication": "Verse 282 of Al-Baqarah is about debts for a set term and asks for them to be put in writing."
+  },
+  "sourates-verset-long-v2": {
+   "question": "What is verse 282 of Al-Baqarah about?",
+   "choix": [
+    "Debt and putting it in writing",
+    "The Friday prayer",
+    "Fasting"
+   ],
+   "explication": "Verse 282 of Al-Baqarah is about debts for a set term and asks for them to be put in writing."
+  },
+  "sourates-animal-v1": {
+   "question": "Which of these surahs is named after an animal?",
+   "choix": [
+    "An-Nur",
+    "Al-Kahf",
+    "An-Naml"
+   ],
+   "explication": "An-Naml (the ant) is named after an animal; An-Nur (the light) is not."
+  },
+  "sourates-animal-v2": {
+   "question": "Which of these surahs is not named after an animal?",
+   "choix": [
+    "An-Nur",
+    "An-Naml",
+    "An-Nahl"
+   ],
+   "explication": "An-Nur means “the light”. An-Naml means the ant and An-Nahl the bee."
+  },
+  "sourates-nuh-v1": {
+   "question": "Which surah is devoted to the prophet Nuh (Noah)?",
+   "choix": [
+    "Ibrahim",
+    "Hud",
+    "Nuh"
+   ],
+   "explication": "Surah 71 is named after the prophet Nuh (Noah)."
+  },
+  "sourates-nuh-v2": {
+   "question": "Which prophet gives his name to surah 71?",
+   "choix": [
+    "Nuh (Noah)",
+    "Hud",
+    "Ibrahim"
+   ],
+   "explication": "Surah 71 is named after the prophet Nuh (Noah)."
+  },
+  "sourates-yusuf-v1": {
+   "question": "Which surah is named after the prophet Yusuf (Joseph)?",
+   "choix": [
+    "Yusuf",
+    "Maryam",
+    "Luqman"
+   ],
+   "explication": "Yusuf is the 12th surah."
+  },
+  "sourates-yusuf-v2": {
+   "question": "What is the number of Surah Yusuf?",
+   "choix": [
+    "10",
+    "14",
+    "12"
+   ],
+   "explication": "Yusuf is the 12th surah."
+  },
+  "sourates-maryam-v1": {
+   "question": "What is the number of Surah Maryam?",
+   "choix": [
+    "17",
+    "21",
+    "19"
+   ],
+   "explication": "Maryam is the 19th surah."
+  },
+  "sourates-maryam-v2": {
+   "question": "Which surah is named after the mother of Isa (Jesus)?",
+   "choix": [
+    "Nuh",
+    "Maryam",
+    "Luqman"
+   ],
+   "explication": "Maryam gives her name to surah 19. In it she receives the news of the birth of a son."
+  },
+  "sourates-quraysh-v1": {
+   "question": "What is the number of Surah Quraysh?",
+   "choix": [
+    "110",
+    "106",
+    "102"
+   ],
+   "explication": "Quraysh is the 106th surah."
+  },
+  "sourates-quraysh-v2": {
+   "question": "Which surah opens by mentioning the Quraysh?",
+   "choix": [
+    "Al-Fil",
+    "Quraysh",
+    "Al-Maun"
+   ],
+   "explication": "The first verse names the Quraysh. The surah bears this name and is the 106th."
+  },
+  "sourates-yasin-v1": {
+   "question": "What is the number of Surah Ya-Sin?",
+   "choix": [
+    "36",
+    "46",
+    "26"
+   ],
+   "explication": "Ya-Sin is the 36th surah."
+  },
+  "sourates-yasin-v2": {
+   "question": "Which surah is number 36?",
+   "choix": [
+    "Ya-Sin",
+    "Ar-Rahman",
+    "Al-Mulk"
+   ],
+   "explication": "Ya-Sin is the 36th surah."
+  },
+  "sourates-rahman-v1": {
+   "question": "What is the number of Surah Ar-Rahman?",
+   "choix": [
+    "45",
+    "65",
+    "55"
+   ],
+   "explication": "Ar-Rahman is the 55th surah."
+  },
+  "sourates-rahman-v2": {
+   "question": "What is the 55th surah?",
+   "choix": [
+    "Ar-Rahman",
+    "Al-Waqia",
+    "Ya-Sin"
+   ],
+   "explication": "Ar-Rahman is the 55th surah."
+  },
+  "sourates-mulk-v1": {
+   "question": "What is the number of Surah Al-Mulk?",
+   "choix": [
+    "57",
+    "77",
+    "67"
+   ],
+   "explication": "Al-Mulk is the 67th surah."
+  },
+  "sourates-mulk-v2": {
+   "question": "What is the 67th surah?",
+   "choix": [
+    "Al-Mulk",
+    "Al-Hadid",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Mulk is the 67th surah."
+  },
+  "sourates-ikhlas-v1": {
+   "question": "What is the number of Surah Al-Ikhlas?",
+   "choix": [
+    "102",
+    "108",
+    "112"
+   ],
+   "explication": "Al-Ikhlas is the 112th surah."
+  },
+  "sourates-ikhlas-v2": {
+   "question": "What is the 112th surah?",
+   "choix": [
+    "Al-Ikhlas",
+    "Al-Kawthar",
+    "Al-Falaq"
+   ],
+   "explication": "Al-Ikhlas is the 112th surah."
+  },
+  "sourates-trois-dernieres-v1": {
+   "question": "What are the last three surahs of the Quran?",
+   "choix": [
+    "Al-Kafirun, Al-Ikhlas, Al-Falaq",
+    "An-Nasr, Al-Masad, Al-Ikhlas",
+    "Al-Ikhlas, Al-Falaq, An-Nas"
+   ],
+   "explication": "Surahs 112 to 114 are Al-Ikhlas, Al-Falaq and An-Nas."
+  },
+  "sourates-trois-dernieres-v2": {
+   "question": "Which surah comes right before An-Nas?",
+   "choix": [
+    "Al-Falaq",
+    "Al-Ikhlas",
+    "Al-Masad"
+   ],
+   "explication": "Surahs 112 to 114 are Al-Ikhlas, Al-Falaq and An-Nas."
+  },
+  "sens-001-v1": {
+   "question": "What does Al-Fatiha mean?",
+   "choix": [
+    "The opening",
+    "Friday",
+    "The thunder"
+   ],
+   "explication": "Al-Fatiha (surah 1) means “the opening”."
+  },
+  "sens-001-v2": {
+   "question": "Which surah’s name means “the opening”?",
+   "choix": [
+    "Al-Fatiha",
+    "Al-Jumu'a",
+    "Ar-Ra'd"
+   ],
+   "explication": "Al-Fatiha (surah 1) means “the opening”."
+  },
+  "sens-002-v1": {
+   "question": "What does Al-Baqarah mean?",
+   "choix": [
+    "The help",
+    "The cow",
+    "The daybreak"
+   ],
+   "explication": "Al-Baqarah (surah 2) means “the cow”."
+  },
+  "sens-002-v2": {
+   "question": "Which surah’s name means “the cow”?",
+   "choix": [
+    "An-Nasr",
+    "Al-Falaq",
+    "Al-Baqarah"
+   ],
+   "explication": "Al-Baqarah (surah 2) means “the cow”."
+  },
+  "sens-003-v1": {
+   "question": "What does Aal-i-Imran mean?",
+   "choix": [
+    "The light",
+    "The family of Imran",
+    "The hypocrites"
+   ],
+   "explication": "Aal-i-Imran (surah 3) means “the family of Imran”."
+  },
+  "sens-003-v2": {
+   "question": "Which surah’s name means “the family of Imran”?",
+   "choix": [
+    "Aal-i-Imran",
+    "Al-Munafiqun",
+    "An-Nur"
+   ],
+   "explication": "Aal-i-Imran (surah 3) means “the family of Imran”."
+  },
+  "sens-004-v1": {
+   "question": "What does An-Nisa mean?",
+   "choix": [
+    "The narration",
+    "The light",
+    "The women"
+   ],
+   "explication": "An-Nisa (surah 4) means “the women”."
+  },
+  "sens-004-v2": {
+   "question": "Which surah’s name means “the women”?",
+   "choix": [
+    "Al-Qasas",
+    "An-Nisa",
+    "An-Nur"
+   ],
+   "explication": "An-Nisa (surah 4) means “the women”."
+  },
+  "sens-005-v1": {
+   "question": "What does Al-Ma'ida mean?",
+   "choix": [
+    "The criterion",
+    "The prohibition",
+    "The table spread"
+   ],
+   "explication": "Al-Ma'ida (surah 5) means “the table spread”."
+  },
+  "sens-005-v2": {
+   "question": "Which surah’s name means “the table spread”?",
+   "choix": [
+    "At-Tahrim",
+    "Al-Furqan",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-Ma'ida (surah 5) means “the table spread”."
+  },
+  "sens-006-v1": {
+   "question": "What does Al-An'am mean?",
+   "choix": [
+    "Sovereignty",
+    "The clear proof",
+    "The livestock"
+   ],
+   "explication": "Al-An'am (surah 6) means “the livestock”."
+  },
+  "sens-006-v2": {
+   "question": "Which surah’s name means “the livestock”?",
+   "choix": [
+    "Al-Bayyina",
+    "Al-Mulk",
+    "Al-An'am"
+   ],
+   "explication": "Al-An'am (surah 6) means “the livestock”."
+  },
+  "sens-007-v1": {
+   "question": "What does Al-A'raf mean?",
+   "choix": [
+    "The heights",
+    "The spider",
+    "The daybreak"
+   ],
+   "explication": "Al-A'raf (surah 7) means “the heights”."
+  },
+  "sens-007-v2": {
+   "question": "Which surah’s name means “the heights”?",
+   "choix": [
+    "Al-Falaq",
+    "Al-Ankabut",
+    "Al-A'raf"
+   ],
+   "explication": "Al-A'raf (surah 7) means “the heights”."
+  },
+  "sens-008-v1": {
+   "question": "What does Al-Anfal mean?",
+   "choix": [
+    "The spoils of war",
+    "The confederates",
+    "The believers"
+   ],
+   "explication": "Al-Anfal (surah 8) means “the spoils of war”."
+  },
+  "sens-008-v2": {
+   "question": "Which surah’s name means “the spoils of war”?",
+   "choix": [
+    "Al-Ahzab",
+    "Al-Mu'minun",
+    "Al-Anfal"
+   ],
+   "explication": "Al-Anfal (surah 8) means “the spoils of war”."
+  },
+  "sens-009-v1": {
+   "question": "What does At-Tawba mean?",
+   "choix": [
+    "The private rooms",
+    "Repentance",
+    "The prohibition"
+   ],
+   "explication": "At-Tawba (surah 9) means “repentance”."
+  },
+  "sens-009-v2": {
+   "question": "Which surah’s name means “repentance”?",
+   "choix": [
+    "At-Tahrim",
+    "At-Tawba",
+    "Al-Hujurat"
+   ],
+   "explication": "At-Tawba (surah 9) means “repentance”."
+  },
+  "sens-013-v1": {
+   "question": "What does Ar-Ra'd mean?",
+   "choix": [
+    "The ant",
+    "The criterion",
+    "The thunder"
+   ],
+   "explication": "Ar-Ra'd (surah 13) means “the thunder”."
+  },
+  "sens-013-v2": {
+   "question": "Which surah’s name means “the thunder”?",
+   "choix": [
+    "Al-Furqan",
+    "An-Naml",
+    "Ar-Ra'd"
+   ],
+   "explication": "Ar-Ra'd (surah 13) means “the thunder”."
+  },
+  "sens-016-v1": {
+   "question": "What does An-Nahl mean?",
+   "choix": [
+    "Iron",
+    "The dunes",
+    "The bee"
+   ],
+   "explication": "An-Nahl (surah 16) means “the bee”."
+  },
+  "sens-016-v2": {
+   "question": "Which surah’s name means “the bee”?",
+   "choix": [
+    "Al-Hadid",
+    "An-Nahl",
+    "Al-Ahqaf"
+   ],
+   "explication": "An-Nahl (surah 16) means “the bee”."
+  },
+  "sens-017-v1": {
+   "question": "What does Al-Isra mean?",
+   "choix": [
+    "The smoke",
+    "The night journey",
+    "The Most Merciful"
+   ],
+   "explication": "Al-Isra (surah 17) means “the night journey”."
+  },
+  "sens-017-v2": {
+   "question": "Which surah’s name means “the night journey”?",
+   "choix": [
+    "Ar-Rahman",
+    "Al-Isra",
+    "Ad-Dukhan"
+   ],
+   "explication": "Al-Isra (surah 17) means “the night journey”."
+  },
+  "sens-018-v1": {
+   "question": "What does Al-Kahf mean?",
+   "choix": [
+    "The cave",
+    "The night journey",
+    "The spoils of war"
+   ],
+   "explication": "Al-Kahf (surah 18) means “the cave”."
+  },
+  "sens-018-v2": {
+   "question": "Which surah’s name means “the cave”?",
+   "choix": [
+    "Al-Kahf",
+    "Al-Isra",
+    "Al-Anfal"
+   ],
+   "explication": "Al-Kahf (surah 18) means “the cave”."
+  },
+  "sens-021-v1": {
+   "question": "What does Al-Anbiya mean?",
+   "choix": [
+    "The prophets",
+    "The smoke",
+    "The bee"
+   ],
+   "explication": "Al-Anbiya (surah 21) means “the prophets”."
+  },
+  "sens-021-v2": {
+   "question": "Which surah’s name means “the prophets”?",
+   "choix": [
+    "Al-Anbiya",
+    "An-Nahl",
+    "Ad-Dukhan"
+   ],
+   "explication": "Al-Anbiya (surah 21) means “the prophets”."
+  },
+  "sens-022-v1": {
+   "question": "What does Al-Hajj mean?",
+   "choix": [
+    "The pilgrimage",
+    "Mankind",
+    "The disbelievers"
+   ],
+   "explication": "Al-Hajj (surah 22) means “the pilgrimage”."
+  },
+  "sens-022-v2": {
+   "question": "Which surah’s name means “the pilgrimage”?",
+   "choix": [
+    "Al-Hajj",
+    "Al-Kafirun",
+    "An-Nas"
+   ],
+   "explication": "Al-Hajj (surah 22) means “the pilgrimage”."
+  },
+  "sens-023-v1": {
+   "question": "What does Al-Mu'minun mean?",
+   "choix": [
+    "The believers",
+    "The city",
+    "Mankind"
+   ],
+   "explication": "Al-Mu'minun (surah 23) means “the believers”."
+  },
+  "sens-023-v2": {
+   "question": "Which surah’s name means “the believers”?",
+   "choix": [
+    "An-Nas",
+    "Al-Balad",
+    "Al-Mu'minun"
+   ],
+   "explication": "Al-Mu'minun (surah 23) means “the believers”."
+  },
+  "sens-024-v1": {
+   "question": "What does An-Nur mean?",
+   "choix": [
+    "The great news",
+    "The light",
+    "The groups"
+   ],
+   "explication": "An-Nur (surah 24) means “the light”."
+  },
+  "sens-024-v2": {
+   "question": "Which surah’s name means “the light”?",
+   "choix": [
+    "An-Nur",
+    "An-Naba",
+    "Az-Zumar"
+   ],
+   "explication": "An-Nur (surah 24) means “the light”."
+  },
+  "sens-025-v1": {
+   "question": "What does Al-Furqan mean?",
+   "choix": [
+    "The groups",
+    "The criterion",
+    "The city"
+   ],
+   "explication": "Al-Furqan (surah 25) means “the criterion”."
+  },
+  "sens-025-v2": {
+   "question": "Which surah’s name means “the criterion”?",
+   "choix": [
+    "Az-Zumar",
+    "Al-Furqan",
+    "Al-Balad"
+   ],
+   "explication": "Al-Furqan (surah 25) means “the criterion”."
+  },
+  "sens-026-v1": {
+   "question": "What does Ash-Shu'ara mean?",
+   "choix": [
+    "The disbelievers",
+    "The poets",
+    "The constellations"
+   ],
+   "explication": "Ash-Shu'ara (surah 26) means “the poets”."
+  },
+  "sens-026-v2": {
+   "question": "Which surah’s name means “the poets”?",
+   "choix": [
+    "Ash-Shu'ara",
+    "Al-Buruj",
+    "Al-Kafirun"
+   ],
+   "explication": "Ash-Shu'ara (surah 26) means “the poets”."
+  },
+  "sens-027-v1": {
+   "question": "What does An-Naml mean?",
+   "choix": [
+    "The ant",
+    "Iron",
+    "The great news"
+   ],
+   "explication": "An-Naml (surah 27) means “the ant”."
+  },
+  "sens-027-v2": {
+   "question": "Which surah’s name means “the ant”?",
+   "choix": [
+    "Al-Hadid",
+    "An-Naml",
+    "An-Naba"
+   ],
+   "explication": "An-Naml (surah 27) means “the ant”."
+  },
+  "sens-028-v1": {
+   "question": "What does Al-Qasas mean?",
+   "choix": [
+    "The narration",
+    "The spoils of war",
+    "The constellations"
+   ],
+   "explication": "Al-Qasas (surah 28) means “the narration”."
+  },
+  "sens-028-v2": {
+   "question": "Which surah’s name means “the narration”?",
+   "choix": [
+    "Al-Qasas",
+    "Al-Buruj",
+    "Al-Anfal"
+   ],
+   "explication": "Al-Qasas (surah 28) means “the narration”."
+  },
+  "sens-029-v1": {
+   "question": "What does Al-Ankabut mean?",
+   "choix": [
+    "The heights",
+    "The prohibition",
+    "The spider"
+   ],
+   "explication": "Al-Ankabut (surah 29) means “the spider”."
+  },
+  "sens-029-v2": {
+   "question": "Which surah’s name means “the spider”?",
+   "choix": [
+    "At-Tahrim",
+    "Al-Ankabut",
+    "Al-A'raf"
+   ],
+   "explication": "Al-Ankabut (surah 29) means “the spider”."
+  },
+  "sens-030-v1": {
+   "question": "What does Ar-Rum mean?",
+   "choix": [
+    "The sun",
+    "The Romans",
+    "Iron"
+   ],
+   "explication": "Ar-Rum (surah 30) means “the Romans”."
+  },
+  "sens-030-v2": {
+   "question": "Which surah’s name means “the Romans”?",
+   "choix": [
+    "Ar-Rum",
+    "Al-Hadid",
+    "Ash-Shams"
+   ],
+   "explication": "Ar-Rum (surah 30) means “the Romans”."
+  },
+  "sens-032-v1": {
+   "question": "What does As-Sajda mean?",
+   "choix": [
+    "The help",
+    "The prostration",
+    "The table spread"
+   ],
+   "explication": "As-Sajda (surah 32) means “the prostration”."
+  },
+  "sens-032-v2": {
+   "question": "Which surah’s name means “the prostration”?",
+   "choix": [
+    "Al-Ma'ida",
+    "An-Nasr",
+    "As-Sajda"
+   ],
+   "explication": "As-Sajda (surah 32) means “the prostration”."
+  },
+  "sens-033-v1": {
+   "question": "What does Al-Ahzab mean?",
+   "choix": [
+    "Friday",
+    "The bee",
+    "The confederates"
+   ],
+   "explication": "Al-Ahzab (surah 33) means “the confederates”."
+  },
+  "sens-033-v2": {
+   "question": "Which surah’s name means “the confederates”?",
+   "choix": [
+    "Al-Ahzab",
+    "Al-Jumu'a",
+    "An-Nahl"
+   ],
+   "explication": "Al-Ahzab (surah 33) means “the confederates”."
+  },
+  "sens-039-v1": {
+   "question": "What does Az-Zumar mean?",
+   "choix": [
+    "The prophets",
+    "The light",
+    "The groups"
+   ],
+   "explication": "Az-Zumar (surah 39) means “the groups”."
+  },
+  "sens-039-v2": {
+   "question": "Which surah’s name means “the groups”?",
+   "choix": [
+    "An-Nur",
+    "Az-Zumar",
+    "Al-Anbiya"
+   ],
+   "explication": "Az-Zumar (surah 39) means “the groups”."
+  },
+  "sens-042-v1": {
+   "question": "What does Ash-Shura mean?",
+   "choix": [
+    "Consultation",
+    "The spoils of war",
+    "The pen"
+   ],
+   "explication": "Ash-Shura (surah 42) means “consultation”."
+  },
+  "sens-042-v2": {
+   "question": "Which surah’s name means “consultation”?",
+   "choix": [
+    "Al-Anfal",
+    "Al-Qalam",
+    "Ash-Shura"
+   ],
+   "explication": "Ash-Shura (surah 42) means “consultation”."
+  },
+  "sens-044-v1": {
+   "question": "What does Ad-Dukhan mean?",
+   "choix": [
+    "The smoke",
+    "The Most Merciful",
+    "Consultation"
+   ],
+   "explication": "Ad-Dukhan (surah 44) means “the smoke”."
+  },
+  "sens-044-v2": {
+   "question": "Which surah’s name means “the smoke”?",
+   "choix": [
+    "Ad-Dukhan",
+    "Ash-Shura",
+    "Ar-Rahman"
+   ],
+   "explication": "Ad-Dukhan (surah 44) means “the smoke”."
+  },
+  "sens-046-v1": {
+   "question": "What does Al-Ahqaf mean?",
+   "choix": [
+    "The table spread",
+    "The dunes",
+    "The elephant"
+   ],
+   "explication": "Al-Ahqaf (surah 46) means “the dunes”."
+  },
+  "sens-046-v2": {
+   "question": "Which surah’s name means “the dunes”?",
+   "choix": [
+    "Al-Ahqaf",
+    "Al-Ma'ida",
+    "Al-Fil"
+   ],
+   "explication": "Al-Ahqaf (surah 46) means “the dunes”."
+  },
+  "sens-048-v1": {
+   "question": "What meaning does this quiz give to the title Al-Fath?",
+   "choix": [
+    "The narration",
+    "The victory",
+    "The row"
+   ],
+   "explication": "Al-Fath (surah 48) means “the victory”."
+  },
+  "sens-048-v2": {
+   "question": "Which surah title stands here for “the victory”?",
+   "choix": [
+    "As-Saff",
+    "Al-Qasas",
+    "Al-Fath"
+   ],
+   "explication": "Al-Fath (surah 48) means “the victory”."
+  },
+  "sens-049-v1": {
+   "question": "What does Al-Hujurat mean?",
+   "choix": [
+    "The private rooms",
+    "The table spread",
+    "The Romans"
+   ],
+   "explication": "Al-Hujurat (surah 49) means “the private rooms”."
+  },
+  "sens-049-v2": {
+   "question": "Which surah’s name means “the private rooms”?",
+   "choix": [
+    "Ar-Rum",
+    "Al-Hujurat",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-Hujurat (surah 49) means “the private rooms”."
+  },
+  "sens-052-v1": {
+   "question": "What does At-Tur mean?",
+   "choix": [
+    "The criterion",
+    "The mount",
+    "The women"
+   ],
+   "explication": "At-Tur (surah 52) means “the mount”."
+  },
+  "sens-052-v2": {
+   "question": "Which surah’s name means “the mount”?",
+   "choix": [
+    "An-Nisa",
+    "Al-Furqan",
+    "At-Tur"
+   ],
+   "explication": "At-Tur (surah 52) means “the mount”."
+  },
+  "sens-053-v1": {
+   "question": "What does An-Najm mean?",
+   "choix": [
+    "The star",
+    "The prohibition",
+    "The earthquake"
+   ],
+   "explication": "An-Najm (surah 53) means “the star”."
+  },
+  "sens-053-v2": {
+   "question": "Which surah’s name means “the star”?",
+   "choix": [
+    "At-Tahrim",
+    "Az-Zalzala",
+    "An-Najm"
+   ],
+   "explication": "An-Najm (surah 53) means “the star”."
+  },
+  "sens-054-v1": {
+   "question": "What does Al-Qamar mean?",
+   "choix": [
+    "The moon",
+    "Repentance",
+    "The help"
+   ],
+   "explication": "Al-Qamar (surah 54) means “the moon”."
+  },
+  "sens-054-v2": {
+   "question": "Which surah’s name means “the moon”?",
+   "choix": [
+    "An-Nasr",
+    "Al-Qamar",
+    "At-Tawba"
+   ],
+   "explication": "Al-Qamar (surah 54) means “the moon”."
+  },
+  "sens-055-v1": {
+   "question": "What does Ar-Rahman mean?",
+   "choix": [
+    "The Most Merciful",
+    "The livestock",
+    "The daybreak"
+   ],
+   "explication": "Ar-Rahman (surah 55) means “the Most Merciful”."
+  },
+  "sens-055-v2": {
+   "question": "Which surah’s name means “the Most Merciful”?",
+   "choix": [
+    "Ar-Rahman",
+    "Al-Falaq",
+    "Al-An'am"
+   ],
+   "explication": "Ar-Rahman (surah 55) means “the Most Merciful”."
+  },
+  "sens-057-v1": {
+   "question": "What does Al-Hadid mean?",
+   "choix": [
+    "The family of Imran",
+    "Iron",
+    "The prostration"
+   ],
+   "explication": "Al-Hadid (surah 57) means “iron”."
+  },
+  "sens-057-v2": {
+   "question": "Which surah’s name means “iron”?",
+   "choix": [
+    "Aal-i-Imran",
+    "Al-Hadid",
+    "As-Sajda"
+   ],
+   "explication": "Al-Hadid (surah 57) means “iron”."
+  },
+  "sens-061-v1": {
+   "question": "What does As-Saff mean?",
+   "choix": [
+    "The mount",
+    "The night journey",
+    "The row"
+   ],
+   "explication": "As-Saff (surah 61) means “the row”."
+  },
+  "sens-061-v2": {
+   "question": "Which surah’s name means “the row”?",
+   "choix": [
+    "Al-Isra",
+    "At-Tur",
+    "As-Saff"
+   ],
+   "explication": "As-Saff (surah 61) means “the row”."
+  },
+  "sens-062-v1": {
+   "question": "What does Al-Jumu'a mean?",
+   "choix": [
+    "The help",
+    "Friday",
+    "The row"
+   ],
+   "explication": "Al-Jumu'a (surah 62) means “Friday”."
+  },
+  "sens-062-v2": {
+   "question": "Which surah’s name means “Friday”?",
+   "choix": [
+    "An-Nasr",
+    "Al-Jumu'a",
+    "As-Saff"
+   ],
+   "explication": "Al-Jumu'a (surah 62) means “Friday”."
+  },
+  "sens-063-v1": {
+   "question": "What does Al-Munafiqun mean?",
+   "choix": [
+    "The hypocrites",
+    "The victory",
+    "The ant"
+   ],
+   "explication": "Al-Munafiqun (surah 63) means “the hypocrites”."
+  },
+  "sens-063-v2": {
+   "question": "Which surah’s name means “the hypocrites”?",
+   "choix": [
+    "Al-Fath",
+    "Al-Munafiqun",
+    "An-Naml"
+   ],
+   "explication": "Al-Munafiqun (surah 63) means “the hypocrites”."
+  },
+  "sens-065-v1": {
+   "question": "What does At-Talaq mean?",
+   "choix": [
+    "Divorce",
+    "The poets",
+    "Consultation"
+   ],
+   "explication": "At-Talaq (surah 65) means “divorce”."
+  },
+  "sens-065-v2": {
+   "question": "Which surah’s name means “divorce”?",
+   "choix": [
+    "Ash-Shura",
+    "Ash-Shu'ara",
+    "At-Talaq"
+   ],
+   "explication": "At-Talaq (surah 65) means “divorce”."
+  },
+  "sens-066-v1": {
+   "question": "What does At-Tahrim mean?",
+   "choix": [
+    "The table spread",
+    "The ant",
+    "The prohibition"
+   ],
+   "explication": "At-Tahrim (surah 66) means “the prohibition”."
+  },
+  "sens-066-v2": {
+   "question": "Which surah’s name means “the prohibition”?",
+   "choix": [
+    "An-Naml",
+    "Al-Ma'ida",
+    "At-Tahrim"
+   ],
+   "explication": "At-Tahrim (surah 66) means “the prohibition”."
+  },
+  "sens-067-v1": {
+   "question": "What does Al-Mulk mean?",
+   "choix": [
+    "Sovereignty",
+    "The spoils of war",
+    "The table spread"
+   ],
+   "explication": "Al-Mulk (surah 67) means “sovereignty”."
+  },
+  "sens-067-v2": {
+   "question": "Which surah’s name means “sovereignty”?",
+   "choix": [
+    "Al-Anfal",
+    "Al-Mulk",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-Mulk (surah 67) means “sovereignty”."
+  },
+  "sens-068-v1": {
+   "question": "What does Al-Qalam mean?",
+   "choix": [
+    "The victory",
+    "The constellations",
+    "The pen"
+   ],
+   "explication": "Al-Qalam (surah 68) means “the pen”."
+  },
+  "sens-068-v2": {
+   "question": "Which surah’s name means “the pen”?",
+   "choix": [
+    "Al-Fath",
+    "Al-Buruj",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Qalam (surah 68) means “the pen”."
+  },
+  "sens-072-v1": {
+   "question": "What does Al-Jinn mean?",
+   "choix": [
+    "The table spread",
+    "The jinn",
+    "The city"
+   ],
+   "explication": "Al-Jinn (surah 72) means “the jinn”."
+  },
+  "sens-072-v2": {
+   "question": "Which surah’s name means “the jinn”?",
+   "choix": [
+    "Al-Balad",
+    "Al-Jinn",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-Jinn (surah 72) means “the jinn”."
+  },
+  "sens-075-v1": {
+   "question": "What does Al-Qiyama mean?",
+   "choix": [
+    "Friday",
+    "The dunes",
+    "The resurrection"
+   ],
+   "explication": "Al-Qiyama (surah 75) means “the resurrection”."
+  },
+  "sens-075-v2": {
+   "question": "Which surah’s name means “the resurrection”?",
+   "choix": [
+    "Al-Ahqaf",
+    "Al-Jumu'a",
+    "Al-Qiyama"
+   ],
+   "explication": "Al-Qiyama (surah 75) means “the resurrection”."
+  },
+  "sens-076-v1": {
+   "question": "What does Al-Insan mean?",
+   "choix": [
+    "The prostration",
+    "The victory",
+    "Man"
+   ],
+   "explication": "Al-Insan (surah 76) means “man”."
+  },
+  "sens-076-v2": {
+   "question": "Which surah’s name means “man”?",
+   "choix": [
+    "As-Sajda",
+    "Al-Fath",
+    "Al-Insan"
+   ],
+   "explication": "Al-Insan (surah 76) means “man”."
+  },
+  "sens-078-v1": {
+   "question": "What does An-Naba mean?",
+   "choix": [
+    "The night",
+    "The great news",
+    "The cave"
+   ],
+   "explication": "An-Naba (surah 78) means “the great news”."
+  },
+  "sens-078-v2": {
+   "question": "Which surah’s name means “the great news”?",
+   "choix": [
+    "Al-Layl",
+    "An-Naba",
+    "Al-Kahf"
+   ],
+   "explication": "An-Naba (surah 78) means “the great news”."
+  },
+  "sens-083-v1": {
+   "question": "What does Al-Mutaffifin mean?",
+   "choix": [
+    "The mount",
+    "The defrauders",
+    "The clear proof"
+   ],
+   "explication": "Al-Mutaffifin (surah 83) means “the defrauders”."
+  },
+  "sens-083-v2": {
+   "question": "Which surah’s name means “the defrauders”?",
+   "choix": [
+    "Al-Mutaffifin",
+    "At-Tur",
+    "Al-Bayyina"
+   ],
+   "explication": "Al-Mutaffifin (surah 83) means “the defrauders”."
+  },
+  "sens-085-v1": {
+   "question": "What does Al-Buruj mean?",
+   "choix": [
+    "Man",
+    "The cave",
+    "The constellations"
+   ],
+   "explication": "Al-Buruj (surah 85) means “the constellations”."
+  },
+  "sens-085-v2": {
+   "question": "Which surah’s name means “the constellations”?",
+   "choix": [
+    "Al-Kahf",
+    "Al-Buruj",
+    "Al-Insan"
+   ],
+   "explication": "Al-Buruj (surah 85) means “the constellations”."
+  },
+  "sens-087-v1": {
+   "question": "What does Al-A'la mean?",
+   "choix": [
+    "The defrauders",
+    "The Most High",
+    "The thunder"
+   ],
+   "explication": "Al-A'la (surah 87) means “the Most High”."
+  },
+  "sens-087-v2": {
+   "question": "Which surah’s name means “the Most High”?",
+   "choix": [
+    "Al-Mutaffifin",
+    "Al-A'la",
+    "Ar-Ra'd"
+   ],
+   "explication": "Al-A'la (surah 87) means “the Most High”."
+  },
+  "sens-089-v1": {
+   "question": "What does Al-Fajr mean?",
+   "choix": [
+    "The dawn",
+    "The city",
+    "The livestock"
+   ],
+   "explication": "Al-Fajr (surah 89) means “the dawn”."
+  },
+  "sens-089-v2": {
+   "question": "Which surah’s name means “the dawn”?",
+   "choix": [
+    "Al-Balad",
+    "Al-An'am",
+    "Al-Fajr"
+   ],
+   "explication": "Al-Fajr (surah 89) means “the dawn”."
+  },
+  "sens-090-v1": {
+   "question": "What does Al-Balad mean?",
+   "choix": [
+    "The prophets",
+    "Man",
+    "The city"
+   ],
+   "explication": "Al-Balad (surah 90) means “the city”."
+  },
+  "sens-090-v2": {
+   "question": "Which surah’s name means “the city”?",
+   "choix": [
+    "Al-Insan",
+    "Al-Anbiya",
+    "Al-Balad"
+   ],
+   "explication": "Al-Balad (surah 90) means “the city”."
+  },
+  "sens-091-v1": {
+   "question": "What does Ash-Shams mean?",
+   "choix": [
+    "The sun",
+    "The hypocrites",
+    "The livestock"
+   ],
+   "explication": "Ash-Shams (surah 91) means “the sun”."
+  },
+  "sens-091-v2": {
+   "question": "Which surah’s name means “the sun”?",
+   "choix": [
+    "Al-Munafiqun",
+    "Ash-Shams",
+    "Al-An'am"
+   ],
+   "explication": "Ash-Shams (surah 91) means “the sun”."
+  },
+  "sens-092-v1": {
+   "question": "What does Al-Layl mean?",
+   "choix": [
+    "The Most Merciful",
+    "The smoke",
+    "The night"
+   ],
+   "explication": "Al-Layl (surah 92) means “the night”."
+  },
+  "sens-092-v2": {
+   "question": "Which surah’s name means “the night”?",
+   "choix": [
+    "Ad-Dukhan",
+    "Ar-Rahman",
+    "Al-Layl"
+   ],
+   "explication": "Al-Layl (surah 92) means “the night”."
+  },
+  "sens-095-v1": {
+   "question": "What does At-Tin mean?",
+   "choix": [
+    "The fig tree",
+    "The constellations",
+    "The Most Merciful"
+   ],
+   "explication": "At-Tin (surah 95) means “the fig tree”."
+  },
+  "sens-095-v2": {
+   "question": "Which surah’s name means “the fig tree”?",
+   "choix": [
+    "Ar-Rahman",
+    "Al-Buruj",
+    "At-Tin"
+   ],
+   "explication": "At-Tin (surah 95) means “the fig tree”."
+  },
+  "sens-098-v1": {
+   "question": "What does Al-Bayyina mean?",
+   "choix": [
+    "The Romans",
+    "The row",
+    "The clear proof"
+   ],
+   "explication": "Al-Bayyina (surah 98) means “the clear proof”."
+  },
+  "sens-098-v2": {
+   "question": "Which surah’s name means “the clear proof”?",
+   "choix": [
+    "Al-Bayyina",
+    "Ar-Rum",
+    "As-Saff"
+   ],
+   "explication": "Al-Bayyina (surah 98) means “the clear proof”."
+  },
+  "sens-099-v1": {
+   "question": "What does Az-Zalzala mean?",
+   "choix": [
+    "The earthquake",
+    "The confederates",
+    "The groups"
+   ],
+   "explication": "Az-Zalzala (surah 99) means “the earthquake”."
+  },
+  "sens-099-v2": {
+   "question": "Which surah’s name means “the earthquake”?",
+   "choix": [
+    "Al-Ahzab",
+    "Az-Zalzala",
+    "Az-Zumar"
+   ],
+   "explication": "Az-Zalzala (surah 99) means “the earthquake”."
+  },
+  "sens-105-v1": {
+   "question": "What does Al-Fil mean?",
+   "choix": [
+    "The pen",
+    "Mankind",
+    "The elephant"
+   ],
+   "explication": "Al-Fil (surah 105) means “the elephant”."
+  },
+  "sens-105-v2": {
+   "question": "Which surah’s name means “the elephant”?",
+   "choix": [
+    "Al-Fil",
+    "An-Nas",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Fil (surah 105) means “the elephant”."
+  },
+  "sens-108-v1": {
+   "question": "What meaning does this quiz give to the title Al-Kawthar?",
+   "choix": [
+    "Abundance",
+    "Repentance",
+    "Man"
+   ],
+   "explication": "In this quiz, the title Al-Kawthar is translated as “abundance”. Ibn Kathir also reports that this name refers to a river in Paradise."
+  },
+  "sens-108-v2": {
+   "question": "Which surah title stands here for “abundance”?",
+   "choix": [
+    "Al-Kawthar",
+    "At-Tawba",
+    "Al-Insan"
+   ],
+   "explication": "In this quiz, the title Al-Kawthar is translated as “abundance”. Ibn Kathir also reports that this name refers to a river in Paradise."
+  },
+  "sens-109-v1": {
+   "question": "What does Al-Kafirun mean?",
+   "choix": [
+    "The poets",
+    "The disbelievers",
+    "The pilgrimage"
+   ],
+   "explication": "Al-Kafirun (surah 109) means “the disbelievers”."
+  },
+  "sens-109-v2": {
+   "question": "Which surah’s name means “the disbelievers”?",
+   "choix": [
+    "Al-Kafirun",
+    "Ash-Shu'ara",
+    "Al-Hajj"
+   ],
+   "explication": "Al-Kafirun (surah 109) means “the disbelievers”."
+  },
+  "sens-110-v1": {
+   "question": "What meaning does this quiz give to the title An-Nasr?",
+   "choix": [
+    "The daybreak",
+    "The confederates",
+    "The help"
+   ],
+   "explication": "An-Nasr (surah 110) means “the help”."
+  },
+  "sens-110-v2": {
+   "question": "Which surah title stands here for “the help”?",
+   "choix": [
+    "Al-Falaq",
+    "Al-Ahzab",
+    "An-Nasr"
+   ],
+   "explication": "An-Nasr (surah 110) means “the help”."
+  },
+  "sens-113-v1": {
+   "question": "What meaning does this quiz give to the title Al-Falaq?",
+   "choix": [
+    "Sovereignty",
+    "The cow",
+    "The daybreak"
+   ],
+   "explication": "Al-Falaq (surah 113) means “the daybreak”."
+  },
+  "sens-113-v2": {
+   "question": "Which surah title stands here for “the daybreak”?",
+   "choix": [
+    "Al-Falaq",
+    "Al-Mulk",
+    "Al-Baqarah"
+   ],
+   "explication": "Al-Falaq (surah 113) means “the daybreak”."
+  },
+  "sens-114-v1": {
+   "question": "What does An-Nas mean?",
+   "choix": [
+    "The believers",
+    "The row",
+    "Mankind"
+   ],
+   "explication": "An-Nas (surah 114) means “mankind”."
+  },
+  "sens-114-v2": {
+   "question": "Which surah’s name means “mankind”?",
+   "choix": [
+    "An-Nas",
+    "As-Saff",
+    "Al-Mu'minun"
+   ],
+   "explication": "An-Nas (surah 114) means “mankind”."
+  },
+  "num-001-v1": {
+   "question": "What is the number of Surah Al-Fatiha?",
+   "choix": [
+    "1",
+    "3",
+    "2"
+   ],
+   "explication": "Al-Fatiha is surah number 1."
+  },
+  "num-001-v2": {
+   "question": "Which surah is number 1?",
+   "choix": [
+    "Al-Fatiha",
+    "Al-Baqarah",
+    "Al-An'am"
+   ],
+   "explication": "Al-Fatiha is surah number 1."
+  },
+  "num-002-v1": {
+   "question": "What is the number of Surah Al-Baqarah?",
+   "choix": [
+    "7",
+    "12",
+    "2"
+   ],
+   "explication": "Al-Baqarah is surah number 2."
+  },
+  "num-002-v2": {
+   "question": "Which surah is number 2?",
+   "choix": [
+    "Al-Baqarah",
+    "Al-Ma'ida",
+    "Aal-i-Imran"
+   ],
+   "explication": "Al-Baqarah is surah number 2."
+  },
+  "num-003-v1": {
+   "question": "What is the number of Surah Aal-i-Imran?",
+   "choix": [
+    "6",
+    "3",
+    "5"
+   ],
+   "explication": "Aal-i-Imran is surah number 3."
+  },
+  "num-003-v2": {
+   "question": "Which surah is number 3?",
+   "choix": [
+    "Al-Baqarah",
+    "Aal-i-Imran",
+    "An-Nisa"
+   ],
+   "explication": "Aal-i-Imran is surah number 3."
+  },
+  "num-004-v1": {
+   "question": "What is the number of Surah An-Nisa?",
+   "choix": [
+    "1",
+    "9",
+    "4"
+   ],
+   "explication": "An-Nisa is surah number 4."
+  },
+  "num-004-v2": {
+   "question": "Which surah is number 4?",
+   "choix": [
+    "An-Nisa",
+    "At-Tawba",
+    "Al-Ma'ida"
+   ],
+   "explication": "An-Nisa is surah number 4."
+  },
+  "num-005-v1": {
+   "question": "What is the number of Surah Al-Ma'ida?",
+   "choix": [
+    "15",
+    "10",
+    "5"
+   ],
+   "explication": "Al-Ma'ida is surah number 5."
+  },
+  "num-005-v2": {
+   "question": "Which surah is number 5?",
+   "choix": [
+    "Al-Ma'ida",
+    "Al-A'raf",
+    "Yunus"
+   ],
+   "explication": "Al-Ma'ida is surah number 5."
+  },
+  "num-006-v1": {
+   "question": "What is the number of Surah Al-An'am?",
+   "choix": [
+    "8",
+    "6",
+    "1"
+   ],
+   "explication": "Al-An'am is surah number 6."
+  },
+  "num-006-v2": {
+   "question": "Which surah is number 6?",
+   "choix": [
+    "Hud",
+    "Al-Ma'ida",
+    "Al-An'am"
+   ],
+   "explication": "Al-An'am is surah number 6."
+  },
+  "num-007-v1": {
+   "question": "What is the number of Surah Al-A'raf?",
+   "choix": [
+    "7",
+    "2",
+    "5"
+   ],
+   "explication": "Al-A'raf is surah number 7."
+  },
+  "num-007-v2": {
+   "question": "Which surah is number 7?",
+   "choix": [
+    "Al-A'raf",
+    "Al-Anfal",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-A'raf is surah number 7."
+  },
+  "num-008-v1": {
+   "question": "What is the number of Surah Al-Anfal?",
+   "choix": [
+    "8",
+    "18",
+    "13"
+   ],
+   "explication": "Al-Anfal is surah number 8."
+  },
+  "num-008-v2": {
+   "question": "Which surah is number 8?",
+   "choix": [
+    "Al-Anfal",
+    "Yunus",
+    "Al-Ma'ida"
+   ],
+   "explication": "Al-Anfal is surah number 8."
+  },
+  "num-009-v1": {
+   "question": "What is the number of Surah At-Tawba?",
+   "choix": [
+    "7",
+    "4",
+    "9"
+   ],
+   "explication": "At-Tawba is surah number 9."
+  },
+  "num-009-v2": {
+   "question": "Which surah is number 9?",
+   "choix": [
+    "Ibrahim",
+    "Al-An'am",
+    "At-Tawba"
+   ],
+   "explication": "At-Tawba is surah number 9."
+  },
+  "num-010-v1": {
+   "question": "What is the number of Surah Yunus?",
+   "choix": [
+    "7",
+    "9",
+    "10"
+   ],
+   "explication": "Yunus is surah number 10."
+  },
+  "num-010-v2": {
+   "question": "Which surah is number 10?",
+   "choix": [
+    "Yunus",
+    "Ar-Ra'd",
+    "Ta-Ha"
+   ],
+   "explication": "Yunus is surah number 10."
+  },
+  "num-011-v1": {
+   "question": "What is the number of Surah Hud?",
+   "choix": [
+    "12",
+    "10",
+    "11"
+   ],
+   "explication": "Hud is surah number 11."
+  },
+  "num-011-v2": {
+   "question": "Which surah is number 11?",
+   "choix": [
+    "Ar-Ra'd",
+    "Hud",
+    "Al-Fatiha"
+   ],
+   "explication": "Hud is surah number 11."
+  },
+  "num-012-v1": {
+   "question": "What is the number of Surah Yusuf?",
+   "choix": [
+    "12",
+    "13",
+    "9"
+   ],
+   "explication": "Yusuf is surah number 12."
+  },
+  "num-012-v2": {
+   "question": "Which surah is number 12?",
+   "choix": [
+    "Yusuf",
+    "At-Tawba",
+    "Ibrahim"
+   ],
+   "explication": "Yusuf is surah number 12."
+  },
+  "num-013-v1": {
+   "question": "What is the number of Surah Ar-Ra'd?",
+   "choix": [
+    "16",
+    "13",
+    "12"
+   ],
+   "explication": "Ar-Ra'd is surah number 13."
+  },
+  "num-013-v2": {
+   "question": "Which surah is number 13?",
+   "choix": [
+    "Ar-Ra'd",
+    "Yunus",
+    "Aal-i-Imran"
+   ],
+   "explication": "Ar-Ra'd is surah number 13."
+  },
+  "num-014-v1": {
+   "question": "What is the number of Surah Ibrahim?",
+   "choix": [
+    "14",
+    "19",
+    "4"
+   ],
+   "explication": "Ibrahim is surah number 14."
+  },
+  "num-014-v2": {
+   "question": "Which surah is number 14?",
+   "choix": [
+    "Ar-Ra'd",
+    "Yusuf",
+    "Ibrahim"
+   ],
+   "explication": "Ibrahim is surah number 14."
+  },
+  "num-015-v1": {
+   "question": "What is the number of Surah Al-Hijr?",
+   "choix": [
+    "14",
+    "10",
+    "15"
+   ],
+   "explication": "Al-Hijr is surah number 15."
+  },
+  "num-015-v2": {
+   "question": "Which surah is number 15?",
+   "choix": [
+    "Al-Hijr",
+    "Al-Kahf",
+    "Ta-Ha"
+   ],
+   "explication": "Al-Hijr is surah number 15."
+  },
+  "num-016-v1": {
+   "question": "What is the number of Surah An-Nahl?",
+   "choix": [
+    "17",
+    "18",
+    "16"
+   ],
+   "explication": "An-Nahl is surah number 16."
+  },
+  "num-016-v2": {
+   "question": "Which surah is number 16?",
+   "choix": [
+    "An-Nahl",
+    "Al-Isra",
+    "Al-Anbiya"
+   ],
+   "explication": "An-Nahl is surah number 16."
+  },
+  "num-017-v1": {
+   "question": "What is the number of Surah Al-Isra?",
+   "choix": [
+    "19",
+    "20",
+    "17"
+   ],
+   "explication": "Al-Isra is surah number 17."
+  },
+  "num-017-v2": {
+   "question": "Which surah is number 17?",
+   "choix": [
+    "Al-Isra",
+    "Al-Hijr",
+    "Yusuf"
+   ],
+   "explication": "Al-Isra is surah number 17."
+  },
+  "num-018-v1": {
+   "question": "What is the number of Surah Al-Kahf?",
+   "choix": [
+    "28",
+    "20",
+    "18"
+   ],
+   "explication": "Al-Kahf is surah number 18."
+  },
+  "num-018-v2": {
+   "question": "Which surah is number 18?",
+   "choix": [
+    "Al-Kahf",
+    "Ar-Ra'd",
+    "An-Nahl"
+   ],
+   "explication": "Al-Kahf is surah number 18."
+  },
+  "num-019-v1": {
+   "question": "What is the number of Surah Maryam?",
+   "choix": [
+    "20",
+    "9",
+    "19"
+   ],
+   "explication": "Maryam is surah number 19."
+  },
+  "num-019-v2": {
+   "question": "Which surah is number 19?",
+   "choix": [
+    "Ibrahim",
+    "Al-Isra",
+    "Maryam"
+   ],
+   "explication": "Maryam is surah number 19."
+  },
+  "num-020-v1": {
+   "question": "What is the number of Surah Ta-Ha?",
+   "choix": [
+    "20",
+    "15",
+    "10"
+   ],
+   "explication": "Ta-Ha is surah number 20."
+  },
+  "num-020-v2": {
+   "question": "Which surah is number 20?",
+   "choix": [
+    "Ta-Ha",
+    "Al-Mu'minun",
+    "Al-Hajj"
+   ],
+   "explication": "Ta-Ha is surah number 20."
+  },
+  "num-021-v1": {
+   "question": "What is the number of Surah Al-Anbiya?",
+   "choix": [
+    "21",
+    "31",
+    "26"
+   ],
+   "explication": "Al-Anbiya is surah number 21."
+  },
+  "num-021-v2": {
+   "question": "Which surah is number 21?",
+   "choix": [
+    "Maryam",
+    "Al-Kahf",
+    "Al-Anbiya"
+   ],
+   "explication": "Al-Anbiya is surah number 21."
+  },
+  "num-022-v1": {
+   "question": "What is the number of Surah Al-Hajj?",
+   "choix": [
+    "24",
+    "19",
+    "22"
+   ],
+   "explication": "Al-Hajj is surah number 22."
+  },
+  "num-022-v2": {
+   "question": "Which surah is number 22?",
+   "choix": [
+    "As-Sajda",
+    "Al-Hajj",
+    "Al-Mu'minun"
+   ],
+   "explication": "Al-Hajj is surah number 22."
+  },
+  "num-023-v1": {
+   "question": "What is the number of Surah Al-Mu'minun?",
+   "choix": [
+    "23",
+    "33",
+    "26"
+   ],
+   "explication": "Al-Mu'minun is surah number 23."
+  },
+  "num-023-v2": {
+   "question": "Which surah is number 23?",
+   "choix": [
+    "Al-Mu'minun",
+    "Ash-Shu'ara",
+    "Ta-Ha"
+   ],
+   "explication": "Al-Mu'minun is surah number 23."
+  },
+  "num-024-v1": {
+   "question": "What is the number of Surah An-Nur?",
+   "choix": [
+    "27",
+    "14",
+    "24"
+   ],
+   "explication": "An-Nur is surah number 24."
+  },
+  "num-024-v2": {
+   "question": "Which surah is number 24?",
+   "choix": [
+    "An-Nur",
+    "Al-Furqan",
+    "Ash-Shu'ara"
+   ],
+   "explication": "An-Nur is surah number 24."
+  },
+  "num-025-v1": {
+   "question": "What is the number of Surah Al-Furqan?",
+   "choix": [
+    "23",
+    "25",
+    "15"
+   ],
+   "explication": "Al-Furqan is surah number 25."
+  },
+  "num-025-v2": {
+   "question": "Which surah is number 25?",
+   "choix": [
+    "Al-Furqan",
+    "Al-Hijr",
+    "Al-Mu'minun"
+   ],
+   "explication": "Al-Furqan is surah number 25."
+  },
+  "num-026-v1": {
+   "question": "What is the number of Surah Ash-Shu'ara?",
+   "choix": [
+    "16",
+    "29",
+    "26"
+   ],
+   "explication": "Ash-Shu'ara is surah number 26."
+  },
+  "num-026-v2": {
+   "question": "Which surah is number 26?",
+   "choix": [
+    "Al-Furqan",
+    "Ash-Shu'ara",
+    "Al-Qasas"
+   ],
+   "explication": "Ash-Shu'ara is surah number 26."
+  },
+  "num-027-v1": {
+   "question": "What is the number of Surah An-Naml?",
+   "choix": [
+    "17",
+    "27",
+    "22"
+   ],
+   "explication": "An-Naml is surah number 27."
+  },
+  "num-027-v2": {
+   "question": "Which surah is number 27?",
+   "choix": [
+    "An-Naml",
+    "Al-Hajj",
+    "As-Sajda"
+   ],
+   "explication": "An-Naml is surah number 27."
+  },
+  "num-028-v1": {
+   "question": "What is the number of Surah Al-Qasas?",
+   "choix": [
+    "30",
+    "31",
+    "28"
+   ],
+   "explication": "Al-Qasas is surah number 28."
+  },
+  "num-028-v2": {
+   "question": "Which surah is number 28?",
+   "choix": [
+    "Al-Qasas",
+    "Ash-Shu'ara",
+    "An-Naml"
+   ],
+   "explication": "Al-Qasas is surah number 28."
+  },
+  "num-029-v1": {
+   "question": "What is the number of Surah Al-Ankabut?",
+   "choix": [
+    "39",
+    "29",
+    "28"
+   ],
+   "explication": "Al-Ankabut is surah number 29."
+  },
+  "num-029-v2": {
+   "question": "Which surah is number 29?",
+   "choix": [
+    "Saba",
+    "Al-Ankabut",
+    "Az-Zumar"
+   ],
+   "explication": "Al-Ankabut is surah number 29."
+  },
+  "num-030-v1": {
+   "question": "What is the number of Surah Ar-Rum?",
+   "choix": [
+    "32",
+    "30",
+    "20"
+   ],
+   "explication": "Ar-Rum is surah number 30."
+  },
+  "num-030-v2": {
+   "question": "Which surah is number 30?",
+   "choix": [
+    "Ghafir",
+    "Ar-Rum",
+    "An-Naml"
+   ],
+   "explication": "Ar-Rum is surah number 30."
+  },
+  "num-031-v1": {
+   "question": "What is the number of Surah Luqman?",
+   "choix": [
+    "36",
+    "41",
+    "31"
+   ],
+   "explication": "Luqman is surah number 31."
+  },
+  "num-031-v2": {
+   "question": "Which surah is number 31?",
+   "choix": [
+    "Al-Anbiya",
+    "Fussilat",
+    "Luqman"
+   ],
+   "explication": "Luqman is surah number 31."
+  },
+  "num-032-v1": {
+   "question": "What is the number of Surah As-Sajda?",
+   "choix": [
+    "32",
+    "37",
+    "34"
+   ],
+   "explication": "As-Sajda is surah number 32."
+  },
+  "num-032-v2": {
+   "question": "Which surah is number 32?",
+   "choix": [
+    "Al-Ankabut",
+    "As-Sajda",
+    "Saba"
+   ],
+   "explication": "As-Sajda is surah number 32."
+  },
+  "num-033-v1": {
+   "question": "What is the number of Surah Al-Ahzab?",
+   "choix": [
+    "31",
+    "33",
+    "32"
+   ],
+   "explication": "Al-Ahzab is surah number 33."
+  },
+  "num-033-v2": {
+   "question": "Which surah is number 33?",
+   "choix": [
+    "Al-Ahzab",
+    "Al-Qasas",
+    "Ya-Sin"
+   ],
+   "explication": "Al-Ahzab is surah number 33."
+  },
+  "num-034-v1": {
+   "question": "What is the number of Surah Saba?",
+   "choix": [
+    "34",
+    "24",
+    "29"
+   ],
+   "explication": "Saba is surah number 34."
+  },
+  "num-034-v2": {
+   "question": "Which surah is number 34?",
+   "choix": [
+    "Al-Ankabut",
+    "Ad-Dukhan",
+    "Saba"
+   ],
+   "explication": "Saba is surah number 34."
+  },
+  "num-035-v1": {
+   "question": "What is the number of Surah Fatir?",
+   "choix": [
+    "38",
+    "35",
+    "32"
+   ],
+   "explication": "Fatir is surah number 35."
+  },
+  "num-035-v2": {
+   "question": "Which surah is number 35?",
+   "choix": [
+    "As-Sajda",
+    "Fatir",
+    "Saba"
+   ],
+   "explication": "Fatir is surah number 35."
+  },
+  "num-036-v1": {
+   "question": "What is the number of Surah Ya-Sin?",
+   "choix": [
+    "36",
+    "31",
+    "38"
+   ],
+   "explication": "Ya-Sin is surah number 36."
+  },
+  "num-036-v2": {
+   "question": "Which surah is number 36?",
+   "choix": [
+    "Ya-Sin",
+    "Luqman",
+    "Ash-Shu'ara"
+   ],
+   "explication": "Ya-Sin is surah number 36."
+  },
+  "num-037-v1": {
+   "question": "What is the number of Surah As-Saffat?",
+   "choix": [
+    "40",
+    "32",
+    "37"
+   ],
+   "explication": "As-Saffat is surah number 37."
+  },
+  "num-037-v2": {
+   "question": "Which surah is number 37?",
+   "choix": [
+    "As-Saffat",
+    "Ghafir",
+    "As-Sajda"
+   ],
+   "explication": "As-Saffat is surah number 37."
+  },
+  "num-038-v1": {
+   "question": "What is the number of Surah Sad?",
+   "choix": [
+    "38",
+    "33",
+    "48"
+   ],
+   "explication": "Sad is surah number 38."
+  },
+  "num-038-v2": {
+   "question": "Which surah is number 38?",
+   "choix": [
+    "As-Saffat",
+    "Fatir",
+    "Sad"
+   ],
+   "explication": "Sad is surah number 38."
+  },
+  "num-039-v1": {
+   "question": "What is the number of Surah Az-Zumar?",
+   "choix": [
+    "37",
+    "36",
+    "39"
+   ],
+   "explication": "Az-Zumar is surah number 39."
+  },
+  "num-039-v2": {
+   "question": "Which surah is number 39?",
+   "choix": [
+    "Az-Zumar",
+    "Saba",
+    "Al-Ankabut"
+   ],
+   "explication": "Az-Zumar is surah number 39."
+  },
+  "num-040-v1": {
+   "question": "What is the number of Surah Ghafir?",
+   "choix": [
+    "39",
+    "37",
+    "40"
+   ],
+   "explication": "Ghafir is surah number 40."
+  },
+  "num-040-v2": {
+   "question": "Which surah is number 40?",
+   "choix": [
+    "Qaf",
+    "Sad",
+    "Ghafir"
+   ],
+   "explication": "Ghafir is surah number 40."
+  },
+  "num-041-v1": {
+   "question": "What is the number of Surah Fussilat?",
+   "choix": [
+    "41",
+    "44",
+    "38"
+   ],
+   "explication": "Fussilat is surah number 41."
+  },
+  "num-041-v2": {
+   "question": "Which surah is number 41?",
+   "choix": [
+    "Fussilat",
+    "Ad-Dukhan",
+    "Az-Zukhruf"
+   ],
+   "explication": "Fussilat is surah number 41."
+  },
+  "num-042-v1": {
+   "question": "What is the number of Surah Ash-Shura?",
+   "choix": [
+    "40",
+    "42",
+    "39"
+   ],
+   "explication": "Ash-Shura is surah number 42."
+  },
+  "num-042-v2": {
+   "question": "Which surah is number 42?",
+   "choix": [
+    "As-Sajda",
+    "Ash-Shura",
+    "Az-Zukhruf"
+   ],
+   "explication": "Ash-Shura is surah number 42."
+  },
+  "num-043-v1": {
+   "question": "What is the number of Surah Az-Zukhruf?",
+   "choix": [
+    "43",
+    "44",
+    "53"
+   ],
+   "explication": "Az-Zukhruf is surah number 43."
+  },
+  "num-043-v2": {
+   "question": "Which surah is number 43?",
+   "choix": [
+    "Ad-Dukhan",
+    "Az-Zukhruf",
+    "Al-Ahqaf"
+   ],
+   "explication": "Az-Zukhruf is surah number 43."
+  },
+  "num-044-v1": {
+   "question": "What is the number of Surah Ad-Dukhan?",
+   "choix": [
+    "44",
+    "45",
+    "42"
+   ],
+   "explication": "Ad-Dukhan is surah number 44."
+  },
+  "num-044-v2": {
+   "question": "Which surah is number 44?",
+   "choix": [
+    "Al-Qamar",
+    "Muhammad",
+    "Ad-Dukhan"
+   ],
+   "explication": "Ad-Dukhan is surah number 44."
+  },
+  "num-045-v1": {
+   "question": "What is the number of Surah Al-Jathiya?",
+   "choix": [
+    "45",
+    "47",
+    "35"
+   ],
+   "explication": "Al-Jathiya is surah number 45."
+  },
+  "num-045-v2": {
+   "question": "Which surah is number 45?",
+   "choix": [
+    "Ar-Rahman",
+    "Al-Jathiya",
+    "Al-Fath"
+   ],
+   "explication": "Al-Jathiya is surah number 45."
+  },
+  "num-046-v1": {
+   "question": "What is the number of Surah Al-Ahqaf?",
+   "choix": [
+    "56",
+    "49",
+    "46"
+   ],
+   "explication": "Al-Ahqaf is surah number 46."
+  },
+  "num-046-v2": {
+   "question": "Which surah is number 46?",
+   "choix": [
+    "Fussilat",
+    "Muhammad",
+    "Al-Ahqaf"
+   ],
+   "explication": "Al-Ahqaf is surah number 46."
+  },
+  "num-047-v1": {
+   "question": "What is the number of Surah Muhammad?",
+   "choix": [
+    "42",
+    "47",
+    "46"
+   ],
+   "explication": "Muhammad is surah number 47."
+  },
+  "num-047-v2": {
+   "question": "Which surah is number 47?",
+   "choix": [
+    "Muhammad",
+    "Al-Hujurat",
+    "Al-Ahqaf"
+   ],
+   "explication": "Muhammad is surah number 47."
+  },
+  "num-048-v1": {
+   "question": "What is the number of Surah Al-Fath?",
+   "choix": [
+    "47",
+    "58",
+    "48"
+   ],
+   "explication": "Al-Fath is surah number 48."
+  },
+  "num-048-v2": {
+   "question": "Which surah is number 48?",
+   "choix": [
+    "Al-Ahqaf",
+    "Al-Fath",
+    "Al-Jathiya"
+   ],
+   "explication": "Al-Fath is surah number 48."
+  },
+  "num-049-v1": {
+   "question": "What is the number of Surah Al-Hujurat?",
+   "choix": [
+    "49",
+    "52",
+    "59"
+   ],
+   "explication": "Al-Hujurat is surah number 49."
+  },
+  "num-049-v2": {
+   "question": "Which surah is number 49?",
+   "choix": [
+    "Az-Zumar",
+    "Al-Hujurat",
+    "Muhammad"
+   ],
+   "explication": "Al-Hujurat is surah number 49."
+  },
+  "num-050-v1": {
+   "question": "What is the number of Surah Qaf?",
+   "choix": [
+    "52",
+    "50",
+    "51"
+   ],
+   "explication": "Qaf is surah number 50."
+  },
+  "num-050-v2": {
+   "question": "Which surah is number 50?",
+   "choix": [
+    "Adh-Dhariyat",
+    "An-Najm",
+    "Qaf"
+   ],
+   "explication": "Qaf is surah number 50."
+  },
+  "num-051-v1": {
+   "question": "What is the number of Surah Adh-Dhariyat?",
+   "choix": [
+    "46",
+    "51",
+    "41"
+   ],
+   "explication": "Adh-Dhariyat is surah number 51."
+  },
+  "num-051-v2": {
+   "question": "Which surah is number 51?",
+   "choix": [
+    "Qaf",
+    "Al-Qamar",
+    "Adh-Dhariyat"
+   ],
+   "explication": "Adh-Dhariyat is surah number 51."
+  },
+  "num-052-v1": {
+   "question": "What is the number of Surah At-Tur?",
+   "choix": [
+    "49",
+    "52",
+    "47"
+   ],
+   "explication": "At-Tur is surah number 52."
+  },
+  "num-052-v2": {
+   "question": "Which surah is number 52?",
+   "choix": [
+    "An-Najm",
+    "At-Tur",
+    "Al-Hujurat"
+   ],
+   "explication": "At-Tur is surah number 52."
+  },
+  "num-053-v1": {
+   "question": "What is the number of Surah An-Najm?",
+   "choix": [
+    "53",
+    "54",
+    "63"
+   ],
+   "explication": "An-Najm is surah number 53."
+  },
+  "num-053-v2": {
+   "question": "Which surah is number 53?",
+   "choix": [
+    "Al-Qamar",
+    "Adh-Dhariyat",
+    "An-Najm"
+   ],
+   "explication": "An-Najm is surah number 53."
+  },
+  "num-054-v1": {
+   "question": "What is the number of Surah Al-Qamar?",
+   "choix": [
+    "59",
+    "49",
+    "54"
+   ],
+   "explication": "Al-Qamar is surah number 54."
+  },
+  "num-054-v2": {
+   "question": "Which surah is number 54?",
+   "choix": [
+    "Ad-Dukhan",
+    "Al-Qamar",
+    "Al-Hashr"
+   ],
+   "explication": "Al-Qamar is surah number 54."
+  },
+  "num-055-v1": {
+   "question": "What is the number of Surah Ar-Rahman?",
+   "choix": [
+    "50",
+    "65",
+    "55"
+   ],
+   "explication": "Ar-Rahman is surah number 55."
+  },
+  "num-055-v2": {
+   "question": "Which surah is number 55?",
+   "choix": [
+    "An-Najm",
+    "Al-Waqi'a",
+    "Ar-Rahman"
+   ],
+   "explication": "Ar-Rahman is surah number 55."
+  },
+  "num-056-v1": {
+   "question": "What is the number of Surah Al-Waqi'a?",
+   "choix": [
+    "56",
+    "53",
+    "51"
+   ],
+   "explication": "Al-Waqi'a is surah number 56."
+  },
+  "num-056-v2": {
+   "question": "Which surah is number 56?",
+   "choix": [
+    "Al-Waqi'a",
+    "Al-Qamar",
+    "Al-Hadid"
+   ],
+   "explication": "Al-Waqi'a is surah number 56."
+  },
+  "num-057-v1": {
+   "question": "What is the number of Surah Al-Hadid?",
+   "choix": [
+    "62",
+    "67",
+    "57"
+   ],
+   "explication": "Al-Hadid is surah number 57."
+  },
+  "num-057-v2": {
+   "question": "Which surah is number 57?",
+   "choix": [
+    "Al-Hashr",
+    "Al-Qamar",
+    "Al-Hadid"
+   ],
+   "explication": "Al-Hadid is surah number 57."
+  },
+  "num-058-v1": {
+   "question": "What is the number of Surah Al-Mujadila?",
+   "choix": [
+    "58",
+    "57",
+    "55"
+   ],
+   "explication": "Al-Mujadila is surah number 58."
+  },
+  "num-058-v2": {
+   "question": "Which surah is number 58?",
+   "choix": [
+    "An-Najm",
+    "Al-Mujadila",
+    "Al-Waqi'a"
+   ],
+   "explication": "Al-Mujadila is surah number 58."
+  },
+  "num-059-v1": {
+   "question": "What is the number of Surah Al-Hashr?",
+   "choix": [
+    "59",
+    "49",
+    "54"
+   ],
+   "explication": "Al-Hashr is surah number 59."
+  },
+  "num-059-v2": {
+   "question": "Which surah is number 59?",
+   "choix": [
+    "Al-Haqqa",
+    "Al-Hashr",
+    "Al-Qamar"
+   ],
+   "explication": "Al-Hashr is surah number 59."
+  },
+  "num-060-v1": {
+   "question": "What is the number of Surah Al-Mumtahana?",
+   "choix": [
+    "58",
+    "70",
+    "60"
+   ],
+   "explication": "Al-Mumtahana is surah number 60."
+  },
+  "num-060-v2": {
+   "question": "Which surah is number 60?",
+   "choix": [
+    "Al-Mumtahana",
+    "Qaf",
+    "Al-Ma'arij"
+   ],
+   "explication": "Al-Mumtahana is surah number 60."
+  },
+  "num-061-v1": {
+   "question": "What is the number of Surah As-Saff?",
+   "choix": [
+    "61",
+    "62",
+    "66"
+   ],
+   "explication": "As-Saff is surah number 61."
+  },
+  "num-061-v2": {
+   "question": "Which surah is number 61?",
+   "choix": [
+    "As-Saff",
+    "Al-Mujadila",
+    "Al-Jumu'a"
+   ],
+   "explication": "As-Saff is surah number 61."
+  },
+  "num-062-v1": {
+   "question": "What is the number of Surah Al-Jumu'a?",
+   "choix": [
+    "60",
+    "62",
+    "57"
+   ],
+   "explication": "Al-Jumu'a is surah number 62."
+  },
+  "num-062-v2": {
+   "question": "Which surah is number 62?",
+   "choix": [
+    "Al-Jumu'a",
+    "Al-Munafiqun",
+    "Al-Mulk"
+   ],
+   "explication": "Al-Jumu'a is surah number 62."
+  },
+  "num-063-v1": {
+   "question": "What is the number of Surah Al-Munafiqun?",
+   "choix": [
+    "63",
+    "60",
+    "61"
+   ],
+   "explication": "Al-Munafiqun is surah number 63."
+  },
+  "num-063-v2": {
+   "question": "Which surah is number 63?",
+   "choix": [
+    "Al-Munafiqun",
+    "At-Talaq",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Munafiqun is surah number 63."
+  },
+  "num-064-v1": {
+   "question": "What is the number of Surah At-Taghabun?",
+   "choix": [
+    "64",
+    "62",
+    "54"
+   ],
+   "explication": "At-Taghabun is surah number 64."
+  },
+  "num-064-v2": {
+   "question": "Which surah is number 64?",
+   "choix": [
+    "At-Talaq",
+    "Al-Haqqa",
+    "At-Taghabun"
+   ],
+   "explication": "At-Taghabun is surah number 64."
+  },
+  "num-065-v1": {
+   "question": "What is the number of Surah At-Talaq?",
+   "choix": [
+    "66",
+    "60",
+    "65"
+   ],
+   "explication": "At-Talaq is surah number 65."
+  },
+  "num-065-v2": {
+   "question": "Which surah is number 65?",
+   "choix": [
+    "Al-Munafiqun",
+    "Al-Mumtahana",
+    "At-Talaq"
+   ],
+   "explication": "At-Talaq is surah number 65."
+  },
+  "num-066-v1": {
+   "question": "What is the number of Surah At-Tahrim?",
+   "choix": [
+    "66",
+    "71",
+    "69"
+   ],
+   "explication": "At-Tahrim is surah number 66."
+  },
+  "num-066-v2": {
+   "question": "Which surah is number 66?",
+   "choix": [
+    "Al-Haqqa",
+    "Al-Qalam",
+    "At-Tahrim"
+   ],
+   "explication": "At-Tahrim is surah number 66."
+  },
+  "num-067-v1": {
+   "question": "What is the number of Surah Al-Mulk?",
+   "choix": [
+    "57",
+    "66",
+    "67"
+   ],
+   "explication": "Al-Mulk is surah number 67."
+  },
+  "num-067-v2": {
+   "question": "Which surah is number 67?",
+   "choix": [
+    "At-Taghabun",
+    "Al-Mulk",
+    "Al-Haqqa"
+   ],
+   "explication": "Al-Mulk is surah number 67."
+  },
+  "num-068-v1": {
+   "question": "What is the number of Surah Al-Qalam?",
+   "choix": [
+    "68",
+    "70",
+    "71"
+   ],
+   "explication": "Al-Qalam is surah number 68."
+  },
+  "num-068-v2": {
+   "question": "Which surah is number 68?",
+   "choix": [
+    "Al-Ma'arij",
+    "At-Tahrim",
+    "Al-Qalam"
+   ],
+   "explication": "Al-Qalam is surah number 68."
+  },
+  "num-069-v1": {
+   "question": "What is the number of Surah Al-Haqqa?",
+   "choix": [
+    "66",
+    "69",
+    "70"
+   ],
+   "explication": "Al-Haqqa is surah number 69."
+  },
+  "num-069-v2": {
+   "question": "Which surah is number 69?",
+   "choix": [
+    "An-Nazi'at",
+    "Al-Muddaththir",
+    "Al-Haqqa"
+   ],
+   "explication": "Al-Haqqa is surah number 69."
+  },
+  "num-070-v1": {
+   "question": "What is the number of Surah Al-Ma'arij?",
+   "choix": [
+    "71",
+    "65",
+    "70"
+   ],
+   "explication": "Al-Ma'arij is surah number 70."
+  },
+  "num-070-v2": {
+   "question": "Which surah is number 70?",
+   "choix": [
+    "Al-Muzzammil",
+    "Al-Ma'arij",
+    "Al-Mumtahana"
+   ],
+   "explication": "Al-Ma'arij is surah number 70."
+  },
+  "num-071-v1": {
+   "question": "What is the number of Surah Nuh?",
+   "choix": [
+    "71",
+    "66",
+    "74"
+   ],
+   "explication": "Nuh is surah number 71."
+  },
+  "num-071-v2": {
+   "question": "Which surah is number 71?",
+   "choix": [
+    "Nuh",
+    "Al-Muddaththir",
+    "Al-Insan"
+   ],
+   "explication": "Nuh is surah number 71."
+  },
+  "num-072-v1": {
+   "question": "What is the number of Surah Al-Jinn?",
+   "choix": [
+    "75",
+    "72",
+    "74"
+   ],
+   "explication": "Al-Jinn is surah number 72."
+  },
+  "num-072-v2": {
+   "question": "Which surah is number 72?",
+   "choix": [
+    "Al-Jinn",
+    "Al-Muddaththir",
+    "Al-Jumu'a"
+   ],
+   "explication": "Al-Jinn is surah number 72."
+  },
+  "num-073-v1": {
+   "question": "What is the number of Surah Al-Muzzammil?",
+   "choix": [
+    "63",
+    "73",
+    "74"
+   ],
+   "explication": "Al-Muzzammil is surah number 73."
+  },
+  "num-073-v2": {
+   "question": "Which surah is number 73?",
+   "choix": [
+    "Al-Muzzammil",
+    "Al-Qalam",
+    "Al-Muddaththir"
+   ],
+   "explication": "Al-Muzzammil is surah number 73."
+  },
+  "num-074-v1": {
+   "question": "What is the number of Surah Al-Muddaththir?",
+   "choix": [
+    "74",
+    "75",
+    "76"
+   ],
+   "explication": "Al-Muddaththir is surah number 74."
+  },
+  "num-074-v2": {
+   "question": "Which surah is number 74?",
+   "choix": [
+    "Al-Muddaththir",
+    "At-Taghabun",
+    "Nuh"
+   ],
+   "explication": "Al-Muddaththir is surah number 74."
+  },
+  "num-075-v1": {
+   "question": "What is the number of Surah Al-Qiyama?",
+   "choix": [
+    "65",
+    "77",
+    "75"
+   ],
+   "explication": "Al-Qiyama is surah number 75."
+  },
+  "num-075-v2": {
+   "question": "Which surah is number 75?",
+   "choix": [
+    "At-Talaq",
+    "Al-Muzzammil",
+    "Al-Qiyama"
+   ],
+   "explication": "Al-Qiyama is surah number 75."
+  },
+  "num-076-v1": {
+   "question": "What is the number of Surah Al-Insan?",
+   "choix": [
+    "77",
+    "76",
+    "73"
+   ],
+   "explication": "Al-Insan is surah number 76."
+  },
+  "num-076-v2": {
+   "question": "Which surah is number 76?",
+   "choix": [
+    "At-Tahrim",
+    "Al-Insan",
+    "An-Nazi'at"
+   ],
+   "explication": "Al-Insan is surah number 76."
+  },
+  "num-077-v1": {
+   "question": "What is the number of Surah Al-Mursalat?",
+   "choix": [
+    "77",
+    "75",
+    "67"
+   ],
+   "explication": "Al-Mursalat is surah number 77."
+  },
+  "num-077-v2": {
+   "question": "Which surah is number 77?",
+   "choix": [
+    "An-Naba",
+    "Al-A'la",
+    "Al-Mursalat"
+   ],
+   "explication": "Al-Mursalat is surah number 77."
+  },
+  "num-078-v1": {
+   "question": "What is the number of Surah An-Naba?",
+   "choix": [
+    "73",
+    "78",
+    "75"
+   ],
+   "explication": "An-Naba is surah number 78."
+  },
+  "num-078-v2": {
+   "question": "Which surah is number 78?",
+   "choix": [
+    "At-Takwir",
+    "An-Naba",
+    "Abasa"
+   ],
+   "explication": "An-Naba is surah number 78."
+  },
+  "num-079-v1": {
+   "question": "What is the number of Surah An-Nazi'at?",
+   "choix": [
+    "84",
+    "82",
+    "79"
+   ],
+   "explication": "An-Nazi'at is surah number 79."
+  },
+  "num-079-v2": {
+   "question": "Which surah is number 79?",
+   "choix": [
+    "An-Nazi'at",
+    "Al-Haqqa",
+    "Al-Insan"
+   ],
+   "explication": "An-Nazi'at is surah number 79."
+  },
+  "num-080-v1": {
+   "question": "What is the number of Surah Abasa?",
+   "choix": [
+    "85",
+    "83",
+    "80"
+   ],
+   "explication": "Abasa is surah number 80."
+  },
+  "num-080-v2": {
+   "question": "Which surah is number 80?",
+   "choix": [
+    "Al-Qiyama",
+    "Abasa",
+    "An-Nazi'at"
+   ],
+   "explication": "Abasa is surah number 80."
+  },
+  "num-081-v1": {
+   "question": "What is the number of Surah At-Takwir?",
+   "choix": [
+    "84",
+    "80",
+    "81"
+   ],
+   "explication": "At-Takwir is surah number 81."
+  },
+  "num-081-v2": {
+   "question": "Which surah is number 81?",
+   "choix": [
+    "At-Tariq",
+    "Al-Insan",
+    "At-Takwir"
+   ],
+   "explication": "At-Takwir is surah number 81."
+  },
+  "num-082-v1": {
+   "question": "What is the number of Surah Al-Infitar?",
+   "choix": [
+    "80",
+    "87",
+    "82"
+   ],
+   "explication": "Al-Infitar is surah number 82."
+  },
+  "num-082-v2": {
+   "question": "Which surah is number 82?",
+   "choix": [
+    "Al-A'la",
+    "Al-Infitar",
+    "Al-Jinn"
+   ],
+   "explication": "Al-Infitar is surah number 82."
+  },
+  "num-083-v1": {
+   "question": "What is the number of Surah Al-Mutaffifin?",
+   "choix": [
+    "83",
+    "81",
+    "82"
+   ],
+   "explication": "Al-Mutaffifin is surah number 83."
+  },
+  "num-083-v2": {
+   "question": "Which surah is number 83?",
+   "choix": [
+    "At-Tariq",
+    "Al-Inshiqaq",
+    "Al-Mutaffifin"
+   ],
+   "explication": "Al-Mutaffifin is surah number 83."
+  },
+  "num-084-v1": {
+   "question": "What is the number of Surah Al-Inshiqaq?",
+   "choix": [
+    "86",
+    "74",
+    "84"
+   ],
+   "explication": "Al-Inshiqaq is surah number 84."
+  },
+  "num-084-v2": {
+   "question": "Which surah is number 84?",
+   "choix": [
+    "Al-Inshiqaq",
+    "Al-A'la",
+    "At-Tariq"
+   ],
+   "explication": "Al-Inshiqaq is surah number 84."
+  },
+  "num-085-v1": {
+   "question": "What is the number of Surah Al-Buruj?",
+   "choix": [
+    "90",
+    "95",
+    "85"
+   ],
+   "explication": "Al-Buruj is surah number 85."
+  },
+  "num-085-v2": {
+   "question": "Which surah is number 85?",
+   "choix": [
+    "Al-Inshiqaq",
+    "Al-Buruj",
+    "Abasa"
+   ],
+   "explication": "Al-Buruj is surah number 85."
+  },
+  "num-086-v1": {
+   "question": "What is the number of Surah At-Tariq?",
+   "choix": [
+    "88",
+    "96",
+    "86"
+   ],
+   "explication": "At-Tariq is surah number 86."
+  },
+  "num-086-v2": {
+   "question": "Which surah is number 86?",
+   "choix": [
+    "Al-A'la",
+    "Al-Fajr",
+    "At-Tariq"
+   ],
+   "explication": "At-Tariq is surah number 86."
+  },
+  "num-087-v1": {
+   "question": "What is the number of Surah Al-A'la?",
+   "choix": [
+    "77",
+    "87",
+    "85"
+   ],
+   "explication": "Al-A'la is surah number 87."
+  },
+  "num-087-v2": {
+   "question": "Which surah is number 87?",
+   "choix": [
+    "Al-A'la",
+    "At-Tariq",
+    "Al-Fajr"
+   ],
+   "explication": "Al-A'la is surah number 87."
+  },
+  "num-088-v1": {
+   "question": "What is the number of Surah Al-Ghashiya?",
+   "choix": [
+    "93",
+    "98",
+    "88"
+   ],
+   "explication": "Al-Ghashiya is surah number 88."
+  },
+  "num-088-v2": {
+   "question": "Which surah is number 88?",
+   "choix": [
+    "Al-Fajr",
+    "Al-Ghashiya",
+    "Ash-Shams"
+   ],
+   "explication": "Al-Ghashiya is surah number 88."
+  },
+  "num-089-v1": {
+   "question": "What is the number of Surah Al-Fajr?",
+   "choix": [
+    "92",
+    "90",
+    "89"
+   ],
+   "explication": "Al-Fajr is surah number 89."
+  },
+  "num-089-v2": {
+   "question": "Which surah is number 89?",
+   "choix": [
+    "Al-Fajr",
+    "Ash-Shams",
+    "Ash-Sharh"
+   ],
+   "explication": "Al-Fajr is surah number 89."
+  },
+  "num-090-v1": {
+   "question": "What is the number of Surah Al-Balad?",
+   "choix": [
+    "90",
+    "93",
+    "87"
+   ],
+   "explication": "Al-Balad is surah number 90."
+  },
+  "num-090-v2": {
+   "question": "Which surah is number 90?",
+   "choix": [
+    "Al-Balad",
+    "Ash-Shams",
+    "Al-Layl"
+   ],
+   "explication": "Al-Balad is surah number 90."
+  },
+  "num-091-v1": {
+   "question": "What is the number of Surah Ash-Shams?",
+   "choix": [
+    "92",
+    "91",
+    "81"
+   ],
+   "explication": "Ash-Shams is surah number 91."
+  },
+  "num-091-v2": {
+   "question": "Which surah is number 91?",
+   "choix": [
+    "Al-Balad",
+    "Ash-Shams",
+    "At-Takwir"
+   ],
+   "explication": "Ash-Shams is surah number 91."
+  },
+  "num-092-v1": {
+   "question": "What is the number of Surah Al-Layl?",
+   "choix": [
+    "92",
+    "97",
+    "102"
+   ],
+   "explication": "Al-Layl is surah number 92."
+  },
+  "num-092-v2": {
+   "question": "Which surah is number 92?",
+   "choix": [
+    "Ash-Shams",
+    "Al-Layl",
+    "At-Tin"
+   ],
+   "explication": "Al-Layl is surah number 92."
+  },
+  "num-093-v1": {
+   "question": "What is the number of Surah Ad-Duha?",
+   "choix": [
+    "95",
+    "93",
+    "94"
+   ],
+   "explication": "Ad-Duha is surah number 93."
+  },
+  "num-093-v2": {
+   "question": "Which surah is number 93?",
+   "choix": [
+    "Ash-Sharh",
+    "Ad-Duha",
+    "Al-Balad"
+   ],
+   "explication": "Ad-Duha is surah number 93."
+  },
+  "num-094-v1": {
+   "question": "What is the number of Surah Ash-Sharh?",
+   "choix": [
+    "104",
+    "94",
+    "99"
+   ],
+   "explication": "Ash-Sharh is surah number 94."
+  },
+  "num-094-v2": {
+   "question": "Which surah is number 94?",
+   "choix": [
+    "Ash-Sharh",
+    "Al-Qadr",
+    "At-Tin"
+   ],
+   "explication": "Ash-Sharh is surah number 94."
+  },
+  "num-095-v1": {
+   "question": "What is the number of Surah At-Tin?",
+   "choix": [
+    "105",
+    "95",
+    "93"
+   ],
+   "explication": "At-Tin is surah number 95."
+  },
+  "num-095-v2": {
+   "question": "Which surah is number 95?",
+   "choix": [
+    "Al-Balad",
+    "At-Tin",
+    "Ad-Duha"
+   ],
+   "explication": "At-Tin is surah number 95."
+  },
+  "num-096-v1": {
+   "question": "What is the number of Surah Al-'Alaq?",
+   "choix": [
+    "96",
+    "91",
+    "98"
+   ],
+   "explication": "Al-'Alaq is surah number 96."
+  },
+  "num-096-v2": {
+   "question": "Which surah is number 96?",
+   "choix": [
+    "Al-'Alaq",
+    "Az-Zalzala",
+    "Al-Bayyina"
+   ],
+   "explication": "Al-'Alaq is surah number 96."
+  },
+  "num-097-v1": {
+   "question": "What is the number of Surah Al-Qadr?",
+   "choix": [
+    "92",
+    "102",
+    "97"
+   ],
+   "explication": "Al-Qadr is surah number 97."
+  },
+  "num-097-v2": {
+   "question": "Which surah is number 97?",
+   "choix": [
+    "Al-Qadr",
+    "Al-A'la",
+    "Az-Zalzala"
+   ],
+   "explication": "Al-Qadr is surah number 97."
+  },
+  "num-098-v1": {
+   "question": "What is the number of Surah Al-Bayyina?",
+   "choix": [
+    "97",
+    "95",
+    "98"
+   ],
+   "explication": "Al-Bayyina is surah number 98."
+  },
+  "num-098-v2": {
+   "question": "Which surah is number 98?",
+   "choix": [
+    "Al-Bayyina",
+    "Al-'Asr",
+    "Al-Qadr"
+   ],
+   "explication": "Al-Bayyina is surah number 98."
+  },
+  "num-099-v1": {
+   "question": "What is the number of Surah Az-Zalzala?",
+   "choix": [
+    "99",
+    "97",
+    "101"
+   ],
+   "explication": "Az-Zalzala is surah number 99."
+  },
+  "num-099-v2": {
+   "question": "Which surah is number 99?",
+   "choix": [
+    "Al-'Alaq",
+    "Az-Zalzala",
+    "Al-Qadr"
+   ],
+   "explication": "Az-Zalzala is surah number 99."
+  },
+  "num-100-v1": {
+   "question": "What is the number of Surah Al-'Adiyat?",
+   "choix": [
+    "100",
+    "90",
+    "98"
+   ],
+   "explication": "Al-'Adiyat is surah number 100."
+  },
+  "num-100-v2": {
+   "question": "Which surah is number 100?",
+   "choix": [
+    "Al-Qadr",
+    "Al-'Adiyat",
+    "Al-Fil"
+   ],
+   "explication": "Al-'Adiyat is surah number 100."
+  },
+  "num-101-v1": {
+   "question": "What is the number of Surah Al-Qari'a?",
+   "choix": [
+    "102",
+    "103",
+    "101"
+   ],
+   "explication": "Al-Qari'a is surah number 101."
+  },
+  "num-101-v2": {
+   "question": "Which surah is number 101?",
+   "choix": [
+    "At-Takathur",
+    "Al-Qari'a",
+    "Az-Zalzala"
+   ],
+   "explication": "Al-Qari'a is surah number 101."
+  },
+  "num-102-v1": {
+   "question": "What is the number of Surah At-Takathur?",
+   "choix": [
+    "103",
+    "99",
+    "102"
+   ],
+   "explication": "At-Takathur is surah number 102."
+  },
+  "num-102-v2": {
+   "question": "Which surah is number 102?",
+   "choix": [
+    "Al-Ikhlas",
+    "Al-Ma'un",
+    "At-Takathur"
+   ],
+   "explication": "At-Takathur is surah number 102."
+  },
+  "num-103-v1": {
+   "question": "What is the number of Surah Al-'Asr?",
+   "choix": [
+    "106",
+    "105",
+    "103"
+   ],
+   "explication": "Al-'Asr is surah number 103."
+  },
+  "num-103-v2": {
+   "question": "Which surah is number 103?",
+   "choix": [
+    "Al-'Adiyat",
+    "Quraysh",
+    "Al-'Asr"
+   ],
+   "explication": "Al-'Asr is surah number 103."
+  },
+  "num-104-v1": {
+   "question": "What is the number of Surah Al-Humaza?",
+   "choix": [
+    "103",
+    "114",
+    "104"
+   ],
+   "explication": "Al-Humaza is surah number 104."
+  },
+  "num-104-v2": {
+   "question": "Which surah is number 104?",
+   "choix": [
+    "Al-Humaza",
+    "Az-Zalzala",
+    "Al-Fil"
+   ],
+   "explication": "Al-Humaza is surah number 104."
+  },
+  "num-105-v1": {
+   "question": "What is the number of Surah Al-Fil?",
+   "choix": [
+    "100",
+    "95",
+    "105"
+   ],
+   "explication": "Al-Fil is surah number 105."
+  },
+  "num-105-v2": {
+   "question": "Which surah is number 105?",
+   "choix": [
+    "Al-Humaza",
+    "Al-Fil",
+    "Al-'Adiyat"
+   ],
+   "explication": "Al-Fil is surah number 105."
+  },
+  "num-106-v1": {
+   "question": "What is the number of Surah Quraysh?",
+   "choix": [
+    "106",
+    "109",
+    "108"
+   ],
+   "explication": "Quraysh is surah number 106."
+  },
+  "num-106-v2": {
+   "question": "Which surah is number 106?",
+   "choix": [
+    "Quraysh",
+    "Al-'Alaq",
+    "Al-Ma'un"
+   ],
+   "explication": "Quraysh is surah number 106."
+  },
+  "num-107-v1": {
+   "question": "What is the number of Surah Al-Ma'un?",
+   "choix": [
+    "104",
+    "107",
+    "109"
+   ],
+   "explication": "Al-Ma'un is surah number 107."
+  },
+  "num-107-v2": {
+   "question": "Which surah is number 107?",
+   "choix": [
+    "Al-Kawthar",
+    "Al-Humaza",
+    "Al-Ma'un"
+   ],
+   "explication": "Al-Ma'un is surah number 107."
+  },
+  "num-108-v1": {
+   "question": "What is the number of Surah Al-Kawthar?",
+   "choix": [
+    "108",
+    "106",
+    "107"
+   ],
+   "explication": "Al-Kawthar is surah number 108."
+  },
+  "num-108-v2": {
+   "question": "Which surah is number 108?",
+   "choix": [
+    "Al-Kawthar",
+    "Al-Fil",
+    "Al-Masad"
+   ],
+   "explication": "Al-Kawthar is surah number 108."
+  },
+  "num-109-v1": {
+   "question": "What is the number of Surah Al-Kafirun?",
+   "choix": [
+    "111",
+    "104",
+    "109"
+   ],
+   "explication": "Al-Kafirun is surah number 109."
+  },
+  "num-109-v2": {
+   "question": "Which surah is number 109?",
+   "choix": [
+    "Al-Kafirun",
+    "Al-Ikhlas",
+    "Al-Humaza"
+   ],
+   "explication": "Al-Kafirun is surah number 109."
+  },
+  "num-110-v1": {
+   "question": "What is the number of Surah An-Nasr?",
+   "choix": [
+    "110",
+    "113",
+    "105"
+   ],
+   "explication": "An-Nasr is surah number 110."
+  },
+  "num-110-v2": {
+   "question": "Which surah is number 110?",
+   "choix": [
+    "An-Nasr",
+    "Al-'Adiyat",
+    "Al-Fil"
+   ],
+   "explication": "An-Nasr is surah number 110."
+  },
+  "num-111-v1": {
+   "question": "What is the number of Surah Al-Masad?",
+   "choix": [
+    "109",
+    "111",
+    "106"
+   ],
+   "explication": "Al-Masad is surah number 111."
+  },
+  "num-111-v2": {
+   "question": "Which surah is number 111?",
+   "choix": [
+    "Al-Falaq",
+    "Al-Masad",
+    "Al-Ikhlas"
+   ],
+   "explication": "Al-Masad is surah number 111."
+  },
+  "num-112-v1": {
+   "question": "What is the number of Surah Al-Ikhlas?",
+   "choix": [
+    "112",
+    "109",
+    "102"
+   ],
+   "explication": "Al-Ikhlas is surah number 112."
+  },
+  "num-112-v2": {
+   "question": "Which surah is number 112?",
+   "choix": [
+    "Al-Kafirun",
+    "Al-Ikhlas",
+    "Al-Masad"
+   ],
+   "explication": "Al-Ikhlas is surah number 112."
+  },
+  "num-113-v1": {
+   "question": "What is the number of Surah Al-Falaq?",
+   "choix": [
+    "103",
+    "113",
+    "114"
+   ],
+   "explication": "Al-Falaq is surah number 113."
+  },
+  "num-113-v2": {
+   "question": "Which surah is number 113?",
+   "choix": [
+    "Al-Kawthar",
+    "Al-Falaq",
+    "Al-'Asr"
+   ],
+   "explication": "Al-Falaq is surah number 113."
+  },
+  "num-114-v1": {
+   "question": "What is the number of Surah An-Nas?",
+   "choix": [
+    "111",
+    "114",
+    "113"
+   ],
+   "explication": "An-Nas is surah number 114."
+  },
+  "num-114-v2": {
+   "question": "Which surah is number 114?",
+   "choix": [
+    "Al-Ikhlas",
+    "Al-Falaq",
+    "An-Nas"
+   ],
+   "explication": "An-Nas is surah number 114."
+  }
+ }
+}

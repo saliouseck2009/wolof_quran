@@ -1,6 +1,6 @@
 # Plan de la prochaine version
 
-Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Les lignes 1 à 5 sont codées** (nuit du 23 au 24/12, à la demande de Saliou). Les suivantes attendent son accord. Une ligne par chantier, le détail est dans le document cité.
+Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Les lignes 1 à 6 sont codées** (24/12, à la demande de Saliou). Une ligne par chantier, le détail est dans le document cité.
 
 ## Avant la sortie, dans l'ordre
 
@@ -11,7 +11,7 @@ Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Les lignes 1 �
 | 3 | Maîtrise des numéros de sourates | **Codé** (P5) ; à essayer sur téléphone | même document, section 11 |
 | 4 | Bouton « Signaler une erreur » (I1) | **Codé** | `PROPOSITIONS-AMELIORATION.md` |
 | 5 | Fichier de sauvegarde | **Codé** ; à essayer entre un Android et un iPhone | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, B |
-| 6 | Traduction en anglais | À faire ; ouverte à distance après relecture, ne retarde pas la sortie | `PROPOSITION-TRADUCTIONS.md` |
+| 6 | Traduction en anglais | **Codée et traduite, fermée** ; à relire par une personne, puis à ouvrir à distance ; ne retarde pas la sortie | `PROPOSITION-TRADUCTIONS.md` |
 | 7 | Animations, puis sons discrets | À coder, en dernier | `PROPOSITION-ANIMATIONS.md` |
 | 8 | Essai avec 10 à 20 personnes (I2), corrections | Après le reste | `PROPOSITIONS-AMELIORATION.md` |
 

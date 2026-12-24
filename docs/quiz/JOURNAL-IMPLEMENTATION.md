@@ -527,6 +527,22 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 - Corrigé par `ArabicName` (`lib/presentation/widgets/quiz/arabic_name.dart`) : le nom rétrécit au lieu d'être coupé, un mot par ligne dans une vignette. **L'utiliser pour tout nom arabe de récit.** Test : `recit_names_test.dart`, avec les deux noms les plus longs.
 - Fin de révision, écran de 320 × 568 et texte doublé : l'en-tête prenait toute la page et poussait « Terminer » dehors. Il défile maintenant avec les réponses, comme à la fin du Défi. Test dans `quiz_screen_sizes_test.dart`.
 
+## Quiz en anglais (24/12, demande de Saliou)
+
+Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `langues` vaut `["fr"]` dans `regles.json`. À n'ouvrir qu'après une relecture humaine (décision L3).
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| T1 | Le quiz dans la langue de l'app | Fait (24/12) | COMMIT_T1 | `QuizLanguageUseCase` : la langue de l'app si `langues` la contient, sinon le français. Les dépôts de contenu lisent les packs dans cette langue ; un texte qui manque reste en français. Verset en anglais : Saheeh International, du package `quran`. Dates, tailles et accords suivent la langue (`quiz_day_format.dart`, `agreeWithName`). La progression ne dépend pas de la langue, et une partie commencée garde la sienne. App en anglais ou en arabe, quiz en français : l'accueil du quiz le dit. Ses pages restent de gauche à droite quand l'app est en arabe |
+| T2 | Textes anglais | Fait (24/12), **à relire** | COMMIT_T2 | 806 textes d'écran, 33 manches et 280 questions des récits, 432 questions sur les sourates. `GLOSSAIRE-EN.md` (noms et mots choisis), `A-RELIRE-EN.md` (choix à confirmer, et 9 points faibles du français trouvés en traduisant) |
+| T3 | Contrôles | Fait (24/12) | COMMIT_T2 | `build_content.py` signale un texte non traduit ou dont le français a changé depuis : avertissement tant que la langue est fermée, erreur une fois ouverte |
+
+- **Écart avec la proposition** : un seul réglage, `langues` à la racine de `regles.json`, au lieu de `jeux.<jeu>.langues`. Tous les jeux partagent les mêmes textes et le même accueil : ouvrir un jeu à la fois mélangerait deux langues sur un écran. Les rappels gardent leur propre réglage.
+- 21 questions « Quelle est sa traduction ? » sont écartées en anglais seulement : leurs versets se lisent pareil dans Saheeh (52:25 et 37:50), il y aurait deux bonnes réponses.
+- Corrigé au passage, en français : « Récit de Gens de la caverne » devient « Récit des Gens de la caverne » (de même « avec les », « sur les »).
+- Vérifié : chaque écran du quiz ouvert en anglais, petit téléphone et grand texte, sans mot français ni débordement ; la médaille d'une sourate obtenue dans les deux langues.
+- Pas vérifié : la lecture par une personne, et l'anglais sur un vrai téléphone.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1402,6 +1418,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `signaler.objet` | Quiz · erreur dans la question {id} | Tous les jeux (I1) |
 | `signaler.corps` | Écris ici ce qui ne va pas : … (question, réponse attendue, versions) | Tous les jeux (I1) |
 | `signaler.copie` | Aucune messagerie trouvée. Le signalement est copié : envoie-le à {email}. | Tous les jeux (I1) |
+| `memorisation.elargir_juz` | Prendre le juz {n} | Mémorisation, en deux langues (T1) |
 
 ## Manques de contenu constatés
 

@@ -37,6 +37,12 @@ Ajouter son identifiant dans `config/retraits.json`, reconstruire, publier. L'ap
 - Changer le sens d'une question : nouvel identifiant, et l'ancien va dans `retraits.json`.
 - Identifiants calculés par le script : manches `m-{personnage}-{n}`, extraits de Devine `dv-{sourate}-{niveau}`.
 
+### Traduire en anglais
+
+- Les textes anglais sont à côté du français : `textes/traductions/`, `variantes/traductions/`, `verification/traductions/`, `rappels/traductions/`. Le script les fusionne dans les mêmes packs.
+- Le script signale un texte sans traduction, ou dont le français a changé depuis. Après avoir corrigé la traduction : `python3 docs/quiz/tools/build_content.py --traductions-a-jour`, qui enregistre l'état du français (`sources_en.json`).
+- `langues` dans `config/regles.json` ouvre une langue pour tout le quiz. **`en` seulement après une relecture humaine** (`textes/traductions/A-RELIRE-EN.md`). Une fois la langue ouverte, une traduction manquante ou périmée bloque la construction. Les rappels ont leur propre réglage (`jeux.rappels.langues`).
+
 ## Les packs publiés
 
 | Pack | Source | Contenu |
@@ -62,6 +68,7 @@ L'arabe des versets n'est jamais publié : l'app le lit dans le package `quran` 
 | --- | --- |
 | `config/` | `regles.json`, `retraits.json`, `recits.json` (ordre et nom arabe des récits) |
 | `tools/` | `build_content.py` |
+| `*/traductions/` | Textes anglais ; `GLOSSAIRE-EN.md`, `A-RELIRE-EN.md` et `sources_en.json` dans `textes/traductions/` |
 | `dist/` | Sortie du script, à mettre en ligne (ne pas modifier à la main) |
 | `variantes/` | Questions des récits, fichier de référence `questions-personnages_v6.json` (v5 + revue finale du 14/12 : 63 questions corrigées, champ `revue_finale` avec l’état avant ; v5 = v4 + 79 formulations de révision clarifiées le 01/12) |
 | `verification/` | Manches, questions de sourates ; `questions-personnages_v2/v3.json` = anciennes versions, ne plus les utiliser |

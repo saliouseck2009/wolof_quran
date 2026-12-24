@@ -4,6 +4,11 @@
 Usage : python3 docs/quiz/tools/build_content.py   (depuis n'importe où)
 Sortie : docs/quiz/dist/manifest.json + docs/quiz/dist/packs/<pack>-<hash>.json.gz
 Puis : mettre en ligne le dossier dist/ (le manifeste en dernier). L'app le lit au lancement.
+
+Traductions : <contenu>/traductions/<pack>_en.json, fusionnées dans le même pack. Une langue n'est
+ouverte que par `langues` de config/regles.json ; tout y est alors exigé (rien ne manque, et le
+français n'a pas changé depuis la traduction). Après avoir relu les traductions signalées :
+    python3 docs/quiz/tools/build_content.py --traductions-a-jour
 """
 import json, glob, gzip, hashlib, os, re, sys, unicodedata, datetime
 Q = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -98,6 +103,73 @@ for nom, cartes in (('rappels', rap), ('invocations', dua)):
             for champ, valeur in t.items():
                 if not isinstance(valeur, str) or not valeur.strip(): err(f'{chemin} {c["id"]} : {champ} vide')
                 c[f'{champ}_{lang}'] = valeur
+# --- anglais du quiz : textes des écrans, récits, questions sur les sourates.
+# L'empreinte du français traduit est gardée (textes/traductions/sources_<langue>.json) : si le français
+# change ensuite, la traduction est signalée au lieu de rester fausse en silence.
+REGLES = L('config/regles.json')
+TEXTES = L('textes/textes-quiz.json')
+LANGUES = REGLES.get('langues', ['fr'])
+A_JOUR = '--traductions-a-jour' in sys.argv
+def variables(t): return sorted(re.findall(r'\{\w+\}', t))
+def traduire(lang):
+    dire = err if lang in LANGUES else warn
+    p_src = os.path.join(Q, f'textes/traductions/sources_{lang}.json')
+    connues = json.load(open(p_src, encoding='utf-8')) if os.path.exists(p_src) else {}
+    sources, manque, change = {}, [], []
+    def lire(chemin):
+        if os.path.exists(os.path.join(Q, chemin)): return L(chemin)
+        dire(f'{chemin} absent'); return {}
+    def prend(cle, francais, traduit):
+        """La traduction de `francais`, contrôlée ; None s'il n'y en a pas."""
+        if not isinstance(traduit, str) or not traduit.strip(): manque.append(cle); return None
+        if variables(francais) != variables(traduit): err(f'{lang} {cle} : variables {variables(francais)} / {variables(traduit)}')
+        h = hashlib.sha256(francais.encode('utf-8')).hexdigest()[:8]; sources[cle] = h
+        if not A_JOUR and connues.get(cle, h) != h: change.append(cle)
+        return traduit
+    def inconnus(chemin, donnes, attendus):
+        for i in set(donnes) - set(attendus): err(f'{chemin} : identifiant inconnu {i}')
+    def questions(chemin, trad, lignes):
+        inconnus(chemin, trad, [q['id'] for q in lignes])
+        for q in lignes:
+            i = q['id']; t = trad.get(i, {})
+            for champ in ('question', 'explication'):
+                v = prend(f'{i}.{champ}', q[champ]['fr'], t.get(champ))
+                if v: q[champ][lang] = v
+            choix = t.get('choix') or [None] * 3
+            if len(choix) != len(q['choix']): err(f'{chemin} {i} : {len(choix)} choix'); continue
+            for n, (c, v) in enumerate(zip(q['choix'], choix)):
+                v = prend(f'{i}.choix{n}', c['fr'], v)
+                if v: c[lang] = v
+            if None not in choix and len({c.strip().lower() for c in choix}) != len(choix): err(f'{chemin} {i} : deux choix identiques')
+    # Écrans
+    chemin = f'textes/traductions/textes_{lang}.json'
+    trad = lire(chemin).get('textes', {}); sections = {}
+    for s, cles in TEXTES.items():
+        if not isinstance(cles, dict): continue
+        inconnus(f'{chemin} {s}', trad.get(s, {}), cles)
+        sections[s] = {k: v for k, fr in cles.items() if k != '_info' for v in [prend(f'{s}.{k}', fr, trad.get(s, {}).get(k))] if v}
+    if any(sections.values()): TEXTES.setdefault('traductions', {})[lang] = sections
+    # Récits
+    chemin = f'variantes/traductions/recits_{lang}.json'
+    trad = lire(chemin); noms = trad.get('personnages', {}); tm = trad.get('manches', {})
+    inconnus(chemin, noms, [r['personnage'] for r in liste_recits]); inconnus(chemin, tm, [m['id'] for m in manches])
+    for r in liste_recits:
+        v = prend(f"personnage.{r['id']}", r['personnage'], noms.get(r['personnage']))
+        if v: r[f'personnage_{lang}'] = v
+    for m in manches:
+        for champ in ('titre', 'accroche'):
+            v = prend(f"{m['id']}.{champ}", m[champ], tm.get(m['id'], {}).get(champ))
+            if v: m[f'{champ}_{lang}'] = v
+    questions(chemin, trad.get('questions', {}), recits)
+    # Sourates
+    chemin = f'verification/traductions/sourates_{lang}.json'
+    questions(chemin, lire(chemin).get('questions', {}), sour)
+    if manque: dire(f'{lang} : {len(manque)} texte(s) non traduit(s) : ' + ', '.join(manque[:8]))
+    if change: dire(f'{lang} : le français a changé, à relire : ' + ', '.join(change[:20]))
+    if A_JOUR: json.dump(sources, open(p_src, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+for lang in LANGUES:
+    if lang not in ('fr', 'en'): err(f'config/regles.json : langue sans traduction : {lang}')
+traduire('en')
 # --- cohérence manches / questions
 cnt = {}
 for q in recits:
@@ -135,8 +207,8 @@ fr_epreuve = textes_fr(REFS, 'epreuve')
 lettres = [v['ref'] for v in index if v.get('lettres_isolees')]
 
 packs = {
-    'regles': L('config/regles.json'),
-    'textes': L('textes/textes-quiz.json'),
+    'regles': REGLES,
+    'textes': TEXTES,
     'recits': {'recits': liste_recits, 'questions': recits, 'manches': manches, 'textes_fr': fr_recits},
     'sourates': {'questions': sour},
     'epreuve': {'questions': epr, 'textes_fr': fr_epreuve, 'lettres_isolees': lettres},
