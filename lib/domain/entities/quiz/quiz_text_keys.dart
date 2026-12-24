@@ -17,6 +17,15 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const dialoguesResetVersetsUn = QuizTextKey(
+    'dialogues',
+    'reset_versets_un',
+  );
+  static const dialoguesResetVersets = QuizTextKey(
+    'dialogues',
+    'reset_versets',
+    {'n'},
+  );
   static const maitriseEtapeVerset = QuizTextKey('maitrise', 'etape_verset', {
     'n',
   });
@@ -1167,24 +1176,6 @@ abstract final class QuizTextKeys {
     'message_sourate',
     {'sourate'},
   );
-  static const bilansEpreuveRateeTexte = QuizTextKey(
-    'bilans',
-    'epreuve_ratee_texte',
-    {'seuil'},
-  );
-  static const bilansEpreuveRateeTitre = QuizTextKey(
-    'bilans',
-    'epreuve_ratee_titre',
-  );
-  static const bilansEpreuveReussieTexte = QuizTextKey(
-    'bilans',
-    'epreuve_reussie_texte',
-    {'score', 'total'},
-  );
-  static const bilansEpreuveReussieTitre = QuizTextKey(
-    'bilans',
-    'epreuve_reussie_titre',
-  );
   static const dialoguesResetMedaillesSouratesUne = QuizTextKey(
     'dialogues',
     'reset_medailles_sourates_une',
@@ -1204,15 +1195,6 @@ abstract final class QuizTextKeys {
     {'n'},
   );
   static const bilansVoirSourate = QuizTextKey('bilans', 'voir_sourate');
-  static const bilansMedailleEssais = QuizTextKey('bilans', 'medaille_essais');
-  static const bilansMedailleVersets = QuizTextKey(
-    'bilans',
-    'medaille_versets',
-  );
-  static const bilansMedailleMeilleurScore = QuizTextKey(
-    'bilans',
-    'medaille_meilleur_score',
-  );
   static const bilansMedailleSourateTexte = QuizTextKey(
     'bilans',
     'medaille_sourate_texte',
@@ -1242,68 +1224,9 @@ abstract final class QuizTextKeys {
     'image_progression_sourates',
     {'n'},
   );
-  static const epreuveVoirMedaille = QuizTextKey('epreuve', 'voir_medaille');
-  static const epreuveGagnerMedaille = QuizTextKey(
-    'epreuve',
-    'gagner_medaille',
-  );
-  static const epreuveFicheMedailleGagnee = QuizTextKey(
-    'epreuve',
-    'fiche_medaille_gagnee',
-    {'date'},
-  );
-  static const epreuveFicheMedailleParties = QuizTextKey(
-    'epreuve',
-    'fiche_medaille_parties',
-    {'n'},
-  );
-  static const epreuveFicheMedaillePrete = QuizTextKey(
-    'epreuve',
-    'fiche_medaille_prete',
-    {'n'},
-  );
-  static const epreuveFicheMedailleVerrou = QuizTextKey(
-    'epreuve',
-    'fiche_medaille_verrou',
-  );
-  static const epreuveFicheMedaille = QuizTextKey('epreuve', 'fiche_medaille');
-  static const epreuveRevisionTexte = QuizTextKey('epreuve', 'revision_texte');
-  static const epreuveRevisionSuivant = QuizTextKey(
-    'epreuve',
-    'revision_suivant',
-  );
-  static const epreuveRevisionCompteur = QuizTextKey(
-    'epreuve',
-    'revision_compteur',
-    {'n', 'total'},
-  );
-  static const epreuveRevisionTitre = QuizTextKey('epreuve', 'revision_titre');
-  static const epreuveRetourCollection = QuizTextKey(
-    'epreuve',
-    'retour_collection',
-  );
-  static const epreuveVoirParties = QuizTextKey('epreuve', 'voir_parties');
-  static const epreuvePartieReussieTexte = QuizTextKey(
-    'epreuve',
-    'partie_reussie_texte',
-    {'score', 'total'},
-  );
-  static const epreuvePartieReussieTitre = QuizTextKey(
-    'epreuve',
-    'partie_reussie_titre',
-    {'n'},
-  );
-  static const epreuvePlusTard = QuizTextKey('epreuve', 'plus_tard');
-  static const epreuveRevoirErreurs = QuizTextKey('epreuve', 'revoir_erreurs');
   static const epreuveVersetCourt = QuizTextKey('epreuve', 'verset_court', {
     'n',
   });
-  static const epreuveRates = QuizTextKey('epreuve', 'rates');
-  static const epreuveScore = QuizTextKey('epreuve', 'score', {'n', 'total'});
-  static const epreuveARevoirUn = QuizTextKey('epreuve', 'a_revoir_un');
-  static const epreuveARevoir = QuizTextKey('epreuve', 'a_revoir', {'n'});
-  static const epreuveDecouvertsUn = QuizTextKey('epreuve', 'decouverts_un');
-  static const epreuveDecouverts = QuizTextKey('epreuve', 'decouverts', {'n'});
   static const epreuveVoirResultat = QuizTextKey('epreuve', 'voir_resultat');
   static const epreuveSuivante = QuizTextKey('epreuve', 'suivante');
   static const epreuveSonIndisponible = QuizTextKey(
@@ -1312,91 +1235,10 @@ abstract final class QuizTextKeys {
   );
   static const epreuveArreter = QuizTextKey('epreuve', 'arreter');
   static const epreuveEcouter = QuizTextKey('epreuve', 'ecouter');
-  static const epreuveVersetsPlusUn = QuizTextKey('epreuve', 'versets_plus_un');
-  static const epreuveVersetsPlus = QuizTextKey('epreuve', 'versets_plus', {
-    'n',
-  });
-  static const epreuveAutresVersets = QuizTextKey('epreuve', 'autres_versets');
-  static const epreuveNouveau = QuizTextKey('epreuve', 'nouveau');
   static const epreuveTonChoix = QuizTextKey('epreuve', 'ton_choix');
   static const epreuveBonneReponse = QuizTextKey('epreuve', 'bonne_reponse');
-  static const epreuveResultatFauxTexte = QuizTextKey(
-    'epreuve',
-    'resultat_faux_texte',
-    {'lettre'},
-  );
   static const epreuveResultatFaux = QuizTextKey('epreuve', 'resultat_faux');
-  static const epreuveResultatBonTexte = QuizTextKey(
-    'epreuve',
-    'resultat_bon_texte',
-    {'n', 'sourate'},
-  );
   static const epreuveResultatBon = QuizTextKey('epreuve', 'resultat_bon');
-  static const epreuveCarte = QuizTextKey('epreuve', 'carte', {'sourate'});
-  static const epreuvePartiesRegle = QuizTextKey('epreuve', 'parties_regle', {
-    'n',
-    'seuil',
-  });
-  static const epreuvePartieRevoir = QuizTextKey('epreuve', 'partie_revoir');
-  static const epreuvePartieReprendre = QuizTextKey(
-    'epreuve',
-    'partie_reprendre',
-  );
-  static const epreuvePartiePasser = QuizTextKey('epreuve', 'partie_passer');
-  static const epreuvePartieReussie = QuizTextKey('epreuve', 'partie_reussie');
-  static const epreuvePartie = QuizTextKey('epreuve', 'partie', {
-    'debut',
-    'fin',
-    'n',
-  });
-  static const epreuvePartiesFaitesUne = QuizTextKey(
-    'epreuve',
-    'parties_faites_une',
-    {'n', 'total'},
-  );
-  static const epreuvePartiesFaites = QuizTextKey('epreuve', 'parties_faites', {
-    'n',
-    'total',
-  });
-  static const epreuvePartiesSourate = QuizTextKey(
-    'epreuve',
-    'parties_sourate',
-    {'n', 'versets'},
-  );
-  static const epreuvePartiesTitre = QuizTextKey('epreuve', 'parties_titre', {
-    'n',
-  });
-  static const epreuveRepasser = QuizTextKey('epreuve', 'repasser');
-  static const epreuveReprendre = QuizTextKey('epreuve', 'reprendre');
-  static const epreuveCommencer = QuizTextKey('epreuve', 'commencer');
-  static const epreuveSansAide = QuizTextKey('epreuve', 'sans_aide');
-  static const epreuveFormatTraductionSigne = QuizTextKey(
-    'epreuve',
-    'format_traduction_signe',
-  );
-  static const epreuveFormatTraductionTexte = QuizTextKey(
-    'epreuve',
-    'format_traduction_texte',
-  );
-  static const epreuveFormatTraduction = QuizTextKey(
-    'epreuve',
-    'format_traduction',
-  );
-  static const epreuveFormatArabeSigne = QuizTextKey(
-    'epreuve',
-    'format_arabe_signe',
-  );
-  static const epreuveFormatArabeTexte = QuizTextKey(
-    'epreuve',
-    'format_arabe_texte',
-  );
-  static const epreuveFormatArabe = QuizTextKey('epreuve', 'format_arabe');
-  static const epreuveRegleToutes = QuizTextKey('epreuve', 'regle_toutes', {
-    'n',
-  });
-  static const epreuveRegle = QuizTextKey('epreuve', 'regle', {'n', 'seuil'});
-  static const epreuveAGagner = QuizTextKey('epreuve', 'a_gagner');
-  static const epreuveTitre = QuizTextKey('epreuve', 'titre');
   static const etatsVidesCollectionTexte = QuizTextKey(
     'etats_vides',
     'collection_texte',
@@ -2484,6 +2326,8 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    dialoguesResetVersetsUn,
+    dialoguesResetVersets,
     maitriseEtapeVerset,
     maitriseMedailleJours,
     maitriseMedailleEtapesUne,
@@ -2892,18 +2736,11 @@ abstract final class QuizTextKeys {
     memorisationTuileTexte,
     memorisationTitre,
     partageMessageSourate,
-    bilansEpreuveRateeTexte,
-    bilansEpreuveRateeTitre,
-    bilansEpreuveReussieTexte,
-    bilansEpreuveReussieTitre,
     dialoguesResetMedaillesSouratesUne,
     dialoguesResetMedaillesSourates,
     dialoguesResetSouratesUne,
     dialoguesResetSourates,
     bilansVoirSourate,
-    bilansMedailleEssais,
-    bilansMedailleVersets,
-    bilansMedailleMeilleurScore,
     bilansMedailleSourateTexte,
     bilansMedaillesSouratesVide,
     bilansMedaillesRegleSourates,
@@ -2911,70 +2748,16 @@ abstract final class QuizTextKeys {
     partageImageDecouvreSourates,
     partageImageProgressionSouratesUne,
     partageImageProgressionSourates,
-    epreuveVoirMedaille,
-    epreuveGagnerMedaille,
-    epreuveFicheMedailleGagnee,
-    epreuveFicheMedailleParties,
-    epreuveFicheMedaillePrete,
-    epreuveFicheMedailleVerrou,
-    epreuveFicheMedaille,
-    epreuveRevisionTexte,
-    epreuveRevisionSuivant,
-    epreuveRevisionCompteur,
-    epreuveRevisionTitre,
-    epreuveRetourCollection,
-    epreuveVoirParties,
-    epreuvePartieReussieTexte,
-    epreuvePartieReussieTitre,
-    epreuvePlusTard,
-    epreuveRevoirErreurs,
     epreuveVersetCourt,
-    epreuveRates,
-    epreuveScore,
-    epreuveARevoirUn,
-    epreuveARevoir,
-    epreuveDecouvertsUn,
-    epreuveDecouverts,
     epreuveVoirResultat,
     epreuveSuivante,
     epreuveSonIndisponible,
     epreuveArreter,
     epreuveEcouter,
-    epreuveVersetsPlusUn,
-    epreuveVersetsPlus,
-    epreuveAutresVersets,
-    epreuveNouveau,
     epreuveTonChoix,
     epreuveBonneReponse,
-    epreuveResultatFauxTexte,
     epreuveResultatFaux,
-    epreuveResultatBonTexte,
     epreuveResultatBon,
-    epreuveCarte,
-    epreuvePartiesRegle,
-    epreuvePartieRevoir,
-    epreuvePartieReprendre,
-    epreuvePartiePasser,
-    epreuvePartieReussie,
-    epreuvePartie,
-    epreuvePartiesFaitesUne,
-    epreuvePartiesFaites,
-    epreuvePartiesSourate,
-    epreuvePartiesTitre,
-    epreuveRepasser,
-    epreuveReprendre,
-    epreuveCommencer,
-    epreuveSansAide,
-    epreuveFormatTraductionSigne,
-    epreuveFormatTraductionTexte,
-    epreuveFormatTraduction,
-    epreuveFormatArabeSigne,
-    epreuveFormatArabeTexte,
-    epreuveFormatArabe,
-    epreuveRegleToutes,
-    epreuveRegle,
-    epreuveAGagner,
-    epreuveTitre,
     etatsVidesCollectionTexte,
     etatsVidesCollectionTitre,
     bilansSourateCompleteTexte,

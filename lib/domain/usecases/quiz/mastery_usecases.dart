@@ -130,6 +130,10 @@ class MasteryOverview extends Equatable {
   final bool needsRefresh;
   final DateTime? medalAt;
 
+  /// From the day its first verse was shown to the day of the medal, both
+  /// counted; null without a medal.
+  final int? daysToMedal;
+
   /// The last answer or verse shown; null when not started.
   final DateTime? updatedAt;
 
@@ -145,6 +149,7 @@ class MasteryOverview extends Equatable {
     required this.toCheck,
     required this.needsRefresh,
     required this.medalAt,
+    required this.daysToMedal,
     required this.updatedAt,
   });
 
@@ -186,6 +191,7 @@ class MasteryOverview extends Equatable {
     toCheck,
     needsRefresh,
     medalAt,
+    daysToMedal,
     updatedAt,
   ];
 }
@@ -198,8 +204,13 @@ class MasteryProgress extends Equatable {
   /// The advised surah when none is started: from An-Nas up, the first
   /// without its medal. Null once all are earned.
   final int? suggested;
+  final String? suggestedName;
 
-  const MasteryProgress({required this.started, required this.suggested});
+  const MasteryProgress({
+    required this.started,
+    required this.suggested,
+    required this.suggestedName,
+  });
 
   /// The surah to go on with: something waits today, else the one being
   /// learned, else the one to confirm tomorrow.
@@ -212,7 +223,7 @@ class MasteryProgress extends Equatable {
   }
 
   @override
-  List<Object?> get props => [started, suggested];
+  List<Object?> get props => [started, suggested, suggestedName];
 }
 
 class LoadMasteryUseCase {
@@ -255,6 +266,11 @@ class LoadMasteryUseCase {
       toCheck: count((s) => s.canCheck(today)),
       needsRefresh: verses.any((ayah) => state(ayah).needsRefresh),
       medalAt: medalAt,
+      daysToMedal: medalAt == null
+          ? null
+          : _daysTo(medalAt, [
+              for (final record in records.values) ?record.discoveredAt,
+            ]),
       updatedAt: [for (final record in records.values) record.updatedAt]
           .fold<DateTime?>(
             null,
@@ -276,6 +292,15 @@ class LoadMasteryUseCase {
           ),
       ],
     );
+  }
+
+  static int _daysTo(DateTime medalAt, List<DateTime> discovered) {
+    final earned = LocalDate.fromDateTime(medalAt);
+    final first = [
+      earned,
+      for (final at in discovered) LocalDate.fromDateTime(at),
+    ].reduce((a, b) => b.isBefore(a) ? b : a);
+    return first.daysUntil(earned) + 1;
   }
 
   Future<String> nameOf(int surah) async =>
@@ -317,9 +342,11 @@ class LoadMasteryUseCase {
           today: _clock.today(),
         ),
     ]..sort((a, b) => b.updatedAt!.compareTo(a.updatedAt!));
+    final suggested = suggestedAfter(null, medals.keys.toSet());
     return MasteryProgress(
       started: started,
-      suggested: suggestedAfter(null, medals.keys.toSet()),
+      suggested: suggested,
+      suggestedName: suggested == null ? null : await nameOf(suggested),
     );
   }
 

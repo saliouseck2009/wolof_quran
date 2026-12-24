@@ -17,11 +17,11 @@ import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
+import 'mastery_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
-import 'surah_test_page.dart';
 
 /// FunCollQ: a training on ten surahs, then the summary of a quick round.
 class CollectionGamePage extends StatelessWidget {
@@ -202,9 +202,9 @@ class _CollectionGameState extends State<_CollectionGame> {
     setState(() => _collection = after);
     final surah = after.of(number);
     if (before.completed || !surah.completed) return;
-    final testAvailable = QuizFeatures(
+    final pathOpen = QuizFeatures(
       await widget.services.rules.rules(),
-    ).isAvailable(QuizFeature.surahTest);
+    ).isAvailable(QuizFeature.mastery);
     if (!context.mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -216,7 +216,7 @@ class _CollectionGameState extends State<_CollectionGame> {
           texts: widget.resources.texts,
           answered: state.session.position,
           total: state.session.queue.length,
-          testAvailable: testAvailable,
+          pathOpen: pathOpen,
         ),
       ),
     );
@@ -240,11 +240,11 @@ class SurahCompletedPage extends StatelessWidget {
     required this.texts,
     required this.answered,
     required this.total,
-    this.testAvailable = false,
+    this.pathOpen = false,
   });
 
-  /// « Gagner sa médaille » opens its test.
-  final bool testAvailable;
+  /// « Apprendre ses versets » opens its path.
+  final bool pathOpen;
 
   final CollectedSurah surah;
 
@@ -416,14 +416,14 @@ class SurahCompletedPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (testAvailable) ...[
+                    if (pathOpen) ...[
                       QuizPrimaryButton(
-                        key: const ValueKey('surah-completed-test'),
-                        label: texts.of(QuizTextKeys.epreuveGagnerMedaille),
+                        key: const ValueKey('surah-completed-learn'),
+                        label: texts.of(QuizTextKeys.maitriseApprendre),
                         tone: QuizButtonTone.gold,
                         icon: Icons.workspace_premium_rounded,
                         onPressed: () => Navigator.of(context).pushNamed(
-                          SurahTestPage.routeName,
+                          MasteryPage.routeName,
                           arguments: SurahCardArguments(surah.surah),
                         ),
                       ),
@@ -437,7 +437,7 @@ class SurahCompletedPage extends StatelessWidget {
                               'total': total,
                             })
                           : texts.of(QuizTextKeys.collectionFinTerminer),
-                      tone: testAvailable
+                      tone: pathOpen
                           ? QuizButtonTone.green
                           : QuizButtonTone.gold,
                       onPressed: () => Navigator.of(context).pop(),

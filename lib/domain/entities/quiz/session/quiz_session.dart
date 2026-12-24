@@ -125,8 +125,6 @@ class QuizGameParams extends Equatable {
   /// No help: the screen says what is left to find.
   static const QuizGameParams collection = devine;
 
-  static const QuizGameParams surahTest = devine;
-
   static const QuizGameParams memorisation = devine;
 
   /// No help; a mistake comes back in the path itself, never in the

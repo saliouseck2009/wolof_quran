@@ -9,12 +9,12 @@ import '../../../core/services/tafsir_verse_player.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import 'quiz_text_styles.dart';
 
-enum SurahTestVerseTone { plain, right, wrong }
+enum QuizVerseTone { plain, right, wrong }
 
 /// A verse to read after an answer: its reference, its texts, its
 /// recitation and, when its surah is downloaded, its tafsir.
-class SurahTestVerseCard extends StatelessWidget {
-  const SurahTestVerseCard({
+class QuizVerseCard extends StatelessWidget {
+  const QuizVerseCard({
     super.key,
     required this.surah,
     required this.ayah,
@@ -22,7 +22,7 @@ class SurahTestVerseCard extends StatelessWidget {
     this.french,
     required this.texts,
     required this.audio,
-    this.tone = SurahTestVerseTone.plain,
+    this.tone = QuizVerseTone.plain,
     this.badges = const [],
   });
 
@@ -36,7 +36,7 @@ class SurahTestVerseCard extends StatelessWidget {
   final String? french;
   final QuizTexts texts;
   final ReminderAudio? audio;
-  final SurahTestVerseTone tone;
+  final QuizVerseTone tone;
 
   /// « BONNE RÉPONSE », « NOUVEAU », « TON CHOIX » and their colours.
   final List<(String, Color, Color)> badges;
@@ -45,9 +45,9 @@ class SurahTestVerseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final (border, fill) = switch (tone) {
-      SurahTestVerseTone.plain => (null, c.surface),
-      SurahTestVerseTone.right => (c.success, c.rightCard),
-      SurahTestVerseTone.wrong => (c.error, c.wrongCard),
+      QuizVerseTone.plain => (null, c.surface),
+      QuizVerseTone.right => (c.success, c.rightCard),
+      QuizVerseTone.wrong => (c.error, c.wrongCard),
     };
     return Container(
       padding: const EdgeInsets.all(14),
@@ -114,7 +114,7 @@ class SurahTestVerseCard extends StatelessWidget {
           if (audio case final audio?)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: SurahTestVerseAudio(
+              child: QuizVerseAudio(
                 surah: surah,
                 ayah: ayah,
                 texts: texts,
@@ -128,8 +128,8 @@ class SurahTestVerseCard extends StatelessWidget {
 }
 
 /// « Écouter » and « Écouter le tafsir » of a verse, one sound at a time.
-class SurahTestVerseAudio extends StatefulWidget {
-  const SurahTestVerseAudio({
+class QuizVerseAudio extends StatefulWidget {
+  const QuizVerseAudio({
     super.key,
     required this.surah,
     required this.ayah,
@@ -147,10 +147,10 @@ class SurahTestVerseAudio extends StatefulWidget {
   final bool tafsir;
 
   @override
-  State<SurahTestVerseAudio> createState() => _SurahTestVerseAudioState();
+  State<QuizVerseAudio> createState() => _QuizVerseAudioState();
 }
 
-class _SurahTestVerseAudioState extends State<SurahTestVerseAudio> {
+class _QuizVerseAudioState extends State<QuizVerseAudio> {
   late final Future<TafsirVerseFile?> _tafsir = widget.tafsir
       ? widget.audio.tafsirFile(widget.surah, widget.ayah)
       : Future.value();

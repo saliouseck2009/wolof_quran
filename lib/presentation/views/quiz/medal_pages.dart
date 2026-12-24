@@ -15,7 +15,6 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
-import '../../../domain/repositories/quiz/surah_test_repository.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
@@ -23,6 +22,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
+import 'mastery_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
 import 'recit_page.dart';
@@ -80,36 +80,34 @@ Future<_MedalData> _loadMedal(QuizServices services, String id) async {
   final texts = await services.textsRepository.texts();
   if (id.startsWith('sourate-')) {
     final surah = int.parse(id.substring('sourate-'.length));
-    final tests = services.surahTests!;
-    final overview = await tests.load(surah);
-    final results = await tests.repository.results(surah);
-    final count = (await tests.repository.medals()).length;
-    int sum(int Function(SurahTestResult result) value) =>
-        results.fold(0, (total, result) => total + value(result));
+    final mastery = services.mastery!;
+    final path = await mastery.load(surah);
+    final count = (await mastery.repository.medals()).length;
     return _MedalData(
       MedalView(
         id: id,
         arabic: quran.getSurahNameArabic(surah),
         surah: surah,
-        title: overview.name,
+        title: path.name,
         text: texts.of(QuizTextKeys.bilansMedailleSourateTexte),
-        earnedAt: overview.medalAt,
+        earnedAt: path.medalAt,
         figures: [
+          ('${path.total}', texts.of(QuizTextKeys.maitriseMedailleVersets)),
           (
-            '${sum((r) => r.bestScore)} / ${sum((r) => r.questionCount)}',
-            texts.of(QuizTextKeys.bilansMedailleMeilleurScore),
+            '${path.steps.length}',
+            texts.of(
+              path.steps.length == 1
+                  ? QuizTextKeys.maitriseMedailleEtapesUne
+                  : QuizTextKeys.maitriseMedailleEtapes,
+            ),
           ),
           (
-            '${overview.verseCount}',
-            texts.of(QuizTextKeys.bilansMedailleVersets),
-          ),
-          (
-            '${sum((r) => r.attempts)}',
-            texts.of(QuizTextKeys.bilansMedailleEssais),
+            '${path.daysToMedal ?? 0}',
+            texts.of(QuizTextKeys.maitriseMedailleJours),
           ),
         ],
         shareText: texts.of(QuizTextKeys.partageMessageSourate, {
-          'sourate': overview.name,
+          'sourate': path.name,
         }),
         imageLine: count == 1
             ? texts.of(QuizTextKeys.partageImageProgressionSouratesUne)
@@ -449,7 +447,7 @@ class MedalPage extends StatelessWidget {
                           _OutlineButton(
                             label: texts.of(QuizTextKeys.bilansVoirSourate),
                             onPressed: () => Navigator.of(context).pushNamed(
-                              SurahCardPage.routeName,
+                              MasteryPage.routeName,
                               arguments: SurahCardArguments(surah),
                             ),
                           )
@@ -489,28 +487,33 @@ class MedalsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(List<RecitMedal>, QuizTexts, SurahCollection?)>(
+    return QuizLoading<(List<RecitMedal>, QuizTexts, SurahCollection?, bool)>(
       load: () async {
         final rules = QuizFeatures(await services.rules.rules());
         return (
           await services.medals(),
           await services.textsRepository.texts(),
-          rules.isAvailable(QuizFeature.surahTest) &&
-                  rules.isAvailable(QuizFeature.collection)
+          rules.isAvailable(QuizFeature.mastery)
               ? await services.collection?.call()
               : null,
+          rules.isAvailable(QuizFeature.collection),
         );
       },
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
-        final (medals, texts, collection) = value;
+        final (medals, texts, collection, opensCollection) = value;
         final earned = medals.where((m) => m.earned).length;
         final next = medals
             .where((m) => m.state == MedalState.inProgress)
             .firstOrNull;
         final surahMedals = [
           if (collection != null)
-            ..._surahMedals(context, collection, texts, reload),
+            ..._surahMedals(
+              context,
+              collection,
+              texts,
+              opensCollection && !surahsFirst ? reload : null,
+            ),
         ];
         return Scaffold(
           backgroundColor: c.background,
@@ -680,13 +683,14 @@ class MedalsPage extends StatelessWidget {
     );
   }
 
-  /// The medals of the surah tests: only the earned ones, as 114 coins to
-  /// win would hide them. The collection shows the others.
+  /// The medals of the surahs: only the earned ones, as 114 coins to win
+  /// would hide them. The collection shows the others: [onReturn] is called
+  /// when the player is back from it, null when it is not offered.
   List<Widget> _surahMedals(
     BuildContext context,
     SurahCollection collection,
     QuizTexts texts,
-    VoidCallback reload,
+    VoidCallback? onReturn,
   ) {
     final c = QuizColors.of(context);
     final earned = [
@@ -735,7 +739,7 @@ class MedalsPage extends StatelessWidget {
                   ),
                   style: QuizTextStyles.poppins(size: 13, color: c.inkMuted),
                 ),
-                if (!surahsFirst)
+                if (onReturn != null)
                   QuizTextButton(
                     label: texts.of(QuizTextKeys.jeuxCollectionTitre),
                     color: c.green,
@@ -743,7 +747,7 @@ class MedalsPage extends StatelessWidget {
                       await Navigator.of(
                         context,
                       ).pushNamed(CollectionPage.routeName);
-                      reload();
+                      onReturn();
                     },
                   ),
               ],

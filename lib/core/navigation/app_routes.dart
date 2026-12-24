@@ -27,8 +27,6 @@ import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
-import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
-import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
@@ -251,30 +249,6 @@ class AppRoutes {
         if (args is! MasteryEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: MasteryEndPage(session: args.session),
-          settings: settings,
-        );
-      case SurahTestPage.routeName:
-        if (args is! SurahCardArguments) return _errorRoute(settings);
-        return _materialRoute(
-          view: SurahTestPage(surah: args.surah),
-          settings: settings,
-        );
-      case SurahTestGamePage.routeName:
-        if (args is! SurahTestArguments) return _errorRoute(settings);
-        return _materialRoute(
-          view: SurahTestGamePage(part: args.part),
-          settings: settings,
-        );
-      case SurahTestReviewPage.routeName:
-        if (args is! SurahTestArguments) return _errorRoute(settings);
-        return _materialRoute(
-          view: SurahTestReviewPage(part: args.part),
-          settings: settings,
-        );
-      case SurahTestEndPage.routeName:
-        if (args is! SurahTestEndArguments) return _errorRoute(settings);
-        return _materialRoute(
-          view: SurahTestEndPage(session: args.session),
           settings: settings,
         );
       case MemorisationPage.routeName:

@@ -86,7 +86,6 @@ QuizItem memoItem(
     hint: null,
     context: {
       'format': question.format.id,
-      // Not `choice_refs`, which marks the verses found in a surah test.
       'memo_refs': [for (final i in order) question.refs[i]].join(','),
       if (question.withPrevious) 'previous': '${verse.surah}:${verse.ayah - 1}',
       if (allInZone) 'all_in_zone': 'true',

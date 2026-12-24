@@ -8,8 +8,6 @@ import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
-import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
-import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/manche_bilan_page.dart';
@@ -80,22 +78,6 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     MedalSharePage.routeName => MedalSharePage(
       recitId: (args! as MedalArguments).recitId,
-      services: services,
-    ),
-    SurahTestPage.routeName => SurahTestPage(
-      surah: (args! as SurahCardArguments).surah,
-      services: services,
-    ),
-    SurahTestGamePage.routeName => SurahTestGamePage(
-      part: (args! as SurahTestArguments).part,
-      services: services,
-    ),
-    SurahTestReviewPage.routeName => SurahTestReviewPage(
-      part: (args! as SurahTestArguments).part,
-      services: services,
-    ),
-    SurahTestEndPage.routeName => SurahTestEndPage(
-      session: (args! as SurahTestEndArguments).session,
       services: services,
     ),
     MasteryPage.routeName => MasteryPage(

@@ -6,8 +6,11 @@ import 'package:wolof_quran/domain/entities/quiz/mastery.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
+import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
@@ -18,14 +21,20 @@ void main() {
 
   late QuizGameHarness h;
 
-  Future<void> create(WidgetTester tester) async {
+  Future<void> create(
+    WidgetTester tester, {
+    Set<String> games = const {'collection', 'maitrise'},
+  }) async {
     await tester.runAsync(() async {
       h = await QuizGameHarness.create(
         packIds: ['regles', 'textes', 'recits', 'sourates', 'epreuve'],
-        enabledGames: {'collection', 'maitrise'},
+        enabledGames: games,
       );
       // Cached futures must start outside the fake clock.
       await h.loadMastery(114);
+      await h.masteryItems.verse(114, 1, MasteryDirection.forward);
+      await h.services.quizHome();
+      await h.services.resources();
     });
     addTearDown(() => tester.runAsync(h.dispose));
     tester.view.physicalSize = const Size(390, 1400);
@@ -33,19 +42,29 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  Future<void> open(WidgetTester tester, String route, Object arguments) =>
-      tester.pumpWidget(
-        MaterialApp(
-          key: UniqueKey(),
-          onGenerateInitialRoutes: (_) => [
-            quizTestRoutes(
-              RouteSettings(name: route, arguments: arguments),
-              h.services,
-            ),
-          ],
-          onGenerateRoute: (settings) => quizTestRoutes(settings, h.services),
+  Future<void> open(
+    WidgetTester tester,
+    String route, [
+    Object? arguments,
+    double scale = 1,
+  ]) => tester.pumpWidget(
+    MaterialApp(
+      key: UniqueKey(),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(scale)),
+        child: child!,
+      ),
+      onGenerateInitialRoutes: (_) => [
+        quizTestRoutes(
+          RouteSettings(name: route, arguments: arguments),
+          h.services,
         ),
-      );
+      ],
+      onGenerateRoute: (settings) => quizTestRoutes(settings, h.services),
+    ),
+  );
 
   /// Lets a write started by the page end: its transaction needs the test
   /// to pump, and holds every other access to the database.
@@ -147,7 +166,10 @@ void main() {
       find.text("Découvrir l'étape 1"),
       until: find.text('1 sur 6'),
     );
+    final button = tester.getRect(byKey('discover-next'));
     for (var ayah = 1; ayah < 6; ayah++) {
+      // « Verset précédent » never pushes it from under the finger.
+      expect(tester.getRect(byKey('discover-next')), button);
       expect(byKey('discover-ready'), findsNothing);
       expect(byKey('discover-skip'), findsNothing);
       await tapAndSettle(
@@ -387,5 +409,240 @@ void main() {
       (await tester.runAsync(() => h.loadMastery(114)))!.next,
       MasteryNextKind.discover,
     );
+  });
+
+  testWidgets('from the quiz home to the path, then the medal in the '
+      'collection and among the others', (tester) async {
+    await create(tester);
+    await open(tester, QuizHomePage.routeName);
+    await pumpUntilFound(tester, byKey('home-maitrise'));
+    expect(
+      find.text('Verset par verset, en commençant par An-Nas'),
+      findsOneWidget,
+    );
+    await tapAndSettle(
+      tester,
+      byKey('home-maitrise'),
+      until: find.text('SOURATE 114 · 6 VERSETS'),
+    );
+
+    // A surah whose facts are still to find can be learned.
+    await open(tester, SurahCardPage.routeName, const SurahCardArguments(103));
+    await pumpUntilFound(tester, byKey('surah-medal'));
+    expect(
+      find.text('Apprends la traduction de ses 3 versets'),
+      findsOneWidget,
+    );
+    expect(byKey('surah-find'), findsOneWidget);
+    await tapAndSettle(
+      tester,
+      find.text('Apprendre ses versets'),
+      until: find.text('SOURATE 103 · 3 VERSETS'),
+    );
+
+    await tester.runAsync(() => learnSurah(103));
+    await open(tester, QuizHomePage.routeName);
+    await pumpUntilFound(tester, find.text("Al-'Asr · à confirmer demain"));
+    h.nextDay();
+    await tester.runAsync(() => confirm(103));
+
+    await open(tester, CollectionPage.routeName);
+    await pumpUntilFound(tester, byKey('collection-medals'));
+    await tapAndSettle(
+      tester,
+      byKey('collection-medals'),
+      until: find.text('Sourates du Coran'),
+    );
+    expect(find.text('une médaille par sourate apprise'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Sourates du Coran')).dy,
+      lessThan(tester.getTopLeft(find.text('Récits du Coran')).dy),
+    );
+    await tapAndSettle(
+      tester,
+      find.text("Al-'Asr"),
+      until: find.text('Voir la sourate'),
+    );
+    for (final (value, label) in [
+      ('3', 'versets'),
+      ('1', 'étape'),
+      ('2', 'jours'),
+    ]) {
+      expect(find.text(value), findsOneWidget);
+      expect(find.text(label), findsOneWidget);
+    }
+    await tapAndSettle(
+      tester,
+      find.text('Voir la sourate'),
+      until: find.text('Médaille obtenue le 15 décembre'),
+    );
+  });
+
+  testWidgets('with the path closed, neither its card nor a medal to win', (
+    tester,
+  ) async {
+    await create(tester, games: const {'collection'});
+    await open(tester, QuizHomePage.routeName);
+    await pumpUntilFound(tester, byKey('home-collection'));
+    expect(byKey('home-maitrise'), findsNothing);
+    await open(tester, SurahCardPage.routeName, const SurahCardArguments(112));
+    await pumpUntilFound(tester, find.text('SOURATE 112'));
+    expect(byKey('surah-medal'), findsNothing);
+    expect(byKey('surah-learn'), findsNothing);
+  });
+
+  group('320 wide, text ×2:', () {
+    void small(WidgetTester tester) =>
+        tester.view.physicalSize = const Size(320, 640);
+
+    Future<void> shows(
+      WidgetTester tester,
+      String route,
+      Object? arguments,
+      Finder ready,
+    ) async {
+      await written(tester);
+      await open(tester, route, arguments, 2);
+      await pumpUntilFound(tester, ready);
+      expect(tester.takeException(), isNull, reason: route);
+    }
+
+    testWidgets('long verses asked both ways, and their answers', (
+      tester,
+    ) async {
+      await create(tester);
+      small(tester);
+      // 8:60 among the long verses of its step, then in the other way.
+      final step = (await tester.runAsync(() async {
+        final found = (await h.masteryContent()).stepOf(8, 60);
+        await h.masteryRepository.discover([
+          for (final ayah in found.verses) KnowledgeKey.verse(8, ayah),
+        ]);
+        return found;
+      }))!;
+      final ref = StartMasteryUseCase.stepRef(step);
+      for (final arabicChoices in [false, true]) {
+        await shows(
+          tester,
+          MasteryGamePage.routeName,
+          MasteryGameArguments.practice(step),
+          question,
+        );
+        final session = (await tester.runAsync(
+          () => h.progress.inProgress(QuizSessionKind.masteryPractice, ref),
+        ))!;
+        final item = session.items[session.current!.itemIndex];
+        expect(item.context['format'], arabicChoices ? 'B' : 'A');
+        final button = byKey('answer-${item.correctIndex}');
+        await tester.ensureVisible(button);
+        await tester.pump();
+        await tester.tapAt(
+          tester.getRect(button).topCenter + const Offset(0, 30),
+        );
+        await pumpUntilFound(tester, byKey('mastery-continue'));
+        expect(find.text('Bonne réponse !'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        // The other verses of the step, up to the second way.
+        await written(tester);
+        await tester.runAsync(() async {
+          var left = await h.startMastery.practice(step);
+          while (left?.current != null &&
+              left!.items[left.current!.itemIndex].context['format'] == 'A') {
+            left = (await h.answer(
+              left,
+              correct: true,
+              recorder: h.recordMastery,
+            )).session;
+          }
+        });
+      }
+    });
+
+    testWidgets('the ends, the medal, its image and the medals', (
+      tester,
+    ) async {
+      await create(tester);
+      small(tester);
+      Future<QuizSession> play(
+        Future<QuizSession?> start, {
+        required bool right,
+      }) async {
+        var session = (await start)!;
+        while (session.current != null) {
+          session = (await h.answer(
+            session,
+            correct: right,
+            recorder: h.recordMastery,
+          )).session;
+        }
+        return session;
+      }
+
+      final step = (await tester.runAsync(
+        h.masteryContent.call,
+      ))!.plan.stepsOf(103).single;
+      for (final (game, title) in [
+        (
+          () async {
+            await h.masteryRepository.discover([
+              for (final ayah in step.verses) KnowledgeKey.verse(103, ayah),
+            ]);
+            return play(h.startMastery.practice(step), right: true);
+          },
+          'Étape 1 apprise !',
+        ),
+        (
+          () {
+            h.nextDay();
+            return play(h.startMastery.confirm(103), right: false);
+          },
+          "Rien n'est perdu",
+        ),
+        (
+          () async {
+            await play(h.startMastery.practice(step), right: true);
+            h.nextDay();
+            return play(h.startMastery.confirm(103), right: true);
+          },
+          'NOUVELLE MÉDAILLE',
+        ),
+        (
+          () {
+            h.nextDay(31);
+            return play(h.startMastery.check(103), right: false);
+          },
+          'À rafraîchir',
+        ),
+      ]) {
+        await written(tester);
+        final session = (await tester.runAsync(game))!;
+        await shows(
+          tester,
+          MasteryEndPage.routeName,
+          MasteryEndArguments(session),
+          find.text(title),
+        );
+      }
+      await shows(
+        tester,
+        MedalPage.routeName,
+        MedalArguments.surah(103),
+        find.text("Al-'Asr"),
+      );
+      await shows(
+        tester,
+        MedalSharePage.routeName,
+        MedalArguments.surah(103),
+        find.text('Versets appris · 1 médaille de sourate'),
+      );
+      await shows(
+        tester,
+        MedalsPage.routeName,
+        null,
+        find.text('Mes médailles'),
+      );
+      await tester.scrollUntilVisible(find.text('Sourates du Coran'), 300);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

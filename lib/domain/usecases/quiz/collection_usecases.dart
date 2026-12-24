@@ -9,10 +9,10 @@ import '../../entities/quiz/progress/progress_rules.dart';
 import '../../entities/quiz/progress/review_card.dart';
 import '../../entities/quiz/session/quiz_session.dart';
 import '../../entities/quiz/surah_facts_catalog.dart';
+import '../../repositories/quiz/mastery_repository.dart';
 import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/surah_facts_repository.dart';
-import '../../repositories/quiz/surah_test_repository.dart';
 
 enum SurahCollectionState { toDiscover, inProgress, completed }
 
@@ -28,7 +28,7 @@ class CollectedSurah extends Equatable {
   /// The facts to find, in order, and whether they are.
   final Map<SurahFactKind, bool> facts;
 
-  /// When the medal of its test was earned.
+  /// When its medal was earned: the player knows all its verses.
   final DateTime? medalAt;
 
   const CollectedSurah({
@@ -81,16 +81,16 @@ class SurahCollection extends Equatable {
 class LoadCollectionUseCase {
   final SurahFactsRepository _facts;
   final QuizProgressRepository _progress;
-  final SurahTestRepository? _tests;
+  final MasteryRepository? _mastery;
 
-  LoadCollectionUseCase(this._facts, this._progress, [this._tests]);
+  LoadCollectionUseCase(this._facts, this._progress, [this._mastery]);
 
   /// Null when the `sourates` pack is not installed.
   Future<SurahCollection?> call() async {
     final catalog = await _facts.catalog();
     if (catalog == null) return null;
     final found = await _progress.correctKnowledgeKeys('sourate:');
-    final medals = await _tests?.medals() ?? const <int, DateTime>{};
+    final medals = await _mastery?.medals() ?? const <int, DateTime>{};
     return SurahCollection([
       for (var surah = 1; surah <= SurahFactsCatalog.surahCount; surah++)
         CollectedSurah(

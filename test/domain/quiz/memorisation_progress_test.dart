@@ -174,9 +174,9 @@ void main() {
     },
   );
 
-  test('memorisation verses are not « découverts » of the tests', () async {
+  test('memorisation teaches no verse of the mastery path', () async {
     await play(await start());
-    expect(await h.surahTestRepository.discoveredVerses(), isEmpty);
+    expect(await h.masteryRepository.allVerses(), isEmpty);
   });
 
   test('« Recommencer à zéro » erases the memorisation', () async {

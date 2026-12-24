@@ -1,7 +1,6 @@
 import '../../domain/entities/quiz/mastery.dart';
 import '../../domain/entities/quiz/memorisation.dart';
 import '../../domain/entities/quiz/session/quiz_session.dart';
-import '../../domain/entities/quiz/surah_test.dart';
 import '../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../domain/usecases/quiz/question_pool.dart';
 
@@ -59,19 +58,6 @@ class SurahCardArguments {
   final int surah;
 
   const SurahCardArguments(this.surah);
-}
-
-class SurahTestArguments {
-  final SurahTestPart part;
-
-  const SurahTestArguments(this.part);
-}
-
-class SurahTestEndArguments {
-  /// The finished test.
-  final QuizSession session;
-
-  const SurahTestEndArguments(this.session);
 }
 
 class MasteryStepArguments {

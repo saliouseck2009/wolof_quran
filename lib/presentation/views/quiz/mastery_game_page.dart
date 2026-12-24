@@ -14,7 +14,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-import '../../widgets/quiz/surah_test_verse_card.dart';
+import '../../widgets/quiz/quiz_verse_card.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
 import 'mastery_page.dart';
@@ -292,11 +292,11 @@ class _MasteryGameState extends State<_MasteryGame> {
     final refs = item.context['refs']!.split(',');
     final chosen = state.chosenIndex;
 
-    Widget card(int i, SurahTestVerseTone tone, (String, Color, Color) badge) {
+    Widget card(int i, QuizVerseTone tone, (String, Color, Color) badge) {
       final [surah, ayah] = refs[i].split(':').map(int.parse).toList();
       return Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: SurahTestVerseCard(
+        child: QuizVerseCard(
           key: ValueKey('verse-${refs[i]}'),
           surah: surah,
           ayah: ayah,
@@ -332,13 +332,13 @@ class _MasteryGameState extends State<_MasteryGame> {
                 ),
                 text: _consequence(state, item, right),
               ),
-              card(item.correctIndex, SurahTestVerseTone.right, (
+              card(item.correctIndex, QuizVerseTone.right, (
                 _texts.of(QuizTextKeys.epreuveBonneReponse),
                 c.success,
                 c.onFill,
               )),
               if (!right && chosen != null)
-                card(chosen, SurahTestVerseTone.wrong, (
+                card(chosen, QuizVerseTone.wrong, (
                   _texts.of(QuizTextKeys.epreuveTonChoix),
                   c.error,
                   c.onFill,

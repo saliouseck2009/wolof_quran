@@ -14,7 +14,7 @@ import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-import '../../widgets/quiz/surah_test_verse_card.dart';
+import '../../widgets/quiz/quiz_verse_card.dart';
 import 'collection_page.dart';
 import 'mastery_game_page.dart';
 import 'mastery_texts.dart';
@@ -689,7 +689,7 @@ class _DiscoverState extends State<_Discover> {
   KnowledgeKey _key(int ayah) => KnowledgeKey.verse(_step.surah, ayah);
 
   Future<void> _shown() async {
-    if (_step.verses.contains(_ayah)) {
+    if (_step.verses.contains(_ayah) && !widget.verses.seen.contains(_ayah)) {
       await widget.mastery.repository.discover([_key(_ayah)]);
     }
   }
@@ -786,7 +786,7 @@ class _DiscoverState extends State<_Discover> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                SurahTestVerseCard(
+                QuizVerseCard(
                   key: ValueKey('verse-$ref'),
                   surah: surah,
                   ayah: _ayah,
@@ -826,24 +826,33 @@ class _DiscoverState extends State<_Discover> {
                         : QuizButtonTone.green,
                     onPressed: last ? _ready : () => _go(_ayah + 1),
                   ),
-                  if (_ayah > _step.start || (known && !last))
+                  // Their room is kept from the first verse: the button
+                  // above must not move under the finger.
+                  if (_step.end > _step.start)
                     Wrap(
-                      alignment: WrapAlignment.spaceBetween,
+                      alignment: known
+                          ? WrapAlignment.spaceBetween
+                          : WrapAlignment.center,
                       children: [
-                        if (_ayah > _step.start)
-                          QuizTextButton(
+                        Visibility.maintain(
+                          visible: _ayah > _step.start,
+                          child: QuizTextButton(
                             key: const ValueKey('discover-previous'),
                             label: texts.of(
                               QuizTextKeys.maitriseVersetPrecedent,
                             ),
                             onPressed: () => _go(_ayah - 1),
                           ),
-                        if (known && !last)
-                          QuizTextButton(
-                            key: const ValueKey('discover-skip'),
-                            label: ready,
-                            color: c.green,
-                            onPressed: _ready,
+                        ),
+                        if (known)
+                          Visibility.maintain(
+                            visible: !last,
+                            child: QuizTextButton(
+                              key: const ValueKey('discover-skip'),
+                              label: ready,
+                              color: c.green,
+                              onPressed: _ready,
+                            ),
                           ),
                       ],
                     ),

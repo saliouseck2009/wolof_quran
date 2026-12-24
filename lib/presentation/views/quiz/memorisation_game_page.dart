@@ -17,7 +17,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-import '../../widgets/quiz/surah_test_verse_card.dart';
+import '../../widgets/quiz/quiz_verse_card.dart';
 import 'manche_page.dart';
 import 'memorisation_page.dart';
 import 'quiz_loading.dart';
@@ -170,7 +170,7 @@ class _MemorisationGameState extends State<_MemorisationGame> {
         if (audio != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: SurahTestVerseAudio(
+            child: QuizVerseAudio(
               key: ValueKey('listen-${item.questionId}'),
               surah: link.surah,
               ayah: link.ayah,
@@ -218,13 +218,13 @@ class _MemorisationGameState extends State<_MemorisationGame> {
 
     Widget card(
       String ref,
-      SurahTestVerseTone tone, [
+      QuizVerseTone tone, [
       (String, Color, Color)? badge,
     ]) {
       final numbers = ref.split(':').map(int.parse).toList();
       return Padding(
         padding: const EdgeInsets.only(top: 12),
-        child: SurahTestVerseCard(
+        child: QuizVerseCard(
           key: ValueKey('verse-$ref'),
           surah: numbers[0],
           ayah: numbers[1],
@@ -272,24 +272,24 @@ class _MemorisationGameState extends State<_MemorisationGame> {
                       ),
               ),
               if (next) ...[
-                card(shown, SurahTestVerseTone.plain, (
+                card(shown, QuizVerseTone.plain, (
                   _texts.of(QuizTextKeys.memorisationVersetAffiche),
                   c.greenLight,
                   c.greenInk,
                 )),
-                card(answer, SurahTestVerseTone.right, (
+                card(answer, QuizVerseTone.right, (
                   _texts.of(QuizTextKeys.memorisationVersetSuivant),
                   c.success,
                   c.onFill,
                 )),
                 if (!right && chosen != null)
-                  card(refs[chosen], SurahTestVerseTone.wrong, (
+                  card(refs[chosen], QuizVerseTone.wrong, (
                     _texts.of(QuizTextKeys.epreuveTonChoix),
                     c.error,
                     c.onFill,
                   )),
               ] else
-                card(shown, SurahTestVerseTone.right),
+                card(shown, QuizVerseTone.right),
             ],
           ),
         ),

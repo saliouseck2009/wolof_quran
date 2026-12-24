@@ -478,7 +478,7 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 | P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | ffabcda | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
 | P2 | Base version 11 et enregistrement | Fait (24/12) | d2c2dad | Table `quiz_mastery`, une ligne par savoir (`verset:67:3`, plus tard `numero:67`). `recordAnswer` y écrit l'état et la médaille dans la transaction de la réponse ; ce qui n'est pas su revient en fin de partie, ajouté dans la même transaction. Entretien (I3) : `check_step`, `check_on`, 30, 90 puis 180 jours (`regles.maitrise.entretien_jours`), dix versets au plus par contrôle ; une erreur redemande le verset le lendemain, sans toucher à la médaille. Confirmation par vingt versets au plus. Une partie finie perd ses textes quand la suivante commence. Migrations testées depuis v4, v5, v6, v8, v9 et v10 |
 | P3 | Écrans | Fait (24/12) | ef31319 | Quatre pages : la sourate et ses étapes, la découverte verset par verset (arabe, traduction, écoute, explication en wolof), la partie, la fin (étape apprise, versets confirmés, médaille, versets à reprendre). Un verset est découvert dès qu'il est affiché. La partie montre « 3 versets sus sur 7 » au lieu des points, et les quatre choix en arabe dans le sens français → arabe. Le dernier résultat reste affiché pendant l'ouverture de la page de fin (tous les jeux). Parcours testé de bout en bout sur deux jours |
-| P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | À faire | | |
+| P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | Fait (24/12) | COMMIT_P4 | Carte « Apprendre une sourate » en tête des jeux ; fiche de la sourate : la médaille et « Apprendre ses versets », sans exiger les autres savoirs (M4) ; « Mes médailles » et image partagée tirées du parcours (versets, étapes, jours). Fonction distante `maitrise` à la place d'`epreuve`, qui reste fermée. L'ancienne épreuve est retirée : écrans, cas d'usage, 61 textes et ses réglages ; ses tables restent, vides, et « Tout recommencer » les vide toujours. « Tout recommencer » annonce les versets appris, et ne dépend plus du contenu installé. Trois pages du parcours ajoutées aux tests de tailles et de thème sombre |
 
 ### Point d'arrêt A · parcours de maîtrise (23/12/2026)
 
@@ -1051,86 +1051,28 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `dialogues.reset_memorisation` / `_un` | {n} versets testés en mémorisation / 1 verset testé en mémorisation | FunReset |
 | `reglages.groupe_recitation` (modifiée) | RÉCITATION DANS LES JEUX | FunReglages |
 | `reglages.hors_connexion_texte_lots` (modifiée) | Extraits de Devine et juz téléchargés | FunReglages |
-| `epreuve.titre` | Épreuve de la sourate | Épreuve et médaille (C2, C3) |
-| `epreuve.a_gagner` | MÉDAILLE À GAGNER | Épreuve et médaille (C2, C3) |
-| `epreuve.regle` | {n} questions sur ses versets. Réussis-en au moins {seuil} pour gagner la médaille. | Épreuve et médaille (C2, C3) |
-| `epreuve.regle_toutes` | {n} questions sur ses versets. Réussis-les toutes pour gagner la médaille. | Épreuve et médaille (C2, C3) |
-| `epreuve.format_arabe` | Le verset en arabe | Épreuve et médaille (C2, C3) |
-| `epreuve.format_arabe_texte` | Choisis sa bonne traduction | Épreuve et médaille (C2, C3) |
-| `epreuve.format_arabe_signe` | ع → Fr | Épreuve et médaille (C2, C3) |
-| `epreuve.format_traduction` | La traduction | Épreuve et médaille (C2, C3) |
-| `epreuve.format_traduction_texte` | Retrouve le verset en arabe | Épreuve et médaille (C2, C3) |
-| `epreuve.format_traduction_signe` | Fr → ع | Épreuve et médaille (C2, C3) |
-| `epreuve.sans_aide` | Pas de coup de pouce pendant l'épreuve. Tu peux la repasser autant que tu veux. | Épreuve et médaille (C2, C3) |
-| `epreuve.commencer` | Commencer l'épreuve | Épreuve et médaille (C2, C3) |
-| `epreuve.reprendre` | Reprendre l'épreuve | Épreuve et médaille (C2, C3) |
-| `epreuve.repasser` | Repasser l'épreuve | Épreuve et médaille (C2, C3) |
-| `epreuve.parties_titre` | ÉPREUVE EN {n} PARTIES | Épreuve et médaille (C2, C3) |
-| `epreuve.parties_sourate` | Sourate {n} · {versets} versets | Épreuve et médaille (C2, C3) |
-| `epreuve.parties_faites` | {n} parties sur {total} · la médaille à la dernière | Épreuve et médaille (C2, C3) |
-| `epreuve.parties_faites_une` | {n} partie sur {total} · la médaille à la dernière | Épreuve et médaille (C2, C3) |
-| `epreuve.partie` | Partie {n} · versets {debut} à {fin} | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_reussie` | Réussie | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_passer` | Passer | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_reprendre` | Reprendre | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_revoir` | Revoir | Épreuve et médaille (C2, C3) |
-| `epreuve.parties_regle` | {n} questions par partie, {seuil} bonnes réponses pour la réussir. | Épreuve et médaille (C2, C3) |
-| `epreuve.carte` | {sourate} · Un verset | Épreuve et médaille (C2, C3) |
 | `epreuve.resultat_bon` | Bonne réponse ! | Épreuve et médaille (C2, C3) |
-| `epreuve.resultat_bon_texte` | {sourate}, verset {n} | Épreuve et médaille (C2, C3) |
 | `epreuve.resultat_faux` | Pas cette fois | Épreuve et médaille (C2, C3) |
-| `epreuve.resultat_faux_texte` | La bonne réponse était la {lettre} | Épreuve et médaille (C2, C3) |
 | `epreuve.bonne_reponse` | BONNE RÉPONSE | Épreuve et médaille (C2, C3) |
 | `epreuve.ton_choix` | TON CHOIX | Épreuve et médaille (C2, C3) |
-| `epreuve.nouveau` | NOUVEAU | Épreuve et médaille (C2, C3) |
-| `epreuve.autres_versets` | Découvre aussi les autres versets | Épreuve et médaille (C2, C3) |
-| `epreuve.versets_plus` | +{n} versets | Épreuve et médaille (C2, C3) |
-| `epreuve.versets_plus_un` | +1 verset | Épreuve et médaille (C2, C3) |
 | `epreuve.ecouter` | Écouter | Épreuve et médaille (C2, C3) |
 | `epreuve.arreter` | Arrêter | Épreuve et médaille (C2, C3) |
 | `epreuve.son_indisponible` | La récitation n'est pas disponible pour l'instant. | Épreuve et médaille (C2, C3) |
 | `epreuve.suivante` | Question suivante | Épreuve et médaille (C2, C3) |
 | `epreuve.voir_resultat` | Voir mon résultat | Épreuve et médaille (C2, C3) |
-| `epreuve.decouverts` | +{n} versets découverts | Épreuve et médaille (C2, C3) |
-| `epreuve.decouverts_un` | +1 verset découvert | Épreuve et médaille (C2, C3) |
-| `epreuve.a_revoir` | {n} versets à revoir demain | Épreuve et médaille (C2, C3) |
-| `epreuve.a_revoir_un` | 1 verset à revoir demain | Épreuve et médaille (C2, C3) |
-| `epreuve.score` | {n} / {total} | Épreuve et médaille (C2, C3) |
-| `epreuve.rates` | Les versets ratés · envoyés en révision | Épreuve et médaille (C2, C3) |
 | `epreuve.verset_court` | v. {n} | Épreuve et médaille (C2, C3) |
-| `epreuve.revoir_erreurs` | Revoir mes erreurs | Épreuve et médaille (C2, C3) |
-| `epreuve.plus_tard` | Plus tard | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_reussie_titre` | Partie {n} réussie ! | Épreuve et médaille (C2, C3) |
-| `epreuve.partie_reussie_texte` | {score} bonnes réponses sur {total}. | Épreuve et médaille (C2, C3) |
-| `epreuve.voir_parties` | Voir les parties | Épreuve et médaille (C2, C3) |
-| `epreuve.retour_collection` | Retour à la collection | Épreuve et médaille (C2, C3) |
-| `epreuve.revision_titre` | Mes erreurs | Épreuve et médaille (C2, C3) |
-| `epreuve.revision_compteur` | {n} sur {total} | Épreuve et médaille (C2, C3) |
-| `epreuve.revision_suivant` | Verset suivant | Épreuve et médaille (C2, C3) |
-| `epreuve.revision_texte` | Lis et écoute chaque verset, puis repasse l'épreuve. | Épreuve et médaille (C2, C3) |
-| `epreuve.fiche_medaille` | La médaille | Épreuve et médaille (C2, C3) |
-| `epreuve.fiche_medaille_verrou` | Après tous les savoirs : une épreuve sur ses versets | Épreuve et médaille (C2, C3) |
-| `epreuve.fiche_medaille_prete` | Une épreuve de {n} questions sur ses versets | Épreuve et médaille (C2, C3) |
-| `epreuve.fiche_medaille_parties` | Une épreuve en {n} parties sur ses versets | Épreuve et médaille (C2, C3) |
-| `epreuve.fiche_medaille_gagnee` | Obtenue le {date} | Épreuve et médaille (C2, C3) |
-| `epreuve.gagner_medaille` | Gagner sa médaille | Épreuve et médaille (C2, C3) |
-| `epreuve.voir_medaille` | Voir sa médaille | Épreuve et médaille (C2, C3) |
-| `partage.image_progression_sourates` | Épreuve réussie · {n} médailles de sourates | Épreuve et médaille (C2, C3) |
-| `partage.image_progression_sourates_une` | Épreuve réussie · 1 médaille de sourate | Épreuve et médaille (C2, C3) |
+| `partage.image_progression_sourates` | Versets appris · {n} médailles de sourates | Épreuve et médaille (C2, C3) |
+| `partage.image_progression_sourates_une` | Versets appris · 1 médaille de sourate | Épreuve et médaille (C2, C3) |
 | `partage.image_decouvre_sourates` | Apprends les sourates du Coran avec le tafsir en wolof | Épreuve et médaille (C2, C3) |
 | `bilans.medailles_groupe_sourates` | Sourates du Coran | Épreuve et médaille (C2, C3) |
-| `bilans.medailles_regle_sourates` | une médaille par épreuve réussie | Épreuve et médaille (C2, C3) |
-| `bilans.medailles_sourates_vide` | Trouve les savoirs d'une sourate, puis passe son épreuve. | Épreuve et médaille (C2, C3) |
-| `bilans.medaille_sourate_texte` | Tu as réussi l'épreuve de cette sourate : tu connais ses versets, pas seulement son nom. | Épreuve et médaille (C2, C3) |
-| `bilans.medaille_meilleur_score` | meilleur score | Épreuve et médaille (C2, C3) |
-| `bilans.medaille_versets` | versets | Épreuve et médaille (C2, C3) |
-| `bilans.medaille_essais` | essais | Épreuve et médaille (C2, C3) |
+| `bilans.medailles_regle_sourates` | une médaille par sourate apprise | Épreuve et médaille (C2, C3) |
+| `bilans.medailles_sourates_vide` | Apprends la traduction de tous les versets d'une sourate pour gagner sa médaille. | Épreuve et médaille (C2, C3) |
+| `bilans.medaille_sourate_texte` | Tu connais la traduction de tous ses versets, et tu l'as confirmé un autre jour. | Épreuve et médaille (C2, C3) |
 | `bilans.voir_sourate` | Voir la sourate | Épreuve et médaille (C2, C3) |
 | `dialogues.reset_sourates` | {n} sourates complétées | Épreuve et médaille (C2, C3) |
 | `dialogues.reset_sourates_une` | 1 sourate complétée | Épreuve et médaille (C2, C3) |
 | `dialogues.reset_medailles_sourates` | {n} médailles de sourates | Épreuve et médaille (C2, C3) |
 | `dialogues.reset_medailles_sourates_une` | 1 médaille de sourate | Épreuve et médaille (C2, C3) |
-| `bilans.epreuve_ratee_texte` | Il en faut {seuil} pour réussir l'épreuve. Revois ces versets, puis repasse-la. (changée : sans « de {sourate} », qui demandait une élision) | Épreuve ratée (C2) |
 | `collection.tuile_compte` | {n} / {total} | Collection (C1) |
 | `collection.completees` | {n} sourates complétées | Collection (C1) |
 | `collection.completees_une` | 1 sourate complétée | Collection (C1) |
@@ -1396,6 +1338,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `maitrise.medaille_etapes` | étapes | Parcours de maîtrise (P3) |
 | `maitrise.medaille_etapes_une` | étape | Parcours de maîtrise (P3) |
 | `maitrise.medaille_jours` | jours | Parcours de maîtrise (P3) |
+| `dialogues.reset_versets` / `_un` | {n} versets appris / 1 verset appris | Tout recommencer (P4) |
 
 ## Manques de contenu constatés
 

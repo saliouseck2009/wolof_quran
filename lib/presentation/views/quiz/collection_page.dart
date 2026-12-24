@@ -8,17 +8,18 @@ import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
-import '../../../domain/usecases/quiz/surah_test_usecases.dart';
+import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
+import 'mastery_page.dart';
+import 'mastery_texts.dart';
 import 'medal_pages.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
-import 'surah_test_page.dart';
 
 enum _CollectionFilter { all, inProgress, juzAmma, toDiscover }
 
@@ -49,7 +50,7 @@ class _CollectionPageState extends State<CollectionPage> {
         (await services.rules.rules()).collectionQuestionCount,
         QuizFeatures(
           await services.rules.rules(),
-        ).isAvailable(QuizFeature.surahTest),
+        ).isAvailable(QuizFeature.mastery),
       ),
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
@@ -637,20 +638,20 @@ class SurahCardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(CollectedSurah, QuizTexts, SurahTestOverview?)>(
+    return QuizLoading<(CollectedSurah, QuizTexts, MasteryOverview?)>(
       load: () async {
         final rules = QuizFeatures(await services.rules.rules());
         return (
           (await services.collection!())!.of(surah),
           await services.textsRepository.texts(),
-          rules.isAvailable(QuizFeature.surahTest)
-              ? await services.surahTests?.load(surah)
+          rules.isAvailable(QuizFeature.mastery)
+              ? await services.mastery?.load(surah)
               : null,
         );
       },
       builder: (context, value, reload) {
         final c = QuizColors.of(context);
-        final (card, texts, test) = value;
+        final (card, texts, path) = value;
         final missing = card.missing;
         return Scaffold(
           backgroundColor: c.background,
@@ -689,21 +690,19 @@ class SurahCardPage extends StatelessWidget {
                                   found: entry.value,
                                 ),
                               ),
-                            if (test != null)
+                            if (path != null)
                               Padding(
                                 padding: const EdgeInsets.only(top: 12),
                                 child: SurahFactTile(
                                   key: const ValueKey('surah-medal'),
                                   title: texts.of(
-                                    QuizTextKeys.epreuveFicheMedaille,
+                                    QuizTextKeys.maitriseFicheMedaille,
                                   ),
-                                  subtitle: _medalText(card, test, texts),
-                                  found: card.medalAt != null,
-                                  icon: card.medalAt != null
+                                  subtitle: _medalText(path, texts),
+                                  found: path.medalAt != null,
+                                  icon: path.medalAt != null
                                       ? Icons.workspace_premium_rounded
-                                      : card.completed
-                                      ? Icons.emoji_events_outlined
-                                      : Icons.lock_outline_rounded,
+                                      : Icons.emoji_events_outlined,
                                 ),
                               ),
                           ],
@@ -744,22 +743,26 @@ class SurahCardPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                         ],
-                        if (missing == null && test != null) ...[
+                        if (path != null) ...[
                           QuizPrimaryButton(
-                            key: const ValueKey('surah-test'),
+                            key: const ValueKey('surah-learn'),
                             label: texts.of(
-                              card.medalAt == null
-                                  ? QuizTextKeys.epreuveGagnerMedaille
-                                  : QuizTextKeys.epreuveVoirMedaille,
+                              path.medalAt != null
+                                  ? QuizTextKeys.maitriseVoirMedaille
+                                  : path.started
+                                  ? QuizTextKeys.maitriseContinuer
+                                  : QuizTextKeys.maitriseApprendre,
                             ),
-                            tone: QuizButtonTone.gold,
+                            tone: missing == null
+                                ? QuizButtonTone.gold
+                                : QuizButtonTone.green,
                             icon: Icons.workspace_premium_rounded,
                             onPressed: () async {
                               await Navigator.of(context).pushNamed(
-                                card.medalAt == null
-                                    ? SurahTestPage.routeName
+                                path.medalAt == null
+                                    ? MasteryPage.routeName
                                     : MedalPage.routeName,
-                                arguments: card.medalAt == null
+                                arguments: path.medalAt == null
                                     ? SurahCardArguments(surah)
                                     : MedalArguments.surah(surah),
                               );
@@ -789,23 +792,18 @@ class SurahCardPage extends StatelessWidget {
   }
 }
 
-String _medalText(
-  CollectedSurah card,
-  SurahTestOverview test,
-  QuizTexts texts,
-) => card.medalAt != null
-    ? texts.of(QuizTextKeys.epreuveFicheMedailleGagnee, {
-        'date': medalDate(card.medalAt!),
-      })
-    : !card.completed
-    ? texts.of(QuizTextKeys.epreuveFicheMedailleVerrou)
-    : test.parts.length > 1
-    ? texts.of(QuizTextKeys.epreuveFicheMedailleParties, {
-        'n': test.parts.length,
-      })
-    : texts.of(QuizTextKeys.epreuveFicheMedaillePrete, {
-        'n': test.parts.single.questionCount,
-      });
+String _medalText(MasteryOverview path, QuizTexts texts) =>
+    switch (path.medalAt) {
+      final earned? => texts.of(QuizTextKeys.maitriseFicheGagnee, {
+        'date': medalDate(earned),
+      }),
+      null when path.started => confirmedText(
+        texts,
+        path.confirmed,
+        path.total,
+      ),
+      null => texts.of(QuizTextKeys.maitriseFicheACommencer, {'n': path.total}),
+    };
 
 class _SurahCardHeader extends StatelessWidget {
   const _SurahCardHeader({required this.card, required this.texts});

@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_config.dart';
 import '../../../domain/entities/practice/practice_summary.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
+import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
@@ -22,6 +24,8 @@ import 'after_listening_pages.dart';
 import 'challenge_page.dart';
 import 'collection_page.dart';
 import 'duel_page.dart';
+import 'mastery_page.dart';
+import 'mastery_texts.dart';
 import 'memorisation_page.dart';
 import 'performance_achievements_page.dart';
 import 'performance_page.dart';
@@ -228,6 +232,31 @@ class _HomeView extends StatelessWidget {
                   const SizedBox(height: QuizCardGrid.gap),
                   QuizCardGrid(
                     children: [
+                      if (home.mastery case final mastery?)
+                        QuizGameCard(
+                          key: const ValueKey('home-maitrise'),
+                          icon: Icons.workspace_premium_rounded,
+                          title: texts.of(QuizTextKeys.maitriseTuileTitre),
+                          subtitle: switch (mastery) {
+                            MasteryProgress(:final current?) => masteryTileText(
+                              texts,
+                              current,
+                            ),
+                            MasteryProgress(:final suggestedName?) => texts.of(
+                              QuizTextKeys.maitriseTuileDebut,
+                              {'sourate': suggestedName},
+                            ),
+                            _ => texts.of(QuizTextKeys.maitriseTuileFini),
+                          },
+                          onTap: () => open(
+                            MasteryPage.routeName,
+                            SurahCardArguments(
+                              mastery.current?.surah ??
+                                  mastery.suggested ??
+                                  mastery.started.first.surah,
+                            ),
+                          ),
+                        ),
                       if (features.isAvailable(QuizFeature.afterListening))
                         AfterListeningTile(texts: texts, open: open),
                       if (features.isAvailable(QuizFeature.quickRound))

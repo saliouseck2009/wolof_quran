@@ -287,6 +287,9 @@ class ResetSummary {
   final int surahs;
   final int surahMedals;
 
+  /// Verses learned on the mastery path.
+  final int learnedVerses;
+
   /// Verses asked in the memorisation game.
   final int memorisedVerses;
 
@@ -299,6 +302,7 @@ class ResetSummary {
     required this.dueReviews,
     this.surahs = 0,
     this.surahMedals = 0,
+    this.learnedVerses = 0,
     this.memorisedVerses = 0,
     this.challengeRecord = false,
   });
@@ -317,6 +321,12 @@ class ResetSummary {
       surahs: collection?.completedCount ?? 0,
       surahMedals:
           collection?.surahs.where((s) => s.medalAt != null).length ?? 0,
+      learnedVerses: [
+        for (final surah
+            in (await services.mastery?.repository.allVerses() ?? const {})
+                .values)
+          ...surah.values.where((verse) => verse.state.isLearned),
+      ].length,
       memorisedVerses: memoLastByVerse(
         await services.progress.lastAnswers('memo:'),
       ).length,
@@ -356,6 +366,12 @@ class ResetSheet extends StatelessWidget {
             ? texts.of(QuizTextKeys.dialoguesResetMedaillesSouratesUne)
             : texts.of(QuizTextKeys.dialoguesResetMedaillesSourates, {
                 'n': s.surahMedals,
+              }),
+      if (s.learnedVerses > 0)
+        s.learnedVerses == 1
+            ? texts.of(QuizTextKeys.dialoguesResetVersetsUn)
+            : texts.of(QuizTextKeys.dialoguesResetVersets, {
+                'n': s.learnedVerses,
               }),
       if (s.memorisedVerses > 0)
         s.memorisedVerses == 1

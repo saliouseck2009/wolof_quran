@@ -304,6 +304,19 @@ void main() {
     expect(await h.database.db.query(QuizSchema.answers), hasLength(12));
   });
 
+  test('the medal shows in the collection, with the days it took', () async {
+    await learn(103);
+    expect((await h.loadMastery(103)).daysToMedal, isNull);
+    h.nextDay(4);
+    await play(await h.startMastery.confirm(103));
+    expect((await h.loadMastery(103)).daysToMedal, 5);
+    final asr = (await h.collection())!.of(103);
+    expect(asr.medalAt, h.now.toUtc());
+    // The medal asks for none of the facts of the collection.
+    expect(asr.foundCount, 0);
+    expect((await h.loadMastery.all()).suggestedName, 'An-Nas');
+  });
+
   test('« Recommencer à zéro » empties the path', () async {
     await learn(114);
     await h.progress.clear();

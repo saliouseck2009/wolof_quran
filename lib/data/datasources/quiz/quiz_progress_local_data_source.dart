@@ -10,9 +10,7 @@ import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/progress/review_card.dart';
 import '../../../domain/entities/quiz/progress/review_scheduler.dart';
 import '../../../domain/entities/quiz/progress/round_rules.dart';
-import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
-import '../../../domain/entities/quiz/surah_test.dart';
 import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
 import '../../models/quiz/quiz_session_model.dart';
 import 'quiz_mastery_rows.dart';
@@ -151,17 +149,6 @@ class QuizProgressLocalDataSource {
         'answered_at': nowMs,
         'local_date': command.localDate.toIso(),
       });
-
-      // The verses shown by a surah test question are discovered.
-      for (final ref in (item.context['choice_refs'] ?? '').split(',')) {
-        final verse = ref.split(':').map(int.tryParse).toList();
-        if (verse.length != 2 || verse.contains(null)) continue;
-        await txn.insert(QuizSchema.discoveredVerses, {
-          'surah': verse[0],
-          'ayah': verse[1],
-          'first_seen_at': nowMs,
-        }, conflictAlgorithm: ConflictAlgorithm.ignore);
-      }
 
       // 2. The review card of the knowledge.
       var card = await _cardIn(txn, key);
@@ -476,76 +463,6 @@ class QuizProgressLocalDataSource {
         nowMs: nowMs,
       );
     }
-    if (session.kind == QuizSessionKind.surahTest && firsts.isNotEmpty) {
-      await _saveSurahTest(
-        txn,
-        session: session,
-        score: firsts.where((outcome) => outcome.isCorrect).length,
-        questions: firsts.length,
-        nowMs: nowMs,
-      );
-    }
-  }
-
-  /// The result of a surah test, and its medal once every part frozen with
-  /// the game is passed. A part passed once stays passed, a medal earned
-  /// stays earned.
-  Future<void> _saveSurahTest(
-    DatabaseExecutor txn, {
-    required QuizSession session,
-    required int score,
-    required int questions,
-    required int nowMs,
-  }) async {
-    final part = SurahTestPart.parse(session.ref);
-    const where = 'surah = ? AND start_ayah = ? AND end_ayah = ?';
-    List<Object?> key(SurahTestPart part) => [part.surah, part.start, part.end];
-    await txn.insert(QuizSchema.surahTests, {
-      'surah': part.surah,
-      'start_ayah': part.start,
-      'end_ayah': part.end,
-      'updated_at': nowMs,
-    }, conflictAlgorithm: ConflictAlgorithm.ignore);
-    final before = (await txn.query(
-      QuizSchema.surahTests,
-      where: where,
-      whereArgs: key(part),
-    )).single;
-    final threshold = (session.context['threshold'] as num?)?.toDouble() ?? 0.8;
-    final passed = score >= SurahTestRules.passScore(threshold, questions);
-    final firstPassedAt =
-        before['first_passed_at'] as int? ?? (passed ? nowMs : null);
-    await txn.update(
-      QuizSchema.surahTests,
-      {
-        'attempts': (before['attempts']! as int) + 1,
-        'last_score': score,
-        'best_score': math.max(before['best_score']! as int, score),
-        'question_count': questions,
-        'first_passed_at': firstPassedAt,
-        'review_pending': firstPassedAt == null ? 1 : 0,
-        'updated_at': nowMs,
-      },
-      where: where,
-      whereArgs: key(part),
-    );
-    if (firstPassedAt == null) return;
-    final parts = [
-      for (final ref in session.context['parts'] as List? ?? [session.ref])
-        SurahTestPart.parse('$ref'),
-    ];
-    for (final other in parts) {
-      final rows = await txn.query(
-        QuizSchema.surahTests,
-        where: '$where AND first_passed_at IS NOT NULL',
-        whereArgs: key(other),
-      );
-      if (rows.isEmpty) return;
-    }
-    await txn.insert(QuizSchema.surahMedals, {
-      'surah': part.surah,
-      'earned_at': nowMs,
-    }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   Future<QuizSession?> latestSession(QuizSessionKind kind, String ref) async {

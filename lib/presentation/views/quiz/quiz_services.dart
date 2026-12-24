@@ -23,10 +23,7 @@ import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../domain/usecases/quiz/reset_quiz_usecase.dart';
-import '../../../domain/usecases/quiz/surah_test_usecases.dart';
-import '../../../domain/repositories/quiz/epreuve_repository.dart';
 import '../../../domain/repositories/quiz/mastery_repository.dart';
-import '../../../domain/repositories/quiz/surah_test_repository.dart';
 import '../../../core/services/reminder_audio.dart';
 import '../../../service_locator.dart';
 
@@ -54,7 +51,6 @@ class QuizServices {
   final LoadRecitOverviewUseCase recitOverview;
   final LoadCollectionUseCase? collection;
   final StartCollectionUseCase? startCollection;
-  final SurahTestServices? surahTests;
   final MasteryServices? mastery;
   final MemorisationServices? memorisation;
   final ChallengeServices? challenge;
@@ -83,7 +79,6 @@ class QuizServices {
     required this.recitOverview,
     this.collection,
     this.startCollection,
-    this.surahTests,
     this.mastery,
     this.memorisation,
     this.challenge,
@@ -106,27 +101,6 @@ class QuizServices {
       vibrations: quizSettings.vibrations,
     );
   }
-}
-
-/// What the surah tests use besides the engine.
-class SurahTestServices {
-  final SurahTestRepository repository;
-  final EpreuveRepository epreuve;
-  final LoadSurahTestUseCase load;
-  final StartSurahTestUseCase start;
-  final LoadSurahTestMistakesUseCase mistakes;
-
-  /// The recitation; null when it is not available (tests).
-  final ReminderAudio? Function() audio;
-
-  const SurahTestServices({
-    required this.repository,
-    required this.epreuve,
-    required this.load,
-    required this.start,
-    required this.mistakes,
-    required this.audio,
-  });
 }
 
 /// What the mastery path uses besides the engine.

@@ -13,6 +13,7 @@ import '../practice_activity_usecases.dart';
 import 'challenge_usecases.dart';
 import 'collection_usecases.dart';
 import 'daily_question_usecases.dart';
+import 'mastery_usecases.dart';
 import 'memorisation_usecases.dart';
 import 'quiz_game_usecases.dart';
 import 'recit_overview_usecase.dart';
@@ -61,6 +62,10 @@ class QuizHome extends Equatable {
   /// Whether the duel can be played.
   final bool duel;
 
+  /// The surahs whose verses are being learned; null when the path is
+  /// closed.
+  final MasteryProgress? mastery;
+
   const QuizHome({
     required this.state,
     required this.practice,
@@ -73,6 +78,7 @@ class QuizHome extends Equatable {
     this.memorisation,
     this.challengeRecord,
     this.duel = false,
+    this.mastery,
   });
 
   @override
@@ -89,6 +95,7 @@ class QuizHome extends Equatable {
     memorisation?.$2,
     challengeRecord,
     duel,
+    mastery,
   ];
 }
 
@@ -103,6 +110,7 @@ class LoadQuizHomeUseCase {
   final LoadCollectionUseCase? _collection;
   final LoadMemorisationUseCase? _memorisation;
   final LoadChallengeUseCase? _challenge;
+  final LoadMasteryUseCase? _mastery;
 
   LoadQuizHomeUseCase(
     this._recits,
@@ -113,9 +121,11 @@ class LoadQuizHomeUseCase {
     LoadCollectionUseCase? collection,
     LoadMemorisationUseCase? memorisation,
     LoadChallengeUseCase? challenge,
+    LoadMasteryUseCase? mastery,
   }) : _collection = collection,
        _memorisation = memorisation,
        _challenge = challenge,
+       _mastery = mastery,
        _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
        _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
 
@@ -163,6 +173,9 @@ class LoadQuizHomeUseCase {
       duel:
           features.isAvailable(QuizFeature.duel) &&
           await _challenge?.call() != null,
+      mastery: features.isAvailable(QuizFeature.mastery)
+          ? await _mastery?.all()
+          : null,
     );
   }
 }

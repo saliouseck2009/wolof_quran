@@ -21,8 +21,6 @@ import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_progress_repository.dart';
 import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
-import 'package:wolof_quran/data/repositories/quiz/surah_test_repository_impl.dart';
-import 'package:wolof_quran/domain/usecases/quiz/surah_test_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/mastery_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
@@ -89,37 +87,9 @@ class QuizGameHarness {
   late final LoadCollectionUseCase collection = LoadCollectionUseCase(
     surahFacts,
     progress,
-    surahTestRepository,
+    masteryRepository,
   );
-  late final SurahTestRepositoryImpl surahTestRepository =
-      SurahTestRepositoryImpl(() async => database.db);
   late final EpreuveRepositoryImpl epreuve = EpreuveRepositoryImpl(dist.store);
-
-  /// Seed of the surah test drawn next.
-  int testSeed = 23;
-
-  SurahTestServices get surahTests => SurahTestServices(
-    repository: surahTestRepository,
-    epreuve: epreuve,
-    load: LoadSurahTestUseCase(
-      epreuve,
-      surahFacts,
-      surahTestRepository,
-      progress,
-      rules,
-    ),
-    start: StartSurahTestUseCase(
-      epreuve,
-      surahTestRepository,
-      QuizTextsRepositoryImpl(dist.store),
-      progress,
-      rules,
-      clock,
-      random: Random(testSeed),
-    ),
-    mistakes: LoadSurahTestMistakesUseCase(progress),
-    audio: () => null,
-  );
 
   /// Seed of the games of the mastery path.
   int masterySeed = 41;
@@ -372,10 +342,10 @@ extension QuizGameHarnessServices on QuizGameHarness {
         collection: collection,
         memorisation: memorisation.load,
         challenge: challenge.load,
+        mastery: loadMastery,
       ),
       collection: collection,
       startCollection: startCollection,
-      surahTests: surahTests,
       mastery: mastery,
       memorisation: memorisation,
       challenge: challenge,
