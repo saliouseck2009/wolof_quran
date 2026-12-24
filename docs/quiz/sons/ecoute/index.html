@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sons du quiz</title>
+<meta name="claude:search" content="Page d'écoute pour choisir les sons d'un quiz : bonne réponse, erreur et médaille. Quatre versions courtes de chaque son, en bois et en papier, à jouer et à comparer, puis une partie d'essai avec les sons choisis. Fond clair, vert et or, avec une pièce qui tourne.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Amiri:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F4EC,#10201D);--card:light-dark(#fff,#1A2E2A);--ink:light-dark(#1C2B28,#EEF3F1);--soft:light-dark(#55605D,#A9BAB5);
+--line:light-dark(#DDE3E1,#2E4640);--green:light-dark(#00695F,#5CC3B2);--on:light-dark(#fff,#0B2521);
+--ok:light-dark(#1E7A50,#6FD3A1);--okbg:light-dark(#DFF5E9,#17402F);--no:light-dark(#B03A2B,#F0998B);--nobg:light-dark(#FBE7E2,#4A231D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+header{background:#00695F;color:#fff}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
+header p{max-width:60ch;margin:0}
+section>div,footer>div,header>div{max-width:1080px;margin:auto}
+section>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,48px);align-items:center}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:26px;line-height:1.15;margin:0 0 4px}
+section p{margin:0 0 16px;color:var(--soft)}
+.scene{height:150px;display:grid;place-items:center;perspective:700px}
+.rep{display:flex;gap:14px;align-items:center;width:100%;max-width:330px;padding:16px 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;font-weight:600}
+.rep b{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-size:15px}
+.ok .rep{background:var(--okbg);border-color:var(--ok)}.ok .rep b{background:var(--ok);color:var(--card)}
+.no .rep{background:var(--nobg);border-color:var(--no)}.no .rep b{background:var(--no);color:var(--card)}
+.piece{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FAE3A6,#F2D27A 45%,#E8B83A);border:7px solid #E8B83A;box-shadow:inset 0 0 0 3px #B8861A55,0 8px 0 #B8861A55;color:#3A2A08;font:700 42px/1 Amiri,serif}
+.piece{transform-style:preserve-3d}.piece span{backface-visibility:hidden}
+/* As in the app: two turns in 1.1 s, and the name is never seen from behind. */
+.go .piece{animation:tour 1.1s cubic-bezier(.215,.61,.355,1),grandit .55s cubic-bezier(.34,1.56,.64,1)}
+.go .rep{animation:saut .32s ease-out}
+@keyframes tour{from{rotate:y 720deg}to{rotate:y 0deg}}
+@keyframes grandit{from{scale:.2}}
+@keyframes saut{40%{transform:translateY(-7px)}}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 14px 8px 8px}
+li:has(input:checked){border-color:var(--green)}
+button{font:600 16px Poppins,system-ui,sans-serif;border:0;cursor:pointer;min-height:48px;border-radius:14px;background:var(--green);color:var(--on);padding:0 20px}
+li button{width:52px;height:52px;flex:none;padding:0;display:grid;place-items:center}
+svg{width:22px;height:22px;fill:currentColor}
+label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:52px}
+label span{flex:1;line-height:1.3}label small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.vide label{padding-left:6px;min-height:40px}
+input{width:24px;height:24px;flex:none;accent-color:var(--green)}
+:focus-visible{outline:3px solid #E8B83A;outline-offset:2px}
+footer{background:#00695F;color:#fff}
+footer button{background:#F6D06A;color:#3A2A08}
+footer .b{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+footer .b button+button{background:#ffffff26;color:#fff}
+output{font-weight:700;font-size:20px;display:block;margin-top:6px}
+#msg{min-height:24px;margin:0}
+@media(max-width:700px){section>div{grid-template-columns:minmax(0,1fr)}.scene{height:auto;padding:6px 0 0}}
+@media(prefers-reduced-motion:reduce){.go .piece,.go .rep{animation:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Choisis les sons du quiz</h1>
+<p>Quatre versions pour chaque moment, sans musique. Écoute-les plutôt sur ton téléphone : c’est son haut-parleur qui les jouera dans l'app. Je t’ai déjà coché une proposition, tout en bois.</p>
+</div></header>
+<main id="main"></main>
+<footer><div>
+<h2>Écoute une partie avec tes choix</h2>
+<p>Trois bonnes réponses, une erreur, puis la médaille : c’est en les répétant qu’on sait si un son lasse.</p>
+<div class="b"><button id="partie">Écouter une partie</button><button id="copier">Copier mes choix</button></div>
+Tes choix<output id="choix"></output>
+<p id="msg" role="status"></p>
+</div></footer>
+<script>
+{
+const MOMENTS=[
+ {id:'juste',nom:'Juste',titre:'Bonne réponse',texte:'Le son le plus entendu : court et léger.',scene:'<div class="rep"><b>A</b><span>La famille de Pharaon</span></div>',
+  v:[['a','Deux petits coups de bois','Rapides, le second plus clair'],['b','Un seul coup de bois','Le plus court des quatre'],['c','Feuille, puis bois','Un papier passe, un petit coup'],['d','Coup de tampon','Un cachet posé sur du papier']]},
+ {id:'faux',nom:'Faux',titre:'Mauvaise réponse',texte:'Le plus doux des trois, pour ne pas décourager.',scene:'<div class="rep"><b>B</b><span>Un groupe de pêcheurs</span></div>',
+  v:[['a','Un coup étouffé','Du bois sourd, bref'],['b','Deux coups étouffés','Le second plus grave'],['c','Papier froissé','Aucun coup, juste la feuille'],['d','Coup de gomme','Deux frottements, comme pour effacer']]},
+ {id:'medaille',nom:'Médaille',titre:'Médaille gagnée',texte:'Rare, donc plus long : il suit la pièce qui tourne.',scene:'<div class="piece" lang="ar"><span>نوح</span></div>',
+  v:[['a','Les tours en bois','Un coup à chaque tour, un plein à l’arrêt'],['b','Le sceau','Un papier se déroule, le cachet tombe'],['c','La pluie de confettis','La pièce se pose, puis ça crépite'],['d','La pièce sur la table','Elle tourne et se pose, avec un léger métal']]}];
+const $=i=>document.getElementById(i),KEY='sons-quiz';
+let choix={juste:'a',faux:'a',medaille:'a'};
+try{const s=JSON.parse(localStorage.getItem(KEY));for(const m of MOMENTS)if(s&&(s[m.id]==='0'||m.v.some(v=>v[0]===s[m.id])))choix[m.id]=s[m.id]}catch{}
+const radio=(m,v)=>`<input type="radio" name="${m.id}" id="${m.id}-${v}" value="${v}" ${choix[m.id]===v?'checked':''}>`;
+$('main').innerHTML=MOMENTS.map(m=>`<section><div><div><h2>${m.titre}</h2><p>${m.texte}</p><div class="scene" id="scene-${m.id}">${m.scene}</div></div><ul>${
+ m.v.map(([k,n,d])=>`<li><button data-m="${m.id}" data-v="${k}" aria-label="Écouter ${m.nom} ${k.toUpperCase()}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><label><span><b>${k.toUpperCase()}. ${n}</b><small>${d}</small></span>${radio(m,k)}</label></li>`).join('')
+ }<li class="vide"><label><span>Aucun son à ce moment</span>${radio(m,'0')}</label></li></ul></div></section>`).join('');
+const phrase=()=>MOMENTS.map(m=>m.nom+' '+(choix[m.id]==='0'?'sans son':choix[m.id].toUpperCase())).join(', ');
+const montre=()=>{$('choix').textContent=phrase()};montre();
+// One player only: a phone lets a script replay the player that a tap started.
+const son=new Audio();let scene=null,minuteur=0;
+const anime=()=>{if(!scene)return;const s=$('scene-'+scene);s.classList.remove('go','ok','no');void s.offsetWidth;s.classList.add('go');
+ if(scene!=='medaille')s.classList.add(scene==='juste'?'ok':'no')};
+son.addEventListener('playing',anime);
+const joue=(m,v)=>{scene=m;if(v==='0'){anime();return}son.src=m+'-'+v+'.wav';
+ son.play().catch(e=>{if(e.name!=='AbortError')$('msg').textContent='Le son n’a pas pu être lu. Touche encore le bouton.'})};
+const arrete=()=>{clearTimeout(minuteur);$('partie').textContent='Écouter une partie'};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){arrete();$('msg').textContent='';joue(b.dataset.m,b.dataset.v)}});
+document.addEventListener('change',e=>{if(e.target.type!=='radio')return;choix[e.target.name]=e.target.value;montre();try{localStorage.setItem(KEY,JSON.stringify(choix))}catch{}});
+$('partie').addEventListener('click',()=>{if($('partie').textContent==='Arrêter'){arrete();son.pause();return}
+ const suite=['juste','juste','faux','juste','medaille'],noms={juste:'Bonne réponse',faux:'Erreur',medaille:'Médaille !'};let i=0;$('partie').textContent='Arrêter';
+ const pas=()=>{const m=suite[i++];$('msg').textContent=noms[m];joue(m,choix[m]);minuteur=setTimeout(i<suite.length?pas:()=>{arrete();$('msg').textContent=''},i<suite.length?1700:2300)};pas()});
+$('copier').addEventListener('click',()=>{navigator.clipboard.writeText(phrase()).then(()=>{$('msg').textContent='Copié : colle-les dans la conversation.'},()=>{$('msg').textContent='Copie refusée : écris-moi simplement la ligne ci-dessus.'})});
+}
+</script>
+</body>
+</html>

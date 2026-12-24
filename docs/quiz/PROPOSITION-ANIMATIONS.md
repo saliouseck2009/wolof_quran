@@ -1,6 +1,6 @@
 # Animer le quiz comme un vrai jeu
 
-Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 à N3 codés le 24/12**, style à juger sur téléphone. N4 (sons) attend les fichiers choisis par Saliou.
+Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 à N3 codés le 24/12**, style à juger sur téléphone. N4 (sons) : candidats prêts, Saliou doit choisir.
 
 ## 1. Avant N1
 
@@ -44,7 +44,11 @@ En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. A
 1. **N1 (codé le 24/12)** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). Le point d'arrêt prévu ici a été levé par Saliou le 24/12, faute de temps pour essayer.
 2. **N2 (codé le 24/12)** : pages, accueil, fins de partie, médailles et badges.
 3. **N3 (codé le 24/12)** : parcours de maîtrise, numéros, Défi, Duel.
-4. **N4** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
+4. **N4 (candidats prêts le 24/12)** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
+   - `sons/make_sounds.py` fabrique douze sons par calcul, quatre par moment (juste, faux, médaille) : rien n'est enregistré ni téléchargé, donc aucun droit à demander. Bois et papier, sans mélodie ni note qui tient ; seule la médaille D a un léger bruit de pièce, éteint aussitôt pour ne pas rappeler une cloche.
+   - Les fichiers `.wav` ne sont pas dans le dépôt : la commande `python3 make_sounds.py` les refait à l'identique dans `sons/ecoute/`, à côté de la page d'écoute.
+   - Contrôlé par la mesure, **pas à l'oreille** : durée, volume égal entre les versions d'un même moment (mesuré au-dessus de 500 Hz, comme un haut-parleur de téléphone), aucune saturation, coups de la médaille calés sur la pièce (100, 227, 407 et 900 ms).
+   - Après le choix : les trois fichiers dans l'app, un réglage pour les couper, jamais pendant une récitation, et le mode silencieux du téléphone respecté.
 
 Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune ne doit donc tourner sans fin, et chaque écran est aussi testé avec les animations réduites.
 

@@ -1,0 +1,339 @@
+"""Makes the candidate sounds of the quiz (step N4), by computation only.
+
+Nothing is recorded, downloaded or sampled: the files belong to the project.
+Every sound imitates wood, paper or a coin, with no melody and no ringing
+note, as decided in PROPOSITION-ANIMATIONS.md (A2).
+
+Usage: python3 make_sounds.py [output folder, `ecoute` by default]
+The same seed always gives the same files. Python alone, no package.
+"""
+
+import math
+import random
+import struct
+import sys
+import wave
+from pathlib import Path
+
+RATE = 44100
+
+# How a piece of wood vibrates: (frequency ratio, level, decay ratio). The
+# ratios are not harmonic and the decays are short, so no note is heard.
+WOOD = [
+    (1.00, 1.00, 1.00),
+    (1.47, 0.55, 0.72),
+    (2.09, 0.42, 0.52),
+    (2.76, 0.30, 0.40),
+    (3.90, 0.16, 0.26),
+    (5.40, 0.09, 0.18),
+]
+
+
+class Sound:
+    """A mono sound, built by adding pieces at a time in milliseconds."""
+
+    def __init__(self, length_ms, seed):
+        self.data = [0.0] * int(RATE * length_ms / 1000)
+        self.random = random.Random(seed)
+
+    def add(self, at_ms, samples, level=1.0):
+        start = int(RATE * at_ms / 1000)
+        for i, value in enumerate(samples[: max(0, len(self.data) - start)]):
+            self.data[start + i] += value * level
+
+    # The pieces ---------------------------------------------------------
+
+    def modes(self, at, freq, decay_ms, level=1.0, table=WOOD):
+        """A struck solid: damped vibrations that start together."""
+        count = int(RATE * decay_ms * 7 / 1000)
+        out = [0.0] * count
+        attack = RATE * 0.0007
+        for ratio, gain, damp in table:
+            f = freq * ratio * (1 + self.random.uniform(-0.012, 0.012))
+            if f > 14000:
+                continue
+            step = 2 * math.pi * f / RATE
+            fall = math.exp(-1000 / (decay_ms * damp * RATE))
+            env = gain
+            for i in range(count):
+                out[i] += env * math.sin(step * i)
+                env *= fall
+        for i in range(min(count, int(attack))):
+            out[i] *= i / attack
+        self.add(at, out, level)
+
+    def noise(self, at, length_ms, low, high, shape, level=1.0):
+        """Filtered noise; [shape] gives the level from 0 to 1 in time."""
+        count = int(RATE * length_ms / 1000)
+        raw = [self.random.uniform(-1, 1) for _ in range(count)]
+        raw = band(raw, low, high)
+        self.add(at, [v * shape(i / count) for i, v in enumerate(raw)], level)
+
+    def tap(self, at, freq, decay_ms=22, level=1.0, hard=0.5):
+        """A knock on wood, with the short noise of the contact."""
+        self.modes(at, freq, decay_ms, level)
+        self.noise(
+            at, 9, 700, 2500 + 5000 * hard, lambda t: (1 - t) ** 4, level * hard
+        )
+
+    def crackle(self, at, length_ms, density, shape, level=1.0, low=1400, high=7500):
+        """Paper that moves: many tiny folds, most of them faint."""
+        count = int(RATE * length_ms / 1000)
+        out = [0.0] * count
+        for _ in range(int(density * length_ms / 1000)):
+            where = self.random.random()
+            start = int(where * count)
+            size = int(RATE * self.random.uniform(0.0003, 0.0028))
+            force = min(self.random.expovariate(3.2), 1.0) * shape(where)
+            for i in range(min(size, count - start)):
+                out[start + i] += (
+                    force * self.random.uniform(-1, 1) * (1 - i / size) ** 2
+                )
+        self.add(at, band(out, low, high), level)
+
+    def room(self):
+        """A few early echoes, so that it does not sound glued to the ear."""
+        dry = list(self.data)
+        for delay_ms, gain in ((7.3, 0.13), (12.9, 0.09), (21.7, 0.055)):
+            delay = int(RATE * delay_ms / 1000)
+            for i in range(delay, len(dry)):
+                self.data[i] += dry[i - delay] * gain
+
+
+def biquad(samples, kind, freq, q=0.707):
+    w = 2 * math.pi * min(freq, RATE * 0.45) / RATE
+    cos, alpha = math.cos(w), math.sin(w) / (2 * q)
+    if kind == "low":
+        b0, b1, b2 = (1 - cos) / 2, 1 - cos, (1 - cos) / 2
+    else:
+        b0, b1, b2 = (1 + cos) / 2, -(1 + cos), (1 + cos) / 2
+    a0, a1, a2 = 1 + alpha, -2 * cos, 1 - alpha
+    x1 = x2 = y1 = y2 = 0.0
+    out = []
+    for x in samples:
+        y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0
+        x2, x1, y2, y1 = x1, x, y1, y
+        out.append(y)
+    return out
+
+
+def band(samples, low, high):
+    return biquad(biquad(samples, "high", low), "low", high)
+
+
+def bump(t):
+    return math.sin(math.pi * t) ** 1.5
+
+
+# A right answer: light and quick, heard many times in a game. -----------
+
+
+def right_a():
+    """Two quick knocks on light wood."""
+    s = Sound(330, 11)
+    s.tap(0, 980, 20, 0.75, 0.5)
+    s.tap(92, 1240, 24, 1.0, 0.55)
+    return s
+
+
+def right_b():
+    """One clear knock."""
+    s = Sound(260, 12)
+    s.tap(0, 1120, 30, 1.0, 0.45)
+    s.modes(0, 560, 18, 0.35)
+    return s
+
+
+def right_c():
+    """A paper flicked, then a light knock."""
+    s = Sound(380, 13)
+    s.noise(0, 120, 1500, 6500, lambda t: t**2 * (1 - t) * 4, 0.30)
+    s.crackle(0, 130, 900, lambda t: 0.3 + t, 0.9)
+    s.tap(128, 1050, 22, 0.9, 0.5)
+    return s
+
+
+def right_d():
+    """A small stamp on paper: approved."""
+    s = Sound(320, 14)
+    s.crackle(0, 26, 1200, lambda t: t, 0.5)
+    s.modes(24, 235, 30, 0.8)
+    s.modes(24, 640, 20, 0.75)
+    s.noise(24, 40, 900, 4200, lambda t: (1 - t) ** 3, 0.55)
+    s.crackle(75, 90, 500, lambda t: 1 - t, 0.35)
+    return s
+
+
+# A wrong answer: soft and low, it must never feel like a punishment. -----
+
+
+def wrong_a():
+    """One muffled knock."""
+    s = Sound(280, 21)
+    s.modes(0, 410, 26, 1.0)
+    s.noise(0, 14, 400, 1500, lambda t: (1 - t) ** 3, 0.35)
+    return s
+
+
+def wrong_b():
+    """Two muffled knocks, the second one lower."""
+    s = Sound(420, 22)
+    for at, freq, level in ((0, 520, 0.85), (135, 400, 1.0)):
+        s.modes(at, freq, 24, level)
+        s.noise(at, 12, 400, 1700, lambda t: (1 - t) ** 3, 0.3 * level)
+    return s
+
+
+def wrong_c():
+    """A sheet of paper crumpled a little."""
+    s = Sound(420, 23)
+    s.crackle(0, 330, 1100, bump, 1.0, 900, 5200)
+    s.noise(0, 330, 900, 3200, bump, 0.08)
+    return s
+
+
+def wrong_d():
+    """Two strokes of an eraser."""
+    s = Sound(420, 24)
+    for at, low, high, level in ((0, 900, 3000, 1.0), (170, 700, 2400, 0.8)):
+        s.noise(at, 130, low, high, bump, 0.55 * level)
+        s.crackle(at, 130, 700, bump, 0.4 * level, low, high * 1.4)
+    return s
+
+
+# A medal: the coin of the app lies flat to the eye, on one side or the
+# other, at 100, 227 and 407 ms, then stops about 900 ms after the page
+# opens; confetti fall until 2000 ms. -------------------------------------
+
+TURNS = (100, 227, 407)
+LANDS = 900
+
+
+def medal_a():
+    """A knock at each turn of the coin, then a full one when it stops."""
+    s = Sound(1500, 31)
+    for i, at in enumerate(TURNS):
+        s.tap(at, 820 + 130 * i, 20, 0.40 + 0.08 * i, 0.4)
+    s.tap(LANDS - 230, 1000, 20, 0.5, 0.4)
+    s.tap(LANDS, 760, 38, 1.0, 0.5)
+    s.modes(LANDS, 380, 45, 0.55)
+    return s
+
+
+def medal_b():
+    """A paper unrolled, then a seal pressed on it."""
+    s = Sound(1500, 32)
+    s.noise(60, 700, 1300, 5200, lambda t: bump(t) * (0.6 + 0.4 * t), 0.16)
+    s.crackle(60, 720, 900, lambda t: 0.4 + 0.6 * bump(t), 0.75)
+    s.modes(LANDS, 175, 48, 0.8)
+    s.modes(LANDS, 470, 34, 0.9)
+    s.noise(LANDS, 60, 600, 3200, lambda t: (1 - t) ** 3, 0.55)
+    s.crackle(LANDS + 90, 260, 380, lambda t: (1 - t) ** 2, 0.4)
+    return s
+
+
+def medal_c():
+    """A knock when the coin stops, then confetti that patter down."""
+    s = Sound(2000, 33)
+    s.tap(LANDS - 110, 940, 20, 0.6, 0.45)
+    s.tap(LANDS, 760, 38, 1.0, 0.5)
+    s.modes(LANDS, 380, 42, 0.5)
+    for _ in range(46):
+        t = s.random.random() ** 1.4
+        s.tap(
+            LANDS + 90 + 850 * t,
+            s.random.uniform(1700, 3600),
+            s.random.uniform(4, 9),
+            s.random.uniform(0.05, 0.24) * (1 - 0.7 * t),
+            0.5,
+        )
+    s.crackle(LANDS + 60, 850, 300, lambda t: 1 - t, 0.22)
+    return s
+
+
+# A coin held by the table: it clinks and stops at once, unlike a bell.
+COIN = [
+    (1.00, 0.55, 1.00),
+    (1.61, 0.45, 0.85),
+    (2.43, 0.35, 0.65),
+    (3.37, 0.22, 0.45),
+]
+
+
+def medal_d():
+    """A coin that turns on a wooden table and settles."""
+    s = Sound(1500, 34)
+    at, gap, level = 100.0, 165.0, 0.55
+    while at < LANDS - 14:
+        s.modes(at, 2350 + s.random.uniform(-90, 90), 17, level * 0.75, COIN)
+        s.tap(at, 900 + s.random.uniform(-60, 60), 14, level * 0.55, 0.4)
+        at += gap
+        gap = max(gap * 0.80, 17)
+        level = max(level * 0.93, 0.2)
+    s.modes(LANDS, 2300, 24, 0.45, COIN)
+    s.tap(LANDS, 700, 32, 0.9, 0.45)
+    s.modes(LANDS, 350, 36, 0.4)
+    return s
+
+
+SOUNDS = {
+    "juste-a": right_a,
+    "juste-b": right_b,
+    "juste-c": right_c,
+    "juste-d": right_d,
+    "faux-a": wrong_a,
+    "faux-b": wrong_b,
+    "faux-c": wrong_c,
+    "faux-d": wrong_d,
+    "medaille-a": medal_a,
+    "medaille-b": medal_b,
+    "medaille-c": medal_c,
+    "medaille-d": medal_d,
+}
+
+# Loudness of each moment, in dB below full scale: a wrong answer is the
+# softest. The versions of one moment are equally loud, for a fair choice.
+LEVELS = {"juste": -21.0, "faux": -24.0, "medaille": -20.0}
+PEAK = 0.70
+
+
+def loudness(data):
+    """Loudest 50 ms, as a phone speaker plays it (weak under 500 Hz)."""
+    heard = biquad(data, "high", 500)
+    size = RATE // 20
+    best = 0.0
+    for start in range(0, max(1, len(heard) - size), size // 4):
+        part = heard[start : start + size]
+        best = max(best, sum(v * v for v in part) / size)
+    return 10 * math.log10(best + 1e-12)
+
+
+def finish(sound, moment):
+    sound.room()
+    data = biquad(sound.data, "high", 110)
+    gain = 10 ** ((LEVELS[moment] - loudness(data)) / 20)
+    # A short peak above the limit is rounded, never cut.
+    data = [PEAK * math.tanh(v * gain / PEAK) for v in data]
+    tail = int(RATE * 0.02)
+    for i in range(tail):
+        data[-1 - i] *= i / tail
+    return data
+
+
+def main():
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else "ecoute")
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, make in SOUNDS.items():
+        data = finish(make(), name.split("-")[0])
+        with wave.open(str(folder / f"{name}.wav"), "wb") as out:
+            out.setnchannels(1)
+            out.setsampwidth(2)
+            out.setframerate(RATE)
+            out.writeframes(
+                b"".join(struct.pack("<h", round(v * 32767)) for v in data)
+            )
+        print(f"{name}: {len(data) * 1000 // RATE} ms")
+
+
+if __name__ == "__main__":
+    main()
