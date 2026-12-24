@@ -11,6 +11,7 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'challenge_game_page.dart';
 import 'quiz_home_page.dart';
@@ -43,7 +44,7 @@ class _EndView extends StatelessWidget {
   final ChallengeGame game;
   final QuizTexts texts;
 
-  /// Completed by this game.
+  bool get _celebrated => game.isNewRecord || game.wentThrough;
 
   @override
   Widget build(BuildContext context) {
@@ -51,116 +52,132 @@ class _EndView extends StatelessWidget {
     final missed = game.missed;
     final played = game.session.answers.length;
     final average = game.averageTime;
-    return Scaffold(
-      backgroundColor: c.background,
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: c.statusBar,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  _header(c),
-                  QuizColumn(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _Figure(
-                                value: '$played',
-                                label: texts.of(
-                                  played == 1
-                                      ? QuizTextKeys.defiFinJouee
-                                      : QuizTextKeys.defiFinJouees,
-                                ),
-                                color: c.green,
-                              ),
-                              if (average != null) ...[
-                                const SizedBox(width: 10),
-                                _Figure(
-                                  value: texts.of(QuizTextKeys.defiSecondes, {
-                                    'n': max(
-                                      1,
-                                      (average.inMilliseconds / 1000).round(),
+    return QuizStage.result(
+      celebrates: _celebrated,
+      child: Scaffold(
+        backgroundColor: c.background,
+        body: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: c.statusBar,
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    _header(c),
+                    QuizColumn(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          QuizStep(
+                            order: 5,
+                            child: IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _Figure(
+                                    value: '$played',
+                                    label: texts.of(
+                                      played == 1
+                                          ? QuizTextKeys.defiFinJouee
+                                          : QuizTextKeys.defiFinJouees,
                                     ),
-                                  }),
-                                  label: texts.of(QuizTextKeys.defiFinMoyenne),
-                                  color: c.onGold,
+                                    color: c.green,
+                                  ),
+                                  if (average != null) ...[
+                                    const SizedBox(width: 10),
+                                    _Figure(
+                                      value: texts
+                                          .of(QuizTextKeys.defiSecondes, {
+                                            'n': max(
+                                              1,
+                                              (average.inMilliseconds / 1000)
+                                                  .round(),
+                                            ),
+                                          }),
+                                      label: texts.of(
+                                        QuizTextKeys.defiFinMoyenne,
+                                      ),
+                                      color: c.onGold,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                          if (missed.isNotEmpty) ...[
+                            const SizedBox(height: 16),
+                            QuizStep(
+                              order: 6,
+                              child: Text(
+                                missed.length == 1
+                                    ? texts.of(QuizTextKeys.defiFinErreur)
+                                    : texts.of(QuizTextKeys.defiFinErreurs, {
+                                        'n': missed.length,
+                                      }),
+                                style: QuizTextStyles.poppins(
+                                  size: 14,
+                                  weight: FontWeight.w700,
+                                  color: c.ink,
                                 ),
-                              ],
+                              ),
+                            ),
+                            for (final (i, item) in missed.indexed) ...[
+                              const SizedBox(height: 10),
+                              QuizStep(
+                                order: 7 + i,
+                                child: _Line(
+                                  icon: Icons.replay_rounded,
+                                  text: frenchSpaces(item.question),
+                                  title: item.correctChoice.text,
+                                ),
+                              ),
                             ],
-                          ),
-                        ),
-                        if (missed.isNotEmpty) ...[
-                          const SizedBox(height: 16),
-                          Text(
-                            missed.length == 1
-                                ? texts.of(QuizTextKeys.defiFinErreur)
-                                : texts.of(QuizTextKeys.defiFinErreurs, {
-                                    'n': missed.length,
-                                  }),
-                            style: QuizTextStyles.poppins(
-                              size: 14,
-                              weight: FontWeight.w700,
-                              color: c.ink,
-                            ),
-                          ),
-                          for (final item in missed) ...[
-                            const SizedBox(height: 10),
-                            _Line(
-                              icon: Icons.replay_rounded,
-                              text: frenchSpaces(item.question),
-                              title: item.correctChoice.text,
-                            ),
                           ],
                         ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SafeArea(
-              top: false,
-              child: QuizColumn(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    QuizPrimaryButton(
-                      key: const ValueKey('defi-again'),
-                      icon: Icons.replay_rounded,
-                      label: texts.of(QuizTextKeys.devineRejouer),
-                      onPressed: () =>
-                          Navigator.of(context).pushReplacementNamed(
-                            ChallengeGamePage.routeName,
-                            arguments: ChallengeGameArguments(
-                              mode: game.mode,
-                              theme: game.theme,
-                              timer: game.timerSeconds != null,
-                            ),
-                          ),
-                    ),
-                    QuizTextButton(
-                      key: const ValueKey('defi-home'),
-                      label: texts.of(QuizTextKeys.bilansRetourQuiz),
-                      color: c.green,
-                      onPressed: () => Navigator.of(context).popUntil(
-                        (route) =>
-                            route.isFirst ||
-                            route.settings.name == QuizHomePage.routeName,
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
+              SafeArea(
+                top: false,
+                child: QuizColumn(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      QuizPrimaryButton(
+                        key: const ValueKey('defi-again'),
+                        icon: Icons.replay_rounded,
+                        label: texts.of(QuizTextKeys.devineRejouer),
+                        onPressed: () =>
+                            Navigator.of(context).pushReplacementNamed(
+                              ChallengeGamePage.routeName,
+                              arguments: ChallengeGameArguments(
+                                mode: game.mode,
+                                theme: game.theme,
+                                timer: game.timerSeconds != null,
+                              ),
+                            ),
+                      ),
+                      QuizTextButton(
+                        key: const ValueKey('defi-home'),
+                        label: texts.of(QuizTextKeys.bilansRetourQuiz),
+                        color: c.green,
+                        onPressed: () => Navigator.of(context).popUntil(
+                          (route) =>
+                              route.isFirst ||
+                              route.settings.name == QuizHomePage.routeName,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -168,13 +185,19 @@ class _EndView extends StatelessWidget {
 
   Widget _header(QuizColors c) {
     final record = game.isNewRecord;
-    final celebrated = record || game.wentThrough;
     final previous = game.record == 0
         ? ''
         : ' · ${texts.of(record ? QuizTextKeys.defiFinAncien : QuizTextKeys.defiFinRecord, {'n': game.record})}';
     final content = Column(
       children: [
-        Icon(Icons.emoji_events_rounded, size: 72, color: c.goldStroke),
+        QuizStep.pop(
+          order: 0,
+          child: Icon(
+            Icons.emoji_events_rounded,
+            size: 72,
+            color: c.goldStroke,
+          ),
+        ),
         const SizedBox(height: 10),
         Text(
           texts.of(
@@ -192,14 +215,18 @@ class _EndView extends StatelessWidget {
             color: c.onGold,
           ),
         ),
-        Text(
-          '${game.score}',
-          key: const ValueKey('defi-score'),
-          style: QuizTextStyles.poppins(
-            size: 64,
-            weight: FontWeight.w800,
-            height: 1.15,
-            color: c.brownInk,
+        QuizCount(
+          value: game.score,
+          order: 2,
+          builder: (_, shown) => Text(
+            '$shown',
+            key: const ValueKey('defi-score'),
+            style: QuizTextStyles.poppins(
+              size: 64,
+              weight: FontWeight.w800,
+              height: 1.15,
+              color: c.brownInk,
+            ),
           ),
         ),
         Text(
@@ -214,15 +241,15 @@ class _EndView extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [celebrated ? c.goldHeader : c.halo, c.background],
+          colors: [_celebrated ? c.goldHeader : c.halo, c.background],
         ),
       ),
       child: SafeArea(
         bottom: false,
         child: QuizColumn(
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
-          child: celebrated
-              ? SurahConfetti(child: content)
+          child: _celebrated
+              ? SurahConfetti(falls: true, child: content)
               : SizedBox(width: double.infinity, child: content),
         ),
       ),

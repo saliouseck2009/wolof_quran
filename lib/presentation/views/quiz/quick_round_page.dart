@@ -9,6 +9,7 @@ import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_bilan_page.dart';
 import 'manche_page.dart';
@@ -122,8 +123,9 @@ class QuickRoundEndPage extends StatelessWidget {
     final services = this.services ?? QuizServices.registered;
     return QuizLoading<QuizTexts>(
       load: services.textsRepository.texts,
-      builder: (context, texts, _) =>
-          _QuickRoundEnd(session: session, texts: texts),
+      builder: (context, texts, _) => QuizStage.result(
+        child: _QuickRoundEnd(session: session, texts: texts),
+      ),
     );
   }
 }
@@ -170,64 +172,76 @@ class _QuickRoundEnd extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   Center(
-                    child: QuizEmblem(
-                      icon: session.kind == QuizSessionKind.collection
-                          ? Icons.grid_view_rounded
-                          : Icons.bolt_rounded,
-                      size: 96,
+                    child: QuizStep.pop(
+                      order: 1,
+                      child: QuizEmblem(
+                        icon: session.kind == QuizSessionKind.collection
+                            ? Icons.grid_view_rounded
+                            : Icons.bolt_rounded,
+                        size: 96,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Text(
-                    total == 1
-                        ? texts.of(QuizTextKeys.bilansRapideScoreUne, {
-                            'n': found,
-                          })
-                        : texts.of(QuizTextKeys.bilansRapideScore, {
-                            'n': found,
-                            'total': total,
-                          }),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 26,
-                      weight: FontWeight.w800,
-                      color: c.onFill,
+                  QuizStep(
+                    order: 3,
+                    child: Text(
+                      total == 1
+                          ? texts.of(QuizTextKeys.bilansRapideScoreUne, {
+                              'n': found,
+                            })
+                          : texts.of(QuizTextKeys.bilansRapideScore, {
+                              'n': found,
+                              'total': total,
+                            }),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 26,
+                        weight: FontWeight.w800,
+                        color: c.onFill,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    wrong == 0
-                        ? texts.of(QuizTextKeys.bilansRapideTexteParfait)
-                        : texts.of(QuizTextKeys.bilansRapideTexte),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 15,
-                      color: c.onGreenSoft,
+                  QuizStep(
+                    order: 4,
+                    child: Text(
+                      wrong == 0
+                          ? texts.of(QuizTextKeys.bilansRapideTexteParfait)
+                          : texts.of(QuizTextKeys.bilansRapideTexte),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 15,
+                        color: c.onGreenSoft,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 22),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        BilanCount(
-                          value: result?.alone ?? 0,
-                          label: texts.of(QuizTextKeys.bilansTrouveesSeul),
-                          color: c.successOnDark,
-                        ),
-                        const SizedBox(width: 10),
-                        BilanCount(
-                          value: result?.withHelp ?? 0,
-                          label: texts.of(QuizTextKeys.bilansAvecIndice),
-                          color: c.goldSoft,
-                        ),
-                        const SizedBox(width: 10),
-                        BilanCount(
-                          value: wrong,
-                          label: texts.of(QuizTextKeys.bilansARevoir),
-                          color: QuizColors.coral,
-                        ),
-                      ],
+                  QuizStep(
+                    order: 6,
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          BilanCount(
+                            value: result?.alone ?? 0,
+                            label: texts.of(QuizTextKeys.bilansTrouveesSeul),
+                            color: c.successOnDark,
+                          ),
+                          const SizedBox(width: 10),
+                          BilanCount(
+                            value: result?.withHelp ?? 0,
+                            label: texts.of(QuizTextKeys.bilansAvecIndice),
+                            color: c.goldSoft,
+                          ),
+                          const SizedBox(width: 10),
+                          BilanCount(
+                            value: wrong,
+                            label: texts.of(QuizTextKeys.bilansARevoir),
+                            color: QuizColors.coral,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

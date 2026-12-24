@@ -94,6 +94,15 @@ void main() {
   Future<void> goOn(WidgetTester tester, Finder until) =>
       tapAndSettle(tester, find.text('Continuer'), until: until);
 
+  /// The score of the end page goes up to its value.
+  Future<void> expectScore(WidgetTester tester, String score) async {
+    await tester.pump(const Duration(seconds: 2));
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('defi-score'))).data,
+      score,
+    );
+  }
+
   testWidgets('from the home: a right answer goes on by itself, three '
       'mistakes end the game on its record', (tester) async {
     await create(tester);
@@ -131,10 +140,7 @@ void main() {
     expect(find.textContaining("C'était ta dernière vie."), findsOneWidget);
     await goOn(tester, find.byType(ChallengeEndPage));
     await pumpUntilFound(tester, find.text('NOUVEAU RECORD'));
-    expect(
-      tester.widget<Text>(find.byKey(const ValueKey('defi-score'))).data,
-      '2',
-    );
+    await expectScore(tester, '2');
     expect(find.text('Tes 3 erreurs, ajoutées à ta révision'), findsOneWidget);
 
     await tapAndSettle(
@@ -224,10 +230,7 @@ void main() {
     h.now = h.now.add(const Duration(minutes: 5, seconds: 1));
     await _comeBack(tester);
     await pumpUntilFound(tester, find.text('NOUVEAU RECORD'));
-    expect(
-      tester.widget<Text>(find.byKey(const ValueKey('defi-score'))).data,
-      '2',
-    );
+    await expectScore(tester, '2');
   });
 
   testWidgets('the home ends a game left by a closed app', (tester) async {

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
+import 'medal_coin.dart';
 import 'quiz_buttons.dart';
 import 'quiz_sheet.dart';
+import 'quiz_stage.dart';
 import 'quiz_text_styles.dart';
 
 String badgeTitle(QuizTexts texts, QuizBadge badge) => texts.of(switch (badge) {
@@ -111,77 +113,93 @@ Future<bool> showBadgeSheet(
       builder: (context) {
         final c = QuizColors.of(context);
         final one = badges.length == 1;
-        return Column(
-          key: const ValueKey('badge-sheet'),
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              one
-                  ? texts.of(QuizTextKeys.badgesNouveau)
-                  : texts.of(QuizTextKeys.badgesNouveaux, {'n': badges.length}),
-              textAlign: TextAlign.center,
-              style: QuizTextStyles.poppins(
-                size: 12.5,
-                weight: FontWeight.w700,
-                letterSpacing: 0.9,
-                color: c.onGold,
-              ),
-            ),
-            const SizedBox(height: 14),
-            for (final badge in badges) ...[
-              MergeSemantics(
-                child: Row(
-                  children: [
-                    BadgeIcon(badge: badge.badge, earned: true, size: 56),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            badgeTitle(texts, badge.badge),
-                            style: QuizTextStyles.poppins(
-                              size: 18,
-                              weight: FontWeight.w700,
-                              color: c.ink,
-                            ),
-                          ),
-                          Text(
-                            badgeText(texts, badge.badge, rules),
-                            style: QuizTextStyles.poppins(
-                              size: 14,
-                              color: c.inkSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+        return QuizStage.result(
+          celebrates: true,
+          child: QuizConfetti(
+            falls: true,
+            resting: const [],
+            child: Column(
+              key: const ValueKey('badge-sheet'),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  one
+                      ? texts.of(QuizTextKeys.badgesNouveau)
+                      : texts.of(QuizTextKeys.badgesNouveaux, {
+                          'n': badges.length,
+                        }),
+                  textAlign: TextAlign.center,
+                  style: QuizTextStyles.poppins(
+                    size: 12.5,
+                    weight: FontWeight.w700,
+                    letterSpacing: 0.9,
+                    color: c.onGold,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 14),
-            ],
-            Text(
-              texts.of(
-                one
-                    ? QuizTextKeys.badgesPourToujours
-                    : QuizTextKeys.badgesPourToujoursPlusieurs,
-              ),
-              textAlign: TextAlign.center,
-              style: QuizTextStyles.poppins(size: 15, color: c.inkBody),
+                const SizedBox(height: 14),
+                for (final (i, badge) in badges.indexed) ...[
+                  MergeSemantics(
+                    child: Row(
+                      children: [
+                        QuizStep.pop(
+                          order: 2 + i,
+                          child: BadgeIcon(
+                            badge: badge.badge,
+                            earned: true,
+                            size: 56,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                badgeTitle(texts, badge.badge),
+                                style: QuizTextStyles.poppins(
+                                  size: 18,
+                                  weight: FontWeight.w700,
+                                  color: c.ink,
+                                ),
+                              ),
+                              Text(
+                                badgeText(texts, badge.badge, rules),
+                                style: QuizTextStyles.poppins(
+                                  size: 14,
+                                  color: c.inkSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                Text(
+                  texts.of(
+                    one
+                        ? QuizTextKeys.badgesPourToujours
+                        : QuizTextKeys.badgesPourToujoursPlusieurs,
+                  ),
+                  textAlign: TextAlign.center,
+                  style: QuizTextStyles.poppins(size: 15, color: c.inkBody),
+                ),
+                const SizedBox(height: 16),
+                QuizPrimaryButton(
+                  label: texts.of(QuizTextKeys.badgesContinuer),
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+                QuizTextButton(
+                  key: const ValueKey('badge-see'),
+                  label: texts.of(QuizTextKeys.badgesVoir),
+                  onPressed: () => Navigator.of(context).pop(true),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            QuizPrimaryButton(
-              label: texts.of(QuizTextKeys.badgesContinuer),
-              onPressed: () => Navigator.of(context).pop(false),
-            ),
-            QuizTextButton(
-              key: const ValueKey('badge-see'),
-              label: texts.of(QuizTextKeys.badgesVoir),
-              onPressed: () => Navigator.of(context).pop(true),
-            ),
-          ],
+          ),
         );
       },
     ) ??

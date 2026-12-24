@@ -150,28 +150,46 @@ class QuizPop extends StatelessWidget {
   );
 }
 
-/// Jumps once each time [value] changes.
-class QuizHop extends StatefulWidget {
-  final Object value;
-  final Widget child;
+/// Plays once each time [value] changes, not when it appears.
+class QuizOnChange extends StatefulWidget {
+  const QuizOnChange({
+    super.key,
+    required this.value,
+    required this.builder,
+    this.duration = QuizMotion.pop,
+    this.when,
+  });
 
-  const QuizHop({super.key, required this.value, required this.child});
+  final Object? value;
+
+  /// Only for some changes; every one of them by default.
+  final bool Function(Object? before, Object? after)? when;
+  final Duration duration;
+
+  /// Follows the animation, from 0 to 1; 0 at rest.
+  final Widget Function(BuildContext context, Animation<double> animation)
+  builder;
 
   @override
-  State<QuizHop> createState() => _QuizHopState();
+  State<QuizOnChange> createState() => _QuizOnChangeState();
 }
 
-class _QuizHopState extends State<QuizHop> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: QuizMotion.pop,
-    animationBehavior: AnimationBehavior.preserve,
-  );
+class _QuizOnChangeState extends State<QuizOnChange>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(
+        vsync: this,
+        duration: widget.duration,
+        animationBehavior: AnimationBehavior.preserve,
+      )..addStatusListener((status) {
+        if (status.isCompleted) _controller.value = 0;
+      });
 
   @override
-  void didUpdateWidget(QuizHop oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.value != widget.value && !QuizMotion.reduced(context)) {
+  void didUpdateWidget(QuizOnChange old) {
+    super.didUpdateWidget(old);
+    if (old.value == widget.value || QuizMotion.reduced(context)) return;
+    if (widget.when?.call(old.value, widget.value) ?? true) {
       _controller.forward(from: 0);
     }
   }
@@ -183,16 +201,74 @@ class _QuizHopState extends State<QuizHop> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _controller,
-    child: widget.child,
-    builder: (_, child) {
-      final up = math.sin(_controller.value * math.pi);
-      return Transform.translate(
-        offset: Offset(0, -5 * up),
-        child: Transform.scale(scale: 1 + 0.12 * up, child: child),
-      );
-    },
+  Widget build(BuildContext context) => widget.builder(context, _controller);
+}
+
+/// Jumps once each time [value] changes.
+class QuizHop extends StatelessWidget {
+  final Object? value;
+  final bool Function(Object? before, Object? after)? when;
+  final Widget child;
+
+  const QuizHop({
+    super.key,
+    required this.value,
+    this.when,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) => QuizOnChange(
+    value: value,
+    when: when,
+    builder: (_, animation) => AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (_, child) {
+        final up = math.sin(animation.value * math.pi);
+        return Transform.translate(
+          offset: Offset(0, -5 * up),
+          child: Transform.scale(scale: 1 + 0.12 * up, child: child),
+        );
+      },
+    ),
+  );
+}
+
+/// Lights up once, in [color], when [value] changes.
+class QuizFlash extends StatelessWidget {
+  const QuizFlash({
+    super.key,
+    required this.value,
+    required this.color,
+    required this.radius,
+    required this.child,
+  });
+
+  final Object? value;
+  final Color color;
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => QuizOnChange(
+    value: value,
+    duration: QuizMotion.count,
+    builder: (_, animation) => AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (_, child) => DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(
+            color: color.withValues(alpha: math.sin(animation.value * math.pi)),
+            width: 3,
+          ),
+        ),
+        child: child,
+      ),
+    ),
   );
 }
 

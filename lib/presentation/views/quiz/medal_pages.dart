@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
@@ -20,6 +21,7 @@ import '../../widgets/backup/backup_reminder_button.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_page.dart';
 import 'mastery_page.dart';
@@ -193,121 +195,137 @@ class MedalUnlockPage extends StatelessWidget {
         final texts = data.texts;
         final medal = data.medal;
         final total = data.total;
-        return Scaffold(
-          backgroundColor: c.background,
-          body: MedalRays(
-            child: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: Icon(Icons.close_rounded, color: c.ink),
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).closeButtonTooltip,
-                    ),
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: QuizLayout.padding(
-                        context,
-                        const EdgeInsets.symmetric(horizontal: 24),
+        return QuizStage.medal(
+          child: Scaffold(
+            backgroundColor: c.background,
+            body: MedalRays(
+              opens: true,
+              child: SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: Icon(Icons.close_rounded, color: c.ink),
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).closeButtonTooltip,
                       ),
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 40),
-                          MedalCoin(arabic: medal.arabic, number: medal.surah),
-                          const SizedBox(height: 28),
-                          Text(
-                            texts.of(QuizTextKeys.bilansMedailleNouvelle),
-                            style: QuizTextStyles.poppins(
-                              size: 12,
-                              weight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                              color: c.onGold,
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: QuizLayout.padding(
+                          context,
+                          const EdgeInsets.symmetric(horizontal: 24),
+                        ),
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 40),
+                            MedalCoin(
+                              arabic: medal.arabic,
+                              number: medal.surah,
+                              spins: true,
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            medal.title,
-                            style: QuizTextStyles.poppins(
-                              size: 34,
-                              weight: FontWeight.w800,
-                              color: c.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            medal.text,
-                            textAlign: TextAlign.center,
-                            style: QuizTextStyles.poppins(
-                              size: 15,
-                              height: 1.5,
-                              color: c.inkBody,
-                            ),
-                          ),
-                          const SizedBox(height: 22),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: SizedBox(
-                                  width: 160,
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(4),
-                                    child: LinearProgressIndicator(
-                                      value: data.earnedCount / total,
-                                      minHeight: 8,
-                                      color: c.goldDeep,
-                                      backgroundColor: c.track,
-                                    ),
-                                  ),
+                            const SizedBox(height: 28),
+                            QuizStep(
+                              order: 0,
+                              child: Text(
+                                texts.of(QuizTextKeys.bilansMedailleNouvelle),
+                                style: QuizTextStyles.poppins(
+                                  size: 12,
+                                  weight: FontWeight.w700,
+                                  letterSpacing: 1.2,
+                                  color: c.onGold,
                                 ),
                               ),
-                              const SizedBox(width: 12),
-                              Text(
-                                texts.of(QuizTextKeys.bilansMedailleCompte, {
-                                  'n': data.earnedCount,
-                                  'total': total,
-                                }),
+                            ),
+                            const SizedBox(height: 6),
+                            QuizStep.pop(
+                              order: 1,
+                              child: Text(
+                                medal.title,
                                 style: QuizTextStyles.poppins(
-                                  size: 14,
-                                  weight: FontWeight.w700,
+                                  size: 34,
+                                  weight: FontWeight.w800,
+                                  color: c.ink,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            QuizStep(
+                              order: 2,
+                              child: Text(
+                                medal.text,
+                                textAlign: TextAlign.center,
+                                style: QuizTextStyles.poppins(
+                                  size: 15,
+                                  height: 1.5,
                                   color: c.inkBody,
                                 ),
                               ),
-                            ],
+                            ),
+                            const SizedBox(height: 22),
+                            QuizStep(
+                              order: 3,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Flexible(
+                                    child: SizedBox(
+                                      width: 160,
+                                      child: QuizBar(
+                                        value: data.earnedCount / total,
+                                        height: 8,
+                                        color: c.goldDeep,
+                                        track: c.track,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    texts.of(
+                                      QuizTextKeys.bilansMedailleCompte,
+                                      {'n': data.earnedCount, 'total': total},
+                                    ),
+                                    style: QuizTextStyles.poppins(
+                                      size: 14,
+                                      weight: FontWeight.w700,
+                                      color: c.inkBody,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    QuizColumn(
+                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          QuizPrimaryButton(
+                            label: texts.of(QuizTextKeys.bilansVoirMedailles),
+                            onPressed: () => Navigator.of(
+                              context,
+                            ).pushReplacementNamed(MedalsPage.routeName),
+                          ),
+                          const SizedBox(height: 12),
+                          _OutlineButton(
+                            label: texts.of(QuizTextKeys.partagePartager),
+                            onPressed: () => Navigator.of(context).pushNamed(
+                              MedalSharePage.routeName,
+                              arguments: MedalArguments(recitId),
+                            ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                  QuizColumn(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        QuizPrimaryButton(
-                          label: texts.of(QuizTextKeys.bilansVoirMedailles),
-                          onPressed: () => Navigator.of(
-                            context,
-                          ).pushReplacementNamed(MedalsPage.routeName),
-                        ),
-                        const SizedBox(height: 12),
-                        _OutlineButton(
-                          label: texts.of(QuizTextKeys.partagePartager),
-                          onPressed: () => Navigator.of(context).pushNamed(
-                            MedalSharePage.routeName,
-                            arguments: MedalArguments(recitId),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -861,7 +879,10 @@ class _Tile extends StatelessWidget {
       button: onTap != null,
       label: title,
       child: GestureDetector(
-        onTap: onTap,
+        onTap: switch (onTap) {
+          null => null,
+          final open => () => QuizPageRoute.openFrom(context, open),
+        },
         child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(

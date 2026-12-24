@@ -9,6 +9,7 @@ import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../mushaf_page.dart';
 import 'manche_page.dart';
@@ -274,14 +275,11 @@ class _Header extends StatelessWidget {
                         ),
                       ],
                     ] else ...[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 8,
-                          color: c.gold,
-                          backgroundColor: c.onFill.withValues(alpha: 0.2),
-                        ),
+                      QuizBar(
+                        value: progress,
+                        height: 8,
+                        color: c.gold,
+                        track: c.onFill.withValues(alpha: 0.2),
                       ),
                       const SizedBox(height: 8),
                       Text(

@@ -15,6 +15,7 @@ import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../surah_audio_list_page.dart';
 import 'after_listening_services.dart';
@@ -493,125 +494,142 @@ class _AfterListeningEnd extends StatelessWidget {
     final found = outcomes.where((o) => o?.isCorrect ?? false).length;
     final next = passage.nextAyah;
     final recit = linkedRecit;
-    return Scaffold(
-      backgroundColor: c.greenDark,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: QuizLayout.padding(
-                  context,
-                  const EdgeInsets.fromLTRB(20, 28, 20, 12),
-                ),
-                children: [
-                  Text(
-                    texts.of(QuizTextKeys.ecouteFinTitre).toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 13,
-                      weight: FontWeight.w700,
-                      color: c.goldSoft,
-                    ),
+    return QuizStage.result(
+      child: Scaffold(
+        backgroundColor: c.greenDark,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: QuizLayout.padding(
+                    context,
+                    const EdgeInsets.fromLTRB(20, 28, 20, 12),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    quran.getSurahNameArabic(passage.surah),
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    style: QuizTextStyles.arabic(size: 56, color: c.goldSoft),
-                  ),
-                  Text(
-                    texts.of(QuizTextKeys.ecouteFinScore, {
-                      'n': found,
-                      'total': outcomes.length,
-                    }),
-                    key: const ValueKey('after-listening-score'),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 28,
-                      weight: FontWeight.w800,
-                      color: c.onFill,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    texts.of(QuizTextKeys.ecouteFinTexte, {
-                      'debut': passage.startAyah,
-                      'fin': passage.endAyah,
-                      'sourate': _surahName(passage.surah, texts),
-                    }),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 15,
-                      color: c.onGreenSoft,
-                    ),
-                  ),
-                  if (found < outcomes.length) ...[
-                    const SizedBox(height: 6),
+                  children: [
                     Text(
-                      texts.of(QuizTextKeys.ecouteFinTexteErreurs),
+                      texts.of(QuizTextKeys.ecouteFinTitre).toUpperCase(),
                       textAlign: TextAlign.center,
                       style: QuizTextStyles.poppins(
-                        size: 13.5,
+                        size: 13,
+                        weight: FontWeight.w700,
+                        color: c.goldSoft,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    QuizStep.still(
+                      order: 0,
+                      child: Text(
+                        quran.getSurahNameArabic(passage.surah),
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: QuizTextStyles.arabic(
+                          size: 56,
+                          color: c.goldSoft,
+                        ),
+                      ),
+                    ),
+                    QuizStep(
+                      order: 2,
+                      child: Text(
+                        texts.of(QuizTextKeys.ecouteFinScore, {
+                          'n': found,
+                          'total': outcomes.length,
+                        }),
+                        key: const ValueKey('after-listening-score'),
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 28,
+                          weight: FontWeight.w800,
+                          color: c.onFill,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      texts.of(QuizTextKeys.ecouteFinTexte, {
+                        'debut': passage.startAyah,
+                        'fin': passage.endAyah,
+                        'sourate': _surahName(passage.surah, texts),
+                      }),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 15,
                         color: c.onGreenSoft,
                       ),
                     ),
+                    if (found < outcomes.length) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        texts.of(QuizTextKeys.ecouteFinTexteErreurs),
+                        textAlign: TextAlign.center,
+                        style: QuizTextStyles.poppins(
+                          size: 13.5,
+                          color: c.onGreenSoft,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    for (var i = 0; i < session.items.length; i++)
+                      QuizStep.still(
+                        order: 4 + i,
+                        child: _VerseLine(
+                          item: session.items[i],
+                          outcome: outcomes[i],
+                        ),
+                      ),
                   ],
-                  const SizedBox(height: 20),
-                  for (var i = 0; i < session.items.length; i++)
-                    _VerseLine(item: session.items[i], outcome: outcomes[i]),
-                ],
+                ),
               ),
-            ),
-            QuizColumn(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (next != null)
-                    QuizPrimaryButton(
-                      key: const ValueKey('after-listening-resume'),
-                      label: texts.of(QuizTextKeys.ecouteReprendre, {
-                        'n': next,
-                      }),
-                      icon: Icons.play_arrow_rounded,
-                      tone: QuizButtonTone.gold,
-                      onPressed: () async {
-                        final navigator = Navigator.of(context);
-                        await services.resumeTafsir(passage);
-                        navigator.pop();
-                      },
-                    )
-                  else
-                    QuizPrimaryButton(
-                      label: texts.of(QuizTextKeys.bilansTerminer),
-                      tone: QuizButtonTone.gold,
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  if (recit != null)
-                    QuizTextButton(
-                      key: const ValueKey('after-listening-recit'),
-                      label: texts.of(QuizTextKeys.ecouteVoirRecit, {
-                        'prophete': recit.character,
-                      }),
-                      color: c.onFill,
-                      onPressed: () =>
-                          Navigator.of(context).pushReplacementNamed(
-                            RecitPage.routeName,
-                            arguments: RecitArguments(recit.id),
-                          ),
-                    )
-                  else if (next != null)
-                    QuizTextButton(
-                      label: texts.of(QuizTextKeys.bilansTerminer),
-                      color: c.onFill,
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                ],
+              QuizColumn(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (next != null)
+                      QuizPrimaryButton(
+                        key: const ValueKey('after-listening-resume'),
+                        label: texts.of(QuizTextKeys.ecouteReprendre, {
+                          'n': next,
+                        }),
+                        icon: Icons.play_arrow_rounded,
+                        tone: QuizButtonTone.gold,
+                        onPressed: () async {
+                          final navigator = Navigator.of(context);
+                          await services.resumeTafsir(passage);
+                          navigator.pop();
+                        },
+                      )
+                    else
+                      QuizPrimaryButton(
+                        label: texts.of(QuizTextKeys.bilansTerminer),
+                        tone: QuizButtonTone.gold,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    if (recit != null)
+                      QuizTextButton(
+                        key: const ValueKey('after-listening-recit'),
+                        label: texts.of(QuizTextKeys.ecouteVoirRecit, {
+                          'prophete': recit.character,
+                        }),
+                        color: c.onFill,
+                        onPressed: () =>
+                            Navigator.of(context).pushReplacementNamed(
+                              RecitPage.routeName,
+                              arguments: RecitArguments(recit.id),
+                            ),
+                      )
+                    else if (next != null)
+                      QuizTextButton(
+                        label: texts.of(QuizTextKeys.bilansTerminer),
+                        color: c.onFill,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

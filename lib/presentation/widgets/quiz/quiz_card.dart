@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import 'quiz_text_styles.dart';
 
@@ -60,7 +61,7 @@ class QuizCard extends StatelessWidget {
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
-          onTap: onTap,
+          onTap: () => QuizPageRoute.openFrom(context, onTap),
           child: Padding(padding: padding, child: child),
         ),
       ),

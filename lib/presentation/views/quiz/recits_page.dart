@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
@@ -246,7 +247,7 @@ class _InProgressCard extends StatelessWidget {
     return Semantics(
       button: true,
       child: GestureDetector(
-        onTap: onTap,
+        onTap: () => QuizPageRoute.openFrom(context, onTap),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -345,7 +346,7 @@ class _RecitTile extends StatelessWidget {
       button: true,
       label: recit.character,
       child: GestureDetector(
-        onTap: onTap,
+        onTap: () => QuizPageRoute.openFrom(context, onTap),
         child: Container(
           constraints: const BoxConstraints(minHeight: 148),
           padding: const EdgeInsets.all(14),

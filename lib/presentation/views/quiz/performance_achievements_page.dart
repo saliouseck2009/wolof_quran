@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
@@ -10,6 +11,7 @@ import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/performance_widgets.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'medal_pages.dart';
 import 'quiz_loading.dart';
@@ -108,14 +110,11 @@ class _Medals extends StatelessWidget {
           children: [
             Expanded(
               child: ExcludeSemantics(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: medals.isEmpty ? 0 : earned.length / medals.length,
-                    minHeight: 8,
-                    color: c.goldDeep,
-                    backgroundColor: c.practice.none,
-                  ),
+                child: QuizBar(
+                  value: medals.isEmpty ? 0 : earned.length / medals.length,
+                  height: 8,
+                  color: c.goldDeep,
+                  track: c.practice.none,
                 ),
               ),
             ),
@@ -144,27 +143,35 @@ class _Medals extends StatelessWidget {
                   children: [
                     for (final medal in earned.take(_shown))
                       Expanded(
-                        child: Semantics(
-                          button: true,
-                          label: medal.recit.character,
-                          excludeSemantics: true,
-                          onTap: () => _open(context, medal),
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
+                        child: Builder(
+                          builder: (context) => Semantics(
+                            button: true,
+                            label: medal.recit.character,
+                            excludeSemantics: true,
                             onTap: () => _open(context, medal),
-                            child: Column(
-                              children: [
-                                MedalCoin(arabic: medal.recit.nameAr, size: 72),
-                                Text(
-                                  medal.recit.character,
-                                  textAlign: TextAlign.center,
-                                  style: QuizTextStyles.poppins(
-                                    size: 13.5,
-                                    weight: FontWeight.w700,
-                                    color: c.ink,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => QuizPageRoute.openFrom(
+                                context,
+                                () => _open(context, medal),
+                              ),
+                              child: Column(
+                                children: [
+                                  MedalCoin(
+                                    arabic: medal.recit.nameAr,
+                                    size: 72,
                                   ),
-                                ),
-                              ],
+                                  Text(
+                                    medal.recit.character,
+                                    textAlign: TextAlign.center,
+                                    style: QuizTextStyles.poppins(
+                                      size: 13.5,
+                                      weight: FontWeight.w700,
+                                      color: c.ink,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

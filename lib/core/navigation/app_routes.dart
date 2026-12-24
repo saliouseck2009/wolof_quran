@@ -55,6 +55,7 @@ import 'package:wolof_quran/presentation/views/reminders/reminder_feed_page.dart
 import 'package:wolof_quran/presentation/views/reminders/reminder_favorites_page.dart';
 import 'package:wolof_quran/domain/entities/reminders/reminder_card.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/core/navigation/quiz_page_route.dart';
 import 'package:wolof_quran/presentation/widgets/audio/global_mini_player_shell.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
 import 'package:wolof_quran/core/navigation/surah_detail_arguments.dart';
@@ -424,17 +425,40 @@ class AppRoutes {
     required Widget view,
     required RouteSettings settings,
   }) {
-    // The quiz screens keep their bottom (answers, helps, « Continuer »):
-    // the tafsir mini-player is not drawn over them, the tafsir goes on.
-    final quiz = settings.name?.startsWith('/quiz') ?? false;
+    if (settings.name?.startsWith('/quiz') ?? false) {
+      return quizRoute(view: view, settings: settings);
+    }
     return MaterialPageRoute(
       settings: settings,
-      // Its texts are French or English, also when the app is in Arabic.
-      builder: (_) => quiz
-          ? Directionality(textDirection: TextDirection.ltr, child: view)
-          : GlobalMiniPlayerShell(child: view),
+      builder: (_) => GlobalMiniPlayerShell(child: view),
     );
   }
+
+  /// The pages that take the place of the game they end.
+  static const Set<String> _quizResults = {
+    AfterListeningEndPage.routeName,
+    ChallengeEndPage.routeName,
+    MancheBilanPage.routeName,
+    MasteryEndPage.routeName,
+    MedalUnlockPage.routeName,
+    MemorisationEndPage.routeName,
+    NumbersEndPage.routeName,
+    QuickRoundEndPage.routeName,
+    RevisionEndPage.routeName,
+  };
+
+  /// The quiz screens keep their bottom (answers, helps, « Continuer »):
+  /// the tafsir mini-player is not drawn over them, the tafsir goes on.
+  static Route<dynamic> quizRoute({
+    required Widget view,
+    required RouteSettings settings,
+  }) => QuizPageRoute<dynamic>(
+    settings: settings,
+    fades: _quizResults.contains(settings.name),
+    // Its texts are French or English, also when the app is in Arabic.
+    builder: (_) =>
+        Directionality(textDirection: TextDirection.ltr, child: view),
+  );
 
   static Route<dynamic> _errorRoute(RouteSettings settings) {
     return MaterialPageRoute(

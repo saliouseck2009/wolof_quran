@@ -151,7 +151,8 @@ void main() {
         until: i < 9 ? question : find.byKey(const ValueKey('memo-score')),
       );
     }
-    expect(find.text('8 / 10', findRichText: true), findsOneWidget);
+    // The score goes up to its value.
+    await pumpUntilFound(tester, find.text('8 / 10', findRichText: true));
     expect(find.text('Réussite aux exercices : 80 %'), findsOneWidget);
     expect(find.text('sur 10 versets vus, zone de 564'), findsOneWidget);
     expect(

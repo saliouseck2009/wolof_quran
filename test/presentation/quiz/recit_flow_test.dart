@@ -129,7 +129,7 @@ void main() {
       find.text('Médaille de Musa · 1 manche sur 3'),
     );
     expect(find.text('RÉCIT DE MUSA · MANCHE 1'), findsOneWidget);
-    expect(find.text('4'), findsOneWidget); // trouvées seul
+    await pumpUntilFound(tester, find.text('4')); // trouvées seul
     expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
     expect(find.text('Manche 2 : Musa face à Pharaon'), findsOneWidget);
 

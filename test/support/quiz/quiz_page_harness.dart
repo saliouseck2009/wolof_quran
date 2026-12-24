@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/core/navigation/app_routes.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_end_page.dart';
@@ -165,7 +166,7 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     ),
     _ => Scaffold(body: Text('route ${settings.name}')),
   };
-  return MaterialPageRoute(settings: settings, builder: (_) => page);
+  return AppRoutes.quizRoute(settings: settings, view: page);
 }
 
 /// Lets real IO (sqlite, files) run, then pumps, until [finder] shows.

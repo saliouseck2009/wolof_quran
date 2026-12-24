@@ -28,6 +28,24 @@ abstract final class QuizMotion {
   /// One question leaves, the next one comes.
   static const Duration turn = Duration(milliseconds: 360);
 
+  /// What was touched opens until it is the page, then closes.
+  static const Duration page = Duration(milliseconds: 320);
+  static const Duration pageBack = Duration(milliseconds: 240);
+
+  /// The part of [page] after which the page before a result is gone.
+  static const double pageGone = 0.4;
+
+  /// The blocks of a page come one after the other: [step] between two of
+  /// them, [arrive] for each.
+  static const Duration step = Duration(milliseconds: 45);
+  static const Duration arrive = Duration(milliseconds: 260);
+
+  /// A score goes up to its value, a bar fills.
+  static const Duration count = Duration(milliseconds: 600);
+
+  /// A new medal: the only one that takes its time, as it is rare.
+  static const Duration medal = Duration(milliseconds: 2000);
+
   /// The only effect left with « Réduire les animations ».
   static const Duration fade = Duration(milliseconds: 150);
 

@@ -13,6 +13,7 @@ import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
@@ -422,97 +423,112 @@ class _MedalWon extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     final _End(:texts, :surah, :following) = end;
-    return Scaffold(
-      backgroundColor: c.background,
-      body: MedalRays(
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: Icon(Icons.close_rounded, color: c.ink),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                ),
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: QuizLayout.padding(
-                    context,
-                    const EdgeInsets.symmetric(horizontal: 24),
-                  ),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 30),
-                      MedalCoin(
-                        arabic: quran.getSurahNameArabic(surah.surah),
-                        number: surah.surah,
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        texts.of(QuizTextKeys.bilansMedailleNouvelle),
-                        textAlign: TextAlign.center,
-                        style: QuizTextStyles.poppins(
-                          size: 12.5,
-                          weight: FontWeight.w700,
-                          letterSpacing: 1.2,
-                          color: c.onGold,
-                        ),
-                      ),
-                      Text(
-                        surah.name,
-                        textAlign: TextAlign.center,
-                        style: QuizTextStyles.poppins(
-                          size: 30,
-                          weight: FontWeight.w800,
-                          color: c.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        texts.of(QuizTextKeys.maitriseFinMedailleTexte),
-                        textAlign: TextAlign.center,
-                        style: QuizTextStyles.poppins(
-                          size: 15,
-                          height: 1.5,
-                          color: c.inkBody,
-                        ),
-                      ),
-                    ],
+    return QuizStage.medal(
+      child: Scaffold(
+        backgroundColor: c.background,
+        body: MedalRays(
+          opens: true,
+          child: SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: Icon(Icons.close_rounded, color: c.ink),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                   ),
                 ),
-              ),
-              QuizColumn(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    QuizPrimaryButton(
-                      key: const ValueKey('medal-share'),
-                      label: texts.of(QuizTextKeys.partagePartagerMaMedaille),
-                      icon: Icons.ios_share_rounded,
-                      tone: QuizButtonTone.gold,
-                      onPressed: () => Navigator.of(context).pushNamed(
-                        MedalSharePage.routeName,
-                        arguments: MedalArguments.surah(surah.surah),
-                      ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: QuizLayout.padding(
+                      context,
+                      const EdgeInsets.symmetric(horizontal: 24),
                     ),
-                    if (following case (final number, final name)) ...[
-                      const SizedBox(height: 12),
-                      QuizPrimaryButton(
-                        key: const ValueKey('mastery-following'),
-                        label: texts.of(QuizTextKeys.maitriseBoutonSuivante, {
-                          'sourate': name,
-                        }),
-                        onPressed: () => _openFollowing(context, number),
-                      ),
-                    ],
-                  ],
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 30),
+                        MedalCoin(
+                          arabic: quran.getSurahNameArabic(surah.surah),
+                          number: surah.surah,
+                          spins: true,
+                        ),
+                        const SizedBox(height: 24),
+                        QuizStep(
+                          order: 0,
+                          child: Text(
+                            texts.of(QuizTextKeys.bilansMedailleNouvelle),
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.poppins(
+                              size: 12.5,
+                              weight: FontWeight.w700,
+                              letterSpacing: 1.2,
+                              color: c.onGold,
+                            ),
+                          ),
+                        ),
+                        QuizStep.pop(
+                          order: 1,
+                          child: Text(
+                            surah.name,
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.poppins(
+                              size: 30,
+                              weight: FontWeight.w800,
+                              color: c.ink,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        QuizStep(
+                          order: 2,
+                          child: Text(
+                            texts.of(QuizTextKeys.maitriseFinMedailleTexte),
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.poppins(
+                              size: 15,
+                              height: 1.5,
+                              color: c.inkBody,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                QuizColumn(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      QuizPrimaryButton(
+                        key: const ValueKey('medal-share'),
+                        label: texts.of(QuizTextKeys.partagePartagerMaMedaille),
+                        icon: Icons.ios_share_rounded,
+                        tone: QuizButtonTone.gold,
+                        onPressed: () => Navigator.of(context).pushNamed(
+                          MedalSharePage.routeName,
+                          arguments: MedalArguments.surah(surah.surah),
+                        ),
+                      ),
+                      if (following case (final number, final name)) ...[
+                        const SizedBox(height: 12),
+                        QuizPrimaryButton(
+                          key: const ValueKey('mastery-following'),
+                          label: texts.of(QuizTextKeys.maitriseBoutonSuivante, {
+                            'sourate': name,
+                          }),
+                          onPressed: () => _openFollowing(context, number),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

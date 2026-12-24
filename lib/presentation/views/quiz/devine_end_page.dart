@@ -11,6 +11,7 @@ import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'devine_level_name.dart';
 
@@ -89,169 +90,187 @@ class DevineEndView extends StatelessWidget {
     ];
     final record = level?.previousRecord;
 
-    return Scaffold(
-      backgroundColor: c.greenDark,
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [c.greenHeader, c.greenDark],
-            stops: const [0, 0.6],
+    return QuizStage.result(
+      // The record comes a little after the page.
+      celebrates: true,
+      child: Scaffold(
+        backgroundColor: c.greenDark,
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [c.greenHeader, c.greenDark],
+              stops: const [0, 0.6],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  key: const ValueKey('devine-end'),
-                  padding: QuizLayout.padding(
-                    context,
-                    const EdgeInsets.fromLTRB(20, 20, 20, 16),
-                  ),
-                  children: [
-                    SurahConfetti(
-                      child: Column(
-                        children: [
-                          Text(
-                            texts
-                                .of(QuizTextKeys.devineFinEntete)
-                                .toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: QuizTextStyles.poppins(
-                              size: 12,
-                              weight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                              color: c.goldSoft,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          _ScoreCoin(score: score, total: total),
-                          const SizedBox(height: 18),
-                          Text(
-                            texts.of(QuizTextKeys.devineFinTitre),
-                            textAlign: TextAlign.center,
-                            style: QuizTextStyles.poppins(
-                              size: 27,
-                              weight: FontWeight.w800,
-                              color: c.onFill,
-                            ),
-                          ),
-                        ],
-                      ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    key: const ValueKey('devine-end'),
+                    padding: QuizLayout.padding(
+                      context,
+                      const EdgeInsets.fromLTRB(20, 20, 20, 16),
                     ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        if (record != null && math.max(record, score) > 0)
-                          _Pill(
-                            icon: Icons.emoji_events_outlined,
-                            label: score > record
-                                ? texts.of(QuizTextKeys.bilansDefiNouveauRecord)
-                                : score == record
-                                ? texts.of(QuizTextKeys.devineFinRecordEgale)
-                                : texts.of(QuizTextKeys.devineFinRecord, {
-                                    'score': record,
-                                    'total': total,
-                                  }),
-                            background: c.gold.withValues(alpha: 0.2),
-                            foreground: c.goldSoft,
-                          ),
-                        if (bestStreak >= 2)
-                          _Pill(
-                            icon: Icons.local_fire_department_rounded,
-                            label: texts.of(QuizTextKeys.devineFinSerieX, {
-                              'n': bestStreak,
-                            }),
-                            background: c.streakBackground,
-                            foreground: c.onStreak,
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    for (var row = 0; row < total; row += 5) ...[
-                      if (row > 0) const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          for (var i = row; i < row + 5; i++) ...[
-                            if (i > row) const SizedBox(width: 9),
-                            Expanded(
-                              child: i < total
-                                  ? _SurahResult(
-                                      surah: session.items[i].link.surah,
-                                      found: outcomes[i]?.isCorrect ?? false,
-                                      texts: texts,
-                                    )
-                                  : const SizedBox.shrink(),
+                    children: [
+                      SurahConfetti(
+                        shown: record != null,
+                        falls: record != null && score > record,
+                        child: Column(
+                          children: [
+                            Text(
+                              texts
+                                  .of(QuizTextKeys.devineFinEntete)
+                                  .toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: QuizTextStyles.poppins(
+                                size: 12,
+                                weight: FontWeight.w700,
+                                letterSpacing: 1.2,
+                                color: c.goldSoft,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            QuizStep.pop(
+                              order: 0,
+                              child: _ScoreCoin(score: score, total: total),
+                            ),
+                            const SizedBox(height: 18),
+                            QuizStep(
+                              order: 2,
+                              child: Text(
+                                texts.of(QuizTextKeys.devineFinTitre),
+                                textAlign: TextAlign.center,
+                                style: QuizTextStyles.poppins(
+                                  size: 27,
+                                  weight: FontWeight.w800,
+                                  color: c.onFill,
+                                ),
+                              ),
                             ),
                           ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          if (record != null && math.max(record, score) > 0)
+                            _Pill(
+                              icon: Icons.emoji_events_outlined,
+                              label: score > record
+                                  ? texts.of(
+                                      QuizTextKeys.bilansDefiNouveauRecord,
+                                    )
+                                  : score == record
+                                  ? texts.of(QuizTextKeys.devineFinRecordEgale)
+                                  : texts.of(QuizTextKeys.devineFinRecord, {
+                                      'score': record,
+                                      'total': total,
+                                    }),
+                              background: c.gold.withValues(alpha: 0.2),
+                              foreground: c.goldSoft,
+                            ),
+                          if (bestStreak >= 2)
+                            _Pill(
+                              icon: Icons.local_fire_department_rounded,
+                              label: texts.of(QuizTextKeys.devineFinSerieX, {
+                                'n': bestStreak,
+                              }),
+                              background: c.streakBackground,
+                              foreground: c.onStreak,
+                            ),
                         ],
                       ),
-                    ],
-                    if (level case final level?)
-                      _LevelProgress(
-                        level: level,
-                        score: score,
-                        total: total,
-                        texts: texts,
-                      ),
-                    if (missed.isNotEmpty) ...[
-                      const SizedBox(height: 22),
-                      Text(
-                        texts.of(
-                          listening
-                              ? QuizTextKeys.devineFinRevoir
-                              : QuizTextKeys.devineFinRelireTitre,
+                      const SizedBox(height: 20),
+                      for (var row = 0; row < total; row += 5) ...[
+                        if (row > 0) const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            for (var i = row; i < row + 5; i++) ...[
+                              if (i > row) const SizedBox(width: 9),
+                              Expanded(
+                                child: i < total
+                                    ? QuizStep.pop(
+                                        order: 3 + i ~/ 2,
+                                        child: _SurahResult(
+                                          surah: session.items[i].link.surah,
+                                          found:
+                                              outcomes[i]?.isCorrect ?? false,
+                                          texts: texts,
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ],
                         ),
-                        style: QuizTextStyles.poppins(
-                          size: 15,
-                          weight: FontWeight.w700,
-                          color: c.goldSoft,
+                      ],
+                      if (level case final level?)
+                        _LevelProgress(
+                          level: level,
+                          score: score,
+                          total: total,
+                          texts: texts,
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      _missedCards(context, missed),
-                    ],
-                    if (error case final error?)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Text(
-                          error,
+                      if (missed.isNotEmpty) ...[
+                        const SizedBox(height: 22),
+                        Text(
+                          texts.of(
+                            listening
+                                ? QuizTextKeys.devineFinRevoir
+                                : QuizTextKeys.devineFinRelireTitre,
+                          ),
                           style: QuizTextStyles.poppins(
-                            size: 12,
-                            color: c.errorBackground,
+                            size: 15,
+                            weight: FontWeight.w700,
+                            color: c.goldSoft,
                           ),
                         ),
+                        const SizedBox(height: 10),
+                        _missedCards(context, missed),
+                      ],
+                      if (error case final error?)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            error,
+                            style: QuizTextStyles.poppins(
+                              size: 12,
+                              color: c.errorBackground,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                QuizColumn(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                  child: Column(
+                    children: [
+                      QuizPrimaryButton(
+                        key: const ValueKey('devine-again'),
+                        label: texts.of(QuizTextKeys.devineFinNouvelleSerie),
+                        icon: Icons.play_arrow_rounded,
+                        tone: QuizButtonTone.gold,
+                        onPressed: onNewSeries,
                       ),
-                  ],
+                      const SizedBox(height: 6),
+                      QuizTextButton(
+                        key: const ValueKey('devine-home'),
+                        label: texts.of(QuizTextKeys.bilansRetourQuiz),
+                        color: c.onFill,
+                        onPressed: onClose,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              QuizColumn(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-                child: Column(
-                  children: [
-                    QuizPrimaryButton(
-                      key: const ValueKey('devine-again'),
-                      label: texts.of(QuizTextKeys.devineFinNouvelleSerie),
-                      icon: Icons.play_arrow_rounded,
-                      tone: QuizButtonTone.gold,
-                      onPressed: onNewSeries,
-                    ),
-                    const SizedBox(height: 6),
-                    QuizTextButton(
-                      key: const ValueKey('devine-home'),
-                      label: texts.of(QuizTextKeys.bilansRetourQuiz),
-                      color: c.onFill,
-                      onPressed: onClose,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -326,24 +345,27 @@ class _ScoreCoin extends StatelessWidget {
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text.rich(
-          key: const ValueKey('devine-score'),
-          TextSpan(
-            children: [
-              TextSpan(text: '$score'),
-              TextSpan(
-                text: '/$total',
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
+        child: QuizCount(
+          value: score,
+          builder: (_, shown) => Text.rich(
+            key: const ValueKey('devine-score'),
+            TextSpan(
+              children: [
+                TextSpan(text: '$shown'),
+                TextSpan(
+                  text: '/$total',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          style: QuizTextStyles.poppins(
-            size: 44,
-            weight: FontWeight.w800,
-            color: c.goldInk,
+              ],
+            ),
+            style: QuizTextStyles.poppins(
+              size: 44,
+              weight: FontWeight.w800,
+              color: c.goldInk,
+            ),
           ),
         ),
       ),
@@ -532,14 +554,11 @@ class _LevelProgress extends StatelessWidget {
           ),
           if (next >= played) ...[
             const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: LinearProgressIndicator(
-                value: next > played ? 1 : (score / goal).clamp(0.0, 1.0),
-                minHeight: 10,
-                color: c.gold,
-                backgroundColor: c.onFill.withValues(alpha: 0.18),
-              ),
+            QuizBar(
+              value: next > played ? 1 : (score / goal).clamp(0.0, 1.0),
+              height: 10,
+              color: c.gold,
+              track: c.onFill.withValues(alpha: 0.18),
             ),
           ],
           if (next == played) ...[

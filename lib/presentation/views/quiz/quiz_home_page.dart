@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_config.dart';
 import '../../../domain/entities/practice/practice_summary.dart';
@@ -14,6 +15,7 @@ import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../widgets/quiz/arabic_name.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
@@ -169,7 +171,9 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
           );
         }
         final (home, texts) = data;
-        return _HomeView(home: home, texts: texts, open: _open);
+        return QuizStage(
+          child: _HomeView(home: home, texts: texts, open: _open),
+        );
       },
     );
   }
@@ -209,131 +213,141 @@ class _HomeView extends StatelessWidget {
                       when app.localeName != texts.language)
                     _LanguageNotice(app),
                   if (first)
-                    _Welcome(texts: texts)
+                    QuizStep(order: 1, child: _Welcome(texts: texts))
                   else
-                    _WeekLine(
-                      home: home,
-                      texts: texts,
-                      onWeek: () => open(PerformancePage.routeName),
-                      onRevision: features.isAvailable(QuizFeature.revision)
-                          ? () => open(RevisionPage.routeName)
-                          : null,
+                    QuizStep(
+                      order: 1,
+                      child: _WeekLine(
+                        home: home,
+                        texts: texts,
+                        onWeek: () => open(PerformancePage.routeName),
+                        onRevision: features.isAvailable(QuizFeature.revision)
+                            ? () => open(RevisionPage.routeName)
+                            : null,
+                      ),
                     ),
                   const SizedBox(height: 18),
-                  Text(
-                    texts.of(QuizTextKeys.accueilChoisisTonJeu),
-                    style: QuizTextStyles.poppins(
-                      size: 20,
-                      weight: FontWeight.w700,
-                      color: c.ink,
+                  QuizStep(
+                    order: 2,
+                    child: Text(
+                      texts.of(QuizTextKeys.accueilChoisisTonJeu),
+                      style: QuizTextStyles.poppins(
+                        size: 20,
+                        weight: FontWeight.w700,
+                        color: c.ink,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
                   if (features.isAvailable(QuizFeature.recits))
-                    _RecitsTile(
-                      recits: home.recits,
-                      texts: texts,
-                      onTap: () => open(RecitsPage.routeName),
+                    QuizStep(
+                      order: 2,
+                      child: _RecitsTile(
+                        recits: home.recits,
+                        texts: texts,
+                        onTap: () => open(RecitsPage.routeName),
+                      ),
                     ),
                   const SizedBox(height: QuizCardGrid.gap),
                   QuizCardGrid(
                     children: [
-                      if (home.mastery case final mastery?)
-                        QuizGameCard(
-                          key: const ValueKey('home-maitrise'),
-                          icon: Icons.workspace_premium_rounded,
-                          title: texts.of(QuizTextKeys.maitriseTuileTitre),
-                          subtitle: switch (mastery) {
-                            MasteryProgress(:final current?) => masteryTileText(
-                              texts,
-                              current,
-                            ),
-                            MasteryProgress(:final suggestedName?) => texts.of(
-                              QuizTextKeys.maitriseTuileDebut,
-                              {'sourate': suggestedName},
-                            ),
-                            _ => texts.of(QuizTextKeys.maitriseTuileFini),
-                          },
-                          onTap: () => open(
-                            MasteryPage.routeName,
-                            SurahCardArguments(
-                              mastery.current?.surah ??
-                                  mastery.suggested ??
-                                  mastery.started.first.surah,
+                      for (final (i, card) in [
+                        if (home.mastery case final mastery?)
+                          QuizGameCard(
+                            key: const ValueKey('home-maitrise'),
+                            icon: Icons.workspace_premium_rounded,
+                            title: texts.of(QuizTextKeys.maitriseTuileTitre),
+                            subtitle: switch (mastery) {
+                              MasteryProgress(:final current?) =>
+                                masteryTileText(texts, current),
+                              MasteryProgress(:final suggestedName?) =>
+                                texts.of(QuizTextKeys.maitriseTuileDebut, {
+                                  'sourate': suggestedName,
+                                }),
+                              _ => texts.of(QuizTextKeys.maitriseTuileFini),
+                            },
+                            onTap: () => open(
+                              MasteryPage.routeName,
+                              SurahCardArguments(
+                                mastery.current?.surah ??
+                                    mastery.suggested ??
+                                    mastery.started.first.surah,
+                              ),
                             ),
                           ),
-                        ),
-                      if (features.isAvailable(QuizFeature.afterListening))
-                        AfterListeningTile(texts: texts, open: open),
-                      if (features.isAvailable(QuizFeature.quickRound))
-                        QuizGameCard(
-                          key: const ValueKey('home-quick-round'),
-                          icon: Icons.bolt_rounded,
-                          title: texts.of(QuizTextKeys.jeuxMancheRapideTitre),
-                          subtitle: texts.of(
-                            QuizTextKeys.jeuxMancheRapideSousTitre,
-                          ),
-                          onTap: () => open(QuickRoundPage.routeName),
-                        ),
-                      if (features.isAvailable(QuizFeature.guessSurah))
-                        QuizGameCard(
-                          key: const ValueKey('home-devine'),
-                          icon: Icons.headphones_rounded,
-                          title: texts.of(QuizTextKeys.devineTitre),
-                          subtitle: texts.of(QuizTextKeys.devineChoisirMode),
-                          onTap: () => open(DevinePage.routeName),
-                        ),
-                      if (home.challengeRecord case final record?)
-                        QuizGameCard(
-                          key: const ValueKey('home-defi'),
-                          icon: Icons.favorite_rounded,
-                          title: texts.of(QuizTextKeys.jeuxDefiTitre),
-                          subtitle: record > 0
-                              ? texts.of(QuizTextKeys.defiTuileRecord, {
-                                  'n': record,
-                                })
-                              : texts.of(QuizTextKeys.jeuxDefiSousTitre),
-                          onTap: () => open(ChallengePage.routeName),
-                        ),
-                      if (home.duel)
-                        QuizGameCard(
-                          key: const ValueKey('home-duel'),
-                          icon: Icons.people_alt_rounded,
-                          title: texts.of(QuizTextKeys.jeuxDuelTitre),
-                          subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
-                          onTap: () => open(DuelPage.routeName),
-                        ),
-                      if (home.collection case final collection?)
-                        QuizGameCard(
-                          key: const ValueKey('home-collection'),
-                          icon: Icons.grid_view_rounded,
-                          title: texts.of(QuizTextKeys.jeuxCollectionTitre),
-                          subtitle: collection.toConfirm > 0
-                              ? numbersToConfirmText(
-                                  texts,
-                                  collection.toConfirm,
-                                )
-                              : '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
-                                    '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': collection.completedCount, 'total': collection.total})}',
-                          onTap: () => open(CollectionPage.routeName),
-                        ),
-                      if (features.isAvailable(QuizFeature.memorisation))
-                        QuizGameCard(
-                          key: const ValueKey('home-memorisation'),
-                          icon: Icons.menu_book_rounded,
-                          title: texts.of(QuizTextKeys.memorisationTitre),
-                          subtitle: switch (home.memorisation) {
-                            (final zone, final success, final names) =>
-                              texts.of(QuizTextKeys.memorisationTuileZone, {
-                                'zone': memoZoneName(zone, names, texts),
-                                'p': success.percent,
-                              }),
-                            null => texts.of(
-                              QuizTextKeys.memorisationTuileTexte,
+                        if (features.isAvailable(QuizFeature.afterListening))
+                          AfterListeningTile(texts: texts, open: open),
+                        if (features.isAvailable(QuizFeature.quickRound))
+                          QuizGameCard(
+                            key: const ValueKey('home-quick-round'),
+                            icon: Icons.bolt_rounded,
+                            title: texts.of(QuizTextKeys.jeuxMancheRapideTitre),
+                            subtitle: texts.of(
+                              QuizTextKeys.jeuxMancheRapideSousTitre,
                             ),
-                          },
-                          onTap: () => open(MemorisationPage.routeName),
-                        ),
+                            onTap: () => open(QuickRoundPage.routeName),
+                          ),
+                        if (features.isAvailable(QuizFeature.guessSurah))
+                          QuizGameCard(
+                            key: const ValueKey('home-devine'),
+                            icon: Icons.headphones_rounded,
+                            title: texts.of(QuizTextKeys.devineTitre),
+                            subtitle: texts.of(QuizTextKeys.devineChoisirMode),
+                            onTap: () => open(DevinePage.routeName),
+                          ),
+                        if (home.challengeRecord case final record?)
+                          QuizGameCard(
+                            key: const ValueKey('home-defi'),
+                            icon: Icons.favorite_rounded,
+                            title: texts.of(QuizTextKeys.jeuxDefiTitre),
+                            subtitle: record > 0
+                                ? texts.of(QuizTextKeys.defiTuileRecord, {
+                                    'n': record,
+                                  })
+                                : texts.of(QuizTextKeys.jeuxDefiSousTitre),
+                            onTap: () => open(ChallengePage.routeName),
+                          ),
+                        if (home.duel)
+                          QuizGameCard(
+                            key: const ValueKey('home-duel'),
+                            icon: Icons.people_alt_rounded,
+                            title: texts.of(QuizTextKeys.jeuxDuelTitre),
+                            subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
+                            onTap: () => open(DuelPage.routeName),
+                          ),
+                        if (home.collection case final collection?)
+                          QuizGameCard(
+                            key: const ValueKey('home-collection'),
+                            icon: Icons.grid_view_rounded,
+                            title: texts.of(QuizTextKeys.jeuxCollectionTitre),
+                            subtitle: collection.toConfirm > 0
+                                ? numbersToConfirmText(
+                                    texts,
+                                    collection.toConfirm,
+                                  )
+                                : '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
+                                      '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': collection.completedCount, 'total': collection.total})}',
+                            onTap: () => open(CollectionPage.routeName),
+                          ),
+                        if (features.isAvailable(QuizFeature.memorisation))
+                          QuizGameCard(
+                            key: const ValueKey('home-memorisation'),
+                            icon: Icons.menu_book_rounded,
+                            title: texts.of(QuizTextKeys.memorisationTitre),
+                            subtitle: switch (home.memorisation) {
+                              (final zone, final success, final names) =>
+                                texts.of(QuizTextKeys.memorisationTuileZone, {
+                                  'zone': memoZoneName(zone, names, texts),
+                                  'p': success.percent,
+                                }),
+                              null => texts.of(
+                                QuizTextKeys.memorisationTuileTexte,
+                              ),
+                            },
+                            onTap: () => open(MemorisationPage.routeName),
+                          ),
+                      ].indexed)
+                        QuizStep(order: 3 + i, child: card),
                     ],
                   ),
                   if (kDebugMode || quizPrototypeEnabled) ...[
@@ -497,10 +511,13 @@ class _Header extends StatelessWidget {
                 const SizedBox(height: 14),
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: _DailyCard(
-                    home: home,
-                    texts: texts,
-                    onTap: () => open(DailyQuestionPage.routeName),
+                  child: QuizStep(
+                    order: 0,
+                    child: _DailyCard(
+                      home: home,
+                      texts: texts,
+                      onTap: () => open(DailyQuestionPage.routeName),
+                    ),
                   ),
                 ),
               ],
@@ -546,7 +563,7 @@ class _DailyCard extends StatelessWidget {
       button: true,
       child: GestureDetector(
         key: const ValueKey('daily-card'),
-        onTap: onTap,
+        onTap: () => QuizPageRoute.openFrom(context, onTap),
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
           decoration: BoxDecoration(
@@ -832,7 +849,7 @@ class _RecitsTile extends StatelessWidget {
       button: true,
       child: GestureDetector(
         key: const ValueKey('home-recits'),
-        onTap: onTap,
+        onTap: () => QuizPageRoute.openFrom(context, onTap),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -934,14 +951,11 @@ class _RecitsTile extends StatelessWidget {
                       style: QuizTextStyles.poppins(size: 13, color: c.inkBody),
                     ),
                     const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 8,
-                        color: c.green,
-                        backgroundColor: c.surface,
-                      ),
+                    QuizBar(
+                      value: progress,
+                      height: 8,
+                      color: c.green,
+                      track: c.surface,
                     ),
                   ],
                 ),

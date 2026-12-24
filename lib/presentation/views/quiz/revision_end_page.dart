@@ -10,6 +10,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/review_steps_track.dart';
 import 'quiz_loading.dart';
@@ -54,8 +55,9 @@ class RevisionEndPage extends StatelessWidget {
         },
         today: services.clock.today(),
       ),
-      builder: (context, end, _) =>
-          _RevisionEndView(session: session, end: end),
+      builder: (context, end, _) => QuizStage.result(
+        child: _RevisionEndView(session: session, end: end),
+      ),
     );
   }
 }
@@ -105,34 +107,43 @@ class _RevisionEndView extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
                     child: Column(
                       children: [
-                        CircleAvatar(
-                          radius: 40,
-                          backgroundColor: c.revisionHeader,
-                          child: Icon(
-                            found == total
-                                ? Icons.check_rounded
-                                : Icons.replay_rounded,
-                            size: 44,
-                            color: c.onFill,
+                        QuizStep.pop(
+                          order: 0,
+                          child: CircleAvatar(
+                            radius: 40,
+                            backgroundColor: c.revisionHeader,
+                            child: Icon(
+                              found == total
+                                  ? Icons.check_rounded
+                                  : Icons.replay_rounded,
+                              size: 44,
+                              color: c.onFill,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 14),
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          style: QuizTextStyles.poppins(
-                            size: 24,
-                            weight: FontWeight.w700,
-                            color: c.ink,
+                        QuizStep(
+                          order: 2,
+                          child: Text(
+                            title,
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.poppins(
+                              size: 24,
+                              weight: FontWeight.w700,
+                              color: c.ink,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(
-                          texts.of(QuizTextKeys.bilansRevisionFinTexte),
-                          textAlign: TextAlign.center,
-                          style: QuizTextStyles.poppins(
-                            size: 14,
-                            color: c.inkSecondary,
+                        QuizStep(
+                          order: 3,
+                          child: Text(
+                            texts.of(QuizTextKeys.bilansRevisionFinTexte),
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.poppins(
+                              size: 14,
+                              color: c.inkSecondary,
+                            ),
                           ),
                         ),
                       ],
@@ -144,13 +155,17 @@ class _RevisionEndView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final i in active) ...[
-                        _ItemCard(
-                          item: session.items[i],
-                          outcome: session.firstOutcomes[i],
-                          card: end.cards[session.items[i].knowledgeKey.value],
-                          end: end,
-                          steps: session.rules.reviewStepsDays,
+                      for (final (row, i) in active.indexed) ...[
+                        QuizStep(
+                          order: 4 + row,
+                          child: _ItemCard(
+                            item: session.items[i],
+                            outcome: session.firstOutcomes[i],
+                            card:
+                                end.cards[session.items[i].knowledgeKey.value],
+                            end: end,
+                            steps: session.rules.reviewStepsDays,
+                          ),
                         ),
                         const SizedBox(height: 14),
                       ],

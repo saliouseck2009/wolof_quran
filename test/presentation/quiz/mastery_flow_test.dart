@@ -343,7 +343,8 @@ void main() {
       find.text('Revenir à la sourate'),
       until: find.text('Les étapes'),
     );
-    expect(find.text('À rafraîchir'), findsOneWidget);
+    // The path loads again under the page that leaves.
+    await pumpUntilFound(tester, find.text('À rafraîchir'));
     expect(find.text('3 versets confirmés sur 3'), findsOneWidget);
     expect(tester.widget<MedalCoin>(byKey('mastery-medal')).muted, isFalse);
   });

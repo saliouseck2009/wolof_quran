@@ -17,6 +17,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
 import 'manche_page.dart';
@@ -379,102 +380,113 @@ class _EndView extends StatelessWidget {
     final c = QuizColors.of(context);
     final game = MemoGame.of(session);
     final report = MemoReport.of(session, overview.catalog);
-    return Scaffold(
-      backgroundColor: c.background,
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  _header(context, c, game),
-                  QuizColumn(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          texts.of(QuizTextKeys.memorisationBilanParSourate),
-                          style: QuizTextStyles.poppins(
-                            size: 15,
-                            weight: FontWeight.w700,
-                            color: c.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        for (final MapEntry(key: surah, value: (right, total))
-                            in report.bySurah.entries)
-                          _SurahLine(
-                            name: overview.names[surah] ?? '',
-                            right: right,
-                            total: total,
-                          ),
-                        if (report.confusions.isNotEmpty) ...[
-                          const SizedBox(height: 14),
-                          _Confusions(
-                            pairs: report.confusions,
-                            names: overview.names,
-                            texts: texts,
-                          ),
-                        ],
-                        const SizedBox(height: 14),
-                        Text(
-                          report.mistakes == 0
-                              ? texts.of(
-                                  QuizTextKeys.memorisationBilanSansFaute,
-                                )
-                              : report.mistakes == 1
-                              ? texts.of(
-                                  QuizTextKeys.memorisationBilanErreursUne,
-                                )
-                              : texts.of(
-                                  QuizTextKeys.memorisationBilanErreurs,
-                                  {'n': report.mistakes},
-                                ),
-                          style: QuizTextStyles.poppins(
-                            size: 13.5,
-                            color: c.inkSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SafeArea(
-              top: false,
-              child: QuizColumn(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+    return QuizStage.result(
+      child: Scaffold(
+        backgroundColor: c.background,
+        body: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light,
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: EdgeInsets.zero,
                   children: [
-                    QuizPrimaryButton(
-                      key: const ValueKey('memo-again'),
-                      label: texts.of(QuizTextKeys.memorisationRecommencer),
-                      onPressed: () =>
-                          Navigator.of(context).pushReplacementNamed(
-                            MemorisationGamePage.routeName,
-                            arguments: MemorisationGameArguments(
-                              zone: game.zone,
-                              count: game.requested,
-                              traps: game.traps,
+                    _header(context, c, game),
+                    QuizColumn(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            texts.of(QuizTextKeys.memorisationBilanParSourate),
+                            style: QuizTextStyles.poppins(
+                              size: 15,
+                              weight: FontWeight.w700,
+                              color: c.ink,
                             ),
                           ),
-                    ),
-                    QuizTextButton(
-                      key: const ValueKey('memo-change'),
-                      label: texts.of(QuizTextKeys.memorisationChanger),
-                      color: c.green,
-                      onPressed: () => Navigator.of(context).pop(),
+                          const SizedBox(height: 6),
+                          for (final (
+                                i,
+                                MapEntry(key: surah, value: (right, total)),
+                              )
+                              in report.bySurah.entries.indexed)
+                            QuizStep(
+                              order: 3 + i,
+                              child: _SurahLine(
+                                name: overview.names[surah] ?? '',
+                                right: right,
+                                total: total,
+                              ),
+                            ),
+                          if (report.confusions.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            QuizStep.still(
+                              order: 6,
+                              child: _Confusions(
+                                pairs: report.confusions,
+                                names: overview.names,
+                                texts: texts,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 14),
+                          Text(
+                            report.mistakes == 0
+                                ? texts.of(
+                                    QuizTextKeys.memorisationBilanSansFaute,
+                                  )
+                                : report.mistakes == 1
+                                ? texts.of(
+                                    QuizTextKeys.memorisationBilanErreursUne,
+                                  )
+                                : texts.of(
+                                    QuizTextKeys.memorisationBilanErreurs,
+                                    {'n': report.mistakes},
+                                  ),
+                            style: QuizTextStyles.poppins(
+                              size: 13.5,
+                              color: c.inkSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
+              SafeArea(
+                top: false,
+                child: QuizColumn(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      QuizPrimaryButton(
+                        key: const ValueKey('memo-again'),
+                        label: texts.of(QuizTextKeys.memorisationRecommencer),
+                        onPressed: () =>
+                            Navigator.of(context).pushReplacementNamed(
+                              MemorisationGamePage.routeName,
+                              arguments: MemorisationGameArguments(
+                                zone: game.zone,
+                                count: game.requested,
+                                traps: game.traps,
+                              ),
+                            ),
+                      ),
+                      QuizTextButton(
+                        key: const ValueKey('memo-change'),
+                        label: texts.of(QuizTextKeys.memorisationChanger),
+                        color: c.green,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -523,25 +535,28 @@ class _EndView extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        text: '${session.correctAnswers}',
-                        children: [
-                          TextSpan(
-                            text: ' / ${session.activeItemIndices.length}',
-                            style: QuizTextStyles.poppins(
-                              size: 24,
-                              weight: FontWeight.w700,
-                              color: c.onGreenSoft,
+                    child: QuizCount(
+                      value: session.correctAnswers,
+                      builder: (_, shown) => Text.rich(
+                        TextSpan(
+                          text: '$shown',
+                          children: [
+                            TextSpan(
+                              text: ' / ${session.activeItemIndices.length}',
+                              style: QuizTextStyles.poppins(
+                                size: 24,
+                                weight: FontWeight.w700,
+                                color: c.onGreenSoft,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      key: const ValueKey('memo-score'),
-                      style: QuizTextStyles.poppins(
-                        size: 46,
-                        weight: FontWeight.w800,
-                        color: c.onFill,
+                          ],
+                        ),
+                        key: const ValueKey('memo-score'),
+                        style: QuizTextStyles.poppins(
+                          size: 46,
+                          weight: FontWeight.w800,
+                          color: c.onFill,
+                        ),
                       ),
                     ),
                   ),
@@ -626,14 +641,11 @@ class _SurahLine extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             flex: 5,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: LinearProgressIndicator(
-                value: right / total,
-                minHeight: 9,
-                color: right == total ? c.success : c.goldDeep,
-                backgroundColor: c.track,
-              ),
+            child: QuizBar(
+              value: right / total,
+              height: 9,
+              color: right == total ? c.success : c.goldDeep,
+              track: c.track,
             ),
           ),
           const SizedBox(width: 10),

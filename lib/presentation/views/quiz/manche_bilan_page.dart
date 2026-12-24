@@ -9,6 +9,7 @@ import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'manche_page.dart';
 import 'medal_pages.dart';
@@ -38,10 +39,12 @@ class MancheBilanPage extends StatelessWidget {
       builder: (context, value, _) => _OfferReminderOnce(
         services: services,
         texts: value.$2,
-        child: _BilanView(
-          session: session,
-          overview: value.$1,
-          texts: value.$2,
+        child: QuizStage.result(
+          child: _BilanView(
+            session: session,
+            overview: value.$1,
+            texts: value.$2,
+          ),
         ),
       ),
     );
@@ -156,136 +159,147 @@ class _BilanView extends StatelessWidget {
                       for (var s = 1; s <= 3; s++)
                         Padding(
                           padding: EdgeInsets.only(bottom: s == 2 ? 24 : 0),
-                          child: Icon(
-                            s <= stars
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            size: s == 2 ? 76 : 56,
-                            color: s <= stars
-                                ? c.gold
-                                : c.onGreenSoft.withValues(alpha: 0.5),
-                            semanticLabel: s == 1 ? '$stars / 3' : null,
+                          child: QuizStep.pop(
+                            order: 2 * s - 1,
+                            child: Icon(
+                              s <= stars
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
+                              size: s == 2 ? 76 : 56,
+                              color: s <= stars
+                                  ? c.gold
+                                  : c.onGreenSoft.withValues(alpha: 0.5),
+                              semanticLabel: s == 1 ? '$stars / 3' : null,
+                            ),
                           ),
                         ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    texts.of(
-                      isLast
-                          ? QuizTextKeys.bilansRecitTermine
-                          : QuizTextKeys.bilansMancheReussie,
-                    ),
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 30,
-                      weight: FontWeight.w800,
-                      color: c.onFill,
+                  QuizStep(
+                    order: 5,
+                    child: Text(
+                      texts.of(
+                        isLast
+                            ? QuizTextKeys.bilansRecitTermine
+                            : QuizTextKeys.bilansMancheReussie,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: QuizTextStyles.poppins(
+                        size: 30,
+                        weight: FontWeight.w800,
+                        color: c.onFill,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 18),
                   // No sentence per round in the content: a generic one.
-                  QuizMessageCard(
-                    text: texts.of(
-                      isLast
-                          ? QuizTextKeys.messagesRecitFini
-                          : QuizTextKeys.messagesMancheFinie,
-                      {'prophete': recit.character},
+                  QuizStep(
+                    order: 6,
+                    child: QuizMessageCard(
+                      text: texts.of(
+                        isLast
+                            ? QuizTextKeys.messagesRecitFini
+                            : QuizTextKeys.messagesMancheFinie,
+                        {'prophete': recit.character},
+                      ),
                     ),
                   ),
                   const SizedBox(height: 18),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        BilanCount(
-                          value: result?.alone ?? 0,
-                          label: texts.of(QuizTextKeys.bilansTrouveesSeul),
-                          color: c.successOnDark,
-                        ),
-                        const SizedBox(width: 10),
-                        BilanCount(
-                          value: result?.withHelp ?? 0,
-                          label: texts.of(QuizTextKeys.bilansAvecIndice),
-                          color: c.goldSoft,
-                        ),
-                        const SizedBox(width: 10),
-                        BilanCount(
-                          value: result?.wrong ?? 0,
-                          label: texts.of(QuizTextKeys.bilansARevoir),
-                          color: QuizColors.coral,
-                        ),
-                      ],
+                  QuizStep(
+                    order: 7,
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          BilanCount(
+                            value: result?.alone ?? 0,
+                            label: texts.of(QuizTextKeys.bilansTrouveesSeul),
+                            color: c.successOnDark,
+                          ),
+                          const SizedBox(width: 10),
+                          BilanCount(
+                            value: result?.withHelp ?? 0,
+                            label: texts.of(QuizTextKeys.bilansAvecIndice),
+                            color: c.goldSoft,
+                          ),
+                          const SizedBox(width: 10),
+                          BilanCount(
+                            value: result?.wrong ?? 0,
+                            label: texts.of(QuizTextKeys.bilansARevoir),
+                            color: QuizColors.coral,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: c.onFill.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        CircleAvatar(
-                          radius: 26,
-                          backgroundColor: c.goldSoft.withValues(alpha: 0.6),
-                          child: Padding(
-                            padding: const EdgeInsets.all(5),
-                            child: ArabicName(
-                              recit.nameAr,
-                              size: 16,
-                              color: c.goldInk,
-                              stacked: true,
-                              height: 1.2,
+                  QuizStep(
+                    order: 8,
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: c.onFill.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 26,
+                            backgroundColor: c.goldSoft.withValues(alpha: 0.6),
+                            child: Padding(
+                              padding: const EdgeInsets.all(5),
+                              child: ArabicName(
+                                recit.nameAr,
+                                size: 16,
+                                color: c.goldInk,
+                                stacked: true,
+                                height: 1.2,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                overview.finishedCount == 1
-                                    ? texts.of(
-                                        QuizTextKeys
-                                            .bilansMedailleProgressionUne,
-                                        {
-                                          'prophete': recit.character,
-                                          'total': total,
-                                        },
-                                      )
-                                    : texts.of(
-                                        QuizTextKeys.bilansMedailleProgression,
-                                        {
-                                          'prophete': recit.character,
-                                          'm': overview.finishedCount,
-                                          'total': total,
-                                        },
-                                      ),
-                                style: QuizTextStyles.poppins(
-                                  size: 15,
-                                  weight: FontWeight.w700,
-                                  color: c.onFill,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(4),
-                                child: LinearProgressIndicator(
-                                  value: overview.finishedCount / total,
-                                  minHeight: 7,
-                                  color: c.gold,
-                                  backgroundColor: c.onFill.withValues(
-                                    alpha: 0.15,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  overview.finishedCount == 1
+                                      ? texts.of(
+                                          QuizTextKeys
+                                              .bilansMedailleProgressionUne,
+                                          {
+                                            'prophete': recit.character,
+                                            'total': total,
+                                          },
+                                        )
+                                      : texts.of(
+                                          QuizTextKeys
+                                              .bilansMedailleProgression,
+                                          {
+                                            'prophete': recit.character,
+                                            'm': overview.finishedCount,
+                                            'total': total,
+                                          },
+                                        ),
+                                  style: QuizTextStyles.poppins(
+                                    size: 15,
+                                    weight: FontWeight.w700,
+                                    color: c.onFill,
                                   ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 8),
+                                QuizBar(
+                                  value: overview.finishedCount / total,
+                                  height: 7,
+                                  color: c.gold,
+                                  track: c.onFill.withValues(alpha: 0.15),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -361,12 +375,16 @@ class BilanCount extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(
-              '$value',
-              style: QuizTextStyles.poppins(
-                size: 26,
-                weight: FontWeight.w800,
-                color: color,
+            QuizCount(
+              value: value,
+              order: 7,
+              builder: (_, shown) => Text(
+                '$shown',
+                style: QuizTextStyles.poppins(
+                  size: 26,
+                  weight: FontWeight.w800,
+                  color: color,
+                ),
               ),
             ),
             Text(
