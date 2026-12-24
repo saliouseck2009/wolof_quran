@@ -68,7 +68,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 24/12/2026 (midi) · Claude Code (Opus 5.6) · toutes les animations sauf les sons
 
-- Fait, rien de poussé ni publié : animations N2 (`092a553`) et N3 (`COMMIT_N3`), sans attendre l'essai de N1, à la demande de Saliou. Détails dans le journal, « Animations du quiz ».
+- Fait, rien de poussé ni publié : animations N2 (`092a553`) et N3 (`df83fbc`), sans attendre l'essai de N1, à la demande de Saliou. Détails dans le journal, « Animations du quiz ».
 - En cours : rien.
 - En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), style et fluidité des animations, choix des sons (N4), une personne pour relire l'anglais, les points faibles du français (`textes/traductions/A-RELIRE-EN.md`).
 - À savoir : dans un test de page, un score qui monte ou une page de bilan se lit après la fin de l'animation (`pumpUntilFound`, ou un `pump` de 2 s). Les routes de test sont les vraies (`AppRoutes.quizRoute`).
