@@ -23,6 +23,11 @@ class RecordAnswerCommand extends Equatable {
   /// The local day the answer counts for.
   final LocalDate localDate;
 
+  /// Asked at the end of the game after a right answer, or a wrong one.
+  /// Added with the answer: closing the app never loses it.
+  final QuizItem? ifRight;
+  final QuizItem? ifWrong;
+
   const RecordAnswerCommand({
     required this.sessionId,
     required this.entry,
@@ -30,6 +35,8 @@ class RecordAnswerCommand extends Equatable {
     required this.answeredAt,
     required this.localDate,
     this.durationMs,
+    this.ifRight,
+    this.ifWrong,
   });
 
   @override
@@ -40,6 +47,8 @@ class RecordAnswerCommand extends Equatable {
     durationMs,
     answeredAt,
     localDate,
+    ifRight,
+    ifWrong,
   ];
 }
 
@@ -131,9 +140,10 @@ abstract class QuizProgressRepository {
   /// Saves the helps used on the current turn as soon as they are used.
   Future<void> saveHelp(String sessionId, HelpUsage help);
 
-  /// In one transaction: the answer, the review card, the activity of the
-  /// day, the position and streak of the game, and when it is the last
-  /// turn the end of the game with its result. An attempt is counted once.
+  /// In one transaction: the answer, the review card or what the player
+  /// masters, the activity of the day, the position and streak of the game,
+  /// and when it is the last turn the end of the game with its result. An
+  /// attempt is counted once.
   Future<RecordAnswerResult> recordAnswer(RecordAnswerCommand command);
 
   /// Takes withdrawn items out of a game in progress; ends it when nothing

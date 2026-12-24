@@ -57,6 +57,22 @@ void main() {
       expect(of({'propositions': 2, 'propositions_verset_long': 5}), defaults);
       expect(of({'versets_par_etape': 5}).stepVerses, 5);
       expect(of({'propositions': 3}).choices, 3);
+      for (final days in [
+        null,
+        30,
+        <int>[],
+        [30, 10],
+        [0, 30],
+        ['30'],
+      ]) {
+        expect(of({'entretien_jours': days}).checkDays, [30, 90, 180]);
+      }
+      expect(
+        of({
+          'entretien_jours': [7, 60],
+        }).checkDays,
+        [7, 60],
+      );
     });
 
     test('the defaults match the published pack', () async {

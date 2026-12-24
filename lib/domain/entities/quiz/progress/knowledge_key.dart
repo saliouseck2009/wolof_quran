@@ -40,6 +40,14 @@ class KnowledgeKey extends Equatable {
   factory KnowledgeKey.memo(int surah, int ayah, MemoFormat format) =>
       KnowledgeKey._('memo:$surah:$ayah:${format.id}');
 
+  /// A verse of the mastery path: `verset:<surah>:<ayah>`.
+  factory KnowledgeKey.verse(int surah, int ayah) =>
+      KnowledgeKey._('verset:$surah:$ayah');
+
+  /// The number of a surah, to know by heart: `numero:<surah>`.
+  factory KnowledgeKey.surahNumber(int surah) =>
+      KnowledgeKey._('numero:$surah');
+
   /// Reads a stored key. Throws [FormatException] for an unknown kind.
   factory KnowledgeKey.parse(String value) {
     final separator = value.indexOf(':');
@@ -56,6 +64,8 @@ class KnowledgeKey extends Equatable {
     'devine': 'devine',
     'sourate': 'sourates',
     'memo': 'memorisation',
+    'verset': 'maitrise',
+    'numero': 'sourates',
   };
 
   /// The game the knowledge comes from (`recits` for `recit:…`).

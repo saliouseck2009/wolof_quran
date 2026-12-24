@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/reading/local_date.dart';
+import '../mastery.dart' show MasteryStage;
 import '../progress/answer_outcome.dart';
 import '../progress/knowledge_key.dart';
 import '../progress/progress_rules.dart';
@@ -26,18 +27,32 @@ enum QuizSessionKind {
   /// What the player knows of the surahs: number, name, meaning.
   collection('collection'),
 
-  /// The test on the verses of a surah, or of one of its parts.
+  /// The first test on the verses of a surah, replaced by the mastery path
+  /// before it was ever opened to players. A phone used for the trials may
+  /// hold such games.
   surahTest('epreuve'),
 
   /// Verses of a zone the player knows by heart: one game at a time.
   memorisation('memorisation'),
 
   /// As many right answers as possible with a few lives; ref = the mode.
-  challenge('defi');
+  challenge('defi'),
+
+  /// The mastery path. The ref says what is learned: verses (`verset:67:1-7`,
+  /// `verset:67`) or numbers of surahs (`numero:1-6`, `numero`).
+  masteryPractice('maitrise_exercice', MasteryStage.practice),
+  masteryConfirmation('maitrise_confirmation', MasteryStage.confirmation),
+  masteryUpkeep('maitrise_entretien', MasteryStage.upkeep);
 
   final String storageName;
 
-  const QuizSessionKind(this.storageName);
+  /// What an answer does to what the player masters; null in other games.
+  final MasteryStage? masteryStage;
+
+  const QuizSessionKind(this.storageName, [this.masteryStage]);
+
+  static QuizSessionKind ofMastery(MasteryStage stage) =>
+      values.firstWhere((kind) => kind.masteryStage == stage);
 
   static QuizSessionKind fromStorage(String name) =>
       values.firstWhere((kind) => kind.storageName == name);
@@ -113,6 +128,15 @@ class QuizGameParams extends Equatable {
   static const QuizGameParams surahTest = devine;
 
   static const QuizGameParams memorisation = devine;
+
+  /// No help; a mistake comes back in the path itself, never in the
+  /// general revision: a long surah would drown it.
+  static const QuizGameParams mastery = QuizGameParams(
+    helpsAllowed: false,
+    sendsToRevision: false,
+    retryAfterError: false,
+    isRevision: false,
+  );
 
   /// No help, no resume: [lives] mistakes end the game.
   const QuizGameParams.challenge(int this.lives)

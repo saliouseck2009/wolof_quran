@@ -23,6 +23,8 @@ import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.d
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/surah_test_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/surah_test_usecases.dart';
+import 'package:wolof_quran/data/repositories/quiz/mastery_repository_impl.dart';
+import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
@@ -118,6 +120,43 @@ class QuizGameHarness {
     mistakes: LoadSurahTestMistakesUseCase(progress),
     audio: () => null,
   );
+
+  /// Seed of the games of the mastery path.
+  int masterySeed = 41;
+  late final MasteryRepositoryImpl masteryRepository = MasteryRepositoryImpl(
+    () async => database.db,
+    clock,
+  );
+  late final LoadMasteryContentUseCase masteryContent =
+      LoadMasteryContentUseCase(epreuve, rules);
+  late final MasteryItems masteryItems = MasteryItems(
+    masteryContent,
+    QuizTextsRepositoryImpl(dist.store),
+    random: Random(masterySeed),
+  );
+  late final LoadMasteryUseCase loadMastery = LoadMasteryUseCase(
+    masteryContent,
+    surahFacts,
+    masteryRepository,
+    progress,
+    clock,
+  );
+  late final StartMasteryUseCase startMastery = StartMasteryUseCase(
+    masteryContent,
+    masteryItems,
+    masteryRepository,
+    progress,
+    clock,
+    random: Random(masterySeed),
+  );
+  late final RecordMasteryAnswerUseCase recordMastery =
+      RecordMasteryAnswerUseCase(
+        progress,
+        clock,
+        masteryItems,
+        masteryRepository,
+      );
+
   late final MemorisationRepositoryImpl memorisationRepository =
       MemorisationRepositoryImpl(dist.store);
 
@@ -284,13 +323,18 @@ class QuizGameHarness {
   Future<RecordAnswerResult> answer(
     QuizSession session, {
     required bool correct,
+    RecordAnswerUseCase? recorder,
   }) {
     final entry = session.current!;
     final item = session.items[entry.itemIndex];
     final index = correct
         ? item.correctIndex
         : item.choices.indexWhere((choice) => !choice.correct);
-    return record(sessionId: session.id, entry: entry, chosenIndex: index);
+    return (recorder ?? record)(
+      sessionId: session.id,
+      entry: entry,
+      chosenIndex: index,
+    );
   }
 }
 

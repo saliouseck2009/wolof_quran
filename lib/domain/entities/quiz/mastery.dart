@@ -8,13 +8,14 @@ import '../../../core/reading/local_date.dart';
 import 'memorisation.dart' show MemoCatalog;
 import 'quiz_rules.dart';
 
-/// The two ways a verse is asked, in the order they are asked.
+/// The two ways a thing is asked, in the order they are asked.
 enum MasteryDirection {
-  /// The Arabic verse is shown, its translation is to find.
-  toFrench('A'),
+  /// The Arabic verse is shown and its translation is to find, or the name
+  /// of a surah and its number.
+  forward('A'),
 
-  /// The translation is shown, the Arabic verse is to find.
-  toArabic('B');
+  /// The other way round.
+  backward('B');
 
   /// Same letters as the formats of the `epreuve` pack.
   final String id;
@@ -48,8 +49,12 @@ class MasteryStep extends Equatable {
   List<Object?> get props => [surah, start, end, verses];
 }
 
-/// One question to ask: the verse and the way it is asked.
-typedef MasteryAsk = ({int ayah, MasteryDirection direction});
+/// One question to ask: the verse, or the surah whose number is learned,
+/// and the way it is asked.
+typedef MasteryAsk = ({int id, MasteryDirection direction});
+
+/// What an answer does to what the player knows.
+enum MasteryStage { practice, confirmation, upkeep }
 
 /// A question made from the texts. No pack holds it.
 class MasteryQuestion extends Equatable {
@@ -74,18 +79,18 @@ class MasteryQuestion extends Equatable {
 /// What a verse says, reduced to what a player can tell apart.
 class _Verse {
   final String arabic;
-  final String french;
+  final String translation;
   final Set<String> arabicWords;
-  final Set<String> frenchWords;
+  final Set<String> translationWords;
 
   /// Words of the Arabic text.
   final int length;
 
   const _Verse({
     required this.arabic,
-    required this.french,
+    required this.translation,
     required this.arabicWords,
-    required this.frenchWords,
+    required this.translationWords,
     required this.length,
   });
 }
@@ -103,13 +108,14 @@ class _Surah {
 /// The verses of the Quran and which of them are to know. A surah is read
 /// the first time it is needed.
 class MasteryCatalog {
-  /// The translation of every verse, by reference (`67:3`).
-  final Map<String, String> french;
+  /// The meaning of every verse in the language of the player, by
+  /// reference (`67:3`).
+  final Map<String, String> translation;
 
   /// Verses made of letters only (`2:1`): shown, never asked.
   final Set<String> isolatedLetters;
 
-  MasteryCatalog({required this.french, required this.isolatedLetters});
+  MasteryCatalog({required this.translation, required this.isolatedLetters});
 
   static const int surahCount = 114;
 
@@ -130,17 +136,19 @@ class MasteryCatalog {
     for (final (i, text) in _arabic[surah]!.indexed) {
       final arabic = MemoCatalog.fold(text);
       final arabicWords = arabic.split(' ');
-      final frenchWords = [
+      final words = [
         for (final word
-            in (french['$surah:${i + 1}'] ?? '').toLowerCase().split(_notAWord))
+            in (translation['$surah:${i + 1}'] ?? '').toLowerCase().split(
+              _notAWord,
+            ))
           if (word.isNotEmpty) word,
       ];
       verses.add(
         _Verse(
           arabic: arabic,
-          french: frenchWords.join(' '),
+          translation: words.join(' '),
           arabicWords: arabicWords.toSet(),
-          frenchWords: frenchWords.toSet(),
+          translationWords: words.toSet(),
           length: arabicWords.length,
         ),
       );
@@ -163,6 +171,12 @@ class MasteryCatalog {
 
   int verseCount(int surah) => _surah(surah).verses.length;
 
+  /// The Arabic text of [ref] (`67:3`).
+  static String arabicOf(String ref) {
+    final [surah, ayah] = ref.split(':').map(int.parse).toList();
+    return _arabic[surah]![ayah - 1];
+  }
+
   /// The verse learned for [ayah]: itself, or the first one with the same
   /// text (a refrain). Null for isolated letters.
   int? verseToKnow(int surah, int ayah) => _surah(surah).toKnow[ayah - 1];
@@ -182,9 +196,9 @@ class MasteryCatalog {
     final first = _verse(a);
     final second = _verse(b);
     return first.arabic == second.arabic ||
-        first.french == second.french ||
+        first.translation == second.translation ||
         _mostlyShared(first.arabicWords, second.arabicWords) ||
-        _mostlyShared(first.frenchWords, second.frenchWords);
+        _mostlyShared(first.translationWords, second.translationWords);
   }
 
   static bool _mostlyShared(Set<String> a, Set<String> b) {
@@ -247,27 +261,39 @@ class MasteryPlan {
       catalog.versesOf(surah).length * (MasteryDirection.values.length + 1);
 
   /// The medal: every verse to know is confirmed, without exception.
-  bool hasMedal(int surah, Map<int, VerseMastery> states) => catalog
+  bool hasMedal(int surah, Map<int, MasteryState> states) => catalog
       .versesOf(surah)
       .every((ayah) => states[ayah]?.isConfirmed ?? false);
 }
 
-/// Where the player is with one verse. A verse is learned after a right
-/// answer each way, one after the other, then confirmed on a later day.
-class VerseMastery extends Equatable {
+/// Where the player is with one verse, or the number of one surah. It is
+/// learned after a right answer each way, one after the other, then
+/// confirmed on a later day, then checked a few times over the months.
+class MasteryState extends Equatable {
   /// Right answers since the last mistake, each in its direction.
   final int rightInRow;
   final LocalDate? learnedOn;
   final LocalDate? confirmedOn;
 
-  /// Mistakes on this verse, whenever they were made.
+  /// Mistakes, whenever they were made.
   final int lapses;
 
-  const VerseMastery({
+  /// The check to come once confirmed, from 0; [missedCheck] after a
+  /// mistake in one.
+  final int checkStep;
+
+  /// The day of that check, null once they are all passed.
+  final LocalDate? checkOn;
+
+  static const int missedCheck = -1;
+
+  const MasteryState({
     this.rightInRow = 0,
     this.learnedOn,
     this.confirmedOn,
     this.lapses = 0,
+    this.checkStep = 0,
+    this.checkOn,
   });
 
   bool get isLearned => learnedOn != null;
@@ -278,81 +304,148 @@ class VerseMastery extends Equatable {
   bool canConfirm(LocalDate today) =>
       !isConfirmed && (learnedOn?.isBefore(today) ?? false);
 
-  /// The way the verse is asked next while it is learned.
+  /// Confirmed once, then missed in a check: to look at again. What was
+  /// earned with it stays earned.
+  bool get needsRefresh => isConfirmed && checkStep == missedCheck;
+
+  bool canCheck(LocalDate today) =>
+      isConfirmed && checkOn != null && !checkOn!.isAfter(today);
+
+  /// The way it is asked next while it is learned.
   MasteryDirection get nextDirection =>
       MasteryDirection.values[rightInRow % MasteryDirection.values.length];
 
-  VerseMastery get _missed => VerseMastery(lapses: lapses + 1);
+  MasteryState get _missed => MasteryState(lapses: lapses + 1);
 
-  /// After an answer in an exercise. A verse already learned does not
-  /// change: only its confirmation counts from then on.
-  VerseMastery practised(
-    MasteryDirection direction, {
+  /// After an answer. An answer that does not apply (the clock of the
+  /// phone was set back, say) changes nothing.
+  MasteryState answered(
+    MasteryStage stage, {
+    required MasteryDirection direction,
     required bool right,
     required LocalDate today,
-  }) {
+    required List<int> checkDays,
+  }) => switch (stage) {
+    MasteryStage.practice => _practised(direction, right, today),
+    MasteryStage.confirmation => _confirmed(right, today, checkDays),
+    MasteryStage.upkeep => _checked(right, today, checkDays),
+  };
+
+  /// Once learned, only the confirmation counts.
+  MasteryState _practised(
+    MasteryDirection direction,
+    bool right,
+    LocalDate today,
+  ) {
     if (isLearned) return this;
     if (!right) return _missed;
     if (direction != nextDirection) return this;
     final count = rightInRow + 1;
-    return VerseMastery(
+    return MasteryState(
       rightInRow: count,
       learnedOn: count == MasteryDirection.values.length ? today : null,
       lapses: lapses,
     );
   }
 
-  /// After the answer that confirms the verse, or sends it back to learn.
-  VerseMastery confirmed({required bool right, required LocalDate today}) {
-    if (!canConfirm(today)) {
-      throw StateError('Not to confirm on $today: $this');
-    }
+  /// Confirmed, or sent back to learn.
+  MasteryState _confirmed(bool right, LocalDate today, List<int> checkDays) {
+    if (!canConfirm(today)) return this;
     if (!right) return _missed;
-    return VerseMastery(
+    return MasteryState(
       rightInRow: rightInRow,
       learnedOn: learnedOn,
       confirmedOn: today,
       lapses: lapses,
+      checkOn: checkDays.isEmpty ? null : today.addDays(checkDays.first),
+    );
+  }
+
+  /// The next check, or the same tomorrow after a mistake, and then the
+  /// first one again.
+  MasteryState _checked(bool right, LocalDate today, List<int> checkDays) {
+    if (!canCheck(today)) return this;
+    final step = right ? checkStep + 1 : missedCheck;
+    return MasteryState(
+      rightInRow: rightInRow,
+      learnedOn: learnedOn,
+      confirmedOn: confirmedOn,
+      lapses: right ? lapses : lapses + 1,
+      checkStep: step,
+      checkOn: !right
+          ? today.addDays(1)
+          : step < checkDays.length
+          ? today.addDays(checkDays[step])
+          : null,
     );
   }
 
   @override
-  List<Object?> get props => [rightInRow, learnedOn, confirmedOn, lapses];
+  List<Object?> get props => [
+    rightInRow,
+    learnedOn,
+    confirmedOn,
+    lapses,
+    checkStep,
+    checkOn,
+  ];
 }
 
-/// What an exercise and a confirmation ask, in order.
+/// What a game asks, in order. The things to know are verses of a surah,
+/// or surahs for their numbers.
 class MasterySeries {
   const MasterySeries._();
 
-  /// The verses of [step] still to learn, shuffled. [followUp] says what
-  /// each answer adds at the end.
+  /// Those of [ids] still to learn, shuffled. [followUp] says what each
+  /// answer adds at the end.
   static List<MasteryAsk> practice(
-    MasteryStep step,
-    Map<int, VerseMastery> states,
+    Iterable<int> ids,
+    Map<int, MasteryState> states,
     Random random,
   ) => [
-    for (final ayah in step.verses)
-      if (!(states[ayah]?.isLearned ?? false))
-        (
-          ayah: ayah,
-          direction: (states[ayah] ?? const VerseMastery()).nextDirection,
-        ),
+    for (final id in ids)
+      if (!(states[id]?.isLearned ?? false))
+        (id: id, direction: (states[id] ?? const MasteryState()).nextDirection),
   ]..shuffle(random);
 
-  /// Asked later in the same exercise, until the verse is learned.
-  static MasteryAsk? followUp(int ayah, VerseMastery state) =>
-      state.isLearned ? null : (ayah: ayah, direction: state.nextDirection);
+  /// Asked later in the same exercise, until it is learned.
+  static MasteryAsk? followUp(int id, MasteryState state) =>
+      state.isLearned ? null : (id: id, direction: state.nextDirection);
 
-  /// Every verse of the surah to confirm on [today], shuffled.
+  /// What is to confirm on [today], shuffled, [max] at most.
   static List<MasteryAsk> confirmation(
-    Map<int, VerseMastery> states,
+    Map<int, MasteryState> states,
     LocalDate today,
-    Random random,
-  ) => [
-    for (final MapEntry(key: ayah, value: state) in states.entries)
-      if (state.canConfirm(today))
-        (ayah: ayah, direction: MasteryDirection.toFrench),
-  ]..shuffle(random);
+    Random random, {
+    int? max,
+  }) => _asks(
+    [
+      for (final MapEntry(key: id, value: state) in states.entries)
+        if (state.canConfirm(today)) id,
+    ]..shuffle(random),
+    max,
+  );
+
+  /// What is to check on [today], the [max] waiting for the longest time,
+  /// shuffled.
+  static List<MasteryAsk> upkeep(
+    Map<int, MasteryState> states,
+    LocalDate today,
+    Random random, {
+    int? max,
+  }) {
+    final due = [
+      for (final MapEntry(key: id, value: state) in states.entries)
+        if (state.canCheck(today)) id,
+    ]..shuffle(random);
+    due.sort((a, b) => states[a]!.checkOn!.compareTo(states[b]!.checkOn!));
+    return _asks(due, max)..shuffle(random);
+  }
+
+  static List<MasteryAsk> _asks(List<int> ids, int? max) => [
+    for (final id in ids.take(max ?? ids.length))
+      (id: id, direction: MasteryDirection.forward),
+  ];
 }
 
 /// Makes the questions from the texts. Pure: the same [Random] gives the

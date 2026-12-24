@@ -27,6 +27,7 @@ const _quizTables = {
   'quiz_discovered_verses',
   'quiz_duels',
   'quiz_badges',
+  'quiz_mastery',
 };
 
 Future<Set<String>> _names(Database db, String type) async => {
@@ -63,7 +64,7 @@ void main() {
       addTearDown(database.dispose);
 
       expect(await database.db.getVersion(), DatabaseHelper.schemaVersion);
-      expect(DatabaseHelper.schemaVersion, 10);
+      expect(DatabaseHelper.schemaVersion, 11);
       final tables = await _names(database.db, 'table');
       expect(tables, containsAll(_quizTables));
       expect(tables, containsAll(['reading_goals', 'bookmarks']));
@@ -357,11 +358,45 @@ void main() {
 
     final v10 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
     addTearDown(v10.close);
-    expect(await v10.getVersion(), 10);
+    expect(await v10.getVersion(), 11);
     expect(await _names(v10, 'table'), containsAll(_quizTables));
     expect((await v10.query(QuizSchema.sessions)).single['id'], 's');
     expect((await v10.query(QuizSchema.surahMedals)).single['surah'], 36);
     final day = (await v10.query(QuizSchema.dailyActivity)).single;
     expect((day['quiz_answers'], day['duels']), (3, 0));
+  });
+
+  test('migrating a v10 database keeps the game in progress, the medals, the '
+      'badges and the settled reviews', () async {
+    final dir = await Directory.systemTemp.createTemp('quiz_v10');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'v10.db');
+    final v10 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 10,
+        onCreate: (db, _) async {
+          await QuizSchema.create(db);
+          // As version 10 left it.
+          await db.execute('DROP TABLE ${QuizSchema.mastery}');
+        },
+      ),
+    );
+    await v10.insert(QuizSchema.sessions, _session('s'));
+    await v10.insert(QuizSchema.surahMedals, {'surah': 36, 'earned_at': 1});
+    await v10.insert(QuizSchema.badges, {'badge': 'un_mois', 'earned_at': 2});
+    await v10.close();
+
+    // Opened twice: the second time, nothing is left to migrate.
+    for (var i = 0; i < 2; i++) {
+      final v11 = await DatabaseHelper.openForTesting(databaseFactoryFfi, path);
+      expect(await v11.getVersion(), 11);
+      expect(await _names(v11, 'table'), containsAll(_quizTables));
+      expect((await v11.query(QuizSchema.sessions)).single['id'], 's');
+      expect((await v11.query(QuizSchema.surahMedals)).single['surah'], 36);
+      expect((await v11.query(QuizSchema.badges)).single['badge'], 'un_mois');
+      expect(await v11.query(QuizSchema.mastery), isEmpty);
+      await v11.close();
+    }
   });
 }

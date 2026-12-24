@@ -25,7 +25,7 @@ void main() {
     dist = await InstalledDist.create(packIds: ['regles', 'textes', 'epreuve']);
     final epreuve = await EpreuveRepositoryImpl(dist.store).catalog();
     catalog = MasteryCatalog(
-      french: epreuve.frenchVerses,
+      translation: epreuve.frenchVerses,
       isolatedLetters: epreuve.isolatedLetters,
     );
     plan = MasteryPlan(catalog, rules);
@@ -34,6 +34,20 @@ void main() {
   tearDownAll(() => dist.dispose());
 
   final surahs = [for (var surah = 1; surah <= 114; surah++) surah];
+
+  MasteryState answer(
+    MasteryState state,
+    MasteryStage stage, {
+    MasteryDirection direction = MasteryDirection.forward,
+    required bool right,
+    LocalDate on = today,
+  }) => state.answered(
+    stage,
+    direction: direction,
+    right: right,
+    today: on,
+    checkDays: rules.checkDays,
+  );
 
   /// What the player reads: the letters, without the pause marks.
   final marks = RegExp('[\u0610-\u061A\u06D6-\u06ED\u0640\\s]');
@@ -149,7 +163,7 @@ void main() {
               );
               expect(refs.map(arabic).toSet(), hasLength(refs.length));
               expect(
-                refs.map((ref) => catalog.french[ref]).toSet(),
+                refs.map((ref) => catalog.translation[ref]).toSet(),
                 hasLength(refs.length),
                 reason: reason,
               );
@@ -176,7 +190,7 @@ void main() {
         for (final step in plan.stepsOf(surah)) {
           for (final ayah in step.verses) {
             final refs = generator
-                .question(step, ayah, MasteryDirection.toFrench, random)
+                .question(step, ayah, MasteryDirection.forward, random)
                 .refs;
             final away = refs.where((ref) => !ref.startsWith('$surah:'));
             if (away.isEmpty) continue;
@@ -199,7 +213,7 @@ void main() {
             final words = [
               for (final ref
                   in generator
-                      .question(step, ayah, MasteryDirection.toArabic, random)
+                      .question(step, ayah, MasteryDirection.backward, random)
                       .refs)
                 catalog.wordsOf(
                   int.parse(ref.split(':').first),
@@ -226,7 +240,7 @@ void main() {
                   .question(
                     step,
                     step.verses.first,
-                    MasteryDirection.toFrench,
+                    MasteryDirection.forward,
                     Random(seed),
                   )
                   .refs
@@ -241,91 +255,140 @@ void main() {
     test('2:282, the longest verse, can be asked', () {
       final step = plan.stepsOf(2).firstWhere((s) => s.verses.contains(282));
       expect(
-        generator
-            .question(step, 282, MasteryDirection.toFrench, Random(4))
-            .refs,
+        generator.question(step, 282, MasteryDirection.forward, Random(4)).refs,
         hasLength(3),
       );
     });
   });
 
   group('Learning a verse', () {
-    const fresh = VerseMastery();
+    const fresh = MasteryState();
+    const learned = MasteryState(rightInRow: 2, learnedOn: today);
+    const forward = MasteryDirection.forward;
+    const backward = MasteryDirection.backward;
+    const practice = MasteryStage.practice;
+    const confirmation = MasteryStage.confirmation;
+    const upkeep = MasteryStage.upkeep;
 
     test('one right answer each way, one after the other', () {
-      expect(fresh.nextDirection, MasteryDirection.toFrench);
-      final once = fresh.practised(
-        MasteryDirection.toFrench,
-        right: true,
-        today: today,
-      );
+      expect(fresh.nextDirection, forward);
+      final once = answer(fresh, practice, right: true);
       expect(once.isLearned, isFalse);
-      expect(once.nextDirection, MasteryDirection.toArabic);
+      expect(once.nextDirection, backward);
       // The same way again proves nothing more.
-      expect(
-        once
-            .practised(MasteryDirection.toFrench, right: true, today: today)
-            .isLearned,
-        isFalse,
-      );
-      final learned = once.practised(
-        MasteryDirection.toArabic,
-        right: true,
-        today: today,
-      );
-      expect(learned.isLearned, isTrue);
-      expect(learned.learnedOn, today);
-      expect(learned.isConfirmed, isFalse);
+      expect(answer(once, practice, right: true).isLearned, isFalse);
+      final both = answer(once, practice, direction: backward, right: true);
+      expect(both.isLearned, isTrue);
+      expect(both.learnedOn, today);
+      expect(both.isConfirmed, isFalse);
     });
 
     test('a mistake starts the count again', () {
-      final missed = fresh
-          .practised(MasteryDirection.toFrench, right: true, today: today)
-          .practised(MasteryDirection.toArabic, right: false, today: today);
+      final missed = answer(
+        answer(fresh, practice, right: true),
+        practice,
+        direction: backward,
+        right: false,
+      );
       expect(missed.isLearned, isFalse);
-      expect(missed.nextDirection, MasteryDirection.toFrench);
+      expect(missed.nextDirection, forward);
       expect(missed.lapses, 1);
     });
 
     test('nothing is confirmed on the day it was learned', () {
-      const learned = VerseMastery(rightInRow: 2, learnedOn: today);
       expect(learned.canConfirm(today), isFalse);
-      expect(
-        () => learned.confirmed(right: true, today: today),
-        throwsStateError,
-      );
+      expect(answer(learned, confirmation, right: true), learned);
       // The clock set back does not help.
       expect(learned.canConfirm(today.addDays(-1)), isFalse);
 
       final tomorrow = today.addDays(1);
       expect(learned.canConfirm(tomorrow), isTrue);
-      final done = learned.confirmed(right: true, today: tomorrow);
+      final done = answer(learned, confirmation, right: true, on: tomorrow);
       expect(done.isConfirmed, isTrue);
       expect(done.confirmedOn, tomorrow);
       expect(done.canConfirm(tomorrow), isFalse);
     });
 
     test('a verse missed when confirming is to learn again', () {
-      const learned = VerseMastery(rightInRow: 2, learnedOn: today);
-      final missed = learned.confirmed(right: false, today: today.addDays(1));
+      final missed = answer(
+        learned,
+        confirmation,
+        right: false,
+        on: today.addDays(1),
+      );
       expect(missed.isLearned, isFalse);
-      expect(missed.nextDirection, MasteryDirection.toFrench);
+      expect(missed.nextDirection, forward);
       expect(missed.lapses, 1);
     });
 
     test('a confirmed verse stays confirmed', () {
-      const done = VerseMastery(
+      const done = MasteryState(
         rightInRow: 2,
         learnedOn: today,
         confirmedOn: LocalDate(2026, 12, 24),
       );
+      expect(answer(done, practice, right: false, on: today.addDays(3)), done);
+    });
+
+    test('it is checked after one, three and six months, then left alone', () {
+      var state = answer(
+        learned,
+        confirmation,
+        right: true,
+        on: today.addDays(1),
+      );
+      var day = today.addDays(1);
+      for (final days in [30, 90, 180]) {
+        expect(state.canCheck(day.addDays(days - 1)), isFalse);
+        day = day.addDays(days);
+        expect(state.canCheck(day), isTrue, reason: '$days');
+        state = answer(state, upkeep, right: true, on: day);
+        expect(state.needsRefresh, isFalse);
+      }
+      expect(state.checkOn, isNull);
+      expect(state.canCheck(day.addDays(1000)), isFalse);
+      expect(state.isConfirmed, isTrue);
+    });
+
+    test('missed in a check: asked again the next day, never lost', () {
+      final day = today.addDays(31);
+      final missed = answer(
+        answer(learned, confirmation, right: true, on: today.addDays(1)),
+        upkeep,
+        right: false,
+        on: day,
+      );
+      expect(missed.isConfirmed, isTrue);
+      expect(missed.needsRefresh, isTrue);
+      expect(missed.lapses, 1);
+      expect(missed.canCheck(day), isFalse);
+      expect(missed.canCheck(day.addDays(1)), isTrue);
+
+      final again = answer(missed, upkeep, right: true, on: day.addDays(1));
+      expect(again.needsRefresh, isFalse);
+      // The months are counted from the start again.
+      expect(again.checkOn, day.addDays(31));
+    });
+
+    test('a check asks what waits for the longest time first', () {
+      final states = {
+        for (var ayah = 1; ayah <= 30; ayah++)
+          ayah: MasteryState(
+            rightInRow: 2,
+            learnedOn: today,
+            confirmedOn: today,
+            checkOn: today.addDays(ayah),
+          ),
+      };
+      final asked = MasterySeries.upkeep(
+        states,
+        today.addDays(20),
+        Random(1),
+        max: 10,
+      );
       expect(
-        done.practised(
-          MasteryDirection.toFrench,
-          right: false,
-          today: today.addDays(3),
-        ),
-        done,
+        {for (final ask in asked) ask.id},
+        {for (var ayah = 1; ayah <= 10; ayah++) ayah},
       );
     });
   });
@@ -336,12 +399,12 @@ void main() {
     ({int? days, int questions}) play(
       int surah,
       Random random,
-      bool Function(MasteryAsk ask) answer, {
+      bool Function(MasteryAsk ask) isRight, {
       int maxDays = 30,
     }) {
       final steps = plan.stepsOf(surah);
       final states = {
-        for (final ayah in catalog.versesOf(surah)) ayah: const VerseMastery(),
+        for (final ayah in catalog.versesOf(surah)) ayah: const MasteryState(),
       };
       var questions = 0;
       for (var day = 0; day < maxDays; day++) {
@@ -349,22 +412,26 @@ void main() {
         for (final ask in MasterySeries.confirmation(states, date, random)) {
           expect(plan.hasMedal(surah, states), isFalse);
           questions++;
-          states[ask.ayah] = states[ask.ayah]!.confirmed(
-            right: answer(ask),
-            today: date,
+          states[ask.id] = answer(
+            states[ask.id]!,
+            MasteryStage.confirmation,
+            right: isRight(ask),
+            on: date,
           );
         }
         for (final step in steps) {
-          final queue = MasterySeries.practice(step, states, random);
+          final queue = MasterySeries.practice(step.verses, states, random);
           while (queue.isNotEmpty) {
             final ask = queue.removeAt(0);
             questions++;
-            final state = states[ask.ayah] = states[ask.ayah]!.practised(
-              ask.direction,
-              right: answer(ask),
-              today: date,
+            final state = states[ask.id] = answer(
+              states[ask.id]!,
+              MasteryStage.practice,
+              direction: ask.direction,
+              right: isRight(ask),
+              on: date,
             );
-            final again = MasterySeries.followUp(ask.ayah, state);
+            final again = MasterySeries.followUp(ask.id, state);
             if (again != null) queue.add(again);
           }
         }
@@ -389,7 +456,7 @@ void main() {
       var asked = 0;
       final result = play(114, Random(5), (ask) {
         // Learned both ways, then missed on the second day.
-        return ask.ayah != 3 || ++asked != 3;
+        return ask.id != 3 || ++asked != 3;
       });
       // The miss is one of the 18 questions; then two to learn the verse
       // again and one to confirm it on the third day.
@@ -400,7 +467,7 @@ void main() {
       for (var seed = 0; seed < 1000; seed++) {
         final random = Random(seed);
         final result = play(67, random, (ask) {
-          final long = catalog.wordsOf(67, ask.ayah) > rules.longVerseWords;
+          final long = catalog.wordsOf(67, ask.id) > rules.longVerseWords;
           return random.nextInt(long ? rules.longChoices : rules.choices) == 0;
         }, maxDays: 5);
         expect(result.days, isNull, reason: 'seed $seed');

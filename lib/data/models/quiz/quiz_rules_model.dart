@@ -145,7 +145,17 @@ class QuizRulesModel {
           : fallback;
     }
 
+    final days = json['entretien_jours'];
     return MasteryRules(
+      confirmationMax: within('confirmation_max', defaults.confirmationMax),
+      checkDays:
+          days is List &&
+              days.isNotEmpty &&
+              days.every((n) => n is int && n > 0) &&
+              _increasing(days.cast<int>())
+          ? days.cast<int>()
+          : defaults.checkDays,
+      checkMax: within('entretien_max', defaults.checkMax),
       stepVerses: within('versets_par_etape', defaults.stepVerses),
       stepWords: within('mots_par_etape', defaults.stepWords),
       choices: within('propositions', defaults.choices, min: 3, max: 4),

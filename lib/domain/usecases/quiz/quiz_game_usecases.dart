@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:math' show Random;
 
+import 'package:flutter/foundation.dart' show protected;
 import 'package:uuid/uuid.dart';
 
 import '../../../core/quiz/quiz_clock.dart';
@@ -436,7 +437,8 @@ class RecordAnswerUseCase {
     required QueueEntry entry,
     required int? chosenIndex,
     int? durationMs,
-  }) {
+  }) async {
+    final (:ifRight, :ifWrong) = await followUps(sessionId, entry);
     final now = _clock.now();
     return _progress.recordAnswer(
       RecordAnswerCommand(
@@ -446,9 +448,19 @@ class RecordAnswerUseCase {
         durationMs: durationMs,
         answeredAt: now.toUtc(),
         localDate: _clock.today(),
+        ifRight: ifRight,
+        ifWrong: ifWrong,
       ),
     );
   }
+
+  /// What the answer to [entry] adds at the end of the game: nothing, but in
+  /// the exercises of the mastery path.
+  @protected
+  Future<({QuizItem? ifRight, QuizItem? ifWrong})> followUps(
+    String sessionId,
+    QueueEntry entry,
+  ) async => (ifRight: null, ifWrong: null);
 }
 
 class SaveHelpUseCase {

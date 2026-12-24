@@ -117,12 +117,25 @@ class MasteryRules extends Equatable {
   final int longChoices;
   final int longVerseWords;
 
+  /// A confirmation asks at most this many questions; the others come in
+  /// the next one.
+  final int confirmationMax;
+
+  /// Days before each check of what is confirmed (`[30, 90, 180]`).
+  final List<int> checkDays;
+
+  /// A check asks at most this many questions.
+  final int checkMax;
+
   const MasteryRules({
     this.stepVerses = 7,
     this.stepWords = 90,
     this.choices = 4,
     this.longChoices = 3,
     this.longVerseWords = 30,
+    this.confirmationMax = 20,
+    this.checkDays = const [30, 90, 180],
+    this.checkMax = 10,
   });
 
   @override
@@ -132,6 +145,9 @@ class MasteryRules extends Equatable {
     choices,
     longChoices,
     longVerseWords,
+    confirmationMax,
+    checkDays,
+    checkMax,
   ];
 }
 

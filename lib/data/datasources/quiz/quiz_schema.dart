@@ -30,6 +30,7 @@ class QuizSchema {
   static const String discoveredVerses = 'quiz_discovered_verses';
   static const String duels = 'quiz_duels';
   static const String badges = 'quiz_badges';
+  static const String mastery = 'quiz_mastery';
 
   static Future<void> create(DatabaseExecutor db) async {
     await db.execute('''
@@ -126,6 +127,7 @@ class QuizSchema {
     await createVersion8(db);
     await createVersion9(db);
     await createVersion10(db);
+    await createVersion11(db);
   }
 
   /// Added in version 6: the question chosen for each local day, kept so
@@ -291,6 +293,25 @@ class QuizSchema {
         'ALTER TABLE $dailyActivity ADD COLUMN duels INTEGER NOT NULL DEFAULT 0',
       );
     }
+  }
+
+  /// Where the player is with each thing to know: a verse (`verset:67:3`),
+  /// the number of a surah (`numero:67`). The days are local days.
+  static Future<void> createVersion11(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $mastery (
+        key TEXT PRIMARY KEY,
+        surah INTEGER NOT NULL,
+        discovered_at INTEGER,
+        right_in_row INTEGER NOT NULL DEFAULT 0,
+        learned_on TEXT,
+        confirmed_on TEXT,
+        check_step INTEGER NOT NULL DEFAULT 0,
+        check_on TEXT,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL
+      )
+    ''');
   }
 
   static Future<void> createVersion8(DatabaseExecutor db) async {

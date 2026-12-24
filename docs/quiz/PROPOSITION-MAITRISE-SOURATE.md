@@ -98,9 +98,9 @@ Migration additive `QuizSchema.createVersion11()`, sans UPSERT.
 
 | Table | Colonnes | Usage |
 | --- | --- | --- |
-| `quiz_verse_mastery` | clé (`surah`, `ayah`) ; `discovered_at`, `right_in_row`, `learned_on`, `confirmed_on`, `lapses`, `updated_at` | L'état de chaque verset. Un texte répété est rangé sous son premier verset. Une étape est découverte quand tous ses versets à savoir le sont |
+| `quiz_mastery` | `key` (`verset:67:3`, `numero:67`) ; `surah`, `discovered_at`, `right_in_row`, `learned_on`, `confirmed_on`, `check_step`, `check_on`, `lapses`, `updated_at` | L'état de chaque savoir. Un texte répété est rangé sous son premier verset. Une étape est découverte quand tous ses versets à savoir le sont |
 
-**À revoir avant P2** : la section 11 demande la même chose pour les numéros. La table doit alors être rangée par savoir (`verset:67:3`, `numero:67`) et non par verset, pour servir aux deux. Y ajouter la date du prochain contrôle, pour l'entretien des médailles (1, 3 et 6 mois, `PROPOSITIONS-AMELIORATION.md`, I3). Le catalogue doit aussi accepter une autre langue que le français (`PROPOSITION-TRADUCTIONS.md`).
+**Codé le 24/12** (accord de Saliou sur la table unique). Rangée par savoir et non par verset, elle sert aussi aux numéros (section 11). `check_step` et `check_on` tiennent l'entretien des médailles (`PROPOSITIONS-AMELIORATION.md`, I3) : 30, 90 puis 180 jours. Le catalogue reçoit la traduction, donc une autre langue plus tard.
 
 Une seule table suffit : ranger la découverte par verset, et non par étape, permet de changer la taille des étapes à distance sans rien faire relire.
 

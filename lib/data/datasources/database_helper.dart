@@ -22,8 +22,8 @@ class DatabaseHelper {
   static const String readingValidationsTable = 'reading_validations';
   static const String readingSessionsTable = 'reading_sessions';
 
-  /// Current schema version: 10 adds the duels and badges.
-  static const int schemaVersion = 10;
+  /// Current schema version: 11 adds what the player masters.
+  static const int schemaVersion = 11;
 
   DatabaseHelper._internal();
 
@@ -107,6 +107,9 @@ class DatabaseHelper {
     }
     if (oldVersion < 10) {
       await QuizSchema.createVersion10(db);
+    }
+    if (oldVersion < 11) {
+      await QuizSchema.createVersion11(db);
     }
   }
 

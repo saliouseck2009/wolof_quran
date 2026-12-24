@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/reading/local_date.dart';
+import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/progress/review_card.dart';
@@ -14,6 +15,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/entities/quiz/surah_test.dart';
 import '../../../domain/repositories/quiz/quiz_progress_repository.dart';
 import '../../models/quiz/quiz_session_model.dart';
+import 'quiz_mastery_rows.dart';
 import 'quiz_schema.dart';
 
 /// The quiz progress in sqflite. Every answer goes through
@@ -50,6 +52,7 @@ class QuizProgressLocalDataSource {
 
   Future<QuizSession> createSession(QuizSession session) async {
     final db = await _database();
+    if (session.kind.masteryStage != null) await _lightenMasteryGames(db);
     try {
       await db.insert(QuizSchema.sessions, QuizSessionModel.toRow(session));
       return session;
@@ -60,6 +63,23 @@ class QuizProgressLocalDataSource {
       if (existing == null) rethrow;
       return existing;
     }
+  }
+
+  /// The path takes thousands of games, and a backup of the phone holds
+  /// 25 MB: the finished ones keep their result, not their questions.
+  static Future<void> _lightenMasteryGames(DatabaseExecutor db) async {
+    final kinds = [
+      for (final stage in MasteryStage.values)
+        QuizSessionKind.ofMastery(stage).storageName,
+    ];
+    await db.update(
+      QuizSchema.sessions,
+      {'items_json': '[]', 'queue_json': '[]', 'context_json': null},
+      where:
+          'kind IN (${List.filled(kinds.length, '?').join(', ')}) '
+          "AND status != ? AND items_json != '[]'",
+      whereArgs: [...kinds, QuizSessionStatus.inProgress.storageName],
+    );
   }
 
   Future<QuizSession?> session(String id) async {
@@ -165,6 +185,19 @@ class QuizProgressLocalDataSource {
         }
       }
 
+      // 2b. What the player masters, and the medal it earns.
+      if (session.kind.masteryStage case final stage?) {
+        await QuizMasteryRows.answer(
+          txn,
+          session: session,
+          item: item,
+          stage: stage,
+          right: outcome.isCorrect,
+          today: command.localDate,
+          nowMs: nowMs,
+        );
+      }
+
       // 3. The activity of the day (no UPSERT on Android 7's sqlite).
       final day = command.localDate.toIso();
       await txn.rawInsert(
@@ -197,7 +230,14 @@ class QuizProgressLocalDataSource {
         final lost = session.answers.where((a) => !a.outcome.isCorrect).length;
         if (lost + 1 >= lives) queue.removeRange(position, queue.length);
       }
+      final added = outcome.isCorrect ? command.ifRight : command.ifWrong;
+      if (added != null) queue.add(QueueEntry(session.items.length));
       final values = <String, Object?>{
+        if (added != null)
+          'items_json': jsonEncode([
+            for (final item in [...session.items, added])
+              QuizSessionModel.itemToJson(item),
+          ]),
         'queue_json': QuizSessionModel.queueToJson(queue),
         'position': position,
         'streak': RoundRules.nextStreak(session.streak, outcome),
@@ -722,6 +762,7 @@ class QuizProgressLocalDataSource {
       await txn.delete(QuizSchema.surahMedals);
       await txn.delete(QuizSchema.discoveredVerses);
       await txn.delete(QuizSchema.duels);
+      await txn.delete(QuizSchema.mastery);
       // These two come from the days of practice, which are kept.
       await txn.delete(
         QuizSchema.badges,

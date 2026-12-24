@@ -476,7 +476,7 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | ffabcda | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
-| P2 | Base version 11 et enregistrement | En pause (Saliou, 23/12) : d'autres demandes passent d'abord | | |
+| P2 | Base version 11 et enregistrement | Fait (24/12) | COMMIT_P2 | Table `quiz_mastery`, une ligne par savoir (`verset:67:3`, plus tard `numero:67`). `recordAnswer` y écrit l'état et la médaille dans la transaction de la réponse ; ce qui n'est pas su revient en fin de partie, ajouté dans la même transaction. Entretien (I3) : `check_step`, `check_on`, 30, 90 puis 180 jours (`regles.maitrise.entretien_jours`), dix versets au plus par contrôle ; une erreur redemande le verset le lendemain, sans toucher à la médaille. Confirmation par vingt versets au plus. Une partie finie perd ses textes quand la suivante commence. Migrations testées depuis v4, v5, v6, v8, v9 et v10 |
 | P3 | Écrans | À faire | | |
 | P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | À faire | | |
 
