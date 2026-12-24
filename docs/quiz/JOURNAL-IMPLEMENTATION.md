@@ -504,7 +504,7 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| I1 | « Signaler une erreur » | Fait (24/12) | `COMMIT_I1` | Bouton discret (`QuizReportButton`) à la fin du résultat de chaque jeu, sauf le Duel (deux joueurs s'enchaînent) et les bonnes réponses du Défi (une seconde à l'écran). Il ouvre un e-mail prérempli vers l'adresse publique de l'app : identifiant de la question, énoncé, réponse attendue, verset, version du contenu et de l'app. Rien ne part sans la personne. Sans messagerie, le texte est copié et l'adresse affichée. L'adresse, écrite dans trois pages, n'est plus qu'à un endroit (`core/config/contact.dart`) |
+| I1 | « Signaler une erreur » | Fait (24/12) | `2c65df8` | Bouton discret (`QuizReportButton`) à la fin du résultat de chaque jeu, sauf le Duel (deux joueurs s'enchaînent) et les bonnes réponses du Défi (une seconde à l'écran). Il ouvre un e-mail prérempli vers l'adresse publique de l'app : identifiant de la question, énoncé, réponse attendue, verset, version du contenu et de l'app. Rien ne part sans la personne. Sans messagerie, le texte est copié et l'adresse affichée. L'adresse, écrite dans trois pages, n'est plus qu'à un endroit (`core/config/contact.dart`) |
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
