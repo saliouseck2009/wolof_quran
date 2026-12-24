@@ -270,6 +270,8 @@ class ReadingGoalLocalDataSource {
     final db = await _db;
     final rows = await db.query(
       DatabaseHelper.readingSessionsTable,
+      where: 'goal_id != ?',
+      whereArgs: [DatabaseHelper.freeReadingGoalId],
       orderBy: 'started_at DESC',
     );
     return rows.map(_sessionFromMap).toList();

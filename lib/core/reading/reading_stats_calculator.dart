@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
 
+import '../../domain/entities/free_reading_day.dart';
 import '../../domain/entities/reading_goal.dart';
 import '../../domain/entities/reading_session.dart';
 import 'local_date.dart';
@@ -20,14 +21,21 @@ class GoalPagesStat extends Equatable {
   List<Object?> get props => [goal, validatedCount];
 }
 
-/// Figures shown on the performance page, across every goal.
+/// Pages read on one day, and how many of them without a goal.
+typedef DayPages = ({LocalDate day, int pages, int free});
+
+/// Figures shown on the performance page: every goal, and free reading.
 class ReadingStats extends Equatable {
-  /// Pages validated across all goals; a page read in two goals counts in
-  /// each.
-  final int totalPagesValidated;
+  /// Pages read, in the goals or freely. A page read in two goals counts in
+  /// each; read freely, it counts once a day, and not at all on a day when a
+  /// goal already counts it.
+  final int totalPages;
+
+  /// Those of [totalPages] read without a goal.
+  final int freePages;
   final int completedKhatmCount;
 
-  /// Consecutive days with at least one validated page, ending today or
+  /// Consecutive days with at least one page read, ending today or
   /// yesterday.
   final int currentStreak;
   final int bestStreak;
@@ -36,13 +44,17 @@ class ReadingStats extends Equatable {
   final int bestDayPages;
   final Duration activeReadingTime;
 
-  /// Pages validated per local day, all goals summed.
+  /// Pages read per local day, goals and free reading summed.
   final Map<LocalDate, int> pagesPerDay;
+
+  /// Those of [pagesPerDay] read without a goal.
+  final Map<LocalDate, int> freePagesPerDay;
   final List<GoalPagesStat> perGoal;
   final List<ReadingGoal> completedGoals;
 
   const ReadingStats({
-    required this.totalPagesValidated,
+    required this.totalPages,
+    required this.freePages,
     required this.completedKhatmCount,
     required this.currentStreak,
     required this.bestStreak,
@@ -51,24 +63,26 @@ class ReadingStats extends Equatable {
     required this.bestDayPages,
     required this.activeReadingTime,
     required this.pagesPerDay,
+    required this.freePagesPerDay,
     required this.perGoal,
     required this.completedGoals,
   });
 
-  bool get isEmpty => totalPagesValidated == 0;
+  bool get isEmpty => totalPages == 0;
+
+  DayPages on(LocalDate day) =>
+      (day: day, pages: pagesPerDay[day] ?? 0, free: freePagesPerDay[day] ?? 0);
 
   /// Pages per day for the last [days] days ending [today], oldest first,
   /// with zeros for silent days.
-  List<(LocalDate, int)> lastDays(LocalDate today, int days) {
-    return [
-      for (var i = days - 1; i >= 0; i--)
-        (today.addDays(-i), pagesPerDay[today.addDays(-i)] ?? 0),
-    ];
-  }
+  List<DayPages> lastDays(LocalDate today, int days) => [
+    for (var i = days - 1; i >= 0; i--) on(today.addDays(-i)),
+  ];
 
   @override
   List<Object?> get props => [
-    totalPagesValidated,
+    totalPages,
+    freePages,
     completedKhatmCount,
     currentStreak,
     bestStreak,
@@ -77,6 +91,7 @@ class ReadingStats extends Equatable {
     bestDayPages,
     activeReadingTime,
     pagesPerDay,
+    freePagesPerDay,
     perGoal,
     completedGoals,
   ];
@@ -89,20 +104,33 @@ class ReadingStatsCalculator {
     required List<ReadingGoal> goals,
     required Map<String, Map<int, DateTime>> validatedByGoal,
     required List<ReadingSession> sessions,
+    List<FreeReadingDay> freeReading = const [],
     required LocalDate today,
   }) {
     final pagesPerDay = <LocalDate, int>{};
+    final goalPagesOfDay = <LocalDate, Set<int>>{};
     var total = 0;
     final perGoal = <GoalPagesStat>[];
     for (final goal in goals) {
       final validated = validatedByGoal[goal.id] ?? const {};
       total += validated.length;
       perGoal.add(GoalPagesStat(goal: goal, validatedCount: validated.length));
-      for (final timestamp in validated.values) {
+      for (final MapEntry(key: page, value: timestamp) in validated.entries) {
         final day = LocalDate.fromDateTime(timestamp);
         pagesPerDay[day] = (pagesPerDay[day] ?? 0) + 1;
+        (goalPagesOfDay[day] ??= {}).add(page);
       }
     }
+    final freePagesPerDay = <LocalDate, int>{};
+    for (final free in freeReading) {
+      final counted = goalPagesOfDay[free.day] ?? const {};
+      final pages = free.pages.where((page) => !counted.contains(page)).length;
+      if (pages > 0) {
+        freePagesPerDay[free.day] = pages;
+        pagesPerDay[free.day] = (pagesPerDay[free.day] ?? 0) + pages;
+      }
+    }
+    final freePages = freePagesPerDay.values.fold(0, (a, b) => a + b);
     perGoal.sort((a, b) => b.validatedCount.compareTo(a.validatedCount));
 
     final completedGoals =
@@ -136,9 +164,13 @@ class ReadingStatsCalculator {
     for (final session in sessions) {
       activeTime += session.activeDuration;
     }
+    for (final free in freeReading) {
+      activeTime += free.active;
+    }
 
     return ReadingStats(
-      totalPagesValidated: total,
+      totalPages: total + freePages,
+      freePages: freePages,
       completedKhatmCount: completedGoals.length,
       currentStreak: _currentStreak(pagesPerDay, today),
       bestStreak: _bestStreak(pagesPerDay),
@@ -147,6 +179,7 @@ class ReadingStatsCalculator {
       bestDayPages: bestDayPages,
       activeReadingTime: activeTime,
       pagesPerDay: pagesPerDay,
+      freePagesPerDay: freePagesPerDay,
       perGoal: perGoal,
       completedGoals: completedGoals,
     );

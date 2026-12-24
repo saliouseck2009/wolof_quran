@@ -15,6 +15,7 @@ import '../blocs/mushaf/mushaf_bloc.dart';
 import '../blocs/mushaf/mushaf_event.dart';
 import '../blocs/mushaf/mushaf_state.dart';
 import '../cubits/bookmark_cubit.dart';
+import '../cubits/free_reading_cubit.dart';
 import '../../core/navigation/create_reading_goal_arguments.dart';
 import '../../core/navigation/route_observers.dart';
 import '../../core/reading/practice_page_timer.dart';
@@ -36,6 +37,7 @@ import '../widgets/snackbar.dart';
 import 'create_reading_goal_page.dart';
 import 'mushaf_surah_picker_page.dart';
 import 'reading_goals_page.dart';
+import 'reading_stats_page.dart';
 
 class MushafPage extends StatelessWidget {
   static const routeName = '/mushaf';
@@ -98,6 +100,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   bool _didCheckLongPressHint = false;
 
   late final ReadingGoalsCubit _goalsCubit;
+  late final FreeReadingCubit _freeReading;
   late final MushafReadingTracker _tracker;
   late final AppLifecycleListener _lifecycleListener;
   ModalRoute<dynamic>? _route;
@@ -126,6 +129,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
 
     _goalsCubit = context.read<ReadingGoalsCubit>();
     final goalsCubit = _goalsCubit;
+    _freeReading = context.read<FreeReadingCubit>()..load();
     final settings = context.read<QuranSettingsCubit>().state;
     _appVisible =
         WidgetsBinding.instance.lifecycleState != AppLifecycleState.paused &&
@@ -134,9 +138,8 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
       threshold: settings.autoTrackingThreshold,
       enabled: settings.autoTrackingEnabled,
       goalId: goalsCubit.state.activeGoalId,
-      isValidated: (page) =>
-          goalsCubit.state.activeProgress?.isValidated(page) ?? false,
-      onPageRead: _validatePageAutomatically,
+      isValidated: _isPageCounted,
+      onPageRead: _countPageAutomatically,
       onPageTooShort: _showTooShortHint,
       visible: _appVisible,
     );
@@ -172,7 +175,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     _practice.dispose();
     if (_appVisible) _readingStats.end(withGoal: _tracker.goalId != null);
     _tracker.dispose();
-    _closeSession();
+    _closeSession(_tracker.goalId);
     WakelockPlus.disable();
     _controller.dispose();
     super.dispose();
@@ -206,10 +209,12 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     // half written.
     _readingStats.setVisible(_appVisible && _routeVisible);
     if (visible) {
+      // Another day may have started meanwhile.
+      _freeReading.load();
       _openSession(_tracker.goalId);
     } else {
       _readingStats.end(withGoal: _tracker.goalId != null);
-      _closeSession();
+      _closeSession(_tracker.goalId);
     }
   }
 
@@ -243,8 +248,9 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   }
 
   void _handleActiveGoalChanged(String? goalId) {
+    final previous = _tracker.goalId;
     _tracker.onGoalChanged(goalId);
-    _closeSession();
+    _closeSession(previous);
     _openSession(goalId);
   }
 
@@ -260,24 +266,38 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     });
   }
 
-  void _closeSession() {
+  /// Keeps what was read since the last time under [goalId], `null` for free
+  /// reading: a goal never receives the time read without it.
+  void _closeSession(String? goalId) {
     final session = _session;
     _session = null;
-    if (session == null) {
-      return;
+    if (goalId == null) {
+      _freeReading.addTime(_takeActiveTime());
+    } else if (session != null) {
+      _goalsCubit.endSession(
+        session,
+        activeDuration: _takeActiveTime(),
+        pagesViewed: _tracker.pagesViewed,
+      );
+      _tracker.pagesViewed.clear();
     }
-    _goalsCubit.endSession(
-      session,
-      activeDuration: _tracker.activeTotal,
-      pagesViewed: _tracker.pagesViewed,
-    );
-    _tracker.activeTotal = Duration.zero;
-    _tracker.pagesViewed.clear();
   }
 
-  void _validatePageAutomatically(int page) {
+  Duration _takeActiveTime() {
+    final time = _tracker.activeTotal;
+    _tracker.activeTotal = Duration.zero;
+    return time;
+  }
+
+  /// Read in the followed goal or, in free reading, already read today.
+  bool _isPageCounted(int page) => _tracker.goalId == null
+      ? _freeReading.isCounted(page)
+      : _goalsCubit.state.activeProgress?.isValidated(page) ?? false;
+
+  void _countPageAutomatically(int page) {
     final goalId = _tracker.goalId;
     if (goalId == null) {
+      _freeReading.addPage(page, active: _takeActiveTime());
       return;
     }
     _goalsCubit.validatePage(
@@ -303,11 +323,14 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
   Future<void> _markPage(int page) async {
     final cubit = _goalsCubit;
     final goalId = cubit.state.activeGoalId;
+    final bool marked;
     if (goalId == null) {
-      return;
+      await _freeReading.addPage(page);
+      marked = _freeReading.isCounted(page);
+    } else {
+      marked = await cubit.validatePage(goalId, page) != null;
     }
-    final validation = await cubit.validatePage(goalId, page);
-    if (validation != null && mounted) {
+    if (marked && mounted) {
       CustomSnackbar.showSuccessSnackbar(
         context,
         AppLocalizations.of(context)!.pageMarkedRead(page),
@@ -338,6 +361,8 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
       case MushafReadingAction.unmarkPage:
         if (progress != null) {
           await cubit.unmarkPage(progress.goal.id, currentPage);
+        } else {
+          await _freeReading.removePage(currentPage);
         }
       case MushafReadingAction.readUntilHere:
         if (progress != null) {
@@ -365,6 +390,8 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
         } else {
           await Navigator.pushNamed(context, ReadingGoalsPage.routeName);
         }
+      case MushafReadingAction.viewStats:
+        await Navigator.pushNamed(context, ReadingStatsPage.routeName);
       case MushafReadingAction.switchGoal:
       case MushafReadingAction.followGoal:
         await _openGoalSwitcher();
@@ -1098,7 +1125,8 @@ class _MushafBottomBar extends StatelessWidget {
   }
 }
 
-/// Page number, with a check when the page is read in the followed goal.
+/// Page number, with a check when the page is read in the followed goal or,
+/// in free reading, when it already counts for today.
 class _PageLabel extends StatelessWidget {
   final MushafThemeData theme;
   final int pageNumber;
@@ -1108,53 +1136,53 @@ class _PageLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final isRead = context.select<ReadingGoalsCubit, bool?>(
+      (cubit) => cubit.state.activeGoalId == null
+          ? null
+          : cubit.state.activeProgress?.isValidated(pageNumber) ?? false,
+    );
+    final isReadToday = context.select<FreeReadingCubit, bool>(
+      (cubit) => cubit.state.pages.contains(pageNumber),
+    );
 
-    return BlocBuilder<ReadingGoalsCubit, ReadingGoalsState>(
-      buildWhen: (previous, current) =>
-          previous.activeProgress?.isValidated(pageNumber) !=
-          current.activeProgress?.isValidated(pageNumber),
-      builder: (context, state) {
-        final isValidated =
-            state.activeProgress?.isValidated(pageNumber) ?? false;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The check pops in when the page gets validated, so an
-            // automatic validation is noticed without a snackbar.
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 450),
-              switchInCurve: Curves.elasticOut,
-              switchOutCurve: Curves.easeIn,
-              transitionBuilder: (child, animation) =>
-                  ScaleTransition(scale: animation, child: child),
-              child: isValidated
-                  ? Padding(
-                      key: const ValueKey('validated'),
-                      padding: const EdgeInsetsDirectional.only(end: 4),
-                      child: Icon(
-                        Icons.check_circle_rounded,
-                        size: 14,
-                        color: theme.bottomBarText,
-                      ),
-                    )
-                  : const SizedBox.shrink(key: ValueKey('unvalidated')),
-            ),
-            Text(
-              localizations.pageNumberLabel(pageNumber),
-              style: TextStyle(
-                color: theme.bottomBarText,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        );
-      },
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // The check pops in when the page starts to count, so an automatic
+        // validation is noticed without a snackbar.
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450),
+          switchInCurve: Curves.elasticOut,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, animation) =>
+              ScaleTransition(scale: animation, child: child),
+          child: isRead ?? isReadToday
+              ? Padding(
+                  key: const ValueKey('validated'),
+                  padding: const EdgeInsetsDirectional.only(end: 4),
+                  child: Icon(
+                    Icons.check_circle_rounded,
+                    size: 14,
+                    color: theme.bottomBarText,
+                  ),
+                )
+              : const SizedBox.shrink(key: ValueKey('unvalidated')),
+        ),
+        Text(
+          localizations.pageNumberLabel(pageNumber),
+          style: TextStyle(
+            color: theme.bottomBarText,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 }
 
-/// Followed goal and today's quota, or "free reading"; tap to switch.
+/// Followed goal and today's quota, or "free reading" and the pages read
+/// today; tap to switch.
 class _ReadingGoalIndicator extends StatelessWidget {
   final MushafThemeData theme;
   final VoidCallback onTap;
@@ -1164,6 +1192,9 @@ class _ReadingGoalIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final freePages = context.select<FreeReadingCubit, int>(
+      (cubit) => cubit.state.pages.length,
+    );
 
     return BlocBuilder<ReadingGoalsCubit, ReadingGoalsState>(
       builder: (context, state) {
@@ -1173,7 +1204,9 @@ class _ReadingGoalIndicator extends StatelessWidget {
         final String? subtitle;
         if (progress == null || metrics == null) {
           title = localizations.freeReading;
-          subtitle = null;
+          subtitle = freePages == 0
+              ? null
+              : localizations.freePagesToday(freePages);
         } else {
           title =
               '${progress.goal.name} · '

@@ -39,7 +39,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] Regarder une fois dans Crashlytics que le plantage de test `CrashedByAdbException` est là, puis le fermer.
 - [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
 - [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques et, depuis le 24/12, de la sauvegarde du téléphone et du fichier.
-- [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*` et `prayerGoal*` dans `lib/l10n/app_ar.arb`, écrits par Claude), et le mot « الصلاة » sur la médaille « Ma prière ».
+- [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*`, `prayerGoal*`, et ceux de la lecture libre : `freeReadingDescription`, `autoTrackingDescription`, `freePagesToday`, `stat*`, `noStatsYet`, dans `lib/l10n/app_ar.arb`, écrits par Claude), et le mot « الصلاة » sur la médaille « Ma prière ».
 - [ ] Limiter les deux clés API Firebase à l'app Android et à l'app iOS (Google Cloud > Identifiants). Conseillé, non bloquant.
 
 ## 2. Une fois la version acceptée
@@ -72,7 +72,6 @@ Le Duel utilise les extraits de Devine en lecture seulement, sans récitation : 
 ## 4. À relire quand tu peux (non bloquant)
 
 - [ ] **Les mots du Coran** (après la sortie) : répondre aux quatre questions de `PROPOSITION-MOTS-DU-CORAN.md`, section 6.
-
 - [ ] **Textes ajoutés** par Claude Code (tableau « Clés de textes ajoutées » du journal), et 37 textes des rappels (`reminder*` dans `lib/l10n/app_fr.arb`, `app_en.arb`, `app_ar.arb` ; l'arabe est de Claude).
 - [ ] **« Décisions à valider »** du journal, phases 2 à 6.
 - [ ] **Règle de repli de la révision Devine** : si un extrait n'est pas en cache, la révision propose « Lire le verset » et attend ce choix ; à confirmer pour les extraits exclus du mode lecture.

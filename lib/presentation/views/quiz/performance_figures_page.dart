@@ -121,9 +121,9 @@ class _View extends StatelessWidget {
         key: const ValueKey('perf-pages'),
         icon: Icons.auto_stories_outlined,
         colors: green,
-        value: numbers.format(reading.totalPagesValidated),
+        value: numbers.format(reading.totalPages),
         label: counted(
-          reading.totalPagesValidated,
+          reading.totalPages,
           QuizTextKeys.performancesPagesLuesUne,
           QuizTextKeys.performancesPagesLues,
         ),
@@ -167,7 +167,7 @@ class _View extends StatelessWidget {
         PerformanceSectionTitle(
           title: texts.of(QuizTextKeys.performancesSectionLecture),
           trailing: Text(
-            texts.of(QuizTextKeys.performancesDansTesObjectifs),
+            texts.of(QuizTextKeys.performancesAvecOuSansObjectif),
             style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),
           ),
         ),

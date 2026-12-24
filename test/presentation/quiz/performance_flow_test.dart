@@ -193,7 +193,7 @@ void main() {
     expect(find.text('100 %'), findsOneWidget);
     expect(find.text('record du Défi 3 vies'), findsOneWidget);
     expect(find.text('duel gagné'), findsOneWidget);
-    expect(find.text('dans tes objectifs'), findsOneWidget);
+    expect(find.text('avec ou sans objectif'), findsOneWidget);
     await tapAndSettle(
       tester,
       key('perf-my-reading'),

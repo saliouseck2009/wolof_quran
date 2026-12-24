@@ -33,6 +33,7 @@ import 'data/repositories/download_repository_impl.dart';
 import 'data/repositories/download_queue_repository_impl.dart';
 import 'data/repositories/bookmark_repository_impl.dart';
 import 'data/repositories/audio_availability_repository_impl.dart';
+import 'data/repositories/free_reading_repository_impl.dart';
 import 'data/repositories/reading_goal_repository_impl.dart';
 import 'data/repositories/seasonal_theme_repository_impl.dart';
 import 'domain/repositories/reciter_repository.dart';
@@ -41,6 +42,7 @@ import 'domain/repositories/download_repository.dart';
 import 'domain/repositories/download_queue_repository.dart';
 import 'domain/repositories/bookmark_repository.dart';
 import 'domain/repositories/audio_availability_repository.dart';
+import 'domain/repositories/free_reading_repository.dart';
 import 'domain/repositories/reading_goal_repository.dart';
 import 'domain/repositories/seasonal_theme_repository.dart';
 
@@ -223,6 +225,9 @@ Future<void> setupDependencies() async {
       localDataSource: locator<ReadingGoalLocalDataSource>(),
       preferences: locator<ReadingPreferencesDataSource>(),
     ),
+  );
+  locator.registerLazySingleton<FreeReadingRepository>(
+    () => FreeReadingRepositoryImpl(() => locator<DatabaseHelper>().database),
   );
 
   // Use Cases
@@ -597,6 +602,7 @@ void _registerQuiz(SharedPreferences prefs) {
         questionsPerDay: LoadQuestionsPerDayUseCase(performance, clock),
         reading: LoadReadingFiguresUseCase(
           locator<ReadingGoalRepository>(),
+          locator<FreeReadingRepository>(),
           clock,
         ),
         badges: CheckBadgesUseCase(

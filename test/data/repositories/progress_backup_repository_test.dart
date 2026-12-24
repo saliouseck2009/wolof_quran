@@ -5,10 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:wolof_quran/core/reading/local_date.dart';
 import 'package:wolof_quran/data/datasources/backup/backup_contents.dart';
 import 'package:wolof_quran/data/datasources/database_helper.dart';
+import 'package:wolof_quran/data/repositories/free_reading_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/progress_backup_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/backup/progress_backup.dart';
+import 'package:wolof_quran/domain/entities/free_reading_day.dart';
 
 import '../../support/quiz/test_database.dart';
 
@@ -156,6 +159,25 @@ void main() {
     // An empty file is still a file that can be restored.
     final backup = await phone.backups.open(await phone.backups.create());
     expect(backup.summary, summary);
+  });
+
+  test('pages read without any goal are progress too', () async {
+    final old = await _phone({});
+    final readAt = DateTime(2026, 12, 20, 21, 15);
+    const day = LocalDate(2026, 12, 20);
+    FreeReadingRepositoryImpl freeReading(_Phone phone) =>
+        FreeReadingRepositoryImpl(() async => phone.db, now: () => readAt);
+    await freeReading(old).add(day, page: 50);
+    expect((await old.backups.current()).lastActivity, readAt);
+    final file = await old.backups.create();
+
+    final phone = await _phone({});
+    final backup = await phone.backups.open(file);
+    expect(backup.summary.isEmpty, isFalse);
+    await phone.backups.restore(backup);
+    expect(await freeReading(phone).days(), [
+      const FreeReadingDay(day: day, pages: {50}),
+    ]);
   });
 
   group('A file that cannot be used is refused, and nothing changes:', () {

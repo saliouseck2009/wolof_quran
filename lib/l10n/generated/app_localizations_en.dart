@@ -1456,7 +1456,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get freeReadingDescription =>
-      'Browse the Mushaf with no active goal. Resume whenever you like.';
+      'Browse the Mushaf without a goal. The pages you read count in “My reading”.';
 
   @override
   String get readingActions => 'Reading';
@@ -1524,7 +1524,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoTrackingDescription =>
-      'A page counts as read in the followed goal after staying on it for the minimum time. You can always mark pages by hand.';
+      'A page counts as read, in the followed goal or in free reading, after staying on it for the minimum time. You can always mark pages by hand.';
 
   @override
   String get autoTrackingThreshold => 'Minimum time per page';
@@ -1717,6 +1717,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartTitle => 'Pages per day';
 
   @override
+  String get statsSubtitle => 'The pages you read, day by day';
+
+  @override
+  String freePagesToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages today',
+      one: '1 page today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statTodayPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+      zero: 'Nothing yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statInGoals(int count) {
+    return '$count in your goals';
+  }
+
+  @override
+  String statInFreeReading(int count) {
+    return '$count in free reading';
+  }
+
+  @override
   String get byGoalTitle => 'By goal';
 
   @override
@@ -1724,7 +1760,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noStatsYet =>
-      'Read a few pages in a goal and your performance will appear here.';
+      'Read a few pages of the Mushaf and your performance will appear here.';
 
   @override
   String hoursMinutes(int hours, int minutes) {

@@ -17,6 +17,7 @@ import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_content_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_reminder_usecases.dart';
+import 'package:wolof_quran/domain/repositories/free_reading_repository.dart';
 import 'package:wolof_quran/domain/repositories/reading_goal_repository.dart';
 import 'package:wolof_quran/domain/repositories/seasonal_theme_repository.dart';
 import 'package:wolof_quran/domain/usecases/download_surah_audio_usecase.dart';
@@ -29,6 +30,7 @@ import 'package:wolof_quran/domain/usecases/refresh_audio_availability_usecase.d
 import 'package:wolof_quran/presentation/cubits/audio_management_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/audio_availability_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
+import 'package:wolof_quran/presentation/cubits/free_reading_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/reading_goals_cubit.dart';
 import 'package:wolof_quran/presentation/reading_goals_app_glue.dart';
 import 'package:wolof_quran/presentation/cubits/reciter_cubit.dart';
@@ -133,6 +135,10 @@ class MyApp extends StatelessWidget {
           create: (context) =>
               ReadingGoalsCubit(repository: locator<ReadingGoalRepository>())
                 ..load(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              FreeReadingCubit(repository: locator<FreeReadingRepository>()),
         ),
         // provide ayat playback
         BlocProvider(

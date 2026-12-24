@@ -8,9 +8,12 @@ import 'package:wolof_quran/domain/entities/reading_session.dart';
 import 'package:wolof_quran/domain/entities/reading_validation.dart';
 import 'package:wolof_quran/domain/repositories/reading_goal_repository.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
+import 'package:wolof_quran/presentation/cubits/free_reading_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/reading_goals_cubit.dart';
 import 'package:wolof_quran/presentation/widgets/mushaf/goal_switcher_sheet.dart';
 import 'package:wolof_quran/presentation/widgets/mushaf/mushaf_reading_actions_sheet.dart';
+
+import '../support/fake_free_reading_repository.dart';
 
 class _FakeRepository implements ReadingGoalRepository {
   final Map<String, ReadingGoal> goals = {};
@@ -76,6 +79,10 @@ class _FakeRepository implements ReadingGoalRepository {
 
 void main() {
   const today = LocalDate(2026, 3, 1);
+  late FakeFreeReadingRepository free;
+
+  setUp(() => free = FakeFreeReadingRepository());
+
   final now = DateTime(2026, 3, 1, 9);
 
   ReadingGoal goal(String id, String name) => ReadingGoal(
@@ -109,9 +116,15 @@ void main() {
     Future<T?> Function(BuildContext context) open,
   ) async {
     final result = _SheetResult<T>();
+    final freeReading = FreeReadingCubit(repository: free, today: () => today);
+    addTearDown(freeReading.close);
+    await freeReading.load();
     await tester.pumpWidget(
-      BlocProvider.value(
-        value: cubit,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: cubit),
+          BlocProvider.value(value: freeReading),
+        ],
         child: MaterialApp(
           locale: const Locale('fr'),
           localizationsDelegates: const [
@@ -174,11 +187,44 @@ void main() {
 
       expect(find.text('Lecture libre'), findsOneWidget);
       expect(find.text('Suivre un objectif'), findsOneWidget);
-      expect(find.text('Marquer cette page comme lue'), findsNothing);
+      expect(find.text('Marquer cette page comme lue'), findsOneWidget);
+      expect(find.text('Ma lecture'), findsOneWidget);
 
       await tester.tap(find.text('Suivre un objectif'));
       await tester.pumpAndSettle();
       expect(result.value, MushafReadingAction.followGoal);
+    });
+  });
+
+  group('In free reading, the page on screen', () {
+    Future<_SheetResult<MushafReadingAction>> openOn(
+      WidgetTester tester,
+      int page,
+    ) async => pumpOpener(
+      tester,
+      await cubitWith(_FakeRepository()),
+      (context) => showMushafReadingActionsSheet(context, currentPage: page),
+    );
+
+    testWidgets('can be marked, then taken back', (tester) async {
+      var result = await openOn(tester, 10);
+      await tester.tap(find.text('Marquer cette page comme lue'));
+      await tester.pumpAndSettle();
+      expect(result.value, MushafReadingAction.markPage);
+
+      await free.add(today, page: 10);
+      result = await openOn(tester, 10);
+      await tester.tap(find.text('Retirer la validation'));
+      await tester.pumpAndSettle();
+      expect(result.value, MushafReadingAction.unmarkPage);
+    });
+
+    testWidgets('leads to the figures, even without any goal', (tester) async {
+      final result = await openOn(tester, 10);
+      expect(find.text('Suivre un objectif'), findsNothing);
+      await tester.tap(find.text('Ma lecture'));
+      await tester.pumpAndSettle();
+      expect(result.value, MushafReadingAction.viewStats);
     });
   });
 

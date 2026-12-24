@@ -1472,7 +1472,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get freeReadingDescription =>
-      'Parcourez le Mushaf sans objectif actif. Reprenez quand vous le souhaitez.';
+      'Parcourez le Mushaf sans objectif. Les pages que vous lisez comptent dans « Ma lecture ».';
 
   @override
   String get readingActions => 'Lecture';
@@ -1541,7 +1541,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoTrackingDescription =>
-      'Une page est comptée comme lue dans l\'objectif suivi après un temps minimum d\'affichage. Vous pouvez toujours marquer les pages à la main.';
+      'Une page est comptée comme lue, dans l\'objectif suivi ou en lecture libre, après un temps minimum d\'affichage. Vous pouvez toujours marquer les pages à la main.';
 
   @override
   String get autoTrackingThreshold => 'Temps minimum par page';
@@ -1734,6 +1734,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chartTitle => 'Pages par jour';
 
   @override
+  String get statsSubtitle => 'Vos pages lues, jour après jour';
+
+  @override
+  String freePagesToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages aujourd\'hui',
+      one: '1 page aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statTodayPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+      zero: 'Rien pour l\'instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statInGoals(int count) {
+    return '$count dans vos objectifs';
+  }
+
+  @override
+  String statInFreeReading(int count) {
+    return '$count en lecture libre';
+  }
+
+  @override
   String get byGoalTitle => 'Par objectif';
 
   @override
@@ -1741,7 +1777,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noStatsYet =>
-      'Lisez quelques pages dans un objectif et vos performances apparaîtront ici.';
+      'Lisez quelques pages du Mushaf et vos performances apparaîtront ici.';
 
   @override
   String hoursMinutes(int hours, int minutes) {

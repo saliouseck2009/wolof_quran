@@ -122,18 +122,30 @@ void main() {
       expect(tracker.goalId, 'g2');
     });
 
-    test('nothing is tracked in free reading or when disabled', () {
+    test('free reading counts pages too, without any hint', () {
       tracker.onGoalChanged(null);
       tracker.onPageChanged(120);
       advance(60);
       tracker.onPageChanged(121);
-      expect(read, isEmpty);
-      expect(tracker.pagesViewed, isEmpty);
-
-      tracker.onGoalChanged('g1');
-      tracker.setEnabled(false);
-      advance(60);
+      advance(10);
       tracker.onPageChanged(122);
+
+      expect(read, [120]);
+      expect(tooShort, isEmpty);
+      expect(tracker.activeTotal, const Duration(seconds: 70));
+      // These are the pages of a goal's session.
+      expect(tracker.pagesViewed, isEmpty);
+    });
+
+    test('nothing is tracked when disabled', () {
+      tracker.setEnabled(false);
+      for (final goalId in [null, 'g1']) {
+        tracker.onGoalChanged(goalId);
+        tracker.onPageChanged(120);
+        advance(60);
+        tracker.onPageChanged(121);
+      }
+      expect(tracker.activeTotal, Duration.zero);
       expect(read, isEmpty);
       expect(tooShort, isEmpty);
     });

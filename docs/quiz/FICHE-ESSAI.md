@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `1fec615`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `COMMIT_I6`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -44,6 +44,15 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 **Le quiz en anglais**
 
 - [ ] Passer Quiz TEST en anglais (réglages de l'app) : le quiz suit. Il est ouvert dans cette app d'essai seulement, sa traduction n'est pas encore relue.
+
+**La lecture libre (5 min)**
+
+Demande la version de cette fiche : celle installée le 24/12 au soir (`1fec615`) ne l'a pas encore.
+
+- [ ] Sans objectif suivi, rester une minute sur une page du Mushaf, puis tourner : « 1 page aujourd'hui » apparaît en bas, et la page porte une coche.
+- [ ] Tourner vite quelques pages : elles ne comptent pas, et rien ne le signale.
+- [ ] Bouton « Lecture » du Mushaf, « Ma lecture » : la carte « Aujourd'hui » et les barres montrent ces pages, dans une autre couleur que celles d'un objectif.
+- [ ] Reprendre un objectif et lire une page : elle avance dans l'objectif, comme avant.
 
 **Premier jour**
 

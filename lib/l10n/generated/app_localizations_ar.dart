@@ -1472,7 +1472,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get freeReadingDescription =>
-      'تصفّح المصحف دون هدف نشط. استأنف متى شئت.';
+      'تصفّح المصحف دون هدف. الصفحات التي تقرؤها تُحتسب في «قراءتي».';
 
   @override
   String get readingActions => 'القراءة';
@@ -1538,7 +1538,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get autoTrackingDescription =>
-      'تُحتسب الصفحة مقروءة في الهدف المتابَع بعد عرضها لمدة دنيا. يمكنك دائمًا تحديد الصفحات يدويًا.';
+      'تُحتسب الصفحة مقروءة، في الهدف المتابَع أو في القراءة الحرة، بعد عرضها لمدة دنيا. يمكنك دائمًا تحديد الصفحات يدويًا.';
 
   @override
   String get autoTrackingThreshold => 'الحد الأدنى للوقت لكل صفحة';
@@ -1733,13 +1733,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chartTitle => 'الصفحات في اليوم';
 
   @override
+  String get statsSubtitle => 'صفحاتك المقروءة يومًا بعد يوم';
+
+  @override
+  String freePagesToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة اليوم',
+      few: '$count صفحات اليوم',
+      two: 'صفحتان اليوم',
+      one: 'صفحة واحدة اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statTodayPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة',
+      few: '$count صفحات',
+      two: 'صفحتان',
+      one: 'صفحة واحدة',
+      zero: 'لا شيء حتى الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statInGoals(int count) {
+    return '$count في أهدافك';
+  }
+
+  @override
+  String statInFreeReading(int count) {
+    return '$count في القراءة الحرة';
+  }
+
+  @override
   String get byGoalTitle => 'حسب الهدف';
 
   @override
   String get completedKhatmTitle => 'الختمات المكتملة';
 
   @override
-  String get noStatsYet => 'اقرأ بعض الصفحات في هدف وسيظهر أداؤك هنا.';
+  String get noStatsYet => 'اقرأ بعض صفحات المصحف وسيظهر أداؤك هنا.';
 
   @override
   String hoursMinutes(int hours, int minutes) {

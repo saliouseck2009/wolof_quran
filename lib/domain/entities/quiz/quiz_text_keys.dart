@@ -716,9 +716,9 @@ abstract final class QuizTextKeys {
     'repondues_une',
   );
   static const performancesRepondues = QuizTextKey('performances', 'repondues');
-  static const performancesDansTesObjectifs = QuizTextKey(
+  static const performancesAvecOuSansObjectif = QuizTextKey(
     'performances',
-    'dans_tes_objectifs',
+    'avec_ou_sans_objectif',
   );
   static const performancesSectionLecture = QuizTextKey(
     'performances',
@@ -2693,7 +2693,7 @@ abstract final class QuizTextKeys {
     performancesTrouveesPremierCoup,
     performancesReponduesUne,
     performancesRepondues,
-    performancesDansTesObjectifs,
+    performancesAvecOuSansObjectif,
     performancesSectionLecture,
     performancesSectionQuiz,
     performancesRecitNom,

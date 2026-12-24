@@ -2515,7 +2515,7 @@ abstract class AppLocalizations {
   /// Subtitle of the free reading option
   ///
   /// In en, this message translates to:
-  /// **'Browse the Mushaf with no active goal. Resume whenever you like.'**
+  /// **'Browse the Mushaf without a goal. The pages you read count in “My reading”.'**
   String get freeReadingDescription;
 
   /// Title of the Mushaf reading actions sheet
@@ -2629,7 +2629,7 @@ abstract class AppLocalizations {
   /// Toggle description
   ///
   /// In en, this message translates to:
-  /// **'A page counts as read in the followed goal after staying on it for the minimum time. You can always mark pages by hand.'**
+  /// **'A page counts as read, in the followed goal or in free reading, after staying on it for the minimum time. You can always mark pages by hand.'**
   String get autoTrackingDescription;
 
   /// Threshold section label
@@ -2944,6 +2944,36 @@ abstract class AppLocalizations {
   /// **'Pages per day'**
   String get chartTitle;
 
+  /// Under the link to the reading figures, in the Mushaf
+  ///
+  /// In en, this message translates to:
+  /// **'The pages you read, day by day'**
+  String get statsSubtitle;
+
+  /// Pages read today without a goal, in the Mushaf
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page today} other{{count} pages today}}'**
+  String freePagesToday(int count);
+
+  /// Pages read today, goals and free reading
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing yet} =1{1 page} other{{count} pages}}'**
+  String statTodayPages(int count);
+
+  /// Pages of the day read in the goals
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in your goals'**
+  String statInGoals(int count);
+
+  /// Pages of the day read without a goal
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in free reading'**
+  String statInFreeReading(int count);
+
   /// Stats section
   ///
   /// In en, this message translates to:
@@ -2959,7 +2989,7 @@ abstract class AppLocalizations {
   /// Stats empty state
   ///
   /// In en, this message translates to:
-  /// **'Read a few pages in a goal and your performance will appear here.'**
+  /// **'Read a few pages of the Mushaf and your performance will appear here.'**
   String get noStatsYet;
 
   /// Duration

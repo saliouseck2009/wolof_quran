@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/reading/reading_plan_calculator.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../cubits/free_reading_cubit.dart';
 import '../../cubits/reading_goals_cubit.dart';
 import '../reading_goals/reading_goal_form_widgets.dart';
 import '../reading_goals/reading_progress_bar.dart';
@@ -15,14 +16,16 @@ enum MushafReadingAction {
   markSeveral,
   markSection,
   viewProgress,
+  viewStats,
   switchGoal,
   freeReading,
   followGoal,
   createGoal,
 }
 
-/// Reading actions available from the mushaf for the followed goal, or the
-/// ways to start following one. Returns the chosen action, or `null`.
+/// Reading actions available from the mushaf for the followed goal, or for
+/// free reading with the ways to start following a goal. Returns the chosen
+/// action, or `null`.
 Future<MushafReadingAction?> showMushafReadingActionsSheet(
   BuildContext context, {
   required int currentPage,
@@ -68,6 +71,7 @@ class _ReadingActionsSheet extends StatelessWidget {
             children: progress != null
                 ? _goalActions(context, localizations, progress, pick)
                 : _freeReadingActions(
+                    context,
                     localizations,
                     hasGoals: state.ongoing.isNotEmpty,
                     pick: pick,
@@ -122,21 +126,12 @@ class _ReadingActionsSheet extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 14),
-      SheetActionRow(
-        icon: isPageValidated
-            ? Icons.delete_outline_rounded
-            : Icons.check_circle_outline_rounded,
-        title: isPageValidated
-            ? localizations.unmarkThisPage
-            : localizations.markThisPageRead,
-        subtitle: pageDetail,
-        filled: true,
-        tint: isPageValidated ? colorScheme.error : null,
-        onTap: () => pick(
-          isPageValidated
-              ? MushafReadingAction.unmarkPage
-              : MushafReadingAction.markPage,
-        ),
+      _pageAction(
+        context,
+        localizations,
+        isRead: isPageValidated,
+        detail: pageDetail,
+        pick: pick,
       ),
       const SizedBox(height: 6),
       SheetActionRow(
@@ -182,20 +177,60 @@ class _ReadingActionsSheet extends StatelessWidget {
     ];
   }
 
+  /// Marks the page on screen as read, or takes it back.
+  Widget _pageAction(
+    BuildContext context,
+    AppLocalizations localizations, {
+    required bool isRead,
+    required String detail,
+    required void Function(MushafReadingAction) pick,
+  }) {
+    return SheetActionRow(
+      icon: isRead
+          ? Icons.delete_outline_rounded
+          : Icons.check_circle_outline_rounded,
+      title: isRead
+          ? localizations.unmarkThisPage
+          : localizations.markThisPageRead,
+      subtitle: detail,
+      filled: true,
+      tint: isRead ? Theme.of(context).colorScheme.error : null,
+      onTap: () => pick(
+        isRead ? MushafReadingAction.unmarkPage : MushafReadingAction.markPage,
+      ),
+    );
+  }
+
   List<Widget> _freeReadingActions(
+    BuildContext context,
     AppLocalizations localizations, {
     required bool hasGoals,
     required void Function(MushafReadingAction) pick,
   }) {
+    final today = context.watch<FreeReadingCubit>().state.pages;
     return [
       SheetHeader(
         icon: Icons.schedule_rounded,
         title: localizations.freeReading,
         subtitle: localizations.freeReadingDescription,
       ),
-      const SizedBox(height: 10),
-      const SheetRowDivider(),
+      const SizedBox(height: 14),
+      _pageAction(
+        context,
+        localizations,
+        isRead: today.contains(currentPage),
+        detail: localizations.pageNumberLabel(currentPage),
+        pick: pick,
+      ),
       const SizedBox(height: 6),
+      SheetActionRow(
+        icon: Icons.insights_rounded,
+        title: localizations.statsTitle,
+        subtitle: localizations.statsSubtitle,
+        chevron: true,
+        onTap: () => pick(MushafReadingAction.viewStats),
+      ),
+      const SheetRowDivider(),
       if (hasGoals) ...[
         SheetActionRow(
           icon: Icons.menu_book_rounded,
@@ -215,7 +250,7 @@ class _ReadingActionsSheet extends StatelessWidget {
       ),
       const SheetRowDivider(),
       SheetActionRow(
-        icon: Icons.insights_rounded,
+        icon: Icons.flag_outlined,
         title: localizations.readingGoals,
         subtitle: localizations.viewProgress,
         chevron: true,

@@ -6,6 +6,7 @@ import '../../entities/quiz/performance.dart';
 import '../../entities/quiz/quiz_features.dart';
 import '../../entities/quiz/recits_catalog.dart';
 import '../../entities/quiz/session/quiz_session.dart';
+import '../../repositories/free_reading_repository.dart';
 import '../../repositories/practice_activity_repository.dart';
 import '../../repositories/quiz/performance_repository.dart';
 import '../../repositories/quiz/quiz_progress_repository.dart';
@@ -127,18 +128,20 @@ class LoadQuestionsPerDayUseCase {
   }
 }
 
-/// The figures of the reading goals (« Ma lecture »), as that page counts
+/// The figures of the reading, in the goals or not, as « Ma lecture » counts
 /// them.
 class LoadReadingFiguresUseCase {
   final ReadingGoalRepository _goals;
+  final FreeReadingRepository _freeReading;
   final QuizClock _clock;
 
-  LoadReadingFiguresUseCase(this._goals, this._clock);
+  LoadReadingFiguresUseCase(this._goals, this._freeReading, this._clock);
 
   Future<ReadingStats> call() async => ReadingStatsCalculator.compute(
     goals: await _goals.getGoals(),
     validatedByGoal: await _goals.getAllValidatedPages(),
     sessions: await _goals.getAllSessions(),
+    freeReading: await _freeReading.days(),
     today: _clock.today(),
   );
 }

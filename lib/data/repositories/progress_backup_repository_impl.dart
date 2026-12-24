@@ -261,14 +261,29 @@ class ProgressBackupRepositoryImpl implements ProgressBackupRepository {
           await db.rawQuery('SELECT COUNT(*) FROM $table'),
         ) ??
         0;
-    Future<int> latest(String table, String column) async =>
+    Future<int> latest(
+      String table,
+      String column, {
+      String where = '1',
+      List<Object?> args = const [],
+    }) async =>
         Sqflite.firstIntValue(
-          await db.rawQuery('SELECT MAX($column) FROM $table'),
+          await db.rawQuery(
+            'SELECT MAX($column) FROM $table WHERE $where',
+            args,
+          ),
         ) ??
         0;
     final last = [
       await latest(QuizSchema.answers, 'answered_at'),
       await latest(DatabaseHelper.readingValidationsTable, 'created_at'),
+      // A page read without a goal is only in the row of its day.
+      await latest(
+        DatabaseHelper.readingSessionsTable,
+        'ended_at',
+        where: 'goal_id = ?',
+        args: [DatabaseHelper.freeReadingGoalId],
+      ),
       await latest(DatabaseHelper.readingGoalsTable, 'created_at'),
       await latest(DatabaseHelper.bookmarksTable, 'created_at'),
       await latest(QuizSchema.mastery, 'updated_at'),

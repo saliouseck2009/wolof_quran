@@ -21,6 +21,10 @@ class DatabaseHelper {
   static const String readingValidationsTable = 'reading_validations';
   static const String readingSessionsTable = 'reading_sessions';
 
+  /// The `goal_id` of [readingSessionsTable] for what is read without a goal
+  /// (the column cannot be null).
+  static const String freeReadingGoalId = '';
+
   /// Current schema version: 11 adds what the player masters.
   static const int schemaVersion = 11;
 

@@ -22,7 +22,7 @@
 
 **I5. Les mots du Coran.** Les 300 formes écrites les plus fréquentes font 52 % des 77 429 mots du Coran (100 : 38 %, 1 000 : 66 %). Même principe : apprendre, s'exercer, confirmer un autre jour. Il faut le sens de chaque mot : contenu à écrire et à faire relire, ou source libre de droits à trouver. **Étudié le 24/12** : `PROPOSITION-MOTS-DU-CORAN.md`. Aucune source française n'est libre d'être corrigée ; une base en anglais l'est.
 
-**I6. Compter la lecture libre** dans « Mes performances ». Demandé par Saliou le 07/11, reporté après la 1.4.0. Aujourd'hui, lire sans objectif ne laisse aucune trace.
+**I6. Compter la lecture libre** dans « Mes performances ». Demandé par Saliou le 07/11, reporté après la 1.4.0. **Codé le 24/12** dans « Ma lecture » (`COMMIT_I6`) : une page compte une fois par jour, avec ou sans objectif.
 
 ## Écartées pour l'instant
 

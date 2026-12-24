@@ -1,13 +1,15 @@
+import 'package:clock/clock.dart' show clock;
+
 /// Why a page is being left, which decides whether a "too short" hint makes
 /// sense.
 enum PageLeaveReason { pageChanged, hidden, goalChanged, disposed }
 
 /// Measures how long each mushaf page stays visible and decides when it
-/// counts as read in the followed goal.
+/// counts as read, in the followed goal or in free reading (no goal).
 ///
 /// Pure Dart: time comes from [now] so tests can drive it. The clock only
-/// runs while a goal is followed, tracking is enabled and the page is
-/// visible (app in the foreground, mushaf route on top, no sheet above).
+/// runs while tracking is enabled and the page is visible (app in the
+/// foreground, mushaf route on top, no sheet above).
 class MushafReadingTracker {
   /// Below this the user was only flipping through; no hint is shown.
   static const minDurationForHint = Duration(seconds: 3);
@@ -34,7 +36,8 @@ class MushafReadingTracker {
   /// Pages visited while a goal was followed, for the reading session.
   final Set<int> pagesViewed = {};
 
-  /// Time spent reading with a goal followed, for the reading session.
+  /// Time spent reading since the last reset, for the reading session or
+  /// the day of free reading.
   Duration activeTotal = Duration.zero;
 
   MushafReadingTracker({
@@ -52,11 +55,11 @@ class MushafReadingTracker {
        _isValidated = isValidated,
        _onPageRead = onPageRead,
        _onPageTooShort = onPageTooShort,
-       _now = now ?? DateTime.now,
+       _now = now ?? clock.now,
        _hintCooldown = hintCooldown,
        _visible = visible;
 
-  bool get isTracking => _enabled && _goalId != null && _visible;
+  bool get isTracking => _enabled && _visible;
 
   String? get goalId => _goalId;
 
@@ -168,8 +171,7 @@ class MushafReadingTracker {
     final elapsed = _accumulated;
     _accumulated = Duration.zero;
     final page = _currentPage;
-    final goalId = _goalId;
-    if (page == null || goalId == null || !_enabled) {
+    if (page == null || !_enabled) {
       return;
     }
     final unread = [
@@ -190,7 +192,9 @@ class MushafReadingTracker {
     if (read > 0) {
       return;
     }
-    if (reason == PageLeaveReason.pageChanged &&
+    // Without a goal, leafing through is no mistake: nothing to point out.
+    if (_goalId != null &&
+        reason == PageLeaveReason.pageChanged &&
         elapsed >= minDurationForHint &&
         _canHint()) {
       _lastHintAt = _now();

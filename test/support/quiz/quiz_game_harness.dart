@@ -7,6 +7,7 @@ import 'package:wolof_quran/core/quiz/quiz_clock.dart';
 import 'package:wolof_quran/core/quiz/quiz_sounds.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
+import 'package:wolof_quran/data/repositories/free_reading_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_content_repository_impl.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_features.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_reminder_usecases.dart';
@@ -238,6 +239,9 @@ class QuizGameHarness {
 
   /// The reading goals « Tous mes chiffres » counts; none by default.
   final FakeReadingGoalRepository readingGoals = FakeReadingGoalRepository();
+  late final FreeReadingRepositoryImpl freeReading = FreeReadingRepositoryImpl(
+    () async => database.db,
+  );
 
   late final PerformanceServices performance = () {
     final figures = PerformanceRepositoryImpl(() async => database.db);
@@ -253,7 +257,7 @@ class QuizGameHarness {
       ),
       calendar: LoadPracticeCalendarUseCase(practiceActivity, rules, clock),
       questionsPerDay: LoadQuestionsPerDayUseCase(figures, clock),
-      reading: LoadReadingFiguresUseCase(readingGoals, clock),
+      reading: LoadReadingFiguresUseCase(readingGoals, freeReading, clock),
       badges: CheckBadgesUseCase(
         badges: BadgeRepositoryImpl(() async => database.db),
         performance: figures,

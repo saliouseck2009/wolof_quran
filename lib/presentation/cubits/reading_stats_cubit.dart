@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/reading/local_date.dart';
 import '../../core/reading/reading_stats_calculator.dart';
+import '../../domain/repositories/free_reading_repository.dart';
 import '../../domain/repositories/reading_goal_repository.dart';
 
 class ReadingStatsState extends Equatable {
@@ -28,15 +29,18 @@ class ReadingStatsState extends Equatable {
   List<Object?> get props => [isLoading, stats, today];
 }
 
-/// Cross-goal figures for the performance page.
+/// Figures of the performance page: every goal, and free reading.
 class ReadingStatsCubit extends Cubit<ReadingStatsState> {
   final ReadingGoalRepository _repository;
+  final FreeReadingRepository _freeReading;
   final LocalDate Function() _today;
 
   ReadingStatsCubit({
     required ReadingGoalRepository repository,
+    required FreeReadingRepository freeReading,
     LocalDate Function()? today,
   }) : _repository = repository,
+       _freeReading = freeReading,
        _today = today ?? LocalDate.today,
        super(ReadingStatsState(today: (today ?? LocalDate.today)()));
 
@@ -45,6 +49,7 @@ class ReadingStatsCubit extends Cubit<ReadingStatsState> {
       final goals = await _repository.getGoals();
       final validatedByGoal = await _repository.getAllValidatedPages();
       final sessions = await _repository.getAllSessions();
+      final freeReading = await _freeReading.days();
       emit(
         state.copyWith(
           isLoading: false,
@@ -52,6 +57,7 @@ class ReadingStatsCubit extends Cubit<ReadingStatsState> {
             goals: goals,
             validatedByGoal: validatedByGoal,
             sessions: sessions,
+            freeReading: freeReading,
             today: _today(),
           ),
         ),

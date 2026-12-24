@@ -1,11 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/reading/local_date.dart';
 import '../../core/reading/reading_stats_calculator.dart';
+import '../../domain/repositories/free_reading_repository.dart';
 import '../../domain/repositories/reading_goal_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../service_locator.dart';
@@ -16,19 +18,24 @@ import '../widgets/reading_goals/reading_progress_bar.dart';
 import '../widgets/app_loader.dart';
 import '../widgets/seasonal/night_sky.dart';
 
-/// Cross-goal figures: totals, streaks, pages per day, split by goal and
-/// completed khatm. Facts only, no ranking.
+/// Every page read, in a goal or freely: today, totals, streaks, pages per
+/// day, split by goal and completed khatm. Facts only, no ranking.
 class ReadingStatsPage extends StatelessWidget {
   static const routeName = '/reading-stats';
 
-  const ReadingStatsPage({super.key});
+  /// The current day; a test's.
+  final LocalDate Function()? today;
+
+  const ReadingStatsPage({super.key, this.today});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          ReadingStatsCubit(repository: locator<ReadingGoalRepository>())
-            ..load(),
+      create: (_) => ReadingStatsCubit(
+        repository: locator<ReadingGoalRepository>(),
+        freeReading: locator<FreeReadingRepository>(),
+        today: today,
+      )..load(),
       child: const _StatsView(),
     );
   }
@@ -104,7 +111,14 @@ class _StatsViewState extends State<_StatsView> {
           // On an expanded window the figures sit beside the charts.
           final twoColumns =
               WindowSizeClass.of(context) == WindowSizeClass.expanded;
-          final tiles = <Widget>[_TilesGrid(stats: stats, today: state.today)];
+          final tiles = <Widget>[
+            _TodayCard(today: stats.on(state.today)),
+            const SizedBox(height: 10),
+            _TilesGrid(stats: stats),
+          ];
+          // Two colours only when there is something to tell apart.
+          final isSplit =
+              stats.freePages > 0 && stats.freePages < stats.totalPages;
           final details = <Widget>[
             _title(theme, localizations.chartTitle),
             const SizedBox(height: 10),
@@ -129,6 +143,9 @@ class _StatsViewState extends State<_StatsView> {
                     child: _PagesChart(
                       data: stats.lastDays(state.today, _period),
                       color: colorScheme.primary,
+                      freeColor: isSplit
+                          ? colorScheme.tertiary
+                          : colorScheme.primary,
                       trackColor: colorScheme.onSurface.withValues(alpha: 0.06),
                       labelStyle: theme.textTheme.labelSmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
@@ -136,50 +153,69 @@ class _StatsViewState extends State<_StatsView> {
                       locale: Localizations.localeOf(context).toString(),
                     ),
                   ),
+                  if (isSplit) ...[
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 6,
+                      children: [
+                        _Legend(
+                          color: colorScheme.primary,
+                          label: localizations.homeGoals,
+                        ),
+                        _Legend(
+                          color: colorScheme.tertiary,
+                          label: localizations.freeReading,
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            _title(theme, localizations.byGoalTitle),
-            const SizedBox(height: 10),
-            _Card(
-              child: Column(
-                children: [
-                  for (final entry in stats.perGoal)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  entry.goal.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
+            if (stats.perGoal.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              _title(theme, localizations.byGoalTitle),
+              const SizedBox(height: 10),
+              _Card(
+                child: Column(
+                  children: [
+                    for (final entry in stats.perGoal)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    entry.goal.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Text(
-                                '${localizations.readingProgressLabel(entry.validatedCount, entry.goal.totalPages)} · '
-                                '${localizations.percentValue((entry.fraction * 100).floor())}',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
+                                Text(
+                                  '${localizations.readingProgressLabel(entry.validatedCount, entry.goal.totalPages)} · '
+                                  '${localizations.percentValue((entry.fraction * 100).floor())}',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          ReadingProgressBar(fraction: entry.fraction),
-                        ],
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            ReadingProgressBar(fraction: entry.fraction),
+                          ],
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
             if (stats.completedGoals.isNotEmpty) ...[
               const SizedBox(height: 24),
               _title(theme, localizations.completedKhatmTitle),
@@ -282,11 +318,91 @@ class _Card extends StatelessWidget {
   }
 }
 
+/// The pages of the day, and where they were read.
+class _TodayCard extends StatelessWidget {
+  final DayPages today;
+
+  const _TodayCard({required this.today});
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final inGoals = today.pages - today.free;
+
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            localizations.today,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            localizations.statTodayPages(today.pages),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          if (today.pages > 0)
+            Text(
+              [
+                if (inGoals > 0) localizations.statInGoals(inGoals),
+                if (today.free > 0) localizations.statInFreeReading(today.free),
+              ].join(' · '),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What a colour of the chart stands for.
+class _Legend extends StatelessWidget {
+  final Color color;
+  final String label;
+
+  const _Legend({required this.color, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _TilesGrid extends StatelessWidget {
   final ReadingStats stats;
-  final LocalDate today;
 
-  const _TilesGrid({required this.stats, required this.today});
+  const _TilesGrid({required this.stats});
 
   @override
   Widget build(BuildContext context) {
@@ -300,7 +416,7 @@ class _TilesGrid extends StatelessWidget {
     final tiles = [
       (
         Icons.auto_stories_rounded,
-        '${stats.totalPagesValidated}',
+        '${stats.totalPages}',
         localizations.statTotalPages,
       ),
       (
@@ -391,10 +507,12 @@ class _Tile extends StatelessWidget {
   }
 }
 
-/// Bars for pages per day; dates are labelled at the ends.
+/// Bars for pages per day, free reading on top of the goals; dates are
+/// labelled at the ends.
 class _PagesChart extends StatelessWidget {
-  final List<(LocalDate, int)> data;
+  final List<DayPages> data;
   final Color color;
+  final Color freeColor;
   final Color trackColor;
   final TextStyle? labelStyle;
   final String locale;
@@ -402,6 +520,7 @@ class _PagesChart extends StatelessWidget {
   const _PagesChart({
     required this.data,
     required this.color,
+    required this.freeColor,
     required this.trackColor,
     required this.labelStyle,
     required this.locale,
@@ -410,16 +529,20 @@ class _PagesChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = DateFormat.MMMd(locale);
-    final maxValue = data.fold<int>(0, (a, b) => a > b.$2 ? a : b.$2);
+    final maxValue = data.fold<int>(0, (a, b) => a > b.pages ? a : b.pages);
     return Column(
       children: [
         Expanded(
           child: CustomPaint(
             size: Size.infinite,
             painter: _BarsPainter(
-              values: [for (final d in data) d.$2],
+              // Time runs with the text: the dates below do the same.
+              days: Directionality.of(context) == TextDirection.rtl
+                  ? data.reversed.toList()
+                  : data,
               maxValue: maxValue,
               color: color,
+              freeColor: freeColor,
               trackColor: trackColor,
             ),
           ),
@@ -428,9 +551,9 @@ class _PagesChart extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(format.format(data.first.$1.toDateTime()), style: labelStyle),
+            Text(format.format(data.first.day.toDateTime()), style: labelStyle),
             Text('max $maxValue', style: labelStyle),
-            Text(format.format(data.last.$1.toDateTime()), style: labelStyle),
+            Text(format.format(data.last.day.toDateTime()), style: labelStyle),
           ],
         ),
       ],
@@ -439,28 +562,31 @@ class _PagesChart extends StatelessWidget {
 }
 
 class _BarsPainter extends CustomPainter {
-  final List<int> values;
+  final List<DayPages> days;
   final int maxValue;
   final Color color;
+  final Color freeColor;
   final Color trackColor;
 
   const _BarsPainter({
-    required this.values,
+    required this.days,
     required this.maxValue,
     required this.color,
+    required this.freeColor,
     required this.trackColor,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (values.isEmpty) {
+    if (days.isEmpty) {
       return;
     }
-    final gap = values.length > 30 ? 1.0 : 3.0;
-    final barWidth = (size.width - gap * (values.length - 1)) / values.length;
+    final gap = days.length > 30 ? 1.0 : 3.0;
+    final barWidth = (size.width - gap * (days.length - 1)) / days.length;
     final radius = Radius.circular(barWidth.clamp(1.0, 4.0));
     final paint = Paint()..style = PaintingStyle.fill;
-    for (var i = 0; i < values.length; i++) {
+    for (var i = 0; i < days.length; i++) {
+      final (day: _, :pages, :free) = days[i];
       final x = i * (barWidth + gap);
       paint.color = trackColor;
       canvas.drawRRect(
@@ -470,21 +596,28 @@ class _BarsPainter extends CustomPainter {
         ),
         paint,
       );
-      if (maxValue > 0 && values[i] > 0) {
-        final h = (values[i] / maxValue * size.height).clamp(2.0, size.height);
+      if (maxValue > 0 && pages > 0) {
+        final h = (pages / maxValue * size.height).clamp(2.0, size.height);
+        final top = size.height - h;
+        canvas.save();
+        canvas.clipRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(x, top, barWidth, h), radius),
+        );
         paint.color = color;
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x, size.height - h, barWidth, h),
-            radius,
-          ),
+        canvas.drawRect(Rect.fromLTWH(x, top, barWidth, h), paint);
+        paint.color = freeColor;
+        canvas.drawRect(
+          Rect.fromLTWH(x, top, barWidth, h * free / pages),
           paint,
         );
+        canvas.restore();
       }
     }
   }
 
   @override
   bool shouldRepaint(covariant _BarsPainter oldDelegate) =>
-      oldDelegate.values != values || oldDelegate.color != color;
+      !listEquals(oldDelegate.days, days) ||
+      oldDelegate.color != color ||
+      oldDelegate.freeColor != freeColor;
 }

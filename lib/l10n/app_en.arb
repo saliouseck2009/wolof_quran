@@ -1841,7 +1841,7 @@
   "@freeReading": {
     "description": "Mushaf mode where no goal is tracked"
   },
-  "freeReadingDescription": "Browse the Mushaf with no active goal. Resume whenever you like.",
+  "freeReadingDescription": "Browse the Mushaf without a goal. The pages you read count in “My reading”.",
   "@freeReadingDescription": {
     "description": "Subtitle of the free reading option"
   },
@@ -1943,7 +1943,7 @@
   "@autoTracking": {
     "description": "Toggle label"
   },
-  "autoTrackingDescription": "A page counts as read in the followed goal after staying on it for the minimum time. You can always mark pages by hand.",
+  "autoTrackingDescription": "A page counts as read, in the followed goal or in free reading, after staying on it for the minimum time. You can always mark pages by hand.",
   "@autoTrackingDescription": {
     "description": "Toggle description"
   },
@@ -2076,11 +2076,21 @@
   "@periodDays": {"description": "Chart period chip", "placeholders": {"count": {"type": "int"}}},
   "chartTitle": "Pages per day",
   "@chartTitle": {"description": "Chart title"},
+  "statsSubtitle": "The pages you read, day by day",
+  "@statsSubtitle": {"description": "Under the link to the reading figures, in the Mushaf"},
+  "freePagesToday": "{count, plural, =1{1 page today} other{{count} pages today}}",
+  "@freePagesToday": {"description": "Pages read today without a goal, in the Mushaf", "placeholders": {"count": {"type": "int"}}},
+  "statTodayPages": "{count, plural, =0{Nothing yet} =1{1 page} other{{count} pages}}",
+  "@statTodayPages": {"description": "Pages read today, goals and free reading", "placeholders": {"count": {"type": "int"}}},
+  "statInGoals": "{count} in your goals",
+  "@statInGoals": {"description": "Pages of the day read in the goals", "placeholders": {"count": {"type": "int"}}},
+  "statInFreeReading": "{count} in free reading",
+  "@statInFreeReading": {"description": "Pages of the day read without a goal", "placeholders": {"count": {"type": "int"}}},
   "byGoalTitle": "By goal",
   "@byGoalTitle": {"description": "Stats section"},
   "completedKhatmTitle": "Completed Khatm",
   "@completedKhatmTitle": {"description": "Stats section"},
-  "noStatsYet": "Read a few pages in a goal and your performance will appear here.",
+  "noStatsYet": "Read a few pages of the Mushaf and your performance will appear here.",
   "@noStatsYet": {"description": "Stats empty state"},
   "hoursMinutes": "{hours} h {minutes} min",
   "@hoursMinutes": {"description": "Duration", "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},

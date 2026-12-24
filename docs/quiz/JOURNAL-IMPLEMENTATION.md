@@ -594,6 +594,27 @@ Proposition : `PROPOSITION-RAMADAN.md`, B.
 - Vérifié sur l'émulateur Android avec « Quiz TEST », hors saison puis avec un Ramadan simulé dans une copie à part : carte de l'accueil, rythme, place de la tuile, retour au quiz, médaille d'An-Nas déjà gagnée comptée.
 - **Pas vérifié** : iPhone et vrais téléphones.
 
+## Lecture libre dans « Ma lecture » (24/12, I6)
+
+Demandé par Saliou le 07/11, reporté après la 1.4.0. Jusqu'ici, lire le Mushaf sans objectif ne laissait aucune trace.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| I6 | Lecture libre comptée | Fait (24/12), à essayer sur téléphone | `COMMIT_I6` | `FreeReadingRepository` et `FreeReadingCubit` ; le Mushaf compte aussi les pages lues sans objectif. « Ma lecture » : carte « Aujourd'hui », barres en deux couleurs. « Tous mes chiffres » du quiz suit. Contenu `20261224-0de92dfe`, pas publié (deux textes). |
+
+- **La base ne change pas** (version 11) : une ligne par jour dans la table existante `reading_sessions`, identifiant `free-AAAA-MM-JJ`, `goal_id` vide. Elle suit donc déjà la sauvegarde. `getAllSessions()` laisse ces lignes de côté : aucun écran des objectifs ne les voit.
+- **Une page compte une fois par jour**, et une page déjà comptée ce jour-là dans un objectif ne l'est pas deux fois. Mêmes règles que dans un objectif : même durée minimale, même réglage pour l'arrêter, marquage à la main et retrait depuis la feuille « Lecture ».
+- **Rien de gênant à l'écran** : pas de message « page pas comptée » en lecture libre. En bas du Mushaf, « 3 pages aujourd'hui » apparaît après la première page.
+- Un temps passé sans aucune page lue ce jour-là n'est pas gardé.
+- Série, moyenne, meilleur jour, total et temps comprennent la lecture libre. « Par objectif » disparaît quand il n'y a pas d'objectif.
+- Le test « nothing is tracked in free reading » décrivait l'ancienne règle : il vérifie maintenant la nouvelle.
+- **Pas compté** : relire, dans un objectif suivi, une page déjà validée dans cet objectif (règle d'avant, inchangée).
+- La sauvegarde en tient compte : sans cela, restaurer un fichier affichait « Ce téléphone n'a pas encore de progression » à une personne qui ne lit que librement.
+- Corrigé au passage : en arabe, les barres allaient de gauche à droite alors que leurs dates vont de droite à gauche.
+- Textes arabes écrits par Claude (`statsSubtitle`, `freePagesToday`, `statTodayPages`, `statIn*`, et trois phrases changées) : à relire.
+- Vérifié : 2 180 (quatre, trop longs sur un ordinateur très chargé, relancés seuls) tests, et l'app « Quiz TEST » sur l'émulateur Android, en anglais et en arabe : page lue comptée, page tournée vite ignorée sans message, feuille « Lecture », « Ma lecture », app fermée puis rouverte. Pages vues aussi en images : clair, sombre, Ramadan, petit écran avec grand texte.
+- **Pas vérifié** : iPhone et vrais téléphones ; le passage de minuit et la lecture sur deux pages, par des tests seulement.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1005,7 +1026,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `performances.recit_nom` | Récit de {prophete} | FunPerfReussites (P1, P2) |
 | `performances.section_quiz` | Quiz | FunPerfChiffres (P1) |
 | `performances.section_lecture` | Lecture | FunPerfChiffres (P1) |
-| `performances.dans_tes_objectifs` | dans tes objectifs | FunPerfChiffres (P1) |
+| `performances.avec_ou_sans_objectif` | avec ou sans objectif | FunPerfChiffres (P1, renommé par I6) |
 | `performances.repondues` | questions répondues | FunPerfChiffres (P1) |
 | `performances.repondues_une` | question répondue | FunPerfChiffres (P1) |
 | `performances.trouvees_premier_coup` | trouvées du premier coup | FunPerfChiffres (P1) |
@@ -1024,7 +1045,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `performances.minutes` | {n} min | FunPerfChiffres (P1) |
 | `performances.moyenne` | pages par jour en moyenne (30 jours) | FunPerfChiffres (P1) |
 | `performances.ma_lecture` | Ma lecture | FunPerfChiffres (P1) |
-| `performances.ma_lecture_texte` | Le détail de tes objectifs | FunPerfChiffres (P1) |
+| `performances.ma_lecture_texte` | Le détail de tes pages lues | FunPerfChiffres (P1) |
 | `performances.vide_jour` | jour | FunPerfVide (P1) |
 | `performances.vide_attend` | Ce qui t’attend | FunPerfVide (P1) |
 | `performances.vide_medailles` | médailles de récits | FunPerfVide (P1) |

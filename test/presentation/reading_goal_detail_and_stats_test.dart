@@ -2,16 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:wolof_quran/core/reading/local_date.dart';
+import 'package:wolof_quran/core/reading/reading_stats_calculator.dart';
 import 'package:wolof_quran/domain/entities/reading_goal.dart';
 import 'package:wolof_quran/domain/entities/reading_session.dart';
 import 'package:wolof_quran/domain/entities/reading_validation.dart';
+import 'package:wolof_quran/domain/repositories/free_reading_repository.dart';
 import 'package:wolof_quran/domain/repositories/reading_goal_repository.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
 import 'package:wolof_quran/presentation/cubits/reading_goals_cubit.dart';
 import 'package:wolof_quran/presentation/views/reading_goal_detail_page.dart';
 import 'package:wolof_quran/presentation/views/reading_stats_page.dart';
 import 'package:wolof_quran/service_locator.dart';
+
+import '../support/fake_free_reading_repository.dart';
 
 class _FakeRepository implements ReadingGoalRepository {
   final Map<String, ReadingGoal> goals = {};
@@ -86,11 +91,15 @@ class _FakeRepository implements ReadingGoalRepository {
   Future<void> setActiveGoalId(String? goalId) async => activeGoalId = goalId;
 }
 
-Widget _wrap(ReadingGoalsCubit cubit, Widget child) {
+Widget _wrap(
+  ReadingGoalsCubit cubit,
+  Widget child, {
+  Locale locale = const Locale('fr'),
+}) {
   return BlocProvider.value(
     value: cubit,
     child: MaterialApp(
-      locale: const Locale('fr'),
+      locale: locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -120,9 +129,15 @@ void main() {
   );
 
   late _FakeRepository repository;
+  late FakeFreeReadingRepository freeReading;
 
   setUp(() {
     repository = _FakeRepository();
+    freeReading = FakeFreeReadingRepository();
+    if (locator.isRegistered<FreeReadingRepository>()) {
+      locator.unregister<FreeReadingRepository>();
+    }
+    locator.registerLazySingleton<FreeReadingRepository>(() => freeReading);
     if (locator.isRegistered<ReadingGoalRepository>()) {
       locator.unregister<ReadingGoalRepository>();
     }
@@ -255,7 +270,9 @@ void main() {
       addTearDown(cubit.close);
       await cubit.load();
 
-      await tester.pumpWidget(_wrap(cubit, const ReadingStatsPage()));
+      await tester.pumpWidget(
+        _wrap(cubit, ReadingStatsPage(today: () => today)),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Ma lecture'), findsOneWidget);
@@ -283,7 +300,9 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(_wrap(cubit, const ReadingStatsPage()));
+      await tester.pumpWidget(
+        _wrap(cubit, ReadingStatsPage(today: () => today)),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('35'), findsOneWidget); // pages read
@@ -293,6 +312,90 @@ void main() {
       expect(find.text('Khatm A'), findsOneWidget);
       expect(find.text('Khatm B'), findsOneWidget);
       expect(find.text('Pages par jour'), findsOneWidget);
+      expect(find.text('15 dans vos objectifs'), findsOneWidget); // today
+      expect(find.text('Lecture libre'), findsNothing);
+    });
+
+    Future<void> openStats(
+      WidgetTester tester,
+      Size size, {
+      Locale locale = const Locale('fr'),
+    }) async {
+      final cubit = ReadingGoalsCubit(
+        repository: repository,
+        today: () => today,
+        totalPages: 604,
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _wrap(cubit, ReadingStatsPage(today: () => today), locale: locale),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('free reading alone: figures, and no empty goals', (
+      tester,
+    ) async {
+      await freeReading.add(
+        today,
+        page: 50,
+        active: const Duration(minutes: 3),
+      );
+      await freeReading.add(today.addDays(-1), page: 49);
+      await openStats(tester, const Size(1200, 6000));
+
+      expect(find.text('1 page'), findsOneWidget);
+      expect(find.text('1 en lecture libre'), findsOneWidget);
+      expect(find.text('3 min'), findsOneWidget);
+      expect(find.text('Par objectif'), findsNothing);
+      // One source: no legend.
+      expect(find.text('Objectifs'), findsNothing);
+    });
+
+    testWidgets('in Arabic, the bars run the same way as their dates', (
+      tester,
+    ) async {
+      await freeReading.add(today, page: 50);
+      for (final (locale, first) in [
+        (const Locale('fr'), today.addDays(-29)),
+        (const Locale('ar'), today),
+      ]) {
+        await openStats(tester, const Size(390, 1600), locale: locale);
+        final chart = tester.widget<CustomPaint>(
+          find.byWidgetPredicate(
+            (w) => w is CustomPaint && '${w.painter}'.contains('_BarsPainter'),
+          ),
+        );
+        // The bar painted on the left, and the date written under it.
+        final days = (chart.painter! as dynamic).days as List<DayPages>;
+        expect(days.first.day, first);
+        final label = DateFormat.MMMd('$locale').format(first.toDateTime());
+        expect(tester.getCenter(find.text(label)).dx, lessThan(390 / 2));
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('goals and free reading are told apart', (tester) async {
+      repository
+        ..goals['g1'] = goal('g1', 'Khatm A')
+        ..pages['g1'] = {for (var p = 1; p <= 4; p++) p: now};
+      await freeReading.add(today, page: 4);
+      await freeReading.add(today, page: 90);
+      await openStats(tester, const Size(360, 3000));
+
+      // Page 4 already counts in the goal.
+      expect(find.text('5 pages'), findsOneWidget);
+      expect(
+        find.text('4 dans vos objectifs · 1 en lecture libre'),
+        findsOneWidget,
+      );
+      expect(find.text('Objectifs'), findsOneWidget);
+      expect(find.text('Lecture libre'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }
