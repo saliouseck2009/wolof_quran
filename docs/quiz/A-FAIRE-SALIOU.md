@@ -4,8 +4,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Décision du 22/12/2026 : une seule version sur les stores contient tout le quiz** (au lieu de 1.5.0, 1.6.0, 1.7.0 et 1.8.0). Les jeux s'ouvrent ensuite à distance, un par un. Numéro proposé : **1.5.0**, à confirmer. Les anciennes listes par version sont dans l'historique git de ce fichier.
 
+**Décision du 24/12/2026 : la sortie a lieu avant le Ramadan**, attendu vers le 8 février 2027. Envoi aux stores proposé : le 25 janvier.
+
 ## 1. Avant d'envoyer la version (bloquant)
 
+- [ ] **Choisir le quiz du Ramadan** : `PROPOSITION-RAMADAN.md`.
 - [x] **Contenu publié** : `20261222-1de59332`, mis en ligne le 22/12 par Claude Code. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
