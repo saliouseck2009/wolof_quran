@@ -34,4 +34,25 @@ void main() {
     expect(settings.audioWifiOnly, isNull);
     expect(settings.keepListenedVerses, isTrue);
   });
+
+  test('the sounds are off until chosen; the choice is kept', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final repository = QuizSettingsRepositoryImpl(preferences);
+    final settings = await repository.settings();
+    expect(settings.sounds, isFalse);
+
+    await repository.save(settings.copyWith(sounds: true));
+    expect(
+      (await QuizSettingsRepositoryImpl(preferences).settings()).sounds,
+      isTrue,
+    );
+
+    await repository.save(settings.copyWith(sounds: false));
+    expect((await repository.settings()).sounds, isFalse);
+
+    await repository.save(settings.copyWith(sounds: true));
+    await repository.reset();
+    expect((await repository.settings()).sounds, isFalse);
+  });
 }

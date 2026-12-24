@@ -12,6 +12,7 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
@@ -184,18 +185,20 @@ class MedalUnlockPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<_MedalData>(
+    return QuizLoading<(_MedalData, QuizSounds?)>(
       load: () async {
         final data = await _loadMedal(services, recitId);
         await services.medals.markSeen(recitId);
-        return data;
+        return (data, await services.activeSounds());
       },
-      builder: (context, data, _) {
+      builder: (context, value, _) {
+        final (data, sounds) = value;
         final c = QuizColors.of(context);
         final texts = data.texts;
         final medal = data.medal;
         final total = data.total;
         return QuizStage.medal(
+          sounds: sounds,
           child: Scaffold(
             backgroundColor: c.background,
             body: MedalRays(

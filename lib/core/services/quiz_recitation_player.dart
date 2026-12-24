@@ -20,6 +20,15 @@ class QuizRecitationPlayer implements QuizAudioPort {
   Stream<PlayerState> get playerStateStream => _activePlayer.playerStateStream;
   Duration? get duration => _player?.duration;
 
+  /// A verse is heard, or about to be.
+  bool get isPlaying => switch (_player) {
+    final player? =>
+      player.playing &&
+          player.processingState != ProcessingState.completed &&
+          player.processingState != ProcessingState.idle,
+    null => false,
+  };
+
   Future<void> playFiles(List<String> paths) async {
     if (paths.isEmpty) throw ArgumentError.value(paths, 'paths');
     final session = await AudioSession.instance;

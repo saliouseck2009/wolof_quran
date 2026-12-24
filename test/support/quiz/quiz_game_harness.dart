@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:clock/clock.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
+import 'package:wolof_quran/core/quiz/quiz_sounds.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_content_repository_impl.dart';
@@ -302,6 +303,9 @@ class QuizGameHarness {
   late final SaveHelpUseCase saveHelp = SaveHelpUseCase(progress);
 
   final FakeQuizSettingsRepository settings = FakeQuizSettingsRepository();
+
+  /// A recitation is heard: the quiz makes no sound over it.
+  bool reciting = false;
   final FakeQuizReminderSink reminders = FakeQuizReminderSink();
 
   late final SyncQuizReminderUseCase syncReminder = SyncQuizReminderUseCase(
@@ -403,6 +407,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       duel: duel,
       performance: performance,
       settings: settings,
+      sounds: QuizSounds(isReciting: () => reciting),
       syncReminder: syncReminder,
       resetQuiz: ResetQuizUseCase(progress, settings, syncReminder),
       medals: LoadMedalsUseCase(recits, progress, settings),

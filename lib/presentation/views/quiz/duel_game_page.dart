@@ -12,6 +12,7 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_motion.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../domain/entities/quiz/duel_match.dart';
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -40,7 +41,7 @@ class DuelGamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(DuelRules, List<QuizItem>, QuizTexts)>(
+    return QuizLoading<(DuelRules, List<QuizItem>, QuizTexts, QuizSounds?)>(
       load: () async => (
         (await services.rules.rules()).duel,
         await services.duel!.draw(
@@ -48,6 +49,7 @@ class DuelGamePage extends StatelessWidget {
           count: arguments.count,
         ),
         await services.textsRepository.texts(),
+        await services.activeSounds(),
       ),
       builder: (context, value, _) =>
           // Half a screen each: larger text would hide the answers. On a
@@ -61,6 +63,7 @@ class DuelGamePage extends StatelessWidget {
               rules: value.$1,
               items: value.$2,
               texts: value.$3,
+              sounds: value.$4,
             ),
           ),
     );
@@ -79,6 +82,7 @@ class _DuelGame extends StatefulWidget {
     required this.rules,
     required this.items,
     required this.texts,
+    required this.sounds,
   });
 
   final DuelGameArguments arguments;
@@ -86,6 +90,7 @@ class _DuelGame extends StatefulWidget {
   final DuelRules rules;
   final List<QuizItem> items;
   final QuizTexts texts;
+  final QuizSounds? sounds;
 
   @override
   State<_DuelGame> createState() => _DuelGameState();
@@ -145,6 +150,7 @@ class _DuelGameState extends State<_DuelGame>
     }
     final before = (_match.phase, _match.number, _seconds);
     _match.tick(step);
+    _sound(before.$1);
     if (before == (_match.phase, _match.number, _seconds)) return;
     if (_match.number != before.$2) {
       _arriving = QuizMotion.reduced(context)
@@ -183,8 +189,20 @@ class _DuelGameState extends State<_DuelGame>
     if (mounted) setState(_match.pause);
   }
 
-  void _answer(DuelPlayer player, int choice, Duration at) =>
-      setState(() => _match.answer(player, choice, at: at));
+  void _answer(DuelPlayer player, int choice, Duration at) {
+    final before = _match.phase;
+    setState(() => _match.answer(player, choice, at: at));
+    _sound(before);
+  }
+
+  /// One sound for both players: right as soon as one of them found it.
+  void _sound(DuelPhase before) {
+    if (before != DuelPhase.question || _match.phase != DuelPhase.result) {
+      return;
+    }
+    final found = DuelPlayer.values.any((p) => _match.points(p).right > 0);
+    unawaited(widget.sounds?.play(found ? QuizSound.right : QuizSound.wrong));
+  }
 
   Future<void> _rematch() async {
     if (_drawing) return;

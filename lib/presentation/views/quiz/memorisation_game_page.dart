@@ -128,6 +128,7 @@ class _MemorisationGameState extends State<_MemorisationGame> {
         chrome: QuizQuestionChrome(
           helpsEnabled: false,
           vibrations: widget.resources.vibrations,
+          sounds: widget.resources.sounds,
           cardLabel: (_) =>
               '${memoZoneName(widget.game.zone, widget.names, _texts)} · ${_level(widget.game, _texts)}'
                   .toUpperCase(),

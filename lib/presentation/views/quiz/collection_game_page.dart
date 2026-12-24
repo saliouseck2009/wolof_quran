@@ -89,6 +89,7 @@ class _CollectionGame extends StatelessWidget {
           chrome: QuizQuestionChrome(
             helpsEnabled: false,
             vibrations: resources.vibrations,
+            sounds: resources.sounds,
             cardLabel: (_) => texts.of(QuizTextKeys.collectionQuestionSens),
             cardArabic: (item) => _arabic(item, texts),
             // The surah as the questions write it.

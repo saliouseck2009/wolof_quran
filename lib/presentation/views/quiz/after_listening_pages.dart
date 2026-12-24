@@ -303,6 +303,7 @@ class _AfterListeningGameState extends State<_AfterListeningGame> {
           chrome: QuizQuestionChrome(
             helpsEnabled: widget.resources.helpsEnabled,
             vibrations: widget.resources.vibrations,
+            sounds: widget.resources.sounds,
             cardLabel: (_) => texts.of(QuizTextKeys.ecouteQuestionCarte, {
               'debut': passage.startAyah,
               'fin': passage.endAyah,

@@ -299,6 +299,7 @@ void main() {
     Widget medal() => const MaterialApp(
       home: Scaffold(
         body: QuizStage.medal(
+          sounds: null,
           child: MedalRays(
             opens: true,
             child: Center(child: MedalCoin(arabic: name, spins: true)),

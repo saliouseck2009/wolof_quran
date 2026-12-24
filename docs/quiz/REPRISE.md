@@ -27,7 +27,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Parcours de maîtrise** d'une sourate et des numéros (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). **P1 à P5 codés le 24/12**, base version 11 (`quiz_mastery`) ; `maitrise` et `collection` restent coupés dans `regles.json`. À essayer sur les téléphones de Saliou.
 - **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, **codés le 24/12**. Une nouvelle table ou un nouveau réglage se range dans `BackupContents` (un test l'exige pour les tables). La taille de la base compte : 25 Mo au plus pour Android.
 - **Quiz en anglais** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit le 24/12, fermé** (`langues` dans `regles.json`) jusqu'à sa relecture par une personne : ne jamais ouvrir `en` avant. L'arabe n'est pas prévu. **Un texte ajouté ou changé en français se traduit aussi** (README, « Traduire en anglais »), et une page affiche dates et tailles avec `texts.language`.
-- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`. **N1 à N3 codés le 24/12** (écran de question, pages, fins de partie, médailles, parcours, numéros, Défi, Duel), style à juger par Saliou. N4 (sons) : vingt-quatre candidats dans `sons/` (fabriqués par `make_sounds.py`, page d'écoute `sons/ecoute/index.html`), rien dans l'app tant qu'il n'a pas choisi. Une animation prend ses durées et ses courbes dans `QuizMotion`, un changement de contenu passe par `QuizSwap`, une page qui arrive bloc par bloc est un `QuizStage`, une tuile qui ouvre une page appelle `QuizPageRoute.openFrom`, et un texte du Coran ne fait que des fondus.
+- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`. **N1 à N3 codés le 24/12** (écran de question, pages, fins de partie, médailles, parcours, numéros, Défi, Duel), style à juger par Saliou. **N4 (sons) codé le 24/12** : la goutte d'eau (`sons/make_sounds.py`, famille E), réglage « Sons » éteint par défaut. Un son du quiz se joue par `QuizSounds` (`services.activeSounds()`, null quand c'est éteint), jamais par `just_audio`. Une animation prend ses durées et ses courbes dans `QuizMotion`, un changement de contenu passe par `QuizSwap`, une page qui arrive bloc par bloc est un `QuizStage`, une tuile qui ouvre une page appelle `QuizPageRoute.openFrom`, et un texte du Coran ne fait que des fondus.
 - **Ensuite** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -65,6 +65,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 24/12/2026 (soir) · Claude Code (Opus 5.6) · les sons du quiz
+
+- Fait, rien de poussé ni publié : N4 (`COMMIT_N4`), la goutte d'eau choisie par Saliou, éteinte par défaut. Détails dans le journal, « Animations du quiz ».
+- En cours : rien. Les lignes 1 à 7 du plan sont codées.
+- En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), dont les sons ; une personne pour relire l'anglais ; les points faibles du français (`textes/traductions/A-RELIRE-EN.md`).
+- À savoir : dans un test, `logQuizSounds()` (`test/support/quiz/sound_log.dart`) donne les sons demandés au téléphone.
 
 ### 24/12/2026 (midi) · Claude Code (Opus 5.6) · toutes les animations sauf les sons
 

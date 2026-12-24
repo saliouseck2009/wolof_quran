@@ -87,6 +87,7 @@ class _RevisionQuestionState extends State<_RevisionQuestion> {
       chrome: QuizQuestionChrome(
         helpsEnabled: resources.helpsEnabled,
         vibrations: resources.vibrations,
+        sounds: resources.sounds,
         answerEnabled: answerReady,
         cardLabel: (_) => texts.of(QuizTextKeys.questionRevisionLabel),
         cardArabic: (_) => texts.of(QuizTextKeys.questionRevisionArabe),

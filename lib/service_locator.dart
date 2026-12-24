@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:just_audio/just_audio.dart' show ProcessingState;
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter/foundation.dart';
 
@@ -80,6 +81,7 @@ import 'core/mushaf/mushaf_fonts.dart';
 import 'core/services/app_info_service.dart';
 import 'core/services/app_notifications.dart';
 import 'core/quiz/quiz_config.dart';
+import 'core/quiz/quiz_sounds.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
 import 'data/datasources/quiz/quiz_progress_local_data_source.dart';
 import 'data/datasources/quiz/quiz_content_source.dart';
@@ -598,6 +600,7 @@ void _registerQuiz(SharedPreferences prefs) {
           clock: clock,
         ),
       ),
+      sounds: const QuizSounds(isReciting: _isReciting),
       mastery: mastery,
       numbers: _numbersServices(),
       startCollection: StartCollectionUseCase(
@@ -842,6 +845,15 @@ bool _wasAwake = false;
 
 /// Keeps the screen on, then puts it back as it was: the Mushaf, which
 /// keeps it on too, can be open under the quiz.
+/// The tafsir or a recitation of the quiz is heard, or about to be.
+bool _isReciting() {
+  if (locator<QuizRecitationPlayer>().isPlaying) return true;
+  final tafsir = locator<AudioPlayerService>();
+  return tafsir.nativePlaying &&
+      tafsir.processingState != ProcessingState.completed &&
+      tafsir.processingState != ProcessingState.idle;
+}
+
 Future<void> _keepAwake(bool on) async {
   if (on) _wasAwake = await WakelockPlus.enabled;
   await WakelockPlus.toggle(enable: on || _wasAwake);

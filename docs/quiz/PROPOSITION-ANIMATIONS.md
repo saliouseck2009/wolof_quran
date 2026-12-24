@@ -1,6 +1,6 @@
 # Animer le quiz comme un vrai jeu
 
-Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 à N3 codés le 24/12**, style à juger sur téléphone. N4 (sons) : candidats prêts, Saliou doit choisir.
+Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 à N3 codés le 24/12**, style à juger sur téléphone. **N4 (sons) codé le 24/12** : la goutte d'eau, éteinte par défaut.
 
 ## 1. Avant N1
 
@@ -44,11 +44,11 @@ En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. A
 1. **N1 (codé le 24/12)** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). Le point d'arrêt prévu ici a été levé par Saliou le 24/12, faute de temps pour essayer.
 2. **N2 (codé le 24/12)** : pages, accueil, fins de partie, médailles et badges.
 3. **N3 (codé le 24/12)** : parcours de maîtrise, numéros, Défi, Duel.
-4. **N4 (candidats prêts le 24/12)** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
+4. **N4 (codé le 24/12)** : sons. Saliou a choisi à l'écoute la famille E, la goutte d'eau, **éteinte par défaut**.
    - `sons/make_sounds.py` fabrique vingt-quatre sons par calcul, huit par moment (juste, faux, médaille) : rien n'est enregistré ni téléchargé, donc aucun droit à demander. A à D : bois et papier. E à H, ajoutés parce que Saliou a demandé d'autres sons, plus ronds et une famille par lettre : goutte d'eau, galets, calebasse, bouchon. Sans mélodie ni note qui tient ; seule la médaille D a un léger bruit de pièce, éteint aussitôt pour ne pas rappeler une cloche.
    - Les fichiers `.wav` ne sont pas dans le dépôt : la commande `python3 make_sounds.py` les refait à l'identique dans `sons/ecoute/`, à côté de la page d'écoute.
    - Contrôlé par la mesure, **pas à l'oreille** : durée, volume égal entre les versions d'un même moment (mesuré au-dessus de 500 Hz, comme un haut-parleur de téléphone), aucune saturation, coups de la médaille calés sur la pièce (100, 227, 407 et 900 ms).
-   - Après le choix : les trois fichiers dans l'app, un réglage pour les couper, jamais pendant une récitation, et le mode silencieux du téléphone respecté.
+   - Dans l'app : `assets/sounds/quiz/` (`right`, `wrong`, `medal`, copies de `juste-e`, `faux-e`, `medaille-e`), réglage « Sons » du quiz, jamais pendant une récitation, muets quand le téléphone est en silencieux. Détails dans le journal.
 
 Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune ne doit donc tourner sans fin, et chaque écran est aussi testé avec les animations réduites.
 
@@ -57,4 +57,4 @@ Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune n
 | # | Question | Décision (A2) ou recommandation (A1) |
 | --- | --- | --- |
 | A1 | Style ? | Vif sur les boutons et les récompenses, calme sur les versets. À régler après l'essai de Saliou. |
-| A2 | Des sons courts (juste, faux, médaille) ? | **Oui, discrets** (Saliou, 23/12) : sans musique (bois, papier), avec un réglage pour les couper, jamais pendant une récitation. Fichiers libres de droits, choisis par Saliou à l'écoute. |
+| A2 | Des sons courts (juste, faux, médaille) ? | **Oui, discrets** (Saliou, 23/12) : sans musique, jamais pendant une récitation, fichiers libres de droits choisis à l'écoute. **La goutte d'eau, éteinte par défaut** (Saliou, 24/12) : l'utilisateur l'active et la désactive dans les réglages du quiz. |

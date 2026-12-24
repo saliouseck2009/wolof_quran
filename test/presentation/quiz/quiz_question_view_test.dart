@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
 import 'package:wolof_quran/core/quiz/quiz_haptics.dart';
 import 'package:wolof_quran/core/quiz/quiz_motion.dart';
+import 'package:wolof_quran/core/quiz/quiz_sounds.dart';
 import 'package:wolof_quran/core/quiz/verse_text_service.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_texts.dart';
@@ -21,6 +22,7 @@ import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/fake_quiz_progress_repository.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import '../../support/quiz/sound_log.dart';
 
 final QuizTexts _texts = sourceTexts();
 
@@ -533,6 +535,56 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(haptics, isEmpty);
+    });
+  });
+
+  group('sounds', () {
+    QuizQuestionChrome chrome(QuizSounds? sounds) => QuizQuestionChrome(
+      cardLabel: (_) => 'x',
+      cardArabic: (_) => 'موسى',
+      sounds: sounds,
+    );
+
+    testWidgets('one for a right answer, one for a mistake, none over a '
+        'recitation', (tester) async {
+      final log = logQuizSounds();
+      var reciting = false;
+      final session = fakeSession([fakeItem(1), fakeItem(2), fakeItem(3)]);
+      final (cubit, _) = await _pump(
+        tester,
+        session,
+        chrome: chrome(QuizSounds(isReciting: () => reciting)),
+      );
+      Future<void> answer(int number, {required bool right}) async {
+        final choice = session.items[number].choices.indexWhere(
+          (c) => c.correct == right,
+        );
+        await tester.tap(find.byKey(ValueKey('answer-$choice')));
+        await tester.pumpAndSettle();
+      }
+
+      await answer(0, right: true);
+      expect(log, ['right']);
+      cubit.next();
+      await tester.pumpAndSettle();
+      await answer(1, right: false);
+      expect(log, ['right', 'wrong']);
+      cubit.next();
+      await tester.pumpAndSettle();
+      reciting = true;
+      await answer(2, right: true);
+      expect(log, ['right', 'wrong']);
+    });
+
+    testWidgets('none when they are off', (tester) async {
+      final log = logQuizSounds();
+      final session = fakeSession([fakeItem(1)]);
+      await _pump(tester, session, chrome: chrome(null));
+      await tester.tap(
+        find.byKey(ValueKey('answer-${session.items[0].correctIndex}')),
+      );
+      await tester.pumpAndSettle();
+      expect(log, isEmpty);
     });
   });
 }

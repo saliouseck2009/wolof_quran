@@ -416,6 +416,7 @@ class _DevinePageState extends State<DevinePage> {
       chrome: QuizQuestionChrome(
         helpsEnabled: false,
         vibrations: resources!.vibrations,
+        sounds: resources!.sounds,
         answerEnabled: AlwaysStoppedAnimation(!isListening || audioReady),
         cardLabel: (state) {
           final level = copy.of(QuizTextKeys.devineNiveau, {

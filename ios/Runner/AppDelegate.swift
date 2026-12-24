@@ -1,4 +1,5 @@
 import AVFoundation
+import AudioToolbox
 import Flutter
 import UIKit
 import UserNotifications
@@ -35,6 +36,9 @@ import UserNotifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BackupExclusions") {
       BackupExclusions.register(with: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "QuizSounds") {
+      QuizSounds.register(with: registrar)
+    }
   }
 }
 
@@ -63,5 +67,47 @@ enum BackupExclusions {
       }
       result(excluded)
     }
+  }
+}
+
+/// The short sounds of the quiz (`QuizSounds` in Dart), as system sounds:
+/// they follow the silent switch and leave the audio session, which belongs
+/// to the recitation, as it is.
+enum QuizSounds {
+  private static var loaded: [String: SystemSoundID] = [:]
+
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(
+      name: "com.saliouseck.wolofquran/sounds", binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "play":
+        guard let asset = call.arguments as? String,
+          let sound = sound(at: registrar.lookupKey(forAsset: asset))
+        else {
+          result(FlutterError(code: "asset", message: "\(call.arguments ?? "")", details: nil))
+          return
+        }
+        AudioServicesPlaySystemSound(sound)
+        result(nil)
+      case "stop":
+        // The only way to stop a system sound; the next one loads it again.
+        loaded.values.forEach { AudioServicesDisposeSystemSoundID($0) }
+        loaded.removeAll()
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  private static func sound(at key: String) -> SystemSoundID? {
+    if let sound = loaded[key] { return sound }
+    guard let path = Bundle.main.path(forResource: key, ofType: nil) else { return nil }
+    var sound: SystemSoundID = 0
+    let status = AudioServicesCreateSystemSoundID(URL(fileURLWithPath: path) as CFURL, &sound)
+    guard status == kAudioServicesNoError else { return nil }
+    loaded[key] = sound
+    return sound
   }
 }

@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_motion.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import 'quiz_effects.dart';
 
 /// A page whose blocks arrive one after the other, once, when it opens:
@@ -12,7 +14,8 @@ import 'quiz_effects.dart';
 /// Outside a stage, the same widgets are in place from the start.
 class QuizStage extends StatefulWidget {
   const QuizStage({super.key, required this.child})
-    : duration = QuizMotion.count,
+    : sounds = null,
+      duration = QuizMotion.count,
       lead = Duration.zero;
 
   /// A result: its score has the time to go up, and its confetti the time
@@ -21,17 +24,20 @@ class QuizStage extends StatefulWidget {
     super.key,
     bool celebrates = false,
     required this.child,
-  }) : duration = celebrates
+  }) : sounds = null,
+       duration = celebrates
            ? const Duration(milliseconds: 1600)
            : const Duration(milliseconds: 1100),
        // The page fades in first: `QuizMotion.pageGone`.
        lead = const Duration(milliseconds: 130);
 
-  /// A new medal: the coin first, then the texts.
-  const QuizStage.medal({super.key, required this.child})
+  /// A new medal: the coin first, then the texts. Its sound follows the
+  /// coin, when the user wants [sounds].
+  const QuizStage.medal({super.key, required this.sounds, required this.child})
     : duration = QuizMotion.medal,
       lead = const Duration(milliseconds: 650);
 
+  final QuizSounds? sounds;
   final Duration duration;
 
   /// Before the first [QuizStep].
@@ -47,9 +53,17 @@ class _QuizStageState extends State<QuizStage> {
 
   /// Plays once: what the page learns later does not change its speed.
   late final Duration _duration = widget.duration;
+  late final QuizSounds? _sounds = widget.sounds;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_sounds?.play(QuizSound.medal));
+  }
 
   @override
   void dispose() {
+    unawaited(_sounds?.stop());
     _touches.dispose();
     super.dispose();
   }

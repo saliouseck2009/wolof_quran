@@ -60,6 +60,7 @@ abstract final class BackupContents {
     'quiz_reminder_moment': String,
     'quiz_reminder_offered': bool,
     'quiz_vibrations': bool,
+    'quiz_sounds': bool,
     'quiz_helps': bool,
     'quiz_audio_keep_listened': bool,
     'quiz_medals_seen': List<String>,

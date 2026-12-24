@@ -5,8 +5,8 @@ import 'quiz_reminder_usecases.dart';
 /// « Recommencer à zéro » (FunReset): erases games, answers, review cards,
 /// stars, medals and daily picks, and what the quiz already showed once
 /// (reminder offer, new medals). Kept: the days of practice (gap 9), the
-/// user's settings (reminder, vibrations, helps) and everything outside
-/// the quiz.
+/// user's settings (reminder, vibrations, sounds, helps) and everything
+/// outside the quiz.
 class ResetQuizUseCase {
   final QuizProgressRepository _progress;
   final QuizSettingsRepository _settings;

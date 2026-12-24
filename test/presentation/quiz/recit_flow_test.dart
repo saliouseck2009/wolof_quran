@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import '../../support/quiz/sound_log.dart';
 
 void main() {
   late QuizGameHarness h;
@@ -186,6 +188,53 @@ void main() {
       expect(find.text('Retour au quiz'), findsOneWidget);
     },
   );
+
+  /// The last round of Musa, then its medal, closed at once.
+  Future<void> winMedal(WidgetTester tester) async {
+    _current = 'm-musa-3';
+    await tapAndSettle(
+      tester,
+      find.text('Jouer la manche 3'),
+      until: find.text('RÉCIT DE MUSA · 1/4'),
+    );
+    for (var q = 1; q <= 4; q++) {
+      await answerRight(tester);
+      await tester.tap(find.text('Continuer'));
+      await pumpUntilFound(
+        tester,
+        q < 4
+            ? find.text('RÉCIT DE MUSA · ${q + 1}/4')
+            : find.text('Récit terminé !'),
+      );
+    }
+    await tapAndSettle(
+      tester,
+      find.text('Recevoir ma médaille'),
+      until: find.text('Voir mes médailles'),
+    );
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    '« Sons » on: each answer, then the medal until its page closes',
+    (tester) async {
+      final log = logQuizSounds();
+      await openMusa(tester, finishedBefore: ['m-musa-1', 'm-musa-2']);
+      h.settings.value = const QuizSettings(sounds: true);
+      await winMedal(tester);
+      expect(log, ['right', 'right', 'right', 'right', 'medal', 'stop']);
+    },
+  );
+
+  testWidgets('a quiz never touched in its settings makes no sound', (
+    tester,
+  ) async {
+    final log = logQuizSounds();
+    await openMusa(tester, finishedBefore: ['m-musa-1', 'm-musa-2']);
+    await winMedal(tester);
+    expect(log, isEmpty);
+  });
 }
 
 /// The round being played, for `answerRight`.

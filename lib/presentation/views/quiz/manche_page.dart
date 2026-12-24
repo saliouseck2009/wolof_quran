@@ -79,6 +79,7 @@ class _MancheGame extends StatelessWidget {
           chrome: QuizQuestionChrome(
             helpsEnabled: resources.helpsEnabled,
             vibrations: resources.vibrations,
+            sounds: resources.sounds,
             cardLabel: (state) => texts.of(QuizTextKeys.questionCarteRecit, {
               'prophete': character,
               'n': state.number,

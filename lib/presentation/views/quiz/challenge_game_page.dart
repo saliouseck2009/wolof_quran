@@ -264,6 +264,7 @@ class _ChallengeState extends State<_Challenge> {
             chrome: QuizQuestionChrome(
               helpsEnabled: false,
               vibrations: widget.resources.vibrations,
+              sounds: widget.resources.sounds,
               header: _header,
               // Scrolls with the question when the text is large.
               questionLead: (_, _) => _ScoreCard(

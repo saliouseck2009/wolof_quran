@@ -5,6 +5,7 @@ import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/core/quiz/quiz_motion.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
 import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
 import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
 import 'package:wolof_quran/presentation/views/quiz/duel_game_page.dart';
@@ -14,6 +15,7 @@ import 'package:wolof_quran/presentation/widgets/quiz/quiz_text_styles.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import '../../support/quiz/sound_log.dart';
 
 void main() {
   late QuizGameHarness h;
@@ -266,6 +268,36 @@ void main() {
     await tester.tap(answer(2, 1, right));
     await tester.pump();
     expect((score(tester, 1), score(tester, 2)), ('0', '15'));
+  });
+
+  testWidgets('« Sons » on: one sound for both players, right when one of them '
+      'found it', (tester) async {
+    final log = logQuizSounds();
+    await create(tester);
+    h.settings.value = const QuizSettings(sounds: true);
+    size(tester, const Size(390, 844));
+    await start(tester);
+    await tester.tap(answer(1, 1, indexOf(tester, 1, right: false)));
+    await tester.pump();
+    expect(log, isEmpty, reason: 'the first answer stays secret');
+    await tester.tap(answer(2, 1, indexOf(tester, 1, right: true)));
+    await tester.pump();
+    expect(log, ['right']);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump();
+
+    final wrong = indexOf(tester, 2, right: false);
+    await tester.tap(answer(1, 2, wrong));
+    await tester.tap(answer(2, 2, wrong));
+    await tester.pump();
+    expect(log, ['right', 'wrong']);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump();
+
+    // Nobody answers: the time runs out.
+    await tester.pump(const Duration(seconds: 21));
+    await tester.pump();
+    expect(log, ['right', 'wrong', 'wrong']);
   });
 
   testWidgets('the points won fly to the score; the time of the next question '

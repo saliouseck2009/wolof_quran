@@ -542,6 +542,7 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 - Corrigé au passage, en français : « Récit de Gens de la caverne » devient « Récit des Gens de la caverne » (de même « avec les », « sur les »).
 - Vérifié : chaque écran du quiz ouvert en anglais, petit téléphone et grand texte, sans mot français ni débordement ; la médaille d'une sourate obtenue dans les deux langues.
 - Pas vérifié : la lecture par une personne, et l'anglais sur un vrai téléphone.
+- **Manque trouvé le 24/12 au soir** : les 335 notes de « Devine la sourate » (`note` du pack `devine`, lue sous le résultat, en révision et au Duel) ne sont pas traduites et s'affichent en français. `build_content.py` ne le signale pas. À traduire avant d'ouvrir l'anglais.
 
 ## Animations du quiz (24/12, demande de Saliou)
 
@@ -552,6 +553,7 @@ Proposition : `PROPOSITION-ANIMATIONS.md`. Le point d'arrêt prévu après N1 es
 | N1 | Écran de question, partagé par dix jeux | Fait (24/12), style à valider | `04cec89` | Le bouton s'enfonce et reste enfoncé 0,3 s, puis la couleur le remplit depuis sa lettre, remplacée par une coche ou une croix qui se dessine. Faux : le cadre tremble, puis la bonne réponse s'allume. La carte se replie, le panneau monte, son titre rebondit, le « x2 » saute. Question suivante : l'ancienne glisse dehors, la carte puis les réponses arrivent l'une après l'autre, l'anneau doré glisse d'un point à l'autre |
 | N2 | Pages, accueil, fins de partie, médailles et badges | Fait (24/12), style à valider | `092a553` | Une page s'ouvre depuis la tuile, la médaille ou la case touchée, et s'y referme au retour (`QuizPageRoute`) ; un résultat arrive en fondu. L'accueil et les fins de partie arrivent bloc par bloc (`QuizStage`), les scores montent, les barres se remplissent. Nouvelle médaille : la pièce fait deux tours, les rayons s'ouvrent, les confettis tombent, 2 s en tout |
 | N3 | Parcours, numéros, Défi, Duel | Fait (24/12), style à valider | `df83fbc` | Parcours : l'anneau de l'étape en cours se remplit, sa pastille saute quand elle change d'état, la barre dorée avance. Numéros : le chiffre tapé saute, la case d'une sourate gagnée se retourne. Défi : le cœur perdu se brise en deux, le cadre du score s'allume une fois au record. Duel : une pièce part du milieu et rejoint le score du joueur |
+| N4 | Sons : bonne réponse, erreur, médaille | Fait (24/12), à écouter sur téléphone | `COMMIT_N4` | La goutte d'eau, choisie par Saliou parmi huit versions par moment (`sons/make_sounds.py`). Réglage « Sons » dans les réglages du quiz, **éteint par défaut** (Saliou, 24/12) ; l'allumer fait entendre la bonne réponse. Les onze jeux de l'écran de question, le Duel (un seul son pour les deux joueurs) et les deux pages de nouvelle médaille |
 
 - **Versets** : dans une question sur un verset, tout passe en fondu. Le verset et sa traduction ne bougent jamais, même quand le cadre de la réponse tremble ; l'ancien a disparu avant que le nouveau arrive. Un test suit leur position image par image.
 - **Jamais d'attente** : la réponse est enregistrée au toucher, avant l'animation. Le résultat est en place après un peu plus d'une demi-seconde, et un toucher passe la suite.
@@ -567,6 +569,11 @@ Proposition : `PROPOSITION-ANIMATIONS.md`. Le point d'arrêt prévu après N1 es
 - Vérifié sur l'émulateur Android, filmé image par image : accueil, ouverture depuis une tuile, cœur perdu et fin du Défi, six sourates gagnées, un point au Duel. La pièce de la médaille n'a été filmée que dans un test. **Pas vérifié** : iPhone, badges, victoire au Duel, vrais téléphones.
 - Trouvé en passant : en anglais, les lettres des jours restaient « L M M J » sur l'accueil et dans les performances. Elles suivent maintenant la langue du quiz.
 - Pas mesuré : la fluidité en mode profil sur le Galaxy A16.
+- **Sons, sans toucher au lecteur** (crainte Q6 de la phase 2 : un son qui coupe le tafsir) : `QuizSounds` passe par un canal natif à part. Android : `SoundPool`, qui ne demande jamais le focus audio, au volume des médias, muet en mode silencieux ou vibreur. iPhone : sons système, qui suivent le bouton silencieux et le volume de la sonnerie, et ne changent pas la session audio. Aucune dépendance ajoutée.
+- **Jamais pendant une récitation** : `QuizSounds.isReciting` regarde le lecteur du quiz et celui du tafsir avant chaque son.
+- Le réglage est gardé par « Recommencer à zéro », comme les vibrations, et suit la sauvegarde de la progression. Textes `reglages.sons` et `reglages.sons_texte` : prévus depuis la phase 2, déjà dans le contenu et traduits, rien à republier pour eux.
+- Un test des réglages attendait l'absence de « Sons » (décision pas encore prise) : il vérifie maintenant qu'il est là, éteint.
+- Sons, vérifié : 2 109 tests ; sur l'émulateur Android, dans le journal audio du système : aucun lecteur créé tant que le réglage est éteint, un départ par réponse une fois allumé, aucun en vibreur, en silencieux ou pendant la récitation d'un verset, aucune demande de focus. Sur simulateur iPhone : les trois sons sont acceptés et lancés, l'arrêt aussi. **Pas vérifié** : l'écoute (un agent n'entend pas), la médaille dans l'app complète, le bouton silencieux de l'iPhone, les vrais téléphones.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 

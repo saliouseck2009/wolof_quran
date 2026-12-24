@@ -120,7 +120,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Changer'), findsOneWidget, reason: 'the moment only');
-    expect(find.text('Sons'), findsNothing);
+    expect(find.text('Sons'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('setting-offline')));
     await pumpUntilFound(tester, find.text('13,1 Mo sur ce téléphone'));

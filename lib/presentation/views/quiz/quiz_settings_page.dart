@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
@@ -18,8 +21,8 @@ import 'quiz_services.dart';
 import 'reminder_sheet.dart';
 
 /// FunReglages: the reminder, the recitation (when Devine is there),
-/// vibrations, helps and the challenge timer, and « Recommencer à zéro »
-/// (FunReset). The sounds come with their decision.
+/// sounds, vibrations, helps and the challenge timer, and « Recommencer à
+/// zéro » (FunReset).
 class QuizSettingsPage extends StatelessWidget {
   static const String routeName = '/quiz-reglages';
 
@@ -87,6 +90,12 @@ class _SettingsView extends StatelessWidget {
       return;
     }
     await _save(settings.copyWith(reminderEnabled: on), reminder: true);
+  }
+
+  Future<void> _toggleSounds(bool on) async {
+    // Hear what was just switched on.
+    if (on) unawaited(services.sounds?.play(QuizSound.right));
+    await _save(settings.copyWith(sounds: on));
   }
 
   Future<void> _changeMoment(BuildContext context) async {
@@ -223,6 +232,14 @@ class _SettingsView extends StatelessWidget {
                   QuizSettingsGroup(
                     title: texts.of(QuizTextKeys.reglagesGroupeJeu),
                     rows: [
+                      if (services.sounds != null)
+                        QuizSwitchRow(
+                          key: const ValueKey('setting-sounds'),
+                          title: texts.of(QuizTextKeys.reglagesSons),
+                          subtitle: texts.of(QuizTextKeys.reglagesSonsTexte),
+                          value: settings.sounds,
+                          onChanged: _toggleSounds,
+                        ),
                       QuizSwitchRow(
                         key: const ValueKey('setting-vibrations'),
                         title: texts.of(QuizTextKeys.reglagesVibrations),

@@ -14,6 +14,7 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         QuizHaptics(applicationContext).register(flutterEngine.dartExecutor.binaryMessenger)
+        QuizSounds(applicationContext).register(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     // Back on the first screen would finish the activity, and audio_service

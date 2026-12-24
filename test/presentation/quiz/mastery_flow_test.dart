@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/domain/entities/quiz/mastery.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
@@ -15,6 +16,7 @@ import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import '../../support/quiz/sound_log.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('fr'));
@@ -153,6 +155,7 @@ void main() {
 
   testWidgets('An-Nas: read, learned, then confirmed the next day, up to its '
       'medal and the next surah', (tester) async {
+    final sounds = logQuizSounds();
     await create(tester);
     await openSurah(tester, 114);
     expect(find.text('0 verset confirmé sur 6'), findsOneWidget);
@@ -244,6 +247,7 @@ void main() {
 
     // The next day.
     h.nextDay();
+    h.settings.value = const QuizSettings(sounds: true);
     await openSurah(tester, 114);
     expect(find.text("6 versets à confirmer aujourd'hui"), findsOneWidget);
     await tapAndSettle(
@@ -252,6 +256,7 @@ void main() {
       until: question,
     );
     const confirmation = QuizSessionKind.masteryConfirmation;
+    expect(sounds, isEmpty, reason: 'off until now');
     for (var i = 0; i < 5; i++) {
       await answer(tester, confirmation, 'verset:114', says: 'est confirmé');
     }
@@ -263,6 +268,7 @@ void main() {
     );
     expect(find.byType(MedalRays), findsOneWidget);
     expect(find.text('Partager ma médaille'), findsOneWidget);
+    expect(sounds, [for (var i = 0; i < 6; i++) 'right', 'medal']);
 
     // On to the next one.
     await tapAndSettle(

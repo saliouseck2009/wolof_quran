@@ -4,6 +4,7 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
@@ -164,6 +165,7 @@ class _MasteryGameState extends State<_MasteryGame> {
           chrome: QuizQuestionChrome(
             helpsEnabled: false,
             vibrations: _game.resources.vibrations,
+            sounds: _game.resources.sounds,
             cardLabel: (_) => switch (_game.stage) {
               MasteryStage.practice => _texts.of(QuizTextKeys.maitriseCarte, {
                 'sourate': _game.name,
@@ -335,6 +337,9 @@ class _End {
   /// The surah advised after this one, and its name.
   final (int, String)? following;
 
+  /// For the medal; null when they are off.
+  final QuizSounds? sounds;
+
   const _End({
     required this.session,
     required this.stage,
@@ -343,6 +348,7 @@ class _End {
     required this.translation,
     required this.stepNumber,
     required this.following,
+    required this.sounds,
   });
 
   /// The medal came with the last answer of this game.
@@ -395,6 +401,7 @@ class MasteryEndPage extends StatelessWidget {
           following: following == null
               ? null
               : (following, await mastery.load.nameOf(following)),
+          sounds: await services.activeSounds(),
         );
       },
       builder: (context, end, _) =>
@@ -424,6 +431,7 @@ class _MedalWon extends StatelessWidget {
     final c = QuizColors.of(context);
     final _End(:texts, :surah, :following) = end;
     return QuizStage.medal(
+      sounds: end.sounds,
       child: Scaffold(
         backgroundColor: c.background,
         body: MedalRays(

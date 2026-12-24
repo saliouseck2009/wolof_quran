@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `df83fbc`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `COMMIT_N4`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -20,6 +20,13 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Apprendre une sourate : le verset ne bouge jamais, il apparaît en fondu.
 - [ ] Le Galaxy A16 reste fluide.
 - [ ] « Réduire les animations » (Android : supprimer les animations ; iPhone : réduire les animations) : tout devient un simple fondu.
+
+**Les sons (5 min, sur les deux téléphones)**
+
+- [ ] Jouer une question sans rien régler : aucun son.
+- [ ] Réglages du quiz, « Sons » : l'allumer fait entendre une goutte. Jouer une bonne réponse, une mauvaise, et gagner une médaille. Sont-ils agréables ? Trop forts, trop faibles ?
+- [ ] Téléphone en silencieux : plus aucun son. L'éteindre dans les réglages : plus aucun son non plus.
+- [ ] Devine à l'écoute, ou un tafsir lancé dans l'app : aucun son par-dessus la récitation, et elle ne baisse pas.
 
 **Le quiz en anglais**
 
@@ -79,6 +86,8 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 ## Déjà vérifié sur émulateur Android (24/12)
 
-Avec ce même fichier : installation par-dessus la version précédente, progression gardée, ouverture et fermeture d'une page depuis sa tuile, une question du Duel, la fin d'une manche rapide, et une page ouverte avec les animations d'Android supprimées (seulement un fondu). Une vie perdue, la fin du Défi et six sourates gagnées ont été filmées sur la version construite juste avant. **Pas vu en vrai** : l'arrivée d'une médaille et d'un badge, l'iPhone, la fluidité sur un vrai téléphone.
+Sons, avec ce même fichier : éteints à l'installation, ils partent une fois allumés, et se taisent en vibreur, en silencieux et pendant une récitation. Personne ne les a encore écoutés dans l'app.
+
+Avec la version de midi (`df83fbc`) : installation par-dessus la version précédente, progression gardée, ouverture et fermeture d'une page depuis sa tuile, une question du Duel, la fin d'une manche rapide, et une page ouverte avec les animations d'Android supprimées (seulement un fondu). Une vie perdue, la fin du Défi et six sourates gagnées ont été filmées sur la version construite juste avant. **Pas vu en vrai** : l'arrivée d'une médaille et d'un badge, l'iPhone, la fluidité sur un vrai téléphone.
 
 Avec la version du matin (`c92addb`) : découverte d'An-Nas, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. C'est cette version qui est installée sur l'iPhone 13 et le Galaxy A16 tant que la nouvelle ne l'est pas.

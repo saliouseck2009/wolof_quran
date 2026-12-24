@@ -27,6 +27,9 @@ class QuizSettings extends Equatable {
   /// Haptic feedback on answers.
   final bool vibrations;
 
+  /// Short sounds on answers and medals: only for who asks for them.
+  final bool sounds;
+
   /// « Retirer une réponse » and « Voir le verset » in every game.
   final bool helps;
 
@@ -61,6 +64,7 @@ class QuizSettings extends Equatable {
     this.reminderMoment = ReminderMoment.fajr,
     this.reminderOffered = false,
     this.vibrations = true,
+    this.sounds = false,
     this.helps = true,
     this.medalsSeen = const {},
     this.audioWifiOnly,
@@ -82,6 +86,7 @@ class QuizSettings extends Equatable {
     ReminderMoment? reminderMoment,
     bool? reminderOffered,
     bool? vibrations,
+    bool? sounds,
     bool? helps,
     Set<String>? medalsSeen,
     bool? audioWifiOnly,
@@ -95,6 +100,7 @@ class QuizSettings extends Equatable {
     reminderMoment: reminderMoment ?? this.reminderMoment,
     reminderOffered: reminderOffered ?? this.reminderOffered,
     vibrations: vibrations ?? this.vibrations,
+    sounds: sounds ?? this.sounds,
     helps: helps ?? this.helps,
     medalsSeen: medalsSeen ?? this.medalsSeen,
     audioWifiOnly: audioWifiOnly ?? this.audioWifiOnly,
@@ -111,6 +117,7 @@ class QuizSettings extends Equatable {
     reminderMoment,
     reminderOffered,
     vibrations,
+    sounds,
     helps,
     medalsSeen,
     audioWifiOnly,

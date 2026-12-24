@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +8,7 @@ import 'package:quran/quran.dart' as quran;
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_haptics.dart';
 import '../../../core/quiz/quiz_motion.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -63,6 +66,9 @@ class QuizQuestionChrome {
 
   /// A haptic tap on each answer (« Vibrations » of the quiz settings).
   final bool vibrations;
+
+  /// A short sound on each answer (« Sons »), null when they are off.
+  final QuizSounds? sounds;
 
   /// Replaces « Voir le verset » (« Réécouter le verset N en wolof »).
   final Widget Function(
@@ -122,6 +128,7 @@ class QuizQuestionChrome {
     this.resultPanel,
     this.helpsEnabled = true,
     this.vibrations = true,
+    this.sounds,
     this.secondHelp,
     this.answers,
     this.footer,
@@ -238,6 +245,13 @@ class _QuizQuestionViewState extends State<QuizQuestionView>
     }
     if (state.phase != QuizGamePhase.result) return;
     if (chrome.vibrations) quizAnswerHaptic(state.outcome);
+    if (state.outcome case final outcome?) {
+      unawaited(
+        chrome.sounds?.play(
+          outcome.isCorrect ? QuizSound.right : QuizSound.wrong,
+        ),
+      );
+    }
     final item = state.item;
     if (item == null ||
         chrome.resultBody == null ||

@@ -1,4 +1,5 @@
 import '../../../core/quiz/quiz_clock.dart';
+import '../../../core/quiz/quiz_sounds.dart';
 import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
@@ -59,6 +60,9 @@ class QuizServices {
   final DuelServices? duel;
   final PerformanceServices? performance;
 
+  /// The short sounds; null when they are not available (tests).
+  final QuizSounds? sounds;
+
   const QuizServices({
     required this.textsRepository,
     required this.recits,
@@ -87,9 +91,14 @@ class QuizServices {
     this.challenge,
     this.duel,
     this.performance,
+    this.sounds,
   });
 
   static QuizServices get registered => locator<QuizServices>();
+
+  /// The sounds, when the user switched them on.
+  Future<QuizSounds?> activeSounds() async =>
+      (await settings.settings()).sounds ? sounds : null;
 
   /// Texts and stories of the installed content, and the settings that
   /// change the games.
@@ -102,6 +111,7 @@ class QuizServices {
       verses: VerseTextService(translation: catalog.translation),
       helpsEnabled: quizSettings.helps,
       vibrations: quizSettings.vibrations,
+      sounds: quizSettings.sounds ? sounds : null,
     );
   }
 }
@@ -218,11 +228,15 @@ class QuizResources {
   /// « Vibrations » of the quiz settings.
   final bool vibrations;
 
+  /// « Sons » of the quiz settings: null when they are off.
+  final QuizSounds? sounds;
+
   const QuizResources({
     required this.texts,
     required this.catalog,
     required this.verses,
     this.helpsEnabled = true,
     this.vibrations = true,
+    this.sounds,
   });
 }

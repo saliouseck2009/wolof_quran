@@ -148,6 +148,7 @@ class _NumbersGame extends StatelessWidget {
             chrome: QuizQuestionChrome(
               helpsEnabled: false,
               vibrations: game.resources.vibrations,
+              sounds: game.resources.sounds,
               cardLabel: (_) => switch (game.stage) {
                 MasteryStage.practice => numberGroupText(_texts, game.group!),
                 MasteryStage.confirmation => _texts.of(

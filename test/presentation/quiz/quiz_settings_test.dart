@@ -7,6 +7,7 @@ import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
 import '../../support/quiz/quiz_page_harness.dart';
+import '../../support/quiz/sound_log.dart';
 
 void main() {
   late QuizGameHarness h;
@@ -65,7 +66,6 @@ void main() {
     expect(find.text('Après Fajr · 6 h 30'), findsOneWidget);
     expect(find.textContaining('Récitation'), findsNothing);
     expect(find.text('Chrono dans le Défi'), findsNothing);
-    expect(find.text('Sons'), findsNothing);
 
     await tester.tap(
       find.descendant(
@@ -92,6 +92,35 @@ void main() {
     expect(h.reminders.scheduled, isNotEmpty);
   });
 
+  testWidgets('Sons: off until the user switches them on, then off again', (
+    tester,
+  ) async {
+    final log = logQuizSounds();
+    await openSettings(tester);
+    expect(find.text('Sons'), findsOneWidget);
+    expect(find.text('Bonne réponse, mauvaise réponse'), findsOneWidget);
+    final toggle = find.descendant(
+      of: find.byKey(const ValueKey('setting-sounds')),
+      matching: find.byType(Switch),
+    );
+    // The page reads the settings again after each change.
+    Finder shows(bool on) => find.descendant(
+      of: find.byKey(const ValueKey('setting-sounds')),
+      matching: find.byWidgetPredicate((w) => w is Switch && w.value == on),
+    );
+    expect(shows(false), findsOneWidget);
+
+    await tester.tap(toggle);
+    await pumpUntilFound(tester, shows(true));
+    expect(h.settings.value.sounds, isTrue);
+    expect(log, ['right'], reason: 'hear what was just switched on');
+
+    await tester.tap(toggle);
+    await pumpUntilFound(tester, shows(false));
+    expect(h.settings.value.sounds, isFalse);
+    expect(log, ['right']);
+  });
+
   testWidgets('FunReset erases the quiz only: days of practice and the app '
       'stay', (tester) async {
     await openSettings(
@@ -105,6 +134,7 @@ void main() {
           reminderOffered: true,
           medalsSeen: {'adam'},
           vibrations: false,
+          sounds: true,
         );
         await h.database.db.insert('bookmarks', {
           'surah_number': 1,
@@ -141,6 +171,7 @@ void main() {
     expect(h.settings.value.reminderOffered, isFalse);
     expect(h.settings.value.medalsSeen, isEmpty);
     expect(h.settings.value.vibrations, isFalse, reason: 'settings stay');
+    expect(h.settings.value.sounds, isTrue, reason: 'settings stay');
   });
 
   testWidgets('helps switched off: no « Un coup de pouce ? » in a round', (
