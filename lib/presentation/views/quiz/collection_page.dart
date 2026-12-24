@@ -320,30 +320,34 @@ class _Header extends StatelessWidget {
               Row(
                 children: [
                   const SizedBox(width: 8),
-                  SizedBox(
-                    width: 74,
-                    height: 74,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        CircularProgressIndicator(
-                          value: count / collection.surahs.length,
-                          strokeWidth: 8,
-                          color: c.gold,
-                          backgroundColor: c.onFill.withValues(alpha: 0.2),
-                        ),
-                        Center(
-                          child: Text(
-                            '$count',
-                            textScaler: TextScaler.noScaling,
-                            style: QuizTextStyles.poppins(
-                              size: 18,
-                              weight: FontWeight.w800,
-                              color: c.onFill,
+                  // Its percentage would be read as a second number; the
+                  // title beside it says it all.
+                  ExcludeSemantics(
+                    child: SizedBox(
+                      width: 74,
+                      height: 74,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          CircularProgressIndicator(
+                            value: count / collection.surahs.length,
+                            strokeWidth: 8,
+                            color: c.gold,
+                            backgroundColor: c.onFill.withValues(alpha: 0.2),
+                          ),
+                          Center(
+                            child: Text(
+                              '$count',
+                              textScaler: TextScaler.noScaling,
+                              style: QuizTextStyles.poppins(
+                                size: 18,
+                                weight: FontWeight.w800,
+                                color: c.onFill,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 16),

@@ -513,6 +513,13 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 | --- | --- | --- | --- | --- |
 | I1 | « Signaler une erreur » | Fait (24/12) | `2c65df8` | Bouton discret (`QuizReportButton`) à la fin du résultat de chaque jeu, sauf le Duel (deux joueurs s'enchaînent) et les bonnes réponses du Défi (une seconde à l'écran). Il ouvre un e-mail prérempli vers l'adresse publique de l'app : identifiant de la question, énoncé, réponse attendue, verset, version du contenu et de l'app. Rien ne part sans la personne. Sans messagerie, le texte est copié et l'adresse affichée. L'adresse, écrite dans trois pages, n'est plus qu'à un endroit (`core/config/contact.dart`) |
 
+## Recette de la nuit du 24/12
+
+- Suite complète : 1 969 tests réussis, aucun échec ; `fvm flutter analyze` vert. Après ce passage, une seule retouche (l'anneau de la collection, muet pour les lecteurs d'écran), vérifiée par 54 tests de pages.
+- Simulateur iPhone, thème sombre, contenu local avec tous les jeux ouverts : Al-Falaq (découvrir, mauvaise réponse, signaler), numéros 1 à 6 (mauvaise réponse, page de fin, retour à la collection), Al-Baqara (liste des étapes et première découverte, sans attente visible), sauvegarde et restauration.
+- Émulateur Android : installation, restauration du fichier de l'iPhone, création d'un fichier. Les parcours n'y ont pas été joués.
+- Pas fait : vrais téléphones, sauvegarde Google de la nuit, VoiceOver et TalkBack à l'oreille, version release.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
