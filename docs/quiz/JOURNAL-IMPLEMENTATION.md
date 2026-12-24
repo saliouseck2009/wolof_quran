@@ -600,7 +600,7 @@ Demandé par Saliou le 07/11, reporté après la 1.4.0. Jusqu'ici, lire le Musha
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| I6 | Lecture libre comptée | Fait (24/12), à essayer sur téléphone | `COMMIT_I6` | `FreeReadingRepository` et `FreeReadingCubit` ; le Mushaf compte aussi les pages lues sans objectif. « Ma lecture » : carte « Aujourd'hui », barres en deux couleurs. « Tous mes chiffres » du quiz suit. Contenu `20261224-0de92dfe`, pas publié (deux textes). |
+| I6 | Lecture libre comptée | Fait (24/12), à essayer sur téléphone | `68f3d09` | `FreeReadingRepository` et `FreeReadingCubit` ; le Mushaf compte aussi les pages lues sans objectif. « Ma lecture » : carte « Aujourd'hui », barres en deux couleurs. « Tous mes chiffres » du quiz suit. Contenu `20261224-0de92dfe`, pas publié (deux textes). |
 
 - **La base ne change pas** (version 11) : une ligne par jour dans la table existante `reading_sessions`, identifiant `free-AAAA-MM-JJ`, `goal_id` vide. Elle suit donc déjà la sauvegarde. `getAllSessions()` laisse ces lignes de côté : aucun écran des objectifs ne les voit.
 - **Une page compte une fois par jour**, et une page déjà comptée ce jour-là dans un objectif ne l'est pas deux fois. Mêmes règles que dans un objectif : même durée minimale, même réglage pour l'arrêter, marquage à la main et retrait depuis la feuille « Lecture ».
