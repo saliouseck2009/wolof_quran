@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-24T06:53:29",
+ "genere_le": "2026-12-24T19:51:58",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -57,11 +57,11 @@
   },
   {
    "id": "devine",
-   "version": "955faec3f32a",
-   "fichier": "packs/devine-955faec3f32a.json.gz",
-   "sha256_json": "955faec3f32a4050d2988997046e00cb5d875fa97b4180d31d43f5e9f604b0b1",
-   "octets_gz": 11717,
-   "octets_json": 52153,
+   "version": "ff39f9fb783d",
+   "fichier": "packs/devine-ff39f9fb783d.json.gz",
+   "sha256_json": "ff39f9fb783da3e486c4ec800d0bd6951153b4f3864c14a8ed3bcb18bcd184cf",
+   "octets_gz": 20240,
+   "octets_json": 79536,
    "requis_des_vague": 2
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261224-39b05d23"
+ "version_contenu": "20261224-2f020936"
 }

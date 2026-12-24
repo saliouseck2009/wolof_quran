@@ -382,7 +382,10 @@ void _registerQuiz(SharedPreferences prefs) {
     ),
   );
   locator.registerLazySingleton<DevineRepository>(
-    () => DevineRepositoryImpl(locator<QuizContentStore>()),
+    () => DevineRepositoryImpl(
+      locator<QuizContentStore>(),
+      language: locator<QuizLanguageUseCase>().call,
+    ),
   );
   locator.registerLazySingleton<MasteryRepository>(
     () => MasteryRepositoryImpl(

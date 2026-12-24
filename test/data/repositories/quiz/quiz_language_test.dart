@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/data/datasources/quiz/english_verses.dart';
 import 'package:wolof_quran/data/models/quiz/quiz_rules_model.dart';
+import 'package:wolof_quran/data/repositories/quiz/devine_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_rules_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_texts_repository_impl.dart';
@@ -28,7 +29,7 @@ void main() {
   late InstalledDist dist;
   setUpAll(() async {
     dist = await InstalledDist.create(
-      packIds: ['regles', 'textes', 'recits', 'sourates', 'epreuve'],
+      packIds: ['regles', 'textes', 'recits', 'sourates', 'epreuve', 'devine'],
     );
   });
   tearDownAll(() => dist.dispose());
@@ -163,6 +164,29 @@ void main() {
     for (var surah = 1; surah <= SurahFactsCatalog.surahCount; surah++) {
       expect(asked(catalog, surah), asked(french, surah), reason: '$surah');
     }
+  });
+
+  test('every note of « Devine la sourate » has its English, for the same '
+      'passage', () async {
+    final french = await DevineRepositoryImpl(dist.store).catalog();
+    final catalog = await DevineRepositoryImpl(
+      dist.store,
+      language: english,
+    ).catalog();
+    expect(catalog.excerpts, hasLength(french.excerpts.length));
+    for (final excerpt in french.excerpts) {
+      final translated = catalog.byId(excerpt.id)!;
+      expect(
+        (translated.surah, translated.startAyah, translated.endAyah),
+        (excerpt.surah, excerpt.startAyah, excerpt.endAyah),
+      );
+      expect(translated.note, isNot(excerpt.note), reason: excerpt.id);
+    }
+    expect(
+      catalog.byId('dv-70-facile')!.note,
+      'The opening mentions the request for a punishment that nothing can '
+      'prevent.',
+    );
   });
 
   test('a question whose verses read the same in English is left out, in '

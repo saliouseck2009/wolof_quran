@@ -534,7 +534,8 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | T1 | Le quiz dans la langue de l'app | Fait (24/12) | `5097f02` | `QuizLanguageUseCase` : la langue de l'app si `langues` la contient, sinon le français. Les dépôts de contenu lisent les packs dans cette langue ; un texte qui manque reste en français. Verset en anglais : Saheeh International, du package `quran`. Dates, tailles et accords suivent la langue (`quiz_day_format.dart`, `agreeWithName`). La progression ne dépend pas de la langue, et une partie commencée garde la sienne. App en anglais ou en arabe, quiz en français : l'accueil du quiz le dit. Ses pages restent de gauche à droite quand l'app est en arabe |
-| T2 | Textes anglais | Fait (24/12), **à relire** | `da8c4f5` | 806 textes d'écran, 33 manches et 280 questions des récits, 432 questions sur les sourates. `GLOSSAIRE-EN.md` (noms et mots choisis), `A-RELIRE-EN.md` (choix à confirmer, et 9 points faibles du français trouvés en traduisant) |
+| T2 | Textes anglais | Fait (24/12), **à relire** | `da8c4f5` | 806 textes d'écran, 33 manches et 280 questions des récits, 432 questions sur les sourates. `GLOSSAIRE-EN.md` (noms et mots choisis), `A-RELIRE-EN.md` (choix à confirmer, et 10 points faibles du français trouvés en traduisant) |
+| T4 | Notes de « Devine la sourate » | Fait (24/12), **à relire** | `COMMIT_T4` | 335 notes (`devine/traductions/devine_en.json`), lues sous le résultat, en révision et au Duel. Oubliées par T2, vues sur l'émulateur ; un essai cherchait bien des mots français, mais avant la réponse seulement |
 | T3 | Contrôles | Fait (24/12) | `da8c4f5` | `build_content.py` signale un texte non traduit ou dont le français a changé depuis : avertissement tant que la langue est fermée, erreur une fois ouverte |
 
 - **Écart avec la proposition** : un seul réglage, `langues` à la racine de `regles.json`, au lieu de `jeux.<jeu>.langues`. Tous les jeux partagent les mêmes textes et le même accueil : ouvrir un jeu à la fois mélangerait deux langues sur un écran. Les rappels gardent leur propre réglage.
@@ -542,7 +543,7 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 - Corrigé au passage, en français : « Récit de Gens de la caverne » devient « Récit des Gens de la caverne » (de même « avec les », « sur les »).
 - Vérifié : chaque écran du quiz ouvert en anglais, petit téléphone et grand texte, sans mot français ni débordement ; la médaille d'une sourate obtenue dans les deux langues.
 - Pas vérifié : la lecture par une personne, et l'anglais sur un vrai téléphone.
-- **Manque trouvé le 24/12 au soir** : les 335 notes de « Devine la sourate » (`note` du pack `devine`, lue sous le résultat, en révision et au Duel) ne sont pas traduites et s'affichent en français. `build_content.py` ne le signale pas. À traduire avant d'ouvrir l'anglais.
+- **Plus d'oubli silencieux** (T4) : `build_content.py` parcourt chaque pack et signale tout texte français sans anglais à côté, sauf les champs nommés dans `SANS_ANGLAIS` (codes, textes jamais affichés, versets). Ces notes étaient le seul oubli. Et le test des écrans en anglais répond maintenant à la question, puis relit l'écran.
 
 ## Animations du quiz (24/12, demande de Saliou)
 

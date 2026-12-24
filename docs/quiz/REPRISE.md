@@ -69,6 +69,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ### 24/12/2026 (soir) · Claude Code (Opus 5.6) · les sons du quiz
 
 - Fait, rien de poussé ni publié : N4 (`14dfaa6`), la goutte d'eau choisie par Saliou, éteinte par défaut. Détails dans le journal, « Animations du quiz ».
+- Fait aussi (`COMMIT_T4`) : les 335 notes de « Devine la sourate » en anglais, oubliées le matin. Le contenu local a changé (pack `devine`), à publier avec le reste.
 - En cours : rien. Les lignes 1 à 7 du plan sont codées.
 - En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), dont les sons ; une personne pour relire l'anglais ; les points faibles du français (`textes/traductions/A-RELIRE-EN.md`).
 - À savoir : dans un test, `logQuizSounds()` (`test/support/quiz/sound_log.dart`) donne les sons demandés au téléphone.

@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `14dfaa6`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `COMMIT_T4`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -86,7 +86,7 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 ## Déjà vérifié sur émulateur Android (24/12)
 
-Sons, avec ce même fichier : éteints à l'installation, ils partent une fois allumés, et se taisent en vibreur, en silencieux et pendant une récitation. Personne ne les a encore écoutés dans l'app.
+Sons, avec la version d'avant (`14dfaa6`) : éteints à l'installation, ils partent une fois allumés, et se taisent en vibreur, en silencieux et pendant une récitation. Personne ne les a encore écoutés dans l'app.
 
 Avec la version de midi (`df83fbc`) : installation par-dessus la version précédente, progression gardée, ouverture et fermeture d'une page depuis sa tuile, une question du Duel, la fin d'une manche rapide, et une page ouverte avec les animations d'Android supprimées (seulement un fondu). Une vie perdue, la fin du Défi et six sourates gagnées ont été filmées sur la version construite juste avant. **Pas vu en vrai** : l'arrivée d'une médaille et d'un badge, l'iPhone, la fluidité sur un vrai téléphone.
 

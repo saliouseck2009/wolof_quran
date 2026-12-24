@@ -265,7 +265,10 @@ class QuizGameHarness {
     );
   }();
 
-  late final DevineRepositoryImpl devine = DevineRepositoryImpl(dist.store);
+  late final DevineRepositoryImpl devine = DevineRepositoryImpl(
+    dist.store,
+    language: () async => language,
+  );
 
   /// Whether a duel keeps the screen on.
   bool awake = false;

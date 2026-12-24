@@ -103,7 +103,7 @@ for nom, cartes in (('rappels', rap), ('invocations', dua)):
             for champ, valeur in t.items():
                 if not isinstance(valeur, str) or not valeur.strip(): err(f'{chemin} {c["id"]} : {champ} vide')
                 c[f'{champ}_{lang}'] = valeur
-# --- anglais du quiz : textes des écrans, récits, questions sur les sourates.
+# --- anglais du quiz : textes des écrans, récits, questions sur les sourates, notes de Devine.
 # L'empreinte du français traduit est gardée (textes/traductions/sources_<langue>.json) : si le français
 # change ensuite, la traduction est signalée au lieu de rester fausse en silence.
 REGLES = L('config/regles.json')
@@ -164,6 +164,12 @@ def traduire(lang):
     # Sourates
     chemin = f'verification/traductions/sourates_{lang}.json'
     questions(chemin, lire(chemin).get('questions', {}), sour)
+    # Devine : la note lue sous le résultat
+    chemin = f'devine/traductions/devine_{lang}.json'
+    notes = lire(chemin).get('notes', {}); inconnus(chemin, notes, [e['id'] for e in dev])
+    for e in dev:
+        v = prend(f"{e['id']}.note", e['note'], notes.get(e['id']))
+        if v: e[f'note_{lang}'] = v
     if manque: dire(f'{lang} : {len(manque)} texte(s) non traduit(s) : ' + ', '.join(manque[:8]))
     if change: dire(f'{lang} : le français a changé, à relire : ' + ', '.join(change[:20]))
     if A_JOUR: json.dump(sources, open(p_src, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
@@ -218,6 +224,24 @@ packs = {
     'invocations': {'invocations': dua},
     'audio': {'recitateurs': L('audio/recitateurs.json'), 'lots': L('audio/packs-basfar.json'), 'tailles_basfar_32': L('audio/basfar-32-tailles.json')},
 }
+# --- aucun texte oublié en anglais : à côté d'un texte français affiché, il y a son anglais (`note` et
+# `note_en`, `fr` et `en`). Les écrans sont déjà contrôlés un par un dans `traduire`. Un nouveau champ est
+# signalé ici, sauf s'il est nommé : identifiant, texte jamais affiché, verset (son anglais est dans l'app).
+SANS_ANGLAIS = {'id', 'fait_id', 'niveau', 'type', 'theme', 'themes_secondaires', 'manches',
+                'personnage', 'manche_titre', 'raison', 'manches.note',
+                'textes_fr', 'rappels.fr', 'invocations.fr_verset', 'invocations.fr_invocation'}
+def oublies(o, liste):
+    if isinstance(o, list):
+        for v in o: yield from oublies(v, liste)
+    if not isinstance(o, dict): return
+    for k, v in o.items():
+        if {k, f'{liste}.{k}'} & SANS_ANGLAIS and not (isinstance(v, list) and v and isinstance(v[0], dict)): continue
+        if not isinstance(v, str): yield from oublies(v, k)
+        elif k not in ('en', 'ar') and not k.endswith(('_en', '_ar')) and re.search('[a-zà-ÿ]{2}', v):
+            if f'{k}_en' not in o and not (k == 'fr' and 'en' in o): yield f"{o.get('id', liste)}.{k}"
+for pid in ('recits', 'sourates', 'devine', 'rappels', 'invocations', 'epreuve', 'memorisation'):
+    o = list(oublies(packs[pid], pid))
+    if o: (err if 'en' in LANGUES else warn)(f"{pid} : {len(o)} texte(s) français sans anglais : {', '.join(o[:5])}")
 VAGUE = {'regles': 0, 'textes': 0, 'recits': 1, 'sourates': 1, 'epreuve': 1, 'audio': 2, 'devine': 2, 'memorisation': 3, 'rappels': 0, 'invocations': 0}
 
 if errs:

@@ -54,7 +54,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
 | Rappels et invocations | Relire les 495 rappels `verifie: false` de `rappels/rappels_v2.json` (les 71 invocations sont relues) | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
-| Quiz en anglais | **Trouver une personne qui lit bien l'anglais** : elle commence par `docs/quiz/textes/traductions/A-RELIRE-EN.md`. Et décider pour les 9 points faibles du français listés dans ce fichier | `langues` à la racine : `["fr", "en"]` |
+| Quiz en anglais | **Trouver une personne qui lit bien l'anglais** : elle commence par `docs/quiz/textes/traductions/A-RELIRE-EN.md`. Et décider pour les 10 points faibles du français listés dans ce fichier | `langues` à la racine : `["fr", "en"]` |
 
 - [ ] Collection, Défi, Duel
 - [ ] Parcours de maîtrise
