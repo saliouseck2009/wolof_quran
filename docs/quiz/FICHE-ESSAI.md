@@ -79,6 +79,6 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 ## Déjà vérifié sur émulateur Android (24/12)
 
-Avec ce même fichier : installation par-dessus la version précédente, progression gardée, quiz en anglais (accueil, « Learn a surah », une question sur un verset), animations d'une réponse, et une réponse avec les animations d'Android supprimées. Le passage à la question suivante a été filmé sur le fichier précédent, au même code de l'app.
+Avec ce même fichier : installation par-dessus la version précédente, progression gardée, ouverture et fermeture d'une page depuis sa tuile, une question du Duel, la fin d'une manche rapide, et une page ouverte avec les animations d'Android supprimées (seulement un fondu). Une vie perdue, la fin du Défi et six sourates gagnées ont été filmées sur la version construite juste avant. **Pas vu en vrai** : l'arrivée d'une médaille et d'un badge, l'iPhone, la fluidité sur un vrai téléphone.
 
 Avec la version du matin (`c92addb`) : découverte d'An-Nas, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. C'est cette version qui est installée sur l'iPhone 13 et le Galaxy A16 tant que la nouvelle ne l'est pas.
