@@ -88,68 +88,75 @@ class _RevisionEndView extends StatelessWidget {
       backgroundColor: c.background,
       body: Column(
         children: [
+          // Under the clock, whatever scrolls below.
           Container(
             width: double.infinity,
+            height: MediaQuery.paddingOf(context).top,
             color: c.revisionBand,
-            child: SafeArea(
-              bottom: false,
-              child: QuizColumn(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-                child: Column(
-                  children: [
-                    CircleAvatar(
-                      radius: 40,
-                      backgroundColor: c.revisionHeader,
-                      child: Icon(
-                        found == total
-                            ? Icons.check_rounded
-                            : Icons.replay_rounded,
-                        size: 44,
-                        color: c.onFill,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 24,
-                        weight: FontWeight.w700,
-                        color: c.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      texts.of(QuizTextKeys.bilansRevisionFinTexte),
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 14,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ),
           Expanded(
             child: ListView(
-              padding: QuizLayout.padding(
-                context,
-                const EdgeInsets.all(20),
-                safeSides: true,
-              ),
+              padding: EdgeInsets.zero,
               children: [
-                for (final i in active) ...[
-                  _ItemCard(
-                    item: session.items[i],
-                    outcome: session.firstOutcomes[i],
-                    card: end.cards[session.items[i].knowledgeKey.value],
-                    end: end,
-                    steps: session.rules.reviewStepsDays,
+                Container(
+                  width: double.infinity,
+                  color: c.revisionBand,
+                  child: QuizColumn(
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 40,
+                          backgroundColor: c.revisionHeader,
+                          child: Icon(
+                            found == total
+                                ? Icons.check_rounded
+                                : Icons.replay_rounded,
+                            size: 44,
+                            color: c.onFill,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: QuizTextStyles.poppins(
+                            size: 24,
+                            weight: FontWeight.w700,
+                            color: c.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          texts.of(QuizTextKeys.bilansRevisionFinTexte),
+                          textAlign: TextAlign.center,
+                          style: QuizTextStyles.poppins(
+                            size: 14,
+                            color: c.inkSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 14),
-                ],
+                ),
+                QuizColumn(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final i in active) ...[
+                        _ItemCard(
+                          item: session.items[i],
+                          outcome: session.firstOutcomes[i],
+                          card: end.cards[session.items[i].knowledgeKey.value],
+                          end: end,
+                          steps: session.rules.reviewStepsDays,
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

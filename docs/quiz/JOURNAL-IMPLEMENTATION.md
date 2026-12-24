@@ -525,7 +525,7 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 
 - Vu sur le Galaxy A16 : « أصحاب الكهف » coupé dans la carte des récits de l'accueil du quiz. Même cause ailleurs : coupé aussi dans la grille des récits, et trop large dans la carte du récit en cours, Mes performances et la fin de révision (débordement avec un très grand texte).
 - Corrigé par `ArabicName` (`lib/presentation/widgets/quiz/arabic_name.dart`) : le nom rétrécit au lieu d'être coupé, un mot par ligne dans une vignette. **L'utiliser pour tout nom arabe de récit.** Test : `recit_names_test.dart`, avec les deux noms les plus longs.
-- Reste à corriger : fin de révision, écran de 320 × 568 et texte doublé, l'en-tête prend toute la page et pousse le bouton « Terminer » dehors.
+- Fin de révision, écran de 320 × 568 et texte doublé : l'en-tête prenait toute la page et poussait « Terminer » dehors. Il défile maintenant avec les réponses, comme à la fin du Défi. Test dans `quiz_screen_sizes_test.dart`.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 

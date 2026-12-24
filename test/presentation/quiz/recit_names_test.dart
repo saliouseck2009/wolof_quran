@@ -41,12 +41,7 @@ void main() {
       for (final (size, scale) in [
         (const Size(390, 844), 1.0),
         (const Size(320, 568), 1.0),
-        // The top of this page alone is taller than the smallest screen when
-        // the text is doubled: a known defect, noted in REPRISE.md.
-        if (page == 'end of a revision')
-          (const Size(390, 844), 2.0)
-        else
-          (const Size(320, 568), 2.0),
+        (const Size(320, 568), 2.0),
       ]) {
         testWidgets(
           '$recitId, $page, ${size.width.toInt()} wide, text ×$scale',

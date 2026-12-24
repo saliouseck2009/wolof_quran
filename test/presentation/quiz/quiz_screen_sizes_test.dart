@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_answer_button.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_buttons.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_layout.dart';
@@ -245,5 +248,58 @@ void main() {
       frenchSpaces('30 sourates, verset 2:30'),
       '30 sourates, verset 2:30',
     );
+  });
+
+  testWidgets('the end of a revision keeps its button on the smallest screen '
+      'with a doubled font', (tester) async {
+    late QuizGameHarness h;
+    late QuizSession revision;
+    await tester.runAsync(() async {
+      h = await QuizGameHarness.create();
+      var game = await h.startManche('m-adam-1');
+      while (game.current != null) {
+        game = (await h.answer(game, correct: false)).session;
+      }
+      h.nextDay();
+      revision = (await h.startRevision())!;
+      while (revision.current != null) {
+        revision = (await h.answer(revision, correct: true)).session;
+      }
+    });
+    addTearDown(() => tester.runAsync(h.dispose));
+    tester.view
+      ..physicalSize = const Size(320, 568)
+      ..devicePixelRatio = 1
+      ..padding = const FakeViewPadding(top: 20)
+      ..viewPadding = const FakeViewPadding(top: 20);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      MaterialApp(
+        initialRoute: '/start',
+        onGenerateRoute: (settings) => settings.name == '/start'
+            ? MaterialPageRoute(builder: (_) => const SizedBox())
+            : quizTestRoutes(settings, h.services),
+      ),
+    );
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .pushNamed(
+          RevisionEndPage.routeName,
+          arguments: RevisionEndArguments(revision),
+        );
+    await pumpUntilFound(tester, find.text('Terminer'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    // The answers can still be read, under the title.
+    final last = find.byKey(
+      ValueKey('end-${revision.items.last.knowledgeKey.value}'),
+    );
+    await tester.scrollUntilVisible(last, 200);
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RevisionEndPage), findsNothing);
   });
 }
