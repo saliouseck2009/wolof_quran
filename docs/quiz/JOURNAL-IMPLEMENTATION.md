@@ -494,7 +494,7 @@ Proposition : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| S1 | Sauvegarde automatique du téléphone | Fait | COMMIT_S1 | Android : `res/xml/data_extraction_rules.xml` et `backup_rules.xml` ne prennent que la base et les réglages. iPhone : `BackupExclusions` exclut à chaque lancement ce que l'app sait retélécharger. `DownloadedFilesCheck` oublie les sourates dont les fichiers ne sont pas revenus. Essayé sur émulateur et simulateur |
+| S1 | Sauvegarde automatique du téléphone | Fait | f5c45b3 | Android : `res/xml/data_extraction_rules.xml` et `backup_rules.xml` ne prennent que la base et les réglages. iPhone : `BackupExclusions` exclut à chaque lancement ce que l'app sait retélécharger. `DownloadedFilesCheck` oublie les sourates dont les fichiers ne sont pas revenus. Essayé sur émulateur et simulateur |
 | S2 | Fichier de sauvegarde | À faire | | Après les tables de la maîtrise |
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
