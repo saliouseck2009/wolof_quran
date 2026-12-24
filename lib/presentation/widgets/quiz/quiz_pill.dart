@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_effects.dart';
 import 'quiz_text_styles.dart';
 
 /// A small rounded label (« 2 à revoir », « Formulée autrement »).
@@ -60,12 +61,15 @@ class QuizStreakPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return QuizPill(
-      text: 'x$streak',
-      background: c.streakBackground,
-      foreground: c.onStreak,
-      icon: Icons.local_fire_department_rounded,
-      fontSize: 14,
+    return QuizHop(
+      value: streak,
+      child: QuizPill(
+        text: 'x$streak',
+        background: c.streakBackground,
+        foreground: c.onStreak,
+        icon: Icons.local_fire_department_rounded,
+        fontSize: 14,
+      ),
     );
   }
 }

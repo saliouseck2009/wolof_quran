@@ -184,7 +184,8 @@ Future<void> pumpUntilFound(
   throw TestFailure('Not found after waiting: $finder');
 }
 
-/// Taps [finder], then lets the IO it starts run.
+/// Taps [finder], once it is under the finger (a result comes up from the
+/// bottom), then lets the IO it starts run.
 Future<void> tapAndSettle(
   WidgetTester tester,
   Finder finder, {
@@ -192,6 +193,10 @@ Future<void> tapAndSettle(
 }) async {
   await tester.ensureVisible(finder);
   await tester.pump();
+  for (var i = 0; i < 20 && finder.hitTestable().evaluate().isEmpty; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.ensureVisible(finder);
+  }
   await tester.tap(finder);
   await pumpUntilFound(tester, until);
   await tester.pump(const Duration(milliseconds: 400));

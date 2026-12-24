@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/core/quiz/quiz_motion.dart';
 import 'package:wolof_quran/domain/usecases/quiz/challenge_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
@@ -187,6 +188,13 @@ void main() {
       expect(state(tester).session.answers, hasLength(1));
       await goOn(tester, find.text('Question 2'));
       expect(find.text('15 s'), findsOneWidget);
+
+      // The arrival of the question is not taken from its time.
+      h.now = h.now.add(const Duration(seconds: 15));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('1 s'), findsOneWidget);
+      h.now = h.now.add(QuizMotion.turn);
+      await pumpUntilFound(tester, find.text('Temps écoulé !'));
     });
 
     testWidgets('goes on while the app is away', (tester) async {

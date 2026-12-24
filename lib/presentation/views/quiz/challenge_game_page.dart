@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
@@ -136,10 +137,11 @@ class _ChallengeState extends State<_Challenge> {
     super.dispose();
   }
 
-  void _startTimer() {
+  /// The time starts once the question is in place, after [entrance].
+  void _startTimer({Duration entrance = Duration.zero}) {
     final seconds = _seconds;
     if (seconds == null) return;
-    _deadline = _now.add(Duration(seconds: seconds));
+    _deadline = _now.add(Duration(seconds: seconds) + entrance);
     _remaining.value = Duration(seconds: seconds);
     _tick?.cancel();
     _tick = Timer.periodic(const Duration(milliseconds: 200), (_) => _onTick());
@@ -150,7 +152,12 @@ class _ChallengeState extends State<_Challenge> {
     // Back after a long absence, the game ends instead.
     if (deadline == null || _leftAt != null) return;
     final left = deadline.difference(_now);
-    _remaining.value = left.isNegative ? Duration.zero : left;
+    final whole = Duration(seconds: _seconds ?? 0);
+    _remaining.value = left.isNegative
+        ? Duration.zero
+        : left > whole
+        ? whole
+        : left;
     if (left <= Duration.zero) _cubit.timeOut();
   }
 
@@ -180,7 +187,11 @@ class _ChallengeState extends State<_Challenge> {
       case QuizGamePhase.answering:
         // An answer that could not be saved keeps its time.
         if (state.error == null) {
-          _startTimer();
+          _startTimer(
+            entrance: QuizMotion.reduced(context)
+                ? QuizMotion.fade
+                : QuizMotion.turn,
+          );
         } else if (_seconds != null && _tick == null) {
           _deadline = _now.add(_remaining.value + const Duration(seconds: 2));
           _tick = Timer.periodic(

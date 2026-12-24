@@ -543,6 +543,22 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 - Vérifié : chaque écran du quiz ouvert en anglais, petit téléphone et grand texte, sans mot français ni débordement ; la médaille d'une sourate obtenue dans les deux langues.
 - Pas vérifié : la lecture par une personne, et l'anglais sur un vrai téléphone.
 
+## Animations du quiz (24/12, demande de Saliou)
+
+Proposition : `PROPOSITION-ANIMATIONS.md`. **Point d'arrêt après N1** : Saliou juge le style sur ses téléphones avant N2.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| N1 | Écran de question, partagé par dix jeux | Fait (24/12), style à valider | COMMIT_N1 | Le bouton s'enfonce et reste enfoncé 0,3 s, puis la couleur le remplit depuis sa lettre, remplacée par une coche ou une croix qui se dessine. Faux : le cadre tremble, puis la bonne réponse s'allume. La carte se replie, le panneau monte, son titre rebondit, le « x2 » saute. Question suivante : l'ancienne glisse dehors, la carte puis les réponses arrivent l'une après l'autre, l'anneau doré glisse d'un point à l'autre |
+
+- **Versets** : dans une question sur un verset, tout passe en fondu. Le verset et sa traduction ne bougent jamais, même quand le cadre de la réponse tremble ; l'ancien a disparu avant que le nouveau arrive. Un test suit leur position image par image.
+- **Jamais d'attente** : la réponse est enregistrée au toucher, avant l'animation. Le résultat est en place après un peu plus d'une demi-seconde, et un toucher passe la suite.
+- Parcours et mémorisation, où le résultat remplace les réponses : suspense de 0,2 s, puis les couleurs 0,3 s, puis le résultat. Avant, on ne voyait jamais sa réponse devenir verte ou rouge.
+- « Réduire les animations » : plus de suspense, plus de mouvement, seulement un fondu. Android et iPhone ont chacun leur réglage ; Flutter n'annonce que celui d'Android dans `MediaQuery`, `QuizMotion.reduced` lit les deux.
+- Défi : le chrono part quand la question est en place. Le Duel a son propre écran (N3).
+- L'ancienne question qui s'en va est une image (`QuizSwap`), pas un second exemplaire des widgets : rien n'est lu deux fois par un lecteur d'écran, et une récitation s'arrête avec sa question.
+- Pas mesuré : la fluidité en mode profil sur le Galaxy A16.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

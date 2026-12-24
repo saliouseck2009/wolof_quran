@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
 import 'quiz_buttons.dart';
+import 'quiz_effects.dart';
 import 'quiz_layout.dart';
 import 'quiz_text_styles.dart';
 
@@ -96,23 +97,22 @@ class QuizResultPanel extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-              child: Icon(
-                success ? Icons.check_rounded : Icons.close_rounded,
-                color: c.onFill,
-                size: 30,
-              ),
+              alignment: Alignment.center,
+              child: QuizDrawnMark(right: success, color: c.onFill, size: 34),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: QuizTextStyles.poppins(
-                      size: 24,
-                      weight: FontWeight.w800,
-                      color: ink,
+                  QuizPop(
+                    child: Text(
+                      title,
+                      style: QuizTextStyles.poppins(
+                        size: 24,
+                        weight: FontWeight.w800,
+                        color: ink,
+                      ),
                     ),
                   ),
                   Row(
@@ -156,7 +156,10 @@ class QuizResultPanel extends StatelessWidget {
             ),
           ),
         ],
-        if (verse case final verse?) ...[const SizedBox(height: 14), verse],
+        if (verse case final verse?) ...[
+          const SizedBox(height: 14),
+          QuizVerseArrival(child: verse),
+        ],
         const SizedBox(height: 14),
         Text(
           frenchSpaces(explanation),

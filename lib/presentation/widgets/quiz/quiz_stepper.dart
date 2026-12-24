@@ -3,11 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import 'quiz_text_styles.dart';
 
 /// The progress of a game: one dot per question, with its outcome once
-/// answered, and the number of the question on screen in a gold ring.
+/// answered, and the number of the question on screen in a gold ring, which
+/// slides to the next one.
 ///
 /// Ten dots at most: a longer game goes on ten by ten, with « 12 / 20 »
 /// beside them.
@@ -46,21 +48,37 @@ class QuizStepper extends StatelessWidget {
                 final slots = math.min(total, pageSize);
                 final slot = math.min(constraints.maxWidth / slots, 34.0);
                 final dot = math.min(slot - 3, _maxDot);
-                return Row(
+                return Stack(
                   children: [
-                    for (var i = first; i < last; i++)
-                      SizedBox(
-                        width: slot,
-                        child: Center(
-                          child: _Dot(
-                            key: ValueKey('step-$i'),
-                            size: dot,
-                            number: i + 1,
-                            outcome: outcomes[i],
-                            isCurrent: i == index,
+                    Row(
+                      children: [
+                        for (var i = first; i < last; i++)
+                          SizedBox(
+                            width: slot,
+                            child: Center(
+                              child: _Dot(
+                                key: ValueKey('step-$i'),
+                                size: dot,
+                                number: i + 1,
+                                outcome: outcomes[i],
+                                isCurrent: i == index,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
+                      ],
+                    ),
+                    AnimatedPositioned(
+                      // The next ten questions start again from the left.
+                      key: ValueKey('ring-$first'),
+                      duration: QuizMotion.reduced(context)
+                          ? Duration.zero
+                          : QuizMotion.turn,
+                      curve: QuizMotion.enter,
+                      left: slot * (index - first) + (slot - dot) / 2,
+                      width: dot,
+                      height: dot,
+                      child: _Ring(size: dot, shown: outcomes[index] == null),
+                    ),
                   ],
                 );
               },
@@ -86,6 +104,31 @@ class QuizStepper extends StatelessWidget {
   }
 }
 
+/// Around the number of the question that waits for its answer.
+class _Ring extends StatelessWidget {
+  final double size;
+  final bool shown;
+
+  const _Ring({required this.size, required this.shown});
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedOpacity(
+      opacity: shown ? 1 : 0,
+      duration: QuizMotion.fade,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: QuizColors.of(context).gold,
+            width: size * 0.13,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _Dot extends StatelessWidget {
   final double size;
   final int number;
@@ -105,7 +148,8 @@ class _Dot extends StatelessWidget {
     final c = QuizColors.of(context);
     final outcome = this.outcome;
     final waiting = isCurrent && outcome == null;
-    return Container(
+    return AnimatedContainer(
+      duration: QuizMotion.fade,
       width: size,
       height: size,
       alignment: Alignment.center,
@@ -117,7 +161,6 @@ class _Dot extends StatelessWidget {
           AnswerOutcome.wrong => c.error,
           null => isCurrent ? c.surface : c.track,
         },
-        border: waiting ? Border.all(color: c.gold, width: size * 0.13) : null,
       ),
       child: outcome != null
           ? Icon(

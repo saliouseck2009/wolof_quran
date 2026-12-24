@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/quiz/quiz_clock.dart';
 import 'package:wolof_quran/core/quiz/quiz_haptics.dart';
+import 'package:wolof_quran/core/quiz/quiz_motion.dart';
 import 'package:wolof_quran/core/quiz/verse_text_service.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_texts.dart';
@@ -263,6 +264,220 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(cubit.state.phase, QuizGamePhase.finished);
+  });
+
+  group('motion:', () {
+    const frame = Duration(milliseconds: 20);
+
+    /// Plays [time] frame by frame.
+    Future<void> play(
+      WidgetTester tester,
+      Duration time, [
+      void Function()? eachFrame,
+    ]) async {
+      for (var past = Duration.zero; past < time; past += frame) {
+        await tester.pump(frame);
+        eachFrame?.call();
+      }
+    }
+
+    final answer = find.byKey(const ValueKey('answer-1'));
+    final goOn = find.text('Continuer').hitTestable();
+
+    testWidgets('the answer is saved at the touch, its result comes after a '
+        'short suspense, all in half a second', (tester) async {
+      final (_, repository) = await _pump(
+        tester,
+        fakeSession([fakeItem(1), fakeItem(2)]),
+      );
+      await tester.tap(answer);
+      await tester.pump();
+      expect(repository.recorded, hasLength(1));
+
+      await play(tester, QuizMotion.suspense - frame);
+      expect(_stateOf(tester, 1), QuizAnswerState.selected);
+      expect(find.text('Bravo !'), findsNothing);
+
+      await play(tester, QuizMotion.rise + frame * 3);
+      expect(_stateOf(tester, 1), QuizAnswerState.correct);
+      expect(goOn, findsOneWidget);
+      expect(
+        QuizMotion.suspense + QuizMotion.rise,
+        lessThan(const Duration(milliseconds: 550)),
+      );
+    });
+
+    testWidgets('a touch skips the suspense, then the arrival of the result', (
+      tester,
+    ) async {
+      await _pump(tester, fakeSession([fakeItem(1), fakeItem(2)]));
+      await tester.tap(answer);
+      await tester.pump(frame);
+      expect(find.text('Bravo !'), findsNothing);
+
+      const outOfTheWay = Offset(5, 200);
+      await tester.tapAt(outOfTheWay);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Bravo !'), findsOneWidget);
+      expect(goOn, findsNothing);
+
+      await tester.tapAt(outOfTheWay);
+      await tester.pump();
+      expect(goOn, findsOneWidget);
+    });
+
+    testWidgets('the page closed during the suspense: the answer is kept', (
+      tester,
+    ) async {
+      final (_, repository) = await _pump(tester, fakeSession([fakeItem(1)]));
+      await tester.tap(answer);
+      await tester.pump(frame);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(repository.recorded, hasLength(1));
+    });
+
+    testWidgets('the next question: the old one is no longer there, the new '
+        'one can be answered while it arrives', (tester) async {
+      final (_, repository) = await _pump(
+        tester,
+        fakeSession([fakeItem(1), fakeItem(2)]),
+      );
+      await tester.tap(answer);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continuer'));
+      await tester.pump();
+      await tester.pump(frame * 4);
+      expect(find.text(frenchSpaces('Question 1 ?')), findsNothing);
+      expect(find.text('Bravo !'), findsNothing);
+      final arriving = tester.getTopLeft(answer);
+
+      await tester.tap(answer);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(answer).dx, lessThan(arriving.dx));
+      expect(repository.recorded, hasLength(2));
+    });
+
+    QuizItem verseItem(int n) => fakeItem(n, game: 'maitrise');
+
+    QuizQuestionChrome verseChrome() => QuizQuestionChrome(
+      cardLabel: (_) => 'x',
+      cardArabic: (_) => 'الناس',
+      cardLead: (_, item) => Text('verse of ${item.questionId}'),
+      resultBody: (_, _, item) => Text('result of ${item.questionId}'),
+    );
+
+    testWidgets('a verse never moves, asked or among the answers', (
+      tester,
+    ) async {
+      final session = fakeSession([verseItem(1), verseItem(2)]);
+      final (cubit, _) = await _pump(tester, session, chrome: verseChrome());
+      final watched = [
+        for (final item in session.items)
+          for (final text in [
+            'verse of ${item.questionId}',
+            for (final choice in item.choices) choice.text,
+          ])
+            find.text(text),
+      ];
+      final places = <Finder, Offset>{};
+      void look() {
+        for (final text in watched) {
+          if (text.evaluate().isEmpty) continue;
+          final place = tester.getTopLeft(text);
+          expect(places.putIfAbsent(text, () => place), place);
+        }
+      }
+
+      look();
+      // A wrong answer: its frame shakes.
+      final frameOf = find
+          .descendant(
+            of: find.byKey(const ValueKey('answer-0')),
+            matching: find.byType(DecoratedBox),
+          )
+          .first;
+      final frames = <double>{};
+      await tester.tap(find.byKey(const ValueKey('answer-0')));
+      await play(tester, const Duration(milliseconds: 440), () {
+        look();
+        frames.add(tester.getTopLeft(frameOf).dx);
+      });
+      expect(frames.length, greaterThan(3));
+      await tester.pumpAndSettle();
+      expect(find.text('result of ${session.items[0].questionId}'), findsOne);
+
+      cubit.next();
+      await play(tester, QuizMotion.turn, look);
+      await tester.pumpAndSettle();
+      look();
+      expect(places, hasLength(watched.length));
+    });
+
+    testWidgets('a result that replaces the answers lets their colours be '
+        'seen first', (tester) async {
+      final session = fakeSession([verseItem(1)]);
+      await _pump(tester, session, chrome: verseChrome());
+      await tester.tap(answer);
+      await play(tester, QuizMotion.shortSuspense + frame * 4);
+      expect(_stateOf(tester, 1), QuizAnswerState.correct);
+      expect(find.textContaining('result of'), findsNothing);
+
+      await play(tester, QuizMotion.reveal);
+      expect(find.textContaining('result of'), findsOneWidget);
+      expect(answer, findsNothing);
+    });
+
+    for (final (phone, features) in [
+      ('Android', const FakeAccessibilityFeatures(disableAnimations: true)),
+      ('iPhone', const FakeAccessibilityFeatures(reduceMotion: true)),
+    ]) {
+      testWidgets('« Réduire les animations » on $phone: no suspense, '
+          'nothing moves', (tester) async {
+        tester.platformDispatcher.accessibilityFeaturesTestValue = features;
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await _pump(tester, fakeSession([fakeItem(1), fakeItem(2)]));
+        await tester.tap(answer);
+        await tester.pump();
+        await tester.pump();
+        expect(find.text('Bravo !'), findsOneWidget);
+        expect(goOn, findsOneWidget);
+        final button = tester.getRect(answer);
+        final result = tester.getRect(find.text('Bravo !'));
+        await play(tester, QuizMotion.pop, () {
+          expect(tester.getRect(answer), button);
+          expect(tester.getRect(find.text('Bravo !')), result);
+        });
+
+        await tester.tap(goOn);
+        await tester.pump();
+        final next = find.text(frenchSpaces('Question 2 ?'));
+        final place = tester.getRect(next);
+        await play(
+          tester,
+          QuizMotion.turn,
+          () => expect(tester.getRect(next), place),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('« Réduire les animations » on $phone: a result that '
+          'replaces the answers comes at once', (tester) async {
+        tester.platformDispatcher.accessibilityFeaturesTestValue = features;
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await _pump(tester, fakeSession([verseItem(1)]), chrome: verseChrome());
+        await tester.tap(answer);
+        await tester.pump();
+        await tester.pump();
+        expect(find.textContaining('result of'), findsOneWidget);
+      });
+    }
   });
 
   group('vibrations', () {

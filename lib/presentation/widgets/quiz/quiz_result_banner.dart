@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_effects.dart';
 import 'quiz_text_styles.dart';
 
 /// Right or wrong, at the top of a result that shows verses.
@@ -31,22 +32,21 @@ class QuizResultBanner extends StatelessWidget {
           CircleAvatar(
             radius: 20,
             backgroundColor: right ? c.success : c.error,
-            child: Icon(
-              right ? Icons.check_rounded : Icons.close_rounded,
-              color: c.onFill,
-            ),
+            child: QuizDrawnMark(right: right, color: c.onFill, size: 27),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: QuizTextStyles.poppins(
-                    size: 20,
-                    weight: FontWeight.w700,
-                    color: ink,
+                QuizPop(
+                  child: Text(
+                    title,
+                    style: QuizTextStyles.poppins(
+                      size: 20,
+                      weight: FontWeight.w700,
+                      color: ink,
+                    ),
                   ),
                 ),
                 Text(

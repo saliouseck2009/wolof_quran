@@ -21,23 +21,27 @@ QuizTexts sourceTexts() => QuizTextsModel.fromJson(
       as Map<String, dynamic>,
 );
 
-QuizItem fakeItem(int n, {bool hint = true, bool reformulated = false}) =>
-    QuizItem(
-      questionId: 'musa-MS0$n-v1',
-      knowledgeKey: KnowledgeKey.recit('musa-MS0$n'),
-      game: 'recits',
-      reformulated: reformulated,
-      question: 'Question $n ?',
-      choices: [
-        QuizChoice(text: 'Faux $n a', correct: false),
-        QuizChoice(text: 'Juste $n', correct: true),
-        QuizChoice(text: 'Faux $n b', correct: false),
-      ],
-      explanation: 'Explication $n',
-      link: const QuizVerseRange(surah: 28, ayah: 8, ayahEnd: 8),
-      hint: hint ? const QuizVerseHint(surah: 28, ayah: 9, reason: '') : null,
-      context: const {'recit_id': 'musa', 'manche_id': 'm-musa-1'},
-    );
+QuizItem fakeItem(
+  int n, {
+  bool hint = true,
+  bool reformulated = false,
+  String game = 'recits',
+}) => QuizItem(
+  questionId: 'musa-MS0$n-v1',
+  knowledgeKey: KnowledgeKey.recit('musa-MS0$n'),
+  game: game,
+  reformulated: reformulated,
+  question: 'Question $n ?',
+  choices: [
+    QuizChoice(text: 'Faux $n a', correct: false),
+    QuizChoice(text: 'Juste $n', correct: true),
+    QuizChoice(text: 'Faux $n b', correct: false),
+  ],
+  explanation: 'Explication $n',
+  link: const QuizVerseRange(surah: 28, ayah: 8, ayahEnd: 8),
+  hint: hint ? const QuizVerseHint(surah: 28, ayah: 9, reason: '') : null,
+  context: const {'recit_id': 'musa', 'manche_id': 'm-musa-1'},
+);
 
 QuizSession fakeSession(
   List<QuizItem> items, {

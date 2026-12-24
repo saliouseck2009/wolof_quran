@@ -5,6 +5,7 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_haptics.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
@@ -12,6 +13,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_effects.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_stepper.dart';
@@ -19,6 +21,7 @@ import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
+import '../../widgets/quiz/quiz_swap.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/tafsir_verse_chip.dart';
 
@@ -144,7 +147,11 @@ void quizAnswerHaptic(AnswerOutcome? outcome) {
 }
 
 /// FunQuestion, FunQVerset, FunBravo and FunOups for any game.
-class QuizQuestionView extends StatelessWidget {
+///
+/// After a touch: a short suspense, the answers take their colours, the
+/// result comes up; then the question leaves and the next one comes. A
+/// touch skips what is left of it. A verse never moves, it fades.
+class QuizQuestionView extends StatefulWidget {
   final QuizTexts texts;
   final VerseTextService verses;
   final QuizQuestionChrome chrome;
@@ -160,17 +167,103 @@ class QuizQuestionView extends StatelessWidget {
     required this.onClose,
   });
 
+  @override
+  State<QuizQuestionView> createState() => _QuizQuestionViewState();
+}
+
+/// Notifies that the player touched the screen.
+class _Touch extends ChangeNotifier {
+  void notify() => notifyListeners();
+}
+
+class _QuizQuestionViewState extends State<QuizQuestionView>
+    with SingleTickerProviderStateMixin {
   static const _letters = ['A', 'B', 'C', 'D'];
+
+  /// The suspense, then the time of the colours when the result takes the
+  /// place of the answers.
+  late final AnimationController _wait = AnimationController(
+    vsync: this,
+    animationBehavior: AnimationBehavior.preserve,
+  );
+  final _Touch _touch = _Touch();
+  final ScrollController _scroll = ScrollController();
+
+  /// The answers show their colours before the result replaces them.
+  bool _revealing = false;
+
+  QuizTexts get texts => widget.texts;
+  VerseTextService get verses => widget.verses;
+  QuizQuestionChrome get chrome => widget.chrome;
+
+  @override
+  void dispose() {
+    _wait.dispose();
+    _touch.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Ends after [duration], at a touch, or with the page.
+  Future<void> _waitFor(Duration duration) async {
+    _wait.duration = duration;
+    try {
+      await _wait.forward(from: 0).orCancel;
+    } on TickerCanceled {
+      // Skipped.
+    }
+  }
+
+  void _skip() {
+    if (_wait.isAnimating) _wait.stop();
+    _touch.notify();
+  }
+
+  void _answer(int choice) => context.read<QuizGameCubit>().answer(
+    choice,
+    suspense: QuizMotion.reduced(context)
+        ? null
+        : _waitFor(
+            chrome.resultBody == null
+                ? QuizMotion.suspense
+                : QuizMotion.shortSuspense,
+          ),
+  );
+
+  Future<void> _onPhase(QuizGameState state) async {
+    if (state.phase == QuizGamePhase.answering) {
+      // The next question starts from its top.
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      return;
+    }
+    if (state.phase != QuizGamePhase.result) return;
+    if (chrome.vibrations) quizAnswerHaptic(state.outcome);
+    final item = state.item;
+    if (item == null ||
+        chrome.resultBody == null ||
+        chrome.answers?.call(context, state, item) != null ||
+        QuizMotion.reduced(context)) {
+      return;
+    }
+    _revealing = true;
+    await _waitFor(QuizMotion.reveal);
+    if (mounted) setState(() => _revealing = false);
+  }
+
+  /// A verse is on screen with this question: nothing slides.
+  static bool _showsQuran(QuizItem item) => const {
+    'maitrise',
+    'epreuve',
+    'memorisation',
+    'devine',
+  }.contains(item.game);
 
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     return BlocListener<QuizGameCubit, QuizGameState>(
-      listenWhen: (previous, current) =>
-          chrome.vibrations &&
-          previous.phase != current.phase &&
-          current.phase == QuizGamePhase.result,
-      listener: (_, state) => quizAnswerHaptic(state.outcome),
+      listenWhen: (previous, current) => previous.phase != current.phase,
+      listener: (_, state) => _onPhase(state),
       child: BlocBuilder<QuizGameCubit, QuizGameState>(
         // The last result stays on screen while the end of the game opens
         // over it: not its question again.
@@ -178,65 +271,92 @@ class QuizQuestionView extends StatelessWidget {
         builder: (context, state) {
           final item = state.item;
           if (item == null) return Scaffold(backgroundColor: c.background);
-          final showingResult = state.phase == QuizGamePhase.result;
-          final keepsCard =
-              showingResult && (chrome.keepsCard?.call(state) ?? false);
-          final lead = showingResult && !keepsCard
-              ? null
-              : chrome.questionLead?.call(context, item);
+          final showingResult =
+              state.phase == QuizGamePhase.result && !_revealing;
           return Scaffold(
             backgroundColor: c.background,
-            body: SafeArea(
-              // A header of its own paints under the status bar.
-              top: chrome.header == null,
-              bottom: !showingResult,
-              // The header and the result panel paint up to the edges: each
-              // block keeps its own content clear of the notch.
-              left: false,
-              right: false,
-              child: Column(
-                children: [
-                  chrome.header?.call(context, state) ??
-                      _TopBar(
-                        state: state,
-                        chrome: chrome,
-                        texts: texts,
-                        onClose: onClose,
-                      ),
-                  if (showingResult && chrome.resultBody != null)
+            body: Listener(
+              onPointerDown: (_) => _skip(),
+              child: SafeArea(
+                // A header of its own paints under the status bar.
+                top: chrome.header == null,
+                bottom: !showingResult,
+                // The header and the result panel paint up to the edges: each
+                // block keeps its own content clear of the notch.
+                left: false,
+                right: false,
+                child: Column(
+                  children: [
+                    chrome.header?.call(context, state) ??
+                        _TopBar(
+                          state: state,
+                          chrome: chrome,
+                          texts: texts,
+                          onClose: widget.onClose,
+                        ),
                     Expanded(
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: chrome.resultBody!(context, state, item),
-                      ),
-                    )
-                  else
-                    // The helps sit at the bottom when there is room and
-                    // scroll with the answers when the text is large.
-                    Expanded(
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: _questionBody(
+                      child: QuizSwap(
+                        id: state.number,
+                        slides: !_showsQuran(item),
+                        duration: QuizMotion.turn,
+                        skip: _touch,
+                        child: _turn(
                           context,
                           state,
                           item,
-                          lead: lead,
                           showingResult: showingResult,
-                          keepsCard: keepsCard,
                         ),
                       ),
                     ),
-                  if (showingResult && chrome.resultBody == null)
-                    chrome.resultPanel?.call(context, state, item) ??
-                        _resultPanel(context, state, item),
-                ],
+                  ],
+                ),
               ),
             ),
           );
         },
       ),
+    );
+  }
+
+  /// All that changes with the question: itself, its answers, its result.
+  Widget _turn(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item, {
+    required bool showingResult,
+  }) {
+    final replaced = showingResult && chrome.resultBody != null;
+    return Column(
+      children: [
+        Expanded(
+          child: QuizSwap(
+            id: replaced,
+            // The other way round, it is the next question.
+            animated: replaced,
+            duration: QuizMotion.fade,
+            skip: _touch,
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              child: replaced
+                  ? chrome.resultBody!(context, state, item)
+                  : _questionBody(
+                      context,
+                      state,
+                      item,
+                      showingResult: showingResult,
+                    ),
+            ),
+          ),
+        ),
+        if (showingResult && chrome.resultBody == null)
+          QuizRise(
+            skip: _touch,
+            child:
+                chrome.resultPanel?.call(context, state, item) ??
+                _resultPanel(context, state, item),
+          ),
+      ],
     );
   }
 
@@ -246,42 +366,65 @@ class QuizQuestionView extends StatelessWidget {
     BuildContext context,
     QuizGameState state,
     QuizItem item, {
-    required Widget? lead,
     required bool showingResult,
-    required bool keepsCard,
   }) {
     final c = QuizColors.of(context);
-    final question = [
-      if (lead != null) ...[lead, const SizedBox(height: 16)],
-      if (showingResult && !keepsCard)
-        Text(
-          frenchSpaces(item.question),
-          style: QuizTextStyles.poppins(
-            size: 19,
-            weight: FontWeight.w700,
-            color: c.ink.withValues(alpha: 0.55),
-          ),
-        )
-      else
-        _QuestionCard(state: state, item: item, chrome: chrome, texts: texts),
-    ];
+    final folded = showingResult && !(chrome.keepsCard?.call(state) ?? false);
+    final question = QuizEntrance(
+      order: 0,
+      child: _FoldingQuestion(
+        key: ValueKey('question-${state.number}'),
+        folded: folded,
+        skip: _touch,
+        child: folded
+            ? Text(
+                frenchSpaces(item.question),
+                style: QuizTextStyles.poppins(
+                  size: 19,
+                  weight: FontWeight.w700,
+                  color: c.ink.withValues(alpha: 0.55),
+                ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (chrome.questionLead?.call(context, item)
+                      case final lead?) ...[
+                    lead,
+                    const SizedBox(height: 16),
+                  ],
+                  _QuestionCard(
+                    state: state,
+                    item: item,
+                    chrome: chrome,
+                    texts: texts,
+                  ),
+                ],
+              ),
+      ),
+    );
     final custom = chrome.answers?.call(context, state, item);
     final answers = [
-      ?custom,
+      if (custom != null) QuizEntrance(order: 1, child: custom),
       for (var i = 0; custom == null && i < item.choices.length; i++) ...[
         if (i > 0) const SizedBox(height: 12),
-        if (chrome.answerEnabled == null)
-          _answerButton(context, state, item, i, enabled: true)
-        else
-          ValueListenableBuilder<bool>(
-            valueListenable: chrome.answerEnabled!,
-            builder: (context, enabled, _) =>
-                _answerButton(context, state, item, i, enabled: enabled),
-          ),
+        QuizEntrance(
+          order: i + 1,
+          child: chrome.answerEnabled == null
+              ? _answerButton(context, state, item, i, enabled: true)
+              : ValueListenableBuilder<bool>(
+                  valueListenable: chrome.answerEnabled!,
+                  builder: (context, enabled, _) =>
+                      _answerButton(context, state, item, i, enabled: enabled),
+                ),
+        ),
       ],
       if (!showingResult && chrome.footer != null) ...[
         const SizedBox(height: 18),
-        chrome.footer!(context, item) ?? const SizedBox.shrink(),
+        QuizEntrance(
+          order: item.choices.length + 1,
+          child: chrome.footer!(context, item) ?? const SizedBox.shrink(),
+        ),
       ],
       if (state.error != null) ...[
         const SizedBox(height: 12),
@@ -291,64 +434,57 @@ class QuizQuestionView extends StatelessWidget {
         ),
       ],
     ];
-    return CustomScrollView(
-      slivers: [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Not a QuizColumn: the sliver measures its child first, and
-              // only a padding narrows that measure.
-              Padding(
-                padding: QuizLayout.padding(
-                  context,
-                  const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                  maxWidth: QuizLayout.question(context),
-                ),
-                child: QuizLayout.isSideways(context)
-                    ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final (i, side) in [
-                            question,
-                            answers,
-                          ].indexed) ...[
-                            if (i > 0) const SizedBox(width: 20),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: side,
-                              ),
-                            ),
-                          ],
-                        ],
-                      )
-                    : Column(
+    // The helps sit at the bottom when there is room and scroll with the
+    // answers when the text is large.
+    final content = Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        QuizColumn(
+          maxWidth: QuizLayout.question(context),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: QuizLayout.isSideways(context)
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 20,
+                  children: [
+                    Expanded(child: question),
+                    Expanded(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          ...question,
-                          const SizedBox(height: 18),
-                          ...answers,
-                        ],
+                        children: answers,
                       ),
-              ),
-              if (!showingResult &&
-                  state.session.params.helpsAllowed &&
-                  chrome.helpsEnabled) ...[
-                const Spacer(),
-                _HelpBar(
-                  state: state,
-                  item: item,
-                  texts: texts,
-                  verses: verses,
-                  secondHelp: chrome.secondHelp?.call(context, state, item),
+                    ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [question, const SizedBox(height: 18), ...answers],
                 ),
-              ],
-            ],
-          ),
         ),
+        if (!showingResult &&
+            state.session.params.helpsAllowed &&
+            chrome.helpsEnabled)
+          QuizEntrance(
+            order: item.choices.length + 1,
+            child: _HelpBar(
+              state: state,
+              item: item,
+              texts: texts,
+              verses: verses,
+              secondHelp: chrome.secondHelp?.call(context, state, item),
+            ),
+          ),
       ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        controller: _scroll,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: content,
+        ),
+      ),
     );
   }
 
@@ -365,6 +501,10 @@ class QuizQuestionView extends StatelessWidget {
         ? int.tryParse((item.context['memo_refs'] ?? '').split(',')[i])
         : null;
     final named = surah ?? chrome.choiceSurah?.call(item, i);
+    final verse =
+        item.game == 'epreuve' ||
+        item.game == 'maitrise' ||
+        (item.game == 'memorisation' && item.context['format'] == 'suite');
     return QuizAnswerButton(
       key: ValueKey('answer-$i'),
       subtitle: surah == null
@@ -374,17 +514,15 @@ class QuizQuestionView extends StatelessWidget {
       letter: _letters[i],
       text: item.choices[i].text,
       // Format B: « Quel est ce verset en arabe ? »
-      arabic:
-          ((item.game == 'epreuve' || item.game == 'maitrise') &&
-              item.context['format'] == 'B') ||
-          (item.game == 'memorisation' && item.context['format'] == 'suite'),
+      arabic: verse && item.context['format'] != 'A',
+      quran: verse,
       compact: item.choices.any((choice) => choice.text.length > 100),
       state: _answerState(state, item, i),
       onTap:
           enabled &&
               state.phase == QuizGamePhase.answering &&
               state.help.removedChoice != i
-          ? () => context.read<QuizGameCubit>().answer(i)
+          ? () => _answer(i)
           : null,
     );
   }
@@ -491,6 +629,12 @@ class _TopBar extends StatelessWidget {
     final c = QuizColors.of(context);
     final session = state.session;
     final streak = session.streak;
+    final pill = streak >= 2
+        ? Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: QuizStreakPill(streak: streak),
+          )
+        : const SizedBox.shrink();
     return QuizColumn(
       maxWidth: QuizLayout.question(context),
       padding: const EdgeInsets.fromLTRB(8, 8, 20, 8),
@@ -513,12 +657,49 @@ class _TopBar extends StatelessWidget {
                   current: state.number,
                 ),
           ),
-          if (streak >= 2) ...[
-            const SizedBox(width: 10),
-            QuizStreakPill(streak: streak),
-          ],
+          if (QuizMotion.reduced(context))
+            pill
+          else
+            AnimatedSize(
+              duration: QuizMotion.rise,
+              curve: QuizMotion.enter,
+              child: pill,
+            ),
         ],
       ),
+    );
+  }
+}
+
+/// The card of a question folds into its text, once answered: the answers
+/// follow it up.
+class _FoldingQuestion extends StatelessWidget {
+  final bool folded;
+  final Listenable skip;
+  final Widget child;
+
+  const _FoldingQuestion({
+    super.key,
+    required this.folded,
+    required this.skip,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final question = QuizSwap(
+      id: folded,
+      duration: QuizMotion.rise,
+      skip: skip,
+      child: child,
+    );
+    if (QuizMotion.reduced(context)) return question;
+    return AnimatedSize(
+      duration: QuizMotion.rise,
+      curve: QuizMotion.enter,
+      alignment: Alignment.topCenter,
+      clipBehavior: Clip.none,
+      child: question,
     );
   }
 }

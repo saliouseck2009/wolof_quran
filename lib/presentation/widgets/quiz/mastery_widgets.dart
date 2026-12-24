@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import 'quiz_buttons.dart';
 import 'quiz_card.dart';
 import 'quiz_layout.dart';
@@ -68,10 +69,14 @@ class MasteryGameProgress extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MasteryBar(
-          learned: learned / total,
-          confirmed: learned / total,
-          track: c.track,
+        TweenAnimationBuilder(
+          tween: Tween(end: learned / total),
+          duration: QuizMotion.reduced(context)
+              ? Duration.zero
+              : QuizMotion.turn,
+          curve: QuizMotion.enter,
+          builder: (_, value, _) =>
+              MasteryBar(learned: value, confirmed: value, track: c.track),
         ),
         const SizedBox(height: 4),
         Text(

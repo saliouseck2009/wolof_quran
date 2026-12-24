@@ -164,9 +164,11 @@ class QuizGameCubit extends Cubit<QuizGameState> {
 
   /// Records the touched answer. Only the first touch counts: the answers
   /// are disabled as soon as one is touched.
-  Future<void> answer(int choiceIndex) async {
+  ///
+  /// It is saved at once; its result waits for the end of [suspense].
+  Future<void> answer(int choiceIndex, {Future<void>? suspense}) async {
     if (state.help.removedChoice == choiceIndex) return;
-    await _submit(choiceIndex);
+    await _submit(choiceIndex, suspense);
   }
 
   /// The time ran out: a mistake without a choice. Nothing when an answer
@@ -177,7 +179,7 @@ class QuizGameCubit extends Cubit<QuizGameState> {
   /// in the background).
   void ignoreTime(Duration away) => _shownAt = _shownAt?.add(away);
 
-  Future<void> _submit(int? choiceIndex) async {
+  Future<void> _submit(int? choiceIndex, [Future<void>? suspense]) async {
     final entry = state.entry;
     if (state.phase != QuizGamePhase.answering || entry == null) return;
     emit(
@@ -197,6 +199,7 @@ class QuizGameCubit extends Cubit<QuizGameState> {
             ? null
             : _clock.now().difference(shownAt).inMilliseconds,
       );
+      if (suspense != null) await suspense;
       if (isClosed) return;
       emit(
         state.copyWith(

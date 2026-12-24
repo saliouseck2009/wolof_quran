@@ -1,8 +1,8 @@
 # Animer le quiz comme un vrai jeu
 
-Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : rien de codé.
+Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 codé le 24/12, point d'arrêt** : le style est à juger sur téléphone avant N2.
 
-## 1. Aujourd'hui
+## 1. Avant N1
 
 - Aucune animation dans les écrans du quiz (`views/quiz`, `widgets/quiz`), à part le chrono du Duel et celui du Défi. Le résultat remplace la question d'un coup, dans la même image.
 - La pièce de la médaille et les confettis sont des dessins fixes, alors que les briefs prévoyaient une pièce animée (V13, `BRIEF-PHASE-2.md`).
@@ -41,7 +41,7 @@ Dix jeux partagent le même écran de question (`QuizQuestionView`) : l'animer u
 
 En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. Avant la sortie, sauf avis contraire de Saliou.
 
-1. **N1** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). **Point d'arrêt** : Saliou l'essaie sur ses téléphones et règle le style (plus vif, plus calme) avant la suite.
+1. **N1 (codé le 24/12)** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). **Point d'arrêt** : Saliou l'essaie sur ses téléphones et règle le style (plus vif, plus calme) avant la suite.
 2. **N2** : pages, accueil, fins de partie, médailles et badges.
 3. **N3** : parcours de maîtrise, numéros, Défi, Duel.
 4. **N4** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
