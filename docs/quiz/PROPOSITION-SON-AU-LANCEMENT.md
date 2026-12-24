@@ -1,8 +1,8 @@
 # Ne plus couper la musique à l'ouverture de l'app
 
-Proposition du 24/12/2026, **en attente de l'accord de Saliou**. Rien n'est changé dans le code de l'app.
+Proposition du 24/12/2026, **validée par Saliou et codée le même jour**. Reste l'essai sur iPhone (`FICHE-ESSAI.md`, « L'audio des autres apps »).
 
-## 1. Ce qui se passe aujourd'hui
+## 1. Avant le changement
 
 Quelqu'un écoute de la musique ou un podcast et ouvre Coran Wolof : **son audio s'arrête, sans qu'il ait rien lancé**, et ne reprend pas tout seul.
 
@@ -26,9 +26,9 @@ Deux lignes. L'ordre du démarrage ne bouge pas (`initialize()`, puis `AudioServ
 
 ## 3. Mesuré sur Android
 
-Émulateur Android 16 créé pour l'essai, une petite app de musique qui respecte les règles d'Android, et deux versions de l'app construites dans une copie jetable : le code actuel, et le même sans l'activation au lancement.
+Émulateur Android 16 créé pour l'essai, une petite app de musique qui respecte les règles d'Android, et deux versions de l'app construites dans une copie jetable : l'ancien code, et le même sans l'activation au lancement.
 
-| Situation | Aujourd'hui | Après |
+| Situation | Avant | Après |
 | --- | --- | --- |
 | Musique en cours, on ouvre l'app | **la musique s'arrête** | la musique continue |
 | On lance le tafsir | la musique s'arrête | pareil |
@@ -43,7 +43,7 @@ Deux lignes. L'ordre du démarrage ne bouge pas (`initialize()`, puis `AudioServ
 
 ## 4. Risques
 
-- **Tafsir** : faible. Après la première lecture, l'app est dans le même état qu'aujourd'hui.
+- **Tafsir** : faible. Après la première lecture, l'app est dans le même état qu'avant ce changement.
 - **Commandes de la notification** : faible. Elles n'apparaissent qu'après une première lecture, lancée dans l'app ; le son est donc déjà pris. C'est important, car depuis Android 15 une app en arrière-plan ne peut pas toujours le réclamer.
 - **Appel téléphonique** : une seule différence, lancer le tafsir pendant l'appel (tableau). Le second appui garde le défaut du paragraphe 1 jusqu'au redémarrage. Je propose de l'accepter : c'est rare, et le corriger demande de toucher à la lecture elle-même.
 - **Récitation du quiz** : faible. `QuizRecitationPlayer` réclame le son tout seul. Aucun changement dans ce fichier, ni dans les sons courts du quiz.
@@ -51,15 +51,15 @@ Deux lignes. L'ordre du démarrage ne bouge pas (`initialize()`, puis `AudioServ
 
 Ne change pas : quand le tafsir se termine, la musique de l'autre app ne reprend pas toute seule.
 
-## 5. Après l'accord
+## 5. Vérifications
 
-- Un petit commit sur `fix/audio-focus-at-launch`, partie de `feat/quiz`.
-- Tests : au lancement, le son est configuré mais jamais réclamé ; une interruption et le débranchement du casque mettent toujours en pause. Il faut pour cela pouvoir donner une fausse session au service dans les tests.
-- `fvm flutter analyze` sans nouvel avertissement, suite de tests verte, puis le tableau ci-dessus rejoué sur l'émulateur avec le vrai commit.
-- Essai iPhone par Saliou, avant la sortie. Aucun push ni PR sans demande.
+- `test/core/services/audio_player_service_session_test.dart` : au lancement, le son est configuré mais jamais réclamé ; une interruption et le débranchement du casque mettent toujours en pause. Le premier test échoue avec l'ancien code. `AudioPlayerService.openAudioSession` permet d'y donner une fausse session.
+- La ligne retirée de `AppDelegate.swift` n'est couverte par aucun test automatique : ne pas remettre d'activation à cet endroit.
+- Le tableau du paragraphe 3 a été rejoué sur l'émulateur avec le vrai code : mêmes résultats. Seul « tafsir lancé pendant un appel » n'a été essayé que sur la copie d'essai. La récitation du quiz a été lancée par un déclencheur ajouté dans une copie, pas depuis un jeu.
+- Reste à faire par Saliou, avant la sortie : l'essai sur iPhone.
 
-## 6. À trancher
+## 6. Décision
 
-**On retire l'activation au lancement, sur Android et sur iPhone ?** Recommandation : oui, en acceptant le premier appui sans effet pendant un appel.
+L'activation au lancement est retirée, sur Android et sur iPhone, en acceptant le premier appui sans effet pendant un appel (Saliou, 24/12).
 
 Sources : [Apple, catégories de session audio](https://developer.apple.com/library/ios/documentation/Audio/Conceptual/AudioSessionProgrammingGuide/AudioSessionBasics/AudioSessionBasics.html), [Android 15, changements du focus audio](https://developer.android.com/about/versions/15/behavior-changes-15).

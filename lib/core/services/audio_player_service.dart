@@ -1,4 +1,5 @@
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:just_audio/just_audio.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -220,6 +221,11 @@ class AudioPlayerService {
   int _playbackRevision = 0;
   bool quizAudioActive = false;
   Future<void>? _initializationFuture;
+
+  /// Replaced in tests: [AudioSession] has no public constructor.
+  @visibleForTesting
+  Future<AudioSession> Function() openAudioSession = () =>
+      AudioSession.instance;
   StreamSubscription<AudioInterruptionEvent>? _interruptionSub;
   StreamSubscription<void>? _becomingNoisySub;
   Future<void> Function()? _chapterNextDelegate;
@@ -978,11 +984,13 @@ class AudioPlayerService {
     }
   }
 
+  /// Describes the audio of the app without taking it: this runs when the app
+  /// opens, and activating the session would stop the music of another app.
+  /// just_audio activates it at each `play()`.
   Future<void> _configureAudioSession() async {
     try {
-      final session = await AudioSession.instance;
+      final session = await openAudioSession();
       await session.configure(const AudioSessionConfiguration.music());
-      await session.setActive(true);
       await _interruptionSub?.cancel();
       _interruptionSub = session.interruptionEventStream.listen((event) async {
         if (event.begin) {

@@ -28,6 +28,17 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Téléphone en silencieux : plus aucun son. L'éteindre dans les réglages : plus aucun son non plus.
 - [ ] Devine à l'écoute, ou un tafsir lancé dans l'app : aucun son par-dessus la récitation, et elle ne baisse pas.
 
+**L'audio des autres apps (10 min, surtout sur l'iPhone, jamais essayé là)**
+
+L'app d'essai du commit `8f65c68` ne l'a pas encore : la reconstruire d'abord depuis `feat/quiz`.
+
+- [ ] Musique ou podcast en cours, fermer complètement l'app puis l'ouvrir : l'autre audio continue.
+- [ ] Lancer un tafsir : l'autre audio s'arrête, le tafsir démarre sans retard gênant, la toute première fois aussi.
+- [ ] Écran verrouillé : pause et lecture marchent, et la sourate suivante s'enchaîne toute seule.
+- [ ] Recevoir un appel pendant le tafsir : il se met en pause. Raccrocher : il reprend, comme avant.
+- [ ] Débrancher le casque pendant le tafsir : il se met en pause.
+- [ ] Musique en cours, écouter une récitation dans le quiz : la musique s'arrête à ce moment-là, pas avant.
+
 **Le quiz en anglais**
 
 - [ ] Passer Quiz TEST en anglais (réglages de l'app) : le quiz suit. Il est ouvert dans cette app d'essai seulement, sa traduction n'est pas encore relue.
