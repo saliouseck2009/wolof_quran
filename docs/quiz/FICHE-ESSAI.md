@@ -47,8 +47,6 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 **La lecture libre (5 min)**
 
-Demande la version de cette fiche : celle installée le 24/12 au soir (`1fec615`) ne l'a pas encore.
-
 - [ ] Sans objectif suivi, rester une minute sur une page du Mushaf, puis tourner : « 1 page aujourd'hui » apparaît en bas, et la page porte une coche.
 - [ ] Tourner vite quelques pages : elles ne comptent pas, et rien ne le signale.
 - [ ] Bouton « Lecture » du Mushaf, « Ma lecture » : la carte « Aujourd'hui » et les barres montrent ces pages, dans une autre couleur que celles d'un objectif.
