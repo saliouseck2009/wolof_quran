@@ -12,6 +12,7 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
@@ -813,6 +814,7 @@ class _RecitsTile extends StatelessWidget {
               Container(
                 width: 96,
                 height: 96,
+                padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   color: c.surface,
                   borderRadius: BorderRadius.circular(20),
@@ -820,23 +822,20 @@ class _RecitsTile extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      main.nameAr,
-                      textDirection: TextDirection.rtl,
-                      maxLines: 1,
-                      style: QuizTextStyles.arabic(
+                    Flexible(
+                      child: ArabicName(
+                        main.nameAr,
                         size: 26,
                         color: c.green,
-                      ).copyWith(height: 1.2),
+                        stacked: true,
+                        height: 1.2,
+                      ),
                     ),
-                    Text(
+                    ArabicName(
                       following.join(' · '),
-                      textDirection: TextDirection.rtl,
-                      maxLines: 1,
-                      style: QuizTextStyles.arabic(
-                        size: 14,
-                        color: c.onGold,
-                      ).copyWith(height: 1.2),
+                      size: 14,
+                      color: c.onGold,
+                      height: 1.2,
                     ),
                   ],
                 ),

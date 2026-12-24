@@ -7,6 +7,7 @@ import '../../../domain/entities/quiz/progress/review_card.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/recits_catalog.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -216,13 +217,11 @@ class _ItemCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (recit != null) ...[
-                Text(
+                ArabicName(
                   recit.nameAr,
-                  textDirection: TextDirection.rtl,
-                  style: QuizTextStyles.arabic(
-                    size: 26,
-                    color: c.onGold,
-                  ).copyWith(height: 1.3),
+                  size: 26,
+                  color: c.onGold,
+                  maxWidth: 96,
                 ),
                 const SizedBox(width: 12),
               ],

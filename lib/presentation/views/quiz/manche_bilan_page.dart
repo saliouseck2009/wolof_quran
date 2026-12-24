@@ -5,6 +5,7 @@ import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
@@ -229,13 +230,15 @@ class _BilanView extends StatelessWidget {
                         CircleAvatar(
                           radius: 26,
                           backgroundColor: c.goldSoft.withValues(alpha: 0.6),
-                          child: Text(
-                            recit.nameAr,
-                            textDirection: TextDirection.rtl,
-                            style: QuizTextStyles.arabic(
+                          child: Padding(
+                            padding: const EdgeInsets.all(5),
+                            child: ArabicName(
+                              recit.nameAr,
                               size: 16,
                               color: c.goldInk,
-                            ).copyWith(height: 1.2),
+                              stacked: true,
+                              height: 1.2,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 14),

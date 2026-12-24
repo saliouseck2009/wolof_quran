@@ -10,6 +10,7 @@ import '../../../domain/entities/quiz/quiz_badge.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
+import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/performance_widgets.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
@@ -138,14 +139,12 @@ class _View extends StatelessWidget {
             child: Row(
               children: [
                 ExcludeSemantics(
-                  child: Text(
+                  child: ArabicName(
                     story.recit.nameAr,
-                    textDirection: TextDirection.rtl,
+                    size: 40,
+                    color: c.green,
+                    maxWidth: 110,
                     textScaler: TextScaler.noScaling,
-                    style: QuizTextStyles.arabic(
-                      size: 40,
-                      color: c.green,
-                    ).copyWith(height: 1.3),
                   ),
                 ),
                 const SizedBox(width: 16),

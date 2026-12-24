@@ -4,6 +4,7 @@ import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
+import '../../widgets/quiz/arabic_name.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'medal_pages.dart';
@@ -261,13 +262,11 @@ class _InProgressCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Text(
+              ArabicName(
                 overview.recit.nameAr,
-                textDirection: TextDirection.rtl,
-                style: QuizTextStyles.arabic(
-                  size: 44,
-                  color: c.goldSoft,
-                ).copyWith(height: 1.3),
+                size: 44,
+                color: c.goldSoft,
+                maxWidth: 120,
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -358,16 +357,11 @@ class _RecitTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              ArabicName(
                 recit.nameAr,
-                textAlign: TextAlign.right,
-                textDirection: TextDirection.rtl,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: QuizTextStyles.arabic(
-                  size: 34,
-                  color: ink,
-                ).copyWith(height: 1.3),
+                size: 34,
+                color: ink,
+                alignment: Alignment.centerRight,
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

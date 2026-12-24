@@ -521,6 +521,12 @@ Proposition : `PROPOSITIONS-AMELIORATION.md`.
 - App « Quiz TEST » reconstruite le 24/12 au matin (version release, `maitrise` ouverte, `epreuve` fermée) : sur l'émulateur Android, parcours, signalement, création et restauration d'un fichier marchent.
 - Pas fait : vrais téléphones, sauvegarde Google de la nuit, VoiceOver et TalkBack à l'oreille.
 
+## Noms arabes longs des récits (24/12)
+
+- Vu sur le Galaxy A16 : « أصحاب الكهف » coupé dans la carte des récits de l'accueil du quiz. Même cause ailleurs : coupé aussi dans la grille des récits, et trop large dans la carte du récit en cours, Mes performances et la fin de révision (débordement avec un très grand texte).
+- Corrigé par `ArabicName` (`lib/presentation/widgets/quiz/arabic_name.dart`) : le nom rétrécit au lieu d'être coupé, un mot par ligne dans une vignette. **L'utiliser pour tout nom arabe de récit.** Test : `recit_names_test.dart`, avec les deux noms les plus longs.
+- Reste à corriger : fin de révision, écran de 320 × 568 et texte doublé, l'en-tête prend toute la page et pousse le bouton « Terminer » dehors.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
