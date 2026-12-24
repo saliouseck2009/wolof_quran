@@ -26,6 +26,7 @@ import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart'
 import 'package:wolof_quran/data/repositories/quiz/mastery_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/numbers_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/prayer_goal_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
@@ -176,6 +177,7 @@ class QuizGameHarness {
     repository: masteryRepository,
     content: masteryContent,
     load: loadMastery,
+    prayer: LoadPrayerGoalUseCase(loadMastery, rules),
     start: startMastery,
     record: recordMastery,
     audio: () => audio,
@@ -400,6 +402,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
         memorisation: memorisation.load,
         challenge: challenge.load,
         mastery: loadMastery,
+        prayer: mastery.prayer,
       ),
       collection: collection,
       startCollection: startCollection,

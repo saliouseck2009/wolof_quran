@@ -5,6 +5,7 @@ import 'package:wolof_quran/core/config/theme/seasonal_theme.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/prayer_goal_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/widgets/daily_inspiration_card.dart';
 import 'package:wolof_quran/presentation/widgets/home_actions_grid.dart';
@@ -161,6 +162,40 @@ void main() {
     expect(find.byType(RamadanBanner), findsOneWidget);
     expect(find.byType(MoonPhaseProgress), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNothing);
+  });
+
+  testWidgets('Ramadan adds the goal of the prayer, until it is reached', (
+    tester,
+  ) async {
+    useScreen(tester, const Size(390, 1600));
+    await home.pump(tester);
+    expect(find.text('Comprendre ma prière'), findsNothing);
+
+    await home.pump(tester, season: SeasonalTheme.ramadan);
+    expect(
+      find.text("Le sens d'Al-Fatiha et des dix dernières sourates"),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Comprendre ma prière'));
+    await tester.pumpAndSettle();
+    final route = home.opened.single;
+    expect(route.name, QuizEntryPage.routeName);
+    expect(
+      (route.arguments! as QuizEntryArguments).openAfter,
+      PrayerGoalPage.routeName,
+    );
+
+    home.prayer.earned = 4;
+    await goBack(tester);
+    expect(find.text('4 sourates acquises sur 11'), findsOneWidget);
+
+    for (final gone in [11, null]) {
+      home.prayer.earned = gone;
+      await tester.pumpWidget(const SizedBox());
+      await home.pump(tester, season: SeasonalTheme.ramadan);
+      expect(find.text('Comprendre ma prière'), findsNothing, reason: '$gone');
+      expect(find.text('Question du jour'), findsOneWidget);
+    }
   });
 
   group('fits', () {

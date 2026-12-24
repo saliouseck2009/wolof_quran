@@ -136,6 +136,7 @@ import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/collection_usecases.dart';
 import 'domain/usecases/quiz/mastery_usecases.dart';
 import 'domain/usecases/quiz/numbers_usecases.dart';
+import 'domain/usecases/quiz/prayer_goal_usecases.dart';
 import 'domain/repositories/quiz/mastery_repository.dart';
 import 'data/repositories/quiz/mastery_repository_impl.dart';
 import 'domain/repositories/quiz/surah_facts_repository.dart';
@@ -457,6 +458,12 @@ void _registerQuiz(SharedPreferences prefs) {
       locator<QuizClock>(),
     ),
   );
+  locator.registerLazySingleton<CountPrayerSurahsUseCase>(
+    () => CountPrayerSurahsUseCase(
+      locator<MasteryRepository>(),
+      locator<QuizRulesRepository>(),
+    ),
+  );
   locator.registerLazySingleton<QuizSettingsRepository>(
     () => QuizSettingsRepositoryImpl(prefs),
   );
@@ -632,6 +639,7 @@ void _registerQuiz(SharedPreferences prefs) {
         memorisation: memorisation,
         challenge: loadChallenge,
         mastery: mastery.load,
+        prayer: mastery.prayer,
       ),
       settings: locator<QuizSettingsRepository>(),
       syncReminder: locator<SyncQuizReminderUseCase>(),
@@ -891,16 +899,18 @@ MasteryServices _masteryServices() {
     locator<QuizRulesRepository>(),
   );
   final items = MasteryItems(content, locator<QuizTextsRepository>());
+  final load = LoadMasteryUseCase(
+    content,
+    locator<SurahFactsRepository>(),
+    repository,
+    progress,
+    clock,
+  );
   return MasteryServices(
     repository: repository,
     content: content,
-    load: LoadMasteryUseCase(
-      content,
-      locator<SurahFactsRepository>(),
-      repository,
-      progress,
-      clock,
-    ),
+    load: load,
+    prayer: LoadPrayerGoalUseCase(load, locator<QuizRulesRepository>()),
     start: StartMasteryUseCase(content, items, repository, progress, clock),
     record: RecordVerseAnswerUseCase(progress, clock, items, repository),
     audio: () =>

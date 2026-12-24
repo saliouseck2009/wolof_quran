@@ -11,6 +11,7 @@ import '../../../domain/entities/practice/practice_summary.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
+import '../../../domain/usecases/quiz/prayer_goal_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -33,6 +34,7 @@ import 'numbers_texts.dart';
 import 'memorisation_page.dart';
 import 'performance_achievements_page.dart';
 import 'performance_page.dart';
+import 'prayer_goal_page.dart';
 import 'devine_page.dart';
 import 'quick_round_page.dart';
 import 'quiz_counted_texts.dart';
@@ -195,6 +197,19 @@ class _HomeView extends StatelessWidget {
     final c = QuizColors.of(context);
     final first = home.state == QuizHomeState.firstVisit;
     final features = home.features;
+    final prayer = switch (home.prayer) {
+      null => null,
+      final goal => QuizStep(
+        order: 2,
+        child: _PrayerTile(
+          goal: goal,
+          texts: texts,
+          onTap: () => open(PrayerGoalPage.routeName),
+        ),
+      ),
+    };
+    // First during Ramadan, under the stories the rest of the year.
+    final season = ramadanDaysLeft(context) != null;
     return Scaffold(
       backgroundColor: c.listBackground,
       body: QuizStatusBar(
@@ -239,6 +254,10 @@ class _HomeView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 14),
+                  if (prayer != null && season) ...[
+                    prayer,
+                    const SizedBox(height: QuizCardGrid.gap),
+                  ],
                   if (features.isAvailable(QuizFeature.recits))
                     QuizStep(
                       order: 2,
@@ -248,6 +267,10 @@ class _HomeView extends StatelessWidget {
                         onTap: () => open(RecitsPage.routeName),
                       ),
                     ),
+                  if (prayer != null && !season) ...[
+                    const SizedBox(height: QuizCardGrid.gap),
+                    prayer,
+                  ],
                   const SizedBox(height: QuizCardGrid.gap),
                   QuizCardGrid(
                     children: [
@@ -845,19 +868,131 @@ class _RecitsTile extends StatelessWidget {
     final progress = current == null || current.manches.isEmpty
         ? 0.0
         : current.finishedCount / current.manches.length;
+    return _WideTile(
+      key: const ValueKey('home-recits'),
+      color: c.storyTile,
+      ink: c.green,
+      badge: texts.of(QuizTextKeys.accueilRecitsBadge, {
+        'n': recits.recits.length,
+      }),
+      title: texts.of(QuizTextKeys.jeuxRecitsTitre),
+      subtitle: current == null
+          ? started && nextUnfinished != null
+                ? texts.of(QuizTextKeys.accueilRecitsSousTitreSuivant, {
+                    'prophete': nextUnfinished.recit.character,
+                  })
+                : texts.of(QuizTextKeys.accueilRecitsSousTitreDebut)
+          : texts.of(QuizTextKeys.accueilRecitsSousTitreEnCours, {
+              'prophete': current.recit.character,
+              'm': current.next.manche.number,
+              'total': current.manches.length,
+            }),
+      progress: progress,
+      onTap: onTap,
+      emblem: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Flexible(
+            child: ArabicName(
+              main.nameAr,
+              size: 26,
+              color: c.green,
+              stacked: true,
+              height: 1.2,
+            ),
+          ),
+          ArabicName(
+            following.join(' · '),
+            size: 14,
+            color: c.onGold,
+            height: 1.2,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// « Comprendre ma prière »: what waits in it, or how to start.
+class _PrayerTile extends StatelessWidget {
+  final PrayerGoal goal;
+  final QuizTexts texts;
+  final VoidCallback onTap;
+
+  const _PrayerTile({
+    required this.goal,
+    required this.texts,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return _WideTile(
+      key: const ValueKey('home-prayer'),
+      color: c.halo,
+      ink: c.onGold,
+      badge: texts.of(QuizTextKeys.collectionTuileCompte, {
+        'n': goal.earned,
+        'total': goal.total,
+      }),
+      title: texts.of(QuizTextKeys.maPriereTitre),
+      subtitle: switch (goal.next) {
+        final next? when goal.started => masteryTileText(texts, next),
+        _ => texts.of(
+          goal.isComplete
+              ? QuizTextKeys.maPriereTuileFini
+              : QuizTextKeys.maPriereSousTitre,
+        ),
+      },
+      progress: goal.confirmed / goal.verses,
+      onTap: onTap,
+      emblem: Icon(prayerGoalIcon, size: 48, color: c.goldStroke),
+    );
+  }
+}
+
+/// A card as wide as the page: its emblem, a badge, its name, a line and a
+/// progress bar.
+class _WideTile extends StatelessWidget {
+  final Color color;
+
+  /// The title, the badge and the bar.
+  final Color ink;
+  final Widget emblem;
+  final String badge;
+  final String title;
+  final String subtitle;
+  final double progress;
+  final VoidCallback onTap;
+
+  const _WideTile({
+    super.key,
+    required this.color,
+    required this.ink,
+    required this.emblem,
+    required this.badge,
+    required this.title,
+    required this.subtitle,
+    required this.progress,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
     return Semantics(
       button: true,
       child: GestureDetector(
-        key: const ValueKey('home-recits'),
         onTap: () => QuizPageRoute.openFrom(context, onTap),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: c.storyTile,
+            color: color,
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: c.green.withValues(alpha: 0.2),
+                color: ink.withValues(alpha: 0.2),
                 offset: const Offset(0, 4),
               ),
             ],
@@ -872,26 +1007,7 @@ class _RecitsTile extends StatelessWidget {
                   color: c.surface,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      child: ArabicName(
-                        main.nameAr,
-                        size: 26,
-                        color: c.green,
-                        stacked: true,
-                        height: 1.2,
-                      ),
-                    ),
-                    ArabicName(
-                      following.join(' · '),
-                      size: 14,
-                      color: c.onGold,
-                      height: 1.2,
-                    ),
-                  ],
-                ),
+                child: emblem,
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -908,53 +1024,32 @@ class _RecitsTile extends StatelessWidget {
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
-                        texts.of(QuizTextKeys.accueilRecitsBadge, {
-                          'n': recits.recits.length,
-                        }),
+                        badge,
                         style: QuizTextStyles.poppins(
                           size: 11,
                           weight: FontWeight.w700,
-                          color: c.green,
+                          color: ink,
                         ),
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      texts.of(QuizTextKeys.jeuxRecitsTitre),
+                      title,
                       style: QuizTextStyles.poppins(
                         size: 19,
                         weight: FontWeight.w700,
-                        color: c.green,
+                        color: ink,
                       ),
                     ),
                     Text(
-                      current == null
-                          ? started && nextUnfinished != null
-                                ? texts.of(
-                                    QuizTextKeys.accueilRecitsSousTitreSuivant,
-                                    {
-                                      'prophete':
-                                          nextUnfinished.recit.character,
-                                    },
-                                  )
-                                : texts.of(
-                                    QuizTextKeys.accueilRecitsSousTitreDebut,
-                                  )
-                          : texts.of(
-                              QuizTextKeys.accueilRecitsSousTitreEnCours,
-                              {
-                                'prophete': current.recit.character,
-                                'm': current.next.manche.number,
-                                'total': current.manches.length,
-                              },
-                            ),
+                      subtitle,
                       style: QuizTextStyles.poppins(size: 13, color: c.inkBody),
                     ),
                     const SizedBox(height: 6),
                     QuizBar(
                       value: progress,
                       height: 8,
-                      color: c.green,
+                      color: ink,
                       track: c.surface,
                     ),
                   ],

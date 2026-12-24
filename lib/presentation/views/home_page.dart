@@ -22,6 +22,7 @@ import '../widgets/reminder_home_entry.dart';
 import '../widgets/home_header.dart';
 import '../widgets/home_actions_grid.dart';
 import '../widgets/quiz/home_daily_question_card.dart';
+import '../widgets/quiz/home_prayer_goal_card.dart';
 import '../widgets/reading_goals/home_reading_card.dart';
 import '../widgets/seasonal/ramadan_banner.dart';
 import '../utils/audio_error_formatter.dart';
@@ -248,7 +249,11 @@ class _Today extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        if (isQuizEntryVisible()) const HomeDailyQuestionCard(),
+        if (isQuizEntryVisible()) ...[
+          const HomeDailyQuestionCard(),
+          if (SeasonalTheme.of(context) == SeasonalTheme.ramadan)
+            const HomePrayerGoalCard(),
+        ],
         const ReminderOrDailyCard(),
       ],
     );

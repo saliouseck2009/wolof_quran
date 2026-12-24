@@ -2360,6 +2360,15 @@
   "@startReadingAction": {"description": "Button of the home reading card before the first page"},
   "resumeReading": "Resume",
   "@resumeReading": {"description": "Button of the home reading card: reopens the mushaf where the reading stopped"},
+  "prayerGoalTitle": "Understanding my prayer",
+  "@prayerGoalTitle": {"description": "Title of the home card shown during Ramadan: learning the meaning of the surahs recited in prayer"},
+  "prayerGoalStart": "The meaning of Al-Fatiha and the last ten surahs",
+  "@prayerGoalStart": {"description": "Under the title of the prayer card while no surah is mastered"},
+  "prayerGoalProgress": "{count, plural, =1{1 surah mastered out of {total}} other{{count} surahs mastered out of {total}}}",
+  "@prayerGoalProgress": {
+    "description": "Under the title of the prayer card once a surah is mastered",
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
   "dailyQuestionTitle": "Question of the day",
   "@dailyQuestionTitle": {"description": "Title of the home card that opens the quiz question of the day"},
   "dailyQuestionWaiting": "A new question is waiting for you",

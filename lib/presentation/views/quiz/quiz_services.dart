@@ -16,6 +16,7 @@ import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/duel_usecases.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/numbers_usecases.dart';
+import '../../../domain/usecases/quiz/prayer_goal_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/usecases/quiz/badge_usecases.dart';
@@ -134,6 +135,9 @@ class MasteryServices {
   final MasteryRepository repository;
   final LoadMasteryContentUseCase content;
   final LoadMasteryUseCase load;
+
+  /// « Comprendre ma prière », some of these surahs.
+  final LoadPrayerGoalUseCase prayer;
   final StartMasteryUseCase start;
   final RecordMasteryAnswerUseCase record;
 
@@ -145,10 +149,21 @@ class MasteryServices {
     required this.repository,
     required this.content,
     required this.load,
+    required this.prayer,
     required this.start,
     required this.record,
     required this.audio,
   });
+
+  /// The surah advised after [surah] and its name: the goal goes first when
+  /// [surah] is one of its own. Null when every medal is earned.
+  Future<(int, String)?> following(int surah) async {
+    if ((await prayer())?.nextAfter(surah) case final next?) {
+      return (next.surah, next.name);
+    }
+    final next = await load.nextAfter(surah);
+    return next == null ? null : (next, await load.nameOf(next));
+  }
 }
 
 /// What the memorisation game uses besides the engine.

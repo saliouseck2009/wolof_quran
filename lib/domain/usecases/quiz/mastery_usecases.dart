@@ -345,25 +345,38 @@ class LoadMasteryUseCase {
     today: _clock.today(),
   );
 
-  /// Every surah started, and the one advised next.
-  Future<MasteryProgress> all() async {
+  /// The paths of [surahs], in the same order; of every surah started when
+  /// null.
+  Future<List<MasteryOverview>> several([Iterable<int>? surahs]) async {
     final plan = (await _content()).plan;
     final medals = await _mastery.medals();
     final running = await _running();
     final records = await _mastery.allVerses();
-    final started = [
-      for (final MapEntry(key: surah, value: verses) in records.entries)
+    // Read once: each call looks at the installed content again.
+    final facts = await _facts.catalog();
+    return [
+      for (final surah in surahs ?? records.keys)
         overviewOf(
           plan: plan,
           surah: surah,
-          name: await nameOf(surah),
-          records: verses,
+          name: facts?.names[surah] ?? quran.getSurahName(surah),
+          records: records[surah] ?? const {},
           running: running,
           medalAt: medals[surah],
           today: _clock.today(),
         ),
+    ];
+  }
+
+  /// Every surah started, and the one advised next. Those of [without] are
+  /// followed elsewhere.
+  Future<MasteryProgress> all({List<int> without = const []}) async {
+    final started = [
+      for (final path in await several())
+        if (!without.contains(path.surah)) path,
     ]..sort((a, b) => b.updatedAt!.compareTo(a.updatedAt!));
-    final suggested = suggestedAfter(null, medals.keys.toSet());
+    final medals = await _mastery.medals();
+    final suggested = suggestedAfter(null, {...medals.keys, ...without});
     return MasteryProgress(
       started: started,
       suggested: suggested,

@@ -3855,6 +3855,24 @@ abstract class AppLocalizations {
   /// **'Resume'**
   String get resumeReading;
 
+  /// Title of the home card shown during Ramadan: learning the meaning of the surahs recited in prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding my prayer'**
+  String get prayerGoalTitle;
+
+  /// Under the title of the prayer card while no surah is mastered
+  ///
+  /// In en, this message translates to:
+  /// **'The meaning of Al-Fatiha and the last ten surahs'**
+  String get prayerGoalStart;
+
+  /// Under the title of the prayer card once a surah is mastered
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 surah mastered out of {total}} other{{count} surahs mastered out of {total}}}'**
+  String prayerGoalProgress(int count, int total);
+
   /// Title of the home card that opens the quiz question of the day
   ///
   /// In en, this message translates to:

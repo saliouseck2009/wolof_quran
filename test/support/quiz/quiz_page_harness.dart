@@ -26,6 +26,7 @@ import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/prayer_goal_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_services.dart';
 import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
@@ -87,6 +88,7 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
       surah: (args! as SurahCardArguments).surah,
       services: services,
     ),
+    PrayerGoalPage.routeName => PrayerGoalPage(services: services),
     MasteryDiscoverPage.routeName => MasteryDiscoverPage(
       step: (args! as MasteryStepArguments).step,
       services: services,

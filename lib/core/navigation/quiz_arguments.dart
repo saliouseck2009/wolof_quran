@@ -196,12 +196,17 @@ class CollectionGameArguments {
 }
 
 class MedalArguments {
-  /// A story, or `sourate-67` for a surah medal.
+  /// A story, `sourate-67` for a surah medal, or [prayerId].
   final String recitId;
 
   const MedalArguments(this.recitId);
 
   MedalArguments.surah(int surah) : recitId = 'sourate-$surah';
+
+  /// « Comprendre ma prière », once its surahs are all won.
+  const MedalArguments.prayer() : recitId = prayerId;
+
+  static const String prayerId = 'ma-priere';
 }
 
 /// « Mes médailles », with the medals of the surahs first from the

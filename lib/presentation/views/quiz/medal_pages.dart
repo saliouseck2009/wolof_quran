@@ -37,7 +37,7 @@ String medalDate(DateTime at, QuizTexts texts) =>
 
 /// What the medal screens show, for a story or for a surah.
 class MedalView {
-  /// The story, or `sourate-67`.
+  /// The story, `sourate-67`, or [MedalArguments.prayerId].
   final String id;
   final String arabic;
 
@@ -82,6 +82,25 @@ class _MedalData {
 
 Future<_MedalData> _loadMedal(QuizServices services, String id) async {
   final texts = await services.textsRepository.texts();
+  if (id == MedalArguments.prayerId) {
+    final goal = (await services.mastery!.prayer())!;
+    return _MedalData(
+      MedalView(
+        id: id,
+        arabic: 'الصلاة',
+        title: texts.of(QuizTextKeys.maPriereMedailleNom),
+        text: texts.of(QuizTextKeys.maPriereTuileFini),
+        earnedAt: goal.completedAt,
+        figures: const [],
+        shareText: texts.of(QuizTextKeys.maPriereMessagePartage),
+        imageLine: texts.of(QuizTextKeys.maPriereSousTitre),
+        imageDiscover: texts.of(QuizTextKeys.partageImageDecouvreSourates),
+      ),
+      goal.earned,
+      goal.total,
+      texts,
+    );
+  }
   if (id.startsWith('sourate-')) {
     final surah = int.parse(id.substring('sourate-'.length));
     final mastery = services.mastery!;

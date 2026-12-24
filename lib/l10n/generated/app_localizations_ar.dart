@@ -2278,6 +2278,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resumeReading => 'متابعة';
 
   @override
+  String get prayerGoalTitle => 'أفهم صلاتي';
+
+  @override
+  String get prayerGoalStart => 'معاني الفاتحة وآخر عشر سور';
+
+  @override
+  String prayerGoalProgress(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أتقنت $count سورة من $total',
+      few: 'أتقنت $count سور من $total',
+      two: 'أتقنت سورتين من $total',
+      one: 'أتقنت سورة واحدة من $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dailyQuestionTitle => 'سؤال اليوم';
 
   @override

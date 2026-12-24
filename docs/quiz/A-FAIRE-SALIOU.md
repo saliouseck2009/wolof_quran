@@ -8,7 +8,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 1. Avant d'envoyer la version (bloquant)
 
-- [ ] **Choisir le quiz du Ramadan** : `PROPOSITION-RAMADAN.md`.
+- [x] **Quiz du Ramadan choisi** le 24/12 : « Comprendre ma prière » (`PROPOSITION-RAMADAN.md`, B).
+- [ ] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere`, une fois essayé sur les téléphones.
 - [x] **Contenu publié** : `20261222-1de59332`, mis en ligne le 22/12 par Claude Code. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
@@ -38,7 +39,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] Regarder une fois dans Crashlytics que le plantage de test `CrashedByAdbException` est là, puis le fermer.
 - [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
 - [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques et, depuis le 24/12, de la sauvegarde du téléphone et du fichier.
-- [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*` dans `lib/l10n/app_ar.arb`, écrits par Claude).
+- [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*` et `prayerGoal*` dans `lib/l10n/app_ar.arb`, écrits par Claude), et le mot « الصلاة » sur la médaille « Ma prière ».
 - [ ] Limiter les deux clés API Firebase à l'app Android et à l'app iOS (Google Cloud > Identifiants). Conseillé, non bloquant.
 
 ## 2. Une fois la version acceptée
@@ -53,7 +54,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Jeu | À faire avant | Dans `regles.json` |
 | --- | --- | --- |
 | Collection, Défi, Duel | Relire les 63 sens de noms du pack `sourates` (numéros et noms contrôlés par script) | vague 3 dans `vagues_actives`, puis `collection`, `defi`, `duel` |
-| Parcours de maîtrise (remplace l'épreuve, à ne plus ouvrir) | Recette sur appareil ; décider pour 36:70, « pour qu'ils avertisse », faute du texte source | vague 3, `maitrise` |
+| Parcours de maîtrise (remplace l'épreuve, à ne plus ouvrir) | Recette sur appareil ; décider pour 36:70, « pour qu'ils avertisse », faute du texte source | vague 3, `maitrise`, et `ma_priere` pour l'objectif du Ramadan |
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
 | Rappels et invocations | Relire les 495 rappels `verifie: false` de `rappels/rappels_v2.json` (les 71 invocations sont relues) | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |

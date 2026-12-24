@@ -12,6 +12,7 @@ import 'package:wolof_quran/domain/repositories/bookmark_repository.dart';
 import 'package:wolof_quran/domain/repositories/quiz/quiz_rules_repository.dart';
 import 'package:wolof_quran/domain/repositories/reminder_repository.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/prayer_goal_usecases.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
 import 'package:wolof_quran/presentation/cubits/audio_management_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
@@ -44,6 +45,14 @@ class FakeDailyQuestionStatus implements LoadDailyQuestionStatusUseCase {
   Future<DailyQuestionStatus> call() async => status;
 }
 
+class FakePrayerSurahs implements CountPrayerSurahsUseCase {
+  /// Null: the goal is closed.
+  int? earned = 0;
+
+  @override
+  Future<int?> call() async => earned;
+}
+
 /// The whole home page over fakes. Pages opened from it are placeholders
 /// showing their route name.
 class HomePageHarness {
@@ -51,6 +60,7 @@ class HomePageHarness {
   static final _now = DateTime(2026, 12, 23, 9);
 
   final dailyQuestion = FakeDailyQuestionStatus();
+  final prayer = FakePrayerSurahs();
   final goals = FakeReadingGoalRepository();
   final opened = <RouteSettings>[];
 
@@ -94,7 +104,8 @@ class HomePageHarness {
       ..registerSingleton<QuizRulesRepository>(
         FakeReminderRules(languages: const ['fr', 'en', 'ar']),
       )
-      ..registerSingleton<LoadDailyQuestionStatusUseCase>(dailyQuestion);
+      ..registerSingleton<LoadDailyQuestionStatusUseCase>(dailyQuestion)
+      ..registerSingleton<CountPrayerSurahsUseCase>(prayer);
 
     final goalsCubit = ReadingGoalsCubit(
       repository: goals,

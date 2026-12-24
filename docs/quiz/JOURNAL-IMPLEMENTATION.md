@@ -577,6 +577,22 @@ Proposition : `PROPOSITION-ANIMATIONS.md`. Le point d'arrêt prévu après N1 es
 - Un test des réglages attendait l'absence de « Sons » (décision pas encore prise) : il vérifie maintenant qu'il est là, éteint.
 - Sons, vérifié : 2 109 tests ; sur l'émulateur Android, dans le journal audio du système : aucun lecteur créé tant que le réglage est éteint, un départ par réponse une fois allumé, aucun en vibreur, en silencieux ou pendant la récitation d'un verset, aucune demande de focus. Sur simulateur iPhone : les trois sons sont acceptés et lancés, l'arrêt aussi. **Pas vérifié** : l'écoute (un agent n'entend pas), la médaille dans l'app complète, le bouton silencieux de l'iPhone, les vrais téléphones.
 
+## « Comprendre ma prière » (24/12, choix de Saliou pour le Ramadan)
+
+Proposition : `PROPOSITION-RAMADAN.md`, B.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| PR1 | Objectif, page, tuile, carte d'accueil, médaille | Fait (24/12), à essayer sur téléphone | `COMMIT_PR1` | `PrayerGoal` rassemble les parcours de 11 sourates, sans rien enregistrer. Page `PrayerGoalPage`, tuile `home-prayer` de l'accueil du quiz, carte `HomePrayerGoalCard` de l'accueil de l'app (Ramadan seulement). Contenu `20261224-a371bc00`, pas publié. |
+
+- **Ouverture** : `jeux.ma_priere` (vague 3), et `maitrise` ouverte aussi. Fermé, l'objectif disparaît partout ; les médailles déjà gagnées restent.
+- **Le rythme** : ce qui reste, divisé par les jours du mois moins deux (un verset se confirme un autre jour, et le mois peut avoir 29 jours). Il suit la date de début réglée par la personne. Un test joue le mois entier à ce rythme : les onze sourates sont gagnées à temps.
+- **Sourate suivante** : après une sourate de l'objectif, la suivante est la prochaine de l'objectif sans médaille, puis la règle habituelle.
+- **Deux tuiles, deux sujets** : tant que l'objectif est ouvert, « Apprendre une sourate » ne parle que des autres sourates, à partir d'Al-Humaza. Les deux affichaient sinon la même ligne.
+- `LoadMasteryUseCase.several` lit les noms des sourates une seule fois : l'accueil du quiz y gagne aussi.
+- L'image partagée montre « الصلاة » sur la pièce, écrit par Claude, comme les textes arabes `prayerGoal*` de l'accueil : à relire.
+- **Pas vérifié** : iPhone et vrais téléphones.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1453,6 +1469,32 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `signaler.corps` | Écris ici ce qui ne va pas : … (question, réponse attendue, versions) | Tous les jeux (I1) |
 | `signaler.copie` | Aucune messagerie trouvée. Le signalement est copié : envoie-le à {email}. | Tous les jeux (I1) |
 | `memorisation.elargir_juz` | Prendre le juz {n} | Mémorisation, en deux langues (T1) |
+| `ma_priere.titre` | Comprendre ma prière | Comprendre ma prière (PR1) |
+| `ma_priere.sous_titre` | Le sens d'Al-Fatiha et des dix dernières sourates | Comprendre ma prière (PR1) |
+| `ma_priere.ligne` | Sourate {n} · {versets} versets | Comprendre ma prière (PR1) |
+| `ma_priere.compte` | {n} sourates acquises sur {total} | Comprendre ma prière (PR1) |
+| `ma_priere.compte_une` | {n} sourate acquise sur {total} | Comprendre ma prière (PR1) |
+| `ma_priere.etat_acquise` | Acquise | Comprendre ma prière (PR1) |
+| `ma_priere.etat_demain` | Demain | Comprendre ma prière (PR1) |
+| `ma_priere.regle_titre` | Ce que tu récites, tu le comprends | Comprendre ma prière (PR1) |
+| `ma_priere.regle` | Al-Fatiha revient à chaque prière, souvent suivie de l'une de ces petites sourates. Apprends leur sens, une sourate après l'autre. | Comprendre ma prière (PR1) |
+| `ma_priere.rythme` | D'ici la Korité, {n} versets par jour suffisent | Comprendre ma prière (PR1) |
+| `ma_priere.rythme_un` | D'ici la Korité, 1 verset par jour suffit | Comprendre ma prière (PR1) |
+| `ma_priere.rythme_texte` | Un verset s'apprend un jour et se confirme un autre. | Comprendre ma prière (PR1) |
+| `ma_priere.sans_presse` | Prends ton temps | Comprendre ma prière (PR1) |
+| `ma_priere.sans_presse_texte` | Ce parcours reste ouvert après la Korité, et rien de ce que tu as appris ne se perd. | Comprendre ma prière (PR1) |
+| `ma_priere.presque` | Il ne reste qu'à confirmer | Comprendre ma prière (PR1) |
+| `ma_priere.presque_texte` | Tu as appris tous les versets. Chacun se confirme un autre jour que celui où tu l'as appris. | Comprendre ma prière (PR1) |
+| `ma_priere.fini_titre` | Tu connais le sens de ces onze sourates | Comprendre ma prière (PR1) |
+| `ma_priere.fini_texte` | Objectif atteint le {date}. Des versets te seront redemandés de temps en temps, pour ne pas les oublier. | Comprendre ma prière (PR1) |
+| `ma_priere.bouton_commencer` | Commencer · {sourate} | Comprendre ma prière (PR1) |
+| `ma_priere.bouton_continuer` | Continuer · {sourate} | Comprendre ma prière (PR1) |
+| `ma_priere.bouton_voir` | Voir mes onze sourates | Comprendre ma prière (PR1) |
+| `ma_priere.fin_compte` | Comprendre ma prière · {n} sur {total} | Comprendre ma prière (PR1) |
+| `ma_priere.fin_complet` | C'était la dernière : tu connais le sens d'Al-Fatiha et des dix dernières sourates. | Comprendre ma prière (PR1) |
+| `ma_priere.tuile_fini` | Tu connais le sens des onze sourates | Comprendre ma prière (PR1) |
+| `ma_priere.medaille_nom` | Ma prière | Comprendre ma prière (PR1) |
+| `ma_priere.message_partage` | J'ai appris le sens d'Al-Fatiha et des dix dernières sourates avec Coran Wolof 🏅 Apprends le Coran avec le tafsir en wolof : … (liens des stores) | Comprendre ma prière (PR1) |
 
 ## Manques de contenu constatés
 

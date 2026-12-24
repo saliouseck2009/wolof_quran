@@ -2283,6 +2283,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resumeReading => 'Reprendre';
 
   @override
+  String get prayerGoalTitle => 'Comprendre ma prière';
+
+  @override
+  String get prayerGoalStart =>
+      'Le sens d\'Al-Fatiha et des dix dernières sourates';
+
+  @override
+  String prayerGoalProgress(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sourates acquises sur $total',
+      one: '1 sourate acquise sur $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dailyQuestionTitle => 'Question du jour';
 
   @override

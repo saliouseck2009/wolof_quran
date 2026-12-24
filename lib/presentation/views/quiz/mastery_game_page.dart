@@ -9,6 +9,7 @@ import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
+import '../../../domain/usecases/quiz/prayer_goal_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
@@ -23,6 +24,7 @@ import 'manche_page.dart';
 import 'mastery_page.dart';
 import 'mastery_texts.dart';
 import 'medal_pages.dart';
+import 'prayer_goal_page.dart';
 import 'quiz_home_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_question_view.dart';
@@ -337,6 +339,9 @@ class _End {
   /// The surah advised after this one, and its name.
   final (int, String)? following;
 
+  /// « Comprendre ma prière », when the surah is one of its own.
+  final PrayerGoal? prayer;
+
   /// For the medal; null when they are off.
   final QuizSounds? sounds;
 
@@ -348,6 +353,7 @@ class _End {
     required this.translation,
     required this.stepNumber,
     required this.following,
+    required this.prayer,
     required this.sounds,
   });
 
@@ -384,7 +390,7 @@ class MasteryEndPage extends StatelessWidget {
       load: () async {
         final number = StartMasteryUseCase.surahOf(session.ref);
         final content = await mastery.content();
-        final following = await mastery.load.nextAfter(number);
+        final prayer = await mastery.prayer();
         return _End(
           session: session,
           stage: session.kind.masteryStage!,
@@ -398,9 +404,10 @@ class MasteryEndPage extends StatelessWidget {
                     (step) => StartMasteryUseCase.stepRef(step) == session.ref,
                   ) +
               1,
-          following: following == null
-              ? null
-              : (following, await mastery.load.nameOf(following)),
+          following: await mastery.following(number),
+          prayer: prayer != null && PrayerGoal.surahs.contains(number)
+              ? prayer
+              : null,
           sounds: await services.activeSounds(),
         );
       },
@@ -417,6 +424,7 @@ void _openFollowing(BuildContext context, int surah) =>
       (route) =>
           route.isFirst ||
           route.settings.name == CollectionPage.routeName ||
+          route.settings.name == PrayerGoalPage.routeName ||
           route.settings.name == QuizHomePage.routeName,
       arguments: SurahCardArguments(surah),
     );
@@ -429,7 +437,8 @@ class _MedalWon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final _End(:texts, :surah, :following) = end;
+    final _End(:texts, :surah, :following, :prayer) = end;
+    final prayerDone = prayer != null && prayer.isComplete;
     return QuizStage.medal(
       sounds: end.sounds,
       child: Scaffold(
@@ -494,7 +503,11 @@ class _MedalWon extends StatelessWidget {
                         QuizStep(
                           order: 2,
                           child: Text(
-                            texts.of(QuizTextKeys.maitriseFinMedailleTexte),
+                            texts.of(
+                              prayerDone
+                                  ? QuizTextKeys.maPriereFinComplet
+                                  : QuizTextKeys.maitriseFinMedailleTexte,
+                            ),
                             textAlign: TextAlign.center,
                             style: QuizTextStyles.poppins(
                               size: 15,
@@ -503,6 +516,25 @@ class _MedalWon extends StatelessWidget {
                             ),
                           ),
                         ),
+                        if (prayer != null) ...[
+                          const SizedBox(height: 18),
+                          QuizStep(
+                            order: 3,
+                            child: Text(
+                              texts.of(QuizTextKeys.maPriereFinCompte, {
+                                'n': prayer.earned,
+                                'total': prayer.total,
+                              }),
+                              key: const ValueKey('medal-prayer'),
+                              textAlign: TextAlign.center,
+                              style: QuizTextStyles.poppins(
+                                size: 14,
+                                weight: FontWeight.w700,
+                                color: c.green,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -522,7 +554,21 @@ class _MedalWon extends StatelessWidget {
                           arguments: MedalArguments.surah(surah.surah),
                         ),
                       ),
-                      if (following case (final number, final name)) ...[
+                      if (prayerDone) ...[
+                        const SizedBox(height: 12),
+                        QuizPrimaryButton(
+                          key: const ValueKey('medal-see-prayer'),
+                          label: texts.of(QuizTextKeys.maPriereBoutonVoir),
+                          onPressed: () =>
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                PrayerGoalPage.routeName,
+                                (route) =>
+                                    route.isFirst ||
+                                    route.settings.name ==
+                                        QuizHomePage.routeName,
+                              ),
+                        ),
+                      ] else if (following case (final number, final name)) ...[
                         const SizedBox(height: 12),
                         QuizPrimaryButton(
                           key: const ValueKey('mastery-following'),

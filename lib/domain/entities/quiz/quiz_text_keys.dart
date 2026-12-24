@@ -17,6 +17,60 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const maPriereMessagePartage = QuizTextKey(
+    'ma_priere',
+    'message_partage',
+  );
+  static const maPriereMedailleNom = QuizTextKey('ma_priere', 'medaille_nom');
+  static const maPriereTuileFini = QuizTextKey('ma_priere', 'tuile_fini');
+  static const maPriereFinComplet = QuizTextKey('ma_priere', 'fin_complet');
+  static const maPriereFinCompte = QuizTextKey('ma_priere', 'fin_compte', {
+    'n',
+    'total',
+  });
+  static const maPriereBoutonVoir = QuizTextKey('ma_priere', 'bouton_voir');
+  static const maPriereBoutonContinuer = QuizTextKey(
+    'ma_priere',
+    'bouton_continuer',
+    {'sourate'},
+  );
+  static const maPriereBoutonCommencer = QuizTextKey(
+    'ma_priere',
+    'bouton_commencer',
+    {'sourate'},
+  );
+  static const maPriereFiniTexte = QuizTextKey('ma_priere', 'fini_texte', {
+    'date',
+  });
+  static const maPriereFiniTitre = QuizTextKey('ma_priere', 'fini_titre');
+  static const maPrierePresqueTexte = QuizTextKey('ma_priere', 'presque_texte');
+  static const maPrierePresque = QuizTextKey('ma_priere', 'presque');
+  static const maPriereSansPresseTexte = QuizTextKey(
+    'ma_priere',
+    'sans_presse_texte',
+  );
+  static const maPriereSansPresse = QuizTextKey('ma_priere', 'sans_presse');
+  static const maPriereRythmeTexte = QuizTextKey('ma_priere', 'rythme_texte');
+  static const maPriereRythmeUn = QuizTextKey('ma_priere', 'rythme_un');
+  static const maPriereRythme = QuizTextKey('ma_priere', 'rythme', {'n'});
+  static const maPriereRegle = QuizTextKey('ma_priere', 'regle');
+  static const maPriereRegleTitre = QuizTextKey('ma_priere', 'regle_titre');
+  static const maPriereEtatDemain = QuizTextKey('ma_priere', 'etat_demain');
+  static const maPriereEtatAcquise = QuizTextKey('ma_priere', 'etat_acquise');
+  static const maPriereCompteUne = QuizTextKey('ma_priere', 'compte_une', {
+    'n',
+    'total',
+  });
+  static const maPriereCompte = QuizTextKey('ma_priere', 'compte', {
+    'n',
+    'total',
+  });
+  static const maPriereLigne = QuizTextKey('ma_priere', 'ligne', {
+    'n',
+    'versets',
+  });
+  static const maPriereSousTitre = QuizTextKey('ma_priere', 'sous_titre');
+  static const maPriereTitre = QuizTextKey('ma_priere', 'titre');
   static const reglagesSonsTexte = QuizTextKey('reglages', 'sons_texte');
   static const reglagesSons = QuizTextKey('reglages', 'sons');
   static const memorisationElargirJuz = QuizTextKey(
@@ -2401,6 +2455,32 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    maPriereMessagePartage,
+    maPriereMedailleNom,
+    maPriereTuileFini,
+    maPriereFinComplet,
+    maPriereFinCompte,
+    maPriereBoutonVoir,
+    maPriereBoutonContinuer,
+    maPriereBoutonCommencer,
+    maPriereFiniTexte,
+    maPriereFiniTitre,
+    maPrierePresqueTexte,
+    maPrierePresque,
+    maPriereSansPresseTexte,
+    maPriereSansPresse,
+    maPriereRythmeTexte,
+    maPriereRythmeUn,
+    maPriereRythme,
+    maPriereRegle,
+    maPriereRegleTitre,
+    maPriereEtatDemain,
+    maPriereEtatAcquise,
+    maPriereCompteUne,
+    maPriereCompte,
+    maPriereLigne,
+    maPriereSousTitre,
+    maPriereTitre,
     reglagesSonsTexte,
     reglagesSons,
     memorisationElargirJuz,

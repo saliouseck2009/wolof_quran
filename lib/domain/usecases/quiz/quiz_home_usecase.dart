@@ -15,6 +15,7 @@ import 'collection_usecases.dart';
 import 'daily_question_usecases.dart';
 import 'mastery_usecases.dart';
 import 'memorisation_usecases.dart';
+import 'prayer_goal_usecases.dart';
 import 'quiz_game_usecases.dart';
 import 'recit_overview_usecase.dart';
 
@@ -61,9 +62,12 @@ class QuizHome extends Equatable {
   /// Whether the duel can be played.
   final bool duel;
 
-  /// The surahs whose verses are being learned; null when the path is
-  /// closed.
+  /// The surahs whose verses are being learned, without those of [prayer];
+  /// null when the path is closed.
   final MasteryProgress? mastery;
+
+  /// « Comprendre ma prière »; null when it is closed.
+  final PrayerGoal? prayer;
 
   const QuizHome({
     required this.state,
@@ -78,6 +82,7 @@ class QuizHome extends Equatable {
     this.challengeRecord,
     this.duel = false,
     this.mastery,
+    this.prayer,
   });
 
   @override
@@ -95,6 +100,7 @@ class QuizHome extends Equatable {
     challengeRecord,
     duel,
     mastery,
+    prayer,
   ];
 }
 
@@ -110,6 +116,7 @@ class LoadQuizHomeUseCase {
   final LoadMemorisationUseCase? _memorisation;
   final LoadChallengeUseCase? _challenge;
   final LoadMasteryUseCase? _mastery;
+  final LoadPrayerGoalUseCase? _prayer;
 
   LoadQuizHomeUseCase(
     this._recits,
@@ -121,10 +128,12 @@ class LoadQuizHomeUseCase {
     LoadMemorisationUseCase? memorisation,
     LoadChallengeUseCase? challenge,
     LoadMasteryUseCase? mastery,
+    LoadPrayerGoalUseCase? prayer,
   }) : _collection = collection,
        _memorisation = memorisation,
        _challenge = challenge,
        _mastery = mastery,
+       _prayer = prayer,
        _countDue = CountDueReviewsUseCase(_recits, _progress, _clock),
        _pickDaily = PickDailyQuestionUseCase(_recits, _progress);
 
@@ -140,6 +149,7 @@ class LoadQuizHomeUseCase {
     final answered = daily?.answers.isNotEmpty ?? false;
     final firstVisit =
         !answered && (await _progress.answeredKnowledgeKeys()).isEmpty;
+    final prayer = await _prayer?.call();
     return QuizHome(
       state: firstVisit
           ? QuizHomeState.firstVisit
@@ -173,8 +183,12 @@ class LoadQuizHomeUseCase {
           features.isAvailable(QuizFeature.duel) &&
           await _challenge?.call() != null,
       mastery: features.isAvailable(QuizFeature.mastery)
-          ? await _mastery?.all()
+          // The surahs of the goal have their own tile.
+          ? await _mastery?.all(
+              without: prayer == null ? const [] : PrayerGoal.surahs,
+            )
           : null,
+      prayer: prayer,
     );
   }
 }

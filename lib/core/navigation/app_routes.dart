@@ -36,6 +36,7 @@ import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/prayer_goal_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
@@ -236,6 +237,8 @@ class AppRoutes {
           view: MasteryPage(surah: args.surah),
           settings: settings,
         );
+      case PrayerGoalPage.routeName:
+        return _materialRoute(view: const PrayerGoalPage(), settings: settings);
       case MasteryDiscoverPage.routeName:
         if (args is! MasteryStepArguments) return _errorRoute(settings);
         return _materialRoute(

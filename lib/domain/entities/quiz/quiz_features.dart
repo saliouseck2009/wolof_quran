@@ -13,6 +13,7 @@ enum QuizFeature {
   invocations('invocations', {'invocations'}),
   collection('collection', {'sourates'}),
   mastery('maitrise', {'epreuve', 'sourates'}),
+  prayerGoal('ma_priere', {'epreuve', 'sourates'}),
   memorisation('memorisation', {'memorisation', 'audio', 'sourates'}),
   challenge('defi', {'recits', 'sourates'}),
   duel('duel', {'recits', 'sourates', 'devine'});
@@ -42,6 +43,7 @@ class QuizFeatures {
     QuizFeature.guessSurah,
     QuizFeature.collection,
     QuizFeature.mastery,
+    QuizFeature.prayerGoal,
     QuizFeature.memorisation,
     QuizFeature.challenge,
     QuizFeature.duel,

@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `8060fa4`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `COMMIT_PR1`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -50,6 +50,7 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Accueil du quiz, « Apprendre une sourate » : An-Nas est proposée. Lire les versets, « Je suis prêt », répondre jusqu'à « Étape 1 apprise ! ».
 - [ ] Donner une mauvaise réponse exprès : le verset revient un peu plus tard.
 - [ ] La sourate affiche « Reviens demain » : aucune médaille le jour même.
+- [ ] Accueil du quiz, « Comprendre ma prière » : la page montre onze sourates, « Commencer · Al-Fatiha » ouvre son parcours. Au retour, la barre a avancé. La carte de l'accueil de l'app et le rythme par jour n'apparaissent que pendant le Ramadan.
 - [ ] Choisir une sourate longue (Ya-Sin ou Al-Baqara) : la liste des étapes s'ouvre vite, l'étape 1 a une bonne longueur.
 - [ ] « Les 114 sourates » : apprendre les numéros des sourates 1 à 6.
 - [ ] « Signaler une erreur » sous un résultat : l'e-mail s'ouvre, déjà rempli. Ne pas l'envoyer, ou l'envoyer une fois pour voir.

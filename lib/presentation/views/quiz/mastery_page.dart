@@ -75,11 +75,11 @@ class MasteryPage extends StatelessWidget {
 
   Future<_Path> _load(QuizServices services) async {
     final load = services.mastery!.load;
-    final following = await load.nextAfter(surah);
+    final following = await services.mastery!.following(surah);
     return _Path(
       await load(surah),
       await services.textsRepository.texts(),
-      following == null ? null : (following, await load.nameOf(following)),
+      following,
       QuizFeatures(
         await services.rules.rules(),
       ).isAvailable(QuizFeature.collection),

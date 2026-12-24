@@ -18,6 +18,7 @@ import 'package:wolof_quran/presentation/views/quiz/performance_achievements_pag
 import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/prayer_goal_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
@@ -49,6 +50,7 @@ final quizScreens = <String, (Object?, String)>{
   CollectionPage.routeName: (null, 'Les 114 sourates'),
   SurahCardPage.routeName: (SurahCardArguments(112), 'Al-Ikhlas'),
   MasteryPage.routeName: (SurahCardArguments(36), 'Les étapes'),
+  PrayerGoalPage.routeName: (null, 'Commencer · Al-Fatiha'),
   // The longest verse, alone in its step.
   MasteryDiscoverPage.routeName: (
     MasteryStepArguments(_longestVerse),
@@ -90,7 +92,14 @@ Future<QuizGameHarness> openQuizScreens(
         'devine',
         'memorisation',
       ],
-      enabledGames: {'defi', 'duel', 'collection', 'maitrise', 'memorisation'},
+      enabledGames: {
+        'defi',
+        'duel',
+        'collection',
+        'maitrise',
+        'ma_priere',
+        'memorisation',
+      },
     );
     h.language = language;
     h.settings.value = const QuizSettings(reminderOffered: true);
