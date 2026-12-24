@@ -19,20 +19,9 @@ Files: `textes/traductions/textes_en.json` (screens), `variantes/traductions/rec
 | Notes of « Devine »: `dv-30-facile`, `dv-45-difficile`, `dv-67-moyen`, `dv-84-moyen`, `dv-104-facile` | The French meaning kept where Saheeh differs: “Romans” (Byzantines), “wisdom” (judgement), “lamps” (stars), “his meeting with his Lord” (will meet his exertion), “slander” (scorner and mocker) |
 | Names of the surahs | “The table spread”, “The row”, “The criterion”, “The private rooms”, “The defrauders”, “Mankind”: the usual titles vary from one translation to another |
 
-## Weak points of the French, found while translating
+## Weak points of the French: fixed
 
-Translated as they are. To be fixed in French first, then in English:
-
-- `ibrahim-I01-v2`: the question says *why* they worship statues; verse 21:52 and the explanation say *what* these statues are.
-- `ibrahim-I04-v2`: the choices start with « Vers… », which does not fit « Qui désigne-t-il ? ».
-- `luqman-L07-v1`: « ses parents » refers to nobody named.
-- `sulayman-SL02-v1`: only the right choice starts with « De ».
-- `dhoul-qarnayn-DQ02-v2`: asks for metals, but two choices are wood and stone.
-- `musa-MS08`: the explanation does not say that the staff swallows what the magicians made.
-- `zakariya-ZK02`: the explanation does not give the two reasons asked about.
-- `maryam-M04-v2`: the wrong choice « une source jaillit au pied du tronc » is close to 19:24.
-- `isa-IS04-v1`, `yunus-U01-v1`, `musa-et-al-khidr-KH03-v1`, `shuayb-SB02-v1`: the right choice is clearly the longest.
-- `dv-60-moyen` (« Devine »): the note says « Le verset suivant », but it describes the verse on the screen, 60:9.
+The 10 points found while translating were fixed on 24/12/2026, in French then in English, with the agreement of Saliou: 14 questions of the stories and the note `dv-60-moyen`. The reason and the former text of each question are in its `revue_finale` (`variantes/questions-personnages_v6.json`).
 
 ## Left out in English
 

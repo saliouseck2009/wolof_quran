@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-24T19:51:58",
+ "genere_le": "2026-12-24T20:08:28",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -30,11 +30,11 @@
   },
   {
    "id": "recits",
-   "version": "88cf42b11659",
-   "fichier": "packs/recits-88cf42b11659.json.gz",
-   "sha256_json": "88cf42b11659cc7b626c4863ad08d857c56335b5c29b21383893954d4fa6a657",
-   "octets_gz": 92958,
-   "octets_json": 362798,
+   "version": "d4fd2ff18a16",
+   "fichier": "packs/recits-d4fd2ff18a16.json.gz",
+   "sha256_json": "d4fd2ff18a16d349668e49c95dc8c6253b67d9cf6e1234c0c9e97bafd102e218",
+   "octets_gz": 93029,
+   "octets_json": 363100,
    "requis_des_vague": 1
   },
   {
@@ -57,11 +57,11 @@
   },
   {
    "id": "devine",
-   "version": "ff39f9fb783d",
-   "fichier": "packs/devine-ff39f9fb783d.json.gz",
-   "sha256_json": "ff39f9fb783da3e486c4ec800d0bd6951153b4f3864c14a8ed3bcb18bcd184cf",
-   "octets_gz": 20240,
-   "octets_json": 79536,
+   "version": "3aca78329826",
+   "fichier": "packs/devine-3aca78329826.json.gz",
+   "sha256_json": "3aca783298261a34612641080e24c0d19b6cb3ef6c850893cbf03c4a0112bd78",
+   "octets_gz": 20233,
+   "octets_json": 79526,
    "requis_des_vague": 2
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261224-2f020936"
+ "version_contenu": "20261224-d8657006"
 }

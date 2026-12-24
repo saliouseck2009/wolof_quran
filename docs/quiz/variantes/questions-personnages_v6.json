@@ -2579,7 +2579,7 @@
   "manche_titre": "Les parents et la responsabilité des actes",
   "niveau": 1,
   "question": {
-   "fr": "Si ses parents le poussent à adorer d’autres divinités avec Allah, comment doit-il agir envers eux au quotidien ?"
+   "fr": "Si des parents poussent leur enfant à adorer d’autres divinités avec Allah, comment doit-il agir envers eux au quotidien ?"
   },
   "choix": [
    {
@@ -2634,6 +2634,13 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "« ses parents » ne renvoyait à personne",
+   "avant": {
+    "question": "Si ses parents le poussent à adorer d’autres divinités avec Allah, comment doit-il agir envers eux au quotidien ?"
+   }
   }
  },
  {
@@ -4618,7 +4625,7 @@
   },
   "choix": [
    {
-    "fr": "Dhoun-Noun, « l’homme au poisson »",
+    "fr": "Dhoun-Noun",
     "correct": true
    },
    {
@@ -4631,7 +4638,7 @@
    }
   ],
   "explication": {
-   "fr": "Le verset emploie le surnom Dhoun-Noun. Le tafsir d’Ibn Kathir l’identifie comme Yunus, le prophète du récit du poisson."
+   "fr": "Le verset emploie le surnom Dhoun-Noun, « l’homme au poisson ». Le tafsir d’Ibn Kathir l’identifie comme Yunus, le prophète du récit du poisson."
   },
   "lien": {
    "surah": 21,
@@ -4673,6 +4680,27 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "bonne réponse nettement plus longue ; le sens du surnom passe dans l’explication",
+   "avant": {
+    "explication": "Le verset emploie le surnom Dhoun-Noun. Le tafsir d’Ibn Kathir l’identifie comme Yunus, le prophète du récit du poisson.",
+    "choix": [
+     {
+      "fr": "Dhoun-Noun, « l’homme au poisson »",
+      "correct": true
+     },
+     {
+      "fr": "Dhoul-Qarnayn",
+      "correct": false
+     },
+     {
+      "fr": "Dhoul-Kifl",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {
@@ -5521,7 +5549,7 @@
    }
   ],
   "explication": {
-   "fr": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Plus tôt dans la sourate, Musa avait présenté l’objet de sa main droite comme son bâton."
+   "fr": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite : cela dévorera ce que les magiciens ont fabriqué. Plus tôt dans la sourate, Musa avait présenté cet objet comme son bâton."
   },
   "lien": {
    "surah": 20,
@@ -5568,10 +5596,17 @@
    "decision": "OK"
   },
   "revue_finale": {
-   "date": "2026-12-14",
-   "motif": "« quelques versets plus haut » inexact",
+   "date": "2026-12-24",
+   "motif": "l’explication ne disait pas ce que fait le bâton",
    "avant": {
-    "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Il avait désigné cet objet comme son bâton quelques versets plus haut."
+    "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Plus tôt dans la sourate, Musa avait présenté l’objet de sa main droite comme son bâton."
+   },
+   "precedente": {
+    "date": "2026-12-14",
+    "motif": "« quelques versets plus haut » inexact",
+    "avant": {
+     "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Il avait désigné cet objet comme son bâton quelques versets plus haut."
+    }
    }
   }
  },
@@ -6460,7 +6495,7 @@
     "correct": false
    },
    {
-    "fr": "Ne lui poser aucune question avant qu’il en parle lui-même",
+    "fr": "Ne pas l’interroger avant qu’il en parle",
     "correct": true
    }
   ],
@@ -6503,13 +6538,33 @@
    "decision": "OK"
   },
   "revue_finale": {
-   "date": "2026-12-14",
-   "motif": "Musa est nommé en 18:69",
+   "date": "2026-12-24",
+   "motif": "bonne réponse nettement plus longue que les autres",
    "avant": {
-    "lien": {
-     "surah": 18,
-     "ayah": 70,
-     "ayah_fin": 70
+    "choix": [
+     {
+      "fr": "Ne parler à personne en chemin",
+      "correct": false
+     },
+     {
+      "fr": "Porter toutes ses provisions",
+      "correct": false
+     },
+     {
+      "fr": "Ne lui poser aucune question avant qu’il en parle lui-même",
+      "correct": true
+     }
+    ]
+   },
+   "precedente": {
+    "date": "2026-12-14",
+    "motif": "Musa est nommé en 18:69",
+    "avant": {
+     "lien": {
+      "surah": 18,
+      "ayah": 70,
+      "ayah_fin": 70
+     }
     }
    }
   }
@@ -7220,7 +7275,7 @@
   },
   "choix": [
    {
-    "fr": "Apporter leurs provisions au roi",
+    "fr": "D’apporter leurs provisions au roi",
     "correct": false
    },
    {
@@ -7228,7 +7283,7 @@
     "correct": true
    },
    {
-    "fr": "Attaquer l’armée",
+    "fr": "D’attaquer l’armée",
     "correct": false
    }
   ],
@@ -7270,6 +7325,26 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "seule la bonne réponse commençait par « De »",
+   "avant": {
+    "choix": [
+     {
+      "fr": "Apporter leurs provisions au roi",
+      "correct": false
+     },
+     {
+      "fr": "De rentrer dans leurs demeures",
+      "correct": true
+     },
+     {
+      "fr": "Attaquer l’armée",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {
@@ -8056,7 +8131,7 @@
    }
   ],
   "explication": {
-   "fr": "Allah répond que cela Lui est facile : Il l’a bien créé auparavant, alors qu’il n’était rien."
+   "fr": "Zakariya dit que sa femme est stérile et qu’il est lui-même très âgé. Allah répond que cela Lui est facile : Il l’a créé auparavant, alors qu’il n’était rien."
   },
   "lien": {
    "surah": 19,
@@ -8093,6 +8168,13 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "les deux raisons demandées manquaient dans l’explication (19:8)",
+   "avant": {
+    "explication": "Allah répond que cela Lui est facile : Il l’a bien créé auparavant, alors qu’il n’était rien."
+   }
   }
  },
  {
@@ -8878,7 +8960,7 @@
     "correct": false
    },
    {
-    "fr": "Donner moins que ce qui est dû en pesant ou en mesurant",
+    "fr": "Diminuer les poids et les mesures",
     "correct": true
    },
    {
@@ -8923,6 +9005,26 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "bonne réponse nettement plus longue que les autres (mots de 11:84)",
+   "avant": {
+    "choix": [
+     {
+      "fr": "Vendre trop loin de chez eux",
+      "correct": false
+     },
+     {
+      "fr": "Donner moins que ce qui est dû en pesant ou en mesurant",
+      "correct": true
+     },
+     {
+      "fr": "Refuser de commercer",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {
@@ -9445,7 +9547,7 @@
     "correct": false
    },
    {
-    "fr": "Un messager nommé Ahmad",
+    "fr": "Ahmad",
     "correct": true
    },
    {
@@ -9489,6 +9591,26 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "bonne réponse nettement plus longue que les autres",
+   "avant": {
+    "choix": [
+     {
+      "fr": "Musa",
+      "correct": false
+     },
+     {
+      "fr": "Un messager nommé Ahmad",
+      "correct": true
+     },
+     {
+      "fr": "Yahya",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {
@@ -13243,7 +13365,7 @@
     "correct": false
    },
    {
-    "fr": "Une source jaillit au pied du tronc",
+    "fr": "Des passants accourent pour l’aider",
     "correct": false
    }
   ],
@@ -13292,6 +13414,26 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "mauvais choix trop proche du récit (la source, 19:24)",
+   "avant": {
+    "choix": [
+     {
+      "fr": "Des dattes mûres tombent vers elle",
+      "correct": true
+     },
+     {
+      "fr": "Les branches s’abaissent jusqu’à elle",
+      "correct": false
+     },
+     {
+      "fr": "Une source jaillit au pied du tronc",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {
@@ -13615,7 +13757,7 @@
   "manche_titre": "Face aux idoles",
   "niveau": 1,
   "question": {
-   "fr": "Ibrahim demande à son peuple pourquoi ils adorent des statues. Qui citent-ils en exemple ?"
+   "fr": "Ibrahim interroge les siens sur les statues qu’ils adorent. Qui citent-ils en exemple ?"
   },
   "choix": [
    {
@@ -13690,6 +13832,13 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "« pourquoi » inexact : le verset demande ce que sont les statues (21:52)",
+   "avant": {
+    "question": "Ibrahim demande à son peuple pourquoi ils adorent des statues. Qui citent-ils en exemple ?"
+   }
   }
  },
  {
@@ -13858,15 +14007,15 @@
   },
   "choix": [
    {
-    "fr": "Vers la plus grande des statues",
+    "fr": "La plus grande des statues",
     "correct": true
    },
    {
-    "fr": "Vers les gardiens du lieu",
+    "fr": "Les gardiens du lieu",
     "correct": false
    },
    {
-    "fr": "Vers les anciens du peuple",
+    "fr": "Les anciens du peuple",
     "correct": false
    }
   ],
@@ -13916,10 +14065,30 @@
    "decision": "OK"
   },
   "revue_finale": {
-   "date": "2026-12-14",
-   "motif": "« vers qui renvoie-t-il » ambigu (toutes les statues)",
+   "date": "2026-12-24",
+   "motif": "« Vers… » ne répond pas à « Qui désigne-t-il ? »",
    "avant": {
-    "question": "On demande à Ibrahim s’il a brisé les statues. Vers qui renvoie-t-il les gens ?"
+    "choix": [
+     {
+      "fr": "Vers la plus grande des statues",
+      "correct": true
+     },
+     {
+      "fr": "Vers les gardiens du lieu",
+      "correct": false
+     },
+     {
+      "fr": "Vers les anciens du peuple",
+      "correct": false
+     }
+    ]
+   },
+   "precedente": {
+    "date": "2026-12-14",
+    "motif": "« vers qui renvoie-t-il » ambigu (toutes les statues)",
+    "avant": {
+     "question": "On demande à Ibrahim s’il a brisé les statues. Vers qui renvoie-t-il les gens ?"
+    }
    }
   }
  },
@@ -15865,7 +16034,7 @@
    }
   ],
   "explication": {
-   "fr": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Plus tôt dans la sourate, Musa avait présenté l’objet de sa main droite comme son bâton."
+   "fr": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite : cela dévorera ce que les magiciens ont fabriqué. Plus tôt dans la sourate, Musa avait présenté cet objet comme son bâton."
   },
   "lien": {
    "surah": 20,
@@ -15913,10 +16082,17 @@
    "decision": "OK"
   },
   "revue_finale": {
-   "date": "2026-12-14",
-   "motif": "« quelques versets plus haut » inexact",
+   "date": "2026-12-24",
+   "motif": "l’explication ne disait pas ce que fait le bâton",
    "avant": {
-    "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Il avait désigné cet objet comme son bâton quelques versets plus haut."
+    "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Plus tôt dans la sourate, Musa avait présenté l’objet de sa main droite comme son bâton."
+   },
+   "precedente": {
+    "date": "2026-12-14",
+    "motif": "« quelques versets plus haut » inexact",
+    "avant": {
+     "explication": "Allah dit à Musa de jeter ce qu’il tient dans sa main droite. Il avait désigné cet objet comme son bâton quelques versets plus haut."
+    }
    }
   }
  },
@@ -18693,7 +18869,7 @@
    }
   ],
   "explication": {
-   "fr": "Allah répond que cela Lui est facile : Il l’a bien créé auparavant, alors qu’il n’était rien."
+   "fr": "Zakariya dit que sa femme est stérile et qu’il est lui-même très âgé. Allah répond que cela Lui est facile : Il l’a créé auparavant, alors qu’il n’était rien."
   },
   "lien": {
    "surah": 19,
@@ -18736,6 +18912,13 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "les deux raisons demandées manquaient dans l’explication (19:8)",
+   "avant": {
+    "explication": "Allah répond que cela Lui est facile : Il l’a bien créé auparavant, alors qu’il n’était rien."
+   }
   }
  },
  {
@@ -19828,11 +20011,11 @@
     "correct": true
    },
    {
-    "fr": "Du bronze et du bois",
+    "fr": "Du plomb et de l’étain",
     "correct": false
    },
    {
-    "fr": "Du plomb et de la pierre",
+    "fr": "De l’or et de l’argent",
     "correct": false
    }
   ],
@@ -19880,6 +20063,26 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2026-12-24",
+   "motif": "la question demande des métaux : bois et pierre retirés",
+   "avant": {
+    "choix": [
+     {
+      "fr": "Du fer et du cuivre",
+      "correct": true
+     },
+     {
+      "fr": "Du bronze et du bois",
+      "correct": false
+     },
+     {
+      "fr": "Du plomb et de la pierre",
+      "correct": false
+     }
+    ]
+   }
   }
  },
  {

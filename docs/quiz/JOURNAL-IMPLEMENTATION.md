@@ -543,6 +543,7 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 - Corrigé au passage, en français : « Récit de Gens de la caverne » devient « Récit des Gens de la caverne » (de même « avec les », « sur les »).
 - Vérifié : chaque écran du quiz ouvert en anglais, petit téléphone et grand texte, sans mot français ni débordement ; la médaille d'une sourate obtenue dans les deux langues.
 - Pas vérifié : la lecture par une personne, et l'anglais sur un vrai téléphone.
+- **Français corrigé** (`COMMIT_FR`, accord de Saliou le 24/12) : les 10 points faibles trouvés en traduisant, soit 14 questions des récits et une note de « Devine ». Motif et ancien texte dans `revue_finale`. Dans 20 autres questions des récits, la bonne réponse est nettement la plus longue ; laissées telles quelles : sur les 280, elle est la plus longue 29 % du temps, moins qu'au hasard.
 - **Plus d'oubli silencieux** (T4) : `build_content.py` parcourt chaque pack et signale tout texte français sans anglais à côté, sauf les champs nommés dans `SANS_ANGLAIS` (codes, textes jamais affichés, versets). Ces notes étaient le seul oubli. Et le test des écrans en anglais répond maintenant à la question, puis relit l'écran.
 
 ## Animations du quiz (24/12, demande de Saliou)

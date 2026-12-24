@@ -507,7 +507,7 @@
    "explication": "Allah asks man to be grateful to Him and to his parents."
   },
   "luqman-L07-v1": {
-   "question": "If a person’s parents push him to worship other deities along with Allah, how should he act toward them in daily life?",
+   "question": "If parents push their child to worship other deities along with Allah, how should the child act toward them in daily life?",
    "choix": [
     "Break all ties with them",
     "Do what they ask to avoid conflict",
@@ -779,11 +779,11 @@
   "yunus-U01-v1": {
    "question": "In the Quran, what title is given to the prophet Yunus?",
    "choix": [
-    "Dhun-Nun, “the man of the fish”",
+    "Dhun-Nun",
     "Dhul-Qarnayn",
     "Dhul-Kifl"
    ],
-   "explication": "The verse uses the title Dhun-Nun. Ibn Kathir’s tafsir identifies him as Yunus, the prophet of the story of the fish."
+   "explication": "The verse uses the title Dhun-Nun, “the man of the fish”. Ibn Kathir’s tafsir identifies him as Yunus, the prophet of the story of the fish."
   },
   "yunus-U02-v1": {
    "question": "In the story of Yunus, where does he run away to before being swallowed by the fish?",
@@ -900,7 +900,7 @@
     "It swallows up what the magicians have crafted",
     "It breaks into pieces"
    ],
-   "explication": "Allah tells Musa to throw what is in his right hand. Earlier in the surah, Musa had said that the object in his right hand was his staff."
+   "explication": "Allah tells Musa to throw what is in his right hand: it will swallow up what the magicians have crafted. Earlier in the surah, Musa had said that this object was his staff."
   },
   "musa-MS09-v1": {
    "question": "After seeing the sign of Musa, what do the magicians declare?",
@@ -1024,7 +1024,7 @@
    "choix": [
     "Not to speak to anyone on the way",
     "To carry all his provisions",
-    "Not to ask him about anything until he mentions it himself"
+    "Not to ask him before he mentions it"
    ],
    "explication": "The learned servant tells him to wait until he himself mentions what happens before asking him a question."
   },
@@ -1233,7 +1233,7 @@
     "He already has ten sons",
     "He is in prison"
    ],
-   "explication": "Allah answers that it is easy for Him: He created him before, while he was nothing."
+   "explication": "Zakariya says that his wife is barren and that he himself is very old. Allah answers that it is easy for Him: He created him before, while he was nothing."
   },
   "zakariya-ZK04-v1": {
    "question": "What sign does Allah give Zakariya to confirm the announcement of his son?",
@@ -1338,7 +1338,7 @@
    "question": "For what wrong in trade does the prophet Shuayb particularly reproach his people?",
    "choix": [
     "Selling too far from home",
-    "Giving less than what is due when weighing or measuring",
+    "Decreasing weights and measures",
     "Refusing to trade"
    ],
    "explication": "Shuayb tells them to give full measure and weight in justice, and not to deprive the people of their due."
@@ -1410,7 +1410,7 @@
    "question": "Which messenger does Isa announce after him?",
    "choix": [
     "Musa",
-    "A messenger named Ahmad",
+    "Ahmad",
     "Yahya"
    ],
    "explication": "Isa confirms the Torah that came before him, and brings good tidings of a messenger to come after him, whose name is Ahmad."
@@ -1852,7 +1852,7 @@
    "choix": [
     "Ripe dates drop upon her",
     "The branches bend down to her",
-    "A spring gushes out at the foot of the trunk"
+    "Passersby run to help her"
    ],
    "explication": "Maryam is told to shake the trunk. Ripe, fresh dates are then to drop upon her."
   },
@@ -1893,7 +1893,7 @@
    "explication": "The child says that Allah has enjoined upon him zakah and prayer as long as he remains alive."
   },
   "ibrahim-I01-v2": {
-   "question": "Ibrahim asks his people why they worship statues. Whom do they cite as an example?",
+   "question": "Ibrahim questions his people about the statues they worship. Whom do they cite as an example?",
    "choix": [
     "Their forefathers",
     "Their leaders",
@@ -2160,7 +2160,7 @@
     "A rope thrown by another participant",
     "A wave that reaches the place of the contest"
    ],
-   "explication": "Allah tells Musa to throw what is in his right hand. Earlier in the surah, Musa had said that the object in his right hand was his staff."
+   "explication": "Allah tells Musa to throw what is in his right hand: it will swallow up what the magicians have crafted. Earlier in the surah, Musa had said that this object was his staff."
   },
   "musa-MS09-v2": {
    "question": "After the sign of Musa, who announces that they believe in the Lord of Harun and Musa?",
@@ -2493,7 +2493,7 @@
     "The distance from his family and his coming return",
     "His young age and the lack of a home"
    ],
-   "explication": "Allah answers that it is easy for Him: He created him before, while he was nothing."
+   "explication": "Zakariya says that his wife is barren and that he himself is very old. Allah answers that it is easy for Him: He created him before, while he was nothing."
   },
   "zakariya-ZK04-v2": {
    "question": "Zakariya will not be able to speak to the people for three nights, although he is in good health. Why?",
@@ -2625,8 +2625,8 @@
    "question": "To build his barrier between two mountains, which metals does Dhul-Qarnayn use?",
    "choix": [
     "Iron and copper",
-    "Bronze and wood",
-    "Lead and stone"
+    "Lead and tin",
+    "Gold and silver"
    ],
    "explication": "He has sheets of iron piled up between the two mountains, has them heated, then pours molten copper over them."
   },
