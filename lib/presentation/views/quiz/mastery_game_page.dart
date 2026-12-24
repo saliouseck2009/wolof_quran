@@ -14,6 +14,7 @@ import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
@@ -290,6 +291,11 @@ class _MasteryGameState extends State<_MasteryGame> {
             c.onFill,
           )),
       ],
+      report: QuizReportButton(
+        item: item,
+        contentVersion: state.session.contentVersion,
+        texts: _texts,
+      ),
       continueLabel: _texts.of(
         state.session.current == null
             ? QuizTextKeys.epreuveVoirResultat

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/contact.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -9,7 +10,6 @@ import '../widgets/seasonal/night_sky.dart';
 class PrivacyPolicyPage extends StatelessWidget {
   static const String routeName = '/privacy-policy';
   static const String _lastUpdated = '22/12/2026';
-  static const String _contactEmail = 'saliouseck2009@gmail.com';
   static const String _publisherName = 'Saliou Seck';
   static const String _onlinePolicyUrl =
       'https://www.privacypolicies.com/live/65b14f41-1cbe-4e47-ab04-211ff84a8c42';
@@ -153,7 +153,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              localizations.privacyPolicyContactBody(_contactEmail),
+              localizations.privacyPolicyContactBody(contactEmail),
               style: bodyStyle,
             ),
 

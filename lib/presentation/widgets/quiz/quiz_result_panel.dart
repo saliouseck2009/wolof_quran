@@ -50,6 +50,9 @@ class QuizResultPanel extends StatelessWidget {
   /// The verses of the question, above the explanation.
   final Widget? verse;
 
+  /// « Signaler une erreur », after everything else.
+  final Widget? report;
+
   const QuizResultPanel({
     super.key,
     required this.success,
@@ -68,6 +71,7 @@ class QuizResultPanel extends StatelessWidget {
     this.verse,
     this.onSecondary,
     this.continueIcon,
+    this.report,
   });
 
   /// The height of the screen, for the usual text size, from which the
@@ -216,6 +220,7 @@ class QuizResultPanel extends StatelessWidget {
             ),
           ),
         ],
+        if (report case final report?) ...[const SizedBox(height: 4), report],
       ],
     );
     final button = QuizPrimaryButton(

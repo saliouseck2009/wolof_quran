@@ -17,6 +17,17 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const signalerCopie = QuizTextKey('signaler', 'copie', {'email'});
+  static const signalerCorps = QuizTextKey('signaler', 'corps', {
+    'contenu',
+    'id',
+    'question',
+    'reference',
+    'reponse',
+    'version',
+  });
+  static const signalerObjet = QuizTextKey('signaler', 'objet', {'id'});
+  static const signalerBouton = QuizTextKey('signaler', 'bouton');
   static const badgesCollectionCompleteTexte = QuizTextKey(
     'badges',
     'collection_complete_texte',
@@ -2382,6 +2393,10 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    signalerCopie,
+    signalerCorps,
+    signalerObjet,
+    signalerBouton,
     badgesCollectionCompleteTexte,
     badgesCollectionCompleteTitre,
     collectionCommentConfirmer,

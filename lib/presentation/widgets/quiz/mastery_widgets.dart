@@ -148,6 +148,7 @@ class MasteryAnswer extends StatelessWidget {
     required this.title,
     required this.text,
     required this.cards,
+    required this.report,
     required this.continueLabel,
     required this.onContinue,
   });
@@ -156,6 +157,9 @@ class MasteryAnswer extends StatelessWidget {
   final String title;
   final String text;
   final List<Widget> cards;
+
+  /// « Signaler une erreur ».
+  final Widget report;
   final String continueLabel;
   final VoidCallback onContinue;
 
@@ -172,6 +176,8 @@ class MasteryAnswer extends StatelessWidget {
             QuizResultBanner(right: right, title: title, text: text),
             for (final card in cards)
               Padding(padding: const EdgeInsets.only(top: 12), child: card),
+            const SizedBox(height: 8),
+            report,
           ],
         ),
       ),

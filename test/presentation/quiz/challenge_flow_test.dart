@@ -76,6 +76,7 @@ void main() {
       find.byKey(ValueKey('answer-$index')),
       until: find.byKey(const ValueKey('result-panel')),
     );
+    expect(find.byKey(const ValueKey('quiz-report')), findsOneWidget);
   }
 
   Future<void> right(WidgetTester tester) async {

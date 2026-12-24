@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/config/contact.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/app_info_service.dart';
@@ -22,7 +23,6 @@ class _AboutPageState extends State<AboutPage> {
       'https://tanzil.net/docs/tanzil_project';
   // static const String _audioManifestUrl =
   //     'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main/availability.json';
-  static const String _contactEmail = 'saliouseck2009@gmail.com';
 
   late final Future<String> _appVersionFuture;
 
@@ -114,11 +114,11 @@ class _AboutPageState extends State<AboutPage> {
                   children: [
                     _SourceRow(
                       label: localizations.contactEmailLabel,
-                      value: _contactEmail,
+                      value: contactEmail,
                       onCopy: () => _copyValue(
                         context,
                         localizations,
-                        _contactEmail,
+                        contactEmail,
                         localizations.contactEmailLabel,
                       ),
                     ),

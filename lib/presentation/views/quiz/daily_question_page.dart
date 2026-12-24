@@ -13,6 +13,7 @@ import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -365,6 +366,11 @@ class _DailyResultPanel extends StatelessWidget {
         link.surah,
         link.ayah,
         link.ayahEnd,
+      ),
+      report: QuizReportButton(
+        item: item,
+        contentVersion: start.session.contentVersion,
+        texts: texts,
       ),
       noteTitle: success ? null : dayValidatedText(texts, days, anyway: true),
       note: success ? null : texts.of(QuizTextKeys.questionQdjRevient),

@@ -111,6 +111,7 @@ void main() {
       findsOneWidget,
     );
     if (says != null) expect(find.textContaining(says), findsOneWidget);
+    expect(byKey('quiz-report'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tapAndSettle(tester, goOn, until: until ?? question);
   }

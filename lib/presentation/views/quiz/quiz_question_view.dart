@@ -15,6 +15,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_stepper.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
@@ -461,6 +462,11 @@ class QuizQuestionView extends StatelessWidget {
           : null,
       secondaryLabel: chrome.resultAction?.$1,
       onSecondary: chrome.resultAction?.$2,
+      report: QuizReportButton(
+        item: item,
+        contentVersion: state.session.contentVersion,
+        texts: texts,
+      ),
       continueLabel: texts.of(QuizTextKeys.questionContinuer),
       onContinue: () => context.read<QuizGameCubit>().next(),
     );

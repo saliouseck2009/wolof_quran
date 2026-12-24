@@ -15,6 +15,7 @@ import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
@@ -290,6 +291,12 @@ class _MemorisationGameState extends State<_MemorisationGame> {
                   )),
               ] else
                 card(shown, QuizVerseTone.right),
+              const SizedBox(height: 8),
+              QuizReportButton(
+                item: item,
+                contentVersion: state.session.contentVersion,
+                texts: _texts,
+              ),
             ],
           ),
         ),

@@ -905,5 +905,11 @@
     "collection_complete_texte": "Tous leurs numéros sus par cœur",
     "champion_duel_titre": "Champion du duel",
     "champion_duel_texte": "{n} duels gagnés"
+  },
+  "signaler": {
+    "bouton": "Signaler une erreur",
+    "objet": "Quiz · erreur dans la question {id}",
+    "corps": "Écris ici ce qui ne va pas :\n\n\n\n— À garder, pour retrouver la question —\nQuestion {id} (verset {reference})\n{question}\nRéponse attendue : {reponse}\nContenu {contenu} · Application {version}",
+    "copie": "Aucune messagerie trouvée. Le signalement est copié : envoie-le à {email}."
   }
 }

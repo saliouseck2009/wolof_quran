@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/contact.dart';
 import '../../core/analytics/analytics.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
@@ -21,7 +22,6 @@ import '../widgets/seasonal/night_sky.dart';
 
 class SupportPage extends StatelessWidget {
   static const String routeName = '/support';
-  static const String _contactEmail = 'saliouseck2009@gmail.com';
 
   /// Apple in-app contribution. Off until the App Store Connect product
   /// (`_AppleSupportViewState._productId`), the paid-apps agreement and the
@@ -63,7 +63,7 @@ class SupportPage extends StatelessWidget {
             Localizations.localeOf(context).languageCode,
           ),
           url: config.iosSupportUrl,
-          contactEmail: _contactEmail,
+          contactEmail: contactEmail,
         );
       }
       return _SupportUnavailableOnIosView(
@@ -71,7 +71,7 @@ class SupportPage extends StatelessWidget {
         colorScheme: colorScheme,
         isDark: isDark,
         primary: primary,
-        contactEmail: _contactEmail,
+        contactEmail: contactEmail,
       );
     }
 
@@ -730,7 +730,7 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
                     ],
                     const SizedBox(height: 24),
                     Text(
-                      '${localizations.contactEmailLabel}: ${SupportPage._contactEmail}',
+                      '${localizations.contactEmailLabel}: $contactEmail',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],

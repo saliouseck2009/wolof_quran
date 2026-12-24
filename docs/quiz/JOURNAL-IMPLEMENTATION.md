@@ -498,6 +498,14 @@ Proposition : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 | S1 | Sauvegarde automatique du téléphone | Fait | f5c45b3 | Android : `res/xml/data_extraction_rules.xml` et `backup_rules.xml` ne prennent que la base et les réglages. iPhone : `BackupExclusions` exclut à chaque lancement ce que l'app sait retélécharger. `DownloadedFilesCheck` oublie les sourates dont les fichiers ne sont pas revenus. Essayé sur émulateur et simulateur |
 | S2 | Fichier de sauvegarde | À faire | | Après les tables de la maîtrise |
 
+## Améliorations validées (24/12)
+
+Proposition : `PROPOSITIONS-AMELIORATION.md`.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| I1 | « Signaler une erreur » | Fait (24/12) | `COMMIT_I1` | Bouton discret (`QuizReportButton`) à la fin du résultat de chaque jeu, sauf le Duel (deux joueurs s'enchaînent) et les bonnes réponses du Défi (une seconde à l'écran). Il ouvre un e-mail prérempli vers l'adresse publique de l'app : identifiant de la question, énoncé, réponse attendue, verset, version du contenu et de l'app. Rien ne part sans la personne. Sans messagerie, le texte est copié et l'adresse affichée. L'adresse, écrite dans trois pages, n'est plus qu'à un endroit (`core/config/contact.dart`) |
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1368,6 +1376,10 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `numeros.fiche_en_cours` | En cours d'apprentissage | Numéros des sourates (P5) |
 | `numeros.fiche_a_confirmer` | Su, à confirmer un autre jour | Numéros des sourates (P5) |
 | `numeros.fiche_su` | Su par cœur depuis le {date} | Numéros des sourates (P5) |
+| `signaler.bouton` | Signaler une erreur | Tous les jeux (I1) |
+| `signaler.objet` | Quiz · erreur dans la question {id} | Tous les jeux (I1) |
+| `signaler.corps` | Écris ici ce qui ne va pas : … (question, réponse attendue, versions) | Tous les jeux (I1) |
+| `signaler.copie` | Aucune messagerie trouvée. Le signalement est copié : envoie-le à {email}. | Tous les jeux (I1) |
 
 ## Manques de contenu constatés
 

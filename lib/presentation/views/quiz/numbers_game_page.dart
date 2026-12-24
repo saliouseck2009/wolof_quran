@@ -12,6 +12,7 @@ import '../../../domain/usecases/quiz/numbers_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/number_keypad.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
 import '../../widgets/quiz/surah_number_card.dart';
 import 'collection_page.dart';
@@ -257,6 +258,11 @@ class _NumbersGame extends StatelessWidget {
             QuizTextKeys.epreuveTonChoix,
           ),
       ],
+      report: QuizReportButton(
+        item: item,
+        contentVersion: state.session.contentVersion,
+        texts: _texts,
+      ),
       continueLabel: _texts.of(
         state.session.current == null
             ? QuizTextKeys.epreuveVoirResultat

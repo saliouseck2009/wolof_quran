@@ -187,6 +187,7 @@ void main() {
         until: byKey('mastery-continue'),
       );
       expect(byKey('number-$surah'), findsOneWidget);
+      expect(byKey('quiz-report'), findsOneWidget);
       expect(byKey('number-${100 + surah}'), i == 2 ? findsOne : findsNothing);
       expect(
         find.text(i == 2 ? 'Pas cette fois' : 'Bonne réponse !'),

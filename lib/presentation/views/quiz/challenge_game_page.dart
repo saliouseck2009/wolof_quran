@@ -15,6 +15,7 @@ import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
+import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
@@ -407,6 +408,11 @@ class _ChallengeState extends State<_Challenge> {
               final n => _texts.of(QuizTextKeys.defiResteVies, {'n': n}),
             },
       note: _texts.of(QuizTextKeys.defiIraRevision),
+      report: QuizReportButton(
+        item: item,
+        contentVersion: state.session.contentVersion,
+        texts: _texts,
+      ),
       continueLabel: _texts.of(QuizTextKeys.questionContinuer),
       onContinue: _cubit.next,
     );
