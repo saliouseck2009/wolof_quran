@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/analytics/analytics_service.dart';
+import 'package:wolof_quran/core/config/app_links.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
 import 'package:wolof_quran/presentation/cubits/analytics_consent_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/language_cubit.dart';
@@ -204,6 +206,38 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(languageCubit.state.languageCode, 'en');
+    });
+
+    testWidgets('shares the link to download the app', (tester) async {
+      const channel = MethodChannel('dev.fluttercommunity.plus/share');
+      final calls = <MethodCall>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        return '';
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      await pumpPage(tester);
+
+      final row = find.widgetWithText(
+        SettingsMenuItem,
+        "Partager l'application",
+      );
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pump();
+
+      final shared = Map<String, Object?>.from(calls.single.arguments as Map);
+      expect(calls.single.method, 'share');
+      expect(shared['text'], contains('Coran Wolof'));
+      expect(shared['text'], endsWith('\n\n${AppLinks.downloadPageUrl}'));
+      // Without the position of the row, the sheet does not open on iPad.
+      final rect = tester.getRect(row);
+      expect(shared['originX'], rect.left);
+      expect(shared['originY'], rect.top);
+      expect(shared['originWidth'], rect.width);
+      expect(shared['originHeight'], rect.height);
     });
 
     testWidgets('the menu fits with enlarged text', (tester) async {

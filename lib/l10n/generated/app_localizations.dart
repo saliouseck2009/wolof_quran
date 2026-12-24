@@ -1822,13 +1822,25 @@ abstract class AppLocalizations {
   /// **'Your contribution helps keep Wolof Quran free for everyone. Sharing the app with your loved ones is another great way to support it.'**
   String get supportThankYouBody;
 
-  /// Button on the thank-you view
+  /// Shares the app: row of the settings, button on the thank-you view
   ///
   /// In en, this message translates to:
   /// **'Share the app'**
   String get supportShareApp;
 
-  /// Text shared with the store links from the thank-you view
+  /// Subtitle of the row that shares the app, in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Help someone close to you discover it'**
+  String get shareAppSubtitle;
+
+  /// What the row that shares the app does
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get shareAppValue;
+
+  /// Text shared with the link to download the app
   ///
   /// In en, this message translates to:
   /// **'I use Wolof Quran to read and listen to the Quran with Wolof translation. Give it a try!'**

@@ -997,6 +997,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supportShareApp => 'Partager l\'application';
 
   @override
+  String get shareAppSubtitle => 'Faites-la découvrir à un proche';
+
+  @override
+  String get shareAppValue => 'Envoyer le lien';
+
+  @override
   String get supportShareText =>
       'J\'utilise Coran Wolof pour lire et écouter le Coran avec la traduction en wolof. Essayez-la !';
 

@@ -1232,11 +1232,19 @@
   },
   "supportShareApp": "Share the app",
   "@supportShareApp": {
-    "description": "Button on the thank-you view"
+    "description": "Shares the app: row of the settings, button on the thank-you view"
+  },
+  "shareAppSubtitle": "Help someone close to you discover it",
+  "@shareAppSubtitle": {
+    "description": "Subtitle of the row that shares the app, in the settings"
+  },
+  "shareAppValue": "Send the link",
+  "@shareAppValue": {
+    "description": "What the row that shares the app does"
   },
   "supportShareText": "I use Wolof Quran to read and listen to the Quran with Wolof translation. Give it a try!",
   "@supportShareText": {
-    "description": "Text shared with the store links from the thank-you view"
+    "description": "Text shared with the link to download the app"
   },
   "supportContributeAgain": "Contribute again",
   "@supportContributeAgain": {

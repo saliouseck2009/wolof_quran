@@ -974,6 +974,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportShareApp => 'مشاركة التطبيق';
 
   @override
+  String get shareAppSubtitle => 'عرّف به أحد أقاربك';
+
+  @override
+  String get shareAppValue => 'إرسال الرابط';
+
+  @override
   String get supportShareText =>
       'أستخدم تطبيق القرآن بالولوف لقراءة القرآن والاستماع إليه مع الترجمة بالولوف. جرّبه!';
 

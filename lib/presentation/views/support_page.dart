@@ -5,17 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/contact.dart';
 import '../../core/analytics/analytics.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
-import '../../core/config/app_links.dart';
 import '../../data/datasources/remote_config_service.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../service_locator.dart';
+import '../utils/share_app.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/app_loader.dart';
 import '../widgets/seasonal/night_sky.dart';
@@ -651,11 +650,7 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
           ),
           child: _thanked
               ? _ThankYouView(
-                  onShare: () => Share.share(
-                    '${localizations.supportShareText}\n\n'
-                    'Android: ${AppLinks.playStoreUrl}\n'
-                    'iOS: ${AppLinks.appStoreUrl}',
-                  ),
+                  onShare: () => shareApp(context),
                   onMore: () => setState(() => _thanked = false),
                 )
               : Column(

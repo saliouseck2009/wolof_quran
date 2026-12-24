@@ -6,4 +6,9 @@ class AppLinks {
       'https://play.google.com/store/apps/details?id=com.saliouseck.wolofquran&hl=fr';
   static const appStoreUrl =
       'https://apps.apple.com/sn/app/coran-wolof/id6761394820?l=fr-FR';
+
+  /// One link for everyone: the page leads to the right store
+  /// (`docs/telecharger`).
+  static const downloadPageUrl =
+      'https://saliouseck2009.github.io/wolof_quran/telecharger/';
 }
