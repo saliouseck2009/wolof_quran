@@ -93,6 +93,9 @@ class MasteryRules extends Equatable {
   /// A check asks at most this many questions.
   final int checkMax;
 
+  /// Surahs learned together for their numbers.
+  final int numberGroup;
+
   const MasteryRules({
     this.stepVerses = 7,
     this.stepWords = 90,
@@ -102,6 +105,7 @@ class MasteryRules extends Equatable {
     this.confirmationMax = 20,
     this.checkDays = const [30, 90, 180],
     this.checkMax = 10,
+    this.numberGroup = 6,
   });
 
   @override
@@ -114,6 +118,7 @@ class MasteryRules extends Equatable {
     confirmationMax,
     checkDays,
     checkMax,
+    numberGroup,
   ];
 }
 

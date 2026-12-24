@@ -14,6 +14,7 @@ import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/duel_usecases.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
+import '../../../domain/usecases/quiz/numbers_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/usecases/quiz/badge_usecases.dart';
@@ -51,6 +52,7 @@ class QuizServices {
   final LoadRecitOverviewUseCase recitOverview;
   final LoadCollectionUseCase? collection;
   final StartCollectionUseCase? startCollection;
+  final NumbersServices? numbers;
   final MasteryServices? mastery;
   final MemorisationServices? memorisation;
   final ChallengeServices? challenge;
@@ -79,6 +81,7 @@ class QuizServices {
     required this.recitOverview,
     this.collection,
     this.startCollection,
+    this.numbers,
     this.mastery,
     this.memorisation,
     this.challenge,
@@ -101,6 +104,19 @@ class QuizServices {
       vibrations: quizSettings.vibrations,
     );
   }
+}
+
+/// What learning the numbers of the surahs uses besides the engine.
+class NumbersServices {
+  final MasteryRepository repository;
+  final StartNumbersUseCase start;
+  final RecordNumberAnswerUseCase record;
+
+  const NumbersServices({
+    required this.repository,
+    required this.start,
+    required this.record,
+  });
 }
 
 /// What the mastery path uses besides the engine.

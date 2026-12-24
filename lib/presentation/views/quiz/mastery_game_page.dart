@@ -9,10 +9,10 @@ import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
+import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
-import '../../widgets/quiz/quiz_result_banner.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
 import 'collection_page.dart';
@@ -73,7 +73,7 @@ class MasteryGamePage extends StatelessWidget {
       },
       builder: (context, game, _) {
         final session = game.session;
-        if (session == null) return const _NothingToAsk();
+        if (session == null) return const NothingToAsk();
         return BlocProvider(
           create: (_) => QuizGameCubit(
             session,
@@ -86,29 +86,6 @@ class MasteryGamePage extends StatelessWidget {
       },
     );
   }
-}
-
-/// Everything was answered since the button was drawn: back to the page
-/// that knows it.
-class _NothingToAsk extends StatefulWidget {
-  const _NothingToAsk();
-
-  @override
-  State<_NothingToAsk> createState() => _NothingToAskState();
-}
-
-class _NothingToAskState extends State<_NothingToAsk> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) Navigator.of(context).maybePop();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(backgroundColor: QuizColors.of(context).background);
 }
 
 class _Game {
@@ -210,32 +187,13 @@ class _MasteryGameState extends State<_MasteryGame> {
     );
   }
 
-  /// The verses learned: the turns grow with each mistake, and would never
-  /// seem to end.
-  Widget _progress(BuildContext context, QuizGameState state) {
-    final c = QuizColors.of(context);
-    final learned = learnedInGame(state.session, _game.stepVerses);
-    return Column(
-      key: const ValueKey('mastery-progress'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        MasteryBar(
-          learned: learned / _game.stepVerses,
-          confirmed: learned / _game.stepVerses,
-          track: c.track,
-        ),
-        const SizedBox(height: 4),
-        Text(
-          _learned(state.session),
-          style: QuizTextStyles.poppins(
-            size: 12.5,
-            weight: FontWeight.w600,
-            color: c.inkSecondary,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget _progress(BuildContext context, QuizGameState state) =>
+      MasteryGameProgress(
+        key: const ValueKey('mastery-progress'),
+        learned: learnedInGame(state.session, _game.stepVerses),
+        total: _game.stepVerses,
+        text: _learned(state.session),
+      );
 
   /// The verse asked about: in Arabic (format A) or its translation.
   Widget _verse(BuildContext context, QuizItem item) {
@@ -294,82 +252,53 @@ class _MasteryGameState extends State<_MasteryGame> {
 
     Widget card(int i, QuizVerseTone tone, (String, Color, Color) badge) {
       final [surah, ayah] = refs[i].split(':').map(int.parse).toList();
-      return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: QuizVerseCard(
-          key: ValueKey('verse-${refs[i]}'),
-          surah: surah,
-          ayah: ayah,
-          // The verses of a surah of three are completed by another's.
-          reference: surah == item.link.surah
-              ? '${_game.name} · ${refs[i]}'
-              : '${quran.getSurahName(surah)} · ${refs[i]}',
-          french: _game.translation[refs[i]],
-          texts: _texts,
-          audio: _audio,
-          tone: tone,
-          badges: [badge],
-        ),
+      return QuizVerseCard(
+        key: ValueKey('verse-${refs[i]}'),
+        surah: surah,
+        ayah: ayah,
+        // The verses of a surah of three are completed by another's.
+        reference: surah == item.link.surah
+            ? '${_game.name} · ${refs[i]}'
+            : '${quran.getSurahName(surah)} · ${refs[i]}',
+        french: _game.translation[refs[i]],
+        texts: _texts,
+        audio: _audio,
+        tone: tone,
+        badges: [badge],
       );
     }
 
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            key: ValueKey('result-${state.number}'),
-            padding: QuizLayout.padding(
-              context,
-              const EdgeInsets.fromLTRB(20, 4, 20, 8),
-            ),
-            children: [
-              QuizResultBanner(
-                right: right,
-                title: _texts.of(
-                  right
-                      ? QuizTextKeys.epreuveResultatBon
-                      : QuizTextKeys.epreuveResultatFaux,
-                ),
-                text: _consequence(state, item, right),
-              ),
-              card(item.correctIndex, QuizVerseTone.right, (
-                _texts.of(QuizTextKeys.epreuveBonneReponse),
-                c.success,
-                c.onFill,
-              )),
-              if (!right && chosen != null)
-                card(chosen, QuizVerseTone.wrong, (
-                  _texts.of(QuizTextKeys.epreuveTonChoix),
-                  c.error,
-                  c.onFill,
-                )),
-            ],
-          ),
-        ),
-        QuizColumn(
-          padding: EdgeInsets.fromLTRB(
-            20,
-            8,
-            20,
-            16 + MediaQuery.paddingOf(context).bottom,
-          ),
-          child: SizedBox(
-            width: double.infinity,
-            child: QuizPrimaryButton(
-              key: const ValueKey('mastery-continue'),
-              label: _texts.of(
-                state.session.current == null
-                    ? QuizTextKeys.epreuveVoirResultat
-                    : QuizTextKeys.epreuveSuivante,
-              ),
-              onPressed: () {
-                _audio?.stop();
-                context.read<QuizGameCubit>().next();
-              },
-            ),
-          ),
-        ),
+    return MasteryAnswer(
+      key: ValueKey('result-${state.number}'),
+      right: right,
+      title: _texts.of(
+        right
+            ? QuizTextKeys.epreuveResultatBon
+            : QuizTextKeys.epreuveResultatFaux,
+      ),
+      text: _consequence(state, item, right),
+      cards: [
+        card(item.correctIndex, QuizVerseTone.right, (
+          _texts.of(QuizTextKeys.epreuveBonneReponse),
+          c.success,
+          c.onFill,
+        )),
+        if (!right && chosen != null)
+          card(chosen, QuizVerseTone.wrong, (
+            _texts.of(QuizTextKeys.epreuveTonChoix),
+            c.error,
+            c.onFill,
+          )),
       ],
+      continueLabel: _texts.of(
+        state.session.current == null
+            ? QuizTextKeys.epreuveVoirResultat
+            : QuizTextKeys.epreuveSuivante,
+      ),
+      onContinue: () {
+        _audio?.stop();
+        context.read<QuizGameCubit>().next();
+      },
     );
   }
 
@@ -592,7 +521,6 @@ class _Report extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
     final _End(:texts, :surah, :stage, :missed) = end;
     final next = masteryNextRoute(surah);
     final left = surah.total - surah.confirmed;
@@ -618,138 +546,52 @@ class _Report extends StatelessWidget {
     final goesOn =
         next != null &&
         (stage != MasteryStage.upkeep || surah.next == MasteryNextKind.check);
-    return Scaffold(
-      backgroundColor: c.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: QuizLayout.padding(
-                  context,
-                  const EdgeInsets.fromLTRB(24, 36, 24, 12),
-                ),
-                children: [
-                  Center(
-                    child: CircleAvatar(
-                      radius: 44,
-                      backgroundColor: missed.isEmpty ? c.success : c.gold,
-                      child: Icon(
-                        missed.isEmpty
-                            ? Icons.check_rounded
-                            : Icons.refresh_rounded,
-                        size: 52,
-                        color: missed.isEmpty ? c.onFill : c.goldInk,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 26,
-                      weight: FontWeight.w800,
-                      color: c.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    text,
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.poppins(
-                      size: 15,
-                      color: c.inkBody,
-                      height: 1.45,
-                    ),
-                  ),
-                  if (stage != MasteryStage.upkeep) ...[
-                    const SizedBox(height: 20),
-                    MasteryBar(
-                      learned: surah.learned / surah.total,
-                      confirmed: surah.confirmed / surah.total,
-                      track: c.track,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      stage == MasteryStage.practice
-                          ? learnedText(texts, surah.learned, surah.total)
-                          : confirmedText(texts, surah.confirmed, surah.total),
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        color: c.inkSecondary,
-                      ),
-                    ),
-                  ],
-                  // An exercise ends with everything learned.
-                  if (stage != MasteryStage.practice && missed.isNotEmpty) ...[
-                    const SizedBox(height: 22),
-                    Text(
-                      texts.of(
-                        stage == MasteryStage.confirmation
-                            ? QuizTextKeys.maitriseFinReapprendre
-                            : QuizTextKeys.maitriseFinDemain,
-                      ),
-                      style: QuizTextStyles.poppins(
-                        size: 15,
-                        weight: FontWeight.w700,
-                        color: c.ink,
-                      ),
-                    ),
-                    for (final ayah in missed)
-                      _MissedVerse(
-                        label: texts.of(QuizTextKeys.epreuveVersetCourt, {
-                          'n': ayah,
-                        }),
-                        text: end.translation['${surah.surah}:$ayah']!,
-                      ),
-                  ],
-                ],
-              ),
+    return MasteryReport(
+      success: missed.isEmpty,
+      title: title,
+      text: text,
+      details: [
+        if (stage != MasteryStage.upkeep)
+          MasteryReportBar(
+            learned: surah.learned / surah.total,
+            confirmed: surah.confirmed / surah.total,
+            text: stage == MasteryStage.practice
+                ? learnedText(texts, surah.learned, surah.total)
+                : confirmedText(texts, surah.confirmed, surah.total),
+          ),
+        // An exercise ends with everything learned.
+        if (stage != MasteryStage.practice && missed.isNotEmpty) ...[
+          MasteryReportTitle(
+            texts.of(
+              stage == MasteryStage.confirmation
+                  ? QuizTextKeys.maitriseFinReapprendre
+                  : QuizTextKeys.maitriseFinDemain,
             ),
-            QuizColumn(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (goesOn) ...[
-                    QuizPrimaryButton(
-                      key: const ValueKey('mastery-go-on'),
-                      label: texts.of(switch (surah.next) {
-                        MasteryNextKind.discover || MasteryNextKind.practise
-                            when stage == MasteryStage.practice =>
-                          QuizTextKeys.maitriseFinEtapeSuivante,
-                        MasteryNextKind.practise
-                            when surah.openStep!.step.verses.any(
-                              missed.contains,
-                            ) =>
-                          QuizTextKeys.maitriseFinReapprendreBouton,
-                        _ => QuizTextKeys.maitriseFinContinuer,
-                      }),
-                      onPressed: () => Navigator.of(
-                        context,
-                      ).pushReplacementNamed(next.$1, arguments: next.$2),
-                    ),
-                    const SizedBox(height: 6),
-                    QuizTextButton(
-                      key: const ValueKey('mastery-back'),
-                      label: texts.of(QuizTextKeys.maitriseFinRetour),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ] else
-                    QuizPrimaryButton(
-                      key: const ValueKey('mastery-back'),
-                      label: texts.of(QuizTextKeys.maitriseFinRetour),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                ],
-              ),
+          ),
+          for (final ayah in missed)
+            _MissedVerse(
+              label: texts.of(QuizTextKeys.epreuveVersetCourt, {'n': ayah}),
+              text: end.translation['${surah.surah}:$ayah']!,
             ),
-          ],
-        ),
-      ),
+        ],
+      ],
+      goOn: goesOn
+          ? (
+              texts.of(switch (surah.next) {
+                MasteryNextKind.discover || MasteryNextKind.practise
+                    when stage == MasteryStage.practice =>
+                  QuizTextKeys.maitriseFinEtapeSuivante,
+                MasteryNextKind.practise
+                    when surah.openStep!.step.verses.any(missed.contains) =>
+                  QuizTextKeys.maitriseFinReapprendreBouton,
+                _ => QuizTextKeys.maitriseFinContinuer,
+              }),
+              () => Navigator.of(
+                context,
+              ).pushReplacementNamed(next.$1, arguments: next.$2),
+            )
+          : null,
+      backLabel: texts.of(QuizTextKeys.maitriseFinRetour),
     );
   }
 }

@@ -13,6 +13,7 @@ String badgeTitle(QuizTexts texts, QuizBadge badge) => texts.of(switch (badge) {
   QuizBadge.memory => QuizTextKeys.badgesMemoireSolideTitre,
   QuizBadge.oneMonth => QuizTextKeys.badgesUnMoisTitre,
   QuizBadge.halfCollection => QuizTextKeys.badgesDemiCollectionTitre,
+  QuizBadge.fullCollection => QuizTextKeys.badgesCollectionCompleteTitre,
   QuizBadge.duelChampion => QuizTextKeys.badgesChampionDuelTitre,
 });
 
@@ -35,6 +36,9 @@ String badgeText(QuizTexts texts, QuizBadge badge, BadgeRules rules) =>
       QuizBadge.halfCollection => texts.of(
         QuizTextKeys.badgesDemiCollectionTexte,
         {'n': rules.completedSurahs},
+      ),
+      QuizBadge.fullCollection => texts.of(
+        QuizTextKeys.badgesCollectionCompleteTexte,
       ),
       QuizBadge.duelChampion => texts.of(QuizTextKeys.badgesChampionDuelTexte, {
         'n': rules.duelsWon,
@@ -71,6 +75,7 @@ class BadgeIcon extends StatelessWidget {
         const Color(0xFF00695F),
         Icons.grid_view_rounded,
       ),
+      QuizBadge.fullCollection => (const Color(0xFFB8860B), Icons.apps_rounded),
       QuizBadge.duelChampion => (
         const Color(0xFF8A4B2A),
         Icons.people_alt_rounded,

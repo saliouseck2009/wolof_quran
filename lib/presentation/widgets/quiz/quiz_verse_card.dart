@@ -11,6 +11,20 @@ import 'quiz_text_styles.dart';
 
 enum QuizVerseTone { plain, right, wrong }
 
+/// The card of an answer: outlined when it was right or wrong.
+BoxDecoration quizVerseDecoration(QuizColors c, QuizVerseTone tone) {
+  final (border, fill) = switch (tone) {
+    QuizVerseTone.plain => (null, c.surface),
+    QuizVerseTone.right => (c.success, c.rightCard),
+    QuizVerseTone.wrong => (c.error, c.wrongCard),
+  };
+  return BoxDecoration(
+    color: fill,
+    borderRadius: BorderRadius.circular(20),
+    border: border == null ? null : Border.all(color: border, width: 2),
+  );
+}
+
 /// A verse to read after an answer: its reference, its texts, its
 /// recitation and, when its surah is downloaded, its tafsir.
 class QuizVerseCard extends StatelessWidget {
@@ -44,18 +58,9 @@ class QuizVerseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final (border, fill) = switch (tone) {
-      QuizVerseTone.plain => (null, c.surface),
-      QuizVerseTone.right => (c.success, c.rightCard),
-      QuizVerseTone.wrong => (c.error, c.wrongCard),
-    };
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(20),
-        border: border == null ? null : Border.all(color: border, width: 2),
-      ),
+      decoration: quizVerseDecoration(c, tone),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

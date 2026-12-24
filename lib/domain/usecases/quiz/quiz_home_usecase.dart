@@ -48,9 +48,8 @@ class QuizHome extends Equatable {
   final RecitsList recits;
   final QuizFeatures features;
 
-  /// Surahs complete in the collection; null when its content is not
-  /// installed.
-  final int? completedSurahs;
+  /// The 114 surahs; null when their content is not installed.
+  final SurahCollection? collection;
 
   /// The zone worked last and its success, with the names of the surahs.
   final (MemoZone, MemoSuccess, Map<int, String>)? memorisation;
@@ -74,7 +73,7 @@ class QuizHome extends Equatable {
     required this.dailyOutcome,
     required this.recits,
     required this.features,
-    this.completedSurahs,
+    this.collection,
     this.memorisation,
     this.challengeRecord,
     this.duel = false,
@@ -90,7 +89,7 @@ class QuizHome extends Equatable {
     dailyOutcome,
     recits,
     features,
-    completedSurahs,
+    collection,
     memorisation?.$1,
     memorisation?.$2,
     challengeRecord,
@@ -157,8 +156,8 @@ class LoadQuizHomeUseCase {
       dailyOutcome: answered ? daily!.answers.first.outcome : null,
       recits: await LoadRecitsListUseCase(_recits, _progress)(),
       features: features,
-      completedSurahs: features.isAvailable(QuizFeature.collection)
-          ? (await _collection?.call())?.completedCount
+      collection: features.isAvailable(QuizFeature.collection)
+          ? await _collection?.call()
           : null,
       memorisation: features.isAvailable(QuizFeature.memorisation)
           ? await _memorisation?.lastZone()

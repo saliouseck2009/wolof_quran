@@ -9,7 +9,6 @@ import '../../../core/quiz/quiz_config.dart';
 import '../../../domain/entities/practice/practice_summary.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
-import '../../../domain/entities/quiz/surah_facts_catalog.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
@@ -26,6 +25,7 @@ import 'collection_page.dart';
 import 'duel_page.dart';
 import 'mastery_page.dart';
 import 'mastery_texts.dart';
+import 'numbers_texts.dart';
 import 'memorisation_page.dart';
 import 'performance_achievements_page.dart';
 import 'performance_page.dart';
@@ -297,14 +297,18 @@ class _HomeView extends StatelessWidget {
                           subtitle: texts.of(QuizTextKeys.jeuxDuelSousTitre),
                           onTap: () => open(DuelPage.routeName),
                         ),
-                      if (home.completedSurahs != null)
+                      if (home.collection case final collection?)
                         QuizGameCard(
                           key: const ValueKey('home-collection'),
                           icon: Icons.grid_view_rounded,
                           title: texts.of(QuizTextKeys.jeuxCollectionTitre),
-                          subtitle:
-                              '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
-                              '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': home.completedSurahs!, 'total': SurahFactsCatalog.surahCount})}',
+                          subtitle: collection.toConfirm > 0
+                              ? numbersToConfirmText(
+                                  texts,
+                                  collection.toConfirm,
+                                )
+                              : '${texts.of(QuizTextKeys.jeuxCollectionSousTitre)} · '
+                                    '${texts.of(QuizTextKeys.collectionTuileCompte, {'n': collection.completedCount, 'total': collection.total})}',
                           onTap: () => open(CollectionPage.routeName),
                         ),
                       if (features.isAvailable(QuizFeature.memorisation))

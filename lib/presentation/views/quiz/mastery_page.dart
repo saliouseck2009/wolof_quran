@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
+import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
@@ -268,44 +269,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// The verses confirmed, over those learned, in a pale gold.
-class MasteryBar extends StatelessWidget {
-  const MasteryBar({
-    super.key,
-    required this.learned,
-    required this.confirmed,
-    required this.track,
-  });
-
-  final double learned;
-  final double confirmed;
-  final Color track;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
-    Widget bar(double value, Color color, Color background) =>
-        LinearProgressIndicator(
-          value: value,
-          minHeight: 10,
-          color: color,
-          backgroundColor: background,
-        );
-    // The texts under it say the same thing.
-    return ExcludeSemantics(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(5),
-        child: Stack(
-          children: [
-            bar(learned, c.gold.withValues(alpha: 0.45), track),
-            bar(confirmed, c.gold, Colors.transparent),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// The rule at the start, then what waits.
 class _Message extends StatelessWidget {
   const _Message({required this.path});
@@ -314,7 +277,6 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = QuizColors.of(context);
     final _Path(:surah, :texts) = path;
     final (IconData, String?, String)? message = switch (surah.next) {
       MasteryNextKind.confirm => (
@@ -359,39 +321,11 @@ class _Message extends StatelessWidget {
     final (icon, title, text) = message;
     return QuizColumn(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-      child: Container(
+      child: MasteryNote(
         key: ValueKey('mastery-message-${surah.next.name}'),
-        padding: const EdgeInsets.all(16),
-        decoration: quizCardDecoration(c),
-        child: Row(
-          children: [
-            Icon(icon, color: c.goldStroke, size: 30),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (title != null)
-                    Text(
-                      title,
-                      style: QuizTextStyles.poppins(
-                        weight: FontWeight.w700,
-                        color: c.ink,
-                      ),
-                    ),
-                  Text(
-                    text,
-                    style: QuizTextStyles.poppins(
-                      size: 14,
-                      color: c.inkBody,
-                      height: 1.45,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+        icon: icon,
+        title: title,
+        text: text,
       ),
     );
   }

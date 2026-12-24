@@ -17,6 +17,148 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const badgesCollectionCompleteTexte = QuizTextKey(
+    'badges',
+    'collection_complete_texte',
+  );
+  static const badgesCollectionCompleteTitre = QuizTextKey(
+    'badges',
+    'collection_complete_titre',
+  );
+  static const collectionCommentConfirmer = QuizTextKey(
+    'collection',
+    'comment_confirmer',
+  );
+  static const collectionCommentExercer = QuizTextKey(
+    'collection',
+    'comment_exercer',
+  );
+  static const collectionCommentApprendre = QuizTextKey(
+    'collection',
+    'comment_apprendre',
+    {'n'},
+  );
+  static const numerosFicheSu = QuizTextKey('numeros', 'fiche_su', {'date'});
+  static const numerosFicheAConfirmer = QuizTextKey(
+    'numeros',
+    'fiche_a_confirmer',
+  );
+  static const numerosFicheEnCours = QuizTextKey('numeros', 'fiche_en_cours');
+  static const numerosFicheApprendre = QuizTextKey(
+    'numeros',
+    'fiche_apprendre',
+  );
+  static const numerosFinRetour = QuizTextKey('numeros', 'fin_retour');
+  static const numerosFinDemain = QuizTextKey('numeros', 'fin_demain');
+  static const numerosFinReapprendreBouton = QuizTextKey(
+    'numeros',
+    'fin_reapprendre_bouton',
+  );
+  static const numerosFinCompteUn = QuizTextKey('numeros', 'fin_compte_un', {
+    'n',
+    'total',
+  });
+  static const numerosFinCompte = QuizTextKey('numeros', 'fin_compte', {
+    'n',
+    'total',
+  });
+  static const numerosFinConfirmesUn = QuizTextKey(
+    'numeros',
+    'fin_confirmes_un',
+  );
+  static const numerosFinConfirmes = QuizTextKey('numeros', 'fin_confirmes', {
+    'n',
+  });
+  static const numerosFinGroupeSuivant = QuizTextKey(
+    'numeros',
+    'fin_groupe_suivant',
+  );
+  static const numerosFinGroupeTexte = QuizTextKey(
+    'numeros',
+    'fin_groupe_texte',
+  );
+  static const numerosFinGroupeTitre = QuizTextKey(
+    'numeros',
+    'fin_groupe_titre',
+    {'debut', 'fin'},
+  );
+  static const numerosFauxVerifie = QuizTextKey('numeros', 'faux_verifie');
+  static const numerosFauxConfirme = QuizTextKey('numeros', 'faux_confirme');
+  static const numerosFauxExercice = QuizTextKey('numeros', 'faux_exercice');
+  static const numerosBonConfirme = QuizTextKey('numeros', 'bon_confirme', {
+    'sourate',
+  });
+  static const numerosBonEncore = QuizTextKey('numeros', 'bon_encore');
+  static const numerosBonSu = QuizTextKey('numeros', 'bon_su');
+  static const numerosSaisieValider = QuizTextKey('numeros', 'saisie_valider');
+  static const numerosSaisieEffacer = QuizTextKey('numeros', 'saisie_effacer');
+  static const numerosSaisieAide = QuizTextKey('numeros', 'saisie_aide');
+  static const numerosCarteVerification = QuizTextKey(
+    'numeros',
+    'carte_verification',
+  );
+  static const numerosCarteConfirmation = QuizTextKey(
+    'numeros',
+    'carte_confirmation',
+  );
+  static const numerosDecouvrirTexte = QuizTextKey(
+    'numeros',
+    'decouvrir_texte',
+  );
+  static const numerosSens = QuizTextKey('numeros', 'sens');
+  static const numerosBoutonVerifier = QuizTextKey(
+    'numeros',
+    'bouton_verifier',
+  );
+  static const numerosBoutonConfirmer = QuizTextKey(
+    'numeros',
+    'bouton_confirmer',
+  );
+  static const numerosBoutonReprendre = QuizTextKey(
+    'numeros',
+    'bouton_reprendre',
+    {'debut', 'fin'},
+  );
+  static const numerosBoutonExercer = QuizTextKey('numeros', 'bouton_exercer', {
+    'debut',
+    'fin',
+  });
+  static const numerosBoutonApprendre = QuizTextKey(
+    'numeros',
+    'bouton_apprendre',
+    {'debut', 'fin'},
+  );
+  static const numerosFini = QuizTextKey('numeros', 'fini');
+  static const numerosRafraichirTexte = QuizTextKey(
+    'numeros',
+    'rafraichir_texte',
+  );
+  static const numerosDemainTexteUn = QuizTextKey('numeros', 'demain_texte_un');
+  static const numerosDemainTexte = QuizTextKey('numeros', 'demain_texte', {
+    'n',
+  });
+  static const numerosAVerifierUn = QuizTextKey('numeros', 'a_verifier_un');
+  static const numerosAVerifier = QuizTextKey('numeros', 'a_verifier', {'n'});
+  static const numerosAConfirmerTexte = QuizTextKey(
+    'numeros',
+    'a_confirmer_texte',
+  );
+  static const numerosAConfirmerUn = QuizTextKey('numeros', 'a_confirmer_un');
+  static const numerosAConfirmer = QuizTextKey('numeros', 'a_confirmer', {'n'});
+  static const numerosSusUn = QuizTextKey('numeros', 'sus_un', {'n', 'total'});
+  static const numerosSus = QuizTextKey('numeros', 'sus', {'n', 'total'});
+  static const numerosGroupe = QuizTextKey('numeros', 'groupe', {
+    'debut',
+    'fin',
+  });
+  static const numerosQuestionNom = QuizTextKey('numeros', 'question_nom', {
+    'n',
+  });
+  static const numerosQuestionNumero = QuizTextKey(
+    'numeros',
+    'question_numero',
+    {'sourate'},
+  );
   static const dialoguesResetVersetsUn = QuizTextKey(
     'dialogues',
     'reset_versets_un',
@@ -771,7 +913,6 @@ abstract final class QuizTextKeys {
   );
   static const bilansDefiPlusQuUne = QuizTextKey('bilans', 'defi_plus_qu_une');
   static const bilansDefiViePerdue = QuizTextKey('bilans', 'defi_vie_perdue');
-  static const defiFinSourate = QuizTextKey('defi', 'fin_sourate', {'sourate'});
   static const defiFinErreur = QuizTextKey('defi', 'fin_erreur');
   static const defiFinErreurs = QuizTextKey('defi', 'fin_erreurs', {'n'});
   static const defiFinMoyenne = QuizTextKey('defi', 'fin_moyenne');
@@ -1247,48 +1388,11 @@ abstract final class QuizTextKeys {
     'etats_vides',
     'collection_titre',
   );
-  static const bilansSourateCompleteTexte = QuizTextKey(
-    'bilans',
-    'sourate_complete_texte',
-    {'n'},
-  );
-  static const bilansSourateCompleteTitre = QuizTextKey(
-    'bilans',
-    'sourate_complete_titre',
-    {'sourate'},
-  );
   static const jeuxCollectionSousTitre = QuizTextKey(
     'jeux',
     'collection_sous_titre',
   );
   static const jeuxCollectionTitre = QuizTextKey('jeux', 'collection_titre');
-  static const collectionFinTerminer = QuizTextKey(
-    'collection',
-    'fin_terminer',
-  );
-  static const collectionFinContinuer = QuizTextKey(
-    'collection',
-    'fin_continuer',
-    {'n', 'total'},
-  );
-  static const collectionFinNouveau = QuizTextKey('collection', 'fin_nouveau');
-  static const collectionFinCompte = QuizTextKey('collection', 'fin_compte', {
-    'n',
-    'total',
-  });
-  static const collectionFinVerset = QuizTextKey('collection', 'fin_verset');
-  static const collectionFinNouvelle = QuizTextKey(
-    'collection',
-    'fin_nouvelle',
-  );
-  static const collectionDernierTexte = QuizTextKey(
-    'collection',
-    'dernier_texte',
-  );
-  static const collectionDernierTitre = QuizTextKey(
-    'collection',
-    'dernier_titre',
-  );
   static const collectionQuestionArabe = QuizTextKey(
     'collection',
     'question_arabe',
@@ -1297,24 +1401,10 @@ abstract final class QuizTextKeys {
     'collection',
     'question_sens',
   );
-  static const collectionQuestionNom = QuizTextKey(
-    'collection',
-    'question_nom',
-    {'n'},
-  );
-  static const collectionQuestionNumero = QuizTextKey(
-    'collection',
-    'question_numero',
-  );
   static const collectionLire = QuizTextKey('collection', 'lire');
   static const collectionTrouverSens = QuizTextKey(
     'collection',
     'trouver_sens',
-  );
-  static const collectionTrouverNom = QuizTextKey('collection', 'trouver_nom');
-  static const collectionTrouverNumero = QuizTextKey(
-    'collection',
-    'trouver_numero',
   );
   static const collectionSavoirADecouvrir = QuizTextKey(
     'collection',
@@ -1325,18 +1415,7 @@ abstract final class QuizTextKeys {
     'savoir_sens_trouve',
     {'sens', 'sourate'},
   );
-  static const collectionSavoirNomTrouve = QuizTextKey(
-    'collection',
-    'savoir_nom_trouve',
-    {'n', 'sourate'},
-  );
-  static const collectionSavoirNumeroTrouve = QuizTextKey(
-    'collection',
-    'savoir_numero_trouve',
-    {'n'},
-  );
   static const collectionSavoirSens = QuizTextKey('collection', 'savoir_sens');
-  static const collectionSavoirNom = QuizTextKey('collection', 'savoir_nom');
   static const collectionSavoirNumero = QuizTextKey(
     'collection',
     'savoir_numero',
@@ -1344,16 +1423,6 @@ abstract final class QuizTextKeys {
   static const collectionFicheCeQueTuSais = QuizTextKey(
     'collection',
     'fiche_ce_que_tu_sais',
-  );
-  static const collectionFicheSavoirsUn = QuizTextKey(
-    'collection',
-    'fiche_savoirs_un',
-    {'n', 'total'},
-  );
-  static const collectionFicheSavoirs = QuizTextKey(
-    'collection',
-    'fiche_savoirs',
-    {'n', 'total'},
   );
   static const collectionFicheMedinoise = QuizTextKey(
     'collection',
@@ -1373,30 +1442,17 @@ abstract final class QuizTextKeys {
   static const collectionCaseDescription = QuizTextKey(
     'collection',
     'case_description',
-    {'n', 'sourate', 'total', 'trouves'},
+    {'n', 'sourate', 'etat'},
   );
   static const collectionCommentNote = QuizTextKey(
     'collection',
     'comment_note',
-  );
-  static const collectionCommentSens = QuizTextKey(
-    'collection',
-    'comment_sens',
-  );
-  static const collectionCommentNom = QuizTextKey('collection', 'comment_nom');
-  static const collectionCommentNumero = QuizTextKey(
-    'collection',
-    'comment_numero',
   );
   static const collectionCommentTitre = QuizTextKey(
     'collection',
     'comment_titre',
   );
   static const collectionReprendre = QuizTextKey('collection', 'reprendre');
-  static const collectionCommencer = QuizTextKey('collection', 'commencer');
-  static const collectionEntrainer = QuizTextKey('collection', 'entrainer', {
-    'n',
-  });
   static const collectionFiltreVide = QuizTextKey('collection', 'filtre_vide');
   static const collectionLegendeCompletee = QuizTextKey(
     'collection',
@@ -2326,6 +2382,57 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    badgesCollectionCompleteTexte,
+    badgesCollectionCompleteTitre,
+    collectionCommentConfirmer,
+    collectionCommentExercer,
+    collectionCommentApprendre,
+    numerosFicheSu,
+    numerosFicheAConfirmer,
+    numerosFicheEnCours,
+    numerosFicheApprendre,
+    numerosFinRetour,
+    numerosFinDemain,
+    numerosFinReapprendreBouton,
+    numerosFinCompteUn,
+    numerosFinCompte,
+    numerosFinConfirmesUn,
+    numerosFinConfirmes,
+    numerosFinGroupeSuivant,
+    numerosFinGroupeTexte,
+    numerosFinGroupeTitre,
+    numerosFauxVerifie,
+    numerosFauxConfirme,
+    numerosFauxExercice,
+    numerosBonConfirme,
+    numerosBonEncore,
+    numerosBonSu,
+    numerosSaisieValider,
+    numerosSaisieEffacer,
+    numerosSaisieAide,
+    numerosCarteVerification,
+    numerosCarteConfirmation,
+    numerosDecouvrirTexte,
+    numerosSens,
+    numerosBoutonVerifier,
+    numerosBoutonConfirmer,
+    numerosBoutonReprendre,
+    numerosBoutonExercer,
+    numerosBoutonApprendre,
+    numerosFini,
+    numerosRafraichirTexte,
+    numerosDemainTexteUn,
+    numerosDemainTexte,
+    numerosAVerifierUn,
+    numerosAVerifier,
+    numerosAConfirmerTexte,
+    numerosAConfirmerUn,
+    numerosAConfirmer,
+    numerosSusUn,
+    numerosSus,
+    numerosGroupe,
+    numerosQuestionNom,
+    numerosQuestionNumero,
     dialoguesResetVersetsUn,
     dialoguesResetVersets,
     maitriseEtapeVerset,
@@ -2584,7 +2691,6 @@ abstract final class QuizTextKeys {
     dialoguesQuitterDefiTitre,
     bilansDefiPlusQuUne,
     bilansDefiViePerdue,
-    defiFinSourate,
     defiFinErreur,
     defiFinErreurs,
     defiFinMoyenne,
@@ -2760,48 +2866,24 @@ abstract final class QuizTextKeys {
     epreuveResultatBon,
     etatsVidesCollectionTexte,
     etatsVidesCollectionTitre,
-    bilansSourateCompleteTexte,
-    bilansSourateCompleteTitre,
     jeuxCollectionSousTitre,
     jeuxCollectionTitre,
-    collectionFinTerminer,
-    collectionFinContinuer,
-    collectionFinNouveau,
-    collectionFinCompte,
-    collectionFinVerset,
-    collectionFinNouvelle,
-    collectionDernierTexte,
-    collectionDernierTitre,
     collectionQuestionArabe,
     collectionQuestionSens,
-    collectionQuestionNom,
-    collectionQuestionNumero,
     collectionLire,
     collectionTrouverSens,
-    collectionTrouverNom,
-    collectionTrouverNumero,
     collectionSavoirADecouvrir,
     collectionSavoirSensTrouve,
-    collectionSavoirNomTrouve,
-    collectionSavoirNumeroTrouve,
     collectionSavoirSens,
-    collectionSavoirNom,
     collectionSavoirNumero,
     collectionFicheCeQueTuSais,
-    collectionFicheSavoirsUn,
-    collectionFicheSavoirs,
     collectionFicheMedinoise,
     collectionFicheMecquoise,
     collectionFicheSourate,
     collectionCaseDescription,
     collectionCommentNote,
-    collectionCommentSens,
-    collectionCommentNom,
-    collectionCommentNumero,
     collectionCommentTitre,
     collectionReprendre,
-    collectionCommencer,
-    collectionEntrainer,
     collectionFiltreVide,
     collectionLegendeCompletee,
     collectionFiltreADecouvrir,

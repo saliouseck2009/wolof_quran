@@ -110,20 +110,50 @@ class MasteryStepStatus extends Equatable {
 /// What to do next in a surah.
 enum MasteryNextKind { discover, practise, confirm, check, comeBack, done }
 
+/// Things to know, and what waits today.
+mixin MasteryWork {
+  /// Things to know, those learned, those confirmed.
+  int get total;
+  int get learned;
+  int get confirmed;
+
+  /// To confirm today, and confirmed ones to check today.
+  int get toConfirm;
+  int get toCheck;
+
+  /// Where the player is with the part to go on with; null once everything
+  /// is learned.
+  MasteryStepStage? get openStage;
+
+  /// What waits since a day before goes first.
+  MasteryNextKind get next {
+    if (toConfirm > 0) return MasteryNextKind.confirm;
+    if (toCheck > 0) return MasteryNextKind.check;
+    return switch (openStage) {
+      null =>
+        confirmed < total ? MasteryNextKind.comeBack : MasteryNextKind.done,
+      MasteryStepStage.toDiscover => MasteryNextKind.discover,
+      _ => MasteryNextKind.practise,
+    };
+  }
+}
+
 /// The path of one surah.
-class MasteryOverview extends Equatable {
+class MasteryOverview extends Equatable with MasteryWork {
   final int surah;
   final String name;
   final int verseCount;
   final List<MasteryStepStatus> steps;
 
-  /// Verses to know, those learned, those confirmed.
+  @override
   final int total;
+  @override
   final int learned;
+  @override
   final int confirmed;
-
-  /// Verses to confirm today, and confirmed ones to check today.
+  @override
   final int toConfirm;
+  @override
   final int toCheck;
 
   /// A confirmed verse was missed in a check: « à rafraîchir ».
@@ -166,17 +196,8 @@ class MasteryOverview extends Equatable {
     return null;
   }
 
-  /// What waits since a day before goes first.
-  MasteryNextKind get next {
-    if (toConfirm > 0) return MasteryNextKind.confirm;
-    if (toCheck > 0) return MasteryNextKind.check;
-    if (openStep case final step?) {
-      return step.stage == MasteryStepStage.toDiscover
-          ? MasteryNextKind.discover
-          : MasteryNextKind.practise;
-    }
-    return confirmed < total ? MasteryNextKind.comeBack : MasteryNextKind.done;
-  }
+  @override
+  MasteryStepStage? get openStage => openStep?.stage;
 
   @override
   List<Object?> get props => [
@@ -417,26 +438,84 @@ class MasteryItems {
   }
 }
 
+/// Opens the games of the path, of verses or of numbers.
+class MasterySessions {
+  final QuizProgressRepository _progress;
+  final QuizClock _clock;
+  final Uuid _uuid;
+
+  MasterySessions(this._progress, this._clock, {Uuid uuid = const Uuid()})
+    : _uuid = uuid;
+
+  /// Resumes the game of [stage] about [ref], or starts one with what
+  /// [questions] gives; null when it gives none. [medalKeys] are the keys
+  /// to confirm for the medal.
+  Future<QuizSession?> start(
+    MasteryStage stage,
+    String ref,
+    Future<
+      ({
+        String contentVersion,
+        QuizRules rules,
+        List<QuizItem> items,
+        List<String>? medalKeys,
+      })
+    >
+    Function()
+    questions,
+  ) async {
+    final kind = QuizSessionKind.ofMastery(stage);
+    final existing = await _progress.inProgress(kind, ref);
+    if (existing != null) return existing;
+
+    final (:contentVersion, :rules, :items, :medalKeys) = await questions();
+    if (items.isEmpty) return null;
+    final now = _clock.nowUtc();
+    return _progress.createSession(
+      QuizSession(
+        id: _uuid.v4(),
+        kind: kind,
+        ref: ref,
+        contentVersion: contentVersion,
+        rules: ProgressRules.from(rules),
+        params: QuizGameParams.mastery,
+        items: items,
+        queue: [for (var i = 0; i < items.length; i++) QueueEntry(i)],
+        position: 0,
+        streak: 0,
+        pendingHelp: HelpUsage.none,
+        status: QuizSessionStatus.inProgress,
+        result: null,
+        answers: const [],
+        createdAt: now,
+        updatedAt: now,
+        context: {
+          'check_days': rules.mastery.checkDays,
+          'medal_keys': ?medalKeys,
+        },
+      ),
+    );
+  }
+}
+
 /// Starts or resumes a game of the path. Null when there is nothing to ask.
 class StartMasteryUseCase {
   final LoadMasteryContentUseCase _content;
   final MasteryItems _items;
   final MasteryRepository _mastery;
-  final QuizProgressRepository _progress;
   final QuizClock _clock;
+  final MasterySessions _sessions;
   final Random _random;
-  final Uuid _uuid;
 
   StartMasteryUseCase(
     this._content,
     this._items,
     this._mastery,
-    this._progress,
+    QuizProgressRepository progress,
     this._clock, {
     Random? random,
-    Uuid uuid = const Uuid(),
-  }) : _random = random ?? Random(),
-       _uuid = uuid;
+  }) : _sessions = MasterySessions(progress, _clock),
+       _random = random ?? Random();
 
   /// `verset:67:1-7`.
   static String stepRef(MasteryStep step) =>
@@ -486,11 +565,7 @@ class StartMasteryUseCase {
       MasteryRules rules,
     )
     asksOf,
-  ) async {
-    final kind = QuizSessionKind.ofMastery(stage);
-    final existing = await _progress.inProgress(kind, ref);
-    if (existing != null) return existing;
-
+  ) => _sessions.start(stage, ref, () async {
     final content = await _content();
     final verses = content.catalog.versesOf(surah);
     final records = await _mastery.verses(surah);
@@ -503,55 +578,34 @@ class StartMasteryUseCase {
       _clock.today(),
       content.rules.mastery,
     );
-    if (asks.isEmpty) return null;
-    final items = [
-      for (final ask in asks) await _items.verse(surah, ask.id, ask.direction),
-    ];
-    final now = _clock.nowUtc();
-    return _progress.createSession(
-      QuizSession(
-        id: _uuid.v4(),
-        kind: kind,
-        ref: ref,
-        contentVersion: content.contentVersion,
-        rules: ProgressRules.from(content.rules),
-        params: QuizGameParams.mastery,
-        items: items,
-        queue: [for (var i = 0; i < items.length; i++) QueueEntry(i)],
-        position: 0,
-        streak: 0,
-        pendingHelp: HelpUsage.none,
-        status: QuizSessionStatus.inProgress,
-        result: null,
-        answers: const [],
-        createdAt: now,
-        updatedAt: now,
-        context: {
-          'check_days': content.rules.mastery.checkDays,
-          if (stage == MasteryStage.confirmation)
-            'medal_keys': [
-              for (final ayah in verses) KnowledgeKey.verse(surah, ayah).value,
-            ],
-        },
-      ),
+    return (
+      contentVersion: content.contentVersion,
+      rules: content.rules,
+      items: [
+        for (final ask in asks)
+          await _items.verse(surah, ask.id, ask.direction),
+      ],
+      medalKeys: stage == MasteryStage.confirmation
+          ? [for (final ayah in verses) KnowledgeKey.verse(surah, ayah).value]
+          : null,
     );
-  }
+  });
 }
 
 /// Records an answer of the path. In an exercise, what is not learned yet
 /// comes back at the end of the game, with other choices.
-class RecordMasteryAnswerUseCase extends RecordAnswerUseCase {
-  final MasteryItems _items;
-  final MasteryRepository _mastery;
+abstract class RecordMasteryAnswerUseCase extends RecordAnswerUseCase {
   final QuizProgressRepository _progress;
   final QuizClock _clock;
 
-  RecordMasteryAnswerUseCase(
-    this._progress,
-    this._clock,
-    this._items,
-    this._mastery,
-  ) : super(_progress, _clock);
+  RecordMasteryAnswerUseCase(this._progress, this._clock)
+    : super(_progress, _clock);
+
+  /// Where the player is with what [item] asks.
+  Future<MasteryState?> stateOf(QuizItem item);
+
+  /// What [item] asks, in [direction] and with new choices.
+  Future<QuizItem> ask(QuizItem item, MasteryDirection direction);
 
   @override
   Future<({QuizItem? ifRight, QuizItem? ifWrong})> followUps(
@@ -564,14 +618,11 @@ class RecordMasteryAnswerUseCase extends RecordAnswerUseCase {
       return none;
     }
     final item = session.items[entry.itemIndex];
-    final surah = item.link.surah;
-    final ayah = item.link.ayah;
-    final state =
-        (await _mastery.verses(surah))[ayah]?.state ?? const MasteryState();
+    final state = await stateOf(item) ?? const MasteryState();
 
     Future<QuizItem?> after({required bool right}) async {
       final next = MasterySeries.followUp(
-        ayah,
+        item.link.ayah,
         state.answered(
           MasteryStage.practice,
           direction: MasteryDirection.fromId(item.context['format']!),
@@ -580,7 +631,7 @@ class RecordMasteryAnswerUseCase extends RecordAnswerUseCase {
           checkDays: const [],
         ),
       );
-      return next == null ? null : _items.verse(surah, ayah, next.direction);
+      return next == null ? null : ask(item, next.direction);
     }
 
     return (
@@ -588,4 +639,25 @@ class RecordMasteryAnswerUseCase extends RecordAnswerUseCase {
       ifWrong: await after(right: false),
     );
   }
+}
+
+/// Records an answer about a verse.
+class RecordVerseAnswerUseCase extends RecordMasteryAnswerUseCase {
+  final MasteryItems _items;
+  final MasteryRepository _mastery;
+
+  RecordVerseAnswerUseCase(
+    super.progress,
+    super.clock,
+    this._items,
+    this._mastery,
+  );
+
+  @override
+  Future<MasteryState?> stateOf(QuizItem item) async =>
+      (await _mastery.verses(item.link.surah))[item.link.ayah]?.state;
+
+  @override
+  Future<QuizItem> ask(QuizItem item, MasteryDirection direction) =>
+      _items.verse(item.link.surah, item.link.ayah, direction);
 }

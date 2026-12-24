@@ -1,6 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-/// The six badges, in the order of FunPerfReussites.
+import 'surah_facts_catalog.dart';
+
+/// The seven badges: those of FunPerfReussites, in its order, and the whole
+/// collection.
 enum QuizBadge {
   /// Days of practice in a row.
   oneWeek('une_semaine'),
@@ -14,8 +17,11 @@ enum QuizBadge {
   /// Days of practice within a month.
   oneMonth('un_mois'),
 
-  /// Surahs complete in the collection.
+  /// Surahs whose number is known by heart.
   halfCollection('demi_collection'),
+
+  /// All of them.
+  fullCollection('collection_complete'),
 
   /// Duels won by the owner of the phone.
   duelChampion('champion_duel');
@@ -58,6 +64,7 @@ class BadgeRules extends Equatable {
     QuizBadge.memory => masteredCards,
     QuizBadge.oneMonth => monthDays,
     QuizBadge.halfCollection => completedSurahs,
+    QuizBadge.fullCollection => SurahFactsCatalog.surahCount,
     QuizBadge.duelChampion => duelsWon,
   };
 

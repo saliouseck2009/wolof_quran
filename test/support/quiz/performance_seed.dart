@@ -4,7 +4,7 @@ import 'package:wolof_quran/core/reading/local_date.dart';
 import 'package:wolof_quran/data/datasources/daily_activity_local_data_source.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
 import 'package:wolof_quran/data/repositories/quiz/duel_repository_impl.dart';
-import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
+import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/repositories/quiz/duel_repository.dart';
 
 import 'quiz_game_harness.dart';
@@ -102,18 +102,19 @@ extension PerformanceSeed on QuizGameHarness {
         'completed_at': 0,
       });
 
-  /// Every fact of the surahs [from] to [to] found.
+  /// The numbers of the surahs [from] to [to] known by heart.
   Future<void> seedSurahs(int from, int to) async {
-    final SurahFactsCatalog catalog = (await surahFacts.catalog())!;
-    final keys = [
-      for (var surah = from; surah <= to; surah++)
-        for (final kind in catalog.kindsOf(surah)) kind.key(surah).value,
-    ];
-    await seedAnswers(
-      clock.today(),
-      keys.length,
-      game: 'sourates',
-      key: (i) => keys[i],
-    );
+    final today = clock.today().toIso();
+    for (var surah = from; surah <= to; surah++) {
+      await database.db.insert(QuizSchema.mastery, {
+        'key': KnowledgeKey.surahNumber(surah).value,
+        'surah': surah,
+        'discovered_at': 0,
+        'right_in_row': 2,
+        'learned_on': today,
+        'confirmed_on': today,
+        'updated_at': 0,
+      });
+    }
   }
 }

@@ -52,7 +52,8 @@ class CheckBadgesUseCase {
     QuizBadge.oneWeek || QuizBadge.oneMonth => null,
     QuizBadge.challenge => QuizFeature.challenge,
     QuizBadge.memory => QuizFeature.revision,
-    QuizBadge.halfCollection => QuizFeature.collection,
+    QuizBadge.halfCollection ||
+    QuizBadge.fullCollection => QuizFeature.collection,
     QuizBadge.duelChampion => QuizFeature.duel,
   };
 
@@ -127,7 +128,7 @@ class CheckBadgesUseCase {
       case QuizBadge.oneMonth:
         final days = (await _activity.practiceKinds()).keys.toSet();
         return daysInWindow(days, _clock.today(), rules.monthWindow);
-      case QuizBadge.halfCollection:
+      case QuizBadge.halfCollection || QuizBadge.fullCollection:
         return same((await _collection())?.completedCount ?? 0);
       case QuizBadge.duelChampion:
         return same(await _performance.duelsWon());

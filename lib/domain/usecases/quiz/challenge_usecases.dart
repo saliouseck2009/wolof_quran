@@ -12,7 +12,6 @@ import '../../repositories/quiz/quiz_progress_repository.dart';
 import '../../repositories/quiz/quiz_rules_repository.dart';
 import '../../repositories/quiz/recits_repository.dart';
 import '../../repositories/quiz/surah_facts_repository.dart';
-import 'collection_usecases.dart';
 import 'question_pool.dart';
 import 'quiz_game_usecases.dart';
 
@@ -68,15 +67,6 @@ class ChallengeGame {
       session.isCompleted &&
       livesLeft > 0 &&
       session.queue.length == session.items.length;
-
-  /// The surahs this game completed, from the collection as it is now.
-  List<CollectedSurah> completedSince(SurahCollection collection) {
-    final before = {...?(session.context['completed'] as List?)};
-    return [
-      for (final surah in collection.surahs)
-        if (surah.completed && !before.contains(surah.surah)) surah,
-    ];
-  }
 
   /// Average time of an answer, null when it was never measured.
   Duration? get averageTime {
@@ -190,7 +180,6 @@ class StartChallengeUseCase {
       ))
         question.build(_random),
     ];
-    final collection = await LoadCollectionUseCase(_facts, _progress)();
     final now = _clock.nowUtc();
     return _progress.createSession(
       QuizSession(
@@ -219,10 +208,6 @@ class StartChallengeUseCase {
             QuizSessionKind.challenge,
             mode.id,
           ),
-          'completed': [
-            for (final surah in collection?.surahs ?? const <CollectedSurah>[])
-              if (surah.completed) surah.surah,
-          ],
         },
       ),
     );

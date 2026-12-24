@@ -479,6 +479,7 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 | P2 | Base version 11 et enregistrement | Fait (24/12) | d2c2dad | Table `quiz_mastery`, une ligne par savoir (`verset:67:3`, plus tard `numero:67`). `recordAnswer` y écrit l'état et la médaille dans la transaction de la réponse ; ce qui n'est pas su revient en fin de partie, ajouté dans la même transaction. Entretien (I3) : `check_step`, `check_on`, 30, 90 puis 180 jours (`regles.maitrise.entretien_jours`), dix versets au plus par contrôle ; une erreur redemande le verset le lendemain, sans toucher à la médaille. Confirmation par vingt versets au plus. Une partie finie perd ses textes quand la suivante commence. Migrations testées depuis v4, v5, v6, v8, v9 et v10 |
 | P3 | Écrans | Fait (24/12) | ef31319 | Quatre pages : la sourate et ses étapes, la découverte verset par verset (arabe, traduction, écoute, explication en wolof), la partie, la fin (étape apprise, versets confirmés, médaille, versets à reprendre). Un verset est découvert dès qu'il est affiché. La partie montre « 3 versets sus sur 7 » au lieu des points, et les quatre choix en arabe dans le sens français → arabe. Le dernier résultat reste affiché pendant l'ouverture de la page de fin (tous les jeux). Parcours testé de bout en bout sur deux jours |
 | P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | Fait (24/12) | `d0dc1cb` | Carte « Apprendre une sourate » en tête des jeux ; fiche de la sourate : la médaille et « Apprendre ses versets », sans exiger les autres savoirs (M4) ; « Mes médailles » et image partagée tirées du parcours (versets, étapes, jours). Fonction distante `maitrise` à la place d'`epreuve`, qui reste fermée. L'ancienne épreuve est retirée : écrans, cas d'usage, 61 textes et ses réglages ; ses tables restent, vides, et « Tout recommencer » les vide toujours. « Tout recommencer » annonce les versets appris, et ne dépend plus du contenu installé. Trois pages du parcours ajoutées aux tests de tailles et de thème sombre |
+| P5 | Maîtrise des numéros (N1 à N4) | Fait (24/12) | `COMMIT_P5` | Les 114 sourates par groupes de six (`regles.maitrise.sourates_par_groupe`) : lire, s'exercer dans les deux sens parmi des voisines (à quatre numéros au plus), puis un autre jour taper le numéro sur un clavier de l'app. Une sourate rejoint la collection avec son numéro confirmé et n'en sort jamais (N1, N4) ; une bonne réponse du Défi la marque seulement « en cours » (N2) ; le sens des noms garde son entraînement, sans être exigé (N3). Contrôles après 1, 3 puis 6 mois, comme les versets. Même table, mêmes règles et mêmes pages de résultat que les versets : `MasterySessions`, `RecordMasteryAnswerUseCase` et `mastery_widgets.dart` sont partagés. La page de la collection mène au prochain travail du jour. « Demi-collection » ne compte plus que les numéros sus ; nouveau badge « Collection complète » (114). Les tests d'acceptation de la règle des trois savoirs (phase 5) et des sourates gagnées au Défi (phase 6) sont remplacés par ceux de N1 à N4. Pas de fonction distante de plus : le jeu suit `collection` |
 
 ### Point d'arrêt A · parcours de maîtrise (23/12/2026)
 
@@ -818,7 +819,6 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `defi.fin_moyenne` | par question en moyenne | FunDefiFin (F1) |
 | `defi.fin_erreurs` | Tes {n} erreurs, ajoutées à ta révision | FunDefiFin (F1) |
 | `defi.fin_erreur` | Ton erreur, ajoutée à ta révision | FunDefiFin (F1) |
-| `defi.fin_sourate` | {sourate} rejoint ta collection | FunDefiFin (F1) |
 | `dialogues.reset_defi` | Tes records au Défi | FunReset (F1) |
 | `duel.titre` | Duel face à face | FunDuel (U1) |
 | `duel.joueur1` | JOUEUR 1 · EN BAS | FunDuel (U1) |
@@ -950,7 +950,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `badges.un_mois_titre` | Un mois | FunPerfReussites et feuille (P2) |
 | `badges.un_mois_texte` | {n} jours de pratique en {total} jours | FunPerfReussites et feuille (P2) |
 | `badges.demi_collection_titre` | Demi-collection | FunPerfReussites et feuille (P2) |
-| `badges.demi_collection_texte` | {n} sourates complétées | FunPerfReussites et feuille (P2) |
+| `badges.demi_collection_texte` | {n} sourates dont tu sais le numéro | FunPerfReussites et feuille (P2) |
 | `badges.champion_duel_titre` | Champion du duel | FunPerfReussites et feuille (P2) |
 | `badges.champion_duel_texte` | {n} duels gagnés | FunPerfReussites et feuille (P2) |
 | `audio.stockage_groupe_juz` | MÉMORISATION · PAR JUZ | FunAudioJuz, FunAudioStockage (A7) |
@@ -1077,51 +1077,29 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `collection.completees` | {n} sourates complétées | Collection (C1) |
 | `collection.completees_une` | 1 sourate complétée | Collection (C1) |
 | `collection.completees_zero` | Ta collection commence | Collection (C1) |
-| `collection.sous_titre` | Pour chacune : son numéro, son nom, et son sens quand il est clair. | Collection (C1) |
+| `collection.sous_titre` | Une sourate est à toi quand tu sais son numéro par cœur. | Collection (C1) |
 | `collection.filtre_toutes` | Toutes | Collection (C1) |
 | `collection.filtre_en_cours` | En cours | Collection (C1) |
 | `collection.filtre_juz_amma` | Juz ‘Amma | Collection (C1) |
 | `collection.filtre_a_decouvrir` | À découvrir | Collection (C1) |
 | `collection.legende_completee` | Complétée | Collection (C1) |
 | `collection.filtre_vide` | Aucune sourate ici pour l'instant. | Collection (C1) |
-| `collection.entrainer` | M'entraîner sur {n} sourates | Collection (C1) |
-| `collection.commencer` | Commencer la collection | Collection (C1) |
 | `collection.reprendre` | Reprendre l'entraînement | Collection (C1) |
 | `collection.comment_titre` | Comment gagner une sourate ? | Collection (C1) |
-| `collection.comment_numero` | Retrouve son numéro | Collection (C1) |
-| `collection.comment_nom` | Retrouve son nom à partir du numéro | Collection (C1) |
-| `collection.comment_sens` | Trouve le sens de son nom, quand il est clair | Collection (C1) |
-| `collection.comment_note` | Chaque savoir allume un point sous la case. | Collection (C1) |
-| `collection.case_description` | Sourate {n}, {sourate}, savoirs : {trouves} sur {total} | Collection (C1) |
+| `collection.comment_note` | Chaque étape allume un point sous la case. | Collection (C1) |
+| `collection.case_description` | Sourate {n}, {sourate} : {etat} | Collection (C1) |
 | `collection.fiche_sourate` | SOURATE {n} | Collection (C1) |
 | `collection.fiche_mecquoise` | {n} versets · Mecquoise | Collection (C1) |
 | `collection.fiche_medinoise` | {n} versets · Médinoise | Collection (C1) |
-| `collection.fiche_savoirs` | {n} savoirs sur {total} | Collection (C1) |
-| `collection.fiche_savoirs_un` | {n} savoir sur {total} (0 ou 1) | Collection (C1) |
 | `collection.fiche_ce_que_tu_sais` | Ce que tu sais de cette sourate | Collection (C1) |
 | `collection.savoir_numero` | Son numéro | Collection (C1) |
-| `collection.savoir_nom` | Son nom à partir du numéro | Collection (C1) |
 | `collection.savoir_sens` | Le sens de son nom | Collection (C1) |
-| `collection.savoir_numero_trouve` | Sourate {n} | Collection (C1) |
-| `collection.savoir_nom_trouve` | {n} → {sourate} | Collection (C1) |
 | `collection.savoir_sens_trouve` | {sourate} : {sens} | Collection (C1) |
 | `collection.savoir_a_decouvrir` | Encore à découvrir | Collection (C1) |
-| `collection.trouver_numero` | Trouver son numéro | Collection (C1) |
-| `collection.trouver_nom` | Trouver son nom | Collection (C1) |
 | `collection.trouver_sens` | Trouver le sens de son nom | Collection (C1) |
 | `collection.lire` | Lire et écouter le tafsir | Collection (C1) |
-| `collection.question_numero` | Le numéro d'une sourate | Collection (C1) |
-| `collection.question_nom` | Sourate {n} · Le nom | Collection (C1) |
 | `collection.question_sens` | Le sens d'un nom | Collection (C1) |
 | `collection.question_arabe` | سورة | Collection (C1) |
-| `collection.dernier_titre` | Dernier savoir pour cette sourate | Collection (C1) |
-| `collection.dernier_texte` | Trouve-le, et elle rejoint ta collection. | Collection (C1) |
-| `collection.fin_nouvelle` | NOUVELLE SOURATE DANS TA COLLECTION | Collection (C1) |
-| `collection.fin_verset` | VERSET 1 | Collection (C1) |
-| `collection.fin_compte` | {n} sur {total} | Collection (C1) |
-| `collection.fin_nouveau` | NOUVEAU | Collection (C1) |
-| `collection.fin_continuer` | Continuer l'entraînement · {n} / {total} | Collection (C1) |
-| `collection.fin_terminer` | Voir mon résultat | Collection (C1) |
 | `audio.prep_titre`, `audio.prep_sous_titre`, `audio.prep_partie`, `audio.prep_taille` | Je prépare ta partie… ; {n} extraits : quelques secondes. ; Ta première partie · {n} extraits ; {fait} / {total} Mo | FunAudioPrep |
 | `audio.prep_mobile`, `audio.prep_wifi`, `audio.prep_reste`, `audio.prep_recitation`, `audio.prep_quitter` | Données mobiles ; Wi-Fi ; Le reste des extraits arrive ensuite, en Wi-Fi. ; Récitation : {recitateur}, verset par verset. ; Tu peux quitter : le téléchargement continue. | FunAudioPrep |
 | `audio.prep_attente`, `audio.prep_commencer`, `audio.prep_lire` | Commencer · bientôt prêt ; Commencer ; Jouer en silence en attendant | FunAudioPrep |
@@ -1152,7 +1130,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `question.revision_arabe` | مراجعة | FunQuestion, FunBravo |
 | `dialogues.quitter_manche_gardees` | {n} bonne(s) réponse(s) gardée(s) | FunQuitManche |
 | `jeux.recit_label` | Récit | FunRecit, FunRecitNew |
-| `jeux.recit_resume` | {m} manche(s) · {n} questions | FunRecit, FunRecitNew |
+| `jeux.recit_resume` | {m} manches · {n} questions | FunRecit, FunRecitNew |
 | `jeux.recit_progression` | {m} manche(s) sur {total} · {n} étoile(s) sur {max} | FunRecit, FunRecitNew |
 | `jeux.manche_entete` | Manche {m} · {n} questions | FunRecit, FunRecitNew |
 | `jeux.jouer_manche` | Jouer la manche {m} | FunRecit, FunRecitNew |
@@ -1339,6 +1317,57 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `maitrise.medaille_etapes_une` | étape | Parcours de maîtrise (P3) |
 | `maitrise.medaille_jours` | jours | Parcours de maîtrise (P3) |
 | `dialogues.reset_versets` / `_un` | {n} versets appris / 1 verset appris | Tout recommencer (P4) |
+| `collection.comment_apprendre` | Apprends son numéro, par groupes de {n} sourates | Numéros des sourates (P5) |
+| `collection.comment_exercer` | Exerce-toi dans les deux sens : du nom au numéro, puis du numéro au nom | Numéros des sourates (P5) |
+| `collection.comment_confirmer` | Un autre jour, écris son numéro de mémoire | Numéros des sourates (P5) |
+| `badges.collection_complete_titre` | Les 114 sourates | Numéros des sourates (P5) |
+| `badges.collection_complete_texte` | Tous leurs numéros sus par cœur | Numéros des sourates (P5) |
+| `numeros.question_numero` | Quel est le numéro de la sourate {sourate} ? | Numéros des sourates (P5) |
+| `numeros.question_nom` | Quelle est la sourate numéro {n} ? | Numéros des sourates (P5) |
+| `numeros.groupe` | Sourates {debut} à {fin} | Numéros des sourates (P5) |
+| `numeros.sus` | {n} numéros sus sur {total} | Numéros des sourates (P5) |
+| `numeros.sus_un` | {n} numéro su sur {total} | Numéros des sourates (P5) |
+| `numeros.a_confirmer` | {n} numéros à confirmer aujourd'hui | Numéros des sourates (P5) |
+| `numeros.a_confirmer_un` | 1 numéro à confirmer aujourd'hui | Numéros des sourates (P5) |
+| `numeros.a_confirmer_texte` | Tu les as appris un autre jour. Écris le numéro d'une sourate de mémoire, et elle est à toi. | Numéros des sourates (P5) |
+| `numeros.a_verifier` | {n} numéros à vérifier | Numéros des sourates (P5) |
+| `numeros.a_verifier_un` | 1 numéro à vérifier | Numéros des sourates (P5) |
+| `numeros.demain_texte` | Il te reste {n} numéros à confirmer, un autre jour que celui où tu les as appris. | Numéros des sourates (P5) |
+| `numeros.demain_texte_un` | Il te reste 1 numéro à confirmer, un autre jour que celui où tu l'as appris. | Numéros des sourates (P5) |
+| `numeros.rafraichir_texte` | Un numéro t'a échappé : il te sera redemandé demain. Tes sourates restent à toi. | Numéros des sourates (P5) |
+| `numeros.fini` | Tu sais par cœur le numéro des 114 sourates. | Numéros des sourates (P5) |
+| `numeros.bouton_apprendre` | Apprendre · Sourates {debut} à {fin} | Numéros des sourates (P5) |
+| `numeros.bouton_exercer` | M'exercer · Sourates {debut} à {fin} | Numéros des sourates (P5) |
+| `numeros.bouton_reprendre` | Reprendre · Sourates {debut} à {fin} | Numéros des sourates (P5) |
+| `numeros.bouton_confirmer` | Confirmer mes numéros | Numéros des sourates (P5) |
+| `numeros.bouton_verifier` | Vérifier mes numéros | Numéros des sourates (P5) |
+| `numeros.sens` | Le sens des noms | Numéros des sourates (P5) |
+| `numeros.decouvrir_texte` | Lis ces sourates dans l'ordre, avec leur numéro. Les questions viennent après. | Numéros des sourates (P5) |
+| `numeros.carte_confirmation` | Numéros · Confirmation | Numéros des sourates (P5) |
+| `numeros.carte_verification` | Numéros · Vérification | Numéros des sourates (P5) |
+| `numeros.saisie_aide` | Écris son numéro | Numéros des sourates (P5) |
+| `numeros.saisie_effacer` | Effacer | Numéros des sourates (P5) |
+| `numeros.saisie_valider` | Valider | Numéros des sourates (P5) |
+| `numeros.bon_su` | Tu sais son numéro. | Numéros des sourates (P5) |
+| `numeros.bon_encore` | Elle reviendra une fois dans l'autre sens. | Numéros des sourates (P5) |
+| `numeros.bon_confirme` | {sourate} rejoint ta collection. | Numéros des sourates (P5) |
+| `numeros.faux_exercice` | Elle reviendra un peu plus tard. | Numéros des sourates (P5) |
+| `numeros.faux_confirme` | Son numéro est à réapprendre. | Numéros des sourates (P5) |
+| `numeros.faux_verifie` | Son numéro te sera redemandé demain. | Numéros des sourates (P5) |
+| `numeros.fin_groupe_titre` | Sourates {debut} à {fin} apprises ! | Numéros des sourates (P5) |
+| `numeros.fin_groupe_texte` | Tu sais leurs numéros dans les deux sens. Tu les confirmeras un autre jour. | Numéros des sourates (P5) |
+| `numeros.fin_groupe_suivant` | Groupe suivant | Numéros des sourates (P5) |
+| `numeros.fin_confirmes` | {n} sourates de plus ! | Numéros des sourates (P5) |
+| `numeros.fin_confirmes_un` | 1 sourate de plus ! | Numéros des sourates (P5) |
+| `numeros.fin_compte` | Ta collection : {n} sourates sur {total}. | Numéros des sourates (P5) |
+| `numeros.fin_compte_un` | Ta collection : {n} sourate sur {total}. | Numéros des sourates (P5) |
+| `numeros.fin_reapprendre_bouton` | Réapprendre ces numéros | Numéros des sourates (P5) |
+| `numeros.fin_demain` | Ces numéros te seront redemandés demain. Rien n'est perdu. | Numéros des sourates (P5) |
+| `numeros.fin_retour` | Revenir à la collection | Numéros des sourates (P5) |
+| `numeros.fiche_apprendre` | Apprendre son numéro | Numéros des sourates (P5) |
+| `numeros.fiche_en_cours` | En cours d'apprentissage | Numéros des sourates (P5) |
+| `numeros.fiche_a_confirmer` | Su, à confirmer un autre jour | Numéros des sourates (P5) |
+| `numeros.fiche_su` | Su par cœur depuis le {date} | Numéros des sourates (P5) |
 
 ## Manques de contenu constatés
 

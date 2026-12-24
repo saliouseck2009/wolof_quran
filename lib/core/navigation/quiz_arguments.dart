@@ -2,6 +2,7 @@ import '../../domain/entities/quiz/mastery.dart';
 import '../../domain/entities/quiz/memorisation.dart';
 import '../../domain/entities/quiz/session/quiz_session.dart';
 import '../../domain/usecases/quiz/challenge_usecases.dart';
+import '../../domain/usecases/quiz/numbers_usecases.dart';
 import '../../domain/usecases/quiz/question_pool.dart';
 
 class RecitArguments {
@@ -93,6 +94,40 @@ class MasteryEndArguments {
   final QuizSession session;
 
   const MasteryEndArguments(this.session);
+}
+
+/// Surahs to learn together with their numbers.
+class NumberGroupArguments {
+  final NumberGroup group;
+
+  const NumberGroupArguments(this.group);
+}
+
+/// A game about the numbers of the surahs: a group to learn, or every
+/// number to confirm or to check today.
+class NumbersGameArguments {
+  final MasteryStage stage;
+
+  /// The group to learn; null for the other two.
+  final NumberGroup? group;
+
+  const NumbersGameArguments.practice(NumberGroup this.group)
+    : stage = MasteryStage.practice;
+
+  const NumbersGameArguments.confirmation()
+    : stage = MasteryStage.confirmation,
+      group = null;
+
+  const NumbersGameArguments.upkeep()
+    : stage = MasteryStage.upkeep,
+      group = null;
+}
+
+class NumbersEndArguments {
+  /// The finished game.
+  final QuizSession session;
+
+  const NumbersEndArguments(this.session);
 }
 
 class MemorisationGameArguments {

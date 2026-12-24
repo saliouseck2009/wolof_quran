@@ -3,6 +3,7 @@ import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/domain/entities/quiz/mastery.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
+import 'package:wolof_quran/domain/usecases/quiz/numbers_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
@@ -11,6 +12,8 @@ import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/numbers_discover_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/numbers_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_achievements_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_calendar_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/performance_figures_page.dart';
@@ -20,6 +23,7 @@ import 'package:wolof_quran/presentation/views/quiz/quiz_settings_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recit_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/recits_page.dart';
 
+import 'numbers_play.dart';
 import 'quiz_game_harness.dart';
 
 const _longestVerse = MasteryStep(
@@ -53,6 +57,14 @@ final quizScreens = <String, (Object?, String)>{
   MasteryGamePage.routeName: (
     MasteryGameArguments.practice(_longestVerse),
     'Quelle est sa traduction',
+  ),
+  NumbersDiscoverPage.routeName: (
+    NumberGroupArguments(NumberGroup(67, 72)),
+    'Sourates 67 à 72',
+  ),
+  NumbersGamePage.routeName: (
+    NumbersGameArguments.confirmation(),
+    'Écris son numéro',
   ),
   PerformancePage.routeName: (null, 'Mes performances'),
   PerformanceCalendarPage.routeName: (null, 'Mon calendrier'),
@@ -89,6 +101,10 @@ Future<QuizGameHarness> openQuizScreens(WidgetTester tester) async {
     // Already shown: the page has nothing to write while the test ends.
     await h.masteryRepository.discover([KnowledgeKey.verse(2, 282)]);
     await h.startMastery.practice(_longestVerse);
+    // Learned the day before: they wait to be typed.
+    await h.learnNumbers(const NumberGroup(1, 6));
+    h.nextDay();
+    await h.numbers.start.confirm();
     await h.services.resources();
   });
   addTearDown(() => tester.runAsync(h.dispose));

@@ -140,6 +140,22 @@ void main() {
     );
   });
 
+  test('Collection complète: 113 surahs, then 114', () async {
+    await create();
+    await threshold(
+      QuizBadge.fullCollection,
+      below: () async {
+        await h.seedSurahs(1, 113);
+        // The half came before it.
+        final half = await h.performance.badges.toAnnounce();
+        expect([for (final b in half) b.badge], [QuizBadge.halfCollection]);
+        await h.performance.badges.markAnnounced(half);
+      },
+      at: () => h.seedSurahs(114, 114),
+      shown: (113, 114),
+    );
+  });
+
   test('Champion du duel: 4 won, then 5', () async {
     await create();
     await threshold(

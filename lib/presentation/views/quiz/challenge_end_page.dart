@@ -5,11 +5,9 @@ import 'package:flutter/services.dart';
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
-import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../../domain/usecases/quiz/challenge_usecases.dart';
-import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
@@ -31,40 +29,21 @@ class ChallengeEndPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
-    return QuizLoading<(QuizTexts, List<CollectedSurah>)>(
-      load: () async {
-        final shown = QuizFeatures(
-          await services.rules.rules(),
-        ).isAvailable(QuizFeature.collection);
-        final collection = shown ? await services.collection?.call() : null;
-        return (
-          await services.textsRepository.texts(),
-          collection == null
-              ? const <CollectedSurah>[]
-              : ChallengeGame.of(session).completedSince(collection),
-        );
-      },
-      builder: (context, value, _) => _EndView(
-        game: ChallengeGame.of(session),
-        texts: value.$1,
-        surahs: value.$2,
-      ),
+    return QuizLoading<QuizTexts>(
+      load: services.textsRepository.texts,
+      builder: (context, texts, _) =>
+          _EndView(game: ChallengeGame.of(session), texts: texts),
     );
   }
 }
 
 class _EndView extends StatelessWidget {
-  const _EndView({
-    required this.game,
-    required this.texts,
-    required this.surahs,
-  });
+  const _EndView({required this.game, required this.texts});
 
   final ChallengeGame game;
   final QuizTexts texts;
 
   /// Completed by this game.
-  final List<CollectedSurah> surahs;
 
   @override
   Widget build(BuildContext context) {
@@ -117,15 +96,6 @@ class _EndView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        for (final surah in surahs) ...[
-                          const SizedBox(height: 10),
-                          _Line(
-                            icon: Icons.grid_view_rounded,
-                            title: texts.of(QuizTextKeys.defiFinSourate, {
-                              'sourate': surah.name,
-                            }),
-                          ),
-                        ],
                         if (missed.isNotEmpty) ...[
                           const SizedBox(height: 16),
                           Text(

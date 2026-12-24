@@ -23,6 +23,7 @@ import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.d
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/mastery_repository_impl.dart';
 import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/numbers_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/memorisation_usecases.dart';
 import 'package:wolof_quran/data/repositories/quiz/memorisation_repository_impl.dart';
 import 'package:wolof_quran/core/services/reminder_audio.dart';
@@ -78,7 +79,7 @@ class QuizGameHarness {
     surahFacts: surahFacts,
     memorisation: memorisationRepository,
     epreuve: epreuve,
-    texts: QuizTextsRepositoryImpl(dist.store),
+    texts: textsRepository,
     random: Random(11),
   );
   late final SurahFactsRepositoryImpl surahFacts = SurahFactsRepositoryImpl(
@@ -88,6 +89,8 @@ class QuizGameHarness {
     surahFacts,
     progress,
     masteryRepository,
+    rules,
+    clock,
   );
   late final EpreuveRepositoryImpl epreuve = EpreuveRepositoryImpl(dist.store);
 
@@ -101,7 +104,7 @@ class QuizGameHarness {
       LoadMasteryContentUseCase(epreuve, rules);
   late final MasteryItems masteryItems = MasteryItems(
     masteryContent,
-    QuizTextsRepositoryImpl(dist.store),
+    textsRepository,
     random: Random(masterySeed),
   );
   late final LoadMasteryUseCase loadMastery = LoadMasteryUseCase(
@@ -119,13 +122,41 @@ class QuizGameHarness {
     clock,
     random: Random(masterySeed),
   );
-  late final RecordMasteryAnswerUseCase recordMastery =
-      RecordMasteryAnswerUseCase(
-        progress,
-        clock,
-        masteryItems,
-        masteryRepository,
-      );
+  late final RecordVerseAnswerUseCase recordMastery = RecordVerseAnswerUseCase(
+    progress,
+    clock,
+    masteryItems,
+    masteryRepository,
+  );
+
+  /// One for every game, as in the app: its texts are read once.
+  late final QuizTextsRepositoryImpl textsRepository = QuizTextsRepositoryImpl(
+    dist.store,
+  );
+
+  late final NumberItems numberItems = NumberItems(
+    surahFacts,
+    textsRepository,
+    random: Random(masterySeed),
+  );
+  late final NumbersServices numbers = NumbersServices(
+    repository: masteryRepository,
+    start: StartNumbersUseCase(
+      surahFacts,
+      rules,
+      numberItems,
+      masteryRepository,
+      progress,
+      clock,
+      random: Random(masterySeed),
+    ),
+    record: RecordNumberAnswerUseCase(
+      progress,
+      clock,
+      numberItems,
+      masteryRepository,
+    ),
+  );
 
   late final MasteryServices mastery = MasteryServices(
     repository: masteryRepository,
@@ -150,7 +181,7 @@ class QuizGameHarness {
     start: StartMemorisationUseCase(
       memorisationRepository,
       surahFacts,
-      QuizTextsRepositoryImpl(dist.store),
+      textsRepository,
       rules,
       progress,
       clock,
@@ -161,6 +192,7 @@ class QuizGameHarness {
   );
   late final StartCollectionUseCase startCollection = StartCollectionUseCase(
     surahFacts,
+    collection,
     rules,
     progress,
     clock,
@@ -229,7 +261,7 @@ class QuizGameHarness {
       recits,
       surahFacts,
       devine,
-      QuizTextsRepositoryImpl(dist.store),
+      textsRepository,
       random: Random(37),
     ),
     save: SaveDuelUseCase(DuelRepositoryImpl(() async => database.db), clock),
@@ -271,7 +303,7 @@ class QuizGameHarness {
     ),
     recits: recits,
     rules: rules,
-    texts: QuizTextsRepositoryImpl(dist.store),
+    texts: textsRepository,
     progress: progress,
     clock: clock,
     sink: reminders,
@@ -322,7 +354,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
   QuizServices get services {
     final practice = practiceSummary;
     return QuizServices(
-      textsRepository: QuizTextsRepositoryImpl(dist.store),
+      textsRepository: textsRepository,
       recits: recits,
       rules: rules,
       progress: progress,
@@ -346,6 +378,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       ),
       collection: collection,
       startCollection: startCollection,
+      numbers: numbers,
       mastery: mastery,
       memorisation: memorisation,
       challenge: challenge,

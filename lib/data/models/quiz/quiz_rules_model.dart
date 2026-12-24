@@ -135,6 +135,13 @@ class QuizRulesModel {
           ? days.cast<int>()
           : defaults.checkDays,
       checkMax: within('entretien_max', defaults.checkMax),
+      // Four choices need three other surahs, and a page shows the group.
+      numberGroup: within(
+        'sourates_par_groupe',
+        defaults.numberGroup,
+        min: 4,
+        max: 12,
+      ),
       stepVerses: within('versets_par_etape', defaults.stepVerses),
       stepWords: within('mots_par_etape', defaults.stepWords),
       choices: within('propositions', defaults.choices, min: 3, max: 4),

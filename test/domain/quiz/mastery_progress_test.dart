@@ -312,8 +312,8 @@ void main() {
     expect((await h.loadMastery(103)).daysToMedal, 5);
     final asr = (await h.collection())!.of(103);
     expect(asr.medalAt, h.now.toUtc());
-    // The medal asks for none of the facts of the collection.
-    expect(asr.foundCount, 0);
+    // The medal asks nothing about the number of the surah.
+    expect((asr.completed, asr.stepsDone), (false, 0));
     expect((await h.loadMastery.all()).suggestedName, 'An-Nas');
   });
 

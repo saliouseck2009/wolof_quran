@@ -1,67 +1,92 @@
-// Acceptance tests of the collection (BRIEF-PHASE-5.md, section 8), on the
-// real content. Make them pass by fixing the code, never by weakening one.
+// Acceptance tests of the collection, on the real content. A surah is won
+// with its number (N1 to N4 of PROPOSITION-MAITRISE-SOURATE.md, section 11,
+// which replace the « three facts » of BRIEF-PHASE-5.md, section 8). Make
+// them pass by fixing the code, never by weakening one.
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wolof_quran/data/repositories/quiz/surah_facts_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/quiz/progress/answer_outcome.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
+import 'package:wolof_quran/domain/entities/quiz/progress/progress_rules.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
 import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/numbers_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/quiz_game_usecases.dart';
 
+import '../../support/quiz/numbers_play.dart';
 import '../../support/quiz/quiz_game_harness.dart';
 
 void main() {
   late QuizGameHarness h;
-  late SurahFactsRepositoryImpl facts;
-  late LoadCollectionUseCase load;
 
   setUp(() async {
     h = await QuizGameHarness.create(
       packIds: ['regles', 'textes', 'recits', 'sourates'],
     );
-    facts = SurahFactsRepositoryImpl(h.dist.store);
-    load = LoadCollectionUseCase(facts, h.progress);
   });
   tearDown(() => h.dispose());
 
+  Future<SurahCollection> load() async => (await h.collection())!;
+
   StartCollectionUseCase start([int seed = 3]) => StartCollectionUseCase(
-    facts,
+    h.surahFacts,
+    h.collection,
     h.rules,
     h.progress,
     h.clock,
     random: Random(seed),
   );
 
-  /// Plays [session] to its end; [right] decides each answer.
-  Future<QuizSession> play(
-    QuizSession session, {
-    bool Function(QuizItem item)? right,
-  }) async {
+  /// Plays a training on the meanings to its end.
+  Future<QuizSession> play(QuizSession session) async {
     var current = session;
     while (current.current != null) {
-      final item = current.items[current.current!.itemIndex];
-      final result = await h.answer(
-        current,
-        correct: right?.call(item) ?? true,
-      );
-      current = result.session;
+      current = (await h.answer(current, correct: true)).session;
     }
     return current;
   }
 
-  test('63 surahs have three facts, 51 have two', () async {
-    final surahs = (await load())!.surahs;
-    expect(surahs, hasLength(114));
-    expect(surahs.where((s) => s.facts.length == 3), hasLength(63));
-    expect(surahs.where((s) => s.facts.length == 2), hasLength(51));
-    final mulk = surahs[66];
+  /// Misses a question about [surah] in a challenge.
+  Future<void> miss(int surah, SurahFactKind kind) async {
+    final catalog = (await h.surahFacts.catalog())!;
+    final now = h.clock.nowUtc();
+    final session = await h.progress.createSession(
+      QuizSession(
+        id: 'seed',
+        kind: QuizSessionKind.challenge,
+        ref: 'seed',
+        contentVersion: catalog.contentVersion,
+        rules: ProgressRules.from(await h.rules.rules()),
+        params: QuizGameParams.collection,
+        items: [
+          surahItem(catalog.questionsOf(surah, kind).first, random: Random(1)),
+        ],
+        queue: const [QueueEntry(0)],
+        position: 0,
+        streak: 0,
+        pendingHelp: HelpUsage.none,
+        status: QuizSessionStatus.inProgress,
+        result: null,
+        answers: const [],
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+    await h.answer(session, correct: false);
+  }
+
+  test('63 names have a meaning to find, 51 have none', () async {
+    final collection = await load();
+    expect(collection.surahs, hasLength(114));
+    expect(collection.surahs.where((s) => s.meaning != null), hasLength(63));
+    final mulk = collection.of(67);
     expect((mulk.name, mulk.meaning), ('Al-Mulk', 'La royauté'));
+    expect(collection.isEmpty, isTrue);
   });
 
   test('every number and name asked is the right one', () async {
-    final catalog = (await facts.catalog())!;
+    final catalog = (await h.surahFacts.catalog())!;
     for (var surah = 1; surah <= 114; surah++) {
       final number = catalog.questionsOf(surah, SurahFactKind.number).single;
       expect(number.choices.singleWhere((c) => c.correct).text, '$surah');
@@ -71,52 +96,54 @@ void main() {
     }
   });
 
-  test('the number and the name are two facts: finding one leaves the '
-      'other to find', () async {
-    final session = await start()(surah: 67);
-    expect(surahFactOf(session.items.first), (67, SurahFactKind.number));
-    await h.answer(session, correct: true);
-    final mulk = (await load())!.of(67);
-    expect(mulk.facts, {
-      SurahFactKind.number: true,
-      SurahFactKind.name: false,
-      SurahFactKind.meaning: false,
-    });
-    expect(mulk.state, SurahCollectionState.inProgress);
+  test('a surah is won with its number alone, on another day than the one '
+      'it was learned, and stays won after a mistake', () async {
+    const group = NumberGroup(1, 6);
+    await h.learnNumbers(group);
+    expect((await load()).completedCount, 0);
+    expect((await load()).of(1).state, SurahCollectionState.inProgress);
+    h.nextDay();
+    await h.confirmNumbers();
+    var collection = await load();
+    expect(collection.completedCount, 6);
+    expect(collection.of(1).completed, isTrue);
+    // Its meaning is still to find: it was not needed.
+    expect(collection.of(2).meaningToFind, isTrue);
+
+    h.nextDay(31);
+    await h.playNumbers(await h.numbers.start.check(), right: (_) => false);
+    collection = await load();
+    expect(collection.completedCount, 6);
+    expect(collection.needsRefresh, isTrue);
   });
 
-  test('a surah is complete after its three facts and stays so after a '
-      'mistake in the revision', () async {
-    for (final kind in SurahFactKind.values) {
-      final session = await start()(surah: 67);
-      expect(surahFactOf(session.items.first), (67, kind));
-      await h.answer(session, correct: true);
-    }
-    expect((await load())!.of(67).completed, isTrue);
-    expect((await load())!.completedCount, 1);
-
-    // Missed later on: the card comes back, the surah stays.
-    final again = await start(9)(surah: 67);
-    final wrong = await h.answer(again, correct: false);
-    expect(wrong.card, isNotNull);
-    expect((await load())!.of(67).completed, isTrue);
-  });
-
-  test('a training has ten questions on ten surahs, the started ones '
+  test('a training asks ten meanings on ten surahs, those still to find '
       'first', () async {
-    var session = await start()();
-    expect(session.items, hasLength(10));
-    expect({for (final i in session.items) i.context['surah']}, hasLength(10));
-    final first = {for (final i in session.items) i.context['surah']};
-    session = await play(session);
+    final session = await play(await start()());
     expect(session.isCompleted, isTrue);
+    expect(session.items, hasLength(10));
+    final first = {for (final i in session.items) i.context['surah']};
+    expect(first, hasLength(10));
+    expect(
+      session.items.map((i) => surahFactOf(i).$2),
+      everyElement(SurahFactKind.meaning),
+    );
 
     final second = await start(4)();
-    expect({for (final i in second.items) i.context['surah']}, first);
-    final known = await h.progress.correctKnowledgeKeys('sourate:');
-    for (final item in second.items) {
-      expect(known, isNot(contains(item.knowledgeKey.value)));
-    }
+    expect(
+      first.intersection({for (final i in second.items) i.context['surah']}),
+      isEmpty,
+    );
+  });
+
+  test('from the page of a surah, its own meaning comes first', () async {
+    final session = await start()(surah: 67);
+    expect(surahFactOf(session.items.first), (67, SurahFactKind.meaning));
+    await h.answer(session, correct: true);
+    final mulk = (await load()).of(67);
+    expect((mulk.meaningFound, mulk.completed), (true, false));
+    expect(mulk.state, SurahCollectionState.inProgress);
+    expect(mulk.stepsDone, 0);
   });
 
   test('a training left halfway resumes at the same question', () async {
@@ -127,29 +154,28 @@ void main() {
     expect(resumed.current, after.current);
   });
 
-  test('100 series complete the 114 surahs without a repeated surah in a '
-      'series', () async {
-    for (var i = 0; i < 100; i++) {
+  test('a few trainings find the 63 meanings, and win no surah', () async {
+    for (var i = 0; i < 7; i++) {
       final session = await start(i)();
       expect({
         for (final item in session.items) item.context['surah'],
       }, hasLength(session.items.length));
       await play(session);
-      if ((await load())!.completedCount == 114) break;
     }
-    expect((await load())!.completedCount, 114);
+    final collection = await load();
+    expect(collection.surahs.where((s) => s.meaningToFind), isEmpty);
+    expect(collection.completedCount, 0);
   });
 
   test('a mistake comes back in the revision of tomorrow, playable', () async {
-    final session = await start()(surah: 67);
-    await h.answer(session, correct: false);
+    await miss(67, SurahFactKind.number);
     h.nextDay();
     final revision = await StartRevisionUseCase(
       h.recits,
       h.rules,
       h.progress,
       h.clock,
-      surahFacts: facts,
+      surahFacts: h.surahFacts,
       random: Random(1),
     )();
     final item = revision!.items.single;
@@ -158,13 +184,8 @@ void main() {
   });
 
   test('the meaning comes back with its other wording', () async {
-    final catalog = (await facts.catalog())!;
-    final questions = catalog.questionsOf(67, SurahFactKind.meaning);
-    expect(questions, hasLength(2));
-    for (final kind in [SurahFactKind.number, SurahFactKind.name]) {
-      await h.answer(await start()(surah: 67), correct: true);
-      expect((await load())!.of(67).facts[kind], isTrue);
-    }
+    final catalog = (await h.surahFacts.catalog())!;
+    expect(catalog.questionsOf(67, SurahFactKind.meaning), hasLength(2));
     final session = await start()(surah: 67);
     final asked = session.items.first.questionId;
     final card = (await h.answer(session, correct: false)).card!;
@@ -175,9 +196,9 @@ void main() {
   });
 
   test('« Recommencer à zéro » empties the collection', () async {
-    await h.answer(await start()(surah: 1), correct: true);
-    expect((await load())!.isEmpty, isFalse);
+    await h.learnNumbers(const NumberGroup(1, 6));
+    expect((await load()).isEmpty, isFalse);
     await h.progress.clear();
-    expect((await load())!.isEmpty, isTrue);
+    expect((await load()).isEmpty, isTrue);
   });
 }

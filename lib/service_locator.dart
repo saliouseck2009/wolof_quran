@@ -130,6 +130,7 @@ import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/collection_usecases.dart';
 import 'domain/usecases/quiz/mastery_usecases.dart';
+import 'domain/usecases/quiz/numbers_usecases.dart';
 import 'domain/repositories/quiz/mastery_repository.dart';
 import 'data/repositories/quiz/mastery_repository_impl.dart';
 import 'domain/repositories/quiz/surah_facts_repository.dart';
@@ -452,6 +453,8 @@ void _registerQuiz(SharedPreferences prefs) {
       locator<SurahFactsRepository>(),
       progress,
       locator<MasteryRepository>(),
+      rules,
+      clock,
     );
     final memorisation = LoadMemorisationUseCase(
       locator<MemorisationRepository>(),
@@ -558,8 +561,10 @@ void _registerQuiz(SharedPreferences prefs) {
         ),
       ),
       mastery: mastery,
+      numbers: _numbersServices(),
       startCollection: StartCollectionUseCase(
         locator<SurahFactsRepository>(),
+        collection,
         rules,
         progress,
         clock,
@@ -804,6 +809,26 @@ Future<void> _keepAwake(bool on) async {
   await WakelockPlus.toggle(enable: on || _wasAwake);
 }
 
+NumbersServices _numbersServices() {
+  final clock = locator<QuizClock>();
+  final progress = locator<QuizProgressRepository>();
+  final repository = locator<MasteryRepository>();
+  final facts = locator<SurahFactsRepository>();
+  final items = NumberItems(facts, locator<QuizTextsRepository>());
+  return NumbersServices(
+    repository: repository,
+    start: StartNumbersUseCase(
+      facts,
+      locator<QuizRulesRepository>(),
+      items,
+      repository,
+      progress,
+      clock,
+    ),
+    record: RecordNumberAnswerUseCase(progress, clock, items, repository),
+  );
+}
+
 MasteryServices _masteryServices() {
   final clock = locator<QuizClock>();
   final progress = locator<QuizProgressRepository>();
@@ -824,7 +849,7 @@ MasteryServices _masteryServices() {
       clock,
     ),
     start: StartMasteryUseCase(content, items, repository, progress, clock),
-    record: RecordMasteryAnswerUseCase(progress, clock, items, repository),
+    record: RecordVerseAnswerUseCase(progress, clock, items, repository),
     audio: () =>
         locator.isRegistered<ReminderAudio>() ? locator<ReminderAudio>() : null,
   );

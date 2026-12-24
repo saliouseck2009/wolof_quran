@@ -68,11 +68,6 @@ class QuizQuestionChrome {
   )?
   secondHelp;
 
-  /// Runs after « Continuer », before the next question (a surah just
-  /// completed).
-  final Future<void> Function(BuildContext context, QuizGameState state)?
-  beforeNext;
-
   /// Above the question, inside its card (the verse of a surah test).
   final Widget? Function(BuildContext context, QuizItem item)? cardLead;
 
@@ -93,6 +88,14 @@ class QuizQuestionChrome {
 
   /// Replaces the verse reference of the result panel.
   final String Function(QuizItem item)? reference;
+
+  /// Replaces the choices (a number to type).
+  final Widget? Function(
+    BuildContext context,
+    QuizGameState state,
+    QuizItem item,
+  )?
+  answers;
 
   /// Shown under the answers while the question waits.
   final Widget? Function(BuildContext context, QuizItem item)? footer;
@@ -116,7 +119,7 @@ class QuizQuestionChrome {
     this.helpsEnabled = true,
     this.vibrations = true,
     this.secondHelp,
-    this.beforeNext,
+    this.answers,
     this.footer,
     this.reference,
     this.cardLead,
@@ -261,8 +264,10 @@ class QuizQuestionView extends StatelessWidget {
       else
         _QuestionCard(state: state, item: item, chrome: chrome, texts: texts),
     ];
+    final custom = chrome.answers?.call(context, state, item);
     final answers = [
-      for (var i = 0; i < item.choices.length; i++) ...[
+      ?custom,
+      for (var i = 0; custom == null && i < item.choices.length; i++) ...[
         if (i > 0) const SizedBox(height: 12),
         if (chrome.answerEnabled == null)
           _answerButton(context, state, item, i, enabled: true)
@@ -457,11 +462,7 @@ class QuizQuestionView extends StatelessWidget {
       secondaryLabel: chrome.resultAction?.$1,
       onSecondary: chrome.resultAction?.$2,
       continueLabel: texts.of(QuizTextKeys.questionContinuer),
-      onContinue: () async {
-        final cubit = context.read<QuizGameCubit>();
-        await chrome.beforeNext?.call(context, state);
-        if (!cubit.isClosed) cubit.next();
-      },
+      onContinue: () => context.read<QuizGameCubit>().next(),
     );
   }
 }

@@ -29,6 +29,8 @@ import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/numbers_discover_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/numbers_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
@@ -249,6 +251,24 @@ class AppRoutes {
         if (args is! MasteryEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: MasteryEndPage(session: args.session),
+          settings: settings,
+        );
+      case NumbersDiscoverPage.routeName:
+        if (args is! NumberGroupArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: NumbersDiscoverPage(group: args.group),
+          settings: settings,
+        );
+      case NumbersGamePage.routeName:
+        if (args is! NumbersGameArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: NumbersGamePage(arguments: args),
+          settings: settings,
+        );
+      case NumbersEndPage.routeName:
+        if (args is! NumbersEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: NumbersEndPage(session: args.session),
           settings: settings,
         );
       case MemorisationPage.routeName:

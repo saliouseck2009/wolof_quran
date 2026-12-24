@@ -4,9 +4,9 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
-import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/usecases/quiz/challenge_usecases.dart';
+import 'package:wolof_quran/domain/usecases/quiz/collection_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
@@ -257,23 +257,24 @@ void main() {
       expect(revision.items, hasLength(3));
     });
 
-    test('a right answer finds the fact of the surah; a general one is not '
-        'a fact of the collection', () async {
+    // N2 of PROPOSITION-MAITRISE-SOURATE.md: it used to find a fact of the
+    // surah.
+    test('a right answer marks its surah as met; it wins none', () async {
       var session = await start(theme: QuestionTheme.surahs);
-      final facts = <KnowledgeKey>{};
+      final met = <int>{};
       for (var i = 0; i < 200; i++) {
         final item = session.items[session.current!.itemIndex];
-        if (item.context.containsKey('surah')) facts.add(item.knowledgeKey);
+        if (item.context.containsKey('surah')) met.add(surahFactOf(item).$1);
         session = await answer(session, true);
       }
       final collection = (await h.collection())!;
-      final found = collection.surahs.fold(0, (sum, s) => sum + s.foundCount);
-      expect(found, facts.length);
-      expect(collection.completedCount, greaterThan(0));
-      expect(
-        ChallengeGame.of(session).completedSince(collection),
-        hasLength(collection.completedCount),
-      );
+      expect(met, isNotEmpty);
+      expect({
+        for (final surah in collection.surahs)
+          if (surah.state != SurahCollectionState.toDiscover) surah.surah,
+      }, met);
+      expect(collection.completedCount, 0);
+      expect(collection.surahs.every((s) => s.stepsDone == 0), isTrue);
     });
   });
 }
