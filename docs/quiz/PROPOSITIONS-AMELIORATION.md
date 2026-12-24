@@ -20,7 +20,7 @@
 - **Premier essai sur Al-Fatiha** : 1 à 3 pauses de 0,25 à 0,7 s à l'intérieur de chaque verset. Coupé à la première pause, **on n'entend que le wolof dans les 7 versets** (écouté par Saliou, 23/12). Début du wolof, en secondes, versets 1 à 7 : 8,40 · 4,50 · 3,75 · 5,20 · 7,13 · 6,47 · 16,48 (`imamsarr`, `silencedetect` à -35 dB, 0,25 s, silence du début ignoré). Pas encore essayé ailleurs : dans un long verset, l'imam reprend sûrement son souffle en récitant, et la première pause ne suffira pas partout. Essai suivant : Juz Amma, puis quelques longs versets. Prévoir un calcul une fois pour toutes sur ordinateur, contrôlé à l'oreille en commençant par les petites sourates, puis publié comme une simple liste d'instants.
 - Poids : 0,6 Mo pour An-Nas, 6,4 pour Al-Mulk, 185 pour Al-Baqara. Les longues sourates se téléchargent par étape.
 
-**I5. Les mots du Coran.** Les 300 formes écrites les plus fréquentes font 52 % des 77 429 mots du Coran (100 : 38 %, 1 000 : 66 %). Même principe : apprendre, s'exercer, confirmer un autre jour. Il faut le sens de chaque mot : contenu à écrire et à faire relire, ou source libre de droits à trouver.
+**I5. Les mots du Coran.** Les 300 formes écrites les plus fréquentes font 52 % des 77 429 mots du Coran (100 : 38 %, 1 000 : 66 %). Même principe : apprendre, s'exercer, confirmer un autre jour. Il faut le sens de chaque mot : contenu à écrire et à faire relire, ou source libre de droits à trouver. **Étudié le 24/12** : `PROPOSITION-MOTS-DU-CORAN.md`. Aucune source française n'est libre d'être corrigée ; une base en anglais l'est.
 
 **I6. Compter la lecture libre** dans « Mes performances ». Demandé par Saliou le 07/11, reporté après la 1.4.0. Aujourd'hui, lire sans objectif ne laisse aucune trace.
 

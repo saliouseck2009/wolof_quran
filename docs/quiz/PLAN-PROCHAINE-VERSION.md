@@ -24,7 +24,7 @@ Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant
 | --- | --- |
 | Lecture libre comptée dans « Mes performances » (I6) | `PROPOSITIONS-AMELIORATION.md` |
 | Maîtrise à l'oreille, en wolof (I4) | idem. La découpe de l'audio peut avancer dès maintenant avec un autre agent : `decoupe-wolof/BRIEF.md` |
-| Les mots du Coran (I5) | idem |
+| Les mots du Coran (I5) | `PROPOSITION-MOTS-DU-CORAN.md` : sources étudiées le 24/12, **au choix de Saliou**, rien n'est codé |
 
 ## À prévoir dès la base version 11
 

@@ -71,6 +71,8 @@ Le Duel utilise les extraits de Devine en lecture seulement, sans récitation : 
 
 ## 4. À relire quand tu peux (non bloquant)
 
+- [ ] **Les mots du Coran** (après la sortie) : répondre aux quatre questions de `PROPOSITION-MOTS-DU-CORAN.md`, section 6.
+
 - [ ] **Textes ajoutés** par Claude Code (tableau « Clés de textes ajoutées » du journal), et 37 textes des rappels (`reminder*` dans `lib/l10n/app_fr.arb`, `app_en.arb`, `app_ar.arb` ; l'arabe est de Claude).
 - [ ] **« Décisions à valider »** du journal, phases 2 à 6.
 - [ ] **Règle de repli de la révision Devine** : si un extrait n'est pas en cache, la révision propose « Lire le verset » et attend ce choix ; à confirmer pour les extraits exclus du mode lecture.
