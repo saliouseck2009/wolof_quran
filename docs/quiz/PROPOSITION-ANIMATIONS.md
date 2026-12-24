@@ -1,6 +1,6 @@
 # Animer le quiz comme un vrai jeu
 
-Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 codé le 24/12, point d'arrêt** : le style est à juger sur téléphone avant N2.
+Demande de Saliou du 23/12/2026 : « que les différents widgets, pages et résultats soient animés », **à faire en dernier**, une fois les nouvelles parties en place. Statut : **N1 à N3 codés le 24/12**, style à juger sur téléphone. N4 (sons) attend les fichiers choisis par Saliou.
 
 ## 1. Avant N1
 
@@ -41,9 +41,9 @@ Dix jeux partagent le même écran de question (`QuizQuestionView`) : l'animer u
 
 En dernier, après les deux parcours de maîtrise et le fichier de sauvegarde. Avant la sortie, sauf avis contraire de Saliou.
 
-1. **N1 (codé le 24/12)** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). **Point d'arrêt** : Saliou l'essaie sur ses téléphones et règle le style (plus vif, plus calme) avant la suite.
-2. **N2** : pages, accueil, fins de partie, médailles et badges.
-3. **N3** : parcours de maîtrise, numéros, Défi, Duel.
+1. **N1 (codé le 24/12)** : `QuizMotion` et l'écran de question (réponse, résultat, question suivante). Le point d'arrêt prévu ici a été levé par Saliou le 24/12, faute de temps pour essayer.
+2. **N2 (codé le 24/12)** : pages, accueil, fins de partie, médailles et badges.
+3. **N3 (codé le 24/12)** : parcours de maîtrise, numéros, Défi, Duel.
 4. **N4** : sons. Saliou choisit les fichiers à l'écoute avant leur ajout.
 
 Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune ne doit donc tourner sans fin, et chaque écran est aussi testé avec les animations réduites.
@@ -52,5 +52,5 @@ Tests : les 76 `pumpAndSettle` du quiz attendent la fin des animations. Aucune n
 
 | # | Question | Décision (A2) ou recommandation (A1) |
 | --- | --- | --- |
-| A1 | Style ? | Vif sur les boutons et les récompenses, calme sur les versets. À régler au point d'arrêt de N1. |
+| A1 | Style ? | Vif sur les boutons et les récompenses, calme sur les versets. À régler après l'essai de Saliou. |
 | A2 | Des sons courts (juste, faux, médaille) ? | **Oui, discrets** (Saliou, 23/12) : sans musique (bois, papier), avec un réglage pour les couper, jamais pendant une récitation. Fichiers libres de droits, choisis par Saliou à l'écoute. |

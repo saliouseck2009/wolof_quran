@@ -14,6 +14,7 @@ import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/number_keypad.dart';
 import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/surah_number_card.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
@@ -351,6 +352,7 @@ class NumbersEndPage extends StatelessWidget {
     return MasteryReport(
       // An exercise ends with everything learned.
       success: stage == MasteryStage.practice || missed.isEmpty,
+      celebrates: stage == MasteryStage.confirmation && won.isNotEmpty,
       title: title,
       text: text,
       details: [
@@ -372,13 +374,20 @@ class NumbersEndPage extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final surah in won)
+                for (final (i, surah) in won.indexed)
                   SizedBox.square(
                     dimension: 54,
-                    child: SurahCell(
-                      surah: collection.of(surah),
-                      texts: texts,
-                      onTap: null,
+                    child: QuizFlip(
+                      order: 5 + i,
+                      back: SurahCell.unknown(
+                        surah: collection.of(surah),
+                        texts: texts,
+                      ),
+                      child: SurahCell(
+                        surah: collection.of(surah),
+                        texts: texts,
+                        onTap: null,
+                      ),
                     ),
                   ),
               ],

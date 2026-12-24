@@ -20,7 +20,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - rappels et invocations : écoute au casque, puis en mode avion.
 - [ ] **Parcours de maîtrise** (sourates et numéros), codé le 24/12 : l'essayer sur tes téléphones, sur deux jours (la médaille demande une confirmation le lendemain). Commencer par An-Nas, puis une sourate longue.
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
-- [ ] **Animations du quiz** (demande du 23/12), codées en dernier par Claude Code, puis essayées sur tes téléphones : style et fluidité. Détails : `PROPOSITION-ANIMATIONS.md`.
+- [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
+- [ ] **Sons du quiz** (juste, faux, médaille) : choisir les fichiers à l'écoute, libres de droits et sans musique. Claude Code peut te proposer une liste.
 - [ ] **Essai avec 10 à 20 personnes**, une à deux semaines (Google Play et TestFlight), une fois tout codé. Tu peux déjà chercher des volontaires. Ordre complet : `PLAN-PROCHAINE-VERSION.md`.
 - [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue.

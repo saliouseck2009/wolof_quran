@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
+import 'package:wolof_quran/core/quiz/quiz_motion.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
 import 'package:wolof_quran/domain/entities/quiz/surah_facts_catalog.dart';
 import 'package:wolof_quran/domain/usecases/quiz/question_pool.dart';
@@ -252,10 +253,10 @@ void main() {
     final looks = {
       for (var i = 0; i < 3; i++)
         tester
-            .widget<Opacity>(
+            .widget<AnimatedOpacity>(
               find.descendant(
                 of: answer(1, 1, i),
-                matching: find.byType(Opacity),
+                matching: find.byType(AnimatedOpacity),
               ),
             )
             .opacity,
@@ -265,6 +266,43 @@ void main() {
     await tester.tap(answer(2, 1, right));
     await tester.pump();
     expect((score(tester, 1), score(tester, 2)), ('0', '15'));
+  });
+
+  testWidgets('the points won fly to the score; the time of the next question '
+      'starts once it is in place', (tester) async {
+    await create(tester);
+    size(tester, const Size(390, 844));
+    await start(tester);
+    final flying = find.byWidgetPredicate(
+      (w) =>
+          w is Container &&
+          w.decoration is BoxDecoration &&
+          (w.decoration! as BoxDecoration).shape == BoxShape.circle &&
+          w.constraints?.maxWidth == 14,
+    );
+    expect(flying, findsNothing);
+    await tester.tap(answer(1, 1, indexOf(tester, 1, right: true)));
+    await tester.tap(answer(2, 1, indexOf(tester, 1, right: false)));
+    await tester.pump();
+    // The score is right from the start; only the winner gets a point.
+    expect((score(tester, 1), score(tester, 2)), ('15', '0'));
+    await tester.pump(const Duration(milliseconds: 100));
+    final from = tester.getCenter(flying);
+    await tester.pump(const Duration(milliseconds: 200));
+    final then = tester.getCenter(flying);
+    final goal = tester.getCenter(key('duel-score-1'));
+    expect((then - goal).distance, lessThan((from - goal).distance));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(flying, findsNothing);
+
+    await tester.pump(const Duration(milliseconds: 3300));
+    expect(answer(1, 2, 0), findsOneWidget);
+    await tester.pump(QuizMotion.turn);
+    expect(find.text('0:20'), findsNWidgets(2));
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('0:20'), findsNWidgets(2));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('0:19'), findsNWidgets(2));
   });
 
   testWidgets('pause: the button, back and the app in the background; the '
@@ -361,7 +399,8 @@ void main() {
           await tester.pump();
           expect(last.hitTestable(), findsOneWidget);
         }
-        await tester.pump(const Duration(seconds: 20));
+        // Its time starts once it is in place.
+        await tester.pump(const Duration(seconds: 20) + QuizMotion.turn);
         await tester.pump();
         // The right answer is in sight with the result, on both halves.
         final right = indexOf(tester, number, right: true);

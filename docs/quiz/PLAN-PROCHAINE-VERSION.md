@@ -12,7 +12,7 @@ Décidé par Saliou le 23/12/2026. La sortie n'est pas urgente. **Les lignes 1 �
 | 4 | Bouton « Signaler une erreur » (I1) | **Codé** | `PROPOSITIONS-AMELIORATION.md` |
 | 5 | Fichier de sauvegarde | **Codé** ; à essayer entre un Android et un iPhone | `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, B |
 | 6 | Traduction en anglais | **Codée et traduite, fermée** ; à relire par une personne, puis à ouvrir à distance ; ne retarde pas la sortie | `PROPOSITION-TRADUCTIONS.md` |
-| 7 | Animations, puis sons discrets | **Écran de question codé (N1)**, à juger sur téléphone ; le reste ensuite | `PROPOSITION-ANIMATIONS.md` |
+| 7 | Animations, puis sons discrets | **Animations codées (N1 à N3)**, à juger sur téléphone ; les sons attendent le choix des fichiers | `PROPOSITION-ANIMATIONS.md` |
 | 8 | Essai avec 10 à 20 personnes (I2), corrections | Après le reste | `PROPOSITIONS-AMELIORATION.md` |
 
 **Pendant ce temps, côté Saliou** : relire les sens des noms et les rappels (`A-FAIRE-SALIOU.md`, section 3), trouver une personne pour l'anglais et des volontaires pour l'essai.

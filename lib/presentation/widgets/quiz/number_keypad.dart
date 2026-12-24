@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
+import 'quiz_effects.dart';
 import 'quiz_text_styles.dart';
 
 /// Types a number from 1 to [max]. Its own keys, always on screen: the
@@ -68,16 +69,20 @@ class _NumberKeypadState extends State<NumberKeypad> {
                 width: 2,
               ),
             ),
-            child: Text(
-              value == null ? widget.hint : '$value',
-              textAlign: TextAlign.center,
-              style: value == null
-                  ? QuizTextStyles.poppins(size: 15, color: c.inkSecondary)
-                  : QuizTextStyles.poppins(
-                      size: 30,
-                      weight: FontWeight.w800,
-                      color: c.ink,
-                    ),
+            child: QuizHop(
+              value: value,
+              when: (_, after) => after != null,
+              child: Text(
+                value == null ? widget.hint : '$value',
+                textAlign: TextAlign.center,
+                style: value == null
+                    ? QuizTextStyles.poppins(size: 15, color: c.inkSecondary)
+                    : QuizTextStyles.poppins(
+                        size: 30,
+                        weight: FontWeight.w800,
+                        color: c.ink,
+                      ),
+              ),
             ),
           ),
         ),

@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/navigation/app_routes.dart';
 import 'package:wolof_quran/core/navigation/quiz_page_route.dart';
 import 'package:wolof_quran/core/quiz/quiz_motion.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_texts.dart';
 import 'package:wolof_quran/presentation/views/quiz/revision_end_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/challenge_hearts.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/number_keypad.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/quiz_stage.dart';
 
 const _frame = Duration(milliseconds: 16);
@@ -350,6 +353,30 @@ void main() {
     });
   });
 
+  testWidgets('a lost heart breaks, then only its outline stays', (
+    tester,
+  ) async {
+    const texts = QuizTexts({});
+    Widget hearts(int left) => MaterialApp(
+      home: ChallengeHearts(left: left, total: 3, texts: texts),
+    );
+    final full = find.byIcon(Icons.favorite_rounded);
+    await tester.pumpWidget(hearts(3));
+    expect(full, findsNWidgets(3));
+    await tester.pumpWidget(hearts(2));
+    await tester.pump(const Duration(milliseconds: 200));
+    // Two lives left, and the two halves of the third.
+    expect(full, findsNWidgets(4));
+    expect(find.byIcon(Icons.favorite_border_rounded), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(full, findsNWidgets(2));
+
+    reduce(tester);
+    await tester.pumpWidget(hearts(1));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(full, findsOneWidget);
+  });
+
   testWidgets('the square of a surah won turns over: what it was, then what '
       'it is', (tester) async {
     const stage = MaterialApp(
@@ -397,5 +424,33 @@ void main() {
     expect(shown(), inExclusiveRange(0.5, 0.8));
     await tester.pumpAndSettle();
     expect(shown(), 0.8);
+  });
+
+  testWidgets('a digit typed jumps, already readable', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: NumberKeypad(
+            max: 114,
+            hint: 'hint',
+            eraseLabel: 'erase',
+            submitLabel: 'submit',
+            onSubmit: (_) {},
+          ),
+        ),
+      ),
+    );
+    final typed = find.descendant(
+      of: find.byKey(const ValueKey('number-typed')),
+      matching: find.byType(Text),
+    );
+    await tester.tap(find.byKey(const ValueKey('digit-6')));
+    await tester.pump();
+    expect(tester.widget<Text>(typed).data, '6');
+    final place = tester.getRect(typed);
+    await tester.pump(QuizMotion.pop ~/ 2);
+    expect(tester.getRect(typed).center.dy, lessThan(place.center.dy));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(typed), place);
   });
 }

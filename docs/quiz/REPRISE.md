@@ -27,7 +27,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Parcours de maîtrise** d'une sourate et des numéros (23/12) : remplace l'épreuve, et la sortie l'attend (Saliou). **P1 à P5 codés le 24/12**, base version 11 (`quiz_mastery`) ; `maitrise` et `collection` restent coupés dans `regles.json`. À essayer sur les téléphones de Saliou.
 - **Garder la progression** (demande du 23/12) : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`, sauvegarde automatique et fichier validés, sans compte, **codés le 24/12**. Une nouvelle table ou un nouveau réglage se range dans `BackupContents` (un test l'exige pour les tables). La taille de la base compte : 25 Mo au plus pour Android.
 - **Quiz en anglais** (demande du 23/12) : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit le 24/12, fermé** (`langues` dans `regles.json`) jusqu'à sa relecture par une personne : ne jamais ouvrir `en` avant. L'arabe n'est pas prévu. **Un texte ajouté ou changé en français se traduit aussi** (README, « Traduire en anglais »), et une page affiche dates et tailles avec `texts.language`.
-- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`. **N1 (écran de question) codé le 24/12 : point d'arrêt.** N2 à N4 attendent l'avis de Saliou sur le style. Une animation prend ses durées et ses courbes dans `QuizMotion`, un changement de contenu passe par `QuizSwap`, et un texte du Coran ne fait que des fondus.
+- **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`. **N1 à N3 codés le 24/12** (écran de question, pages, fins de partie, médailles, parcours, numéros, Défi, Duel), style à juger par Saliou. N4 (sons) attend les fichiers qu'il choisira. Une animation prend ses durées et ses courbes dans `QuizMotion`, un changement de contenu passe par `QuizSwap`, une page qui arrive bloc par bloc est un `QuizStage`, une tuile qui ouvre une page appelle `QuizPageRoute.openFrom`, et un texte du Coran ne fait que des fondus.
 - **Ensuite** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
 ## 3. Règles qui ne se discutent pas
@@ -66,10 +66,17 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 24/12/2026 (midi) · Claude Code (Opus 5.6) · toutes les animations sauf les sons
+
+- Fait, rien de poussé ni publié : animations N2 (`092a553`) et N3 (`COMMIT_N3`), sans attendre l'essai de N1, à la demande de Saliou. Détails dans le journal, « Animations du quiz ».
+- En cours : rien.
+- En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), style et fluidité des animations, choix des sons (N4), une personne pour relire l'anglais, les points faibles du français (`textes/traductions/A-RELIRE-EN.md`).
+- À savoir : dans un test de page, un score qui monte ou une page de bilan se lit après la fin de l'animation (`pumpUntilFound`, ou un `pump` de 2 s). Les routes de test sont les vraies (`AppRoutes.quizRoute`).
+
 ### 24/12/2026 (matin) · Claude Code (Opus 5.6) · anglais et écran de question animé
 
 - Fait, rien de poussé ni publié : bouton « Terminer » de la fin de révision, quiz en anglais (codé et traduit, **fermé**), animations N1. Détails dans le journal, « Quiz en anglais » et « Animations du quiz ».
-- En cours : rien. **Point d'arrêt N1** : attendre l'avis de Saliou sur le style avant N2.
+- En cours : rien.
 - En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), une personne pour relire l'anglais, les points faibles du français listés dans `textes/traductions/A-RELIRE-EN.md`.
 - À savoir : dans un test de page, un bouton qui arrive avec une animation se touche par `tapAndSettle`, qui attend qu'il soit sous le doigt.
 

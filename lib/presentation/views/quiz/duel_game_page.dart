@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -10,13 +11,17 @@ import 'package:uuid/uuid.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import '../../../domain/entities/quiz/duel_match.dart';
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_effects.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
+import '../../widgets/quiz/quiz_swap.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -100,6 +105,9 @@ class _DuelGameState extends State<_DuelGame>
   // The frame clock only moves forward, whatever the time of the phone.
   late final Ticker _ticker;
   Duration _last = Duration.zero;
+
+  /// Left before the question on screen is in place: its time starts after.
+  Duration _arriving = Duration.zero;
   late final AppLifecycleListener _lifecycle;
 
   QuizTexts get _texts => widget.texts;
@@ -126,11 +134,23 @@ class _DuelGameState extends State<_DuelGame>
   }
 
   void _tick(Duration elapsed) {
-    final step = elapsed - _last;
+    var step = elapsed - _last;
     _last = elapsed;
+    if (_match.phase != DuelPhase.question) {
+      _arriving = Duration.zero;
+    } else if (_arriving > Duration.zero && !_match.paused) {
+      final wait = step < _arriving ? step : _arriving;
+      _arriving -= wait;
+      step -= wait;
+    }
     final before = (_match.phase, _match.number, _seconds);
     _match.tick(step);
     if (before == (_match.phase, _match.number, _seconds)) return;
+    if (_match.number != before.$2) {
+      _arriving = QuizMotion.reduced(context)
+          ? QuizMotion.fade
+          : QuizMotion.turn;
+    }
     setState(() {});
     if (_match.phase == DuelPhase.finished) unawaited(_save());
   }
@@ -322,6 +342,7 @@ class _DuelGameState extends State<_DuelGame>
                   ink,
                   tight: constraints.maxHeight < _tightHalf,
                   roomy: constraints.maxHeight >= _roomyHalf,
+                  width: constraints.maxWidth,
                 ),
               ),
             },
@@ -411,14 +432,17 @@ class _DuelGameState extends State<_DuelGame>
     final won = _match.winner == player;
     final tied = _match.winner == null;
     final view = _centered([
-      Icon(
-        tied
-            ? Icons.handshake_rounded
-            : won
-            ? Icons.emoji_events_rounded
-            : Icons.star_rounded,
-        size: 48,
-        color: c.goldStroke,
+      QuizStep.pop(
+        order: 0,
+        child: Icon(
+          tied
+              ? Icons.handshake_rounded
+              : won
+              ? Icons.emoji_events_rounded
+              : Icons.star_rounded,
+          size: 48,
+          color: c.goldStroke,
+        ),
       ),
       _title(
         tied
@@ -429,23 +453,26 @@ class _DuelGameState extends State<_DuelGame>
               ),
         ink,
       ),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 10,
-        runSpacing: 6,
-        children: [
-          _Figure(
-            _texts.of(QuizTextKeys.duelPts, {'n': _match.score(player)}),
-            ink,
-          ),
-          _Figure(
-            _texts.of(QuizTextKeys.duelJustes, {
-              'n': _match.correct(player),
-              'total': _match.items.length,
-            }),
-            c.ink,
-          ),
-        ],
+      QuizStep(
+        order: 3,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: 6,
+          children: [
+            _Figure(
+              _texts.of(QuizTextKeys.duelPts, {'n': _match.score(player)}),
+              ink,
+            ),
+            _Figure(
+              _texts.of(QuizTextKeys.duelJustes, {
+                'n': _match.correct(player),
+                'total': _match.items.length,
+              }),
+              c.ink,
+            ),
+          ],
+        ),
       ),
       Padding(
         padding: const EdgeInsets.only(bottom: 5),
@@ -465,7 +492,7 @@ class _DuelGameState extends State<_DuelGame>
           onPressed: () => Navigator.of(context).pop(),
         ),
     ]);
-    return won ? SurahConfetti(child: view) : view;
+    return QuizStage.result(child: won ? SurahConfetti(child: view) : view);
   }
 
   /// Under this height, a half gives up its comfort to show a verse and
@@ -480,6 +507,7 @@ class _DuelGameState extends State<_DuelGame>
     Color ink, {
     required bool tight,
     required bool roomy,
+    required double width,
   }) {
     final c = QuizColors.of(context);
     final item = _match.item;
@@ -509,110 +537,133 @@ class _DuelGameState extends State<_DuelGame>
               _question(),
               style: QuizTextStyles.poppins(size: 12, color: c.inkSecondary),
             ),
-            Text(
-              '${_match.score(player)}',
-              key: ValueKey('duel-score-${player.index + 1}'),
-              style: QuizTextStyles.poppins(
-                size: 19,
-                weight: FontWeight.w800,
-                height: 1.3,
-                color: ink,
+            _Score(
+              score: _match.score(player),
+              width: width,
+              child: Text(
+                '${_match.score(player)}',
+                key: ValueKey('duel-score-${player.index + 1}'),
+                style: QuizTextStyles.poppins(
+                  size: 19,
+                  weight: FontWeight.w800,
+                  height: 1.3,
+                  color: ink,
+                ),
               ),
             ),
           ],
         ),
         SizedBox(height: tight ? 2 : 4),
         Flexible(
-          child: SingleChildScrollView(
-            key: ValueKey('duel-scroll-${player.index + 1}-${_match.number}'),
+          child: QuizSwap(
+            id: _match.number,
+            duration: QuizMotion.turn,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: roomy
-                  ? 9
-                  : !tight
-                  ? 6
-                  : result
-                  ? 2
-                  : 4,
               children: [
-                if (item.game == 'devine')
-                  Text(
-                    [
-                      for (
-                        var ayah = item.link.ayah;
-                        ayah <= item.link.ayahEnd;
-                        ayah++
-                      )
-                        quran.getVerse(item.link.surah, ayah),
-                    ].join(' ۝ '),
-                    key: ValueKey('duel-verse-${player.index + 1}'),
-                    textDirection: TextDirection.rtl,
-                    textAlign: TextAlign.center,
-                    style: QuizTextStyles.arabic(
-                      size: tight
-                          ? 18
-                          : roomy
-                          ? 23
-                          : 21,
-                      color: c.ink,
-                    ).copyWith(height: tight ? 1.4 : 1.5),
-                  ),
-                Text(
-                  frenchSpaces(item.question),
-                  style: QuizTextStyles.poppins(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    height: 1.3,
-                    color: c.ink,
+                Flexible(
+                  child: SingleChildScrollView(
+                    key: ValueKey(
+                      'duel-scroll-${player.index + 1}-${_match.number}',
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: roomy
+                          ? 9
+                          : !tight
+                          ? 6
+                          : result
+                          ? 2
+                          : 4,
+                      children: [
+                        if (item.game == 'devine')
+                          Text(
+                            [
+                              for (
+                                var ayah = item.link.ayah;
+                                ayah <= item.link.ayahEnd;
+                                ayah++
+                              )
+                                quran.getVerse(item.link.surah, ayah),
+                            ].join(' ۝ '),
+                            key: ValueKey('duel-verse-${player.index + 1}'),
+                            textDirection: TextDirection.rtl,
+                            textAlign: TextAlign.center,
+                            style: QuizTextStyles.arabic(
+                              size: tight
+                                  ? 18
+                                  : roomy
+                                  ? 23
+                                  : 21,
+                              color: c.ink,
+                            ).copyWith(height: tight ? 1.4 : 1.5),
+                          ),
+                        Text(
+                          frenchSpaces(item.question),
+                          style: QuizTextStyles.poppins(
+                            size: 15,
+                            weight: FontWeight.w700,
+                            height: 1.3,
+                            color: c.ink,
+                          ),
+                        ),
+                        for (final (index, option) in item.choices.indexed)
+                          _Answer(
+                            key: ValueKey(
+                              'duel-${player.index + 1}-${_match.number}-$index',
+                            ),
+                            letter: String.fromCharCode(65 + index),
+                            text: option.text,
+                            // Nothing to touch any more: room for the result.
+                            minHeight: tight && result
+                                ? 38
+                                : roomy
+                                ? 50
+                                : 44,
+                            // The choice stays hidden until the result: the other
+                            // player sees this half too.
+                            state: !result
+                                ? choice == null
+                                      ? _AnswerState.open
+                                      : _AnswerState.dimmed
+                                : option.correct
+                                ? _AnswerState.right
+                                : index == choice
+                                ? _AnswerState.wrong
+                                : _AnswerState.dimmed,
+                            onAnswer: result || choice != null
+                                ? null
+                                : (at) => _answer(player, index, at),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-                for (final (index, option) in item.choices.indexed)
-                  _Answer(
-                    key: ValueKey(
-                      'duel-${player.index + 1}-${_match.number}-$index',
-                    ),
-                    letter: String.fromCharCode(65 + index),
-                    text: option.text,
-                    // Nothing to touch any more: room for the result.
-                    minHeight: tight && result
-                        ? 38
-                        : roomy
-                        ? 50
-                        : 44,
-                    // The choice stays hidden until the result: the other
-                    // player sees this half too.
-                    state: !result
-                        ? choice == null
-                              ? _AnswerState.open
-                              : _AnswerState.dimmed
-                        : option.correct
-                        ? _AnswerState.right
-                        : index == choice
-                        ? _AnswerState.wrong
-                        : _AnswerState.dimmed,
-                    onAnswer: result || choice != null
-                        ? null
-                        : (at) => _answer(player, index, at),
+                SizedBox(height: tight ? 2 : 4),
+                if (result)
+                  QuizPop(
+                    alignment: Alignment.center,
+                    child: _resultBar(c, player, choice),
+                  )
+                else if (choice != null)
+                  _hint(
+                    _texts.of(QuizTextKeys.duelEnvoyee, {
+                      'nom': _name(player.other),
+                    }),
+                    ink,
+                  )
+                else if (widget.rules.speedBonus > 0 && !tight)
+                  _hint(
+                    _texts.of(QuizTextKeys.duelRapidite, {
+                      'n': widget.rules.speedBonus,
+                    }),
+                    c.inkSecondary,
                   ),
               ],
             ),
           ),
         ),
-        SizedBox(height: tight ? 2 : 4),
-        if (result)
-          _resultBar(c, player, choice)
-        else if (choice != null)
-          _hint(
-            _texts.of(QuizTextKeys.duelEnvoyee, {'nom': _name(player.other)}),
-            ink,
-          )
-        else if (widget.rules.speedBonus > 0 && !tight)
-          _hint(
-            _texts.of(QuizTextKeys.duelRapidite, {
-              'n': widget.rules.speedBonus,
-            }),
-            c.inkSecondary,
-          ),
       ],
     );
   }
@@ -708,6 +759,70 @@ class DuelAvatar extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The score of a player. The points won leave the pill between the halves
+/// and join it.
+class _Score extends StatelessWidget {
+  const _Score({required this.score, required this.width, required this.child});
+
+  final int score;
+
+  /// Of the half: the pill is in its middle, above it.
+  final double width;
+  final Widget child;
+
+  static const double _dot = 14;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return QuizOnChange(
+      value: score,
+      // A rematch starts again from 0.
+      when: (before, after) => (after! as int) > (before! as int),
+      duration: QuizMotion.count,
+      builder: (_, animation) => AnimatedBuilder(
+        animation: animation,
+        child: child,
+        builder: (_, child) {
+          final t = animation.value;
+          final flight = const Interval(
+            0,
+            0.6,
+            curve: Curves.easeInOut,
+          ).transform(t);
+          final jump = math.sin(const Interval(0.55, 1).transform(t) * math.pi);
+          return Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              Transform.scale(scale: 1 + 0.3 * jump, child: child),
+              if (t > 0 && flight < 1)
+                Transform.translate(
+                  offset:
+                      Offset.lerp(
+                        Offset(-width / 2, -26),
+                        Offset.zero,
+                        flight,
+                      )! +
+                      Offset(0, 14 * math.sin(flight * math.pi)),
+                  child: Container(
+                    width: _dot,
+                    height: _dot,
+                    decoration: BoxDecoration(
+                      color: c.gold,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: c.goldDeep, width: 2),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _Figure extends StatelessWidget {
@@ -845,6 +960,9 @@ class _AnswerWidgetState extends State<_Answer> {
       _ => (c.surface, c.border, c.greenLight, c.green),
     };
     final onAnswer = widget.onAnswer;
+    final reveal = QuizMotion.reduced(context)
+        ? Duration.zero
+        : QuizMotion.reveal;
     return Semantics(
       button: true,
       enabled: onAnswer != null,
@@ -860,49 +978,54 @@ class _AnswerWidgetState extends State<_Answer> {
                   _touched ??
                       SchedulerBinding.instance.currentSystemFrameTimeStamp,
                 ),
-          child: Opacity(
+          child: AnimatedOpacity(
             opacity: widget.state == _AnswerState.dimmed ? 0.45 : 1,
-            child: Container(
+            duration: reveal,
+            // Its height changes at once, for the scroll above.
+            child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: widget.minHeight),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: fill,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: line, width: 2),
-              ),
-              child: Row(
-                spacing: 10,
-                children: [
-                  Container(
-                    width: 26,
-                    height: 26,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: badge,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      widget.letter,
-                      textScaler: TextScaler.noScaling,
-                      style: QuizTextStyles.poppins(
-                        size: 13,
-                        weight: FontWeight.w800,
-                        color: letter,
+              child: AnimatedContainer(
+                duration: reveal,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: fill,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: line, width: 2),
+                ),
+                child: Row(
+                  spacing: 10,
+                  children: [
+                    Container(
+                      width: 26,
+                      height: 26,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: badge,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        widget.letter,
+                        textScaler: TextScaler.noScaling,
+                        style: QuizTextStyles.poppins(
+                          size: 13,
+                          weight: FontWeight.w800,
+                          color: letter,
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      widget.text,
-                      style: QuizTextStyles.poppins(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        height: 1.3,
-                        color: c.ink,
+                    Expanded(
+                      child: Text(
+                        widget.text,
+                        style: QuizTextStyles.poppins(
+                          size: 14,
+                          weight: FontWeight.w600,
+                          height: 1.3,
+                          color: c.ink,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

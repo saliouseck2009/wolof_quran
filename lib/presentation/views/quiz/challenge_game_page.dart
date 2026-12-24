@@ -14,11 +14,13 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/challenge_hearts.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
+import '../../widgets/quiz/quiz_effects.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_pill.dart';
 import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/tafsir_verse_chip.dart';
 import 'challenge_end_page.dart';
@@ -341,7 +343,7 @@ class _ChallengeState extends State<_Challenge> {
                   ),
                   if (lost) ...[
                     const SizedBox(width: 6),
-                    const LostLifeBadge(),
+                    const QuizPop(child: LostLifeBadge()),
                   ],
                   const SizedBox(width: 8),
                   Expanded(
@@ -440,75 +442,84 @@ class _ScoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: 8,
-            children: [
-              Text(
-                game.score < 2
-                    ? texts.of(QuizTextKeys.defiBonnesUne, {'n': game.score})
-                    : texts.of(QuizTextKeys.defiBonnes, {'n': game.score}),
-                style: QuizTextStyles.poppins(
-                  size: 13,
-                  weight: FontWeight.w700,
-                  color: c.ink,
-                ),
-              ),
-              if (game.record > 0)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.emoji_events_outlined,
-                      size: 16,
-                      color: c.goldStroke,
+    return QuizFlash(
+      value: game.isNewRecord,
+      color: c.gold,
+      radius: 16,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              children: [
+                QuizHop(
+                  value: game.score,
+                  child: Text(
+                    game.score < 2
+                        ? texts.of(QuizTextKeys.defiBonnesUne, {
+                            'n': game.score,
+                          })
+                        : texts.of(QuizTextKeys.defiBonnes, {'n': game.score}),
+                    style: QuizTextStyles.poppins(
+                      size: 13,
+                      weight: FontWeight.w700,
+                      color: c.ink,
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      texts.of(QuizTextKeys.defiRecordCourt, {
-                        'n': game.record,
-                      }),
-                      style: QuizTextStyles.poppins(
-                        size: 13,
-                        weight: FontWeight.w700,
-                        color: c.onGold,
+                  ),
+                ),
+                if (game.record > 0)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.emoji_events_outlined,
+                        size: 16,
+                        color: c.goldStroke,
                       ),
-                    ),
-                  ],
-                ),
-            ],
-          ),
-          if (game.record > 0) ...[
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: LinearProgressIndicator(
+                      const SizedBox(width: 4),
+                      Text(
+                        texts.of(QuizTextKeys.defiRecordCourt, {
+                          'n': game.record,
+                        }),
+                        style: QuizTextStyles.poppins(
+                          size: 13,
+                          weight: FontWeight.w700,
+                          color: c.onGold,
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+            if (game.record > 0) ...[
+              const SizedBox(height: 8),
+              // The card comes back with each question.
+              QuizBar(
                 value: (game.score / game.record).clamp(0, 1),
-                minHeight: 8,
+                fills: false,
+                height: 8,
                 color: game.isNewRecord ? c.gold : c.green,
-                backgroundColor: c.track,
+                track: c.track,
               ),
+            ],
+            const SizedBox(height: 6),
+            Text(
+              game.record == 0
+                  ? texts.of(QuizTextKeys.defiPremier)
+                  : game.isNewRecord
+                  ? texts.of(QuizTextKeys.defiBattu)
+                  : texts.of(QuizTextKeys.defiEncore, {'n': game.toBeat}),
+              style: QuizTextStyles.poppins(size: 12, color: c.inkSecondary),
             ),
           ],
-          const SizedBox(height: 6),
-          Text(
-            game.record == 0
-                ? texts.of(QuizTextKeys.defiPremier)
-                : game.isNewRecord
-                ? texts.of(QuizTextKeys.defiBattu)
-                : texts.of(QuizTextKeys.defiEncore, {'n': game.toBeat}),
-            style: QuizTextStyles.poppins(size: 12, color: c.inkSecondary),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -595,7 +606,7 @@ class _RightStrip extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.check_circle_rounded, color: c.onSuccess),
+                QuizDrawnMark(right: true, color: c.onSuccess, size: 24),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(

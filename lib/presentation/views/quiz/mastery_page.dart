@@ -3,6 +3,7 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
+import '../../../core/quiz/quiz_motion.dart';
 import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
@@ -12,8 +13,11 @@ import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
+import '../../widgets/quiz/quiz_effects.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
+import '../../widgets/quiz/quiz_stage.dart';
+import '../../widgets/quiz/quiz_swap.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
 import 'collection_page.dart';
@@ -226,17 +230,20 @@ class _Header extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        MedalCoin(
-                          key: const ValueKey('mastery-medal'),
-                          arabic: quran.getSurahNameArabic(surah.surah),
-                          number: surah.surah,
-                          size: 92,
-                          muted: surah.medalAt == null,
+                        QuizHop(
+                          value: surah.medalAt != null,
+                          child: MedalCoin(
+                            key: const ValueKey('mastery-medal'),
+                            arabic: quran.getSurahNameArabic(surah.surah),
+                            number: surah.surah,
+                            size: 92,
+                            muted: surah.medalAt == null,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    MasteryBar(
+                    MasteryFillingBar(
                       learned: surah.learned / surah.total,
                       confirmed: surah.confirmed / surah.total,
                       track: c.onFill.withValues(alpha: 0.2),
@@ -371,20 +378,16 @@ class _StepTile extends StatelessWidget {
             ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 17,
-            backgroundColor: background,
-            child: icon != null
-                ? Icon(icon, size: 20, color: ink)
-                : Text(
-                    '$number',
-                    textScaler: TextScaler.noScaling,
-                    style: QuizTextStyles.poppins(
-                      size: 14,
-                      weight: FontWeight.w700,
-                      color: ink,
-                    ),
-                  ),
+          // Changes when the player is back from an exercise.
+          QuizHop(
+            value: stage,
+            child: _StepMark(
+              number: number,
+              status: status,
+              background: background,
+              ink: ink,
+              icon: icon,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -441,6 +444,75 @@ class _StepTile extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The number of a step, or what it became. A ring around the step being
+/// learned: it grows with its verses.
+class _StepMark extends StatelessWidget {
+  const _StepMark({
+    required this.number,
+    required this.status,
+    required this.background,
+    required this.ink,
+    required this.icon,
+  });
+
+  final int number;
+  final MasteryStepStatus status;
+  final Color background;
+  final Color ink;
+  final IconData? icon;
+
+  static const double _size = 34;
+  static const double _ring = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final learning = status.stage == MasteryStepStage.toPractise;
+    final mark = CircleAvatar(
+      radius: _size / 2 - (learning ? _ring + 1.5 : 0),
+      backgroundColor: background,
+      child: icon != null
+          ? Icon(icon, size: 20, color: ink)
+          : Text(
+              '$number',
+              textScaler: TextScaler.noScaling,
+              style: QuizTextStyles.poppins(
+                size: learning ? 12 : 14,
+                weight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
+    );
+    if (!learning) return mark;
+    return SizedBox.square(
+      dimension: _size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // The text at the end of the row says the same thing.
+          ExcludeSemantics(
+            child: QuizFilling(
+              value: status.learned / status.step.verses.length,
+              // The steps of a long surah come back on screen.
+              fills: false,
+              builder: (_, shown) => SizedBox.square(
+                dimension: _size - _ring,
+                child: CircularProgressIndicator(
+                  value: shown,
+                  strokeWidth: _ring,
+                  color: c.goldDeep,
+                  backgroundColor: c.track,
+                ),
+              ),
+            ),
+          ),
+          mark,
         ],
       ),
     );
@@ -703,44 +775,48 @@ class _DiscoverState extends State<_Discover> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              // Each verse starts at its top.
-              key: ValueKey('discover-$_ayah'),
-              padding: QuizLayout.padding(
-                context,
-                const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                safeSides: true,
-              ),
-              children: [
-                Text(
-                  texts.of(QuizTextKeys.maitriseDecouvrirTexte),
-                  style: QuizTextStyles.poppins(
-                    size: 14,
-                    color: c.inkSecondary,
-                  ),
+            child: QuizSwap(
+              id: _ayah,
+              duration: QuizMotion.turn,
+              child: ListView(
+                // Each verse starts at its top.
+                key: ValueKey('discover-$_ayah'),
+                padding: QuizLayout.padding(
+                  context,
+                  const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                  safeSides: true,
                 ),
-                const SizedBox(height: 14),
-                QuizVerseCard(
-                  key: ValueKey('verse-$ref'),
-                  surah: surah,
-                  ayah: _ayah,
-                  reference: '${widget.verses.name} · $ref',
-                  translation: catalog.translation[ref],
-                  texts: texts,
-                  audio: _audio,
-                ),
-                if (note != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(
-                      texts.of(note),
-                      style: QuizTextStyles.poppins(
-                        size: 13.5,
-                        color: c.inkSecondary,
-                      ),
+                children: [
+                  Text(
+                    texts.of(QuizTextKeys.maitriseDecouvrirTexte),
+                    style: QuizTextStyles.poppins(
+                      size: 14,
+                      color: c.inkSecondary,
                     ),
                   ),
-              ],
+                  const SizedBox(height: 14),
+                  QuizVerseCard(
+                    key: ValueKey('verse-$ref'),
+                    surah: surah,
+                    ayah: _ayah,
+                    reference: '${widget.verses.name} · $ref',
+                    translation: catalog.translation[ref],
+                    texts: texts,
+                    audio: _audio,
+                  ),
+                  if (note != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Text(
+                        texts.of(note),
+                        style: QuizTextStyles.poppins(
+                          size: 13.5,
+                          color: c.inkSecondary,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
           SafeArea(

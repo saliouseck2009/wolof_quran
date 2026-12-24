@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../../core/navigation/quiz_arguments.dart';
+import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
@@ -13,6 +14,7 @@ import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'collection_game_page.dart';
 import 'mastery_page.dart';
@@ -329,11 +331,14 @@ class _Header extends StatelessWidget {
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          CircularProgressIndicator(
+                          QuizFilling(
                             value: count / collection.surahs.length,
-                            strokeWidth: 8,
-                            color: c.gold,
-                            backgroundColor: c.onFill.withValues(alpha: 0.2),
+                            builder: (_, shown) => CircularProgressIndicator(
+                              value: shown,
+                              strokeWidth: 8,
+                              color: c.gold,
+                              backgroundColor: c.onFill.withValues(alpha: 0.2),
+                            ),
                           ),
                           Center(
                             child: Text(
@@ -570,10 +575,16 @@ class SurahCell extends StatelessWidget {
     required this.surah,
     required this.texts,
     required this.onTap,
-  });
+  }) : _state = null;
+
+  /// The same surah before its number was known.
+  const SurahCell.unknown({super.key, required this.surah, required this.texts})
+    : onTap = null,
+      _state = SurahCollectionState.toDiscover;
 
   final CollectedSurah surah;
   final QuizTexts texts;
+  final SurahCollectionState? _state;
 
   /// Null where it only shows what was won.
   final VoidCallback? onTap;
@@ -581,7 +592,8 @@ class SurahCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final (background, number, found, missing) = switch (surah.state) {
+    final (background, number, found, missing) = switch (_state ??
+        surah.state) {
       SurahCollectionState.completed => (c.greenFill, c.onFill, c.gold, c.gold),
       SurahCollectionState.inProgress => (
         c.progressFill,
@@ -607,14 +619,17 @@ class SurahCell extends StatelessWidget {
       }),
       child: GestureDetector(
         key: ValueKey('surah-${surah.surah}'),
-        onTap: onTap,
+        onTap: switch (onTap) {
+          null => null,
+          final open => () => QuizPageRoute.openFrom(context, open),
+        },
         child: Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(10),
             // A gold ring: its medal is won.
-            border: surah.medalAt != null
+            border: _state == null && surah.medalAt != null
                 ? Border.all(color: c.goldDeep, width: 3)
                 : null,
           ),
@@ -633,7 +648,7 @@ class SurahCell extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 SurahStepDots(
-                  done: surah.stepsDone,
+                  done: _state == null ? surah.stepsDone : 0,
                   lit: found,
                   unlit: missing,
                   size: 5,

@@ -545,18 +545,27 @@ Proposition : `PROPOSITION-TRADUCTIONS.md`. **Codé et traduit, fermé** : `lang
 
 ## Animations du quiz (24/12, demande de Saliou)
 
-Proposition : `PROPOSITION-ANIMATIONS.md`. **Point d'arrêt après N1** : Saliou juge le style sur ses téléphones avant N2.
+Proposition : `PROPOSITION-ANIMATIONS.md`. Le point d'arrêt prévu après N1 est levé : Saliou n'avait pas encore le temps d'essayer et a demandé de continuer (24/12). Le style reste à juger sur ses téléphones ; toutes les durées sont dans `QuizMotion`, il se règle à un seul endroit.
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | N1 | Écran de question, partagé par dix jeux | Fait (24/12), style à valider | `04cec89` | Le bouton s'enfonce et reste enfoncé 0,3 s, puis la couleur le remplit depuis sa lettre, remplacée par une coche ou une croix qui se dessine. Faux : le cadre tremble, puis la bonne réponse s'allume. La carte se replie, le panneau monte, son titre rebondit, le « x2 » saute. Question suivante : l'ancienne glisse dehors, la carte puis les réponses arrivent l'une après l'autre, l'anneau doré glisse d'un point à l'autre |
+| N2 | Pages, accueil, fins de partie, médailles et badges | Fait (24/12), style à valider | `092a553` | Une page s'ouvre depuis la tuile, la médaille ou la case touchée, et s'y referme au retour (`QuizPageRoute`) ; un résultat arrive en fondu. L'accueil et les fins de partie arrivent bloc par bloc (`QuizStage`), les scores montent, les barres se remplissent. Nouvelle médaille : la pièce fait deux tours, les rayons s'ouvrent, les confettis tombent, 2 s en tout |
+| N3 | Parcours, numéros, Défi, Duel | Fait (24/12), style à valider | `COMMIT_N3` | Parcours : l'anneau de l'étape en cours se remplit, sa pastille saute quand elle change d'état, la barre dorée avance. Numéros : le chiffre tapé saute, la case d'une sourate gagnée se retourne. Défi : le cœur perdu se brise en deux, le cadre du score s'allume une fois au record. Duel : une pièce part du milieu et rejoint le score du joueur |
 
 - **Versets** : dans une question sur un verset, tout passe en fondu. Le verset et sa traduction ne bougent jamais, même quand le cadre de la réponse tremble ; l'ancien a disparu avant que le nouveau arrive. Un test suit leur position image par image.
 - **Jamais d'attente** : la réponse est enregistrée au toucher, avant l'animation. Le résultat est en place après un peu plus d'une demi-seconde, et un toucher passe la suite.
 - Parcours et mémorisation, où le résultat remplace les réponses : suspense de 0,2 s, puis les couleurs 0,3 s, puis le résultat. Avant, on ne voyait jamais sa réponse devenir verte ou rouge.
 - « Réduire les animations » : plus de suspense, plus de mouvement, seulement un fondu. Android et iPhone ont chacun leur réglage ; Flutter n'annonce que celui d'Android dans `MediaQuery`, `QuizMotion.reduced` lit les deux.
-- Défi : le chrono part quand la question est en place. Le Duel a son propre écran (N3).
+- Défi et Duel : le temps part quand la question est en place. Dans le Duel, une réponse donnée pendant l'arrivée compte quand même.
 - L'ancienne question qui s'en va est une image (`QuizSwap`), pas un second exemplaire des widgets : rien n'est lu deux fois par un lecteur d'écran, et une récitation s'arrête avec sa question.
+- **Pages** : la page est découverte par un cadre qui s'agrandit, elle n'est ni agrandie ni déplacée, car elle peut montrer un verset. Une page ouverte par un bouton garde la transition du téléphone, et le geste retour de l'iPhone aussi. Au retour, l'accueil ne rejoue pas son arrivée.
+- **Bilans** : la page du jeu a disparu avant que son bilan arrive, deux textes ne se lisent jamais l'un à travers l'autre (vu et corrigé sur l'émulateur).
+- **Fins de partie** : un toucher met tout en place. Avec un lecteur d'écran, le score s'affiche tout de suite à sa valeur : il lirait sinon un nombre intermédiaire.
+- **Médaille** : le dos de la pièce n'a pas de nom, un nom arabe n'est donc jamais vu à l'envers. Un test le vérifie image par image. L'image à partager reste fixe.
+- **Confettis** : nouvelle médaille, badge, record, sourates gagnées. Ceux de la victoire au Duel, prévus par la maquette, restent fixes. Rayons : médailles seulement.
+- Vérifié sur l'émulateur Android, filmé image par image : accueil, ouverture depuis une tuile, cœur perdu et fin du Défi, six sourates gagnées, un point au Duel. La pièce de la médaille n'a été filmée que dans un test. **Pas vérifié** : iPhone, badges, victoire au Duel, vrais téléphones.
+- Trouvé en passant : en anglais, les lettres des jours restaient « L M M J » sur l'accueil et dans les performances. Elles suivent maintenant la langue du quiz.
 - Pas mesuré : la fluidité en mode profil sur le Galaxy A16.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)

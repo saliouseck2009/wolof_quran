@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `c37a37d`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `COMMIT_N3`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -8,13 +8,18 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 ## Nouveautés du 24/12, à essayer d'abord (sur deux jours)
 
-**Les animations de l'écran de question (5 min, sur les deux téléphones)**
+**Les animations (10 min, sur les deux téléphones)**
 
 - [ ] Jouer un récit : une bonne réponse, puis une mauvaise. Le style est-il trop vif, trop calme ? Le suspense de 0,3 s est-il trop long ?
+- [ ] Accueil du quiz : les tuiles arrivent en cascade, chaque page s'ouvre depuis la tuile touchée et s'y referme au retour.
+- [ ] Finir une manche ou un Défi : le bilan arrive bloc par bloc, le score monte.
+- [ ] Gagner une médaille : la pièce tourne, les confettis tombent. Est-ce trop, ou pas assez ?
+- [ ] Défi : le cœur perdu se brise. Duel : le point file vers le bon joueur.
+- [ ] Confirmer des numéros de sourates : leurs cases se retournent.
 - [ ] Toucher l'écran pendant une animation : elle passe à la suite.
 - [ ] Apprendre une sourate : le verset ne bouge jamais, il apparaît en fondu.
 - [ ] Le Galaxy A16 reste fluide.
-- [ ] « Réduire les animations » (Android : supprimer les animations ; iPhone : réduire les animations) : plus rien ne bouge.
+- [ ] « Réduire les animations » (Android : supprimer les animations ; iPhone : réduire les animations) : tout devient un simple fondu.
 
 **Le quiz en anglais**
 
