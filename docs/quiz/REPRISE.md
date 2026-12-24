@@ -66,6 +66,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 24/12/2026 (matin) · Claude Code (Opus 5.6) · anglais et écran de question animé
+
+- Fait, rien de poussé ni publié : bouton « Terminer » de la fin de révision, quiz en anglais (codé et traduit, **fermé**), animations N1. Détails dans le journal, « Quiz en anglais » et « Animations du quiz ».
+- En cours : rien. **Point d'arrêt N1** : attendre l'avis de Saliou sur le style avant N2.
+- En attente de Saliou : essai sur ses téléphones (`FICHE-ESSAI.md`), une personne pour relire l'anglais, les points faibles du français listés dans `textes/traductions/A-RELIRE-EN.md`.
+- À savoir : dans un test de page, un bouton qui arrive avec une animation se touche par `tapAndSettle`, qui attend qu'il soit sous le doigt.
+
 ### 24/12/2026 · Claude Code (Opus 5.6) · plan de la prochaine version, lignes 1 à 5
 
 - Fait, un commit par étape, rien de poussé ni publié : nouvel accueil de l'app, sauvegarde automatique (S1), parcours de maîtrise (P2 à P4, avec l'entretien I3), numéros des sourates (P5), « Signaler une erreur » (I1), fichier de sauvegarde (S2). Détails et vérifications dans le journal.

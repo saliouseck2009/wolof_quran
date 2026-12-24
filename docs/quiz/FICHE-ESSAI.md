@@ -1,12 +1,24 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `c92addb`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `c37a37d`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
 Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par téléphone pour les parties 1 à 5 ; les nouveautés demandent d'y revenir le lendemain. Note ce qui ne va pas avec une capture d'écran.
 
 ## Nouveautés du 24/12, à essayer d'abord (sur deux jours)
+
+**Les animations de l'écran de question (5 min, sur les deux téléphones)**
+
+- [ ] Jouer un récit : une bonne réponse, puis une mauvaise. Le style est-il trop vif, trop calme ? Le suspense de 0,3 s est-il trop long ?
+- [ ] Toucher l'écran pendant une animation : elle passe à la suite.
+- [ ] Apprendre une sourate : le verset ne bouge jamais, il apparaît en fondu.
+- [ ] Le Galaxy A16 reste fluide.
+- [ ] « Réduire les animations » (Android : supprimer les animations ; iPhone : réduire les animations) : plus rien ne bouge.
+
+**Le quiz en anglais**
+
+- [ ] Passer Quiz TEST en anglais (réglages de l'app) : le quiz suit. Il est ouvert dans cette app d'essai seulement, sa traduction n'est pas encore relue.
 
 **Premier jour**
 
@@ -60,6 +72,8 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Taille de texte du téléphone au maximum : rien n'est coupé dans l'accueil du quiz, une question, un duel.
 - [ ] Tout recommencer (réglages du quiz) : la progression s'efface.
 
-## Déjà vérifié sur émulateur Android avec ce même fichier (24/12)
+## Déjà vérifié sur émulateur Android (24/12)
 
-Lancement, accueil de l'app et du quiz, découverte d'An-Nas, une mauvaise réponse, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. Installée le 24/12 sur l'iPhone 13 et le Galaxy A16, où elle s'ouvre ; sur le Galaxy A16, la progression de l'ancienne version est gardée (pas regardé sur l'iPhone).
+Avec ce même fichier : installation par-dessus la version précédente, progression gardée, quiz en anglais (accueil, « Learn a surah », une question sur un verset), animations d'une réponse, et une réponse avec les animations d'Android supprimées. Le passage à la question suivante a été filmé sur le fichier précédent, au même code de l'app.
+
+Avec la version du matin (`c92addb`) : découverte d'An-Nas, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. C'est cette version qui est installée sur l'iPhone 13 et le Galaxy A16 tant que la nouvelle ne l'est pas.
