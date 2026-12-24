@@ -62,4 +62,4 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 ## Déjà vérifié sur émulateur Android avec ce même fichier (24/12)
 
-Lancement, accueil de l'app et du quiz, découverte d'An-Nas, une mauvaise réponse, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. Le fichier iPhone est construit et signé, mais cette version n'a encore été lancée sur aucun iPhone.
+Lancement, accueil de l'app et du quiz, découverte d'An-Nas, une mauvaise réponse, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. Installée le 24/12 sur l'iPhone 13 et le Galaxy A16, où elle s'ouvre ; sur le Galaxy A16, la progression de l'ancienne version est gardée (pas regardé sur l'iPhone).
