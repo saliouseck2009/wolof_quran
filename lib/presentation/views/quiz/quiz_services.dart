@@ -13,6 +13,7 @@ import '../../../domain/usecases/quiz/challenge_usecases.dart';
 import '../../../domain/usecases/quiz/collection_usecases.dart';
 import '../../../domain/usecases/quiz/daily_question_usecases.dart';
 import '../../../domain/usecases/quiz/duel_usecases.dart';
+import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/medal_usecases.dart';
 import '../../../domain/usecases/quiz/memorisation_usecases.dart';
 import '../../../domain/usecases/quiz/badge_usecases.dart';
@@ -24,6 +25,7 @@ import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../domain/usecases/quiz/reset_quiz_usecase.dart';
 import '../../../domain/usecases/quiz/surah_test_usecases.dart';
 import '../../../domain/repositories/quiz/epreuve_repository.dart';
+import '../../../domain/repositories/quiz/mastery_repository.dart';
 import '../../../domain/repositories/quiz/surah_test_repository.dart';
 import '../../../core/services/reminder_audio.dart';
 import '../../../service_locator.dart';
@@ -53,6 +55,7 @@ class QuizServices {
   final LoadCollectionUseCase? collection;
   final StartCollectionUseCase? startCollection;
   final SurahTestServices? surahTests;
+  final MasteryServices? mastery;
   final MemorisationServices? memorisation;
   final ChallengeServices? challenge;
   final DuelServices? duel;
@@ -81,6 +84,7 @@ class QuizServices {
     this.collection,
     this.startCollection,
     this.surahTests,
+    this.mastery,
     this.memorisation,
     this.challenge,
     this.duel,
@@ -121,6 +125,28 @@ class SurahTestServices {
     required this.load,
     required this.start,
     required this.mistakes,
+    required this.audio,
+  });
+}
+
+/// What the mastery path uses besides the engine.
+class MasteryServices {
+  final MasteryRepository repository;
+  final LoadMasteryContentUseCase content;
+  final LoadMasteryUseCase load;
+  final StartMasteryUseCase start;
+  final RecordMasteryAnswerUseCase record;
+
+  /// The recitation and the tafsir; null when they are not available
+  /// (tests).
+  final ReminderAudio? Function() audio;
+
+  const MasteryServices({
+    required this.repository,
+    required this.content,
+    required this.load,
+    required this.start,
+    required this.record,
     required this.audio,
   });
 }

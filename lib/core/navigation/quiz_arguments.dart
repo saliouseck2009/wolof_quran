@@ -1,3 +1,4 @@
+import '../../domain/entities/quiz/mastery.dart';
 import '../../domain/entities/quiz/memorisation.dart';
 import '../../domain/entities/quiz/session/quiz_session.dart';
 import '../../domain/entities/quiz/surah_test.dart';
@@ -71,6 +72,41 @@ class SurahTestEndArguments {
   final QuizSession session;
 
   const SurahTestEndArguments(this.session);
+}
+
+class MasteryStepArguments {
+  final MasteryStep step;
+
+  const MasteryStepArguments(this.step);
+}
+
+/// A game of the mastery path: a step to learn, or the verses of a surah to
+/// confirm or to check.
+class MasteryGameArguments {
+  final MasteryStage stage;
+  final int surah;
+
+  /// The step to learn; null for the other two.
+  final MasteryStep? step;
+
+  MasteryGameArguments.practice(MasteryStep this.step)
+    : stage = MasteryStage.practice,
+      surah = step.surah;
+
+  const MasteryGameArguments.confirmation(this.surah)
+    : stage = MasteryStage.confirmation,
+      step = null;
+
+  const MasteryGameArguments.upkeep(this.surah)
+    : stage = MasteryStage.upkeep,
+      step = null;
+}
+
+class MasteryEndArguments {
+  /// The finished game.
+  final QuizSession session;
+
+  const MasteryEndArguments(this.session);
 }
 
 class MemorisationGameArguments {

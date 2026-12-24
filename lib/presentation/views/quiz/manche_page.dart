@@ -105,10 +105,17 @@ class _MancheGame extends StatelessWidget {
 Future<bool?> showQuizSheetForQuit(
   BuildContext context,
   QuizSession session,
-  QuizTexts texts,
-) => showQuizSheet<bool>(
+  QuizTexts texts, {
+  String? progress,
+  String? continueLabel,
+}) => showQuizSheet<bool>(
   context: context,
-  builder: (sheetContext) => QuitMancheSheet(session: session, texts: texts),
+  builder: (sheetContext) => QuitMancheSheet(
+    session: session,
+    texts: texts,
+    progress: progress,
+    continueLabel: continueLabel,
+  ),
 );
 
 /// FunQuitManche.
@@ -116,10 +123,19 @@ class QuitMancheSheet extends StatelessWidget {
   final QuizSession session;
   final QuizTexts texts;
 
+  /// Where the player is, instead of the right answers kept and the
+  /// question to resume at.
+  final String? progress;
+
+  /// « Continuer la manche » by default.
+  final String? continueLabel;
+
   const QuitMancheSheet({
     super.key,
     required this.session,
     required this.texts,
+    this.progress,
+    this.continueLabel,
   });
 
   @override
@@ -175,26 +191,30 @@ class QuitMancheSheet extends StatelessWidget {
           ),
           child: Column(
             children: [
-              if (kept > 0)
+              if (progress case final progress?)
+                bullet(c.success, progress)
+              else if (kept > 0)
                 bullet(
                   c.success,
                   texts.of(QuizTextKeys.dialoguesQuitterMancheGardees, {
                     'n': kept,
                   }),
                 ),
-              bullet(
-                c.goldDeep,
-                texts.of(QuizTextKeys.dialoguesQuitterMancheReprise, {
-                  'q': resumeAt,
-                  'total': session.queue.length,
-                }),
-              ),
+              if (progress == null)
+                bullet(
+                  c.goldDeep,
+                  texts.of(QuizTextKeys.dialoguesQuitterMancheReprise, {
+                    'q': resumeAt,
+                    'total': session.queue.length,
+                  }),
+                ),
             ],
           ),
         ),
         const SizedBox(height: 18),
         QuizPrimaryButton(
-          label: texts.of(QuizTextKeys.dialoguesContinuerManche),
+          label:
+              continueLabel ?? texts.of(QuizTextKeys.dialoguesContinuerManche),
           onPressed: () => Navigator.of(context).pop(false),
         ),
         const SizedBox(height: 6),

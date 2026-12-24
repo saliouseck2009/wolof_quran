@@ -477,7 +477,7 @@ Proposition : `PROPOSITION-MAITRISE-SOURATE.md`. La médaille d'une sourate doit
 | --- | --- | --- | --- | --- |
 | P1 | Étapes, questions et règles, sans écran | Fait, point A à valider | ffabcda | `MasteryCatalog`, `MasteryPlan`, `MasteryGenerator`, `VerseMastery`, `MasterySeries` (`mastery.dart`, Dart pur), `MasteryRules` lues dans `regles.maitrise`. Pack `epreuve` : les 6 236 traductions et `lettres_isolees`. 18 tests d'acceptation sur le vrai contenu, 1 de réglages. |
 | P2 | Base version 11 et enregistrement | Fait (24/12) | d2c2dad | Table `quiz_mastery`, une ligne par savoir (`verset:67:3`, plus tard `numero:67`). `recordAnswer` y écrit l'état et la médaille dans la transaction de la réponse ; ce qui n'est pas su revient en fin de partie, ajouté dans la même transaction. Entretien (I3) : `check_step`, `check_on`, 30, 90 puis 180 jours (`regles.maitrise.entretien_jours`), dix versets au plus par contrôle ; une erreur redemande le verset le lendemain, sans toucher à la médaille. Confirmation par vingt versets au plus. Une partie finie perd ses textes quand la suivante commence. Migrations testées depuis v4, v5, v6, v8, v9 et v10 |
-| P3 | Écrans | À faire | | |
+| P3 | Écrans | Fait (24/12) | COMMIT_P3 | Quatre pages : la sourate et ses étapes, la découverte verset par verset (arabe, traduction, écoute, explication en wolof), la partie, la fin (étape apprise, versets confirmés, médaille, versets à reprendre). Un verset est découvert dès qu'il est affiché. La partie montre « 3 versets sus sur 7 » au lieu des points, et les quatre choix en arabe dans le sens français → arabe. Le dernier résultat reste affiché pendant l'ouverture de la page de fin (tous les jeux). Parcours testé de bout en bout sur deux jours |
 | P4 | Accueil du quiz, collection, sourate suivante, retrait de l'ancienne épreuve | À faire | | |
 
 ### Point d'arrêt A · parcours de maîtrise (23/12/2026)
@@ -1307,6 +1307,95 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `partage.image_app`, `image_titre`, `image_progression` / `_une`, `image_decouvre` | Coran Wolof, J’AI DÉBLOQUÉ LA MÉDAILLE, Récit terminé · {n} médailles sur {total}, Découvre les récits sur | Image 9:16 |
 | `accueil.recits_sous_titre_suivant` | Continue avec {prophete} | FunHub (récit suivant) |
 | `partage.image_decouvre` (modifiée) | Découvre les récits du Coran avec le tafsir en wolof | Image 9:16 |
+| `maitrise.carte_label` | SOURATE {n} · {versets} VERSETS | Parcours de maîtrise (P3) |
+| `maitrise.regle` | Apprends la traduction de tous ses versets, étape par étape. Un autre jour, tu les confirmes : une fois tous confirmés, la médaille est à toi. | Parcours de maîtrise (P3) |
+| `maitrise.confirmes` | {n} versets confirmés sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.confirmes_un` | {n} verset confirmé sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.sus` | {n} versets sus sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.sus_un` | {n} verset su sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.etapes_titre` | Les étapes | Parcours de maîtrise (P3) |
+| `maitrise.etape` | Étape {n} | Parcours de maîtrise (P3) |
+| `maitrise.etape_versets` | Versets {debut} à {fin} | Parcours de maîtrise (P3) |
+| `maitrise.etape_verset` | Verset {n} | Parcours de maîtrise (P3) |
+| `maitrise.etat_a_decouvrir` | À découvrir | Parcours de maîtrise (P3) |
+| `maitrise.etat_en_cours` | {n} sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.etat_a_confirmer` | À confirmer | Parcours de maîtrise (P3) |
+| `maitrise.etat_confirmee` | Confirmée | Parcours de maîtrise (P3) |
+| `maitrise.a_confirmer` | {n} versets à confirmer aujourd'hui | Parcours de maîtrise (P3) |
+| `maitrise.a_confirmer_un` | 1 verset à confirmer aujourd'hui | Parcours de maîtrise (P3) |
+| `maitrise.a_confirmer_texte` | Tu les as appris un autre jour. Une bonne réponse, et le verset est confirmé. | Parcours de maîtrise (P3) |
+| `maitrise.a_verifier` | {n} versets à vérifier | Parcours de maîtrise (P3) |
+| `maitrise.a_verifier_un` | 1 verset à vérifier | Parcours de maîtrise (P3) |
+| `maitrise.a_verifier_texte` | Quelques questions pour voir ce que tu as gardé. Rien de ce que tu as gagné ne se perd. | Parcours de maîtrise (P3) |
+| `maitrise.demain` | Reviens demain | Parcours de maîtrise (P3) |
+| `maitrise.demain_texte` | Tu sais tous ses versets. Il t'en reste {n} à confirmer, un autre jour que celui où tu les as appris. | Parcours de maîtrise (P3) |
+| `maitrise.demain_texte_un` | Tu sais tous ses versets. Il t'en reste 1 à confirmer, un autre jour que celui où tu l'as appris. | Parcours de maîtrise (P3) |
+| `maitrise.rafraichir` | À rafraîchir | Parcours de maîtrise (P3) |
+| `maitrise.rafraichir_texte` | Un verset t'a échappé : il te sera redemandé demain. Rien de ce que tu as gagné ne se perd. | Parcours de maîtrise (P3) |
+| `maitrise.gagnee` | Médaille obtenue le {date} | Parcours de maîtrise (P3) |
+| `maitrise.gagnee_texte` | Tu connais la traduction de tous ses versets. | Parcours de maîtrise (P3) |
+| `maitrise.bouton_decouvrir` | Découvrir l'étape {n} | Parcours de maîtrise (P3) |
+| `maitrise.bouton_exercer` | M'exercer sur l'étape {n} | Parcours de maîtrise (P3) |
+| `maitrise.bouton_reprendre` | Reprendre l'étape {n} | Parcours de maîtrise (P3) |
+| `maitrise.bouton_confirmer` | Confirmer mes versets | Parcours de maîtrise (P3) |
+| `maitrise.bouton_verifier` | Vérifier mes versets | Parcours de maîtrise (P3) |
+| `maitrise.bouton_suivante` | Sourate suivante · {sourate} | Parcours de maîtrise (P3) |
+| `maitrise.autre_sourate` | Choisir une autre sourate | Parcours de maîtrise (P3) |
+| `maitrise.decouvrir_compteur` | {n} sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.decouvrir_texte` | Lis chaque verset, écoute-le, puis passe au suivant. | Parcours de maîtrise (P3) |
+| `maitrise.verset_suivant` | Verset suivant | Parcours de maîtrise (P3) |
+| `maitrise.verset_precedent` | Verset précédent | Parcours de maîtrise (P3) |
+| `maitrise.pret` | Je suis prêt | Parcours de maîtrise (P3) |
+| `maitrise.relu` | J'ai fini de relire | Parcours de maîtrise (P3) |
+| `maitrise.note_lettres` | Des lettres isolées : elles ne te seront pas demandées. | Parcours de maîtrise (P3) |
+| `maitrise.note_refrain` | Ce verset revient dans la sourate : tu l'apprends une seule fois. | Parcours de maîtrise (P3) |
+| `maitrise.carte` | {sourate} · Étape {n} | Parcours de maîtrise (P3) |
+| `maitrise.carte_confirmation` | {sourate} · Confirmation | Parcours de maîtrise (P3) |
+| `maitrise.carte_verification` | {sourate} · Vérification | Parcours de maîtrise (P3) |
+| `maitrise.bon_su` | Tu sais ce verset. | Parcours de maîtrise (P3) |
+| `maitrise.bon_encore` | Il reviendra une fois dans l'autre sens. | Parcours de maîtrise (P3) |
+| `maitrise.bon_confirme` | Ce verset est confirmé. | Parcours de maîtrise (P3) |
+| `maitrise.bon_verifie` | Tu t'en souviens. | Parcours de maîtrise (P3) |
+| `maitrise.faux_exercice` | La bonne réponse était la {lettre}. Ce verset reviendra un peu plus tard. | Parcours de maîtrise (P3) |
+| `maitrise.faux_confirme` | La bonne réponse était la {lettre}. Ce verset est à réapprendre. | Parcours de maîtrise (P3) |
+| `maitrise.faux_verifie` | La bonne réponse était la {lettre}. Ce verset te sera redemandé demain. | Parcours de maîtrise (P3) |
+| `maitrise.fin_etape_titre` | Étape {n} apprise ! | Parcours de maîtrise (P3) |
+| `maitrise.fin_etape_texte` | Tu sais ses versets dans les deux sens. Tu les confirmeras un autre jour. | Parcours de maîtrise (P3) |
+| `maitrise.fin_etape_suivante` | Étape suivante | Parcours de maîtrise (P3) |
+| `maitrise.fin_retour` | Revenir à la sourate | Parcours de maîtrise (P3) |
+| `maitrise.fin_continuer` | Continuer | Parcours de maîtrise (P3) |
+| `maitrise.fin_confirmes` | {n} versets confirmés ! | Parcours de maîtrise (P3) |
+| `maitrise.fin_confirmes_un` | 1 verset confirmé ! | Parcours de maîtrise (P3) |
+| `maitrise.fin_confirmes_zero` | Rien n'est perdu | Parcours de maîtrise (P3) |
+| `maitrise.fin_reste` | Encore {n} versets à confirmer pour gagner la médaille. | Parcours de maîtrise (P3) |
+| `maitrise.fin_reste_un` | Encore 1 verset à confirmer pour gagner la médaille. | Parcours de maîtrise (P3) |
+| `maitrise.fin_reapprendre` | À réapprendre | Parcours de maîtrise (P3) |
+| `maitrise.fin_reapprendre_bouton` | Réapprendre ces versets | Parcours de maîtrise (P3) |
+| `maitrise.fin_verifies_titre` | Tu t'en souviens ! | Parcours de maîtrise (P3) |
+| `maitrise.fin_verifies_texte` | {n} bonnes réponses sur {total}. | Parcours de maîtrise (P3) |
+| `maitrise.fin_verifies_texte_une` | {n} bonne réponse sur {total}. | Parcours de maîtrise (P3) |
+| `maitrise.fin_demain` | Ces versets te seront redemandés demain. Rien n'est perdu. | Parcours de maîtrise (P3) |
+| `maitrise.fin_medaille_texte` | Tu connais la traduction de tous ses versets, et tu l'as confirmé un autre jour. | Parcours de maîtrise (P3) |
+| `maitrise.tuile_titre` | Apprendre une sourate | Parcours de maîtrise (P3) |
+| `maitrise.tuile_debut` | Verset par verset, en commençant par {sourate} | Parcours de maîtrise (P3) |
+| `maitrise.tuile_sus` | {sourate} · {n} versets sus sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.tuile_sus_un` | {sourate} · {n} verset su sur {total} | Parcours de maîtrise (P3) |
+| `maitrise.tuile_confirmer` | {sourate} · {n} versets à confirmer aujourd'hui | Parcours de maîtrise (P3) |
+| `maitrise.tuile_confirmer_un` | {sourate} · 1 verset à confirmer aujourd'hui | Parcours de maîtrise (P3) |
+| `maitrise.tuile_verifier` | {sourate} · {n} versets à vérifier | Parcours de maîtrise (P3) |
+| `maitrise.tuile_verifier_un` | {sourate} · 1 verset à vérifier | Parcours de maîtrise (P3) |
+| `maitrise.tuile_demain` | {sourate} · à confirmer demain | Parcours de maîtrise (P3) |
+| `maitrise.tuile_fini` | Tu as les 114 médailles | Parcours de maîtrise (P3) |
+| `maitrise.fiche_medaille` | La médaille | Parcours de maîtrise (P3) |
+| `maitrise.fiche_a_commencer` | Apprends la traduction de ses {n} versets | Parcours de maîtrise (P3) |
+| `maitrise.fiche_gagnee` | Obtenue le {date} | Parcours de maîtrise (P3) |
+| `maitrise.apprendre` | Apprendre ses versets | Parcours de maîtrise (P3) |
+| `maitrise.continuer` | Continuer d'apprendre | Parcours de maîtrise (P3) |
+| `maitrise.voir_medaille` | Voir sa médaille | Parcours de maîtrise (P3) |
+| `maitrise.medaille_versets` | versets | Parcours de maîtrise (P3) |
+| `maitrise.medaille_etapes` | étapes | Parcours de maîtrise (P3) |
+| `maitrise.medaille_etapes_une` | étape | Parcours de maîtrise (P3) |
+| `maitrise.medaille_jours` | jours | Parcours de maîtrise (P3) |
 
 ## Manques de contenu constatés
 

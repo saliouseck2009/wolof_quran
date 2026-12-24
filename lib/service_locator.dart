@@ -130,6 +130,9 @@ import 'domain/usecases/quiz/quiz_home_usecase.dart';
 import 'domain/usecases/quiz/quiz_reminder_usecases.dart';
 import 'domain/usecases/quiz/collection_usecases.dart';
 import 'domain/usecases/quiz/surah_test_usecases.dart';
+import 'domain/usecases/quiz/mastery_usecases.dart';
+import 'domain/repositories/quiz/mastery_repository.dart';
+import 'data/repositories/quiz/mastery_repository_impl.dart';
 import 'domain/repositories/quiz/surah_test_repository.dart';
 import 'data/repositories/quiz/surah_test_repository_impl.dart';
 import 'domain/repositories/quiz/surah_facts_repository.dart';
@@ -366,6 +369,12 @@ void _registerQuiz(SharedPreferences prefs) {
   locator.registerLazySingleton<SurahTestRepository>(
     () => SurahTestRepositoryImpl(() => locator<DatabaseHelper>().database),
   );
+  locator.registerLazySingleton<MasteryRepository>(
+    () => MasteryRepositoryImpl(
+      () => locator<DatabaseHelper>().database,
+      locator<QuizClock>(),
+    ),
+  );
   locator.registerLazySingleton<SurahFactsRepository>(
     () => SurahFactsRepositoryImpl(locator<QuizContentStore>()),
   );
@@ -554,6 +563,7 @@ void _registerQuiz(SharedPreferences prefs) {
           clock: clock,
         ),
       ),
+      mastery: _masteryServices(),
       surahTests: SurahTestServices(
         repository: surahTests,
         epreuve: locator<EpreuveRepository>(),
@@ -820,4 +830,30 @@ bool _wasAwake = false;
 Future<void> _keepAwake(bool on) async {
   if (on) _wasAwake = await WakelockPlus.enabled;
   await WakelockPlus.toggle(enable: on || _wasAwake);
+}
+
+MasteryServices _masteryServices() {
+  final clock = locator<QuizClock>();
+  final progress = locator<QuizProgressRepository>();
+  final repository = locator<MasteryRepository>();
+  final content = LoadMasteryContentUseCase(
+    locator<EpreuveRepository>(),
+    locator<QuizRulesRepository>(),
+  );
+  final items = MasteryItems(content, locator<QuizTextsRepository>());
+  return MasteryServices(
+    repository: repository,
+    content: content,
+    load: LoadMasteryUseCase(
+      content,
+      locator<SurahFactsRepository>(),
+      repository,
+      progress,
+      clock,
+    ),
+    start: StartMasteryUseCase(content, items, repository, progress, clock),
+    record: RecordMasteryAnswerUseCase(progress, clock, items, repository),
+    audio: () =>
+        locator.isRegistered<ReminderAudio>() ? locator<ReminderAudio>() : null,
+  );
 }

@@ -29,6 +29,8 @@ import 'package:wolof_quran/presentation/views/quiz/duel_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/surah_test_game_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
+import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/devine_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/memorisation_game_page.dart';
@@ -225,6 +227,30 @@ class AppRoutes {
         if (args is! QuickRoundEndArguments) return _errorRoute(settings);
         return _materialRoute(
           view: QuickRoundEndPage(session: args.session),
+          settings: settings,
+        );
+      case MasteryPage.routeName:
+        if (args is! SurahCardArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MasteryPage(surah: args.surah),
+          settings: settings,
+        );
+      case MasteryDiscoverPage.routeName:
+        if (args is! MasteryStepArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MasteryDiscoverPage(step: args.step),
+          settings: settings,
+        );
+      case MasteryGamePage.routeName:
+        if (args is! MasteryGameArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MasteryGamePage(arguments: args),
+          settings: settings,
+        );
+      case MasteryEndPage.routeName:
+        if (args is! MasteryEndArguments) return _errorRoute(settings);
+        return _materialRoute(
+          view: MasteryEndPage(session: args.session),
           settings: settings,
         );
       case SurahTestPage.routeName:

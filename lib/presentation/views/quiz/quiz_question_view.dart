@@ -35,6 +35,10 @@ class QuizQuestionChrome {
   /// question of the day has a header of its own).
   final Widget Function(BuildContext context, QuizGameState state)? header;
 
+  /// Replaces the dots between the close button and the streak (the verses
+  /// learned of a step, whose turns grow with each mistake).
+  final Widget Function(BuildContext context, QuizGameState state)? progress;
+
   /// A verse or playback cue before the prompt, used by mixed revisions.
   final Widget? Function(BuildContext context, QuizItem item)? questionLead;
 
@@ -105,6 +109,7 @@ class QuizQuestionChrome {
     required this.cardArabic,
     this.tone = QuizCardTone.story,
     this.header,
+    this.progress,
     this.questionLead,
     this.answerEnabled,
     this.resultPanel,
@@ -163,6 +168,9 @@ class QuizQuestionView extends StatelessWidget {
           current.phase == QuizGamePhase.result,
       listener: (_, state) => quizAnswerHaptic(state.outcome),
       child: BlocBuilder<QuizGameCubit, QuizGameState>(
+        // The last result stays on screen while the end of the game opens
+        // over it: not its question again.
+        buildWhen: (_, current) => current.phase != QuizGamePhase.finished,
         builder: (context, state) {
           final item = state.item;
           if (item == null) return Scaffold(backgroundColor: c.background);
@@ -359,9 +367,10 @@ class QuizQuestionView extends StatelessWidget {
       arabicName: named == null ? null : quran.getSurahNameArabic(named),
       letter: _letters[i],
       text: item.choices[i].text,
-      // Format B of the surah tests: « Quel est ce verset en arabe ? »
+      // Format B: « Quel est ce verset en arabe ? »
       arabic:
-          (item.game == 'epreuve' && item.context['format'] == 'B') ||
+          ((item.game == 'epreuve' || item.game == 'maitrise') &&
+              item.context['format'] == 'B') ||
           (item.game == 'memorisation' && item.context['format'] == 'suite'),
       compact: item.choices.any((choice) => choice.text.length > 100),
       state: _answerState(state, item, i),
@@ -490,10 +499,12 @@ class _TopBar extends StatelessWidget {
           const SizedBox(width: 4),
           Expanded(
             // One dot per turn: a revision grows with its retries.
-            child: QuizStepper(
-              outcomes: session.turnOutcomes,
-              current: state.number,
-            ),
+            child:
+                chrome.progress?.call(context, state) ??
+                QuizStepper(
+                  outcomes: session.turnOutcomes,
+                  current: state.number,
+                ),
           ),
           if (streak >= 2) ...[
             const SizedBox(width: 10),

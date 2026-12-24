@@ -17,6 +17,279 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const maitriseEtapeVerset = QuizTextKey('maitrise', 'etape_verset', {
+    'n',
+  });
+  static const maitriseMedailleJours = QuizTextKey(
+    'maitrise',
+    'medaille_jours',
+  );
+  static const maitriseMedailleEtapesUne = QuizTextKey(
+    'maitrise',
+    'medaille_etapes_une',
+  );
+  static const maitriseMedailleEtapes = QuizTextKey(
+    'maitrise',
+    'medaille_etapes',
+  );
+  static const maitriseMedailleVersets = QuizTextKey(
+    'maitrise',
+    'medaille_versets',
+  );
+  static const maitriseVoirMedaille = QuizTextKey('maitrise', 'voir_medaille');
+  static const maitriseContinuer = QuizTextKey('maitrise', 'continuer');
+  static const maitriseApprendre = QuizTextKey('maitrise', 'apprendre');
+  static const maitriseFicheGagnee = QuizTextKey('maitrise', 'fiche_gagnee', {
+    'date',
+  });
+  static const maitriseFicheACommencer = QuizTextKey(
+    'maitrise',
+    'fiche_a_commencer',
+    {'n'},
+  );
+  static const maitriseFicheMedaille = QuizTextKey(
+    'maitrise',
+    'fiche_medaille',
+  );
+  static const maitriseTuileFini = QuizTextKey('maitrise', 'tuile_fini');
+  static const maitriseTuileDemain = QuizTextKey('maitrise', 'tuile_demain', {
+    'sourate',
+  });
+  static const maitriseTuileVerifierUn = QuizTextKey(
+    'maitrise',
+    'tuile_verifier_un',
+    {'sourate'},
+  );
+  static const maitriseTuileVerifier = QuizTextKey(
+    'maitrise',
+    'tuile_verifier',
+    {'n', 'sourate'},
+  );
+  static const maitriseTuileConfirmerUn = QuizTextKey(
+    'maitrise',
+    'tuile_confirmer_un',
+    {'sourate'},
+  );
+  static const maitriseTuileConfirmer = QuizTextKey(
+    'maitrise',
+    'tuile_confirmer',
+    {'n', 'sourate'},
+  );
+  static const maitriseTuileSusUn = QuizTextKey('maitrise', 'tuile_sus_un', {
+    'n',
+    'sourate',
+    'total',
+  });
+  static const maitriseTuileSus = QuizTextKey('maitrise', 'tuile_sus', {
+    'n',
+    'sourate',
+    'total',
+  });
+  static const maitriseTuileDebut = QuizTextKey('maitrise', 'tuile_debut', {
+    'sourate',
+  });
+  static const maitriseTuileTitre = QuizTextKey('maitrise', 'tuile_titre');
+  static const maitriseFinMedailleTexte = QuizTextKey(
+    'maitrise',
+    'fin_medaille_texte',
+  );
+  static const maitriseFinDemain = QuizTextKey('maitrise', 'fin_demain');
+  static const maitriseFinVerifiesTexteUne = QuizTextKey(
+    'maitrise',
+    'fin_verifies_texte_une',
+    {'n', 'total'},
+  );
+  static const maitriseFinVerifiesTexte = QuizTextKey(
+    'maitrise',
+    'fin_verifies_texte',
+    {'n', 'total'},
+  );
+  static const maitriseFinVerifiesTitre = QuizTextKey(
+    'maitrise',
+    'fin_verifies_titre',
+  );
+  static const maitriseFinReapprendreBouton = QuizTextKey(
+    'maitrise',
+    'fin_reapprendre_bouton',
+  );
+  static const maitriseFinReapprendre = QuizTextKey(
+    'maitrise',
+    'fin_reapprendre',
+  );
+  static const maitriseFinResteUn = QuizTextKey('maitrise', 'fin_reste_un');
+  static const maitriseFinReste = QuizTextKey('maitrise', 'fin_reste', {'n'});
+  static const maitriseFinConfirmesZero = QuizTextKey(
+    'maitrise',
+    'fin_confirmes_zero',
+  );
+  static const maitriseFinConfirmesUn = QuizTextKey(
+    'maitrise',
+    'fin_confirmes_un',
+  );
+  static const maitriseFinConfirmes = QuizTextKey('maitrise', 'fin_confirmes', {
+    'n',
+  });
+  static const maitriseFinContinuer = QuizTextKey('maitrise', 'fin_continuer');
+  static const maitriseFinRetour = QuizTextKey('maitrise', 'fin_retour');
+  static const maitriseFinEtapeSuivante = QuizTextKey(
+    'maitrise',
+    'fin_etape_suivante',
+  );
+  static const maitriseFinEtapeTexte = QuizTextKey(
+    'maitrise',
+    'fin_etape_texte',
+  );
+  static const maitriseFinEtapeTitre = QuizTextKey(
+    'maitrise',
+    'fin_etape_titre',
+    {'n'},
+  );
+  static const maitriseFauxVerifie = QuizTextKey('maitrise', 'faux_verifie', {
+    'lettre',
+  });
+  static const maitriseFauxConfirme = QuizTextKey('maitrise', 'faux_confirme', {
+    'lettre',
+  });
+  static const maitriseFauxExercice = QuizTextKey('maitrise', 'faux_exercice', {
+    'lettre',
+  });
+  static const maitriseBonVerifie = QuizTextKey('maitrise', 'bon_verifie');
+  static const maitriseBonConfirme = QuizTextKey('maitrise', 'bon_confirme');
+  static const maitriseBonEncore = QuizTextKey('maitrise', 'bon_encore');
+  static const maitriseBonSu = QuizTextKey('maitrise', 'bon_su');
+  static const maitriseCarteVerification = QuizTextKey(
+    'maitrise',
+    'carte_verification',
+    {'sourate'},
+  );
+  static const maitriseCarteConfirmation = QuizTextKey(
+    'maitrise',
+    'carte_confirmation',
+    {'sourate'},
+  );
+  static const maitriseCarte = QuizTextKey('maitrise', 'carte', {
+    'n',
+    'sourate',
+  });
+  static const maitriseNoteRefrain = QuizTextKey('maitrise', 'note_refrain');
+  static const maitriseNoteLettres = QuizTextKey('maitrise', 'note_lettres');
+  static const maitriseRelu = QuizTextKey('maitrise', 'relu');
+  static const maitrisePret = QuizTextKey('maitrise', 'pret');
+  static const maitriseVersetPrecedent = QuizTextKey(
+    'maitrise',
+    'verset_precedent',
+  );
+  static const maitriseVersetSuivant = QuizTextKey(
+    'maitrise',
+    'verset_suivant',
+  );
+  static const maitriseDecouvrirTexte = QuizTextKey(
+    'maitrise',
+    'decouvrir_texte',
+  );
+  static const maitriseDecouvrirCompteur = QuizTextKey(
+    'maitrise',
+    'decouvrir_compteur',
+    {'n', 'total'},
+  );
+  static const maitriseAutreSourate = QuizTextKey('maitrise', 'autre_sourate');
+  static const maitriseBoutonSuivante = QuizTextKey(
+    'maitrise',
+    'bouton_suivante',
+    {'sourate'},
+  );
+  static const maitriseBoutonVerifier = QuizTextKey(
+    'maitrise',
+    'bouton_verifier',
+  );
+  static const maitriseBoutonConfirmer = QuizTextKey(
+    'maitrise',
+    'bouton_confirmer',
+  );
+  static const maitriseBoutonReprendre = QuizTextKey(
+    'maitrise',
+    'bouton_reprendre',
+    {'n'},
+  );
+  static const maitriseBoutonExercer = QuizTextKey(
+    'maitrise',
+    'bouton_exercer',
+    {'n'},
+  );
+  static const maitriseBoutonDecouvrir = QuizTextKey(
+    'maitrise',
+    'bouton_decouvrir',
+    {'n'},
+  );
+  static const maitriseGagneeTexte = QuizTextKey('maitrise', 'gagnee_texte');
+  static const maitriseGagnee = QuizTextKey('maitrise', 'gagnee', {'date'});
+  static const maitriseRafraichirTexte = QuizTextKey(
+    'maitrise',
+    'rafraichir_texte',
+  );
+  static const maitriseRafraichir = QuizTextKey('maitrise', 'rafraichir');
+  static const maitriseDemainTexteUn = QuizTextKey(
+    'maitrise',
+    'demain_texte_un',
+  );
+  static const maitriseDemainTexte = QuizTextKey('maitrise', 'demain_texte', {
+    'n',
+  });
+  static const maitriseDemain = QuizTextKey('maitrise', 'demain');
+  static const maitriseAVerifierTexte = QuizTextKey(
+    'maitrise',
+    'a_verifier_texte',
+  );
+  static const maitriseAVerifierUn = QuizTextKey('maitrise', 'a_verifier_un');
+  static const maitriseAVerifier = QuizTextKey('maitrise', 'a_verifier', {'n'});
+  static const maitriseAConfirmerTexte = QuizTextKey(
+    'maitrise',
+    'a_confirmer_texte',
+  );
+  static const maitriseAConfirmerUn = QuizTextKey('maitrise', 'a_confirmer_un');
+  static const maitriseAConfirmer = QuizTextKey('maitrise', 'a_confirmer', {
+    'n',
+  });
+  static const maitriseEtatConfirmee = QuizTextKey(
+    'maitrise',
+    'etat_confirmee',
+  );
+  static const maitriseEtatAConfirmer = QuizTextKey(
+    'maitrise',
+    'etat_a_confirmer',
+  );
+  static const maitriseEtatEnCours = QuizTextKey('maitrise', 'etat_en_cours', {
+    'n',
+    'total',
+  });
+  static const maitriseEtatADecouvrir = QuizTextKey(
+    'maitrise',
+    'etat_a_decouvrir',
+  );
+  static const maitriseEtapeVersets = QuizTextKey('maitrise', 'etape_versets', {
+    'debut',
+    'fin',
+  });
+  static const maitriseEtape = QuizTextKey('maitrise', 'etape', {'n'});
+  static const maitriseEtapesTitre = QuizTextKey('maitrise', 'etapes_titre');
+  static const maitriseSusUn = QuizTextKey('maitrise', 'sus_un', {
+    'n',
+    'total',
+  });
+  static const maitriseSus = QuizTextKey('maitrise', 'sus', {'n', 'total'});
+  static const maitriseConfirmesUn = QuizTextKey('maitrise', 'confirmes_un', {
+    'n',
+    'total',
+  });
+  static const maitriseConfirmes = QuizTextKey('maitrise', 'confirmes', {
+    'n',
+    'total',
+  });
+  static const maitriseRegle = QuizTextKey('maitrise', 'regle');
+  static const maitriseCarteLabel = QuizTextKey('maitrise', 'carte_label', {
+    'n',
+    'versets',
+  });
   static const bilansDefiNouveauRecord = QuizTextKey(
     'bilans',
     'defi_nouveau_record',
@@ -2211,6 +2484,95 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    maitriseEtapeVerset,
+    maitriseMedailleJours,
+    maitriseMedailleEtapesUne,
+    maitriseMedailleEtapes,
+    maitriseMedailleVersets,
+    maitriseVoirMedaille,
+    maitriseContinuer,
+    maitriseApprendre,
+    maitriseFicheGagnee,
+    maitriseFicheACommencer,
+    maitriseFicheMedaille,
+    maitriseTuileFini,
+    maitriseTuileDemain,
+    maitriseTuileVerifierUn,
+    maitriseTuileVerifier,
+    maitriseTuileConfirmerUn,
+    maitriseTuileConfirmer,
+    maitriseTuileSusUn,
+    maitriseTuileSus,
+    maitriseTuileDebut,
+    maitriseTuileTitre,
+    maitriseFinMedailleTexte,
+    maitriseFinDemain,
+    maitriseFinVerifiesTexteUne,
+    maitriseFinVerifiesTexte,
+    maitriseFinVerifiesTitre,
+    maitriseFinReapprendreBouton,
+    maitriseFinReapprendre,
+    maitriseFinResteUn,
+    maitriseFinReste,
+    maitriseFinConfirmesZero,
+    maitriseFinConfirmesUn,
+    maitriseFinConfirmes,
+    maitriseFinContinuer,
+    maitriseFinRetour,
+    maitriseFinEtapeSuivante,
+    maitriseFinEtapeTexte,
+    maitriseFinEtapeTitre,
+    maitriseFauxVerifie,
+    maitriseFauxConfirme,
+    maitriseFauxExercice,
+    maitriseBonVerifie,
+    maitriseBonConfirme,
+    maitriseBonEncore,
+    maitriseBonSu,
+    maitriseCarteVerification,
+    maitriseCarteConfirmation,
+    maitriseCarte,
+    maitriseNoteRefrain,
+    maitriseNoteLettres,
+    maitriseRelu,
+    maitrisePret,
+    maitriseVersetPrecedent,
+    maitriseVersetSuivant,
+    maitriseDecouvrirTexte,
+    maitriseDecouvrirCompteur,
+    maitriseAutreSourate,
+    maitriseBoutonSuivante,
+    maitriseBoutonVerifier,
+    maitriseBoutonConfirmer,
+    maitriseBoutonReprendre,
+    maitriseBoutonExercer,
+    maitriseBoutonDecouvrir,
+    maitriseGagneeTexte,
+    maitriseGagnee,
+    maitriseRafraichirTexte,
+    maitriseRafraichir,
+    maitriseDemainTexteUn,
+    maitriseDemainTexte,
+    maitriseDemain,
+    maitriseAVerifierTexte,
+    maitriseAVerifierUn,
+    maitriseAVerifier,
+    maitriseAConfirmerTexte,
+    maitriseAConfirmerUn,
+    maitriseAConfirmer,
+    maitriseEtatConfirmee,
+    maitriseEtatAConfirmer,
+    maitriseEtatEnCours,
+    maitriseEtatADecouvrir,
+    maitriseEtapeVersets,
+    maitriseEtape,
+    maitriseEtapesTitre,
+    maitriseSusUn,
+    maitriseSus,
+    maitriseConfirmesUn,
+    maitriseConfirmes,
+    maitriseRegle,
+    maitriseCarteLabel,
     bilansDefiNouveauRecord,
     devineFinCaseRatee,
     devineFinCaseTrouvee,

@@ -26,7 +26,9 @@ class MasteryRepositoryImpl implements MasteryRepository {
       for (final row in rows)
         MasteryRecord(
           key: KnowledgeKey.parse(row['key']! as String),
-          discovered: row['discovered_at'] != null,
+          discoveredAt: row['discovered_at'] == null
+              ? null
+              : _time(row['discovered_at']),
           state: QuizMasteryRows.stateOf(row),
           updatedAt: _time(row['updated_at']),
         ),

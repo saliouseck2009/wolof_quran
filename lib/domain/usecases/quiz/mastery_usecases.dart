@@ -278,7 +278,7 @@ class LoadMasteryUseCase {
     );
   }
 
-  Future<String> _name(int surah) async =>
+  Future<String> nameOf(int surah) async =>
       (await _facts.catalog())?.names[surah] ?? quran.getSurahName(surah);
 
   Future<Set<String>> _running() async => {
@@ -292,7 +292,7 @@ class LoadMasteryUseCase {
   Future<MasteryOverview> call(int surah) async => overviewOf(
     plan: (await _content()).plan,
     surah: surah,
-    name: await _name(surah),
+    name: await nameOf(surah),
     records: await _mastery.verses(surah),
     running: await _running(),
     medalAt: (await _mastery.medals())[surah],
@@ -310,7 +310,7 @@ class LoadMasteryUseCase {
         overviewOf(
           plan: plan,
           surah: surah,
-          name: await _name(surah),
+          name: await nameOf(surah),
           records: verses,
           running: running,
           medalAt: medals[surah],

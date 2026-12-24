@@ -157,6 +157,15 @@ class QuizGameHarness {
         masteryRepository,
       );
 
+  late final MasteryServices mastery = MasteryServices(
+    repository: masteryRepository,
+    content: masteryContent,
+    load: loadMastery,
+    start: startMastery,
+    record: recordMastery,
+    audio: () => audio,
+  );
+
   late final MemorisationRepositoryImpl memorisationRepository =
       MemorisationRepositoryImpl(dist.store);
 
@@ -367,6 +376,7 @@ extension QuizGameHarnessServices on QuizGameHarness {
       collection: collection,
       startCollection: startCollection,
       surahTests: surahTests,
+      mastery: mastery,
       memorisation: memorisation,
       challenge: challenge,
       duel: duel,

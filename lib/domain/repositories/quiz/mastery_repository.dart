@@ -7,8 +7,8 @@ import '../../entities/quiz/progress/knowledge_key.dart';
 class MasteryRecord extends Equatable {
   final KnowledgeKey key;
 
-  /// It was shown to the player.
-  final bool discovered;
+  /// When it was first shown to the player, in UTC.
+  final DateTime? discoveredAt;
   final MasteryState state;
 
   /// The last time something changed, in UTC.
@@ -16,13 +16,15 @@ class MasteryRecord extends Equatable {
 
   const MasteryRecord({
     required this.key,
-    required this.discovered,
+    required this.discoveredAt,
     required this.state,
     required this.updatedAt,
   });
 
+  bool get discovered => discoveredAt != null;
+
   @override
-  List<Object?> get props => [key, discovered, state, updatedAt];
+  List<Object?> get props => [key, discoveredAt, state, updatedAt];
 }
 
 /// What the player masters. Only an answer changes a state, through
