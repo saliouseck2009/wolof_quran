@@ -591,6 +591,7 @@ Proposition : `PROPOSITION-RAMADAN.md`, B.
 - **Deux tuiles, deux sujets** : tant que l'objectif est ouvert, « Apprendre une sourate » ne parle que des autres sourates, à partir d'Al-Humaza. Les deux affichaient sinon la même ligne.
 - `LoadMasteryUseCase.several` lit les noms des sourates une seule fois : l'accueil du quiz y gagne aussi.
 - L'image partagée montre « الصلاة » sur la pièce, écrit par Claude, comme les textes arabes `prayerGoal*` de l'accueil : à relire.
+- Vérifié sur l'émulateur Android avec « Quiz TEST », hors saison puis avec un Ramadan simulé dans une copie à part : carte de l'accueil, rythme, place de la tuile, retour au quiz, médaille d'An-Nas déjà gagnée comptée.
 - **Pas vérifié** : iPhone et vrais téléphones.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
