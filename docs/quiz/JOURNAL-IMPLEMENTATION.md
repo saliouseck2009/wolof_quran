@@ -583,7 +583,7 @@ Proposition : `PROPOSITION-RAMADAN.md`, B.
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| PR1 | Objectif, page, tuile, carte d'accueil, médaille | Fait (24/12), à essayer sur téléphone | `COMMIT_PR1` | `PrayerGoal` rassemble les parcours de 11 sourates, sans rien enregistrer. Page `PrayerGoalPage`, tuile `home-prayer` de l'accueil du quiz, carte `HomePrayerGoalCard` de l'accueil de l'app (Ramadan seulement). Contenu `20261224-a371bc00`, pas publié. |
+| PR1 | Objectif, page, tuile, carte d'accueil, médaille | Fait (24/12), à essayer sur téléphone | `1fec615` | `PrayerGoal` rassemble les parcours de 11 sourates, sans rien enregistrer. Page `PrayerGoalPage`, tuile `home-prayer` de l'accueil du quiz, carte `HomePrayerGoalCard` de l'accueil de l'app (Ramadan seulement). Contenu `20261224-a371bc00`, pas publié. |
 
 - **Ouverture** : `jeux.ma_priere` (vague 3), et `maitrise` ouverte aussi. Fermé, l'objectif disparaît partout ; les médailles déjà gagnées restent.
 - **Le rythme** : ce qui reste, divisé par les jours du mois moins deux (un verset se confirme un autre jour, et le mois peut avoir 29 jours). Il suit la date de début réglée par la personne. Un test joue le mois entier à ce rythme : les onze sourates sont gagnées à temps.
