@@ -73,7 +73,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Prochaine étape : essai par Saliou sur ses téléphones, puis, sur son accord, l'anglais et les animations.
 - À savoir : le contenu local a changé (packs `regles`, `epreuve`, `textes`) et n'est pas publié ; à republier avant la sortie. Une page de quiz qui montre une progression utilise `QuizLoading(reloadOnReturn: true)`. Dans un test de page, lire les textes et le contenu une première fois dans `tester.runAsync`.
 - Sauvegarde : un fichier créé par la version 11 de la base n'est pas lisible par une app plus ancienne, qui le dit.
-- App « Quiz TEST » reconstruite le 24/12 à 5 h 40 avec tout cela, dans `build/quiz-test/` ; essayée sur l'émulateur Android, puis installée et ouverte sur l'iPhone 13 et le Galaxy A16, progression gardée sur le Galaxy A16. Les noms arabes longs des récits, coupés dans cette version, sont corrigés depuis dans le code (`ArabicName`) : à réinstaller. Reste un défaut : fin de révision sur un écran de 320 × 568 avec le texte doublé, bouton « Terminer » hors de l'écran. `epreuve` y reste fermée. `FICHE-ESSAI.md` commence par les nouveautés.
+- App « Quiz TEST » reconstruite le 24/12 à 5 h 40 avec tout cela, dans `build/quiz-test/` ; essayée sur l'émulateur Android, puis installée et ouverte sur l'iPhone 13 et le Galaxy A16, progression gardée sur le Galaxy A16. Reconstruite et réinstallée à 6 h 10 avec les noms arabes longs des récits corrigés (`ArabicName`, commit `c92addb`). Reste un défaut : fin de révision sur un écran de 320 × 568 avec le texte doublé, bouton « Terminer » hors de l'écran. `epreuve` y reste fermée. `FICHE-ESSAI.md` commence par les nouveautés.
 
 ### 23/12/2026 · Claude Code (Opus 5.6) · parcours de maîtrise, point A
 
