@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sons du quiz</title>
-<meta name="claude:search" content="Page d'écoute pour choisir les sons d'un quiz : bonne réponse, erreur et médaille. Quatre versions courtes de chaque son, en bois et en papier, à jouer et à comparer, puis une partie d'essai avec les sons choisis. Fond clair, vert et or, avec une pièce qui tourne.">
+<meta name="claude:search" content="Page d'écoute pour choisir les sons d'un quiz : bonne réponse, erreur et médaille. Quatre familles de sons courts (goutte d'eau, galets, calebasse, bouchon) à entendre d'un coup, puis chaque son à part, à comparer et à choisir, avec les premiers sons en bois et papier. Vert et or, avec une pièce qui tourne.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Amiri:wght@700&display=swap">
 <style>
@@ -20,7 +20,7 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
 header p{max-width:60ch;margin:0}
 section>div,footer>div,header>div{max-width:1080px;margin:auto}
 section>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,48px);align-items:center}
-section+section{border-top:1px solid var(--line)}
+section+section,main section{border-top:1px solid var(--line)}
 h2{font-size:26px;line-height:1.15;margin:0 0 4px}
 section p{margin:0 0 16px;color:var(--soft)}
 .scene{height:150px;display:grid;place-items:center;perspective:700px}
@@ -44,6 +44,11 @@ li button{width:52px;height:52px;flex:none;padding:0;display:grid;place-items:ce
 svg{width:22px;height:22px;fill:currentColor}
 label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:52px}
 label span{flex:1;line-height:1.3}label small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.fam button{text-align:left;padding:16px 18px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;font-size:18px;line-height:1.3}
+.fam small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:4px}
+.fam button[aria-pressed=true]{border-color:var(--green)}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--green)}
 .vide label{padding-left:6px;min-height:40px}
 input{width:24px;height:24px;flex:none;accent-color:var(--green)}
 :focus-visible{outline:3px solid #E8B83A;outline-offset:2px}
@@ -53,15 +58,19 @@ footer .b{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 footer .b button+button{background:#ffffff26;color:#fff}
 output{font-weight:700;font-size:20px;display:block;margin-top:6px}
 #msg{min-height:24px;margin:0}
-@media(max-width:700px){section>div{grid-template-columns:minmax(0,1fr)}.scene{height:auto;padding:6px 0 0}}
+@media(max-width:700px){section>div{grid-template-columns:minmax(0,1fr)}.scene{height:auto;padding:6px 0 0}#scene-haut{height:150px}.fam{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fam button{padding:12px 14px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.go .piece,.go .rep{animation:none}}
 </style>
 </head>
 <body>
 <header><div>
 <h1>Choisis les sons du quiz</h1>
-<p>Quatre versions pour chaque moment, sans musique. Écoute-les plutôt sur ton téléphone : c’est son haut-parleur qui les jouera dans l'app. Je t’ai déjà coché une proposition, tout en bois.</p>
+<p>Quatre nouvelles familles, plus rondes que les premiers sons, toujours sans musique. Écoute-les plutôt sur ton téléphone : c’est son haut-parleur qui les jouera dans l’app.</p>
 </div></header>
+<section><div>
+<div><h2>Commence par une famille</h2><p>Touche-la : elle joue trois bonnes réponses, une erreur et une médaille, et ses trois sons sont cochés plus bas.</p><div class="scene" id="scene-haut"></div></div>
+<div class="fam" id="fam"></div>
+</div></section>
 <main id="main"></main>
 <footer><div>
 <h2>Écoute une partie avec tes choix</h2>
@@ -72,35 +81,43 @@ Tes choix<output id="choix"></output>
 </div></footer>
 <script>
 {
+const FAMILLES=[['e','La goutte d’eau','Ronde et claire, l’erreur s’enfonce'],['f','Les galets','Deux pierres lisses, l’erreur tombe dans le sable'],['g','La calebasse','Creuse et chaude, la plus proche d’un instrument'],['h','Le bouchon','Un petit « pop », le plus proche d’un jeu']];
 const MOMENTS=[
  {id:'juste',nom:'Juste',titre:'Bonne réponse',texte:'Le son le plus entendu : court et léger.',scene:'<div class="rep"><b>A</b><span>La famille de Pharaon</span></div>',
+  n:[['e','Goutte d’eau','Une goutte et son petit rebond'],['f','Galets','Deux pierres se touchent'],['g','Calebasse','Deux doigts sur une calebasse'],['h','Bouchon','Un seul « pop », très court']],
   v:[['a','Deux petits coups de bois','Rapides, le second plus clair'],['b','Un seul coup de bois','Le plus court des quatre'],['c','Feuille, puis bois','Un papier passe, un petit coup'],['d','Coup de tampon','Un cachet posé sur du papier']]},
  {id:'faux',nom:'Faux',titre:'Mauvaise réponse',texte:'Le plus doux des trois, pour ne pas décourager.',scene:'<div class="rep"><b>B</b><span>Un groupe de pêcheurs</span></div>',
+  n:[['e','Bulle qui s’enfonce','Le son descend doucement'],['f','Galet dans le sable','Un « pouf » étouffé'],['g','Paume sur la calebasse','Grave et bref'],['h','Bouchon qui se referme','Un « poum » qui descend']],
   v:[['a','Un coup étouffé','Du bois sourd, bref'],['b','Deux coups étouffés','Le second plus grave'],['c','Papier froissé','Aucun coup, juste la feuille'],['d','Coup de gomme','Deux frottements, comme pour effacer']]},
  {id:'medaille',nom:'Médaille',titre:'Médaille gagnée',texte:'Rare, donc plus long : il suit la pièce qui tourne.',scene:'<div class="piece" lang="ar"><span>نوح</span></div>',
+  n:[['e','Gouttes et petite pluie','Une goutte à chaque tour, puis une pluie légère'],['f','Galets qui se posent','Un gros galet à l’arrêt, puis du gravier'],['g','Calebasse et graines','Un coup plein, puis des graines qui retombent'],['h','Le grand « pop »','Le bouchon saute, les confettis crépitent']],
   v:[['a','Les tours en bois','Un coup à chaque tour, un plein à l’arrêt'],['b','Le sceau','Un papier se déroule, le cachet tombe'],['c','La pluie de confettis','La pièce se pose, puis ça crépite'],['d','La pièce sur la table','Elle tourne et se pose, avec un léger métal']]}];
 const $=i=>document.getElementById(i),KEY='sons-quiz';
-let choix={juste:'a',faux:'a',medaille:'a'};
-try{const s=JSON.parse(localStorage.getItem(KEY));for(const m of MOMENTS)if(s&&(s[m.id]==='0'||m.v.some(v=>v[0]===s[m.id])))choix[m.id]=s[m.id]}catch{}
+let choix={juste:'e',faux:'e',medaille:'e'};
+try{const s=JSON.parse(localStorage.getItem(KEY));for(const m of MOMENTS)if(s&&(s[m.id]==='0'||[...m.n,...m.v].some(v=>v[0]===s[m.id])))choix[m.id]=s[m.id]}catch{}
 const radio=(m,v)=>`<input type="radio" name="${m.id}" id="${m.id}-${v}" value="${v}" ${choix[m.id]===v?'checked':''}>`;
-$('main').innerHTML=MOMENTS.map(m=>`<section><div><div><h2>${m.titre}</h2><p>${m.texte}</p><div class="scene" id="scene-${m.id}">${m.scene}</div></div><ul>${
- m.v.map(([k,n,d])=>`<li><button data-m="${m.id}" data-v="${k}" aria-label="Écouter ${m.nom} ${k.toUpperCase()}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><label><span><b>${k.toUpperCase()}. ${n}</b><small>${d}</small></span>${radio(m,k)}</label></li>`).join('')
- }<li class="vide"><label><span>Aucun son à ce moment</span>${radio(m,'0')}</label></li></ul></div></section>`).join('');
+const ligne=(m,[k,n,d])=>`<li><button data-m="${m.id}" data-v="${k}" aria-label="Écouter ${m.nom} ${k.toUpperCase()}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><label><span><b>${k.toUpperCase()}. ${n}</b><small>${d}</small></span>${radio(m,k)}</label></li>`;
+$('main').innerHTML=MOMENTS.map(m=>`<section><div><div><h2>${m.titre}</h2><p>${m.texte}</p><div class="scene" id="scene-${m.id}">${m.scene}</div></div><div><ul>${m.n.map(v=>ligne(m,v)).join('')
+ }<li class="vide"><label><span>Aucun son à ce moment</span>${radio(m,'0')}</label></li></ul><details ${m.v.some(v=>v[0]===choix[m.id])?'open':''}><summary>Les premiers sons, bois et papier</summary><ul>${m.v.map(v=>ligne(m,v)).join('')}</ul></details></div></div></section>`).join('');
+$('fam').innerHTML=FAMILLES.map(([k,n,d])=>`<button data-f="${k}" id="fam-${k}">${k.toUpperCase()}. ${n}<small>${d}</small></button>`).join('');
+$('scene-haut').innerHTML=MOMENTS[0].scene;
 const phrase=()=>MOMENTS.map(m=>m.nom+' '+(choix[m.id]==='0'?'sans son':choix[m.id].toUpperCase())).join(', ');
-const montre=()=>{$('choix').textContent=phrase()};montre();
+const montre=()=>{$('choix').textContent=phrase();for(const [k] of FAMILLES)$('fam-'+k).setAttribute('aria-pressed',MOMENTS.every(m=>choix[m.id]===k))};montre();
+const garde=()=>{montre();try{localStorage.setItem(KEY,JSON.stringify(choix))}catch{}};
 // One player only: a phone lets a script replay the player that a tap started.
 const son=new Audio();let scene=null,minuteur=0;
-const anime=()=>{if(!scene)return;const s=$('scene-'+scene);s.classList.remove('go','ok','no');void s.offsetWidth;s.classList.add('go');
- if(scene!=='medaille')s.classList.add(scene==='juste'?'ok':'no')};
+const anime=()=>{if(!scene)return;$('scene-haut').innerHTML=MOMENTS.find(m=>m.id===scene).scene;for(const s of [$('scene-haut'),$('scene-'+scene)]){s.classList.remove('go','ok','no');void s.offsetWidth;s.classList.add('go');
+ if(scene!=='medaille')s.classList.add(scene==='juste'?'ok':'no')}};
 son.addEventListener('playing',anime);
 const joue=(m,v)=>{scene=m;if(v==='0'){anime();return}son.src=m+'-'+v+'.wav';
  son.play().catch(e=>{if(e.name!=='AbortError')$('msg').textContent='Le son n’a pas pu être lu. Touche encore le bouton.'})};
 const arrete=()=>{clearTimeout(minuteur);$('partie').textContent='Écouter une partie'};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){arrete();$('msg').textContent='';joue(b.dataset.m,b.dataset.v)}});
-document.addEventListener('change',e=>{if(e.target.type!=='radio')return;choix[e.target.name]=e.target.value;montre();try{localStorage.setItem(KEY,JSON.stringify(choix))}catch{}});
-$('partie').addEventListener('click',()=>{if($('partie').textContent==='Arrêter'){arrete();son.pause();return}
- const suite=['juste','juste','faux','juste','medaille'],noms={juste:'Bonne réponse',faux:'Erreur',medaille:'Médaille !'};let i=0;$('partie').textContent='Arrêter';
- const pas=()=>{const m=suite[i++];$('msg').textContent=noms[m];joue(m,choix[m]);minuteur=setTimeout(i<suite.length?pas:()=>{arrete();$('msg').textContent=''},i<suite.length?1700:2300)};pas()});
+document.addEventListener('change',e=>{if(e.target.type!=='radio')return;choix[e.target.name]=e.target.value;garde()});
+const partie=()=>{const suite=['juste','juste','faux','juste','medaille'],noms={juste:'Bonne réponse',faux:'Erreur',medaille:'Médaille !'};let i=0;arrete();$('partie').textContent='Arrêter';
+ const pas=()=>{const m=suite[i++];$('msg').textContent=noms[m];joue(m,choix[m]);minuteur=setTimeout(i<suite.length?pas:()=>{arrete();$('msg').textContent=''},i<suite.length?1700:2300)};pas()};
+$('partie').addEventListener('click',()=>{if($('partie').textContent==='Arrêter'){arrete();son.pause();$('msg').textContent='';return}partie()});
+$('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const m of MOMENTS){choix[m.id]=b.dataset.f;$(m.id+'-'+b.dataset.f).checked=true}garde();partie()});
 $('copier').addEventListener('click',()=>{navigator.clipboard.writeText(phrase()).then(()=>{$('msg').textContent='Copié : colle-les dans la conversation.'},()=>{$('msg').textContent='Copie refusée : écris-moi simplement la ligne ci-dessus.'})});
 }
 </script>

@@ -1,8 +1,9 @@
 """Makes the candidate sounds of the quiz (step N4), by computation only.
 
 Nothing is recorded, downloaded or sampled: the files belong to the project.
-Every sound imitates wood, paper or a coin, with no melody and no ringing
-note, as decided in PROPOSITION-ANIMATIONS.md (A2).
+Every sound imitates an object, with no melody and no ringing note, as
+decided in PROPOSITION-ANIMATIONS.md (A2). Versions A to D: wood and paper.
+Versions E to H, rounder: one family each (water, pebbles, gourd, cork).
 
 Usage: python3 make_sounds.py [output folder, `ecoute` by default]
 The same seed always gives the same files. Python alone, no package.
@@ -35,6 +36,7 @@ class Sound:
     def __init__(self, length_ms, seed):
         self.data = [0.0] * int(RATE * length_ms / 1000)
         self.random = random.Random(seed)
+        self.air = 0.0
 
     def add(self, at_ms, samples, level=1.0):
         start = int(RATE * at_ms / 1000)
@@ -90,6 +92,36 @@ class Sound:
                     force * self.random.uniform(-1, 1) * (1 - i / size) ** 2
                 )
         self.add(at, band(out, low, high), level)
+
+    def glide(self, at, start, end, slide_ms, decay_ms, level=1.0, second=0.12):
+        """A round sound whose pitch moves at once: a drop, a cork."""
+        count = int(RATE * decay_ms * 7 / 1000)
+        attack = RATE * 0.0015
+        out = []
+        phase = 0.0
+        for i in range(count):
+            t = 1000 * i / RATE
+            freq = end + (start - end) * math.exp(-t / slide_ms)
+            phase += 2 * math.pi * freq / RATE
+            env = math.exp(-t / decay_ms) * min(1.0, i / attack)
+            out.append(env * (math.sin(phase) + second * math.sin(2 * phase)))
+        self.add(at, out, level)
+
+    def spread(self):
+        """The air around the object: a short, dull tail, never a hall."""
+        if not self.air:
+            return
+        dry = biquad(self.data, "low", 3800)
+        wet = [0.0] * len(dry)
+        for delay_ms, keep in ((11.3, 0.60), (13.9, 0.56), (17.1, 0.51), (19.7, 0.47)):
+            delay = int(RATE * delay_ms / 1000)
+            line = list(dry)
+            for i in range(delay, len(line)):
+                line[i] += line[i - delay] * keep
+            for i in range(delay, len(line)):
+                wet[i] += line[i - delay] * 0.25
+        for i, value in enumerate(wet):
+            self.data[i] += value * self.air
 
     def room(self):
         """A few early echoes, so that it does not sound glued to the ear."""
@@ -276,19 +308,229 @@ def medal_d():
     return s
 
 
+# Family E: water. --------------------------------------------------------
+
+
+def drop(s, at, size=1.0, level=1.0):
+    """A drop that falls in water; a bigger [size] is lower."""
+    s.noise(at, 5, 1800, 7000, lambda t: (1 - t) ** 3, 0.10 * level)
+    s.glide(at + 4, 640 / size, 1420 / size, 30, 19 * size, level)
+
+
+def right_e():
+    """A drop, with its small rebound."""
+    s = Sound(360, 41)
+    s.air = 0.5
+    drop(s, 0, 1.0)
+    drop(s, 96, 0.72, 0.30)
+    return s
+
+
+def wrong_e():
+    """A bubble that sinks."""
+    s = Sound(420, 42)
+    s.air = 0.4
+    s.glide(0, 690, 430, 45, 34, 1.0, 0.2)
+    s.glide(120, 540, 360, 40, 26, 0.4, 0.2)
+    return s
+
+
+def medal_e():
+    """A drop at each turn, a full one at the stop, then a light rain."""
+    s = Sound(2000, 43)
+    s.air = 0.55
+    for i, at in enumerate(TURNS):
+        drop(s, at, 0.95 - 0.08 * i, 0.38 + 0.06 * i)
+    drop(s, LANDS, 1.25, 1.0)
+    drop(s, LANDS + 105, 0.85, 0.4)
+    for _ in range(20):
+        t = s.random.random() ** 1.3
+        drop(
+            s,
+            LANDS + 200 + 720 * t,
+            s.random.uniform(0.42, 0.7),
+            s.random.uniform(0.06, 0.2) * (1 - 0.7 * t),
+        )
+    return s
+
+
+# Family F: pebbles. ------------------------------------------------------
+
+STONE = [
+    (1.00, 0.80, 1.00),
+    (1.38, 0.70, 0.90),
+    (1.83, 0.55, 0.75),
+    (2.61, 0.35, 0.55),
+    (3.44, 0.20, 0.40),
+]
+
+
+def pebble(s, at, size=1.0, level=1.0):
+    """Two smooth stones that touch; a bigger [size] is lower."""
+    s.modes(at, 1750 / size, 8 * size, 0.75 * level, STONE)
+    s.modes(at, 640 / size, 12 * size, 0.55 * level)
+    s.noise(at, 4, 1500, 6000, lambda t: (1 - t) ** 3, 0.25 * level)
+
+
+def right_f():
+    """Two pebbles that touch, then settle."""
+    s = Sound(330, 51)
+    s.air = 0.35
+    pebble(s, 0, 1.0)
+    pebble(s, 74, 0.86, 0.55)
+    return s
+
+
+def wrong_f():
+    """A pebble that falls in the sand."""
+    s = Sound(400, 52)
+    s.air = 0.25
+    s.glide(0, 620, 330, 14, 24, 1.0, 0.25)
+    s.noise(0, 170, 700, 3200, lambda t: (1 - t) ** 2.5, 0.34)
+    s.crackle(40, 190, 900, lambda t: (1 - t) ** 2, 0.25, 1200, 4500)
+    return s
+
+
+def medal_f():
+    """Pebbles gathered one by one, a big one at the stop, then gravel."""
+    s = Sound(1900, 53)
+    s.air = 0.4
+    for i, at in enumerate(TURNS):
+        pebble(s, at, 1.05 - 0.08 * i, 0.42 + 0.06 * i)
+    pebble(s, LANDS - 210, 0.95, 0.45)
+    pebble(s, LANDS - 95, 0.9, 0.5)
+    pebble(s, LANDS, 1.55, 1.0)
+    for _ in range(26):
+        t = s.random.random() ** 1.5
+        pebble(
+            s,
+            LANDS + 110 + 720 * t,
+            s.random.uniform(0.5, 0.85),
+            s.random.uniform(0.05, 0.2) * (1 - 0.7 * t),
+        )
+    return s
+
+
+# Family G: a dry gourd, hollow and warm. ----------------------------------
+
+GOURD = [
+    (1.00, 1.00, 1.00),
+    (1.83, 0.55, 0.60),
+    (2.67, 0.34, 0.42),
+    (4.15, 0.18, 0.26),
+    (6.30, 0.08, 0.16),
+]
+
+
+def gourd(s, at, freq, level=1.0, soft=0.0):
+    """A fingertip on the gourd; [soft] is the palm of the hand."""
+    s.modes(at, freq, 30 - 8 * soft, level, GOURD)
+    s.glide(at, freq * 1.5, freq, 9, 16, 0.4 * level)
+    s.noise(
+        at, 8, 500, 3600 - 2200 * soft, lambda t: (1 - t) ** 3, 0.22 * level
+    )
+
+
+def right_g():
+    """Two fingertips on a gourd."""
+    s = Sound(380, 61)
+    s.air = 0.45
+    gourd(s, 0, 560, 0.7)
+    gourd(s, 104, 690, 1.0)
+    return s
+
+
+def wrong_g():
+    """The palm on a gourd."""
+    s = Sound(360, 62)
+    s.air = 0.35
+    gourd(s, 0, 370, 1.0, 1.0)
+    return s
+
+
+def medal_g():
+    """Fingertips at each turn, a full knock, then seeds that settle."""
+    s = Sound(1900, 63)
+    s.air = 0.5
+    for i, at in enumerate(TURNS):
+        gourd(s, at, 560 + 45 * i, 0.42 + 0.07 * i)
+    gourd(s, LANDS - 200, 640, 0.5)
+    gourd(s, LANDS, 430, 1.0)
+    s.crackle(LANDS + 70, 760, 620, lambda t: (1 - t) ** 1.6, 0.5, 2200, 8000)
+    return s
+
+
+# Family H: a cork that pops. -----------------------------------------------
+
+
+def cork(s, at, size=1.0, level=1.0, puff=0.2):
+    """A small pop: the pitch jumps up, then stops at once."""
+    s.glide(at, 330 / size, 980 / size, 7, 17 * size, level, 0.18)
+    s.noise(at + 3, 34, 900, 5200, lambda t: (1 - t) ** 3, puff * level)
+
+
+def right_h():
+    """One soft pop."""
+    s = Sound(280, 71)
+    s.air = 0.45
+    cork(s, 0)
+    return s
+
+
+def wrong_h():
+    """The cork goes back in: a dull, falling pop."""
+    s = Sound(340, 72)
+    s.air = 0.3
+    s.glide(0, 720, 360, 16, 28, 1.0, 0.22)
+    s.noise(0, 30, 500, 1800, lambda t: (1 - t) ** 3, 0.2)
+    return s
+
+
+def medal_h():
+    """Small pops at each turn, a big one at the stop, then confetti."""
+    s = Sound(2000, 73)
+    s.air = 0.5
+    for i, at in enumerate(TURNS):
+        cork(s, at, 0.95 - 0.07 * i, 0.4 + 0.06 * i, 0.1)
+    cork(s, LANDS, 1.35, 1.0, 0.5)
+    s.noise(LANDS + 6, 260, 1200, 6000, lambda t: (1 - t) ** 3, 0.22)
+    for _ in range(30):
+        t = s.random.random() ** 1.3
+        cork(
+            s,
+            LANDS + 170 + 760 * t,
+            s.random.uniform(0.34, 0.6),
+            s.random.uniform(0.05, 0.17) * (1 - 0.7 * t),
+            0.3,
+        )
+    return s
+
+
 SOUNDS = {
     "juste-a": right_a,
     "juste-b": right_b,
     "juste-c": right_c,
     "juste-d": right_d,
+    "juste-e": right_e,
+    "juste-f": right_f,
+    "juste-g": right_g,
+    "juste-h": right_h,
     "faux-a": wrong_a,
     "faux-b": wrong_b,
     "faux-c": wrong_c,
     "faux-d": wrong_d,
+    "faux-e": wrong_e,
+    "faux-f": wrong_f,
+    "faux-g": wrong_g,
+    "faux-h": wrong_h,
     "medaille-a": medal_a,
     "medaille-b": medal_b,
     "medaille-c": medal_c,
     "medaille-d": medal_d,
+    "medaille-e": medal_e,
+    "medaille-f": medal_f,
+    "medaille-g": medal_g,
+    "medaille-h": medal_h,
 }
 
 # Loudness of each moment, in dB below full scale: a wrong answer is the
@@ -309,6 +551,7 @@ def loudness(data):
 
 
 def finish(sound, moment):
+    sound.spread()
     sound.room()
     data = biquad(sound.data, "high", 110)
     gain = 10 ** ((LEVELS[moment] - loudness(data)) / 20)
