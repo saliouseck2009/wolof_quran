@@ -30,6 +30,10 @@ MIN_PAUSE = 0.25  # seconds
 KEPT = 0.10  # seconds of the pause kept before the Wolof
 
 
+# Surah 2 has two microphones out of step: mixing them weakens the voice.
+ONE_EAR = "pan=mono|c0=c0"
+
+
 def run(*args):
     done = subprocess.run(args, capture_output=True, text=True)
     if done.returncode:
@@ -162,15 +166,26 @@ def extract(surah, wanted):
 
 def check():
     reference = json.loads((HERE / "reference.json").read_text(encoding="utf-8"))
-    wrong = total = 0
+    # voix.py's cuts when it has run, the longest pause otherwise.
+    state = WORK / "voix.json"
+    voice = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
+    wrong = total = unsure = 0
     for key, segments in reference["verses"].items():
         surah, ayah = key.split(":")
-        guess = load(int(surah)).get(ayah, {}).get("guess")
+        if key in voice:
+            if voice[key].get("final") not in ("sure", "likely", "borrowed"):
+                unsure += 1
+                continue
+            guess = voice[key]["segments"][0][0] / 1000
+        else:
+            guess = load(int(surah)).get(ayah, {}).get("guess")
         total += 1
         if guess is None or abs(guess - segments[0][0] / 1000) > 0.2:
             wrong += 1
             print(f"{key}: guess {guess}, listened {segments[0][0] / 1000}")
     print(f"{total - wrong} of {total} verses agree with what was listened to")
+    if unsure:
+        print(f"{unsure} more were listened to, but the method alone does not cut them")
 
 
 if __name__ == "__main__":
