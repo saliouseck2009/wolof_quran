@@ -52,7 +52,7 @@ Comptés sur le texte de l'app (77 429 mots) :
 
 Une ligne par mot : le mot arabe avec ses voyelles, un sens français de 1 à 4 mots, un deuxième sens seulement s'il est fréquent et vraiment différent, un verset d'exemple avec sa traduction, « ne pas confondre avec » si besoin. Elle répond : juste, à corriger, ou pas sûr. **Un mot « pas sûr » n'est pas publié.**
 
-Aucune source ne donne une durée de relecture fiable. D'où l'essai sur Al-Fatiha : il donnera le temps réel et la part de sens corrigés.
+Aucune source ne donne une durée de relecture fiable. D'où l'essai sur Al-Fatiha : il donnera le temps réel et la part de sens corrigés. **La feuille est prête** (26/12) : `python3 docs/quiz/tools/relecture.py`, puis `build/relecture/mots-al-fatiha.html`.
 
 À savoir : **495 rappels et 63 sens de noms attendent déjà une relecture.** Il faut décider ce qui passe d'abord.
 

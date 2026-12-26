@@ -37,6 +37,14 @@ Ajouter son identifiant dans `config/retraits.json`, reconstruire, publier. L'ap
 - Changer le sens d'une question : nouvel identifiant, et l'ancien va dans `retraits.json`.
 - Identifiants calculés par le script : manches `m-{personnage}-{n}`, extraits de Devine `dv-{sourate}-{niveau}`.
 
+### Faire relire le contenu
+
+```bash
+python3 docs/quiz/tools/relecture.py
+```
+
+Crée des pages dans `build/relecture/`, à ouvrir sur un téléphone ou un ordinateur, même sans connexion : sens des noms de sourates, rappels, et brouillon des mots d'Al-Fatiha. La personne marque chaque ligne, puis envoie ses remarques en texte. Le contenu, lui, se corrige à la main dans les fichiers source.
+
 ### Traduire en anglais
 
 - Les textes anglais sont à côté du français : `textes/traductions/`, `variantes/traductions/`, `verification/traductions/`, `rappels/traductions/`. Le script les fusionne dans les mêmes packs.

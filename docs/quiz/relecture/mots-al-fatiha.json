@@ -1,0 +1,212 @@
+{
+ "_info": "BROUILLON, rien n'est relu et rien n'entre dans l'app. Les 23 mots d'Al-Fatiha pour l'essai de PROPOSITION-MOTS-DU-CORAN.md. Mots du dictionnaire, formes du verset et nombre de fois dans le Coran : quran.ai (fetch_word_morphology, relevé le 26/12/2026). Sens français et remarques : écrits par Claude, à corriger par une personne qui connaît l'arabe du Coran.",
+ "mots": [
+  {
+   "id": "mot-1-01",
+   "mot": "اسْم",
+   "forme": "بِسْمِ",
+   "verset": "1:1",
+   "sens": "nom",
+   "remarque": "« bi- » collé devant veut dire « au », « par » : « au nom de »",
+   "fois": 39
+  },
+  {
+   "id": "mot-1-02",
+   "mot": "اللَّه",
+   "forme": "ٱللَّهِ",
+   "verset": "1:1",
+   "sens": "Allah",
+   "remarque": "nom propre, ne se traduit pas",
+   "fois": 2699
+  },
+  {
+   "id": "mot-1-03",
+   "mot": "رَحْمَٰن",
+   "forme": "ٱلرَّحْمَـٰنِ",
+   "verset": "1:1",
+   "sens": "le Tout Miséricordieux",
+   "remarque": "même racine que le mot suivant : comment dire la différence en trois mots ?",
+   "fois": 57
+  },
+  {
+   "id": "mot-1-04",
+   "mot": "رَحِيم",
+   "forme": "ٱلرَّحِيمِ",
+   "verset": "1:1",
+   "sens": "le Très Miséricordieux",
+   "remarque": "",
+   "fois": 116
+  },
+  {
+   "id": "mot-1-05",
+   "mot": "حَمْد",
+   "forme": "ٱلْحَمْدُ",
+   "verset": "1:2",
+   "sens": "louange",
+   "remarque": "",
+   "fois": 43
+  },
+  {
+   "id": "mot-1-06",
+   "mot": "رَبّ",
+   "forme": "رَبِّ",
+   "verset": "1:2",
+   "sens": "Seigneur",
+   "remarque": "",
+   "fois": 975
+  },
+  {
+   "id": "mot-1-07",
+   "mot": "عَالَمِين",
+   "forme": "ٱلْعَـٰلَمِينَ",
+   "verset": "1:2",
+   "sens": "l'Univers",
+   "remarque": "aussi : « les mondes ». Lequel garder ?",
+   "fois": 73
+  },
+  {
+   "id": "mot-1-08",
+   "mot": "مَالِك",
+   "forme": "مَـٰلِكِ",
+   "verset": "1:4",
+   "sens": "Maître",
+   "remarque": "",
+   "fois": 4
+  },
+  {
+   "id": "mot-1-09",
+   "mot": "يَوْم",
+   "forme": "يَوْمِ",
+   "verset": "1:4",
+   "sens": "jour",
+   "remarque": "",
+   "fois": 405
+  },
+  {
+   "id": "mot-1-10",
+   "mot": "دِين",
+   "forme": "ٱلدِّينِ",
+   "verset": "1:4",
+   "sens": "la Rétribution (ici)",
+   "remarque": "ailleurs, souvent : « religion ». Montrer les deux ?",
+   "fois": 92
+  },
+  {
+   "id": "mot-1-11",
+   "mot": "إِيَّا",
+   "forme": "إِيَّاكَ",
+   "verset": "1:5",
+   "sens": "Toi seul",
+   "remarque": "le mot porte le pronom : « -ka » veut dire « toi »",
+   "fois": 24
+  },
+  {
+   "id": "mot-1-12",
+   "mot": "عَبَدَ",
+   "forme": "نَعْبُدُ",
+   "verset": "1:5",
+   "sens": "adorer",
+   "remarque": "dans le verset : « nous adorons »",
+   "fois": 122
+  },
+  {
+   "id": "mot-1-13",
+   "mot": "اسْتَعَانَ",
+   "forme": "نَسْتَعِينُ",
+   "verset": "1:5",
+   "sens": "demander de l'aide",
+   "remarque": "dans le verset : « nous demandons l'aide »",
+   "fois": 4
+  },
+  {
+   "id": "mot-1-14",
+   "mot": "هَدَى",
+   "forme": "ٱهْدِنَا",
+   "verset": "1:6",
+   "sens": "guider",
+   "remarque": "dans le verset : « guide-nous »",
+   "fois": 144
+  },
+  {
+   "id": "mot-1-15",
+   "mot": "صِرَاط",
+   "forme": "ٱلصِّرَٰطَ",
+   "verset": "1:6",
+   "sens": "chemin",
+   "remarque": "",
+   "fois": 45
+  },
+  {
+   "id": "mot-1-16",
+   "mot": "مُسْتَقِيم",
+   "forme": "ٱلْمُسْتَقِيمَ",
+   "verset": "1:6",
+   "sens": "droit",
+   "remarque": "« droit » comme une ligne droite, pas comme « avoir le droit »",
+   "fois": 37
+  },
+  {
+   "id": "mot-1-17",
+   "mot": "الَّذِي",
+   "forme": "ٱلَّذِينَ",
+   "verset": "1:7",
+   "sens": "celui qui, ceux qui",
+   "remarque": "dans le verset : « ceux que »",
+   "fois": 1464
+  },
+  {
+   "id": "mot-1-18",
+   "mot": "أَنْعَمَ",
+   "forme": "أَنْعَمْتَ",
+   "verset": "1:7",
+   "sens": "combler de bienfaits",
+   "remarque": "dans le verset : « Tu as comblé »",
+   "fois": 17
+  },
+  {
+   "id": "mot-1-19",
+   "mot": "عَلَى",
+   "forme": "عَلَيْهِمْ",
+   "verset": "1:7",
+   "sens": "sur",
+   "remarque": "collé à « -him » (eux). Revient deux fois dans le verset",
+   "fois": 1445
+  },
+  {
+   "id": "mot-1-20",
+   "mot": "غَيْر",
+   "forme": "غَيْرِ",
+   "verset": "1:7",
+   "sens": "autre que, non pas",
+   "remarque": "",
+   "fois": 147
+  },
+  {
+   "id": "mot-1-21",
+   "mot": "مَغْضُوب",
+   "forme": "ٱلْمَغْضُوبِ",
+   "verset": "1:7",
+   "sens": "qui a encouru la colère",
+   "remarque": "",
+   "fois": 1
+  },
+  {
+   "id": "mot-1-22",
+   "mot": "لَا",
+   "forme": "وَلَا",
+   "verset": "1:7",
+   "sens": "non, ne… pas",
+   "remarque": "dans le verset, avec « wa- » (et) : « ni »",
+   "fois": 1738
+  },
+  {
+   "id": "mot-1-23",
+   "mot": "ضَالّ",
+   "forme": "ٱلضَّآلِّينَ",
+   "verset": "1:7",
+   "sens": "égaré",
+   "remarque": "",
+   "fois": 14
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITRE%</title>
+<style>
+@font-face { font-family: Hafs; src: url(data:font/ttf;base64,%POLICE%); }
+:root { --fond:#f8f4ea; --carte:#fff; --encre:#1f2a28; --gris:#5c6866; --trait:#dfe3e0; --vert:#00695c; --vert-clair:#dcebe7; --or:#8a5a00; --rouge:#b3392b; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fond:#101614; --carte:#1d2725; --encre:#eef2f0; --gris:#a9b5b2; --trait:#33403d; --vert:#5cc9b6; --vert-clair:#1f3f39; --or:#f0c869; --rouge:#ff8d7d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.5 system-ui, sans-serif; }
+header, main, footer { max-width:640px; margin:0 auto; padding:16px; }
+h1 { font-size:24px; line-height:1.25; margin:8px 0; }
+h2 { font-size:19px; line-height:1.3; margin:6px 0; }
+p, ul { margin:8px 0; } ul { padding-left:20px; }
+.barre { position:sticky; top:0; z-index:1; background:var(--fond); border-bottom:1px solid var(--trait); }
+.barre div { max-width:640px; margin:0 auto; padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.carte { background:var(--carte); border:1px solid var(--trait); border-radius:16px; padding:16px; margin:0 0 14px; scroll-margin-top:70px; }
+.carte.fait { border-color:var(--vert); }
+.ref { color:var(--gris); font-size:14px; }
+.ar { font:28px/1.9 Hafs, serif; direction:rtl; text-align:right; margin:8px 0; }
+.mot { font-size:40px; line-height:1.7; }
+.juste { color:var(--vert); font-weight:600; }
+.note { color:var(--gris); }
+.avis { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+button { font:inherit; min-height:46px; padding:8px 16px; border-radius:23px; border:1.5px solid var(--trait); background:transparent; color:var(--encre); }
+button[aria-pressed=true] { background:var(--vert-clair); border-color:var(--vert); color:var(--vert); font-weight:600; }
+button.plein { background:#00695c; border-color:#00695c; color:#fff; font-weight:600; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--or); outline-offset:2px; }
+textarea, input { font:inherit; width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--trait); background:var(--fond); color:var(--encre); }
+textarea { margin-top:10px; min-height:76px; }
+label { display:block; margin:12px 0 4px; font-weight:600; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <p class="ref">Coran Wolof, relecture</p>
+  <h1>%TITRE%</h1>
+  <p>Pour chaque ligne&nbsp;:</p>
+  <ul>%QUESTIONS%</ul>
+  <p>Touche «&nbsp;Juste&nbsp;», «&nbsp;À corriger&nbsp;» ou «&nbsp;Pas sûr&nbsp;». Un doute est une bonne réponse. À la fin, ou quand tu t'arrêtes, touche «&nbsp;Envoyer mes remarques&nbsp;».</p>
+  <label for="nom">Ton prénom (facultatif)</label>
+  <input id="nom" autocomplete="given-name">
+  <p class="note" id="garde"></p>
+</header>
+<div class="barre"><div>
+  <span id="compte" role="status"></span>
+  <button id="reste" aria-pressed="false">Voir ce qui reste</button>
+</div></div>
+<main id="liste"></main>
+<footer>
+  <button class="plein" id="envoyer">Envoyer mes remarques</button>
+  <p id="etat" role="status"></p>
+  <textarea id="copie" readonly hidden aria-label="Mes remarques"></textarea>
+</footer>
+<script>
+const donnees = %DONNEES%;
+const AVIS = ['Juste', 'À corriger', 'Pas sûr'];
+const cle = 'relecture-' + donnees.slug;
+const $ = (id) => document.getElementById(id);
+let reponses = {};
+let garde = true;
+try {
+  reponses = JSON.parse(localStorage.getItem(cle) || '{}');
+  localStorage.setItem(cle, JSON.stringify(reponses));
+} catch (_) { garde = false; }
+$('garde').textContent = garde
+  ? 'Tes réponses restent sur ce téléphone : tu peux fermer la page et reprendre plus tard.'
+  : "Ce navigateur ne garde pas tes réponses. Envoie tes remarques avant de fermer la page.";
+
+function noter() {
+  if (garde) try { localStorage.setItem(cle, JSON.stringify(reponses)); } catch (_) {}
+  const fait = donnees.items.filter((i) => reponses[i.id]?.avis).length;
+  $('compte').textContent = fait + (fait > 1 ? ' lignes relues sur ' : ' ligne relue sur ') + donnees.items.length;
+}
+
+function balise(nom, classe, texte) {
+  const e = document.createElement(nom);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+
+function carte(item, n) {
+  const e = balise('section', 'carte');
+  e.dataset.id = item.id;
+  e.append(balise('div', 'ref', [n + 1, item.genre, item.ref].filter(Boolean).join(' · ')));
+  if (item.mot) e.append(Object.assign(balise('div', 'ar mot', item.mot), { lang: 'ar' }));
+  e.append(balise('h2', '', item.titre));
+  if (item.reponse) e.append(balise('p', 'juste', '✓ ' + item.reponse));
+  if (item.autres) e.append(balise('p', 'note', 'Autres réponses proposées : ' + item.autres.join(', ')));
+  if (item.ar) e.append(Object.assign(balise('div', 'ar', item.ar), { lang: 'ar' }));
+  e.append(balise('p', '', item.texte));
+  if (item.note) e.append(balise('p', 'note', item.note));
+  const avis = balise('div', 'avis');
+  const mot = balise('textarea');
+  mot.placeholder = 'Ta correction, ou ta question';
+  mot.setAttribute('aria-label', 'Remarque sur ' + item.titre);
+  mot.value = reponses[item.id]?.mot || '';
+  mot.oninput = () => { (reponses[item.id] ??= {}).mot = mot.value; noter(); };
+  const montrer = () => {
+    const a = reponses[item.id]?.avis;
+    [...avis.children].forEach((b) => b.setAttribute('aria-pressed', b.textContent === a));
+    e.classList.toggle('fait', !!a);
+    mot.hidden = !mot.value && (!a || a === 'Juste');
+  };
+  for (const a of AVIS) {
+    const b = balise('button', '', a);
+    b.onclick = () => {
+      const r = (reponses[item.id] ??= {});
+      r.avis = r.avis === a ? undefined : a;
+      montrer(); noter();
+      if (r.avis && a !== 'Juste') mot.focus();
+    };
+    avis.append(b);
+  }
+  e.append(avis, mot);
+  montrer();
+  return e;
+}
+
+$('liste').append(...donnees.items.map(carte));
+noter();
+$('nom').value = reponses._nom || '';
+$('nom').oninput = () => { reponses._nom = $('nom').value; noter(); };
+
+$('reste').onclick = () => {
+  const actif = $('reste').getAttribute('aria-pressed') !== 'true';
+  $('reste').setAttribute('aria-pressed', actif);
+  for (const e of $('liste').children) e.hidden = actif && !!reponses[e.dataset.id]?.avis;
+};
+
+function texte() {
+  const lu = (avis) => donnees.items.filter((i) => reponses[i.id]?.avis === avis);
+  const ligne = (i) => '- ' + i.id + ' (' + i.ref + ') ' + i.titre +
+    (reponses[i.id]?.mot ? '\n  → ' + reponses[i.id].mot.trim() : '');
+  const vides = donnees.items.filter((i) => !reponses[i.id]?.avis);
+  const parties = ['Relecture : ' + donnees.titre, 'Par : ' + (reponses._nom || 'sans nom')];
+  for (const a of ['À corriger', 'Pas sûr']) {
+    if (lu(a).length) parties.push('\n' + a.toUpperCase() + ' (' + lu(a).length + ')', ...lu(a).map(ligne));
+  }
+  const notes = donnees.items.filter((i) => reponses[i.id]?.mot?.trim() && !['À corriger', 'Pas sûr'].includes(reponses[i.id].avis));
+  if (notes.length) parties.push('\nAUTRES REMARQUES', ...notes.map(ligne));
+  parties.push('\nJUSTE (' + lu('Juste').length + ') : ' + lu('Juste').map((i) => i.id).join(', '));
+  parties.push('\nPAS ENCORE LU (' + vides.length + ')' + (vides.length && vides.length <= 20 ? ' : ' + vides.map((i) => i.id).join(', ') : ''));
+  return parties.join('\n');
+}
+
+$('envoyer').onclick = async () => {
+  const t = texte();
+  const zone = $('copie');
+  zone.value = t; zone.hidden = false;
+  if (navigator.share) {
+    try { await navigator.share({ text: t }); $('etat').textContent = 'Merci !'; return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(t); $('etat').textContent = 'Copié. Colle ce texte dans un message pour l\'envoyer.'; }
+  catch (_) { zone.focus(); zone.select(); $('etat').textContent = 'Copie ce texte, puis envoie-le dans un message.'; }
+};
+</script>
+</body>
+</html>
