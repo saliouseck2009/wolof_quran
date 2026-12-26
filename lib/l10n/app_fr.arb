@@ -674,5 +674,13 @@
   "backupRestoredTitle": "Progression restaurée",
   "backupRestoredBody": "Tout ce que contenait le fichier est de retour.",
   "backupFailedTitle": "Restauration impossible",
-  "backupFailedBody": "Votre progression n'a pas changé."
+  "backupFailedBody": "Votre progression n'a pas changé.",
+  "correctedAudioTitle": "Audio corrigé",
+  "correctedAudioOne": "L'audio de la sourate {surah} a été corrigé : certains versets n'étaient pas à leur place.",
+  "correctedAudioSeveral": "L'audio des sourates {surahs} a été corrigé : certains versets n'étaient pas à leur place.",
+  "correctedAudioMore": "L'audio des sourates {surahs} et {count, plural, =1{d'une autre} other{de {count} autres}} a été corrigé : certains versets n'étaient pas à leur place.",
+  "correctedAudioLastTwo": "{first} et {last}",
+  "updateAudio": "Mettre à jour ({megabytes} Mo)",
+  "correctedAudioMark": "Audio corrigé · Mettre à jour ({megabytes} Mo)",
+  "surahAudioUpdated": "Audio de la sourate {surah} mis à jour"
 }

@@ -141,6 +141,19 @@ class AudioDownloadQueueCubit extends Cubit<AudioDownloadQueueState> {
     return _queueService.enqueueMany(reciterId, surahNumbers);
   }
 
+  /// See [AudioDownloadQueueService.enqueueUpdates].
+  Future<void> enqueueUpdates(
+    String reciterId,
+    Iterable<int> surahNumbers, {
+    required bool mobileDataAllowed,
+  }) {
+    return _queueService.enqueueUpdates(
+      reciterId,
+      surahNumbers,
+      mobileDataAllowed: mobileDataAllowed,
+    );
+  }
+
   Future<bool> retryFailed(String reciterId, int surahNumber) {
     return _queueService.retryFailed(reciterId, surahNumber);
   }

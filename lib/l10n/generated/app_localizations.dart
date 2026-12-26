@@ -4076,6 +4076,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your progress has not changed.'**
   String get backupFailedBody;
+
+  /// Title of the message about corrected surah audios
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected audio'**
+  String get correctedAudioTitle;
+
+  /// Message, one downloaded surah was corrected
+  ///
+  /// In en, this message translates to:
+  /// **'The audio of surah {surah} has been corrected: some verses were not in their place.'**
+  String correctedAudioOne(String surah);
+
+  /// Message, two or three downloaded surahs were corrected
+  ///
+  /// In en, this message translates to:
+  /// **'The audio of surahs {surahs} has been corrected: some verses were not in their place.'**
+  String correctedAudioSeveral(String surahs);
+
+  /// Message, more than three surahs: three names, then how many others
+  ///
+  /// In en, this message translates to:
+  /// **'The audio of surahs {surahs} and {count, plural, =1{1 other} other{{count} others}} has been corrected: some verses were not in their place.'**
+  String correctedAudioMore(String surahs, int count);
+
+  /// Joins the last name of a list to the others
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String correctedAudioLastTwo(String first, String last);
+
+  /// Button: downloads the corrected audios, with their size
+  ///
+  /// In en, this message translates to:
+  /// **'Update ({megabytes} MB)'**
+  String updateAudio(int megabytes);
+
+  /// Under a surah whose audio was corrected
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected audio · Update ({megabytes} MB)'**
+  String correctedAudioMark(int megabytes);
+
+  /// The corrected audio of a surah is on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Audio of surah {surah} updated'**
+  String surahAudioUpdated(String surah);
 }
 
 class _AppLocalizationsDelegate

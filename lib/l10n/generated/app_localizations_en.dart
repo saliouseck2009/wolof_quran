@@ -2439,4 +2439,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupFailedBody => 'Your progress has not changed.';
+
+  @override
+  String get correctedAudioTitle => 'Corrected audio';
+
+  @override
+  String correctedAudioOne(String surah) {
+    return 'The audio of surah $surah has been corrected: some verses were not in their place.';
+  }
+
+  @override
+  String correctedAudioSeveral(String surahs) {
+    return 'The audio of surahs $surahs has been corrected: some verses were not in their place.';
+  }
+
+  @override
+  String correctedAudioMore(String surahs, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count others',
+      one: '1 other',
+    );
+    return 'The audio of surahs $surahs and $_temp0 has been corrected: some verses were not in their place.';
+  }
+
+  @override
+  String correctedAudioLastTwo(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String updateAudio(int megabytes) {
+    return 'Update ($megabytes MB)';
+  }
+
+  @override
+  String correctedAudioMark(int megabytes) {
+    return 'Corrected audio · Update ($megabytes MB)';
+  }
+
+  @override
+  String surahAudioUpdated(String surah) {
+    return 'Audio of surah $surah updated';
+  }
 }

@@ -453,26 +453,32 @@ void main() {
       },
     );
 
-    test('returns alreadyInProgress when same surah is locked elsewhere', () async {
-      final queueRepository = _InMemoryDownloadQueueRepository();
-      final audioRepository = _FakeAudioRepository();
-      final downloadRepository = _FakeDownloadRepository();
+    test(
+      'returns alreadyInProgress when same surah is locked elsewhere',
+      () async {
+        final queueRepository = _InMemoryDownloadQueueRepository();
+        final audioRepository = _FakeAudioRepository();
+        final downloadRepository = _FakeDownloadRepository();
 
-      final service = AudioDownloadQueueService(
-        queueRepository: queueRepository,
-        audioRepository: audioRepository,
-        downloadRepository: downloadRepository,
-      );
-      addTearDown(service.dispose);
+        final service = AudioDownloadQueueService(
+          queueRepository: queueRepository,
+          audioRepository: audioRepository,
+          downloadRepository: downloadRepository,
+        );
+        addTearDown(service.dispose);
 
-      await service.initialize();
-      final acquired = downloadRepository.tryStartSurahDownload('imamsarr', 1);
-      expect(acquired, isTrue);
+        await service.initialize();
+        final acquired = downloadRepository.tryStartSurahDownload(
+          'imamsarr',
+          1,
+        );
+        expect(acquired, isTrue);
 
-      final result = await service.enqueue('imamsarr', 1);
-      expect(result, EnqueueAudioDownloadResult.alreadyInProgress);
-      expect(await queueRepository.getTask('imamsarr', 1), isNull);
-    });
+        final result = await service.enqueue('imamsarr', 1);
+        expect(result, EnqueueAudioDownloadResult.alreadyInProgress);
+        expect(await queueRepository.getTask('imamsarr', 1), isNull);
+      },
+    );
 
     test(
       'retries failed task twice then marks failed and proceeds to next',
@@ -534,6 +540,154 @@ void main() {
 
       expect(audioRepository.downloadCalls, [1]);
       expect(await queueRepository.getAllTasks(), isEmpty);
+    });
+
+    group('updates of surahs already on the phone', () {
+      late _InMemoryDownloadQueueRepository queueRepository;
+      late _FakeDownloadRepository downloadRepository;
+      late bool onWifi;
+
+      setUp(() async {
+        queueRepository = _InMemoryDownloadQueueRepository();
+        downloadRepository = _FakeDownloadRepository();
+        onWifi = true;
+        for (final surah in [17, 19]) {
+          await downloadRepository.markSurahAsDownloaded('imamsarr', surah, '');
+        }
+        downloadRepository.completedOrder.clear();
+      });
+
+      AudioDownloadQueueService serviceFor(_FakeAudioRepository audio) {
+        final service = AudioDownloadQueueService(
+          queueRepository: queueRepository,
+          audioRepository: audio,
+          downloadRepository: downloadRepository,
+          hasWifi: () async => onWifi,
+        );
+        addTearDown(service.dispose);
+        return service;
+      }
+
+      Future<bool> queueIsEmpty() async =>
+          (await queueRepository.getAllTasks()).isEmpty;
+
+      test('a plain download still refuses them', () async {
+        final service = serviceFor(_FakeAudioRepository());
+        expect(
+          await service.enqueue('imamsarr', 17),
+          EnqueueAudioDownloadResult.alreadyDownloaded,
+        );
+      });
+
+      test('download again without hiding the surah', () async {
+        final audio = _FakeAudioRepository(
+          perDownloadDelay: const Duration(milliseconds: 30),
+        );
+        final service = serviceFor(audio);
+        final completed = <QueuedAudioDownloadTask>[];
+        service.completedTasks.listen(completed.add);
+
+        await service.enqueueUpdates('imamsarr', [
+          17,
+          19,
+        ], mobileDataAllowed: false);
+        await _waitUntil(() => audio.downloadCalls.isNotEmpty);
+        expect(
+          await downloadRepository.isSurahDownloaded('imamsarr', 17),
+          isTrue,
+        );
+        await _waitUntil(queueIsEmpty);
+
+        expect(audio.downloadCalls, [17, 19]);
+        expect(downloadRepository.inProgressCalls, isEmpty);
+        await _waitUntil(() => completed.length == 2);
+        expect(completed.every((task) => task.isUpdate), isTrue);
+      });
+
+      test('a failure keeps the surah, and can be asked again', () async {
+        final audio = _FakeAudioRepository(
+          failuresLeftBySurah: <int, int>{17: 2},
+        );
+        final service = serviceFor(audio);
+
+        await service.enqueueUpdates('imamsarr', [
+          17,
+        ], mobileDataAllowed: false);
+        await _waitUntil(
+          () async =>
+              (await queueRepository.getTask('imamsarr', 17))?.isFailed == true,
+        );
+
+        expect(downloadRepository.removedCalls, isEmpty);
+        expect(
+          await downloadRepository.isSurahDownloaded('imamsarr', 17),
+          isTrue,
+        );
+
+        await service.enqueueUpdates('imamsarr', [
+          17,
+        ], mobileDataAllowed: false);
+        await _waitUntil(queueIsEmpty);
+        expect(audio.succeededSurahs, {17});
+      });
+
+      test('Wi-Fi lost on the way: the next surahs leave the queue', () async {
+        final audio = _FakeAudioRepository(
+          perDownloadDelay: const Duration(milliseconds: 30),
+        );
+        final service = serviceFor(audio);
+
+        await service.enqueueUpdates('imamsarr', [
+          17,
+          19,
+        ], mobileDataAllowed: false);
+        await _waitUntil(() => audio.downloadCalls.isNotEmpty);
+        onWifi = false;
+        await _waitUntil(queueIsEmpty);
+
+        expect(audio.downloadCalls, [17]);
+        expect(
+          await downloadRepository.isSurahDownloaded('imamsarr', 19),
+          isTrue,
+        );
+      });
+
+      test('mobile data is used when the person accepted it', () async {
+        onWifi = false;
+        final audio = _FakeAudioRepository();
+        final service = serviceFor(audio);
+
+        await service.enqueueUpdates('imamsarr', [
+          17,
+          19,
+        ], mobileDataAllowed: true);
+        await _waitUntil(queueIsEmpty);
+
+        expect(audio.downloadCalls, [17, 19]);
+      });
+
+      test('an update left by the last run needs Wi-Fi', () async {
+        onWifi = false;
+        await queueRepository.enqueue('imamsarr', 17);
+        await queueRepository.markAsDownloading('imamsarr', 17);
+        final audio = _FakeAudioRepository();
+
+        await serviceFor(audio).initialize();
+        await _waitUntil(queueIsEmpty);
+
+        expect(audio.downloadCalls, isEmpty);
+      });
+
+      test('a first download never asks for Wi-Fi', () async {
+        onWifi = false;
+        final audio = _FakeAudioRepository();
+        final service = serviceFor(audio);
+
+        await service.enqueue('imamsarr', 1);
+        await _waitUntil(queueIsEmpty);
+
+        expect(audio.downloadCalls, [1]);
+      });
     });
   });
 }

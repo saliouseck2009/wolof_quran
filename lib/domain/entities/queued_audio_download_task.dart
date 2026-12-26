@@ -41,6 +41,10 @@ class QueuedAudioDownloadTask extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  /// Known when the task ends: it replaced the files of a surah that was
+  /// already on the phone. Not stored.
+  final bool isUpdate;
+
   const QueuedAudioDownloadTask({
     required this.reciterId,
     required this.surahNumber,
@@ -50,6 +54,7 @@ class QueuedAudioDownloadTask extends Equatable {
     required this.error,
     required this.createdAt,
     required this.updatedAt,
+    this.isUpdate = false,
   });
 
   bool get isQueued => status == QueuedAudioDownloadStatus.queued;
@@ -69,6 +74,7 @@ class QueuedAudioDownloadTask extends Equatable {
     bool clearError = false,
     DateTime? createdAt,
     DateTime? updatedAt,
+    bool? isUpdate,
   }) {
     return QueuedAudioDownloadTask(
       reciterId: reciterId ?? this.reciterId,
@@ -79,6 +85,7 @@ class QueuedAudioDownloadTask extends Equatable {
       error: clearError ? null : (error ?? this.error),
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      isUpdate: isUpdate ?? this.isUpdate,
     );
   }
 
@@ -92,5 +99,6 @@ class QueuedAudioDownloadTask extends Equatable {
     error,
     createdAt,
     updatedAt,
+    isUpdate,
   ];
 }

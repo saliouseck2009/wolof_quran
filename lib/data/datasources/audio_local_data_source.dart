@@ -8,11 +8,13 @@ import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:archive/archive.dart';
 import 'package:path/path.dart' as p;
+import 'package:quran/quran.dart' as quran;
 import '../../core/services/verse_video_builder.dart';
 import '../../core/utils/mp3_duration_parser.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../datasources/audio_data_source.dart';
+import 'corrected_audio_data_source.dart';
 
 /// Local implementation of AudioDataSource for downloading and managing audio files
 class AudioLocalDataSource implements AudioDataSource {
@@ -26,33 +28,55 @@ class AudioLocalDataSource implements AudioDataSource {
   static const String _durationCacheFileName = 'durations_v1.json';
   static const int _durationCacheSchemaVersion = 1;
 
+  /// Folders next to the one of a surah, while its files are being replaced:
+  /// the files being prepared, then complete and verified, and the former
+  /// ones until the new ones are in place.
+  static const String _preparingSuffix = '.new';
+  static const String _readySuffix = '.ready';
+  static const String _replacedSuffix = '.old';
+
   Future<void> _warmupChain = Future<void>.value();
 
-  AudioLocalDataSource(this._dio);
+  /// Whether the player holds files of a surah, which must stay in place.
+  final bool Function(String reciterId, int surahNumber)? _isInUse;
 
+  /// Folders of the surahs whose verified files wait for the player.
+  final Map<String, (String, int)> _waiting = {};
+  Future<void>? _interruptedFinished;
+
+  AudioLocalDataSource(
+    this._dio, {
+    bool Function(String reciterId, int surahNumber)? isInUse,
+  }) : _isInUse = isInUse;
+
+  /// The files already there keep working until the new ones are complete:
+  /// the archive is extracted next to them, then both folders are swapped. A
+  /// download that fails leaves them as they were.
   @override
   Future<void> downloadSurahAudio(
     String reciterId,
     int surahNumber, {
     Function(double progress)? onProgress,
   }) async {
+    await finishInterruptedReplacements();
+    final replacing = await isSurahAudioDownloaded(reciterId, surahNumber);
+    final surahPath = await getSurahAudioPath(reciterId, surahNumber);
+    final preparing = Directory('$surahPath$_preparingSuffix');
+    final ready = Directory('$surahPath$_readySuffix');
+    File? zipFile;
+
     try {
       // Create URL for the ZIP file
       final surahString = surahNumber.toString().padLeft(3, '0');
       final url = '$_baseUrl/$reciterId/$surahString.zip';
 
-      // Get target directory
-      final targetDir = await _getReciterDirectory(reciterId);
-      final surahDir = Directory(p.join(targetDir.path, surahString));
-
-      // Create directory if it doesn't exist
-      if (!surahDir.existsSync()) {
-        surahDir.createSync(recursive: true);
-      }
+      await _deleteDirectory(preparing);
+      preparing.createSync(recursive: true);
 
       // Download the ZIP file
       final tempDir = await getTemporaryDirectory();
       final zipFilePath = p.join(tempDir.path, '$surahString.zip');
+      zipFile = File(zipFilePath);
 
       await _dio.download(
         url,
@@ -66,33 +90,169 @@ class AudioLocalDataSource implements AudioDataSource {
       );
 
       // Extract the ZIP file
-      final zipFile = File(zipFilePath);
-      await compute(_extractAudioFiles, (zipFilePath, surahDir.path));
+      await compute(_extractAudioFiles, (zipFilePath, preparing.path));
+      final sortedFiles = await _getSortedAyahFiles(preparing);
+      if (sortedFiles.isEmpty) {
+        throw FormatException('No verse in the archive of surah $surahNumber');
+      }
+      if (replacing) {
+        _checkReplacement(reciterId, surahNumber, preparing, sortedFiles);
+      }
 
       // Pre-compute and cache ayah durations so the player shows them instantly.
       try {
-        final sortedFiles = await _getSortedAyahFiles(surahDir);
-        if (sortedFiles.isNotEmpty) {
-          final paths = sortedFiles.map((f) => f.path).toList();
-          final durations = await compute(parseMp3DurationsInIsolate, paths);
-          await _writeDurationsCacheMs(surahDir, sortedFiles, durations);
-        }
+        final paths = sortedFiles.map((f) => f.path).toList();
+        final durations = await compute(parseMp3DurationsInIsolate, paths);
+        await _writeDurationsCacheMs(preparing, sortedFiles, durations);
       } catch (e) {
         log('Failed to pre-compute durations at download: $e');
         // Not critical — warmUp will handle it later.
       }
 
+      await _deleteDirectory(ready);
+      preparing.renameSync(ready.path);
+      if (_mustWait(reciterId, surahNumber, surahPath)) {
+        _waiting[surahPath] = (reciterId, surahNumber);
+      } else {
+        await _putReadyFilesInPlace(surahPath);
+      }
+
       // Update download status
       await _updateDownloadStatus(reciterId, surahNumber, true);
+    } catch (e) {
+      _waiting.remove(surahPath);
+      await _deleteDirectory(ready);
+      // Update status to indicate failure, unless the former files are there.
+      if (!replacing) {
+        await _updateDownloadStatus(reciterId, surahNumber, false);
+      }
+      rethrow;
+    } finally {
+      // Clean up temporary files
+      await _deleteDirectory(preparing);
+      try {
+        if (zipFile != null && zipFile.existsSync()) await zipFile.delete();
+      } on FileSystemException catch (e) {
+        log('Archive not deleted: $e');
+      }
+    }
+  }
 
-      // Clean up temporary file
-      if (zipFile.existsSync()) {
-        await zipFile.delete();
+  /// Files that replace others must hold every verse, in their corrected
+  /// version: they are the only ones left afterwards.
+  void _checkReplacement(
+    String reciterId,
+    int surahNumber,
+    Directory directory,
+    List<File> files,
+  ) {
+    final ayahs = {
+      for (final file in files) _extractAyahNumberFromPath(file.path),
+    };
+    for (var ayah = 1; ayah <= quran.getVerseCount(surahNumber); ayah++) {
+      if (!ayahs.contains(ayah)) {
+        throw FormatException('Verse $surahNumber:$ayah is not in the archive');
+      }
+    }
+    final correction = CorrectedAudioDataSource.correctionOf(
+      reciterId,
+      surahNumber,
+    );
+    if (correction != null &&
+        CorrectedAudioDataSource.isOutdated(directory, correction)) {
+      throw FormatException('The archive of surah $surahNumber is an old one');
+    }
+  }
+
+  /// Whether verified files of this surah wait for the player to be done with
+  /// the former ones.
+  bool isReplacementReady(String reciterId, int surahNumber) =>
+      _waiting.values.contains((reciterId, surahNumber));
+
+  /// Puts in place the files that were waiting for the player.
+  Future<void> applyReadyReplacements() async {
+    for (final MapEntry(key: surahPath, value: (reciterId, surahNumber))
+        in _waiting.entries.toList()) {
+      if (_mustWait(reciterId, surahNumber, surahPath)) continue;
+      if (_waiting.remove(surahPath) == null) continue;
+      try {
+        await _putReadyFilesInPlace(surahPath);
+      } on FileSystemException catch (e) {
+        // The former files are still there, and the message comes back.
+        log('Audio of surah $surahNumber not replaced: $e');
+        await _deleteDirectory(Directory('$surahPath$_readySuffix'));
+      }
+    }
+  }
+
+  bool _mustWait(String reciterId, int surahNumber, String surahPath) =>
+      Directory(surahPath).existsSync() &&
+      (_isInUse?.call(reciterId, surahNumber) ?? false);
+
+  /// Nothing can run between the two renames, and [finishInterruptedReplacements]
+  /// repairs an app killed there.
+  Future<void> _putReadyFilesInPlace(String surahPath) async {
+    final current = Directory(surahPath);
+    final replaced = Directory('$surahPath$_replacedSuffix');
+    if (current.existsSync()) {
+      await _deleteDirectory(replaced);
+      current.renameSync(replaced.path);
+    }
+    try {
+      Directory('$surahPath$_readySuffix').renameSync(surahPath);
+    } catch (_) {
+      if (replaced.existsSync()) replaced.renameSync(surahPath);
+      rethrow;
+    }
+    await _deleteDirectory(replaced);
+  }
+
+  /// Once per launch, before anything reads the files: ends the replacements
+  /// that the last run left half done.
+  Future<void> finishInterruptedReplacements() =>
+      _interruptedFinished ??= _finishInterruptedReplacements();
+
+  Future<void> _finishInterruptedReplacements() async {
+    try {
+      final appDocDir = await getApplicationDocumentsDirectory();
+      final audioDir = Directory(p.join(appDocDir.path, folderName));
+      if (!audioDir.existsSync()) return;
+      final folders = [
+        for (final reciter in audioDir.listSync().whereType<Directory>())
+          ...reciter.listSync().whereType<Directory>(),
+      ];
+      // The ready files first: with them, the former ones are not needed.
+      for (final suffix in [_readySuffix, _replacedSuffix, _preparingSuffix]) {
+        for (final folder in folders) {
+          if (!folder.path.endsWith(suffix) || !folder.existsSync()) continue;
+          final surahPath = folder.path.substring(
+            0,
+            folder.path.length - suffix.length,
+          );
+          try {
+            if (suffix == _readySuffix) {
+              await _putReadyFilesInPlace(surahPath);
+            } else if (suffix == _replacedSuffix &&
+                !Directory(surahPath).existsSync()) {
+              folder.renameSync(surahPath);
+            } else {
+              await _deleteDirectory(folder);
+            }
+          } on FileSystemException catch (e) {
+            log('Audio folder ${p.basename(folder.path)} left as it is: $e');
+          }
+        }
       }
     } catch (e) {
-      // Update status to indicate failure
-      await _updateDownloadStatus(reciterId, surahNumber, false);
-      rethrow;
+      log('Interrupted audio replacements not checked: $e');
+    }
+  }
+
+  Future<void> _deleteDirectory(Directory directory) async {
+    try {
+      if (directory.existsSync()) await directory.delete(recursive: true);
+    } on FileSystemException catch (e) {
+      log('Audio folder ${p.basename(directory.path)} not deleted: $e');
     }
   }
 
@@ -150,6 +310,7 @@ class AudioLocalDataSource implements AudioDataSource {
     String reciterId,
     int surahNumber,
   ) async {
+    await finishInterruptedReplacements();
     final surahPath = await getSurahAudioPath(reciterId, surahNumber);
     final surahDir = Directory(surahPath);
 
@@ -210,6 +371,10 @@ class AudioLocalDataSource implements AudioDataSource {
     final surahPath = await getSurahAudioPath(reciterId, surahNumber);
     final surahDir = Directory(surahPath);
 
+    _waiting.remove(surahPath);
+    for (final suffix in [_preparingSuffix, _readySuffix, _replacedSuffix]) {
+      await _deleteDirectory(Directory('$surahPath$suffix'));
+    }
     if (surahDir.existsSync()) {
       await surahDir.delete(recursive: true);
     }
@@ -381,6 +546,8 @@ class AudioLocalDataSource implements AudioDataSource {
       return;
     }
 
+    final sizes = [for (final file in files) file.lengthSync()];
+
     // Collect files that still need duration probing.
     final uncachedIndices = <int>[];
     final uncachedPaths = <String>[];
@@ -420,6 +587,11 @@ class AudioLocalDataSource implements AudioDataSource {
       durationsMs[index] = duration?.inMilliseconds;
     }
 
+    // The files were replaced meanwhile: the new ones, under the same names,
+    // came with their own durations.
+    for (var i = 0; i < files.length; i++) {
+      if (!files[i].existsSync() || files[i].lengthSync() != sizes[i]) return;
+    }
     await _writeDurationsCacheMs(surahDir, files, durationsMs);
   }
 

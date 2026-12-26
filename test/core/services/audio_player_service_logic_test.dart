@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
@@ -41,6 +43,29 @@ void main() {
 
       expect(service.currentPlaybackMode, PlaybackMode.shuffle);
     });
+  });
+
+  test('holds the surahs of the current playlist until it stops', () async {
+    final service = AudioPlayerService();
+    expect(service.holdsSurah('imamsarr', 17), isFalse);
+
+    // There is no player in a test: what is loaded is known before it fails.
+    runZonedGuarded(
+      () => service.playSurahPlaylist(
+        filePaths: ['/tmp/017-001.mp3'],
+        surahNumber: 17,
+        reciterId: 'imamsarr',
+      ),
+      (_, _) {},
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(service.holdsSurah('imamsarr', 17), isTrue);
+    expect(service.holdsSurah('imamsarr', 19), isFalse);
+    expect(service.holdsSurah('someone', 17), isFalse);
+
+    await service.stop();
+    expect(service.holdsSurah('imamsarr', 17), isFalse);
   });
 
   group('AudioPlayerService.computeSeekTarget', () {

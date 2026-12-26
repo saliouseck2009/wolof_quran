@@ -285,6 +285,19 @@ class AudioPlayerService {
   bool get isPlaying => currentPlayerState == AudioPlayerState.playing;
   bool get isPlayingPlaylist => _isPlayingPlaylist;
 
+  /// Whether files of this surah are loaded, playing or not, the surahs
+  /// queued before and after the current one included.
+  bool holdsSurah(String reciterId, int surahNumber) {
+    final current = currentPlayingAudio;
+    return (current?.surahNumber == surahNumber &&
+            current?.reciterId == reciterId) ||
+        _segments.any(
+          (segment) =>
+              segment.surahNumber == surahNumber &&
+              segment.reciterId == reciterId,
+        );
+  }
+
   /// Whether the active playlist is a user-selected verse range (see
   /// [playAyahRange]) rather than a full surah.
   bool get isPlayingRange => _isPlayingRange;

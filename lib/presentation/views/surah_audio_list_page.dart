@@ -8,8 +8,10 @@ import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/audio_download_queue_service.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/corrected_surah_audio.dart';
 import '../../domain/entities/reciter.dart';
 import '../../domain/entities/queued_audio_download_task.dart';
+import '../../domain/repositories/corrected_audio_repository.dart';
 import '../../domain/usecases/get_downloaded_surahs_usecase.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../service_locator.dart';
@@ -17,10 +19,12 @@ import '../blocs/reciter_chapters_bloc.dart';
 import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_download_queue_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
+import '../cubits/corrected_audio_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_mini_player_cubit.dart';
 import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
+import '../widgets/corrected_audio_notice.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/seasonal/night_sky.dart';
 
@@ -46,10 +50,21 @@ class SurahAudioListPage extends StatelessWidget {
 
         return KeyedSubtree(
           key: ValueKey<String>('surah-audio-list-${selectedReciter.id}'),
-          child: BlocProvider(
-            create: (context) => ReciterChaptersBloc(
-              getDownloadedSurahsUseCase: locator<GetDownloadedSurahsUseCase>(),
-            )..add(LoadReciterChapters(selectedReciter)),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => ReciterChaptersBloc(
+                  getDownloadedSurahsUseCase:
+                      locator<GetDownloadedSurahsUseCase>(),
+                )..add(LoadReciterChapters(selectedReciter)),
+              ),
+              BlocProvider(
+                create: (context) => CorrectedAudioCubit(
+                  locator<CorrectedAudioRepository>(),
+                  selectedReciter.id,
+                ),
+              ),
+            ],
             child: _SurahAudioListBody(reciter: selectedReciter),
           ),
         );
@@ -147,6 +162,7 @@ class _SurahAudioListBody extends StatelessWidget {
               return;
             }
             unawaited(_maybeAutoEnqueueFirstSurah(context, state));
+            unawaited(context.read<CorrectedAudioCubit>().refresh());
           },
         ),
         BlocListener<AudioDownloadQueueCubit, AudioDownloadQueueState>(
@@ -160,6 +176,7 @@ class _SurahAudioListBody extends StatelessWidget {
             context.read<SurahMiniPlayerCubit>().refreshQueueForReciter(
               reciter.id,
             );
+            unawaited(context.read<CorrectedAudioCubit>().refresh());
           },
         ),
         BlocListener<AudioDownloadQueueCubit, AudioDownloadQueueState>(
@@ -174,9 +191,18 @@ class _SurahAudioListBody extends StatelessWidget {
               task.surahNumber,
               translation,
             );
+            if (task.isUpdate) {
+              context.read<CorrectedAudioCubit>().surahUpdated(
+                task.surahNumber,
+              );
+            }
             CustomSnackbar.showSnackbar(
               context,
-              localizations.downloadedSuccessfully(translatedName),
+              task.isUpdate
+                  ? localizations.surahAudioUpdated(
+                      correctedSurahName(context, task.surahNumber),
+                    )
+                  : localizations.downloadedSuccessfully(translatedName),
               duration: 2,
             );
           },
@@ -265,6 +291,33 @@ class _SurahAudioListBody extends StatelessWidget {
                   >(
                     builder: (context, playerState) {
                       final colorScheme = Theme.of(context).colorScheme;
+                      final correctedAudio = context
+                          .watch<CorrectedAudioCubit>()
+                          .state;
+
+                      // The corrected audio of a surah that nothing is
+                      // downloading yet.
+                      CorrectedSurahAudio? offeredUpdate(
+                        CorrectedSurahAudio? correction,
+                      ) {
+                        final surahNumber = correction?.surahNumber;
+                        if (surahNumber == null ||
+                            !chaptersState.isSurahDownloaded(surahNumber)) {
+                          return null;
+                        }
+                        final task = queueState.taskFor(
+                          reciter.id,
+                          surahNumber,
+                        );
+                        return task == null || task.isFailed
+                            ? correction
+                            : null;
+                      }
+
+                      final announced = [
+                        for (final correction in correctedAudio.toAnnounce)
+                          ?offeredUpdate(correction),
+                      ];
 
                       return ColoredBox(
                         color: colorScheme.surface,
@@ -278,6 +331,23 @@ class _SurahAudioListBody extends StatelessWidget {
                               playerState: playerState,
                               translation: translation,
                             ),
+                            if (announced.isNotEmpty)
+                              SliverContentConstraint(
+                                margin: 16,
+                                sliver: SliverToBoxAdapter(
+                                  child: CorrectedAudioBanner(
+                                    corrections: announced,
+                                    onUpdate: () => _updateCorrectedAudio(
+                                      context,
+                                      reciter.id,
+                                      announced,
+                                    ),
+                                    onLater: context
+                                        .read<CorrectedAudioCubit>()
+                                        .dismiss,
+                                  ),
+                                ),
+                              ),
                             SliverContentConstraint(
                               margin: 16,
                               sliver: SliverPadding(
@@ -341,10 +411,17 @@ class _SurahAudioListBody extends StatelessWidget {
                                       isDownloaded: isDownloaded,
                                       isDownloading: isDownloading,
                                       isQueued: isQueued,
-                                      isFailed: isFailed,
+                                      // A failed update leaves the former
+                                      // files, which can be played.
+                                      isFailed: isFailed && !isDownloaded,
                                       queuePosition: queuePosition,
                                       downloadProgress: downloadProgress,
                                       isAvailableRemotely: isAvailableRemotely,
+                                      correction: offeredUpdate(
+                                        correctedAudio.correctionOf(
+                                          surahNumber,
+                                        ),
+                                      ),
                                       isNowPlaying: isNowPlaying,
                                       playerState: playerState,
                                       reciterId: reciter.id,
@@ -716,6 +793,9 @@ class _SurahTrackTile extends StatelessWidget {
   final int queuePosition;
   final double downloadProgress;
   final bool isAvailableRemotely;
+
+  /// Set when the files of this surah on the phone are old ones.
+  final CorrectedSurahAudio? correction;
   final bool isNowPlaying;
   final SurahMiniPlayerState playerState;
   final String reciterId;
@@ -733,6 +813,7 @@ class _SurahTrackTile extends StatelessWidget {
     required this.queuePosition,
     required this.downloadProgress,
     required this.isAvailableRemotely,
+    required this.correction,
     required this.isNowPlaying,
     required this.playerState,
     required this.reciterId,
@@ -846,6 +927,15 @@ class _SurahTrackTile extends StatelessWidget {
                           ),
                         ],
                       ),
+                      if (correction case final correction?)
+                        CorrectedAudioMark(
+                          correction: correction,
+                          onUpdate: () => _updateCorrectedAudio(
+                            context,
+                            reciterId,
+                            [correction],
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -956,6 +1046,22 @@ class _SurahTrackTile extends StatelessWidget {
       await _download(context);
     }
   }
+}
+
+/// Queues the corrected audios, once the person agreed. Accepted on Wi-Fi,
+/// they never use mobile data.
+Future<void> _updateCorrectedAudio(
+  BuildContext context,
+  String reciterId,
+  List<CorrectedSurahAudio> corrections,
+) async {
+  final onWifi = await DownloadNetworkGuard.canAutoDownload();
+  if (!context.mounted) return;
+  final canProceed = await DownloadNetworkGuard.confirmManualDownload(context);
+  if (!canProceed || !context.mounted) return;
+  await context.read<AudioDownloadQueueCubit>().enqueueUpdates(reciterId, [
+    for (final correction in corrections) correction.surahNumber,
+  ], mobileDataAllowed: !onWifi);
 }
 
 // ── Sub-widgets ───────────────────────────────────────────────────────────────

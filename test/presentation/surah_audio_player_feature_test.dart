@@ -8,6 +8,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
+import 'package:wolof_quran/data/datasources/corrected_audio_data_source.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
 import 'package:wolof_quran/domain/entities/audio_availability_snapshot.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
@@ -16,6 +17,9 @@ import 'package:wolof_quran/domain/entities/reciter.dart';
 import 'package:wolof_quran/domain/entities/surah_audio_status.dart';
 import 'package:wolof_quran/domain/repositories/audio_availability_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
+import 'package:wolof_quran/domain/entities/corrected_surah_audio.dart';
+import 'package:wolof_quran/domain/repositories/corrected_audio_repository.dart';
+import 'package:wolof_quran/presentation/widgets/corrected_audio_notice.dart';
 import 'package:wolof_quran/domain/repositories/download_queue_repository.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/usecases/download_surah_audio_usecase.dart';
@@ -439,6 +443,22 @@ class _NoopAudioDownloadQueueService extends AudioDownloadQueueService {
     return EnqueueAudioDownloadResult.enqueued;
   }
 
+  final List<(List<int>, bool)> updateCalls = [];
+
+  @override
+  Future<void> enqueueUpdates(
+    String reciterId,
+    Iterable<int> surahNumbers, {
+    required bool mobileDataAllowed,
+  }) async {
+    updateCalls.add((surahNumbers.toList(), mobileDataAllowed));
+    for (final surahNumber in surahNumbers) {
+      await enqueue(reciterId, surahNumber);
+    }
+  }
+
+  void complete(QueuedAudioDownloadTask task) => _completedSubject.add(task);
+
   @override
   Future<Map<int, EnqueueAudioDownloadResult>> enqueueMany(
     String reciterId,
@@ -510,6 +530,26 @@ class _NoopAudioDownloadQueueService extends AudioDownloadQueueService {
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
     _tasksSubject.add(sorted);
   }
+}
+
+class _FakeCorrectedAudioRepository implements CorrectedAudioRepository {
+  List<int> outdated;
+  final Set<int> dismissed = {};
+
+  _FakeCorrectedAudioRepository([this.outdated = const []]);
+
+  @override
+  Future<List<CorrectedSurahAudio>> outdatedSurahs(String reciterId) async => [
+    for (final surah in outdated)
+      CorrectedAudioDataSource.correctionOf(reciterId, surah)!,
+  ];
+
+  @override
+  Future<Set<int>> dismissedSurahs(String reciterId) async => dismissed;
+
+  @override
+  Future<void> dismiss(String reciterId, Iterable<int> surahNumbers) async =>
+      dismissed.addAll(surahNumbers);
 }
 
 class _InMemoryAudioAvailabilityRepository
@@ -695,7 +735,15 @@ Widget _buildLocalizedApp({
 void _registerLocatorDependencies({
   required AudioRepository audioRepository,
   required DownloadRepository downloadRepository,
+  CorrectedAudioRepository? correctedAudioRepository,
 }) {
+  if (locator.isRegistered<CorrectedAudioRepository>()) {
+    locator.unregister<CorrectedAudioRepository>();
+  }
+  locator.registerSingleton<CorrectedAudioRepository>(
+    correctedAudioRepository ?? _FakeCorrectedAudioRepository(),
+  );
+
   if (locator.isRegistered<AudioRepository>()) {
     locator.unregister<AudioRepository>();
   }
@@ -710,6 +758,9 @@ void _registerLocatorDependencies({
 }
 
 void _unregisterLocatorDependencies() {
+  if (locator.isRegistered<CorrectedAudioRepository>()) {
+    locator.unregister<CorrectedAudioRepository>();
+  }
   if (locator.isRegistered<GetDownloadedSurahsUseCase>()) {
     locator.unregister<GetDownloadedSurahsUseCase>();
   }
@@ -1247,6 +1298,199 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('40%'), findsOneWidget);
+  });
+
+  group('corrected audios', () {
+    late _FakeCorrectedAudioRepository corrected;
+    late _NoopAudioDownloadQueueService queueService;
+
+    /// The page with surahs 1, 2 and 3 downloaded, then those of [outdated].
+    Future<void> pumpPage(WidgetTester tester, List<int> outdated) async {
+      tester.view
+        ..physicalSize = const Size(400, 6000)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final downloadRepository = _ConfigurableDownloadRepository(
+        seed: {
+          reciter.id: [
+            for (final surah in {1, 2, 3, ...outdated})
+              DownloadedSurah(
+                reciterId: reciter.id,
+                surahNumber: surah,
+                filePath: '/tmp/$surah',
+                isComplete: true,
+              ),
+          ],
+        },
+      );
+      final audioRepository = _FakeAudioRepository();
+      corrected = _FakeCorrectedAudioRepository(outdated);
+      _registerLocatorDependencies(
+        audioRepository: audioRepository,
+        downloadRepository: downloadRepository,
+        correctedAudioRepository: corrected,
+      );
+      final availabilityRepository = _InMemoryAudioAvailabilityRepository([
+        AudioAvailabilitySnapshot(
+          reciterId: reciter.id,
+          catalogVersion: 1,
+          availableSurahs: allSurahs,
+          unreadNewSurahs: const [],
+          lastCheckedAt: DateTime.now(),
+        ),
+      ]);
+      final quranSettingsCubit = _TestQuranSettingsCubit()
+        ..setSelectedReciter(reciter);
+      final availabilityCubit = AudioAvailabilityCubit(
+        refreshAudioAvailabilityUseCase: RefreshAudioAvailabilityUseCase(
+          availabilityRepository,
+        ),
+        getCachedAudioAvailabilityUseCase: GetCachedAudioAvailabilityUseCase(
+          availabilityRepository,
+        ),
+        markAudioUpdatesSeenUseCase: MarkAudioUpdatesSeenUseCase(
+          availabilityRepository,
+        ),
+      );
+      final audioManagementCubit = _SpyAudioManagementCubit(
+        audioRepository: audioRepository,
+        downloadRepository: downloadRepository,
+      );
+      final miniPlayerCubit = _SpySurahMiniPlayerCubit(
+        audioPlayerService: AudioPlayerService(),
+        downloadRepository: downloadRepository,
+        audioRepository: audioRepository,
+      );
+      queueService = _NoopAudioDownloadQueueService();
+      final queueCubit = AudioDownloadQueueCubit(queueService: queueService);
+      addTearDown(() async {
+        await quranSettingsCubit.close();
+        await availabilityCubit.close();
+        await audioManagementCubit.close();
+        await queueCubit.close();
+        await miniPlayerCubit.close();
+      });
+
+      await tester.pumpWidget(
+        _buildSurahAudioListHarness(
+          quranSettingsCubit: quranSettingsCubit,
+          audioAvailabilityCubit: availabilityCubit,
+          audioManagementCubit: audioManagementCubit,
+          audioDownloadQueueCubit: queueCubit,
+          surahMiniPlayerCubit: miniPlayerCubit,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    AppLocalizations texts(WidgetTester tester) =>
+        AppLocalizations.of(tester.element(find.byType(SurahAudioListPage)))!;
+
+    final banner = find.byType(CorrectedAudioBanner);
+    final marks = find.byType(CorrectedAudioMark);
+
+    testWidgets('nothing shows without an old audio', (tester) async {
+      await pumpPage(tester, []);
+      expect(banner, findsNothing);
+      expect(marks, findsNothing);
+    });
+
+    testWidgets('nothing is downloaded before a tap', (tester) async {
+      await pumpPage(tester, [17, 19]);
+      expect(banner, findsOneWidget);
+      expect(marks, findsNWidgets(2));
+      expect(queueService.updateCalls, isEmpty);
+      // The former files can still be played.
+      expect(find.byIcon(Icons.play_arrow_rounded), findsNWidgets(5));
+    });
+
+    testWidgets('the message updates every surah', (tester) async {
+      await pumpPage(tester, [17, 19]);
+
+      await tester.tap(find.text(texts(tester).updateAudio(50)));
+      await tester.pumpAndSettle();
+
+      expect(queueService.updateCalls.single.$1, [17, 19]);
+      expect(queueService.updateCalls.single.$2, isFalse);
+      expect(banner, findsNothing);
+      expect(marks, findsNothing);
+
+      corrected.outdated = [19];
+      final task = queueService._tasks['${reciter.id}_17']!;
+      queueService.complete(task.copyWith(isUpdate: true));
+      queueService.emitTasks([queueService._tasks['${reciter.id}_19']!]);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(texts(tester).surahAudioUpdated("Al Isra'")), findsOne);
+      expect(banner, findsNothing);
+      await tester.pumpAndSettle(const Duration(seconds: 3));
+    });
+
+    testWidgets('a mark updates one surah', (tester) async {
+      await pumpPage(tester, [17, 19]);
+
+      await tester.tap(find.text(texts(tester).correctedAudioMark(19)));
+      await tester.pumpAndSettle();
+
+      expect(queueService.updateCalls.single.$1, [19]);
+      expect(marks, findsOneWidget);
+      expect(find.text(texts(tester).updateAudio(31)), findsOneWidget);
+    });
+
+    testWidgets('without Wi-Fi, the question comes first', (tester) async {
+      DownloadNetworkGuard.debugOverrideStatusLoader(
+        () async => const [ConnectivityResult.mobile],
+      );
+      await pumpPage(tester, [17]);
+
+      await tester.tap(find.text(texts(tester).updateAudio(31)));
+      await tester.pumpAndSettle();
+      expect(find.text(texts(tester).mobileDataDownloadTitle), findsOneWidget);
+      await tester.tap(find.text(texts(tester).cancel));
+      await tester.pumpAndSettle();
+      expect(queueService.updateCalls, isEmpty);
+      expect(banner, findsOneWidget);
+
+      await tester.tap(find.text(texts(tester).updateAudio(31)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(texts(tester).continueDownload));
+      await tester.pumpAndSettle();
+      expect(queueService.updateCalls.single.$2, isTrue);
+    });
+
+    testWidgets('« Plus tard » keeps the marks', (tester) async {
+      await pumpPage(tester, [17, 19]);
+
+      await tester.tap(find.text(texts(tester).later));
+      await tester.pumpAndSettle();
+
+      expect(banner, findsNothing);
+      expect(marks, findsNWidgets(2));
+      expect(corrected.dismissed, {17, 19});
+    });
+
+    testWidgets('a failed update offers it again, and plays', (tester) async {
+      await pumpPage(tester, [17]);
+      final now = DateTime.now();
+      queueService.emitTasks([
+        QueuedAudioDownloadTask(
+          reciterId: reciter.id,
+          surahNumber: 17,
+          status: QueuedAudioDownloadStatus.failed,
+          progress: 0,
+          attemptCount: 2,
+          error: 'offline',
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ]);
+      await tester.pumpAndSettle();
+
+      expect(banner, findsOneWidget);
+      expect(marks, findsOneWidget);
+      expect(find.byIcon(Icons.refresh_rounded), findsNothing);
+      expect(find.byIcon(Icons.play_arrow_rounded), findsNWidgets(4));
+    });
   });
 
   testWidgets('Play action opens mini-player and updates playback context', (

@@ -18,6 +18,11 @@ class AudioDownloadQueueService {
   final DownloadQueueRepository _queueRepository;
   final AudioRepository _audioRepository;
   final DownloadRepository _downloadRepository;
+  final Future<bool> Function() _hasWifi;
+
+  /// Updates that may use mobile data: the person said so in this session.
+  /// Every other update waits for Wi-Fi.
+  final Set<String> _mobileDataAllowed = <String>{};
 
   final BehaviorSubject<List<QueuedAudioDownloadTask>> _tasksSubject =
       BehaviorSubject<List<QueuedAudioDownloadTask>>.seeded(const []);
@@ -38,9 +43,11 @@ class AudioDownloadQueueService {
     required DownloadQueueRepository queueRepository,
     required AudioRepository audioRepository,
     required DownloadRepository downloadRepository,
+    Future<bool> Function()? hasWifi,
   }) : _queueRepository = queueRepository,
        _audioRepository = audioRepository,
-       _downloadRepository = downloadRepository;
+       _downloadRepository = downloadRepository,
+       _hasWifi = hasWifi ?? (() async => true);
 
   Stream<List<QueuedAudioDownloadTask>> get tasks => _tasksSubject.stream;
   Stream<QueuedAudioDownloadTask> get completedTasks =>
@@ -79,6 +86,40 @@ class AudioDownloadQueueService {
       return EnqueueAudioDownloadResult.alreadyDownloaded;
     }
 
+    return _addToQueue(reciterId, surahNumber);
+  }
+
+  /// Downloads again surahs that are already on the phone, to replace their
+  /// files. The former files stay readable meanwhile, and after a failure.
+  ///
+  /// Without [mobileDataAllowed], a surah whose turn comes without Wi-Fi
+  /// leaves the queue instead of using mobile data.
+  Future<void> enqueueUpdates(
+    String reciterId,
+    Iterable<int> surahNumbers, {
+    required bool mobileDataAllowed,
+  }) async {
+    for (final surahNumber in surahNumbers) {
+      if (_downloadRepository.isSurahDownloadInProgress(
+        reciterId,
+        surahNumber,
+      )) {
+        continue;
+      }
+      final key = _keyOf(reciterId, surahNumber);
+      if (mobileDataAllowed) {
+        _mobileDataAllowed.add(key);
+      } else {
+        _mobileDataAllowed.remove(key);
+      }
+      await _addToQueue(reciterId, surahNumber);
+    }
+  }
+
+  Future<EnqueueAudioDownloadResult> _addToQueue(
+    String reciterId,
+    int surahNumber,
+  ) async {
     final existingTask = await _queueRepository.getTask(reciterId, surahNumber);
     if (existingTask != null &&
         (existingTask.isQueued || existingTask.isDownloading)) {
@@ -165,22 +206,37 @@ class AudioDownloadQueueService {
       return;
     }
 
-    await _queueRepository.markAsDownloading(
-      task.reciterId,
-      task.surahNumber,
-      progress: 0,
-    );
-    await _publishTasks();
-
     try {
-      try {
-        await _downloadRepository.markSurahAsInProgress(
-          task.reciterId,
-          task.surahNumber,
-          '',
-        );
-      } catch (_) {
-        // Download queue should continue even if DB progress metadata fails.
+      // Only an update is queued for a surah that is on the phone.
+      final isUpdate = await _downloadRepository.isSurahDownloaded(
+        task.reciterId,
+        task.surahNumber,
+      );
+      if (isUpdate &&
+          !_mobileDataAllowed.contains(task.key) &&
+          !await _hasWifi()) {
+        await _queueRepository.removeTask(task.reciterId, task.surahNumber);
+        await _publishTasks();
+        return;
+      }
+
+      await _queueRepository.markAsDownloading(
+        task.reciterId,
+        task.surahNumber,
+        progress: 0,
+      );
+      await _publishTasks();
+
+      if (!isUpdate) {
+        try {
+          await _downloadRepository.markSurahAsInProgress(
+            task.reciterId,
+            task.surahNumber,
+            '',
+          );
+        } catch (_) {
+          // Download queue should continue even if DB progress metadata fails.
+        }
       }
 
       final nextAttemptCount = task.attemptCount + 1;
@@ -215,23 +271,28 @@ class AudioDownloadQueueService {
         await _queueRepository.removeTask(task.reciterId, task.surahNumber);
         _lastPersistedProgress.remove(task.key);
         _lastPersistedAt.remove(task.key);
+        _mobileDataAllowed.remove(task.key);
         _completedSubject.add(
           task.copyWith(
             status: QueuedAudioDownloadStatus.completed,
             progress: 1.0,
             attemptCount: nextAttemptCount,
             updatedAt: DateTime.now(),
+            isUpdate: isUpdate,
           ),
         );
         await _publishTasks();
       } catch (error) {
-        try {
-          await _downloadRepository.removeSurahDownload(
-            task.reciterId,
-            task.surahNumber,
-          );
-        } catch (_) {
-          // Keep queue resilient even if cleanup fails.
+        // After a failed update, the former files are still there.
+        if (!isUpdate) {
+          try {
+            await _downloadRepository.removeSurahDownload(
+              task.reciterId,
+              task.surahNumber,
+            );
+          } catch (_) {
+            // Keep queue resilient even if cleanup fails.
+          }
         }
 
         final errorMessage = _normalizeError(error);
@@ -251,6 +312,7 @@ class AudioDownloadQueueService {
             attemptCount: nextAttemptCount,
             error: errorMessage,
           );
+          _mobileDataAllowed.remove(task.key);
           _failedSubject.add(
             task.copyWith(
               status: QueuedAudioDownloadStatus.failed,
@@ -258,6 +320,7 @@ class AudioDownloadQueueService {
               attemptCount: nextAttemptCount,
               error: errorMessage,
               updatedAt: DateTime.now(),
+              isUpdate: isUpdate,
             ),
           );
         }
@@ -270,7 +333,7 @@ class AudioDownloadQueueService {
 
   void _onProgress(String reciterId, int surahNumber, double progress) {
     final normalized = progress.clamp(0.0, 1.0);
-    final key = '${reciterId}_$surahNumber';
+    final key = _keyOf(reciterId, surahNumber);
     final now = DateTime.now();
     final lastProgress = _lastPersistedProgress[key] ?? -1;
     final lastTime = _lastPersistedAt[key];
@@ -293,6 +356,9 @@ class AudioDownloadQueueService {
           .then((_) => _publishTasks()),
     );
   }
+
+  String _keyOf(String reciterId, int surahNumber) =>
+      '${reciterId}_$surahNumber';
 
   Future<void> _publishTasks() async {
     final tasks = await _queueRepository.getAllTasks();

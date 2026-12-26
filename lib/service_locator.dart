@@ -10,6 +10,7 @@ import 'package:quran/quran.dart' as quran;
 import 'core/services/reminder_audio.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart' show databaseFactory;
@@ -33,6 +34,7 @@ import 'data/repositories/download_repository_impl.dart';
 import 'data/repositories/download_queue_repository_impl.dart';
 import 'data/repositories/bookmark_repository_impl.dart';
 import 'data/repositories/audio_availability_repository_impl.dart';
+import 'data/repositories/corrected_audio_repository_impl.dart';
 import 'data/repositories/free_reading_repository_impl.dart';
 import 'data/repositories/reading_goal_repository_impl.dart';
 import 'data/repositories/seasonal_theme_repository_impl.dart';
@@ -42,6 +44,7 @@ import 'domain/repositories/download_repository.dart';
 import 'domain/repositories/download_queue_repository.dart';
 import 'domain/repositories/bookmark_repository.dart';
 import 'domain/repositories/audio_availability_repository.dart';
+import 'domain/repositories/corrected_audio_repository.dart';
 import 'domain/repositories/free_reading_repository.dart';
 import 'domain/repositories/reading_goal_repository.dart';
 import 'domain/repositories/seasonal_theme_repository.dart';
@@ -69,6 +72,7 @@ import 'domain/entities/quiz/listening_passage.dart';
 import 'domain/entities/quiz/quiz_features.dart';
 import 'domain/repositories/quiz/listening_passage_repository.dart';
 import 'domain/usecases/quiz/after_listening_usecases.dart';
+import 'presentation/utils/download_network_guard.dart';
 import 'presentation/views/quiz/after_listening_services.dart';
 import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
@@ -175,9 +179,18 @@ Future<void> setupDependencies() async {
   locator.registerLazySingleton<ReciterLocalDataSource>(
     () => ReciterLocalDataSource(),
   );
-  locator.registerLazySingleton<AudioLocalDataSource>(
-    () => AudioLocalDataSource(locator<Dio>()),
-  );
+  locator.registerLazySingleton<AudioLocalDataSource>(() {
+    final source = AudioLocalDataSource(
+      locator<Dio>(),
+      isInUse: audioPlayerService.holdsSurah,
+    );
+    // Corrected files wait for the player to leave their surah. The delay
+    // keeps them away from a surah that is being started again.
+    audioPlayerService.currentAudio
+        .debounceTime(const Duration(seconds: 2))
+        .listen((_) => source.applyReadyReplacements());
+    return source;
+  });
   locator.registerLazySingleton<DatabaseHelper>(() => DatabaseHelper());
   locator.registerLazySingleton<AudioAvailabilityLocalDataSource>(
     () => AudioAvailabilityLocalDataSource(),
@@ -202,10 +215,21 @@ Future<void> setupDependencies() async {
   locator.registerLazySingleton<DownloadRepository>(
     () => DownloadRepositoryImpl(
       locator<DatabaseHelper>(),
-      beforeFirstRead: DownloadedFilesCheck(
-        () => locator<DatabaseHelper>().database,
-        locator<AudioLocalDataSource>().getSurahAudioPath,
-      ).run,
+      beforeFirstRead: () async {
+        final files = locator<AudioLocalDataSource>();
+        // First: the check forgets a surah whose folder is not in place.
+        await files.finishInterruptedReplacements();
+        await DownloadedFilesCheck(
+          () => locator<DatabaseHelper>().database,
+          files.getSurahAudioPath,
+        ).run();
+      },
+    ),
+  );
+  locator.registerLazySingleton<CorrectedAudioRepository>(
+    () => CorrectedAudioRepositoryImpl(
+      locator<DownloadRepository>(),
+      locator<AudioLocalDataSource>(),
     ),
   );
   locator.registerLazySingleton<DownloadQueueRepository>(
@@ -273,6 +297,7 @@ Future<void> setupDependencies() async {
       queueRepository: locator<DownloadQueueRepository>(),
       audioRepository: locator<AudioRepository>(),
       downloadRepository: locator<DownloadRepository>(),
+      hasWifi: DownloadNetworkGuard.canAutoDownload,
     ),
   );
   DownloadAnalytics.follow(locator<AudioDownloadQueueService>());

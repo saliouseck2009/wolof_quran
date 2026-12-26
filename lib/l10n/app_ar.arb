@@ -683,5 +683,13 @@
   "backupRestoredTitle": "تمت استعادة تقدمك",
   "backupRestoredBody": "عاد كل ما كان في الملف.",
   "backupFailedTitle": "تعذرت الاستعادة",
-  "backupFailedBody": "لم يتغير تقدمك."
+  "backupFailedBody": "لم يتغير تقدمك.",
+  "correctedAudioTitle": "تم تصحيح الصوت",
+  "correctedAudioOne": "تم تصحيح صوت سورة {surah}: لم تكن بعض الآيات في مكانها.",
+  "correctedAudioSeveral": "تم تصحيح صوت السور {surahs}: لم تكن بعض الآيات في مكانها.",
+  "correctedAudioMore": "تم تصحيح صوت السور {surahs} و{count, plural, =1{سورة أخرى} =2{سورتين أخريين} few{{count} سور أخرى} other{{count} سورة أخرى}}: لم تكن بعض الآيات في مكانها.",
+  "correctedAudioLastTwo": "{first} و{last}",
+  "updateAudio": "تحديث ({megabytes} ميغابايت)",
+  "correctedAudioMark": "تم تصحيح الصوت · تحديث ({megabytes} ميغابايت)",
+  "surahAudioUpdated": "تم تحديث صوت سورة {surah}"
 }

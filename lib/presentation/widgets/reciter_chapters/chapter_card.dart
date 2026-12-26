@@ -211,7 +211,8 @@ class _DownloadActions extends StatelessWidget {
         final task = queueState.taskFor(reciter.id, surahNumber);
         final isDownloading = task?.isDownloading == true;
         final isQueued = task?.isQueued == true;
-        final isFailed = task?.isFailed == true;
+        // A failed update leaves the former files, which can be deleted.
+        final isFailed = task?.isFailed == true && !isDownloaded;
         final downloadProgress = task?.progress ?? 0.0;
         final queuePosition = queueState.queuedPositionFor(
           reciter.id,

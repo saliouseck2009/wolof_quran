@@ -2436,5 +2436,21 @@
   "backupFailedTitle": "Restoration failed",
   "@backupFailedTitle": {"description": "The restoration failed"},
   "backupFailedBody": "Your progress has not changed.",
-  "@backupFailedBody": {"description": "The restoration failed and nothing changed"}
+  "@backupFailedBody": {"description": "The restoration failed and nothing changed"},
+  "correctedAudioTitle": "Corrected audio",
+  "@correctedAudioTitle": {"description": "Title of the message about corrected surah audios"},
+  "correctedAudioOne": "The audio of surah {surah} has been corrected: some verses were not in their place.",
+  "@correctedAudioOne": {"description": "Message, one downloaded surah was corrected", "placeholders": {"surah": {"type": "String"}}},
+  "correctedAudioSeveral": "The audio of surahs {surahs} has been corrected: some verses were not in their place.",
+  "@correctedAudioSeveral": {"description": "Message, two or three downloaded surahs were corrected", "placeholders": {"surahs": {"type": "String"}}},
+  "correctedAudioMore": "The audio of surahs {surahs} and {count, plural, =1{1 other} other{{count} others}} has been corrected: some verses were not in their place.",
+  "@correctedAudioMore": {"description": "Message, more than three surahs: three names, then how many others", "placeholders": {"surahs": {"type": "String"}, "count": {"type": "int"}}},
+  "correctedAudioLastTwo": "{first} and {last}",
+  "@correctedAudioLastTwo": {"description": "Joins the last name of a list to the others", "placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
+  "updateAudio": "Update ({megabytes} MB)",
+  "@updateAudio": {"description": "Button: downloads the corrected audios, with their size", "placeholders": {"megabytes": {"type": "int"}}},
+  "correctedAudioMark": "Corrected audio · Update ({megabytes} MB)",
+  "@correctedAudioMark": {"description": "Under a surah whose audio was corrected", "placeholders": {"megabytes": {"type": "int"}}},
+  "surahAudioUpdated": "Audio of surah {surah} updated",
+  "@surahAudioUpdated": {"description": "The corrected audio of a surah is on the phone", "placeholders": {"surah": {"type": "String"}}}
 }
