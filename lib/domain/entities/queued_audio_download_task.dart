@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'audio_mode.dart';
+
 enum QueuedAudioDownloadStatus { queued, downloading, failed, completed }
 
 extension QueuedAudioDownloadStatusX on QueuedAudioDownloadStatus {
@@ -45,6 +47,10 @@ class QueuedAudioDownloadTask extends Equatable {
   /// already on the phone. Not stored.
   final bool isUpdate;
 
+  /// The other archive of the same surah has just been downloaded: this one is
+  /// the second half of what the person asked for. Not stored.
+  final bool isSecondHalf;
+
   const QueuedAudioDownloadTask({
     required this.reciterId,
     required this.surahNumber,
@@ -55,6 +61,7 @@ class QueuedAudioDownloadTask extends Equatable {
     required this.createdAt,
     required this.updatedAt,
     this.isUpdate = false,
+    this.isSecondHalf = false,
   });
 
   bool get isQueued => status == QueuedAudioDownloadStatus.queued;
@@ -75,6 +82,7 @@ class QueuedAudioDownloadTask extends Equatable {
     DateTime? createdAt,
     DateTime? updatedAt,
     bool? isUpdate,
+    bool? isSecondHalf,
   }) {
     return QueuedAudioDownloadTask(
       reciterId: reciterId ?? this.reciterId,
@@ -86,6 +94,7 @@ class QueuedAudioDownloadTask extends Equatable {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       isUpdate: isUpdate ?? this.isUpdate,
+      isSecondHalf: isSecondHalf ?? this.isSecondHalf,
     );
   }
 
@@ -100,5 +109,44 @@ class QueuedAudioDownloadTask extends Equatable {
     createdAt,
     updatedAt,
     isUpdate,
+    isSecondHalf,
   ];
+}
+
+/// What is left to download of a surah of [reciterId], as one download: with
+/// the Wolof, it has two archives.
+QueuedAudioDownloadTask? surahDownload(
+  Iterable<QueuedAudioDownloadTask> tasks,
+  String reciterId,
+  int surahNumber, {
+  required bool withWolof,
+}) {
+  QueuedAudioDownloadTask? of(String id) {
+    for (final task in tasks) {
+      if (task.reciterId == id && task.surahNumber == surahNumber) return task;
+    }
+    return null;
+  }
+
+  final own = of(reciterId);
+  final wolof = withWolof ? of(wolofArchiveId) : null;
+  if (own == null || wolof == null) {
+    final only = own ?? wolof;
+    if (only == null) return null;
+    return only.copyWith(
+      reciterId: reciterId,
+      progress: only.isSecondHalf ? 0.5 + only.progress / 2 : only.progress,
+    );
+  }
+  // One failed: it is said once nothing is left to come.
+  final status = [
+    QueuedAudioDownloadStatus.downloading,
+    QueuedAudioDownloadStatus.queued,
+    QueuedAudioDownloadStatus.failed,
+  ].firstWhere((status) => own.status == status || wolof.status == status);
+  return own.copyWith(
+    status: status,
+    progress: (own.progress + wolof.progress) / 2,
+    error: own.error ?? wolof.error,
+  );
 }

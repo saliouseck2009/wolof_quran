@@ -12,6 +12,7 @@ import 'package:wolof_quran/data/datasources/backup/backup_contents.dart';
 import 'package:wolof_quran/data/datasources/reciter_local_data_source.dart';
 import 'package:wolof_quran/data/datasources/wolof_only_audio_data_source.dart';
 import 'package:wolof_quran/data/repositories/audio_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 
 import '../../support/fake_mp3.dart';
@@ -205,19 +206,19 @@ void main() {
       expect(await repository.getAyahAudios(_reciter, 1), whole.audios);
       expect(temporary.existsSync(), isFalse);
 
-      await reciters.setWolofOnly(_reciter, true);
+      await reciters.setMode(_reciter, AudioMode.wolofOnly);
       final wolof = await repository.getAyahAudios(_reciter, 1);
       expect(
         [for (final audio in wolof) audio.localPath],
         [wolofPath(1), wolofPath(2)],
       );
 
-      await reciters.setWolofOnly(_reciter, false);
+      await reciters.setMode(_reciter, AudioMode.arabicAndWolof);
       expect(await repository.getAyahAudios(_reciter, 1), whole.audios);
     });
 
     test('gives the whole verses when the files cannot be made', () async {
-      await reciters.setWolofOnly(_reciter, true);
+      await reciters.setMode(_reciter, AudioMode.wolofOnly);
       // A file where the folder should be.
       temporary.createSync();
       File(p.join(temporary.path, wolofOnlyFolder)).createSync();
@@ -225,7 +226,7 @@ void main() {
     });
 
     test('deletes both kinds of files', () async {
-      await reciters.setWolofOnly(_reciter, true);
+      await reciters.setMode(_reciter, AudioMode.wolofOnly);
       await repository.getAyahAudios(_reciter, 1);
       expect(File(wolofPath(1)).existsSync(), isTrue);
 
@@ -236,21 +237,27 @@ void main() {
   });
 
   group('the choice', () {
+    Future<AudioMode> mode([String id = _reciter]) =>
+        ReciterLocalDataSource().modeOf(id);
+
     test('is off by default, and kept', () async {
-      expect(await ReciterLocalDataSource().isWolofOnly(_reciter), isFalse);
-      await ReciterLocalDataSource().setWolofOnly(_reciter, true);
-      expect(await ReciterLocalDataSource().isWolofOnly(_reciter), isTrue);
-      await ReciterLocalDataSource().setWolofOnly(_reciter, false);
-      expect(await ReciterLocalDataSource().isWolofOnly(_reciter), isFalse);
+      expect(await mode(), AudioMode.arabicAndWolof);
+      await ReciterLocalDataSource().setMode(_reciter, AudioMode.wolofOnly);
+      expect(await mode(), AudioMode.wolofOnly);
+      await ReciterLocalDataSource().setMode(
+        _reciter,
+        AudioMode.arabicAndWolof,
+      );
+      expect(await mode(), AudioMode.arabicAndWolof);
     });
 
     test('is never on for a reciter without cuts', () async {
-      await ReciterLocalDataSource().setWolofOnly('other', true);
-      expect(await ReciterLocalDataSource().isWolofOnly('other'), isFalse);
+      await ReciterLocalDataSource().setMode('other', AudioMode.wolofOnly);
+      expect(await mode('other'), isNot(AudioMode.wolofOnly));
     });
 
     test('is in the backup', () async {
-      await ReciterLocalDataSource().setWolofOnly(_reciter, true);
+      await ReciterLocalDataSource().setMode(_reciter, AudioMode.wolofOnly);
       final prefs = await SharedPreferences.getInstance();
       final keys = prefs.getKeys();
       expect(keys, isNotEmpty);
@@ -259,7 +266,7 @@ void main() {
 
     test('is offered by the reciter', () async {
       final [reciter] = await ReciterLocalDataSource().getReciters();
-      expect(reciter.canPlayWolofOnly, isTrue);
+      expect(reciter.modes, [AudioMode.arabicAndWolof, AudioMode.wolofOnly]);
     });
   });
 

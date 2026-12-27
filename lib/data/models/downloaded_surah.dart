@@ -5,13 +5,27 @@ class DownloadedSurah {
   final String filePath;
   final bool isComplete;
 
+  /// The recitation is there, but not the Wolof that this reciter is heard
+  /// with now. Not stored.
+  final bool isWolofMissing;
+
   const DownloadedSurah({
     this.id,
     required this.reciterId,
     required this.surahNumber,
     required this.filePath,
     required this.isComplete,
+    this.isWolofMissing = false,
   });
+
+  DownloadedSurah withoutWolof() => DownloadedSurah(
+    id: id,
+    reciterId: reciterId,
+    surahNumber: surahNumber,
+    filePath: filePath,
+    isComplete: false,
+    isWolofMissing: isComplete,
+  );
 
   factory DownloadedSurah.fromMap(Map<String, dynamic> map) {
     return DownloadedSurah(

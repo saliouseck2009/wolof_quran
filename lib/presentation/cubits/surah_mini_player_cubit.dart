@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../domain/entities/ayah_range.dart';
 import '../../domain/repositories/audio_repository.dart';
@@ -35,8 +36,8 @@ class SurahMiniPlayerState extends Equatable {
   final Duration? duration;
   final bool isSeekReady;
 
-  /// Whether what is playing is in Wolof only.
-  final bool wolofOnly;
+  /// What is heard, whatever the setting says.
+  final AudioMode mode;
   final PlaybackMode playbackMode;
   final int shuffleHistoryDepth;
 
@@ -50,7 +51,7 @@ class SurahMiniPlayerState extends Equatable {
     this.position = Duration.zero,
     this.duration,
     this.isSeekReady = false,
-    this.wolofOnly = false,
+    this.mode = AudioMode.arabicAndWolof,
     this.playbackMode = PlaybackMode.off,
     this.shuffleHistoryDepth = 0,
   });
@@ -104,7 +105,7 @@ class SurahMiniPlayerState extends Equatable {
     Duration? duration,
     bool clearDuration = false,
     bool? isSeekReady,
-    bool? wolofOnly,
+    AudioMode? mode,
     PlaybackMode? playbackMode,
     int? shuffleHistoryDepth,
     bool clearTrack = false,
@@ -119,7 +120,7 @@ class SurahMiniPlayerState extends Equatable {
       position: position ?? this.position,
       duration: clearDuration ? null : (duration ?? this.duration),
       isSeekReady: isSeekReady ?? this.isSeekReady,
-      wolofOnly: wolofOnly ?? this.wolofOnly,
+      mode: mode ?? this.mode,
       playbackMode: playbackMode ?? this.playbackMode,
       shuffleHistoryDepth: shuffleHistoryDepth ?? this.shuffleHistoryDepth,
     );
@@ -136,7 +137,7 @@ class SurahMiniPlayerState extends Equatable {
     position,
     duration,
     isSeekReady,
-    wolofOnly,
+    mode,
     playbackMode,
     shuffleHistoryDepth,
   ];
@@ -324,7 +325,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: audioInfo.reciterId,
         surahNumber: audioInfo.surahNumber,
         surahName: resolvedName,
-        wolofOnly: audioInfo.wolofOnly,
+        mode: audioInfo.mode,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),
     );
@@ -355,7 +356,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: current.reciterId,
         surahNumber: current.surahNumber,
         surahName: resolvedName,
-        wolofOnly: current.wolofOnly,
+        mode: current.mode,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),
     );
@@ -431,8 +432,8 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     await _audioPlayerService.cyclePlaybackMode();
   }
 
-  /// The choice between Wolof only, and Arabic and Wolof, changed: the verse
-  /// being heard starts again in the new way. Also for a verse played alone,
+  /// What is heard of the reciter changed: the verse being heard starts again
+  /// in the new way, if its files are there. Also for a verse played alone,
   /// without this player.
   Future<void> reloadAudio() async {
     _filesVersion++;
@@ -441,6 +442,10 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     } catch (_) {
       // The load was replaced by a newer one.
     }
+    final reciterId = state.reciterId;
+    if (isClosed) return;
+    // Other surahs are complete in the new way.
+    if (reciterId != null) await refreshQueueForReciter(reciterId);
     if (!isClosed) unawaited(_topUpQueueIfNeeded());
   }
 
@@ -465,11 +470,19 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     final downloaded = await _downloadRepository.getDownloadedSurahs(reciterId);
     final queue =
         downloaded
-            .where((item) => item.isComplete)
+            .where(
+              (item) =>
+                  item.isComplete ||
+                  // Heard in Arabic this time.
+                  item.isWolofMissing &&
+                      item.surahNumber == state.surahNumber &&
+                      reciterId == state.reciterId,
+            )
             .map((item) => item.surahNumber)
             .toSet()
             .toList()
           ..sort();
+    if (isClosed) return;
 
     emit(
       state.copyWith(
@@ -573,6 +586,11 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     return candidates[nextInt(candidates.length)];
   }
 
+  /// A surah that plays again keeps the way it is heard now, which may be for
+  /// this time only. The others follow the setting.
+  AudioMode? _modeFor(int surahNumber) =>
+      surahNumber == state.surahNumber ? state.mode : null;
+
   Future<void> playSurahFromQueue(
     int surahNumber, {
     bool resetShuffleHistory = false,
@@ -606,9 +624,11 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         surahNumber,
         translation,
       );
+      final mode = _modeFor(surahNumber);
       final ayahAudios = await _audioRepository.getAyahAudios(
         reciterId,
         surahNumber,
+        mode: mode,
       );
       if (myToken != _navigationToken) {
         if (isQueueAdvance) _isAdvancingQueue = false;
@@ -638,6 +658,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
           final warmedAyahs = await _audioRepository.getAyahAudios(
             reciterId,
             surahNumber,
+            mode: mode,
           );
           if (myToken != _navigationToken) {
             if (isQueueAdvance) _isAdvancingQueue = false;
@@ -703,10 +724,12 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
   }
 
   /// Play the verses of [range] with [reciterId] through the mini player.
-  /// Every surah of the range must already be downloaded.
+  /// Every surah of the range must already be downloaded. With [mode], what is
+  /// heard differs from the setting for this time.
   Future<AyahRangePlaybackResult> playAyahRange({
     required String reciterId,
     required AyahRange range,
+    AudioMode? mode,
   }) async {
     assert(range.isValid, 'Invalid verse range: $range');
     final myToken = ++_navigationToken;
@@ -721,7 +744,11 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
       );
 
       var selected = _ayahsBetween(
-        await _audioRepository.getAyahAudios(reciterId, surahNumber),
+        await _audioRepository.getAyahAudios(
+          reciterId,
+          surahNumber,
+          mode: mode,
+        ),
         firstAyah,
         lastAyah,
       );
@@ -740,7 +767,11 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         try {
           await _audioRepository.warmUpAyahDurations(reciterId, surahNumber);
           final warmed = _ayahsBetween(
-            await _audioRepository.getAyahAudios(reciterId, surahNumber),
+            await _audioRepository.getAyahAudios(
+              reciterId,
+              surahNumber,
+              mode: mode,
+            ),
             firstAyah,
             lastAyah,
           );
@@ -839,10 +870,12 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
 
     _isTopUpInFlight = true;
     final filesVersion = _filesVersion;
+    final mode = _modeFor(nextSurahNumber);
     try {
       var ayahAudios = await _audioRepository.getAyahAudios(
         reciterId,
         nextSurahNumber,
+        mode: mode,
       );
       if (ayahAudios.isEmpty) return;
 
@@ -864,6 +897,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
           final warmedAyahs = await _audioRepository.getAyahAudios(
             reciterId,
             nextSurahNumber,
+            mode: mode,
           );
           if (warmedAyahs.isNotEmpty) {
             ayahAudios = warmedAyahs;

@@ -1,3 +1,4 @@
+import '../entities/audio_mode.dart';
 import '../entities/reciter.dart';
 
 /// Repository interface for managing reciters
@@ -8,15 +9,23 @@ abstract class ReciterRepository {
   /// Get a specific reciter by ID
   Future<Reciter?> getReciterById(String id);
 
-  /// Get the currently selected reciter
+  /// The reciter chosen, else the one offered at first. Reading him never
+  /// writes the setting.
   Future<Reciter?> getSelectedReciter();
 
   /// Set the selected reciter
   Future<void> setSelectedReciter(String reciterId);
 
-  /// Whether this reciter is heard in Wolof only, by every player of the app
-  Future<bool> isWolofOnly(String reciterId);
+  /// The name of the selected reciter if he was taken out of the catalogue.
+  /// From then on, Imam Sarr is selected.
+  Future<String?> takeWithdrawnSelection();
 
-  /// Choose between Wolof only, and Arabic and Wolof, for this reciter
-  Future<void> setWolofOnly(String reciterId, bool wolofOnly);
+  /// What is heard of this reciter, in every player of the app
+  Future<AudioMode> modeOf(String reciterId);
+
+  /// Choose what is heard of this reciter
+  Future<void> setMode(String reciterId, AudioMode mode);
+
+  /// Emits when the reciters, or the one offered at first, changed
+  Stream<void> get changes;
 }

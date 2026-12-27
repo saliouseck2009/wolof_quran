@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/generated/app_localizations.dart';
+
 /// Tone of a toast: it picks the icon and the accent colour.
 enum ToastKind { info, success, error }
 
@@ -66,6 +68,34 @@ class CustomSnackbar {
     );
   }
 
+  /// A message that belongs to no page, shown over whatever [navigator] has
+  /// open. At launch, it waits for the first page.
+  static Future<void> showOverPages(
+    GlobalKey<NavigatorState> navigator,
+    String Function(AppLocalizations localizations) message, {
+    Duration duration = const Duration(seconds: 5),
+  }) async {
+    for (var tries = 0; tries < 40; tries++) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (_showOver(navigator, message, duration)) return;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+  }
+
+  /// False while no page is there to carry the message.
+  static bool _showOver(
+    GlobalKey<NavigatorState> navigator,
+    String Function(AppLocalizations localizations) message,
+    Duration duration,
+  ) {
+    final overlay = navigator.currentState?.overlay;
+    if (overlay == null) return false;
+    final localizations = AppLocalizations.of(overlay.context);
+    if (localizations == null) return false;
+    _insert(overlay, message(localizations), duration: duration);
+    return true;
+  }
+
   static void show(
     BuildContext context,
     String message, {
@@ -74,7 +104,24 @@ class CustomSnackbar {
     String? actionLabel,
     VoidCallback? onAction,
   }) {
-    final overlay = Overlay.of(context, rootOverlay: true);
+    _insert(
+      Overlay.of(context, rootOverlay: true),
+      message,
+      kind: kind,
+      duration: duration,
+      actionLabel: actionLabel,
+      onAction: onAction,
+    );
+  }
+
+  static void _insert(
+    OverlayState overlay,
+    String message, {
+    ToastKind kind = ToastKind.info,
+    required Duration duration,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
     _current?.remove();
     late final OverlayEntry entry;
     entry = OverlayEntry(
@@ -131,16 +178,14 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     curve: Curves.easeOut,
     reverseCurve: Curves.easeIn,
   );
-  late final Animation<Offset> _slide = Tween<Offset>(
-    begin: const Offset(0, 0.4),
-    end: Offset.zero,
-  ).animate(
-    CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeIn,
-    ),
-  );
+  late final Animation<Offset> _slide =
+      Tween<Offset>(begin: const Offset(0, 0.4), end: Offset.zero).animate(
+        CurvedAnimation(
+          parent: _controller,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeIn,
+        ),
+      );
   Timer? _timer;
   bool _dismissing = false;
 
@@ -176,11 +221,12 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     // The deep teal and red of the light palette sink into a dark card,
     // so dark mode uses their lighter counterparts.
     final accent = switch (widget.kind) {
-      ToastKind.info || ToastKind.success =>
-        isDark ? colorScheme.tertiary : colorScheme.primary,
-      ToastKind.error => isDark
-          ? Color.lerp(colorScheme.error, Colors.white, 0.45)!
-          : colorScheme.error,
+      ToastKind.info ||
+      ToastKind.success => isDark ? colorScheme.tertiary : colorScheme.primary,
+      ToastKind.error =>
+        isDark
+            ? Color.lerp(colorScheme.error, Colors.white, 0.45)!
+            : colorScheme.error,
     };
     final icon = switch (widget.kind) {
       ToastKind.info => Icons.info_outline_rounded,

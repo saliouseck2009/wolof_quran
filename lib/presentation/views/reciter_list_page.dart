@@ -130,10 +130,10 @@ class _ReciterListPageState extends State<ReciterListPage> {
                   onSelectReciter: _selectReciter,
                   onOpenChapters: _openReciterChapters,
                   onOpenUpdates: _openReciterUpdates,
-                  wolofOnlyReciters: settingsState.wolofOnlyReciters,
-                  onWolofOnlyChanged: context
+                  modeOf: settingsState.audioModeOf,
+                  onModeChanged: context
                       .read<QuranSettingsCubit>()
-                      .updateWolofOnly,
+                      .updateAudioMode,
                 );
               },
             );

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:rxdart/rxdart.dart';
 
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/queued_audio_download_task.dart';
 import '../../domain/repositories/audio_repository.dart';
 import '../../domain/repositories/download_queue_repository.dart';
@@ -20,6 +21,9 @@ class AudioDownloadQueueService {
   final DownloadRepository _downloadRepository;
   final Future<bool> Function() _hasWifi;
 
+  /// What a surah of a reciter needs, in the way he is heard now.
+  final Future<List<String>> Function(String reciterId) archivesOf;
+
   /// Updates that may use mobile data: the person said so in this session.
   /// Every other update waits for Wi-Fi.
   final Set<String> _mobileDataAllowed = <String>{};
@@ -30,6 +34,9 @@ class AudioDownloadQueueService {
       PublishSubject<QueuedAudioDownloadTask>();
   final PublishSubject<QueuedAudioDownloadTask> _failedSubject =
       PublishSubject<QueuedAudioDownloadTask>();
+
+  /// See [QueuedAudioDownloadTask.isSecondHalf].
+  final Set<String> _secondHalves = <String>{};
 
   final Map<String, double> _lastPersistedProgress = <String, double>{};
   final Map<String, DateTime> _lastPersistedAt = <String, DateTime>{};
@@ -44,10 +51,12 @@ class AudioDownloadQueueService {
     required AudioRepository audioRepository,
     required DownloadRepository downloadRepository,
     Future<bool> Function()? hasWifi,
+    Future<List<String>> Function(String reciterId)? archivesOf,
   }) : _queueRepository = queueRepository,
        _audioRepository = audioRepository,
        _downloadRepository = downloadRepository,
-       _hasWifi = hasWifi ?? (() async => true);
+       _hasWifi = hasWifi ?? (() async => true),
+       archivesOf = archivesOf ?? ((reciterId) async => [reciterId]);
 
   Stream<List<QueuedAudioDownloadTask>> get tasks => _tasksSubject.stream;
   Stream<QueuedAudioDownloadTask> get completedTasks =>
@@ -66,27 +75,65 @@ class AudioDownloadQueueService {
     unawaited(_processQueue());
   }
 
+  /// Queues what is missing of a surah. With the Wolof, its two archives are
+  /// written together: closing the app right after loses neither. Changing the
+  /// mode later does not change what was asked for.
+  ///
+  /// [archives] replaces what the way he is heard now asks for.
   Future<EnqueueAudioDownloadResult> enqueue(
     String reciterId,
+    int surahNumber, {
+    List<String>? archives,
+  }) async => (await enqueueMany(reciterId, [
+    surahNumber,
+  ], archives: archives))[surahNumber]!;
+
+  Future<Map<int, EnqueueAudioDownloadResult>> enqueueMany(
+    String reciterId,
+    List<int> surahNumbers, {
+    List<String>? archives,
+  }) async {
+    archives ??= await archivesOf(reciterId);
+    final results = <int, EnqueueAudioDownloadResult>{};
+    final missing = <({String reciterId, int surahNumber})>[];
+    for (final surahNumber in surahNumbers) {
+      var result = EnqueueAudioDownloadResult.alreadyDownloaded;
+      for (final id in archives) {
+        switch (await _stateOf(id, surahNumber)) {
+          case EnqueueAudioDownloadResult.enqueued:
+            missing.add((reciterId: id, surahNumber: surahNumber));
+            result = EnqueueAudioDownloadResult.enqueued;
+          case EnqueueAudioDownloadResult.alreadyDownloaded:
+            break;
+          case final waiting:
+            if (result != EnqueueAudioDownloadResult.enqueued) result = waiting;
+        }
+      }
+      results[surahNumber] = result;
+    }
+    if (missing.isNotEmpty) {
+      await _queueRepository.enqueueTogether(missing);
+      await _publishTasks();
+      unawaited(_processQueue());
+    }
+    return results;
+  }
+
+  /// [EnqueueAudioDownloadResult.enqueued] when the archive is to be queued.
+  Future<EnqueueAudioDownloadResult> _stateOf(
+    String archiveId,
     int surahNumber,
   ) async {
-    final isAlreadyInProgress = _downloadRepository.isSurahDownloadInProgress(
-      reciterId,
-      surahNumber,
-    );
-    if (isAlreadyInProgress) {
+    if (_downloadRepository.isSurahDownloadInProgress(archiveId, surahNumber)) {
       return EnqueueAudioDownloadResult.alreadyInProgress;
     }
-
-    final isAlreadyDownloaded = await _downloadRepository.isSurahDownloaded(
-      reciterId,
-      surahNumber,
-    );
-    if (isAlreadyDownloaded) {
+    if (await _downloadRepository.isSurahDownloaded(archiveId, surahNumber)) {
       return EnqueueAudioDownloadResult.alreadyDownloaded;
     }
-
-    return _addToQueue(reciterId, surahNumber);
+    final task = await _queueRepository.getTask(archiveId, surahNumber);
+    return task != null && (task.isQueued || task.isDownloading)
+        ? EnqueueAudioDownloadResult.alreadyQueued
+        : EnqueueAudioDownloadResult.enqueued;
   }
 
   /// Downloads again surahs that are already on the phone, to replace their
@@ -132,29 +179,25 @@ class AudioDownloadQueueService {
     return EnqueueAudioDownloadResult.enqueued;
   }
 
-  Future<Map<int, EnqueueAudioDownloadResult>> enqueueMany(
-    String reciterId,
-    List<int> surahNumbers,
-  ) async {
-    final results = <int, EnqueueAudioDownloadResult>{};
-    for (final surahNumber in surahNumbers) {
-      results[surahNumber] = await enqueue(reciterId, surahNumber);
-    }
-    return results;
-  }
-
+  /// Tries again what failed of a surah, with its Wolof if it needs it.
   Future<bool> retryFailed(String reciterId, int surahNumber) async {
-    final task = await _queueRepository.getTask(reciterId, surahNumber);
-    if (task == null || !task.isFailed) {
-      return false;
+    var retried = false;
+    for (final id in await archivesOf(reciterId)) {
+      final task = await _queueRepository.getTask(id, surahNumber);
+      if (task == null || !task.isFailed) continue;
+      await _queueRepository.markAsQueued(
+        id,
+        surahNumber,
+        progress: 0,
+        attemptCount: 0,
+        clearError: true,
+      );
+      retried = true;
     }
-    await _queueRepository.markAsQueued(
-      reciterId,
-      surahNumber,
-      progress: 0,
-      attemptCount: 0,
-      clearError: true,
-    );
+    if (!retried) return false;
+    // The Wolof may have failed for another reciter: his recitation is not
+    // even queued.
+    await enqueue(reciterId, surahNumber);
     await _publishTasks();
     unawaited(_processQueue());
     return true;
@@ -272,6 +315,7 @@ class AudioDownloadQueueService {
         _lastPersistedProgress.remove(task.key);
         _lastPersistedAt.remove(task.key);
         _mobileDataAllowed.remove(task.key);
+        await _noteSecondHalf(task);
         _completedSubject.add(
           task.copyWith(
             status: QueuedAudioDownloadStatus.completed,
@@ -360,9 +404,27 @@ class AudioDownloadQueueService {
   String _keyOf(String reciterId, int surahNumber) =>
       '${reciterId}_$surahNumber';
 
+  /// After the recitation comes the Wolof of the same surah, in one progress.
+  Future<void> _noteSecondHalf(QueuedAudioDownloadTask done) async {
+    _secondHalves.remove(done.key);
+    if (done.reciterId == wolofArchiveId || done.reciterId == imamSarrId) {
+      return;
+    }
+    final wolof = await _queueRepository.getTask(
+      wolofArchiveId,
+      done.surahNumber,
+    );
+    if (wolof != null && wolof.isQueued) _secondHalves.add(wolof.key);
+  }
+
   Future<void> _publishTasks() async {
     final tasks = await _queueRepository.getAllTasks();
-    _tasksSubject.add(tasks);
+    _tasksSubject.add([
+      for (final task in tasks)
+        _secondHalves.contains(task.key)
+            ? task.copyWith(isSecondHalf: true)
+            : task,
+    ]);
   }
 
   String? _normalizeError(Object error) {

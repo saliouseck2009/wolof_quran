@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 import 'package:wolof_quran/domain/entities/queued_audio_download_task.dart';
 import 'package:wolof_quran/domain/entities/surah_audio_status.dart';
@@ -52,9 +53,11 @@ class _InMemoryDownloadQueueRepository implements DownloadQueueRepository {
   }
 
   @override
-  Future<void> enqueueMany(String reciterId, List<int> surahNumbers) async {
-    for (final surahNumber in surahNumbers) {
-      await enqueue(reciterId, surahNumber);
+  Future<void> enqueueTogether(
+    List<({String reciterId, int surahNumber})> tasks,
+  ) async {
+    for (final task in tasks) {
+      await enqueue(task.reciterId, task.surahNumber);
     }
   }
 
@@ -202,6 +205,9 @@ class _InMemoryDownloadQueueRepository implements DownloadQueueRepository {
 }
 
 class _FakeAudioRepository implements AudioRepository {
+  @override
+  Future<bool> hasOtherReciter(int surahNumber) async => false;
+
   final Map<int, int> failuresLeftBySurah;
   final List<int> downloadCalls = <int>[];
   final Duration perDownloadDelay;
@@ -257,8 +263,9 @@ class _FakeAudioRepository implements AudioRepository {
   @override
   Future<List<AyahAudio>> getAyahAudios(
     String reciterId,
-    int surahNumber,
-  ) async {
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     return const <AyahAudio>[];
   }
 
@@ -441,7 +448,14 @@ void main() {
         final second = await service.enqueue('imamsarr', 1);
 
         expect(first, EnqueueAudioDownloadResult.enqueued);
-        expect(second, EnqueueAudioDownloadResult.alreadyQueued);
+        // Its download may start between the two demands.
+        expect(
+          second,
+          anyOf(
+            EnqueueAudioDownloadResult.alreadyQueued,
+            EnqueueAudioDownloadResult.alreadyInProgress,
+          ),
+        );
 
         await _waitUntil(
           () async => downloadRepository.completedOrder.length == 1,

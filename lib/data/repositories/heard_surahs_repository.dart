@@ -1,0 +1,84 @@
+import '../../domain/entities/audio_mode.dart';
+import '../../domain/repositories/download_repository.dart';
+import '../models/downloaded_surah.dart';
+
+/// The downloads as a person sees them: a surah of a reciter heard with the
+/// Wolof is there once both archives are.
+///
+/// The download queue, which handles each archive for itself, uses the
+/// repository behind this one.
+class HeardSurahsRepository implements DownloadRepository {
+  final DownloadRepository _archives;
+  final Future<AudioMode> Function(String reciterId) _modeOf;
+
+  HeardSurahsRepository(this._archives, this._modeOf);
+
+  Future<bool> _needsWolof(String reciterId) async =>
+      needsWolofArchive(reciterId, await _modeOf(reciterId));
+
+  @override
+  Future<bool> isSurahDownloaded(String reciterId, int surahNumber) async =>
+      await _archives.isSurahDownloaded(reciterId, surahNumber) &&
+      (!await _needsWolof(reciterId) ||
+          await _archives.isSurahDownloaded(wolofArchiveId, surahNumber));
+
+  @override
+  Future<List<DownloadedSurah>> getDownloadedSurahs(String reciterId) async {
+    final surahs = await _archives.getDownloadedSurahs(reciterId);
+    if (surahs.isEmpty || !await _needsWolof(reciterId)) return surahs;
+    final wolof = {
+      for (final surah in await _archives.getDownloadedSurahs(wolofArchiveId))
+        if (surah.isComplete) surah.surahNumber,
+    };
+    return [
+      for (final surah in surahs)
+        wolof.contains(surah.surahNumber) ? surah : surah.withoutWolof(),
+    ];
+  }
+
+  @override
+  Future<DownloadedSurah?> getDownloadedSurah(
+    String reciterId,
+    int surahNumber,
+  ) async {
+    final surah = await _archives.getDownloadedSurah(reciterId, surahNumber);
+    if (surah == null || !await _needsWolof(reciterId)) return surah;
+    return await _archives.isSurahDownloaded(wolofArchiveId, surahNumber)
+        ? surah
+        : surah.withoutWolof();
+  }
+
+  @override
+  bool tryStartSurahDownload(String reciterId, int surahNumber) =>
+      _archives.tryStartSurahDownload(reciterId, surahNumber);
+
+  @override
+  void finishSurahDownload(String reciterId, int surahNumber) =>
+      _archives.finishSurahDownload(reciterId, surahNumber);
+
+  @override
+  bool isSurahDownloadInProgress(String reciterId, int surahNumber) =>
+      _archives.isSurahDownloadInProgress(reciterId, surahNumber);
+
+  @override
+  Future<void> markSurahAsDownloaded(
+    String reciterId,
+    int surahNumber,
+    String filePath,
+  ) => _archives.markSurahAsDownloaded(reciterId, surahNumber, filePath);
+
+  @override
+  Future<void> markSurahAsInProgress(
+    String reciterId,
+    int surahNumber,
+    String filePath,
+  ) => _archives.markSurahAsInProgress(reciterId, surahNumber, filePath);
+
+  @override
+  Future<void> removeSurahDownload(String reciterId, int surahNumber) =>
+      _archives.removeSurahDownload(reciterId, surahNumber);
+
+  @override
+  Future<Map<String, int>> getDownloadStats(String reciterId) =>
+      _archives.getDownloadStats(reciterId);
+}

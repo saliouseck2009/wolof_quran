@@ -747,57 +747,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quranSettingsDescription => 'خصص تجربة قراءة القرآن لديك';
 
   @override
-  String get audioAndReciters => 'الصوت ومؤلفو التفسير';
+  String get audioAndReciters => 'الصوت والقراء';
 
   @override
-  String get manageRecitersAndDownloadAudio =>
-      'إدارة مؤلفي التفسير وتنزيل الصوت';
+  String get manageRecitersAndDownloadAudio => 'اختيار قارئ وتنزيل الصوت';
 
   @override
-  String get viewAvailableReciters => 'عرض مؤلفي التفسير المتاحين';
+  String get viewAvailableReciters => 'عرض القراء المتاحين';
 
   @override
   String get unknown => 'غير معروف';
 
   @override
-  String get availableReciters => 'مؤلفو التفسير المتاحون';
+  String get availableReciters => 'القراء المتاحون';
 
   @override
-  String get errorLoadingReciters => 'خطأ في تحميل مؤلفي التفسير';
+  String get errorLoadingReciters => 'خطأ في تحميل القراء';
 
   @override
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get noRecitersAvailable => 'لا يوجد مؤلفو تفسير متاحون';
+  String get noRecitersAvailable => 'لا يوجد قراء متاحون';
 
   @override
-  String get checkBackLaterReciters =>
-      'عد لاحقاً للاطلاع على مؤلفي التفسير المتاحين';
+  String get checkBackLaterReciters => 'عد لاحقاً للاطلاع على القراء المتاحين';
 
   @override
-  String get selectReciter => 'اختر مؤلف تفسير';
+  String get selectReciter => 'اختر قارئًا';
 
   @override
   String get browseAndSelectReciterHint =>
       'اضغط على البطاقة للاستعراض • اضغط على الزر للتعيين كافتراضي';
 
   @override
-  String get defaultReciter => 'مؤلف التفسير الافتراضي';
+  String get defaultReciter => 'القارئ الافتراضي';
 
   @override
   String get available => 'متاح';
 
   @override
   String selectedAsDefaultReciter(String name) {
-    return 'تم اختيار $name كمؤلف تفسير افتراضي';
+    return 'تم اختيار $name قارئًا افتراضيًا';
   }
 
   @override
   String get audioDownloads => 'تنزيلات الصوت';
 
   @override
-  String get noReciterSelected => 'لم يتم اختيار مؤلف تفسير';
+  String get noReciterSelected => 'لم يتم اختيار قارئ';
 
   @override
   String get change => 'تغيير';
@@ -1020,8 +1018,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'الاستماع إلى الترجمة دون التلاوة بالعربية';
 
   @override
-  String get changeAudioContent =>
-      'التبديل بين «الولوفية فقط» و«العربية والولوفية»';
+  String get changeAudioContent => 'تغيير ما تستمع إليه';
 
   @override
   String get playThisVerse => 'هذه الآية';
@@ -2545,4 +2542,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String surahAudioUpdated(String surah) {
     return 'تم تحديث صوت سورة $surah';
   }
+
+  @override
+  String get quranAndWolof => 'القرآن والولوفية';
+
+  @override
+  String get quranOnly => 'القرآن فقط';
+
+  @override
+  String get arabicAndWolofDescription => 'تلاوة الإمام ثم شرحه بالولوفية';
+
+  @override
+  String get quranAndWolofDescription =>
+      'كل آية ثم شرحها بالولوفية بصوت الإمام سار';
+
+  @override
+  String get quranOnlyDescription => 'التلاوة دون شرح';
+
+  @override
+  String get recitersSection => 'القراء';
+
+  @override
+  String get recitersCredit => 'التلاوات: EveryAyah.com';
+
+  @override
+  String get reciterWithdrawn => 'لم يعد متاحًا';
+
+  @override
+  String reciterNoLongerAvailable(String name) {
+    return 'لم يعد $name متاحًا. عدت إلى الاستماع إلى الإمام سار.';
+  }
+
+  @override
+  String get wolofMissing =>
+      'التلاوة موجودة على هاتفك، لكن شرح هذه السورة بالولوفية لم يُحمّل بعد.';
+
+  @override
+  String get downloadWolof => 'تنزيل الولوفية';
+
+  @override
+  String downloadWolofSize(int megabytes) {
+    return 'تنزيل الولوفية · $megabytes ميغابايت';
+  }
+
+  @override
+  String get listenInArabicThisTime => 'الاستماع بالعربية هذه المرة';
+
+  @override
+  String get shareVideoArabicOnly => 'فيديو بالعربية فقط';
+
+  @override
+  String shareVideoVoiceNotAllowed(String name) {
+    return 'لا يُسمح بمشاركة فيديو بصوت $name. يمكنك مشاركة الصورة، أو إنشاء الفيديو بصوت الإمام سار.';
+  }
+
+  @override
+  String get shareVideoWithImamSarr => 'فيديو بصوت الإمام سار';
 }

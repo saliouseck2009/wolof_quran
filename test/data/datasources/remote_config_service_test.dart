@@ -8,6 +8,7 @@ import 'package:wolof_quran/core/config/seasonal_theme_config.dart';
 import 'package:wolof_quran/core/config/support_config.dart';
 import 'package:wolof_quran/core/config/theme/seasonal_theme.dart';
 import 'package:wolof_quran/data/datasources/remote_config_service.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 
 /// Answers every request with [body], or fails like a device offline when
 /// it is null.
@@ -154,5 +155,39 @@ void main() {
 
     expect(service.seasonalTheme.themeOn(now), SeasonalTheme.ramadan);
     expect(service.config.waveUrl, SupportConfig.defaults.waveUrl);
+  });
+
+  test('the reciter offered at first can be changed remotely', () async {
+    final service = await createService();
+    var changes = 0;
+    service.defaultReciterChanges.listen((_) => changes++);
+    await service.init();
+    expect(service.defaultReciter, isNull);
+
+    now = now.add(const Duration(hours: 2));
+    gist.body = jsonEncode({
+      'default_reciter': {'id': 'basfar', 'mode': 'arabic_wolof'},
+    });
+    await service.refresh(minInterval: const Duration(hours: 1));
+    await pumpEventQueue();
+    expect(service.defaultReciter, (
+      id: 'basfar',
+      mode: AudioMode.arabicAndWolof,
+    ));
+    expect(changes, greaterThan(0));
+
+    // Wrong values change nothing for anybody.
+    for (final wrong in [
+      'basfar',
+      {'id': 3},
+      {'mode': 'arabic'},
+      null,
+    ]) {
+      now = now.add(const Duration(hours: 2));
+      gist.body = jsonEncode({'default_reciter': wrong, 'wave_label': 'Wave'});
+      await service.refresh(minInterval: const Duration(hours: 1));
+      expect(service.defaultReciter, isNull, reason: '$wrong');
+      expect(service.config.waveLabel, 'Wave');
+    }
   });
 }

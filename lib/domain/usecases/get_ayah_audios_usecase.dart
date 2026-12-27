@@ -1,4 +1,5 @@
 import '../repositories/audio_repository.dart';
+import '../entities/audio_mode.dart';
 import '../entities/ayah_audio.dart';
 import '../../core/usecases/usecase.dart';
 
@@ -7,9 +8,13 @@ class GetAyahAudiosParams {
   final String reciterId;
   final int surahNumber;
 
+  /// Another mode than the setting, for this time only.
+  final AudioMode? mode;
+
   const GetAyahAudiosParams({
     required this.reciterId,
     required this.surahNumber,
+    this.mode,
   });
 }
 
@@ -22,6 +27,10 @@ class GetAyahAudiosUseCase
 
   @override
   Future<List<AyahAudio>> call({required GetAyahAudiosParams params}) async {
-    return await repository.getAyahAudios(params.reciterId, params.surahNumber);
+    return await repository.getAyahAudios(
+      params.reciterId,
+      params.surahNumber,
+      mode: params.mode,
+    );
   }
 }

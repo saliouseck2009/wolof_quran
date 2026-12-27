@@ -1,12 +1,20 @@
+import '../../domain/entities/audio_catalog.dart';
+import '../../domain/entities/audio_mode.dart';
+import 'audio_catalog_json.dart';
+
 class AudioAvailabilityManifest {
   final int schemaVersion;
   final DateTime? generatedAt;
   final List<AudioReciterAvailabilityEntry> reciters;
 
+  /// The voices besides the recordings of Imam Sarr, and his Wolof alone.
+  final List<AudioArchive> archives;
+
   const AudioAvailabilityManifest({
     required this.schemaVersion,
     required this.generatedAt,
     required this.reciters,
+    this.archives = const [],
   });
 
   AudioReciterAvailabilityEntry? reciterById(String reciterId) {
@@ -34,15 +42,40 @@ class AudioAvailabilityManifest {
         ? DateTime.tryParse(rawGeneratedAt)
         : null;
 
-    final reciters = (json['reciters'] as List).whereType<Map>().map((entry) {
-      final normalized = entry.map((key, value) => MapEntry('$key', value));
-      return AudioReciterAvailabilityEntry.fromJson(normalized);
-    }).toList();
+    final archives = archivesFromJson(json['reciters']);
+    final voices = {for (final archive in archives) archive.id: archive};
+    final wolof = voices[wolofArchiveId]?.surahs;
+
+    final reciters = <AudioReciterAvailabilityEntry>[];
+    for (final entry in (json['reciters'] as List).whereType<Map>()) {
+      final reciter = AudioReciterAvailabilityEntry.fromJson(
+        entry.map((key, value) => MapEntry('$key', value)),
+      );
+      if (entry['content'] == null) {
+        reciters.add(reciter);
+        continue;
+      }
+      // A voice that could not be trusted is not there at all. A surah is
+      // offered once it can be heard both ways.
+      final voice = voices[reciter.id];
+      if (voice == null) continue;
+      reciters.add(
+        AudioReciterAvailabilityEntry(
+          id: reciter.id,
+          catalogVersion: reciter.catalogVersion,
+          availableSurahs: [
+            for (final surah in voice.surahs.keys)
+              if (wolof == null || wolof.containsKey(surah)) surah,
+          ]..sort(),
+        ),
+      );
+    }
 
     return AudioAvailabilityManifest(
       schemaVersion: schemaVersion,
       generatedAt: generatedAt,
       reciters: reciters,
+      archives: archives,
     );
   }
 }

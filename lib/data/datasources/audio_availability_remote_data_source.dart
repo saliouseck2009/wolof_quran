@@ -3,16 +3,45 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 
 import '../models/audio_availability_manifest.dart';
+import 'audio_catalog_data_source.dart';
 
 class AudioAvailabilityRemoteDataSource {
   final Dio _dio;
 
-  static const String _manifestUrl =
-      'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main/availability.json';
+  /// Receives the voices of each list.
+  final AudioCatalogDataSource? _catalog;
 
-  AudioAvailabilityRemoteDataSource(this._dio);
+  /// Another list for a trial build, with
+  /// `--dart-define=AUDIO_CATALOG_URL=…`.
+  static const String _manifestUrl = String.fromEnvironment(
+    'AUDIO_CATALOG_URL',
+    defaultValue:
+        'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main/availability.json',
+  );
 
-  Future<AudioAvailabilityManifest> fetchManifest() async {
+  /// The reciters are asked for one after the other: one download serves them
+  /// all.
+  static const Duration _shared = Duration(seconds: 30);
+  Future<AudioAvailabilityManifest>? _last;
+  DateTime? _lastAt;
+
+  AudioAvailabilityRemoteDataSource(
+    this._dio, {
+    AudioCatalogDataSource? catalog,
+  }) : _catalog = catalog;
+
+  Future<AudioAvailabilityManifest> fetchManifest() {
+    final now = DateTime.now();
+    final last = _last;
+    if (last != null && now.difference(_lastAt!) < _shared) return last;
+    _lastAt = now;
+    final fetched = _fetchManifest();
+    _last = fetched;
+    fetched.then((_) {}, onError: (Object _) => _last = null);
+    return fetched;
+  }
+
+  Future<AudioAvailabilityManifest> _fetchManifest() async {
     final response = await _dio.get(_manifestUrl);
 
     dynamic payload = response.data;
@@ -30,7 +59,9 @@ class AudioAvailabilityRemoteDataSource {
       (key, value) => MapEntry('$key', value),
     );
 
-    return AudioAvailabilityManifest.fromJson(normalizedPayload);
+    final manifest = AudioAvailabilityManifest.fromJson(normalizedPayload);
+    await _catalog?.save(manifest.archives);
+    return manifest;
   }
 
   Future<AudioReciterAvailabilityEntry?> fetchReciterAvailability(

@@ -5,6 +5,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
 import 'verse_completion.dart';
 
@@ -59,8 +60,8 @@ class PlayingAudioInfo {
   /// verse range playback.
   final int firstAyahNumber;
 
-  /// Whether the Wolof is heard without the recitation in Arabic.
-  final bool wolofOnly;
+  /// What is heard, whatever the setting says.
+  final AudioMode mode;
 
   const PlayingAudioInfo({
     required this.surahNumber,
@@ -69,8 +70,11 @@ class PlayingAudioInfo {
     this.surahName,
     this.isPlaylist = false,
     this.firstAyahNumber = 1,
-    this.wolofOnly = false,
+    this.mode = AudioMode.arabicAndWolof,
   });
+
+  /// Whether the Wolof is heard without the recitation in Arabic.
+  bool get wolofOnly => mode == AudioMode.wolofOnly;
 
   /// 1-based verse number currently playing, whatever the playback kind. 0 for
   /// the introduction of a surah.
@@ -90,11 +94,10 @@ class PlayingAudioInfo {
           surahNumber == other.surahNumber &&
           ayahNumber == other.ayahNumber &&
           reciterId == other.reciterId &&
-          wolofOnly == other.wolofOnly;
+          mode == other.mode;
 
   @override
-  int get hashCode =>
-      Object.hash(surahNumber, ayahNumber, reciterId, wolofOnly);
+  int get hashCode => Object.hash(surahNumber, ayahNumber, reciterId, mode);
 }
 
 /// Target inside a split ayah playlist for a global surah seek.
@@ -142,6 +145,8 @@ class _PlaylistSegment {
 
   int get endIndex => startIndex + length;
 
+  late final AudioMode _mode = audioModeOfSurah(filePaths, reciterId);
+
   PlayingAudioInfo infoAt(int localIndex) => PlayingAudioInfo(
     surahNumber: surahNumber,
     ayahNumber: localIndex,
@@ -149,7 +154,7 @@ class _PlaylistSegment {
     surahName: surahName,
     isPlaylist: true,
     firstAyahNumber: firstAyahNumber,
-    wolofOnly: filePaths.any(isWolofOnlyFile),
+    mode: _mode,
   );
 
   bool containsGlobalIndex(int idx) => idx >= startIndex && idx < endIndex;
@@ -437,9 +442,16 @@ class AudioPlayerService {
     if (_lastCompletionEmitted == key) return;
     final current = _currentAudioSubject.value;
     ({int surah, int ayah, String reciterId})? verse;
+    var mode = AudioMode.arabicAndWolof;
     if (_isPlayingPlaylist && _segments.isNotEmpty) {
       verse = verseAtGlobalIndex(_playlistSpans, globalIndex);
+      for (final segment in _segments) {
+        if (segment.containsGlobalIndex(globalIndex)) {
+          mode = segment.infoAt(0).mode;
+        }
+      }
     } else if (current != null && !current.isPlaylist) {
+      mode = current.mode;
       final ayah = current.ayahNumber;
       if (ayah != null) {
         verse = (
@@ -456,6 +468,7 @@ class AudioPlayerService {
         surah: verse.surah,
         ayah: verse.ayah,
         reciterId: verse.reciterId,
+        mode: mode,
         playbackRevision: _playbackRevision,
       ),
     );
@@ -502,7 +515,7 @@ class AudioPlayerService {
           reciterId: reciterId,
           surahName: surahName,
           isPlaylist: false,
-          wolofOnly: isWolofOnlyFile(filePath),
+          mode: audioModeOf(filePath, reciterId),
         ),
       );
 
@@ -705,7 +718,7 @@ class AudioPlayerService {
       ayahOfTafsirFile(filePaths.first) ?? 1;
 
   /// Plays the same verses from the files that [audiosOf] gives now, after a
-  /// choice that changes them (Wolof only or not). The current verse starts
+  /// choice that changes them (Wolof only, for one). The current verse starts
   /// again, or stays paused.
   Future<void> reloadFiles(
     Future<List<AyahAudio>> Function(String reciterId, int surahNumber)
@@ -734,7 +747,7 @@ class AudioPlayerService {
           ayahNumber: verse.ayahNumber,
           reciterId: verse.reciterId,
           surahName: verse.surahName,
-          wolofOnly: isWolofOnlyFile(audios[index].localPath),
+          mode: audioModeOf(audios[index].localPath, verse.reciterId),
         ),
       );
       await _audioPlayer.setFilePath(audios[index].localPath);
@@ -1290,7 +1303,7 @@ class AudioPlayerService {
         surahName: currentAudio.surahName,
         isPlaylist: true,
         firstAyahNumber: currentAudio.firstAyahNumber,
-        wolofOnly: currentAudio.wolofOnly,
+        mode: currentAudio.mode,
       ),
     );
   }

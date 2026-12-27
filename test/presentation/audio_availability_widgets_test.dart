@@ -8,6 +8,7 @@ import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
 import 'package:wolof_quran/domain/entities/audio_availability_snapshot.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 import 'package:wolof_quran/domain/entities/queued_audio_download_task.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
@@ -32,6 +33,7 @@ import 'package:wolof_quran/presentation/cubits/ayah_playback_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
 import 'package:wolof_quran/presentation/cubits/surah_detail_cubit.dart';
 import 'package:wolof_quran/presentation/utils/download_network_guard.dart';
+import 'package:wolof_quran/presentation/widgets/audio_download_to_play_modal.dart';
 import 'package:wolof_quran/presentation/widgets/ayah_play_button.dart';
 import 'package:wolof_quran/presentation/widgets/daily_inspiration_share_modal.dart';
 import 'package:wolof_quran/presentation/widgets/quran_settings/quran_settings_menu.dart';
@@ -79,6 +81,9 @@ class _InMemoryAudioAvailabilityRepository
 
 class _FakeAudioRepository implements AudioRepository {
   @override
+  Future<bool> hasOtherReciter(int surahNumber) async => false;
+
+  @override
   Future<void> deleteSurahAudio(String reciterId, int surahNumber) async {}
 
   @override
@@ -89,7 +94,11 @@ class _FakeAudioRepository implements AudioRepository {
   }) async {}
 
   @override
-  Future<List<AyahAudio>> getAyahAudios(String reciterId, int surahNumber) {
+  Future<List<AyahAudio>> getAyahAudios(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) {
     return Future.value(const []);
   }
 
@@ -196,7 +205,9 @@ class _EmptyDownloadQueueRepository implements DownloadQueueRepository {
   Future<void> enqueue(String reciterId, int surahNumber) async {}
 
   @override
-  Future<void> enqueueMany(String reciterId, List<int> surahNumbers) async {}
+  Future<void> enqueueTogether(
+    List<({String reciterId, int surahNumber})> tasks,
+  ) async {}
 
   @override
   Future<List<QueuedAudioDownloadTask>> getAllTasks() async => const [];
@@ -281,7 +292,11 @@ class _SpyAudioManagementCubit extends AudioManagementCubit {
   }
 
   @override
-  Future<void> downloadSurahAudio(String reciterId, int surahNumber) async {
+  Future<void> downloadSurahAudio(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     downloadCallCount += 1;
     lastReciterId = reciterId;
     lastSurahNumber = surahNumber;
@@ -296,6 +311,16 @@ class _ModalSpyAudioManagementCubit extends _SpyAudioManagementCubit {
   bool isSurahDownloaded(String reciterId, int surahNumber) {
     return false;
   }
+}
+
+/// The recitation is there, its Wolof is not.
+class _WolofMissingAudioManagementCubit extends _ModalSpyAudioManagementCubit {
+  @override
+  Future<({bool isMissing, int? bytes})> missingWolof(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async => (isMissing: true, bytes: 60400000);
 }
 
 class _FixedSurahDownloadStatusBloc extends SurahDownloadStatusBloc {
@@ -439,8 +464,13 @@ void main() {
 
       await tester.pumpWidget(
         _buildLocalizedApp(
-          BlocProvider<AudioManagementCubit>.value(
-            value: audioManagementCubit,
+          MultiBlocProvider(
+            providers: [
+              BlocProvider<AudioManagementCubit>.value(
+                value: audioManagementCubit,
+              ),
+              BlocProvider(create: (_) => QuranSettingsCubit()),
+            ],
             child: Builder(
               builder: (context) {
                 final localizations = AppLocalizations.of(context)!;
@@ -864,6 +894,57 @@ void main() {
         }
       },
     );
+
+    testWidgets('without the Wolof, offers it or the Arabic this time', (
+      tester,
+    ) async {
+      if (!locator.isRegistered<AudioRepository>()) {
+        locator.registerSingleton<AudioRepository>(_FakeAudioRepository());
+      }
+      addTearDown(() => locator.unregister<AudioRepository>());
+      final cubit = _WolofMissingAudioManagementCubit();
+      final choices = <AudioDownloadChoice>[];
+      await tester.pumpWidget(
+        BlocProvider<AudioManagementCubit>.value(
+          value: cubit,
+          child: _buildLocalizedApp(
+            Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => choices.add(
+                  await showAudioDownloadToPlayModal(
+                    context: context,
+                    reciterId: 'basfar',
+                    surahNumber: 2,
+                    surahName: 'Al-Baqara',
+                    isAvailableRemotely: true,
+                  ),
+                ),
+                child: const Text('play'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('play'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('not yet the explanation in Wolof'),
+        findsOneWidget,
+      );
+      expect(find.text('Download the Wolof · 61 MB'), findsOneWidget);
+
+      await tester.tap(find.text('Listen in Arabic this time'));
+      await tester.pumpAndSettle();
+      expect(choices, [AudioDownloadChoice.arabicThisTime]);
+      expect(cubit.downloadCallCount, 0);
+
+      await tester.tap(find.text('play'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Download the Wolof · 61 MB'));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(cubit.downloadCallCount, 1);
+      await cubit.close();
+    });
 
     testWidgets(
       'sharing a video without the surah audio offers to download it first',

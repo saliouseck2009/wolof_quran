@@ -648,8 +648,8 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12), **arrêt A** : l'écoute et le feu vert de Saliou | `6142c8a` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
-| RC2 | Le code complet, avec Basfar entier | Attend l'arrêt A | | |
+| RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12). **Arrêt A passé le 27/12** : réglage 1, partage vidéo permis | `6142c8a` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
+| RC2 | Le code complet, avec Basfar entier | Codé (27/12), **arrêt B** : l'essai sur les deux téléphones | `COMMIT_RC2` | Essayé sur l'émulateur seulement. Basfar n'est pas en ligne : voir « La licence ». |
 | RC3 | Deuxième voix, Al-Husary | Attend l'essai sur les deux téléphones | | |
 | RC4 | Les sept autres voix | Attend l'arrêt C | | |
 
@@ -665,6 +665,42 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 **Volume** : Basfar est 3 à 5 dB sous le wolof, et change de 12 dB d'un verset à l'autre dans Ya-Sin. Deux réglages à comparer : un volume par sourate (`basfar`), ou les écarts réduits de moitié (`basfar-egal`, conseillé). La page d'écoute fait entendre les deux.
 
 **Pas vérifié** : l'écoute par une personne ; l'iPhone et le Galaxy A16 ; les 6 109 autres versets de Basfar.
+
+### RC2 : le code et Basfar entier (27/12)
+
+**Choix de Saliou à l'arrêt A** : réglage 1, le volume d'origine d'un verset à l'autre. Rien à corriger dans les dix autres versets. Partage vidéo permis avec cette voix.
+
+**La licence, à trancher avant de publier Basfar.** La proposition disait qu'EveryAyah n'écrit rien sur le droit de republier. C'est faux : l'archive de Basfar contient une page `000_license.html`. Elle dit que l'usage de ces mp3 n'est permis qu'en respectant une licence, à l'adresse `versebyversequran.com/site/license`. Cette page n'existe plus et son texte n'a pas été retrouvé. L'accord de Saliou a été donné avant de le savoir : la publication attend sa réponse. Le wolof d'Imam Sarr n'est pas concerné.
+
+**Le corpus de Basfar** (6 236 versets et 112 basmalas) :
+- chaque verset écouté par le modèle au début et à la fin : aucun ne manque ; 73 doutes, tous expliqués (façons d'écrire, lettres isolées, réverbération) ;
+- le milieu des 1 013 versets longs aussi ;
+- l'archive d'EveryAyah est plus ancienne que ses fichiers en ligne : 61:11 à 61:14 y sont abîmés et le dernier mot de 11:82 manque. Remplacés, avec 1:0 et 1:1, par les fichiers en ligne ;
+- 2:115 finit par un bruit : coupé (`STRAY` dans `preparer.py`) ;
+- **à écouter par une personne** : `pages/ecoute-basfar.html`, dix versets. 61:11 à 61:14 viennent d'une autre prise, plus calme.
+
+**Tailles** : Basfar 851 Mo, le wolof 725 Mo. Al-Baqara : 67 Mo et 58 Mo.
+
+**En ligne** (27/12, avec l'accord de Saliou) : `wolof-imamsarr-v1` dans `wolof_quran_content`, 114 archives comparées une à une après l'envoi. `audio-wolof-seul-v1` reste « Latest » et n'a pas changé. Le catalogue (`availability.json`, dépôt `algo-practice`) n'est pas modifié : aucune app ne voit encore de nouvelle voix.
+
+**Essayé sur l'émulateur Android**, avec un serveur local :
+- app tuée entre les deux archives d'Al-Baqara : seul le wolof est redemandé ;
+- lecture en mode avion et écran éteint ; durée juste, 4 h 21 min ;
+- premier verset d'Al-Baqara : 1,4 s la première fois, 1,1 s ensuite ;
+- place prise après la lecture d'Al-Baqara : 126 Mo de fichiers et 124 Mo de collages temporaires ;
+- changement de mode en pleine lecture : même verset ;
+- wolof manquant : « Télécharger le wolof · 1 Mo », et seule cette archive est demandée ;
+- vidéo de 1:2 : 13,1 s, comme le son ;
+- voix retirée du catalogue : retour à Imam Sarr, message, et ses fichiers restent visibles.
+
+**Défauts trouvés et corrigés pendant l'essai et les tests** :
+- le message « n'est plus proposé » ne s'affichait jamais ;
+- une adresse avec `/../` passait le contrôle des adresses permises ;
+- un fichier collé ne se refaisait pas quand le wolof corrigé avait la même taille.
+
+**Tests** : `mastery_listening_flow_test.dart` échouait parfois quand l'ordinateur est chargé ; il attend maintenant la fin de l'écriture en base.
+
+**Pas vérifié** : l'iPhone 13 et le Galaxy A16 ; l'arabe des nouveaux textes de l'app ; dans l'app, le téléchargement depuis GitHub (essayé seulement avec un serveur local).
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 

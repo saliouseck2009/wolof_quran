@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../core/services/tafsir_verse_player.dart';
 import '../../utils/home_card_colors.dart';
+import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
@@ -81,7 +82,8 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
     final colors = Theme.of(context).colorScheme;
     final card = widget.card;
     final wolofOnly =
-        context.watch<QuranSettingsCubit?>()?.state.isWolofOnly ?? false;
+        context.watch<QuranSettingsCubit?>()?.state.audioModeOf(imamSarrId) ==
+        AudioMode.wolofOnly;
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(

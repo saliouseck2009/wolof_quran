@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../domain/entities/audio_mode.dart';
 import 'audio_player_service.dart';
 import 'audio_coordinator.dart';
 import '../config/localization/localization_service.dart';
@@ -18,6 +19,9 @@ class QuranAudioHandler extends BaseAudioHandler
   Uri? _appArtworkUri;
   final AudioPlayerService _audioPlayerService;
   final AudioCoordinator? _coordinator;
+
+  /// The name of a reciter of the catalogue.
+  final String? Function(String reciterId)? _reciterName;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   String _languageCode = 'fr';
   bool _disposed = false;
@@ -26,8 +30,12 @@ class QuranAudioHandler extends BaseAudioHandler
   int _mediaCount = 0;
   int _stateCount = 0;
 
-  QuranAudioHandler(this._audioPlayerService, {AudioCoordinator? coordinator})
-    : _coordinator = coordinator {
+  QuranAudioHandler(
+    this._audioPlayerService, {
+    AudioCoordinator? coordinator,
+    String? Function(String reciterId)? reciterName,
+  }) : _coordinator = coordinator,
+       _reciterName = reciterName {
     unawaited(_connect());
   }
 
@@ -145,9 +153,10 @@ class QuranAudioHandler extends BaseAudioHandler
     final item = _buildSingleMediaItem(
       currentAudio: audio,
       baseSurahName: _normalizedSurahName(audio),
-      reciterLabel: audio.wolofOnly
-          ? '${_reciterLabel(audio.reciterId)} · ${_wolofOnlyLabel()}'
-          : _reciterLabel(audio.reciterId),
+      reciterLabel: [
+        _reciterLabel(audio.reciterId),
+        ?_modeLabel(audio),
+      ].join(' · '),
     );
     if (old != null &&
         old.id == item.id &&
@@ -320,26 +329,31 @@ class QuranAudioHandler extends BaseAudioHandler
     }
   }
 
-  String _wolofOnlyLabel() {
-    switch (_languageCode) {
-      case 'ar':
-        return 'الولوفية فقط';
-      case 'en':
-        return 'Wolof only';
-      case 'fr':
-      default:
-        return 'Wolof seul';
+  /// Nothing for the usual recordings of Imam Sarr.
+  String? _modeLabel(PlayingAudioInfo audio) {
+    final (french, english, arabic) = switch (audio.mode) {
+      AudioMode.wolofOnly => ('Wolof seul', 'Wolof only', 'الولوفية فقط'),
+      AudioMode.arabicOnly => ('Coran seul', 'Quran only', 'القرآن فقط'),
+      AudioMode.arabicAndWolof => (
+        'Coran et wolof',
+        'Quran and Wolof',
+        'القرآن والولوفية',
+      ),
+    };
+    if (audio.reciterId == imamSarrId &&
+        audio.mode == AudioMode.arabicAndWolof) {
+      return null;
     }
+    return switch (_languageCode) {
+      'ar' => arabic,
+      'en' => english,
+      _ => french,
+    };
   }
 
-  String _reciterLabel(String reciterId) {
-    switch (reciterId) {
-      case 'imamsarr':
-        return 'Imam Sarr';
-      default:
-        return reciterId;
-    }
-  }
+  String _reciterLabel(String reciterId) => reciterId == imamSarrId
+      ? 'Imam Sarr'
+      : _reciterName?.call(reciterId) ?? reciterId;
 
   AudioProcessingState _mapProcessingState(AudioPlayerState state) {
     switch (state) {

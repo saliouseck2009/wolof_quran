@@ -10,6 +10,7 @@ import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/quran_audio_handler.dart';
 import 'package:wolof_quran/data/datasources/reciter_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/reciter_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 import 'package:wolof_quran/domain/entities/ayah_range.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
@@ -29,7 +30,7 @@ const _reciter = Reciter(
   id: 'imamsarr',
   name: 'Imam Sarr',
   arabicName: 'إمام سار',
-  canPlayWolofOnly: true,
+  modes: [AudioMode.arabicAndWolof, AudioMode.wolofOnly],
 );
 
 /// Follows the setting, as the one of the app does.
@@ -39,8 +40,13 @@ class _AudioRepository extends Fake implements AudioRepository {
   final ReciterRepositoryImpl reciters;
 
   @override
-  Future<List<AyahAudio>> getAyahAudios(String reciterId, int surah) async {
-    final wolofOnly = await reciters.isWolofOnly(reciterId);
+  Future<List<AyahAudio>> getAyahAudios(
+    String reciterId,
+    int surah, {
+    AudioMode? mode,
+  }) async {
+    final wolofOnly =
+        (mode ?? await reciters.modeOf(reciterId)) == AudioMode.wolofOnly;
     return [
       for (var ayah = wolofOnly ? 1 : 0; ayah <= 7; ayah++)
         AyahAudio(
@@ -97,7 +103,7 @@ void main() {
     );
     // What the listener of main.dart does.
     following = settings.stream
-        .map((state) => state.isWolofOnly)
+        .map((state) => state.audioMode)
         .distinct()
         .skip(1)
         .listen((_) => player.reloadAudio());
@@ -146,30 +152,30 @@ void main() {
 
   group('the setting', () {
     test('is « Arabe et wolof » at first, then kept', () async {
-      expect(settings.state.isWolofOnly, isFalse);
+      expect(settings.state.audioMode, AudioMode.arabicAndWolof);
 
-      await settings.updateWolofOnly(_reciter, true);
-      expect(settings.state.isWolofOnly, isTrue);
+      await settings.updateAudioMode(_reciter, AudioMode.wolofOnly);
+      expect(settings.state.audioMode, AudioMode.wolofOnly);
 
       final reopened = QuranSettingsCubit(reciterRepository: reciters)
         ..loadReciterFromPrefs([_reciter]);
       await pumpEventQueue();
-      expect(reopened.state.isWolofOnly, isTrue);
+      expect(reopened.state.audioMode, AudioMode.wolofOnly);
       await reopened.close();
 
-      await settings.updateWolofOnly(_reciter, false);
-      expect(await reciters.isWolofOnly(_reciter.id), isFalse);
+      await settings.updateAudioMode(_reciter, AudioMode.arabicAndWolof);
+      expect(await reciters.modeOf(_reciter.id), AudioMode.arabicAndWolof);
     });
 
     test('changes what is being heard, and what comes next', () async {
       await playSurah();
       await phone.goTo(3);
       await pumpEventQueue();
-      expect(player.state.wolofOnly, isFalse);
+      expect(player.state.mode, AudioMode.arabicAndWolof);
 
-      await settings.updateWolofOnly(_reciter, true);
+      await settings.updateAudioMode(_reciter, AudioMode.wolofOnly);
       await pumpEventQueue();
-      expect(player.state.wolofOnly, isTrue);
+      expect(player.state.mode, AudioMode.wolofOnly);
       expect(service.currentPlayingAudio!.verseNumber, 3);
       expect(phone.loads.last.files, hasLength(7));
       expect(phone.loads.last.files.first, '/wolof_only/001-001.mp3');
@@ -202,49 +208,60 @@ void main() {
       await playSurah();
       expect(handler.mediaItem.value!.artist, 'Imam Sarr');
 
-      await settings.updateWolofOnly(_reciter, true);
+      await settings.updateAudioMode(_reciter, AudioMode.wolofOnly);
       await pumpEventQueue();
       expect(handler.mediaItem.value!.artist, 'Imam Sarr · Wolof seul');
     });
   });
 
   group('the list of reciters', () {
-    Widget item(Reciter reciter, {ValueChanged<bool>? onChanged}) => app(
+    Widget item(Reciter reciter, {bool isSelected = true}) => app(
       BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
         builder: (context, state) => ReciterListItem(
           reciter: reciter,
-          isSelected: true,
+          isSelected: isSelected,
           unreadNewCount: 0,
           onSelect: () {},
           onOpenChapters: () => fail('the page of the surahs opened'),
           onOpenUpdates: () {},
-          isWolofOnly: state.wolofOnlyReciters.contains(reciter.id),
-          onWolofOnlyChanged: (value) =>
-              settings.updateWolofOnly(reciter, value),
+          mode: state.audioModeOf(reciter.id),
+          onModeChanged: (mode) => settings.updateAudioMode(reciter, mode),
         ),
       ),
     );
 
-    testWidgets('has a switch, with an explanation', (tester) async {
+    AudioMode shown(WidgetTester tester) => tester
+        .widget<SegmentedButton<AudioMode>>(
+          find.byType(SegmentedButton<AudioMode>),
+        )
+        .selected
+        .single;
+
+    testWidgets('has a choice under the one selected, with an explanation', (
+      tester,
+    ) async {
       await tester.pumpWidget(item(_reciter));
-      expect(find.text('Wolof seul'), findsOneWidget);
+      expect(find.text('Arabe et wolof'), findsOneWidget);
+      expect(shown(tester), AudioMode.arabicAndWolof);
+
+      await tester.tap(find.text('Wolof seul'));
+      await tester.pumpAndSettle();
+      expect(shown(tester), AudioMode.wolofOnly);
       expect(
         find.text('Écouter la traduction sans la récitation en arabe'),
         findsOneWidget,
       );
-      expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+      expect(await reciters.modeOf(_reciter.id), AudioMode.wolofOnly);
 
-      await tester.tap(find.byType(SwitchListTile));
-      await tester.pumpAndSettle();
-      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
-      expect(await reciters.isWolofOnly(_reciter.id), isTrue);
+      await tester.pumpWidget(item(_reciter, isSelected: false));
+      expect(find.byType(SegmentedButton<AudioMode>), findsNothing);
     });
 
-    testWidgets('has none for a reciter without cuts', (tester) async {
+    testWidgets('has none for a reciter heard in one way', (tester) async {
       await tester.pumpWidget(
         item(const Reciter(id: 'other', name: 'Other', arabicName: 'x')),
       );
-      expect(find.byType(Switch), findsNothing);
+      expect(find.byType(SegmentedButton<AudioMode>), findsNothing);
     });
   });
 
@@ -267,7 +284,7 @@ void main() {
       await tester.runAsync(pumpEventQueue);
       await tester.pump();
       expect(find.text('Wolof seul'), findsOneWidget);
-      expect(settings.state.isWolofOnly, isTrue);
+      expect(settings.state.audioMode, AudioMode.wolofOnly);
       expect(service.currentPlayingAudio!.wolofOnly, isTrue);
 
       await tester.tap(find.text('Wolof seul'));
@@ -302,7 +319,7 @@ void main() {
     expect(find.textContaining('Wolof seul'), findsNothing);
 
     await tester.runAsync(() async {
-      await settings.updateWolofOnly(_reciter, true);
+      await settings.updateAudioMode(_reciter, AudioMode.wolofOnly);
       await pumpEventQueue();
     });
     await tester.pump();

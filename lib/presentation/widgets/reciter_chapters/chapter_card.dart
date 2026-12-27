@@ -208,7 +208,15 @@ class _DownloadActions extends StatelessWidget {
 
     return BlocBuilder<AudioDownloadQueueCubit, AudioDownloadQueueState>(
       builder: (context, queueState) {
-        final task = queueState.taskFor(reciter.id, surahNumber);
+        final withWolof = context
+            .watch<QuranSettingsCubit>()
+            .state
+            .needsWolofOf(reciter.id);
+        final task = queueState.taskFor(
+          reciter.id,
+          surahNumber,
+          withWolof: withWolof,
+        );
         final isDownloading = task?.isDownloading == true;
         final isQueued = task?.isQueued == true;
         // A failed update leaves the former files, which can be deleted.
@@ -217,6 +225,7 @@ class _DownloadActions extends StatelessWidget {
         final queuePosition = queueState.queuedPositionFor(
           reciter.id,
           surahNumber,
+          withWolof: withWolof,
         );
 
         if (isDownloading) {

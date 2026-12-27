@@ -53,6 +53,9 @@ import 'presentation/cubits/theme_cubit.dart';
 import 'presentation/views/quiz/quiz_notification_taps.dart';
 import 'presentation/widgets/analytics/analytics_consent_prompt.dart';
 import 'presentation/widgets/seasonal/seasonal_theme_lifecycle.dart';
+import 'presentation/widgets/snackbar.dart';
+import 'data/datasources/audio_catalog_data_source.dart';
+import 'domain/entities/audio_mode.dart';
 import 'l10n/generated/app_localizations.dart';
 
 void main() async {
@@ -114,6 +117,12 @@ class MyApp extends StatelessWidget {
             getAyahAudiosUseCase: locator<GetAyahAudiosUseCase>(),
             audioPlayerService: locator<AudioPlayerService>(),
             downloadRepository: locator<DownloadRepository>(),
+            downloadQueue: locator<AudioDownloadQueueService>(),
+            wolofBytes: (surah) async =>
+                (await locator<AudioCatalogDataSource>().load())
+                    .byId(wolofArchiveId)
+                    ?.surahs[surah]
+                    ?.bytes,
           )..initialize(),
         ),
         BlocProvider(
@@ -185,12 +194,22 @@ class MyApp extends StatelessWidget {
                 },
               ),
               BlocListener<QuranSettingsCubit, QuranSettingsState>(
-                listenWhen: (previous, current) => !setEquals(
-                  previous.wolofOnlyReciters,
-                  current.wolofOnlyReciters,
+                // A reciter who has just joined the list changes nothing for
+                // the one being heard.
+                listenWhen: (previous, current) => current.audioModes.keys.any(
+                  (id) => previous.audioModeOf(id) != current.audioModeOf(id),
                 ),
                 listener: (context, _) =>
                     context.read<SurahMiniPlayerCubit>().reloadAudio(),
+              ),
+              BlocListener<QuranSettingsCubit, QuranSettingsState>(
+                listenWhen: (_, current) => current.withdrawnReciter != null,
+                listener: (_, state) => CustomSnackbar.showOverPages(
+                  AppRoutes.navigatorKey,
+                  (localizations) => localizations.reciterNoLongerAvailable(
+                    state.withdrawnReciter!,
+                  ),
+                ),
               ),
             ],
             child: SeasonalThemeLifecycle(

@@ -41,6 +41,7 @@ class AudioAnalytics {
         current != null &&
         info.surahNumber == current.surahNumber &&
         info.reciterId == current.reciterId &&
+        info.mode == current.mode &&
         kind == _kind) {
       return;
     }
@@ -66,6 +67,7 @@ class AudioAnalytics {
     _service().logEvent(AnalyticsEvents.audioSurahComplete, {
       'surah': event.surah,
       'reciter': event.reciterId,
+      'mode': event.mode.key,
     });
   }
 
@@ -94,6 +96,7 @@ class AudioAnalytics {
   Map<String, Object?> _parameters(PlayingAudioInfo info) => {
     'surah': info.surahNumber,
     'reciter': info.reciterId,
+    'mode': info.mode.key,
     'kind': _kind,
   };
 }

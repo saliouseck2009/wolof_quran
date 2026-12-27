@@ -1441,19 +1441,19 @@ abstract class AppLocalizations {
   /// Menu title for audio and tafsir authors
   ///
   /// In en, this message translates to:
-  /// **'Audio & Tafsir Authors'**
+  /// **'Audio & Reciters'**
   String get audioAndReciters;
 
   /// Subtitle for audio and tafsir authors menu item
   ///
   /// In en, this message translates to:
-  /// **'Manage tafsir authors and download audio'**
+  /// **'Choose a reciter and download audio'**
   String get manageRecitersAndDownloadAudio;
 
   /// Value text for audio and tafsir authors item
   ///
   /// In en, this message translates to:
-  /// **'View available tafsir authors'**
+  /// **'View available reciters'**
   String get viewAvailableReciters;
 
   /// Fallback text when value is unknown
@@ -1465,13 +1465,13 @@ abstract class AppLocalizations {
   /// Title for tafsir author list page
   ///
   /// In en, this message translates to:
-  /// **'Available Tafsir Authors'**
+  /// **'Available Reciters'**
   String get availableReciters;
 
   /// Headline for tafsir author loading error
   ///
   /// In en, this message translates to:
-  /// **'Error loading tafsir authors'**
+  /// **'Error loading reciters'**
   String get errorLoadingReciters;
 
   /// Retry button label
@@ -1483,19 +1483,19 @@ abstract class AppLocalizations {
   /// Headline when no tafsir authors found
   ///
   /// In en, this message translates to:
-  /// **'No tafsir authors available'**
+  /// **'No reciters available'**
   String get noRecitersAvailable;
 
   /// Subtitle when no tafsir authors available
   ///
   /// In en, this message translates to:
-  /// **'Check back later for available tafsir authors'**
+  /// **'Check back later for available reciters'**
   String get checkBackLaterReciters;
 
   /// Action to select a tafsir author
   ///
   /// In en, this message translates to:
-  /// **'Select Tafsir Author'**
+  /// **'Choose a reciter'**
   String get selectReciter;
 
   /// Hint text for tafsir author selection
@@ -1507,7 +1507,7 @@ abstract class AppLocalizations {
   /// Badge for currently selected tafsir author
   ///
   /// In en, this message translates to:
-  /// **'Default Tafsir Author'**
+  /// **'Default reciter'**
   String get defaultReciter;
 
   /// Badge for available reciter
@@ -1519,7 +1519,7 @@ abstract class AppLocalizations {
   /// Snackbar when user selects a tafsir author
   ///
   /// In en, this message translates to:
-  /// **'Selected {name} as default tafsir author'**
+  /// **'{name} is now the default reciter'**
   String selectedAsDefaultReciter(String name);
 
   /// Title for surah audio downloads page
@@ -1531,7 +1531,7 @@ abstract class AppLocalizations {
   /// Message when no tafsir author chosen
   ///
   /// In en, this message translates to:
-  /// **'No tafsir author selected'**
+  /// **'No reciter selected'**
   String get noReciterSelected;
 
   /// Generic change button label
@@ -1915,7 +1915,7 @@ abstract class AppLocalizations {
   /// Tooltip of the button of the full-screen player
   ///
   /// In en, this message translates to:
-  /// **'Switch between “Wolof only” and “Arabic and Wolof”'**
+  /// **'Change what you hear'**
   String get changeAudioContent;
 
   /// Option to play only the chosen verse
@@ -4166,6 +4166,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio of surah {surah} updated'**
   String surahAudioUpdated(String surah);
+
+  /// No description provided for @quranAndWolof.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran and Wolof'**
+  String get quranAndWolof;
+
+  /// No description provided for @quranOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran only'**
+  String get quranOnly;
+
+  /// No description provided for @arabicAndWolofDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The imam\'s recitation, then his explanation in Wolof'**
+  String get arabicAndWolofDescription;
+
+  /// No description provided for @quranAndWolofDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Each verse, then its explanation in Wolof by Imam Sarr'**
+  String get quranAndWolofDescription;
+
+  /// No description provided for @quranOnlyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The recitation, without explanation'**
+  String get quranOnlyDescription;
+
+  /// No description provided for @recitersSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciters'**
+  String get recitersSection;
+
+  /// No description provided for @recitersCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations: EveryAyah.com'**
+  String get recitersCredit;
+
+  /// No description provided for @reciterWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer offered'**
+  String get reciterWithdrawn;
+
+  /// No description provided for @reciterNoLongerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer offered. You are listening to Imam Sarr again.'**
+  String reciterNoLongerAvailable(String name);
+
+  /// No description provided for @wolofMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The recitation is on your phone, but not yet the explanation in Wolof of this surah.'**
+  String get wolofMissing;
+
+  /// No description provided for @downloadWolof.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Wolof'**
+  String get downloadWolof;
+
+  /// No description provided for @downloadWolofSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Wolof · {megabytes} MB'**
+  String downloadWolofSize(int megabytes);
+
+  /// No description provided for @listenInArabicThisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen in Arabic this time'**
+  String get listenInArabicThisTime;
+
+  /// No description provided for @shareVideoArabicOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Video in Arabic only'**
+  String get shareVideoArabicOnly;
+
+  /// No description provided for @shareVideoVoiceNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing a video is not allowed with the voice of {name}. You can share the picture, or make the video with Imam Sarr\'s audio.'**
+  String shareVideoVoiceNotAllowed(String name);
+
+  /// No description provided for @shareVideoWithImamSarr.
+  ///
+  /// In en, this message translates to:
+  /// **'Video with Imam Sarr'**
+  String get shareVideoWithImamSarr;
 }
 
 class _AppLocalizationsDelegate

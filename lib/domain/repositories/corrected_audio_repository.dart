@@ -6,8 +6,14 @@ abstract class CorrectedAudioRepository {
   /// the Quran. Reads the files, never the network.
   Future<List<CorrectedSurahAudio>> outdatedSurahs(String reciterId);
 
-  /// The surahs for which the person closed the message.
-  Future<Set<int>> dismissedSurahs(String reciterId);
+  /// The surahs among [outdated] for which the person closed the message.
+  Future<Set<int>> dismissedSurahs(
+    String reciterId,
+    List<CorrectedSurahAudio> outdated,
+  );
 
-  Future<void> dismiss(String reciterId, Iterable<int> surahNumbers);
+  Future<void> dismiss(
+    String reciterId,
+    Iterable<CorrectedSurahAudio> corrections,
+  );
 }

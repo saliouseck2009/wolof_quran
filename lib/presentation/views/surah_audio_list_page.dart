@@ -8,6 +8,7 @@ import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/audio_download_queue_service.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/corrected_surah_audio.dart';
 import '../../domain/entities/reciter.dart';
 import '../../domain/entities/queued_audio_download_task.dart';
@@ -24,6 +25,7 @@ import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_mini_player_cubit.dart';
 import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
+import '../widgets/audio_download_to_play_modal.dart';
 import '../widgets/corrected_audio_notice.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/seasonal/night_sky.dart';
@@ -49,7 +51,11 @@ class SurahAudioListPage extends StatelessWidget {
         }
 
         return KeyedSubtree(
-          key: ValueKey<String>('surah-audio-list-${selectedReciter.id}'),
+          // What is downloaded depends on what is heard.
+          key: ValueKey<String>(
+            'surah-audio-list-${selectedReciter.id}'
+            '-${quranSettingsState.audioMode.key}',
+          ),
           child: MultiBlocProvider(
             providers: [
               BlocProvider(
@@ -65,7 +71,10 @@ class SurahAudioListPage extends StatelessWidget {
                 ),
               ),
             ],
-            child: _SurahAudioListBody(reciter: selectedReciter),
+            child: _SurahAudioListBody(
+              reciter: selectedReciter,
+              withWolof: quranSettingsState.needsWolofOf(selectedReciter.id),
+            ),
           ),
         );
       },
@@ -141,7 +150,10 @@ class _NoReciterSelectedState extends StatelessWidget {
 class _SurahAudioListBody extends StatelessWidget {
   final Reciter reciter;
 
-  const _SurahAudioListBody({required this.reciter});
+  /// Whether a surah comes with the Wolof of Imam Sarr, another archive.
+  final bool withWolof;
+
+  const _SurahAudioListBody({required this.reciter, required this.withWolof});
 
   @override
   Widget build(BuildContext context) {
@@ -167,8 +179,8 @@ class _SurahAudioListBody extends StatelessWidget {
         ),
         BlocListener<AudioDownloadQueueCubit, AudioDownloadQueueState>(
           listenWhen: (previous, current) =>
-              previous.taskCountForReciter(reciter.id) !=
-              current.taskCountForReciter(reciter.id),
+              previous.taskCountForReciter(reciter.id, withWolof: withWolof) !=
+              current.taskCountForReciter(reciter.id, withWolof: withWolof),
           listener: (context, _) {
             context.read<ReciterChaptersBloc>().add(
               RefreshDownloadedSurahs(reciter.id),
@@ -183,10 +195,11 @@ class _SurahAudioListBody extends StatelessWidget {
           listenWhen: (previous, current) =>
               previous.completionVersion != current.completionVersion,
           listener: (context, queueState) {
-            final task = queueState.lastCompletedTask;
-            if (task == null || task.reciterId != reciter.id) {
-              return;
-            }
+            final task = queueState.completedSurahOf(
+              reciter.id,
+              withWolof: withWolof,
+            );
+            if (task == null) return;
             final translatedName = QuranSettingsCubit.getSurahNameInTranslation(
               task.surahNumber,
               translation,
@@ -211,10 +224,11 @@ class _SurahAudioListBody extends StatelessWidget {
           listenWhen: (previous, current) =>
               previous.failureVersion != current.failureVersion,
           listener: (context, queueState) {
-            final task = queueState.lastFailedTask;
-            if (task == null || task.reciterId != reciter.id) {
-              return;
-            }
+            final task = queueState.failedSurahOf(
+              reciter.id,
+              withWolof: withWolof,
+            );
+            if (task == null) return;
             CustomSnackbar.showErrorSnackbar(
               context,
               localizations.downloadFailedShort,
@@ -308,6 +322,7 @@ class _SurahAudioListBody extends StatelessWidget {
                         final task = queueState.taskFor(
                           reciter.id,
                           surahNumber,
+                          withWolof: withWolof,
                         );
                         return task == null || task.isFailed
                             ? correction
@@ -370,6 +385,7 @@ class _SurahAudioListBody extends StatelessWidget {
                                     final queueTask = queueState.taskFor(
                                       reciter.id,
                                       surahNumber,
+                                      withWolof: withWolof,
                                     );
                                     final isDownloading =
                                         queueTask?.status ==
@@ -386,6 +402,7 @@ class _SurahAudioListBody extends StatelessWidget {
                                         .queuedPositionFor(
                                           reciter.id,
                                           surahNumber,
+                                          withWolof: withWolof,
                                         );
                                     final isNowPlaying =
                                         playerState.hasActiveSurah &&
@@ -457,7 +474,11 @@ class _SurahAudioListBody extends StatelessWidget {
     if (queueState.hasActiveOrQueuedForReciter(reciter.id)) {
       return;
     }
-    final existingTaskForFirst = queueState.taskFor(reciter.id, 1);
+    final existingTaskForFirst = queueState.taskFor(
+      reciter.id,
+      1,
+      withWolof: withWolof,
+    );
     if (existingTaskForFirst?.isFailed == true) {
       return;
     }
@@ -968,9 +989,9 @@ class _SurahTrackTile extends StatelessWidget {
     );
   }
 
-  Future<void> _play(BuildContext context) async {
+  Future<void> _play(BuildContext context, {AudioMode? mode}) async {
     final audioMgmt = context.read<AudioManagementCubit>();
-    await audioMgmt.loadAyahAudios(reciterId, surahNumber);
+    await audioMgmt.loadAyahAudios(reciterId, surahNumber, mode: mode);
     if (!context.mounted) return;
 
     await audioMgmt.playSurahPlaylist(
@@ -978,6 +999,7 @@ class _SurahTrackTile extends StatelessWidget {
       surahNumber,
       surahName: surahNameTranslated,
       startAyahIndex: 0,
+      mode: mode,
     );
     if (!context.mounted) return;
 
@@ -999,6 +1021,30 @@ class _SurahTrackTile extends StatelessWidget {
             ? localizations.surahDownloadAlreadyInProgress
             : localizations.downloadInProgress,
         duration: 2,
+      );
+      return;
+    }
+
+    // Only the Wolof is missing: the recitation can be heard already.
+    final wolof = await context.read<AudioManagementCubit>().missingWolof(
+      reciterId,
+      surahNumber,
+    );
+    if (!context.mounted) return;
+    if (wolof.isMissing) {
+      final choice = await showAudioDownloadToPlayModal(
+        context: context,
+        reciterId: reciterId,
+        surahNumber: surahNumber,
+        surahName: surahNameTranslated,
+        isAvailableRemotely: isAvailableRemotely,
+      );
+      if (!context.mounted || choice == AudioDownloadChoice.dismissed) return;
+      await _play(
+        context,
+        mode: choice == AudioDownloadChoice.arabicThisTime
+            ? AudioMode.arabicOnly
+            : null,
       );
       return;
     }
@@ -1059,9 +1105,20 @@ Future<void> _updateCorrectedAudio(
   if (!context.mounted) return;
   final canProceed = await DownloadNetworkGuard.confirmManualDownload(context);
   if (!canProceed || !context.mounted) return;
-  await context.read<AudioDownloadQueueCubit>().enqueueUpdates(reciterId, [
-    for (final correction in corrections) correction.surahNumber,
-  ], mobileDataAllowed: !onWifi);
+  final queue = context.read<AudioDownloadQueueCubit>();
+  // The recitation, its Wolof, or both: each archive has its own version.
+  final surahsOf = <String, List<int>>{};
+  for (final correction in corrections) {
+    final archives = correction.versions.isEmpty
+        ? [reciterId]
+        : correction.versions.keys;
+    for (final id in archives) {
+      (surahsOf[id] ??= []).add(correction.surahNumber);
+    }
+  }
+  for (final MapEntry(:key, :value) in surahsOf.entries) {
+    await queue.enqueueUpdates(key, value, mobileDataAllowed: !onWifi);
+  }
 }
 
 // ── Sub-widgets ───────────────────────────────────────────────────────────────

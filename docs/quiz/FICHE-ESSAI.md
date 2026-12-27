@@ -28,6 +28,20 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Liste des récitateurs : allumer « Wolof seul » sous Imam Sarr, puis écouter une sourate. Plus de récitation en arabe.
 - [ ] Grand lecteur : le petit bouton change de mode, et le verset en cours reprend à son début.
 
+## Plusieurs récitateurs (15 min par téléphone, pas encore dans « Quiz TEST »)
+
+À faire quand Basfar sera ouvert dans l'app de test. En Wi-Fi, avec 300 Mo libres.
+
+- [ ] Paramètres du Coran, « Audio et récitateurs » : choisir Abdullah Basfar, en « Coran et wolof ».
+- [ ] Télécharger Al-Baqara (125 Mo). **Fermer l'app quand le cercle a dépassé la moitié**, puis la rouvrir : le téléchargement reprend sans tout refaire.
+- [ ] Lire Al-Baqara : noter le temps avant d'entendre le premier verset. Est-ce acceptable ?
+- [ ] Chaque verset : Basfar, puis Imam Sarr en wolof, **sans mot coupé ni clic entre les deux**.
+- [ ] Mode avion, écran éteint, cinq minutes : la lecture continue.
+- [ ] Grand lecteur : passer en « Coran seul » pendant la lecture. Le verset en cours reprend.
+- [ ] Le volume des deux voix est confortable, au casque et sur le haut-parleur.
+- [ ] Partager un verset en vidéo : on entend tout, jusqu'au dernier mot.
+- [ ] Revenir à Imam Sarr : ses sourates déjà téléchargées sont toujours là.
+
 ## Nouveautés du 24/12 (sur deux jours)
 
 **Les animations (10 min, sur les deux téléphones)**

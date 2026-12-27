@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import '../../domain/entities/audio_mode.dart';
+import '../../domain/entities/queued_audio_download_task.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../domain/usecases/download_surah_audio_usecase.dart';
 import '../../domain/usecases/get_surah_audio_status_usecase.dart';
 import '../../domain/usecases/get_ayah_audios_usecase.dart';
 import '../../domain/repositories/download_repository.dart';
+import '../../core/services/audio_download_queue_service.dart';
 import '../../core/services/audio_player_service.dart';
 import '../../domain/repositories/audio_repository.dart';
 import '../../service_locator.dart';
@@ -212,6 +215,13 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
   final DownloadRepository downloadRepository;
   final AudioRepository _audioRepository = locator<AudioRepository>();
 
+  /// Downloads the voices that may need two archives. Imam Sarr keeps the
+  /// direct way.
+  final AudioDownloadQueueService? downloadQueue;
+
+  /// Size of the Wolof of a surah, when the catalogue tells it.
+  final Future<int?> Function(int surahNumber)? wolofBytes;
+
   StreamSubscription<double>? _downloadStreamSubscription;
 
   AudioManagementCubit({
@@ -220,7 +230,42 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     required this.getAyahAudiosUseCase,
     required this.audioPlayerService,
     required this.downloadRepository,
+    this.downloadQueue,
+    this.wolofBytes,
   }) : super(AudioManagementInitial());
+
+  /// Whether only the Wolof of this surah is missing, so that it can be heard
+  /// in Arabic meanwhile, and how much there is to download. [mode] is a way
+  /// to hear the reciter that is not his setting yet.
+  Future<({bool isMissing, int? bytes})> missingWolof(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
+    if (reciterId == imamSarrId) return (isMissing: false, bytes: null);
+    try {
+      final surah = await downloadRepository.getDownloadedSurah(
+        reciterId,
+        surahNumber,
+      );
+      final isMissing =
+          surah != null &&
+          (surah.isWolofMissing ||
+              surah.isComplete &&
+                  mode != null &&
+                  needsWolofArchive(reciterId, mode) &&
+                  !await downloadRepository.isSurahDownloaded(
+                    wolofArchiveId,
+                    surahNumber,
+                  ));
+      if (isMissing) {
+        return (isMissing: true, bytes: await wolofBytes?.call(surahNumber));
+      }
+    } catch (e) {
+      log('Missing Wolof not checked: $e');
+    }
+    return (isMissing: false, bytes: null);
+  }
 
   @override
   Future<void> close() {
@@ -240,7 +285,75 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     } catch (e) {
       log('Failed to remove download record: $e');
     }
+    if (reciterId != imamSarrId) await _deleteUnusedWolof(surahNumber);
     await refreshSurahStatus(reciterId, surahNumber);
+  }
+
+  /// The Wolof is shared: it goes with the last reciter who used it.
+  Future<void> _deleteUnusedWolof(int surahNumber) async {
+    try {
+      if (await _audioRepository.hasOtherReciter(surahNumber)) return;
+      await _audioRepository.deleteSurahAudio(wolofArchiveId, surahNumber);
+      await downloadRepository.removeSurahDownload(wolofArchiveId, surahNumber);
+    } catch (e) {
+      log('Failed to delete the Wolof of surah $surahNumber: $e');
+    }
+  }
+
+  /// Follows in this cubit a surah downloaded by the queue: it goes on there
+  /// if the app is closed.
+  Future<void> _downloadThroughQueue(
+    AudioDownloadQueueService queue,
+    String reciterId,
+    int surahNumber,
+    AudioMode? mode,
+  ) async {
+    final (statuses, audios) = switch (state) {
+      AudioManagementLoaded(:final surahStatusMap, :final ayahAudiosMap) => (
+        surahStatusMap,
+        ayahAudiosMap,
+      ),
+      _ => (
+        const <String, SurahAudioStatus>{},
+        const <String, List<AyahAudio>>{},
+      ),
+    };
+    void show(double progress) => emit(
+      AudioDownloading(
+        reciterId: reciterId,
+        surahNumber: surahNumber,
+        progress: progress,
+        previousSurahStatusMap: statuses,
+        previousAyahAudiosMap: audios,
+      ),
+    );
+
+    show(0);
+    try {
+      final archives = mode == null
+          ? await queue.archivesOf(reciterId)
+          : archivesFor(reciterId, mode);
+      final withWolof = archives.length > 1;
+      await queue.enqueue(reciterId, surahNumber, archives: archives);
+      await for (final tasks in queue.tasks) {
+        if (isClosed) return;
+        final task = surahDownload(
+          tasks,
+          reciterId,
+          surahNumber,
+          withWolof: withWolof,
+        );
+        if (task == null) break;
+        if (task.isFailed) {
+          emit(AudioManagementError(task.error ?? ''));
+          return;
+        }
+        show(task.progress);
+      }
+      await refreshSurahStatus(reciterId, surahNumber);
+    } catch (e) {
+      if (!isClosed) emit(AudioManagementError(e.toString()));
+    }
   }
 
   /// Initialize with empty data
@@ -248,8 +361,12 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     emit(const AudioManagementLoaded(surahStatusMap: {}, ayahAudiosMap: {}));
   }
 
-  /// Download surah audio
-  Future<void> downloadSurahAudio(String reciterId, int surahNumber) async {
+  /// Download surah audio, with what [mode] needs, or the setting without it
+  Future<void> downloadSurahAudio(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     final currentState = state;
     if (currentState is AudioDownloading) {
       final isSameSurah =
@@ -262,6 +379,11 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
                   '${currentState.reciterId}/${currentState.surahNumber} is already downloading',
       );
       return;
+    }
+
+    final queue = downloadQueue;
+    if (queue != null && reciterId != imamSarrId) {
+      return _downloadThroughQueue(queue, reciterId, surahNumber, mode);
     }
 
     final hasDownloadLock = downloadRepository.tryStartSurahDownload(
@@ -480,8 +602,12 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     }
   }
 
-  /// Load ayah audios for a surah
-  Future<void> loadAyahAudios(String reciterId, int surahNumber) async {
+  /// Load ayah audios for a surah, in [mode] for this time or as set
+  Future<void> loadAyahAudios(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     try {
       final currentState = state;
       if (currentState is AudioManagementLoaded) {
@@ -489,15 +615,19 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
           params: GetAyahAudiosParams(
             reciterId: reciterId,
             surahNumber: surahNumber,
+            mode: mode,
           ),
         );
 
+        // Preparing the files takes a moment: a download may have started.
+        final latest = state;
+        if (isClosed || latest is! AudioManagementLoaded) return;
         final updatedAyahAudiosMap = Map<String, List<AyahAudio>>.from(
-          currentState.ayahAudiosMap,
+          latest.ayahAudiosMap,
         );
         updatedAyahAudiosMap['${reciterId}_$surahNumber'] = ayahAudios;
 
-        emit(currentState.copyWith(ayahAudiosMap: updatedAyahAudiosMap));
+        emit(latest.copyWith(ayahAudiosMap: updatedAyahAudiosMap));
       }
     } catch (e) {
       emit(AudioManagementError('Failed to load ayah audios: ${e.toString()}'));
@@ -525,6 +655,7 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     int surahNumber, {
     String? surahName,
     int startAyahIndex = 0,
+    AudioMode? mode,
   }) async {
     try {
       final currentState = state;
@@ -551,6 +682,7 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
             final warmedAyahs = await _audioRepository.getAyahAudios(
               reciterId,
               surahNumber,
+              mode: mode,
             );
             ayahDurations = warmedAyahs.map((audio) => audio.duration).toList();
 

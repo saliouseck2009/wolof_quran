@@ -1,4 +1,6 @@
 // The mastery path by ear on screen (PROPOSITION-MAITRISE-OREILLE.md).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -58,14 +60,22 @@ void main() {
         ),
       );
 
-  /// Lets a write started by the page end.
+  /// Lets a write started by the page end, however slow the computer is: the
+  /// database takes its transactions in order, so ours comes last.
   Future<void> written(WidgetTester tester) async {
-    for (var i = 0; i < 20; i++) {
+    var isDone = false;
+    for (var i = 0; i < 20 || (!isDone && i < 1000); i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 5)),
       );
       await tester.pump(const Duration(milliseconds: 5));
+      if (i == 10) {
+        unawaited(
+          h.database.db.transaction((_) async {}).then((_) => isDone = true),
+        );
+      }
     }
+    expect(isDone, isTrue);
   }
 
   Future<void> openSurah(WidgetTester tester, [int surah = 112]) async {

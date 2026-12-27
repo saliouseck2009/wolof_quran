@@ -10,6 +10,7 @@ import 'package:wolof_quran/data/datasources/audio_local_data_source.dart';
 import 'package:wolof_quran/data/datasources/corrected_audio_data_source.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
 import 'package:wolof_quran/data/repositories/corrected_audio_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/corrected_surah_audio.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 
 class _Downloads implements DownloadRepository {
@@ -117,11 +118,15 @@ void main() {
   });
 
   test('remembers the messages closed', () async {
-    expect(await repository.dismissedSurahs('imamsarr'), isEmpty);
-    await repository.dismiss('imamsarr', [17, 19]);
-    await repository.dismiss('imamsarr', [83]);
-    expect(await repository.dismissedSurahs('imamsarr'), {17, 19, 83});
-    expect(await repository.dismissedSurahs('someone'), isEmpty);
+    CorrectedSurahAudio of(int surah) =>
+        CorrectedAudioDataSource.correctionOf('imamsarr', surah)!;
+    final all = [of(17), of(19), of(83)];
+    expect(await repository.dismissedSurahs('imamsarr', all), isEmpty);
+    await repository.dismiss('imamsarr', [of(17), of(19)]);
+    expect(await repository.dismissedSurahs('imamsarr', all), {17, 19});
+    await repository.dismiss('imamsarr', [of(83)]);
+    expect(await repository.dismissedSurahs('imamsarr', all), {17, 19, 83});
+    expect(await repository.dismissedSurahs('someone', all), isEmpty);
   });
 
   test('no verse of the current archives has an old size', () {

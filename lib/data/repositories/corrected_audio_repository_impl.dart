@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/entities/corrected_surah_audio.dart';
 import '../../domain/repositories/corrected_audio_repository.dart';
 import '../../domain/repositories/download_repository.dart';
+import '../datasources/audio_catalog_data_source.dart';
 import '../datasources/audio_local_data_source.dart';
 import '../datasources/corrected_audio_data_source.dart';
 
@@ -13,7 +14,19 @@ class CorrectedAudioRepositoryImpl implements CorrectedAudioRepository {
   final DownloadRepository _downloads;
   final AudioLocalDataSource _audio;
 
-  CorrectedAudioRepositoryImpl(this._downloads, this._audio);
+  /// The versions online of the voices besides the recordings of Imam Sarr.
+  final AudioCatalogDataSource? _catalog;
+
+  /// What a surah of a reciter needs, in the way he is heard now.
+  final Future<List<String>> Function(String reciterId)? _archivesOf;
+
+  CorrectedAudioRepositoryImpl(
+    this._downloads,
+    this._audio, {
+    AudioCatalogDataSource? catalog,
+    Future<List<String>> Function(String reciterId)? archivesOf,
+  }) : _catalog = catalog,
+       _archivesOf = archivesOf;
 
   static String _dismissedKey(String reciterId) =>
       'corrected_audio_dismissed_$reciterId';
@@ -21,7 +34,7 @@ class CorrectedAudioRepositoryImpl implements CorrectedAudioRepository {
   @override
   Future<List<CorrectedSurahAudio>> outdatedSurahs(String reciterId) async {
     final corrections = CorrectedAudioDataSource.corrections[reciterId];
-    if (corrections == null) return const [];
+    if (corrections == null) return _newerSurahs(reciterId);
 
     final downloaded = {
       for (final surah in await _downloads.getDownloadedSurahs(reciterId))
@@ -47,22 +60,65 @@ class CorrectedAudioRepositoryImpl implements CorrectedAudioRepository {
     return outdated;
   }
 
+  /// The archives of the catalogue tell their version.
+  Future<List<CorrectedSurahAudio>> _newerSurahs(String reciterId) async {
+    final catalog = await _catalog?.load();
+    if (catalog == null) return const [];
+    final surahs = <int, CorrectedSurahAudio>{};
+    for (final id in await _archivesOf?.call(reciterId) ?? [reciterId]) {
+      final online = catalog.byId(id)?.surahs ?? const {};
+      for (final surah in await _downloads.getDownloadedSurahs(id)) {
+        final latest = online[surah.surahNumber];
+        if (!surah.isComplete || latest == null) continue;
+        final received = await _audio.receivedVersion(id, surah.surahNumber);
+        if (received == null || received >= latest.version) continue;
+        final other = surahs[surah.surahNumber];
+        surahs[surah.surahNumber] = CorrectedSurahAudio(
+          surahNumber: surah.surahNumber,
+          megabytes: (other?.megabytes ?? 0) + (latest.bytes / 1e6).ceil(),
+          versions: {...?other?.versions, id: latest.version},
+        );
+      }
+    }
+    return [for (final surah in surahs.keys.toList()..sort()) surahs[surah]!];
+  }
+
+  /// `67`, or `67:wolof-imamsarr:2`: closing the message about one version says
+  /// nothing about the next one.
+  static List<String> _marksOf(CorrectedSurahAudio correction) => [
+    if (correction.versions.isEmpty) '${correction.surahNumber}',
+    for (final MapEntry(:key, :value) in correction.versions.entries)
+      '${correction.surahNumber}:$key:$value',
+  ];
+
+  Future<List<String>> _marks(String reciterId) async =>
+      (await SharedPreferences.getInstance()).getStringList(
+        _dismissedKey(reciterId),
+      ) ??
+      const [];
+
   @override
-  Future<Set<int>> dismissedSurahs(String reciterId) async {
-    final prefs = await SharedPreferences.getInstance();
+  Future<Set<int>> dismissedSurahs(
+    String reciterId,
+    List<CorrectedSurahAudio> outdated,
+  ) async {
+    final marks = {...await _marks(reciterId)};
     return {
-      for (final surah
-          in prefs.getStringList(_dismissedKey(reciterId)) ?? const <String>[])
-        ?int.tryParse(surah),
+      for (final correction in outdated)
+        if (_marksOf(correction).every(marks.contains)) correction.surahNumber,
     };
   }
 
   @override
-  Future<void> dismiss(String reciterId, Iterable<int> surahNumbers) async {
-    final all = {...await dismissedSurahs(reciterId), ...surahNumbers};
+  Future<void> dismiss(
+    String reciterId,
+    Iterable<CorrectedSurahAudio> corrections,
+  ) async {
+    final marks = {
+      ...await _marks(reciterId),
+      for (final correction in corrections) ..._marksOf(correction),
+    };
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_dismissedKey(reciterId), [
-      for (final surah in all) '$surah',
-    ]);
+    await prefs.setStringList(_dismissedKey(reciterId), marks.toList());
   }
 }

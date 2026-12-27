@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/reading/local_date.dart';
 import '../../../core/services/reminder_audio.dart';
-import '../../../data/datasources/reciter_local_data_source.dart';
+import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/reminder_repository.dart';
 import '../../../service_locator.dart';
@@ -45,9 +45,8 @@ class ReminderServices {
     BuildContext context,
     int surah,
   ) async {
-    final reciterId = await locator<ReciterLocalDataSource>()
-        .getSelectedReciterId();
-    if (reciterId == null || !context.mounted) return false;
+    // The explanation in Wolof, whoever recites the Quran in the app.
+    const reciterId = imamSarrId;
     var remote = true;
     try {
       remote = context.read<AudioAvailabilityCubit>().state.isSurahAvailable(
@@ -57,7 +56,7 @@ class ReminderServices {
     } catch (_) {
       // No availability known here: offer the download anyway.
     }
-    return showAudioDownloadToPlayModal(
+    final choice = await showAudioDownloadToPlayModal(
       context: context,
       reciterId: reciterId,
       surahNumber: surah,
@@ -67,5 +66,6 @@ class ReminderServices {
       ),
       isAvailableRemotely: remote,
     );
+    return choice == AudioDownloadChoice.downloaded;
   }
 }

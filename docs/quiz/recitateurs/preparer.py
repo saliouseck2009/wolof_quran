@@ -6,6 +6,10 @@ end to end with the Wolof of the imam. Needs Python 3 and ffmpeg.
   preparer.py wolof 1 36              fichiers/wolof-imamsarr/001/001-001.mp3 …
   preparer.py coller basfar 1 36      fichiers/basfar+wolof/… as the app will do it
 
+  preparer.py archives basfar 1 36    fichiers/archives/basfar/001.zip …
+  preparer.py catalogue               fichiers/archives/availability.json, from the
+                                      archives made and voix.json: never by hand
+
 Without a surah: all of them. `--versets 2:1 2:282` takes only these verses.
 `--egaliser 0.5` also brings the verses of a surah closer to each other.
 
@@ -15,11 +19,13 @@ are a right mp3. They carry no header at all: an « Info » frame gives the leng
 of its own file, and a player would believe it for the two together.
 """
 import argparse
+import json
 import math
 import re
 import statistics
 import subprocess
 import sys
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -30,6 +36,8 @@ from couper import AUDIO, ONE_EAR, verses  # noqa: E402
 from isoler import CUTS, graph  # noqa: E402
 
 SOURCES, OUT = HERE / "sources", HERE / "fichiers"
+ARCHIVES = OUT / "archives"
+RELEASES = "https://github.com/saliouseck2009/wolof_quran_content/releases/download"
 WOLOF = "wolof-imamsarr"
 FORMAT = ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k",
           "-reservoir", "0", "-write_xing", "0", "-id3v2_version", "0",
@@ -41,6 +49,9 @@ LOUDNESS = -16.0  # LUFS, close to what the Wolof already has
 PEAK = 0.89  # -1 dB
 REST = 0.45  # seconds between the recitation and what follows
 QUIET = "-50dB"
+
+# Seconds to take off the end of a source: a stray sound after the voice.
+STRAY = {("basfar", 2, 115): 0.12}
 
 # The basmala opens the surahs, but the first (it is its verse 1) and the ninth.
 BASMALA = (1, 1)
@@ -64,10 +75,12 @@ def loudness(source, filters):
     return (level if level > -60 else None), int(h) * 3600 + int(m) * 60 + float(s)
 
 
-def recitation(_):
+def recitation(key, name=None):
     """The silences around the verse go, a same rest follows it."""
+    stray = STRAY.get((name, *key))
+    cut = f"areverse,atrim=start={stray},asetpts=PTS-STARTPTS,areverse," if stray else ""
     trim = f"silenceremove=start_periods=1:start_silence={{}}:start_threshold={QUIET}"
-    return (f"[0:a]pan=mono|c0=0.5*c0+0.5*c1,aresample={RATE},{trim.format(0.05)},"
+    return (f"[0:a]pan=mono|c0=0.5*c0+0.5*c1,aresample={RATE},{cut}{trim.format(0.05)},"
             f"areverse,{trim.format(0.15)},afade=t=in:d=0.02,areverse,"
             f"apad=pad_dur={REST - 0.15}[o]")
 
@@ -170,16 +183,70 @@ def join(voice, surah, ayahs):
     print(f"{voice}+wolof {surah}: joined", flush=True)
 
 
+def archive(voice, surah, ayahs):
+    """NNN.zip: every verse, and nothing else. An mp3 does not get smaller."""
+    folder = OUT / voice / f"{surah:03d}"
+    names = [f"{surah:03d}-{ayah:03d}.mp3" for ayah in ayahs]
+    if voice != WOLOF and surah not in WITHOUT_BASMALA:
+        names.insert(0, f"{surah:03d}-000.mp3")
+    found = sorted(path.name for path in folder.glob("*.mp3"))
+    if found != names:
+        raise SystemExit(f"{folder}: {sorted(set(found) ^ set(names))[:5]} missing or unexpected")
+    target = ARCHIVES / voice / f"{surah:03d}.zip"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as out:
+        for name in names:
+            check(folder / name)
+            # Without the date, the same files always give the same archive.
+            out.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)),
+                         (folder / name).read_bytes())
+
+
+def catalogue(online):
+    """The entries of the app for the archives made here, after those already
+    online of other voices. `corrected` of voix.json holds the surahs whose
+    archive was replaced, with their new version."""
+    voices = json.loads((HERE / "voix.json").read_text(encoding="utf-8"))
+    entries = []
+    for name, voice in voices.items():
+        made = {int(p.stem): p.stat().st_size for p in (ARCHIVES / name).glob("*.zip")}
+        if not made:
+            continue
+        entry = {"id": name, "name": voice["name"], "arabicName": voice["arabicName"],
+                 "content": voice["content"]}
+        if voice["content"] == "arabic":
+            entry["allowVideoExport"] = voice["allowVideoExport"]
+        entry |= {"baseUrl": f"{RELEASES}/{voice['release']}",
+                  "catalogVersion": voice["catalogVersion"],
+                  "availableSurahs": sorted(made),
+                  "surahs": {str(s): {"bytes": made[s],
+                                      "version": voice["corrected"].get(str(s), 1)}
+                             for s in sorted(made)}}
+        entries.append(entry)
+        print(f"{name}: {len(made)} surahs, {sum(made.values()) / 1e6:.0f} MB")
+    ours = {entry["id"] for entry in entries}
+    result = json.loads(Path(online).read_text(encoding="utf-8")) if online else \
+        {"schemaVersion": 1, "reciters": []}
+    result["reciters"] = [r for r in result["reciters"] if r["id"] not in ours] + entries
+    ARCHIVES.mkdir(parents=True, exist_ok=True)
+    (ARCHIVES / "availability.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["voix", "wolof", "coller"])
+    parser.add_argument("what", choices=["voix", "wolof", "coller", "archives",
+                                         "catalogue"])
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--versets", nargs="+", default=[])
     parser.add_argument("--egaliser", type=float, default=0.0)
     parser.add_argument("--dossier", help="another folder name, to compare settings")
+    parser.add_argument("--en-ligne", help="the availability.json online, to add to")
     args = parser.parse_args()
     rest = list(args.rest)
+    if args.what == "catalogue":
+        return catalogue(args.en_ligne)
     voice = WOLOF if args.what == "wolof" else rest.pop(0)
 
     wanted = {}
@@ -196,12 +263,15 @@ def main():
 
     for surah, ayahs in wanted.items():
         if args.what == "voix":
-            prepare(voice, surah, ayahs, voice_source, recitation, args.egaliser,
+            prepare(voice, surah, ayahs, voice_source,
+                    lambda key: recitation(key, voice), args.egaliser,
                     args.dossier or voice)
         elif args.what == "wolof":
             prepare(WOLOF, surah, ayahs, wolof_source,
                     lambda key: graph(CUTS[str(key[0])]["versets"][str(key[1])]["wolof"]),
                     args.egaliser, WOLOF)
+        elif args.what == "archives":
+            archive(voice, surah, ayahs)
         else:
             join(args.dossier or voice, surah, ayahs)
 

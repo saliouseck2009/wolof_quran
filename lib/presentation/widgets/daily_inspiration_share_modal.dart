@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -16,6 +17,7 @@ import '../../core/config/theme/seasonal_theme.dart';
 import '../../core/services/verse_video_builder.dart';
 import 'package:wolof_quran/core/mushaf/mushaf_theme.dart';
 import 'package:wolof_quran/core/utils/constants/constants.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../blocs/mushaf/mushaf_bloc.dart';
@@ -97,8 +99,13 @@ class _DailyInspirationShareModalState
   late int _lastVerse = widget.verseNumber;
   late int _previewVerse = widget.verseNumber;
 
-  /// Audios of the surah for the selected reciter, once loaded.
+  /// Audios of the surah for the reciter of the video, once loaded.
   List<AyahAudio>? _surahAudios;
+
+  /// For this video only: Imam Sarr instead of a voice that may not be shared,
+  /// or the recitation while its Wolof is missing.
+  String? _videoReciterId;
+  AudioMode? _videoMode;
   final Map<String, Duration> _probedDurations = {};
 
   /// Audios of the selected verses; `null` until loaded, or when the
@@ -1198,6 +1205,8 @@ class _DailyInspirationShareModalState
   Future<void> _shareVideo() async {
     if (_checkingVideoAudio) return;
     _checkingVideoAudio = true;
+    _videoReciterId = null;
+    _videoMode = null;
     final bool canBuild;
     try {
       canBuild = await _ensureVideoAudio();
@@ -1225,6 +1234,21 @@ class _DailyInspirationShareModalState
     final reciter = context.read<QuranSettingsCubit>().state.selectedReciter;
     final surah = widget.surahNumber;
     if (reciter == null || surah < 1 || surah > 114) return true;
+    if (!reciter.allowVideoExport) {
+      final choice = await _askAboutVoice(reciter.name);
+      if (!mounted) return false;
+      switch (choice) {
+        case null:
+          return false;
+        case _VoiceChoice.image:
+          // Once this check is over.
+          unawaited(Future.microtask(_shareImage));
+          return false;
+        case _VoiceChoice.imamSarr:
+          _videoReciterId = imamSarrId;
+      }
+    }
+    final reciterId = _videoReciterId ?? reciter.id;
 
     VerseAudioSelection? selection;
     try {
@@ -1242,23 +1266,49 @@ class _DailyInspirationShareModalState
     if (selection != null && selection.isComplete) return true;
 
     final localizations = AppLocalizations.of(context)!;
-    final downloaded = await showAudioDownloadToPlayModal(
+    final choice = await showAudioDownloadToPlayModal(
       context: context,
-      reciterId: reciter.id,
+      reciterId: reciterId,
       surahNumber: surah,
       surahName: widget.surahName,
       isAvailableRemotely: context
           .read<AudioAvailabilityCubit>()
           .state
-          .isSurahAvailable(reciter.id, surah),
+          .isSurahAvailable(reciterId, surah),
       promptMessage: localizations.shareVideoNeedsAudio,
       completedActionLabel: localizations.shareVideoCreate,
+      arabicActionLabel: localizations.shareVideoArabicOnly,
     );
-    if (!mounted || !downloaded) return false;
+    if (!mounted || choice == AudioDownloadChoice.dismissed) return false;
+    if (choice == AudioDownloadChoice.arabicThisTime) {
+      _videoMode = AudioMode.arabicOnly;
+    }
 
     _surahAudios = null;
     await _refreshAudioSelection();
     return mounted;
+  }
+
+  /// The voice of [name] may not be shared in a video: the picture, or the
+  /// audio of Imam Sarr.
+  Future<_VoiceChoice?> _askAboutVoice(String name) {
+    final localizations = AppLocalizations.of(context)!;
+    return showDialog<_VoiceChoice>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(localizations.shareVideoVoiceNotAllowed(name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(_VoiceChoice.image),
+            child: Text(localizations.shareImage),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(_VoiceChoice.imamSarr),
+            child: Text(localizations.shareVideoWithImamSarr),
+          ),
+        ],
+      ),
+    );
   }
 
   /// Builds the video of the selected verses; `null`, after telling the
@@ -1652,7 +1702,7 @@ class _DailyInspirationShareModalState
     return file;
   }
 
-  /// Audios of the surah for the selected reciter; `null` when there are
+  /// Audios of the surah for the reciter of the video; `null` when there are
   /// none on the device. Says why unless [silent].
   Future<List<AyahAudio>?> _loadSurahAudios({required bool silent}) async {
     void tell(String message) {
@@ -1673,18 +1723,20 @@ class _DailyInspirationShareModalState
       audioCubit.initialize();
     }
 
-    await audioCubit.loadAyahAudios(selectedReciter.id, widget.surahNumber);
+    final reciterId = _videoReciterId ?? selectedReciter.id;
+    await audioCubit.loadAyahAudios(
+      reciterId,
+      widget.surahNumber,
+      mode: _videoMode,
+    );
 
     final audioState = audioCubit.state;
 
     List<AyahAudio> ayahAudios = [];
     if (audioState is AudioManagementLoaded) {
-      ayahAudios = audioState.getAyahAudios(
-        selectedReciter.id,
-        widget.surahNumber,
-      );
+      ayahAudios = audioState.getAyahAudios(reciterId, widget.surahNumber);
     } else if (audioState is AudioDownloading) {
-      final key = '${selectedReciter.id}_${widget.surahNumber}';
+      final key = '${reciterId}_${widget.surahNumber}';
       ayahAudios = audioState.previousAyahAudiosMap[key] ?? [];
     } else {
       tell(localizations.shareAudioUnavailableForSurah);
@@ -2160,6 +2212,9 @@ class _AyahTexts extends StatelessWidget {
 /// Size the card is laid out at; captured at three times that, it gives
 /// a 1080 × 1920 image.
 const Size _cardSize = Size(360, 640);
+
+/// What to do with a voice that may not be shared in a video.
+enum _VoiceChoice { image, imamSarr }
 
 /// Tools of the share sheet; each opens its options over the card.
 enum _ShareTool { text, background, verses }

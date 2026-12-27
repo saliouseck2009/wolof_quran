@@ -1,3 +1,4 @@
+import '../entities/audio_mode.dart';
 import '../entities/surah_audio_status.dart';
 import '../entities/ayah_audio.dart';
 
@@ -22,14 +23,22 @@ abstract class AudioRepository {
   /// Get all downloaded surahs for a reciter
   Future<List<int>> getDownloadedSurahs(String reciterId);
 
-  /// Get ayah audio files for a surah
-  Future<List<AyahAudio>> getAyahAudios(String reciterId, int surahNumber);
+  /// Get ayah audio files for a surah, as the setting of the reciter says, or
+  /// in [mode] for this time only. Empty when a part is not on the phone.
+  Future<List<AyahAudio>> getAyahAudios(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  });
 
   /// Build or refresh local ayah duration cache for a surah.
   Future<void> warmUpAyahDurations(String reciterId, int surahNumber);
 
   /// Delete downloaded audio for a surah
   Future<void> deleteSurahAudio(String reciterId, int surahNumber);
+
+  /// Whether a reciter other than Imam Sarr has this surah on the phone
+  Future<bool> hasOtherReciter(int surahNumber);
 
   /// Get local path for surah audio directory
   Future<String> getSurahAudioPath(String reciterId, int surahNumber);

@@ -1,4 +1,5 @@
 import '../../domain/entities/audio_availability_snapshot.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/repositories/audio_availability_repository.dart';
 import '../datasources/audio_availability_local_data_source.dart';
 import '../datasources/audio_availability_remote_data_source.dart';
@@ -46,7 +47,9 @@ class AudioAvailabilityRepositoryImpl implements AudioAvailabilityRepository {
     }
 
     if (remoteAvailability == null) {
-      if (cachedSnapshot != null) {
+      // A list without Imam Sarr is a mistake. Any other reciter who is no
+      // longer there was taken out: nothing of his is offered.
+      if (cachedSnapshot != null && reciterId == imamSarrId) {
         final unchangedSnapshot = cachedSnapshot.copyWith(lastCheckedAt: now);
         await localDataSource.saveSnapshot(unchangedSnapshot);
         return unchangedSnapshot;

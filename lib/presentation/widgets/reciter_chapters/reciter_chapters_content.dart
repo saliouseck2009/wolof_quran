@@ -91,12 +91,23 @@ class ReciterChaptersContent extends StatelessWidget {
               .read<QuranSettingsCubit>()
               .currentTranslation;
 
+          final withWolof = context
+              .watch<QuranSettingsCubit>()
+              .state
+              .needsWolofOf(reciter.id);
+
           return MultiBlocListener(
             listeners: [
               BlocListener<AudioDownloadQueueCubit, AudioDownloadQueueState>(
                 listenWhen: (previous, current) =>
-                    previous.taskCountForReciter(reciter.id) !=
-                    current.taskCountForReciter(reciter.id),
+                    previous.taskCountForReciter(
+                      reciter.id,
+                      withWolof: withWolof,
+                    ) !=
+                    current.taskCountForReciter(
+                      reciter.id,
+                      withWolof: withWolof,
+                    ),
                 listener: (context, _) {
                   context.read<ReciterChaptersBloc>().add(
                     RefreshDownloadedSurahs(reciter.id),
@@ -107,10 +118,11 @@ class ReciterChaptersContent extends StatelessWidget {
                 listenWhen: (previous, current) =>
                     previous.completionVersion != current.completionVersion,
                 listener: (context, queueState) {
-                  final task = queueState.lastCompletedTask;
-                  if (task == null || task.reciterId != reciter.id) {
-                    return;
-                  }
+                  final task = queueState.completedSurahOf(
+                    reciter.id,
+                    withWolof: withWolof,
+                  );
+                  if (task == null) return;
                   CustomSnackbar.showSnackbar(
                     context,
                     localizations.downloadedSuccessfully(
@@ -124,10 +136,11 @@ class ReciterChaptersContent extends StatelessWidget {
                 listenWhen: (previous, current) =>
                     previous.failureVersion != current.failureVersion,
                 listener: (context, queueState) {
-                  final task = queueState.lastFailedTask;
-                  if (task == null || task.reciterId != reciter.id) {
-                    return;
-                  }
+                  final task = queueState.failedSurahOf(
+                    reciter.id,
+                    withWolof: withWolof,
+                  );
+                  if (task == null) return;
                   final formattedError = formatAudioError(
                     task.error ?? localizations.downloadFailed,
                     localizations,

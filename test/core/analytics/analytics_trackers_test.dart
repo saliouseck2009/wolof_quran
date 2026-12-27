@@ -1,6 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/core/analytics/analytics.dart';
 import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
 import 'package:wolof_quran/core/analytics/audio_analytics.dart';
@@ -48,6 +49,7 @@ void main() {
         expect(sent.events.last.$2, {
           'surah': 36,
           'reciter': 'imamsarr',
+          'mode': 'arabic_wolof',
           'kind': 'surah',
           'seconds': 30,
         });
@@ -80,16 +82,25 @@ void main() {
     test('a surah is complete at its last verse only', () {
       final tracker = AudioAnalytics(isRange: () => false, service: () => sent);
       tracker.onAudio(audio(112));
-      VerseCompletedEvent verse(int ayah) => VerseCompletedEvent(
-        surah: 112,
-        ayah: ayah,
-        reciterId: 'imamsarr',
-        playbackRevision: 1,
-      );
+      VerseCompletedEvent verse(int ayah, [String reciter = 'imamsarr']) =>
+          VerseCompletedEvent(
+            surah: 112,
+            ayah: ayah,
+            reciterId: reciter,
+            playbackRevision: 1,
+            mode: reciter == 'imamsarr'
+                ? AudioMode.arabicAndWolof
+                : AudioMode.arabicOnly,
+          );
       tracker.onVerseCompleted(verse(3));
       expect(sent.events, isEmpty);
       tracker.onVerseCompleted(verse(4));
       expect(sent.names, ['audio_surah_complete']);
+
+      // The Quran alone counts too.
+      tracker.onVerseCompleted(verse(4, 'basfar'));
+      expect(sent.names, ['audio_surah_complete', 'audio_surah_complete']);
+      expect(sent.events.last.$2['mode'], 'arabic');
     });
   });
 

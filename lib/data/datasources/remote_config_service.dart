@@ -5,6 +5,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/default_reciter_config.dart';
 import '../../core/config/seasonal_theme_config.dart';
 import '../../core/config/support_config.dart';
 
@@ -19,6 +20,9 @@ class RemoteConfigService {
   /// Key of the switch that shows the quiz on the home page (`true`).
   static const String quizEnabledKey = 'quiz_enabled';
 
+  /// Key of the [DefaultReciterConfig] object in the remote JSON.
+  static const String defaultReciterKey = 'default_reciter';
+
   /// ── IMPORTANT ──
   /// Replace this URL with the **raw** URL of your GitHub Gist file.
   /// Format: `https://gist.githubusercontent.com/{user}/{gist_id}/raw/{filename}`
@@ -32,6 +36,9 @@ class RemoteConfigService {
   SupportConfig _config = SupportConfig.defaults;
   SeasonalThemeConfig _seasonalTheme = SeasonalThemeConfig.disabled;
   bool _quizEnabled = false;
+  DefaultReciterConfig? _defaultReciter;
+  final StreamController<void> _defaultReciterChanges =
+      StreamController<void>.broadcast();
   final StreamController<SeasonalThemeConfig> _seasonalThemeChanges =
       StreamController<SeasonalThemeConfig>.broadcast();
   DateTime? _lastFetch;
@@ -55,6 +62,12 @@ class RemoteConfigService {
   /// Whether the quiz shows on the home page; off until the remote config
   /// switches it on, once the version is accepted by the stores.
   bool get quizEnabled => _quizEnabled;
+
+  /// The reciter of someone who has not chosen one yet; null for Imam Sarr.
+  DefaultReciterConfig? get defaultReciter => _defaultReciter;
+
+  /// Emits each time a fetch changes [defaultReciter].
+  Stream<void> get defaultReciterChanges => _defaultReciterChanges.stream;
 
   /// Emits the seasonal theme switch each time a fetch changes it.
   Stream<SeasonalThemeConfig> get seasonalThemeChanges =>
@@ -123,6 +136,11 @@ class RemoteConfigService {
       _seasonalThemeChanges.add(seasonalTheme);
     }
     _quizEnabled = json[quizEnabledKey] == true;
+    final defaultReciter = defaultReciterFromJson(json[defaultReciterKey]);
+    if (defaultReciter != _defaultReciter) {
+      _defaultReciter = defaultReciter;
+      _defaultReciterChanges.add(null);
+    }
     _config = SupportConfig.fromJson(json);
   }
 }

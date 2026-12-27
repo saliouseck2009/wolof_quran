@@ -1,3 +1,5 @@
+import '../../domain/entities/audio_mode.dart';
+
 /// A tafsir verse played to its end by the main player.
 ///
 /// The player publishes it without knowing who listens; the quiz builds its
@@ -8,11 +10,15 @@ class VerseCompletedEvent {
     required this.ayah,
     required this.reciterId,
     required this.playbackRevision,
+    this.mode = AudioMode.arabicAndWolof,
   });
 
   final int surah;
   final int ayah;
   final String reciterId;
+
+  /// What was really heard, whatever the setting says.
+  final AudioMode mode;
 
   /// Changes each time the player starts another playback, so a consumer can
   /// tell two playbacks apart.
@@ -24,10 +30,12 @@ class VerseCompletedEvent {
       other.surah == surah &&
       other.ayah == ayah &&
       other.reciterId == reciterId &&
+      other.mode == mode &&
       other.playbackRevision == playbackRevision;
 
   @override
-  int get hashCode => Object.hash(surah, ayah, reciterId, playbackRevision);
+  int get hashCode =>
+      Object.hash(surah, ayah, reciterId, mode, playbackRevision);
 
   @override
   String toString() => 'VerseCompletedEvent($surah:$ayah, $reciterId)';
@@ -69,8 +77,28 @@ int? ayahOfTafsirFile(String path) {
 /// The folder of the files that hold only the Wolof of a verse.
 const wolofOnlyFolder = 'wolof_only';
 
-/// Whether [path] holds only the Wolof of its verse.
-bool isWolofOnlyFile(String path) => path.contains('/$wolofOnlyFolder/');
+/// The folder of the files that hold a verse of a reciter, then its Wolof.
+const joinedFolder = 'joined_audio';
+
+/// What is heard in a file of [reciterId].
+AudioMode audioModeOf(String path, String reciterId) {
+  if (path.contains('/$wolofOnlyFolder/')) return AudioMode.wolofOnly;
+  if (reciterId == imamSarrId || path.contains('/$joinedFolder/')) {
+    return AudioMode.arabicAndWolof;
+  }
+  return reciterId == wolofArchiveId
+      ? AudioMode.wolofOnly
+      : AudioMode.arabicOnly;
+}
+
+/// What is heard in the files of one surah: a verse whose Wolof could not be
+/// told apart keeps its whole file among the others.
+AudioMode audioModeOfSurah(List<String> paths, String reciterId) {
+  final modes = {for (final path in paths) audioModeOf(path, reciterId)};
+  return modes.contains(AudioMode.wolofOnly)
+      ? AudioMode.wolofOnly
+      : modes.first;
+}
 
 /// The verse held by the track at [globalIndex] of a queue made of [spans]
 /// (a queue can cross several surahs), or null outside the queue.

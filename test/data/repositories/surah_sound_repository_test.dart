@@ -59,8 +59,9 @@ class _Queue implements AudioDownloadQueueService {
   @override
   Future<EnqueueAudioDownloadResult> enqueue(
     String reciterId,
-    int surah,
-  ) async {
+    int surah, {
+    List<String>? archives,
+  }) async {
     log.add('new $reciterId $surah');
     return downloaded
         ? EnqueueAudioDownloadResult.alreadyDownloaded

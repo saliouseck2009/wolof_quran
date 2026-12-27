@@ -24,6 +24,10 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - rappels et invocations : écoute au casque, puis en mode avion.
 - [ ] **Parcours de maîtrise** (sourates et numéros), codé le 24/12 : l'essayer sur tes téléphones, sur deux jours (la médaille demande une confirmation le lendemain). Commencer par An-Nas, puis une sourate longue.
 - [ ] **Maîtrise à l'oreille, en wolof**, codée le 26/12 : écouter une courte sourate en entier et vérifier que chaque voix est bien celle du verset affiché. Puis une longue, pour juger le téléchargement (`FICHE-ESSAI.md`).
+- [ ] **Décider pour Basfar** : son archive cite une licence dont le texte est introuvable (journal, « La licence »). La publier quand même, écrire d'abord à EveryAyah, ou choisir une autre voix.
+- [ ] **Écouter dix versets de Basfar**, remplacés ou douteux : `recitateurs/pages/ecoute-basfar.html`.
+- [ ] **Essayer Basfar sur l'iPhone 13 et le Galaxy A16** avec Al-Baqara (`FICHE-ESSAI.md`). La deuxième voix attend cet essai.
+- [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs (`lib/l10n/app_ar.arb`).
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
 - [x] **Sons du quiz** : la goutte d'eau, choisie par Saliou le 24/12, éteinte par défaut.

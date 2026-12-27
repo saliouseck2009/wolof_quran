@@ -920,15 +920,15 @@
   "@quranSettingsDescription": {
     "description": "Header subtitle on Quran settings page"
   },
-  "audioAndReciters": "Audio & Tafsir Authors",
+  "audioAndReciters": "Audio & Reciters",
   "@audioAndReciters": {
     "description": "Menu title for audio and tafsir authors"
   },
-  "manageRecitersAndDownloadAudio": "Manage tafsir authors and download audio",
+  "manageRecitersAndDownloadAudio": "Choose a reciter and download audio",
   "@manageRecitersAndDownloadAudio": {
     "description": "Subtitle for audio and tafsir authors menu item"
   },
-  "viewAvailableReciters": "View available tafsir authors",
+  "viewAvailableReciters": "View available reciters",
   "@viewAvailableReciters": {
     "description": "Value text for audio and tafsir authors item"
   },
@@ -936,11 +936,11 @@
   "@unknown": {
     "description": "Fallback text when value is unknown"
   },
-  "availableReciters": "Available Tafsir Authors",
+  "availableReciters": "Available Reciters",
   "@availableReciters": {
     "description": "Title for tafsir author list page"
   },
-  "errorLoadingReciters": "Error loading tafsir authors",
+  "errorLoadingReciters": "Error loading reciters",
   "@errorLoadingReciters": {
     "description": "Headline for tafsir author loading error"
   },
@@ -948,15 +948,15 @@
   "@retry": {
     "description": "Retry button label"
   },
-  "noRecitersAvailable": "No tafsir authors available",
+  "noRecitersAvailable": "No reciters available",
   "@noRecitersAvailable": {
     "description": "Headline when no tafsir authors found"
   },
-  "checkBackLaterReciters": "Check back later for available tafsir authors",
+  "checkBackLaterReciters": "Check back later for available reciters",
   "@checkBackLaterReciters": {
     "description": "Subtitle when no tafsir authors available"
   },
-  "selectReciter": "Select Tafsir Author",
+  "selectReciter": "Choose a reciter",
   "@selectReciter": {
     "description": "Action to select a tafsir author"
   },
@@ -964,7 +964,7 @@
   "@browseAndSelectReciterHint": {
     "description": "Hint text for tafsir author selection"
   },
-  "defaultReciter": "Default Tafsir Author",
+  "defaultReciter": "Default reciter",
   "@defaultReciter": {
     "description": "Badge for currently selected tafsir author"
   },
@@ -972,7 +972,7 @@
   "@available": {
     "description": "Badge for available reciter"
   },
-  "selectedAsDefaultReciter": "Selected {name} as default tafsir author",
+  "selectedAsDefaultReciter": "{name} is now the default reciter",
   "@selectedAsDefaultReciter": {
     "description": "Snackbar when user selects a tafsir author",
     "placeholders": {
@@ -986,7 +986,7 @@
   "@audioDownloads": {
     "description": "Title for surah audio downloads page"
   },
-  "noReciterSelected": "No tafsir author selected",
+  "noReciterSelected": "No reciter selected",
   "@noReciterSelected": {
     "description": "Message when no tafsir author chosen"
   },
@@ -1294,7 +1294,7 @@
   "@wolofOnlyDescription": {
     "description": "Explanation under the Wolof only setting"
   },
-  "changeAudioContent": "Switch between “Wolof only” and “Arabic and Wolof”",
+  "changeAudioContent": "Change what you hear",
   "@changeAudioContent": {
     "description": "Tooltip of the button of the full-screen player"
   },
@@ -2484,5 +2484,42 @@
   "correctedAudioMark": "Corrected audio · Update ({megabytes} MB)",
   "@correctedAudioMark": {"description": "Under a surah whose audio was corrected", "placeholders": {"megabytes": {"type": "int"}}},
   "surahAudioUpdated": "Audio of surah {surah} updated",
-  "@surahAudioUpdated": {"description": "The corrected audio of a surah is on the phone", "placeholders": {"surah": {"type": "String"}}}
+  "@surahAudioUpdated": {"description": "The corrected audio of a surah is on the phone", "placeholders": {"surah": {"type": "String"}}},
+  "quranAndWolof": "Quran and Wolof",
+  "quranOnly": "Quran only",
+  "arabicAndWolofDescription": "The imam's recitation, then his explanation in Wolof",
+  "quranAndWolofDescription": "Each verse, then its explanation in Wolof by Imam Sarr",
+  "quranOnlyDescription": "The recitation, without explanation",
+  "recitersSection": "Reciters",
+  "recitersCredit": "Recitations: EveryAyah.com",
+  "reciterWithdrawn": "No longer offered",
+  "reciterNoLongerAvailable": "{name} is no longer offered. You are listening to Imam Sarr again.",
+  "@reciterNoLongerAvailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wolofMissing": "The recitation is on your phone, but not yet the explanation in Wolof of this surah.",
+  "downloadWolof": "Download the Wolof",
+  "downloadWolofSize": "Download the Wolof · {megabytes} MB",
+  "@downloadWolofSize": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "listenInArabicThisTime": "Listen in Arabic this time",
+  "shareVideoArabicOnly": "Video in Arabic only",
+  "shareVideoVoiceNotAllowed": "Sharing a video is not allowed with the voice of {name}. You can share the picture, or make the video with Imam Sarr's audio.",
+  "@shareVideoVoiceNotAllowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareVideoWithImamSarr": "Video with Imam Sarr"
 }

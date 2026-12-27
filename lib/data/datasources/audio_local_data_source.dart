@@ -11,14 +11,20 @@ import 'package:path/path.dart' as p;
 import 'package:quran/quran.dart' as quran;
 import '../../core/services/verse_video_builder.dart';
 import '../../core/utils/mp3_duration_parser.dart';
+import '../../domain/entities/audio_catalog.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../datasources/audio_data_source.dart';
+import 'audio_catalog_data_source.dart';
 import 'corrected_audio_data_source.dart';
 
 /// Local implementation of AudioDataSource for downloading and managing audio files
 class AudioLocalDataSource implements AudioDataSource {
   final Dio _dio;
+
+  /// Where the other voices than the recordings of Imam Sarr are.
+  final AudioCatalogDataSource? _catalog;
   static const String _baseUrl =
       'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main';
 
@@ -46,8 +52,10 @@ class AudioLocalDataSource implements AudioDataSource {
 
   AudioLocalDataSource(
     this._dio, {
+    AudioCatalogDataSource? catalog,
     bool Function(String reciterId, int surahNumber)? isInUse,
-  }) : _isInUse = isInUse;
+  }) : _catalog = catalog,
+       _isInUse = isInUse;
 
   /// The files already there keep working until the new ones are complete:
   /// the archive is extracted next to them, then both folders are swapped. A
@@ -68,14 +76,25 @@ class AudioLocalDataSource implements AudioDataSource {
     try {
       // Create URL for the ZIP file
       final surahString = surahNumber.toString().padLeft(3, '0');
-      final url = '$_baseUrl/$reciterId/$surahString.zip';
+      final AudioArchive? archive;
+      if (reciterId == imamSarrId || _catalog == null) {
+        archive = null;
+      } else {
+        archive = (await _catalog.load()).byId(reciterId);
+        if (archive?.surahs[surahNumber] == null) {
+          throw StateError('Surah $surahNumber of $reciterId is not online');
+        }
+      }
+      final url =
+          archive?.urlOf(surahNumber) ??
+          '$_baseUrl/$reciterId/$surahString.zip';
 
       await _deleteDirectory(preparing);
       preparing.createSync(recursive: true);
 
       // Download the ZIP file
       final tempDir = await getTemporaryDirectory();
-      final zipFilePath = p.join(tempDir.path, '$surahString.zip');
+      final zipFilePath = p.join(tempDir.path, '${reciterId}_$surahString.zip');
       zipFile = File(zipFilePath);
 
       await _dio.download(
@@ -95,8 +114,8 @@ class AudioLocalDataSource implements AudioDataSource {
       if (sortedFiles.isEmpty) {
         throw FormatException('No verse in the archive of surah $surahNumber');
       }
-      if (replacing) {
-        _checkReplacement(reciterId, surahNumber, preparing, sortedFiles);
+      if (replacing || archive != null) {
+        _checkVerses(reciterId, surahNumber, preparing, sortedFiles);
       }
 
       // Pre-compute and cache ayah durations so the player shows them instantly.
@@ -118,7 +137,12 @@ class AudioLocalDataSource implements AudioDataSource {
       }
 
       // Update download status
-      await _updateDownloadStatus(reciterId, surahNumber, true);
+      await _updateDownloadStatus(
+        reciterId,
+        surahNumber,
+        true,
+        version: archive?.surahs[surahNumber]?.version,
+      );
     } catch (e) {
       _waiting.remove(surahPath);
       await _deleteDirectory(ready);
@@ -139,8 +163,9 @@ class AudioLocalDataSource implements AudioDataSource {
   }
 
   /// Files that replace others must hold every verse, in their corrected
-  /// version: they are the only ones left afterwards.
-  void _checkReplacement(
+  /// version: they are the only ones left afterwards. So must those of a voice
+  /// that is joined verse by verse to another one.
+  void _checkVerses(
     String reciterId,
     int surahNumber,
     Directory directory,
@@ -284,6 +309,26 @@ class AudioLocalDataSource implements AudioDataSource {
     }
 
     return SurahAudioStatus(surahNumber: surahNumber, reciterId: reciterId);
+  }
+
+  /// The version of the archive these files came from, null when it had none.
+  Future<int?> receivedVersion(String reciterId, int surahNumber) async {
+    final entry = (await _getDownloadStatusMap(reciterId))['$surahNumber'];
+    return entry is Map ? entry['version'] as int? : null;
+  }
+
+  /// Whether a reciter other than Imam Sarr has this surah on the phone, and
+  /// so may need its Wolof.
+  Future<bool> hasOtherReciter(int surahNumber) async {
+    final appDocDir = await getApplicationDocumentsDirectory();
+    final audioDir = Directory(p.join(appDocDir.path, folderName));
+    if (!audioDir.existsSync()) return false;
+    for (final folder in audioDir.listSync().whereType<Directory>()) {
+      final id = p.basename(folder.path);
+      if (id == imamSarrId || id == wolofArchiveId) continue;
+      if (await isSurahAudioDownloaded(id, surahNumber)) return true;
+    }
+    return false;
   }
 
   @override
@@ -500,8 +545,9 @@ class AudioLocalDataSource implements AudioDataSource {
   Future<void> _updateDownloadStatus(
     String reciterId,
     int surahNumber,
-    bool isDownloaded,
-  ) async {
+    bool isDownloaded, {
+    int? version,
+  }) async {
     final statusMap = await _getDownloadStatusMap(reciterId);
     final key = surahNumber.toString();
 
@@ -511,6 +557,7 @@ class AudioLocalDataSource implements AudioDataSource {
         'isDownloaded': true,
         'localPath': surahPath,
         'downloadedAt': DateTime.now().toIso8601String(),
+        'version': ?version,
       };
     } else {
       statusMap.remove(key);

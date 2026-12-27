@@ -6,6 +6,7 @@ import 'package:wolof_quran/core/services/verse_completion.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_listening_local_data_source.dart';
 import 'package:wolof_quran/data/repositories/quiz/epreuve_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/quiz/quiz_texts_repository_impl.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/quiz/listening_passage.dart';
 import 'package:wolof_quran/domain/entities/quiz/session/quiz_session.dart';
 import 'package:wolof_quran/domain/usecases/quiz/after_listening_usecases.dart';
@@ -114,6 +115,25 @@ void main() {
   });
 
   group('passages', () {
+    test('verses heard without the Wolof make no card, and end the one '
+        'being built', () async {
+      final t = tracker();
+      await listen(t, 18, [1, 2, 3]);
+      for (final ayah in [4, 5, 6, 7, 8, 9]) {
+        await t.onVerse(
+          VerseCompletedEvent(
+            surah: 18,
+            ayah: ayah,
+            reciterId: 'imam',
+            playbackRevision: 1,
+            mode: AudioMode.arabicOnly,
+          ),
+        );
+      }
+      await listen(t, 18, [10, 11]);
+      expect(await passages.latestPending(), isNull);
+    });
+
     test('five consecutive verses make a card with an A and a B question '
         'on two verses', () async {
       final t = tracker();

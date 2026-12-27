@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/audio_mode.dart';
 import 'audio_management_cubit.dart';
 
 // States
@@ -55,12 +56,13 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
        _audioManagementCubit = audioManagementCubit,
        super(AyahPlaybackInitial());
 
-  /// Play or pause a specific ayah
+  /// Play or pause a specific ayah, in [mode] for this time or as set
   Future<void> toggleAyahPlayback({
     required int surahNumber,
     required int ayahNumber,
     required String reciterId,
     String? surahName,
+    AudioMode? mode,
   }) async {
     try {
       // Check if this ayah is currently playing
@@ -87,6 +89,7 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
           ayahNumber: ayahNumber,
           reciterId: reciterId,
           surahName: surahName,
+          mode: mode,
         );
       }
     } catch (e) {
@@ -105,6 +108,7 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
     required int ayahNumber,
     required String reciterId,
     String? surahName,
+    AudioMode? mode,
   }) async {
     emit(
       AyahPlaybackLoading(
@@ -132,7 +136,11 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
       }
 
       // Load ayah audios for this surah if not already loaded
-      await _audioManagementCubit.loadAyahAudios(reciterId, surahNumber);
+      await _audioManagementCubit.loadAyahAudios(
+        reciterId,
+        surahNumber,
+        mode: mode,
+      );
 
       // Wait a bit for the loading to complete
       await Future.delayed(const Duration(milliseconds: 100));

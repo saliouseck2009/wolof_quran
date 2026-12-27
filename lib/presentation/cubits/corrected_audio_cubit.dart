@@ -46,7 +46,7 @@ class CorrectedAudioCubit extends Cubit<CorrectedAudioState> {
   Future<void> refresh() async {
     try {
       final outdated = await _repository.outdatedSurahs(_reciterId);
-      final dismissed = await _repository.dismissedSurahs(_reciterId);
+      final dismissed = await _repository.dismissedSurahs(_reciterId, outdated);
       if (isClosed) return;
       emit(CorrectedAudioState(outdated: outdated, dismissed: dismissed));
     } catch (e) {
@@ -69,9 +69,8 @@ class CorrectedAudioCubit extends Cubit<CorrectedAudioState> {
 
   /// Closes the message for good. The surahs keep their mark in the list.
   Future<void> dismiss() async {
-    final surahs = {
-      for (final correction in state.toAnnounce) correction.surahNumber,
-    };
+    final announced = state.toAnnounce;
+    final surahs = {for (final item in announced) item.surahNumber};
     emit(
       CorrectedAudioState(
         outdated: state.outdated,
@@ -79,7 +78,7 @@ class CorrectedAudioCubit extends Cubit<CorrectedAudioState> {
       ),
     );
     try {
-      await _repository.dismiss(_reciterId, surahs);
+      await _repository.dismiss(_reciterId, announced);
     } catch (e) {
       log('Corrected audio message not remembered as closed: $e');
     }

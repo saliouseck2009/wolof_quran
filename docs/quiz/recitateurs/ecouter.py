@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Builds pages/ecoute-<reciter>.html: what Saliou listens to before a voice is
-published. Two settings of the volume on the same passages, then verses one by one.
+published: the verses that verifier.py leaves to a person, the ordinary ones, or
+two settings of the volume on the same passages.
 
 The French translation is shown rather than the Arabic. The page holds its own
 sound, the very bytes that the app will play, so it opens without a server and
-sends nothing. Run preparer.py first, with both settings:
+sends nothing. Run preparer.py first, `voix` then `coller`:
 
-  preparer.py voix basfar … ; preparer.py coller basfar …
-  preparer.py voix basfar --egaliser 0.5 --dossier basfar-egal …
-  ecouter.py basfar Basfar
+  ecouter.py basfar Basfar --versets 61:11 61:12
+  ecouter.py basfar Basfar --reglage basfar-egal      compares with another folder
 """
 import argparse
 import base64
@@ -33,23 +33,23 @@ def embed(data):
     return "data:audio/mpeg;base64," + base64.b64encode(data).decode()
 
 
-def cards(reciter):
+def cards(reciter, other, keys):
     texts = json.loads(FRENCH.read_text(encoding="utf-8"))["versets"]
     out = []
-    for surah, ayahs in PASSAGES:
+    for surah, ayahs in PASSAGES if other else []:
         first = max(1, ayahs[0])
         out.append({
             "key": f"{surah}:{first}-{ayahs[-1]}", "kind": "choix",
             "name": f"Sourate {surah}, versets {first} à {ayahs[-1]}",
             "text": " ".join(texts[f"{surah}:{a}"] for a in ayahs if a),
             "sounds": [embed(b"".join(read(f"{voice}+wolof", surah, a) for a in ayahs))
-                       for voice in (reciter, f"{reciter}-egal")]})
-    for key in VERSES:
+                       for voice in (reciter, other)]})
+    for key in keys:
         surah, ayah = map(int, key.split(":"))
         out.append({
             "key": key, "kind": "verset", "name": f"Sourate {surah}, verset {ayah}",
-            "text": texts[key], "sounds": [embed(read(f"{reciter}-egal+wolof", surah, ayah))],
-            "joint": len(frames(read(f"{reciter}-egal", surah, ayah))) * 1152 / 44100})
+            "text": texts[key], "sounds": [embed(read(f"{reciter}+wolof", surah, ayah))],
+            "joint": len(frames(read(reciter, surah, ayah))) * 1152 / 44100})
     return out
 
 
@@ -151,8 +151,10 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("reciter")
     parser.add_argument("name", help="the name to show")
+    parser.add_argument("--versets", nargs="+", default=VERSES)
+    parser.add_argument("--reglage", help="the folder of another setting")
     args = parser.parse_args()
-    data = json.dumps(cards(args.reciter), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(cards(args.reciter, args.reglage, args.versets), ensure_ascii=False).replace("</", "<\\/")
     # The name changes with the sound: an old answer never sticks to a new one.
     mark = f"{args.reciter}-{zlib.crc32(data.encode()):08x}"
     page = PAGE.replace("__NAME__", args.name).replace("__ID__", mark).replace("__DATA__", data)

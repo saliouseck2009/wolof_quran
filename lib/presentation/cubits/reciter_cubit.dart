@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/reciter.dart';
@@ -70,20 +72,49 @@ class ReciterCubit extends Cubit<ReciterState> {
   ReciterCubit({
     required this.getRecitersUseCase,
     required this.reciterRepository,
-  }) : super(ReciterInitial());
+  }) : super(ReciterInitial()) {
+    _changes = reciterRepository.changes.listen((_) => _reload());
+  }
+
+  late final StreamSubscription<void> _changes;
+  bool _changedWhileLoading = false;
+
+  @override
+  Future<void> close() async {
+    await _changes.cancel();
+    return super.close();
+  }
+
+  /// The list of the catalogue changed: no loading screen for that.
+  Future<void> _reload() async {
+    if (state is! ReciterLoaded) {
+      _changedWhileLoading = true;
+      return;
+    }
+    try {
+      await _load();
+    } catch (_) {
+      // The list shown stays.
+    }
+  }
 
   /// Load all available reciters and get the selected one
   Future<void> loadReciters() async {
     try {
       emit(ReciterLoading());
-
-      final reciters = await getRecitersUseCase(params: const NoParams());
-      final selectedReciter = await reciterRepository.getSelectedReciter();
-
-      emit(ReciterLoaded(reciters: reciters, selectedReciter: selectedReciter));
+      _changedWhileLoading = false;
+      await _load();
+      if (_changedWhileLoading) await _reload();
     } catch (e) {
       emit(ReciterError('Failed to load reciters: ${e.toString()}'));
     }
+  }
+
+  Future<void> _load() async {
+    final reciters = await getRecitersUseCase(params: const NoParams());
+    final selectedReciter = await reciterRepository.getSelectedReciter();
+    if (isClosed) return;
+    emit(ReciterLoaded(reciters: reciters, selectedReciter: selectedReciter));
   }
 
   /// Select a reciter

@@ -3,7 +3,10 @@ import '../entities/queued_audio_download_task.dart';
 abstract class DownloadQueueRepository {
   Future<void> enqueue(String reciterId, int surahNumber);
 
-  Future<void> enqueueMany(String reciterId, List<int> surahNumbers);
+  /// Writes all of [tasks] at once, or none of them.
+  Future<void> enqueueTogether(
+    List<({String reciterId, int surahNumber})> tasks,
+  );
 
   Future<QueuedAudioDownloadTask?> getTask(String reciterId, int surahNumber);
 

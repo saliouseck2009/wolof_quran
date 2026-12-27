@@ -16,9 +16,9 @@ Google Analytics et Crashlytics, projet Firebase `coran-wolof-app` (compte perso
 | `screen_view` | une page nommée s'affiche (pas les feuilles) | `firebase_screen` |
 | `surah_open` | une sourate est ouverte en lecture | `surah` |
 | `mushaf_session` | le Mushaf est quitté, ou l'app passe en arrière-plan (5 s minimum) | `seconds`, `pages_read`, `with_goal` |
-| `audio_start` | le tafsir commence à jouer | `surah`, `reciter`, `kind` (`surah`, `range`, `verse`) |
+| `audio_start` | le tafsir commence à jouer | `surah`, `reciter`, `mode` (`arabic_wolof`, `wolof`, `arabic`), `kind` (`surah`, `range`, `verse`) |
 | `audio_session` | l'écoute se termine ou change de sourate | les mêmes, et `seconds` sans les pauses |
-| `audio_surah_complete` | le dernier verset d'une sourate est écouté | `surah`, `reciter` |
+| `audio_surah_complete` | le dernier verset d'une sourate est écouté | `surah`, `reciter`, `mode` |
 | `audio_download_start` / `_success` / `_fail` | file de téléchargement | `surah`, `reciter`, `reason` (échec) |
 | `goal_create` | objectif créé | `days`, `start_page`, `reminder` |
 | `goal_complete` / `goal_abandon` / `goal_pause` | changement d'état | `pages_read`, `total_pages` |

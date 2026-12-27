@@ -100,11 +100,10 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
     final quranSettingsCubit = context.read<QuranSettingsCubit>();
     final quranSettingsState = quranSettingsCubit.state;
 
-    if (quranSettingsState.selectedReciter != null) {
-      audioManagementCubit.loadAyahAudios(
-        quranSettingsState.selectedReciter!.id,
-        widget.surahNumber,
-      );
+    final reciterId = quranSettingsState.selectedReciter?.id;
+    // Putting two voices together takes room and time: only to be heard.
+    if (reciterId != null && !quranSettingsState.needsWolofOf(reciterId)) {
+      audioManagementCubit.loadAyahAudios(reciterId, widget.surahNumber);
     }
   }
 

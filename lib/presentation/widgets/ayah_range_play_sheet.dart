@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_range.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_availability_cubit.dart';
@@ -41,7 +42,7 @@ class AyahRangePlayButton extends StatelessWidget {
     return BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
       buildWhen: (previous, current) =>
           previous.selectedReciter != current.selectedReciter ||
-          previous.isWolofOnly != current.isWolofOnly,
+          previous.audioMode != current.audioMode,
       builder: (context, settingsState) {
         final reciterId = settingsState.selectedReciter?.id;
         return IconButton(
@@ -51,7 +52,7 @@ class AyahRangePlayButton extends StatelessWidget {
               : () => _handlePressed(
                   context,
                   reciterId,
-                  wolofOnly: settingsState.isWolofOnly,
+                  wolofOnly: settingsState.audioMode == AudioMode.wolofOnly,
                 ),
           icon: Icon(
             Icons.playlist_play_rounded,
@@ -84,17 +85,26 @@ class AyahRangePlayButton extends StatelessWidget {
       reciterId: reciterId,
       range: range,
     );
+    AudioMode? mode;
     for (final missingSurah in missingSurahs) {
       if (!context.mounted) {
         return;
       }
-      final isDownloaded = await _downloadSurah(
-        context,
-        reciterId,
-        missingSurah,
-      );
-      if (!isDownloaded) {
+      // Asked once: the whole range is heard the same way.
+      if (mode != null) {
+        final wolof = await context.read<AudioManagementCubit>().missingWolof(
+          reciterId,
+          missingSurah,
+        );
+        if (wolof.isMissing) continue;
+        if (!context.mounted) return;
+      }
+      final choice = await _downloadSurah(context, reciterId, missingSurah);
+      if (choice == AudioDownloadChoice.dismissed) {
         return;
+      }
+      if (choice == AudioDownloadChoice.arabicThisTime) {
+        mode = AudioMode.arabicOnly;
       }
     }
 
@@ -103,6 +113,7 @@ class AyahRangePlayButton extends StatelessWidget {
       result = await miniPlayerCubit.playAyahRange(
         reciterId: reciterId,
         range: range,
+        mode: mode,
       );
     } catch (_) {
       result = AyahRangePlaybackResult.audioMissing;
@@ -126,8 +137,8 @@ class AyahRangePlayButton extends StatelessWidget {
     }
   }
 
-  /// Offers to download [surahNumber]; returns whether it is now available.
-  Future<bool> _downloadSurah(
+  /// Offers to download [surahNumber].
+  Future<AudioDownloadChoice> _downloadSurah(
     BuildContext context,
     String reciterId,
     int surahNumber,
@@ -143,7 +154,7 @@ class AyahRangePlayButton extends StatelessWidget {
         AppLocalizations.of(context)!.downloadInProgress,
         duration: 2,
       );
-      return false;
+      return AudioDownloadChoice.dismissed;
     }
 
     return showAudioDownloadToPlayModal(

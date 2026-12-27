@@ -16,6 +16,8 @@ Décisions de Saliou (27/12) :
 - neuf récitateurs à terme : Basfar, Al-Husary, Al-Minshawi, Abdul Basit, Alafasy, Al-Hudhaify, As-Sudais, Ash-Shuraym, Yasser Ad-Dussary ;
 - Imam Sarr reste le choix de départ, et ce choix se change depuis le Gist.
 
+> Corrigé le 27/12, après l'accord : l'archive de Basfar cite une licence, dont le texte est introuvable. Voir le journal, « La licence ».
+
 **Risque accepté** : EveryAyah ne dit rien du droit de republier, et AlQuran.cloud écrit que les récitations restent la propriété des récitateurs. Retirer une voix du catalogue la cache dans l'app, mais ne reprend ni les fichiers déjà téléchargés, ni les vidéos déjà partagées. D'où un feu vert de Saliou **avant la première publication de chaque voix**.
 
 ## Ordre de livraison

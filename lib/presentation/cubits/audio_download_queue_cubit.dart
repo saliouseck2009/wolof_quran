@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/services/audio_download_queue_service.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/queued_audio_download_task.dart';
 
 class AudioDownloadQueueState extends Equatable {
@@ -21,32 +22,48 @@ class AudioDownloadQueueState extends Equatable {
     this.failureVersion = 0,
   });
 
-  QueuedAudioDownloadTask? taskFor(String reciterId, int surahNumber) {
-    try {
-      return tasks.firstWhere(
-        (task) =>
-            task.reciterId == reciterId && task.surahNumber == surahNumber,
-      );
-    } catch (_) {
-      return null;
-    }
-  }
+  /// The download of a surah, in one piece even with its Wolof.
+  QueuedAudioDownloadTask? taskFor(
+    String reciterId,
+    int surahNumber, {
+    bool withWolof = false,
+  }) => surahDownload(tasks, reciterId, surahNumber, withWolof: withWolof);
 
-  int queuedPositionFor(String reciterId, int surahNumber) {
+  /// How many surahs come before this one, itself included.
+  int queuedPositionFor(
+    String reciterId,
+    int surahNumber, {
+    bool withWolof = false,
+  }) {
     final queue =
         tasks
             .where((task) => task.status == QueuedAudioDownloadStatus.queued)
             .toList()
           ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
-    final index = queue.indexWhere(
-      (task) => task.reciterId == reciterId && task.surahNumber == surahNumber,
-    );
-    return index >= 0 ? index + 1 : -1;
+    final surahs = <int>[];
+    for (final task in queue) {
+      final isAsked =
+          task.surahNumber == surahNumber &&
+          (task.reciterId == reciterId ||
+              (withWolof && task.reciterId == wolofArchiveId));
+      if (isAsked) return surahs.length + 1;
+      // The Wolof of a surah comes right after its recitation.
+      if (task.reciterId == wolofArchiveId &&
+          surahs.lastOrNull == task.surahNumber) {
+        continue;
+      }
+      surahs.add(task.surahNumber);
+    }
+    return -1;
   }
 
-  int taskCountForReciter(String reciterId) {
-    return tasks.where((task) => task.reciterId == reciterId).length;
-  }
+  int taskCountForReciter(String reciterId, {bool withWolof = false}) => tasks
+      .where(
+        (task) =>
+            task.reciterId == reciterId ||
+            (withWolof && task.reciterId == wolofArchiveId),
+      )
+      .length;
 
   bool hasActiveOrQueuedForReciter(String reciterId) {
     return tasks.any(
@@ -55,6 +72,39 @@ class AudioDownloadQueueState extends Equatable {
           (task.status == QueuedAudioDownloadStatus.queued ||
               task.status == QueuedAudioDownloadStatus.downloading),
     );
+  }
+
+  /// The surah whose download has just ended, with its Wolof if it needs it.
+  QueuedAudioDownloadTask? completedSurahOf(
+    String reciterId, {
+    bool withWolof = false,
+  }) {
+    final done = lastCompletedTask;
+    if (done == null ||
+        done.reciterId != reciterId &&
+            !(withWolof && done.reciterId == wolofArchiveId)) {
+      return null;
+    }
+    final isWhole = !tasks.any(
+      (task) =>
+          task.key != done.key &&
+          task.surahNumber == done.surahNumber &&
+          (task.reciterId == reciterId ||
+              withWolof && task.reciterId == wolofArchiveId),
+    );
+    return isWhole ? done : null;
+  }
+
+  QueuedAudioDownloadTask? failedSurahOf(
+    String reciterId, {
+    bool withWolof = false,
+  }) {
+    final failed = lastFailedTask;
+    return failed != null &&
+            (failed.reciterId == reciterId ||
+                withWolof && failed.reciterId == wolofArchiveId)
+        ? failed
+        : null;
   }
 
   AudioDownloadQueueState copyWith({

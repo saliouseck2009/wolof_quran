@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/audio_mode.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
@@ -183,6 +184,20 @@ class AyahPlayButton extends StatelessWidget {
     final audioManagementCubit = context.read<AudioManagementCubit>();
     final localizations = AppLocalizations.of(context)!;
 
+    // A verse heard in Arabic this time is paused like any other, without
+    // asking for its Wolof again.
+    final player = AudioPlayerService();
+    final heard = player.currentPlayingAudio;
+    if (heard != null &&
+        heard.surahNumber == surahNumber &&
+        heard.verseNumber == ayahNumber &&
+        heard.reciterId == reciterId &&
+        (player.currentPlayerState == AudioPlayerState.playing ||
+            player.currentPlayerState == AudioPlayerState.paused)) {
+      await _toggle(context, reciterId);
+      return;
+    }
+
     final currentAudioState = audioManagementCubit.state;
     final isDownloadingSameSurah =
         currentAudioState is AudioDownloading &&
@@ -223,30 +238,38 @@ class AyahPlayButton extends StatelessWidget {
         surahNumber,
       );
       final modalSurahName = surahName ?? '${localizations.surah} $surahNumber';
-      final shouldPlayAfterDownload = await showAudioDownloadToPlayModal(
+      final choice = await showAudioDownloadToPlayModal(
         context: context,
         reciterId: reciterId,
         surahNumber: surahNumber,
         surahName: modalSurahName,
         isAvailableRemotely: isAvailableRemotely,
       );
-      if (!context.mounted || !shouldPlayAfterDownload) {
+      if (!context.mounted || choice == AudioDownloadChoice.dismissed) {
         return;
       }
-      context.read<AyahPlaybackCubit>().toggleAyahPlayback(
-        surahNumber: surahNumber,
-        ayahNumber: ayahNumber,
-        reciterId: reciterId,
-        surahName: surahName,
+      await _toggle(
+        context,
+        reciterId,
+        mode: choice == AudioDownloadChoice.arabicThisTime
+            ? AudioMode.arabicOnly
+            : null,
       );
       return;
     }
 
-    context.read<AyahPlaybackCubit>().toggleAyahPlayback(
-      surahNumber: surahNumber,
-      ayahNumber: ayahNumber,
-      reciterId: reciterId,
-      surahName: surahName,
-    );
+    await _toggle(context, reciterId);
   }
+
+  Future<void> _toggle(
+    BuildContext context,
+    String reciterId, {
+    AudioMode? mode,
+  }) => context.read<AyahPlaybackCubit>().toggleAyahPlayback(
+    surahNumber: surahNumber,
+    ayahNumber: ayahNumber,
+    reciterId: reciterId,
+    surahName: surahName,
+    mode: mode,
+  );
 }

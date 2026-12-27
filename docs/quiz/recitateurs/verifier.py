@@ -6,10 +6,16 @@ last one. Listens to the sources, before preparer.py trims and softens them.
   $PY verifier.py prouver basfar      are cut copies noticed? Run it for each voice
   $PY verifier.py voix basfar 1 36    writes work/basfar.json, prints the doubts
   $PY verifier.py voix basfar         the 114 surahs
+  $PY verifier.py voix basfar 1/3     one part of three, in work/basfar.1.json: the
+                                      parts can run at the same time
+  $PY verifier.py milieu basfar 1/2   what is between the two ends of the long verses,
+                                      in work/basfar.middle.1.json
+  $PY verifier.py bilan basfar        puts the parts together, prints the doubts
 
-Three checks, because none is enough alone:
+Four checks, because none is enough alone:
   words   the first and last seconds are written down by a model and compared with
           the text. It knows the Quran by heart: it completes a word cut in half.
+  middle  the same for the seconds in between, piece by piece.
   end     a voice dies away. A sound still loud at its last instant was cut.
   length  seconds per letter, against the other verses of the reciter.
 It proves nothing about how well a verse is recited: a person listens to that.
@@ -99,9 +105,8 @@ def examine(items, listener, texts):
     return out
 
 
-def voice(name, surahs):
+def voice(name, surahs, target):
     texts, listener = verses(), Listener()
-    target = WORK / f"{name}.json"
     WORK.mkdir(exist_ok=True)
     known = json.loads(target.read_text()) if target.exists() else {}
     for surah in surahs:
@@ -117,18 +122,65 @@ def voice(name, surahs):
         absent = len(refs) - len(here)
         print(f"{surah}: {len(here)} verses, {time.time() - begin:.0f} s"
               + (f", {absent} files absent" if absent else ""), flush=True)
+
+
+def middle(name, surahs, target):
+    """{verse: [(second, likeness, what was written down)]}, the worst piece only."""
+    texts, listener, out = verses(), Listener(), {}
+    pieces = []
+
+    def listen():
+        order = sorted(pieces, key=lambda piece: len(piece[2]))
+        for k in range(0, len(order), BATCH):
+            group = order[k:k + BATCH]
+            for (ref, second, _), said in zip(group, listener.batch([g[2] for g in group])):
+                like = inside(bare(said), bare(texts[ref]))[0] if bare(said) else 0.0
+                key = f"{ref[0]}:{ref[1]}"
+                if key not in out or like < out[key][1]:
+                    out[key] = [second, round(like, 2), said]
+            if listener.device == "mps":
+                import torch
+                torch.mps.empty_cache()
+        pieces.clear()
+        target.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+
+    for ref in [r for r in texts if r[0] in surahs]:
+        wave = sound(SOURCES / name / f"{ref[0]:03d}{ref[1]:03d}.mp3")
+        for start in range((WINDOW - 2) * RATE, len(wave) - WINDOW * RATE, (WINDOW - 2) * RATE):
+            pieces.append((ref, start // RATE, wave[start:start + WINDOW * RATE]))
+        if len(pieces) >= 20 * BATCH:
+            listen()
+    listen()
+    print(f"{len(out)} long verses", flush=True)
+
+
+def report(name):
+    """All the parts in work/<name>.json, with what only the whole voice tells."""
+    texts, target = verses(), WORK / f"{name}.json"
+    known = json.loads(target.read_text()) if target.exists() else {}
+    for part in sorted(WORK.glob(f"{name}.[0-9]*.json")):
+        known.update(json.loads(part.read_text()))
+    between = {}
+    for part in WORK.glob(f"{name}.middle.*.json"):
+        between.update(json.loads(part.read_text()))
     # Seconds per letter: a wrong length has no other sign when the words are right.
     pace = {k: v["seconds"] / max(6, len(bare(texts[tuple(map(int, k.split(":")))])))
             for k, v in known.items()}
-    middle = statistics.median(pace.values())
+    usual = statistics.median(pace.values())
     for key, row in known.items():
-        row["pace"] = round(pace[key] / middle, 2)
+        row["pace"] = round(pace[key] / usual, 2)
         row["doubts"] = [d for d in row["doubts"] if not d.startswith("unusual")]
+        row["doubts"] = [d for d in row["doubts"] if not d.startswith("middle")]
+        if key in between and between[key][1] < 0.6:
+            second, like, _ = between[key]
+            row["doubts"].append(f"middle not recognised at {second} s ({like:.2f})")
         if not 0.45 < row["pace"] < 2.6:
             row["doubts"].append(f"unusual length ({row['pace']} times the usual pace)")
     target.write_text(json.dumps(known, ensure_ascii=False, indent=1))
     doubtful = {k: v for k, v in known.items() if v["doubts"]}
-    print(f"\n{len(known)} verses, {len(doubtful)} to hear:")
+    absent = [f"{s}:{a}" for s, a in texts if f"{s}:{a}" not in known]
+    print(f"\n{len(known)} verses, {len(absent)} never listened to {absent[:10]}, "
+          f"{len(doubtful)} to hear:")
     for key, row in doubtful.items():
         print(f"  {key}: " + "; ".join(row["doubts"]))
 
@@ -161,10 +213,37 @@ def prove(name):
     sys.exit(f"{wrong} wrong" if wrong else 0)
 
 
-if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("voix", "prouver"):
+def share(part, parts):
+    """The surahs of one part, all the parts being as long as each other."""
+    letters = {}
+    for (surah, _), text in verses().items():
+        letters[surah] = letters.get(surah, 0) + len(bare(text))
+    loads = [[0, []] for _ in range(parts)]
+    for surah in sorted(letters, key=letters.get, reverse=True):
+        least = min(loads, key=lambda load: load[0])
+        least[0] += letters[surah]
+        least[1].append(surah)
+    return sorted(loads[part - 1][1])
+
+
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in ("voix", "prouver", "milieu", "bilan"):
         sys.exit(__doc__)
-    if sys.argv[1] == "prouver":
-        prove(sys.argv[2])
+    what, name, *rest = sys.argv[1:]
+    if what == "prouver":
+        prove(name)
+    elif what == "bilan":
+        report(name)
+    elif what == "milieu":
+        part, parts = map(int, (rest or ["1/1"])[0].split("/"))
+        middle(name, share(part, parts), WORK / f"{name}.middle.{part}.json")
+    elif rest and "/" in rest[0]:
+        part, parts = map(int, rest[0].split("/"))
+        voice(name, share(part, parts), WORK / f"{name}.{part}.json")
     else:
-        voice(sys.argv[2], [int(n) for n in sys.argv[3:]] or range(1, 115))
+        voice(name, [int(n) for n in rest] or range(1, 115), WORK / f"{name}.json")
+        report(name)
+
+
+if __name__ == "__main__":
+    main()

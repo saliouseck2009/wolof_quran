@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran/quran.dart' as quran;
+import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/reciter.dart';
 import '../../domain/repositories/reciter_repository.dart';
 
@@ -10,8 +11,12 @@ class QuranSettingsState {
   final quran.Translation selectedTranslation;
   final Reciter? selectedReciter;
 
-  /// The reciters heard in Wolof only, by every player of the app.
-  final Set<String> wolofOnlyReciters;
+  /// What is heard of each reciter, in every player of the app.
+  final Map<String, AudioMode> audioModes;
+
+  /// The name of the reciter who had been chosen, and was taken out of the
+  /// catalogue. Set once, for the message.
+  final String? withdrawnReciter;
   final double ayahFontSize;
 
   /// Whether mushaf pages are validated in the followed goal after staying
@@ -26,7 +31,8 @@ class QuranSettingsState {
   const QuranSettingsState({
     this.selectedTranslation = quran.Translation.frHamidullah,
     this.selectedReciter,
-    this.wolofOnlyReciters = const {},
+    this.audioModes = const {},
+    this.withdrawnReciter,
     this.ayahFontSize = 28.0,
     this.autoTrackingEnabled = true,
     this.autoTrackingThresholdSeconds =
@@ -34,8 +40,16 @@ class QuranSettingsState {
     this.remindersEnabled = false,
   });
 
-  /// Whether what is played now, with the selected reciter, is in Wolof only.
-  bool get isWolofOnly => wolofOnlyReciters.contains(selectedReciter?.id);
+  AudioMode audioModeOf(String? reciterId) =>
+      audioModes[reciterId] ?? AudioMode.arabicAndWolof;
+
+  /// What is heard of the selected reciter.
+  AudioMode get audioMode => audioModeOf(selectedReciter?.id);
+
+  /// Whether this reciter is heard with the Wolof of Imam Sarr, which is
+  /// another download.
+  bool needsWolofOf(String reciterId) =>
+      needsWolofArchive(reciterId, audioModeOf(reciterId));
 
   Duration get autoTrackingThreshold =>
       Duration(seconds: autoTrackingThresholdSeconds);
@@ -43,7 +57,8 @@ class QuranSettingsState {
   QuranSettingsState copyWith({
     quran.Translation? selectedTranslation,
     Reciter? selectedReciter,
-    Set<String>? wolofOnlyReciters,
+    Map<String, AudioMode>? audioModes,
+    String? withdrawnReciter,
     double? ayahFontSize,
     bool? autoTrackingEnabled,
     int? autoTrackingThresholdSeconds,
@@ -52,7 +67,8 @@ class QuranSettingsState {
     return QuranSettingsState(
       selectedTranslation: selectedTranslation ?? this.selectedTranslation,
       selectedReciter: selectedReciter ?? this.selectedReciter,
-      wolofOnlyReciters: wolofOnlyReciters ?? this.wolofOnlyReciters,
+      audioModes: audioModes ?? this.audioModes,
+      withdrawnReciter: withdrawnReciter,
       ayahFontSize: ayahFontSize ?? this.ayahFontSize,
       autoTrackingEnabled: autoTrackingEnabled ?? this.autoTrackingEnabled,
       autoTrackingThresholdSeconds:
@@ -94,7 +110,7 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
   static const int defaultAutoTrackingThresholdSeconds = 30;
   static const List<int> autoTrackingThresholdOptions = [30, 45, 60];
 
-  /// Keeps the choice between Wolof only, and Arabic and Wolof.
+  /// Keeps the reciter and what is heard of each one.
   final ReciterRepository? _reciters;
 
   QuranSettingsCubit({ReciterRepository? reciterRepository})
@@ -206,12 +222,6 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
           prefs.getDouble(_ayahFontSizeKey) ?? defaultFontSize;
       final ayahFontSize = savedFontSize.clamp(minFontSize, maxFontSize);
 
-      // Check reciter preference
-      final savedReciterId = prefs.getString(_reciterKey);
-      if (savedReciterId == null) {
-        await prefs.setString(_reciterKey, 'imamsarr');
-      }
-
       // Load reading tracking
       final autoTrackingEnabled =
           prefs.getBool(_autoTrackingEnabledKey) ?? true;
@@ -232,72 +242,68 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
         ),
       );
     } catch (e) {
-      // Fallback is handled by default state values, but we can emit a reset if needed.
-      // In this case, if error occurs, we just keep defaults.
-      try {
-        final prefs = await SharedPreferences.getInstance();
-        if (prefs.getString(_reciterKey) == null) {
-          await prefs.setString(_reciterKey, 'imamsarr');
-        }
-      } catch (_) {}
+      // The default state values stay.
     }
   }
 
+  /// A choice of the person: from now on, it is the setting.
   void updateReciter(Reciter reciter) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_reciterKey, reciter.id);
+      final repository = _reciters;
+      if (repository != null) {
+        await repository.setSelectedReciter(reciter.id);
+      } else {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_reciterKey, reciter.id);
+      }
       emit(state.copyWith(selectedReciter: reciter));
     } catch (e) {
       // Handle error
     }
   }
 
-  /// The players follow by themselves, see [QuranSettingsState.isWolofOnly].
-  Future<void> updateWolofOnly(Reciter reciter, bool wolofOnly) async {
+  /// The players follow by themselves, see [QuranSettingsState.audioModes].
+  Future<void> updateAudioMode(Reciter reciter, AudioMode mode) async {
     try {
-      await _reciters?.setWolofOnly(reciter.id, wolofOnly);
-      final reciters = {...state.wolofOnlyReciters};
-      wolofOnly ? reciters.add(reciter.id) : reciters.remove(reciter.id);
-      emit(state.copyWith(wolofOnlyReciters: reciters));
+      await _reciters?.setMode(reciter.id, mode);
+      emit(state.copyWith(audioModes: {...state.audioModes, reciter.id: mode}));
     } catch (e) {
       // Handle error
     }
   }
 
-  Future<void> _loadWolofOnly(List<Reciter> reciters) async {
-    final repository = _reciters;
-    if (repository == null) return;
-    final wolofOnly = {
-      for (final reciter in reciters)
-        if (await repository.isWolofOnly(reciter.id)) reciter.id,
-    };
-    if (setEquals(wolofOnly, state.wolofOnlyReciters)) return;
-    emit(state.copyWith(wolofOnlyReciters: wolofOnly));
-  }
-
+  /// Shows the reciter of the settings, or the one offered at first. Only a
+  /// choice or a download writes him down.
   void loadReciterFromPrefs(List<Reciter> availableReciters) async {
+    if (availableReciters.isEmpty) return;
     try {
-      await _loadWolofOnly(availableReciters);
-      final prefs = await SharedPreferences.getInstance();
-      final selectedReciterId = prefs.getString(_reciterKey);
-
-      if (selectedReciterId != null) {
-        final selectedReciter = availableReciters.firstWhere(
-          (reciter) => reciter.id == selectedReciterId,
-          orElse: () => availableReciters.isNotEmpty
-              ? availableReciters.first
-              : throw Exception('No reciters available'),
-        );
-        emit(state.copyWith(selectedReciter: selectedReciter));
-      } else if (availableReciters.isNotEmpty) {
-        // Set imamsarr as default if available, otherwise first reciter
-        final defaultReciter = availableReciters.firstWhere(
-          (reciter) => reciter.id == 'imamsarr',
-          orElse: () => availableReciters.first,
-        );
-        updateReciter(defaultReciter);
+      final repository = _reciters;
+      String? withdrawn;
+      String? selectedId;
+      var modes = state.audioModes;
+      if (repository != null) {
+        withdrawn = await repository.takeWithdrawnSelection();
+        selectedId = (await repository.getSelectedReciter())?.id;
+        modes = {
+          for (final reciter in availableReciters)
+            reciter.id: await repository.modeOf(reciter.id),
+        };
+        if (mapEquals(modes, state.audioModes)) modes = state.audioModes;
+      } else {
+        final prefs = await SharedPreferences.getInstance();
+        selectedId = prefs.getString(_reciterKey);
       }
+      if (isClosed) return;
+      Reciter? byId(String? id) =>
+          availableReciters.where((reciter) => reciter.id == id).firstOrNull;
+      emit(
+        state.copyWith(
+          selectedReciter:
+              byId(selectedId) ?? byId(imamSarrId) ?? availableReciters.first,
+          audioModes: modes,
+          withdrawnReciter: withdrawn,
+        ),
+      );
     } catch (e) {
       // Handle error
     }
@@ -402,15 +408,6 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
       }
     } catch (e) {
       return quran.Translation.frHamidullah;
-    }
-  }
-
-  static Future<String?> getSelectedReciterId() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(_reciterKey);
-    } catch (e) {
-      return null;
     }
   }
 }

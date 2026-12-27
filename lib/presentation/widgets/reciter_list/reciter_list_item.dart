@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/entities/reciter.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../utils/audio_mode_label.dart';
 
 class ReciterListItem extends StatelessWidget {
   const ReciterListItem({
@@ -12,21 +14,24 @@ class ReciterListItem extends StatelessWidget {
     required this.onSelect,
     required this.onOpenChapters,
     required this.onOpenUpdates,
-    this.isWolofOnly = false,
-    this.onWolofOnlyChanged,
+    this.mode = AudioMode.arabicAndWolof,
+    this.onModeChanged,
   });
 
   final Reciter reciter;
   final bool isSelected;
   final int unreadNewCount;
-  final VoidCallback onSelect;
+
+  /// Null for a reciter who is no longer offered.
+  final VoidCallback? onSelect;
   final VoidCallback onOpenChapters;
   final VoidCallback onOpenUpdates;
 
-  final bool isWolofOnly;
+  /// What is heard of this reciter.
+  final AudioMode mode;
 
-  /// Without it, or for a reciter who has no Wolof only, no switch.
-  final ValueChanged<bool>? onWolofOnlyChanged;
+  /// Without it, or for a reciter heard in one way only, no choice.
+  final ValueChanged<AudioMode>? onModeChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -90,14 +95,16 @@ class ReciterListItem extends StatelessWidget {
                                     color: colorScheme.onSurface,
                                   ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              reciter.arabicName,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
-                            ),
+                            if (reciter.arabicName.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                reciter.arabicName,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             Wrap(
                               spacing: 8,
@@ -118,7 +125,9 @@ class ReciterListItem extends StatelessWidget {
                                   child: Text(
                                     isSelected
                                         ? localizations.defaultReciter
-                                        : localizations.available,
+                                        : reciter.isAvailable
+                                        ? localizations.available
+                                        : localizations.reciterWithdrawn,
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(
                                           fontWeight: FontWeight.w500,
@@ -165,55 +174,69 @@ class ReciterListItem extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      GestureDetector(
-                        onTap: onSelect,
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surface,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(
-                            isSelected
-                                ? Icons.check_circle
-                                : Icons.radio_button_unchecked,
-                            color: isDark ? colorScheme.onPrimary : accentGreen,
-                            size: 20,
+                      if (onSelect != null)
+                        GestureDetector(
+                          onTap: onSelect,
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: colorScheme.surface,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(
+                              isSelected
+                                  ? Icons.check_circle
+                                  : Icons.radio_button_unchecked,
+                              color: isDark
+                                  ? colorScheme.onPrimary
+                                  : accentGreen,
+                              size: 20,
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),
               ),
-              if (reciter.canPlayWolofOnly && onWolofOnlyChanged != null) ...[
+              if (isSelected &&
+                  onModeChanged != null &&
+                  reciter.modes.length > 1) ...[
                 Divider(
                   height: 1,
                   indent: 20,
                   endIndent: 20,
                   color: colorScheme.onSurface.withValues(alpha: 0.1),
                 ),
-                SwitchListTile(
-                  value: isWolofOnly,
-                  onChanged: onWolofOnlyChanged,
-                  contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                    20,
-                    4,
-                    16,
-                    8,
-                  ),
-                  title: Text(
-                    localizations.wolofOnly,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
-                  subtitle: Text(
-                    localizations.wolofOnlyDescription,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SegmentedButton<AudioMode>(
+                        showSelectedIcon: false,
+                        segments: [
+                          for (final mode in reciter.modes)
+                            ButtonSegment(
+                              value: mode,
+                              label: Text(
+                                audioModeLabel(localizations, reciter.id, mode),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                        ],
+                        selected: {mode},
+                        onSelectionChanged: (chosen) =>
+                            onModeChanged!(chosen.first),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        audioModeDescription(localizations, reciter.id, mode),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

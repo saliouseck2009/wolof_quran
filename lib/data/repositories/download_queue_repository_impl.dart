@@ -8,16 +8,13 @@ class DownloadQueueRepositoryImpl implements DownloadQueueRepository {
   DownloadQueueRepositoryImpl(this._databaseHelper);
 
   @override
-  Future<void> enqueue(String reciterId, int surahNumber) {
-    return _databaseHelper.enqueueDownloadTask(reciterId, surahNumber);
-  }
+  Future<void> enqueue(String reciterId, int surahNumber) =>
+      enqueueTogether([(reciterId: reciterId, surahNumber: surahNumber)]);
 
   @override
-  Future<void> enqueueMany(String reciterId, List<int> surahNumbers) async {
-    for (final surahNumber in surahNumbers) {
-      await enqueue(reciterId, surahNumber);
-    }
-  }
+  Future<void> enqueueTogether(
+    List<({String reciterId, int surahNumber})> tasks,
+  ) => _databaseHelper.enqueueDownloadTasks(tasks);
 
   @override
   Future<List<QueuedAudioDownloadTask>> getAllTasks() {

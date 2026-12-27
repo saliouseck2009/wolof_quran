@@ -1,0 +1,19 @@
+{
+  "wolof-imamsarr": {
+    "name": "Imam Sarr",
+    "arabicName": "إمام سار",
+    "content": "wolof",
+    "release": "wolof-imamsarr-v1",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "basfar": {
+    "name": "Abdullah Basfar",
+    "arabicName": "عبد الله بصفر",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "release": "recitation-basfar-v1",
+    "catalogVersion": 1,
+    "corrected": {}
+  }
+}

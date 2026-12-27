@@ -11,6 +11,7 @@ import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/data/datasources/corrected_audio_data_source.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
 import 'package:wolof_quran/domain/entities/audio_availability_snapshot.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 import 'package:wolof_quran/domain/entities/queued_audio_download_task.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
@@ -159,6 +160,9 @@ class _ConfigurableDownloadRepository implements DownloadRepository {
 
 class _FakeAudioRepository implements AudioRepository {
   @override
+  Future<bool> hasOtherReciter(int surahNumber) async => false;
+
+  @override
   Future<void> deleteSurahAudio(String reciterId, int surahNumber) async {}
 
   @override
@@ -171,8 +175,9 @@ class _FakeAudioRepository implements AudioRepository {
   @override
   Future<List<AyahAudio>> getAyahAudios(
     String reciterId,
-    int surahNumber,
-  ) async {
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     return List<AyahAudio>.generate(
       3,
       (index) => AyahAudio(
@@ -255,9 +260,11 @@ class _InMemoryDownloadQueueRepository implements DownloadQueueRepository {
   }
 
   @override
-  Future<void> enqueueMany(String reciterId, List<int> surahNumbers) async {
-    for (final surahNumber in surahNumbers) {
-      await enqueue(reciterId, surahNumber);
+  Future<void> enqueueTogether(
+    List<({String reciterId, int surahNumber})> tasks,
+  ) async {
+    for (final task in tasks) {
+      await enqueue(task.reciterId, task.surahNumber);
     }
   }
 
@@ -420,8 +427,9 @@ class _NoopAudioDownloadQueueService extends AudioDownloadQueueService {
   @override
   Future<EnqueueAudioDownloadResult> enqueue(
     String reciterId,
-    int surahNumber,
-  ) async {
+    int surahNumber, {
+    List<String>? archives,
+  }) async {
     final existing = _tasks[_key(reciterId, surahNumber)];
     if (existing != null &&
         (existing.status == QueuedAudioDownloadStatus.queued ||
@@ -462,8 +470,9 @@ class _NoopAudioDownloadQueueService extends AudioDownloadQueueService {
   @override
   Future<Map<int, EnqueueAudioDownloadResult>> enqueueMany(
     String reciterId,
-    List<int> surahNumbers,
-  ) async {
+    List<int> surahNumbers, {
+    List<String>? archives,
+  }) async {
     final results = <int, EnqueueAudioDownloadResult>{};
     for (final surahNumber in surahNumbers) {
       results[surahNumber] = await enqueue(reciterId, surahNumber);
@@ -545,11 +554,17 @@ class _FakeCorrectedAudioRepository implements CorrectedAudioRepository {
   ];
 
   @override
-  Future<Set<int>> dismissedSurahs(String reciterId) async => dismissed;
+  Future<Set<int>> dismissedSurahs(
+    String reciterId,
+    List<CorrectedSurahAudio> outdated,
+  ) async => dismissed;
 
   @override
-  Future<void> dismiss(String reciterId, Iterable<int> surahNumbers) async =>
-      dismissed.addAll(surahNumbers);
+  Future<void> dismiss(
+    String reciterId,
+    Iterable<CorrectedSurahAudio> corrections,
+  ) async =>
+      dismissed.addAll([for (final item in corrections) item.surahNumber]);
 }
 
 class _InMemoryAudioAvailabilityRepository
@@ -622,14 +637,22 @@ class _SpyAudioManagementCubit extends AudioManagementCubit {
   }
 
   @override
-  Future<void> downloadSurahAudio(String reciterId, int surahNumber) async {
+  Future<void> downloadSurahAudio(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     downloadCallCount += 1;
     lastReciterId = reciterId;
     lastSurahNumber = surahNumber;
   }
 
   @override
-  Future<void> loadAyahAudios(String reciterId, int surahNumber) async {
+  Future<void> loadAyahAudios(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     loadAyahAudiosCallCount += 1;
     lastReciterId = reciterId;
     lastSurahNumber = surahNumber;
@@ -641,6 +664,7 @@ class _SpyAudioManagementCubit extends AudioManagementCubit {
     int surahNumber, {
     String? surahName,
     int startAyahIndex = 0,
+    AudioMode? mode,
   }) async {
     playSurahCallCount += 1;
     lastReciterId = reciterId;
@@ -985,8 +1009,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('No tafsir author selected'), findsOneWidget);
-    expect(find.text('Select Tafsir Author'), findsWidgets);
+    expect(find.text('No reciter selected'), findsOneWidget);
+    expect(find.text('Choose a reciter'), findsWidgets);
   });
 
   testWidgets(

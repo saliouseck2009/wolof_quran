@@ -1,17 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/entities/audio_mode.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
 import 'snackbar.dart';
 
-/// Offers to download the audio of a surah; true once it is downloaded
-/// and the user confirmed. [promptMessage] replaces the default "download
-/// it first" text, and [completedActionLabel] the OK of the last step, for
-/// callers that do something else than play once it is there.
-Future<bool> showAudioDownloadToPlayModal({
+enum AudioDownloadChoice {
+  dismissed,
+
+  /// All that was missing is there, and the person confirmed.
+  downloaded,
+
+  /// The Wolof is still missing: the recitation alone, for this time.
+  arabicThisTime,
+}
+
+/// Offers to download the audio of a surah. When only the Wolof of a reciter
+/// is missing, also offers to do without it this time.
+///
+/// [promptMessage] replaces the default "download it first" text, and
+/// [completedActionLabel] the OK of the last step, for callers that do
+/// something else than play once it is there; [arabicActionLabel] replaces
+/// "listen in Arabic this time". With [mode], a way to hear the reciter that is
+/// not his setting yet, there is nothing to do without the Wolof.
+Future<AudioDownloadChoice> showAudioDownloadToPlayModal({
   required BuildContext context,
   required String reciterId,
   required int surahNumber,
@@ -19,8 +34,16 @@ Future<bool> showAudioDownloadToPlayModal({
   required bool isAvailableRemotely,
   String? promptMessage,
   String? completedActionLabel,
+  String? arabicActionLabel,
+  AudioMode? mode,
 }) async {
-  final result = await showModalBottomSheet<bool>(
+  final missingWolof = await context.read<AudioManagementCubit>().missingWolof(
+    reciterId,
+    surahNumber,
+    mode: mode,
+  );
+  if (!context.mounted) return AudioDownloadChoice.dismissed;
+  final result = await showModalBottomSheet<AudioDownloadChoice>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
@@ -32,10 +55,14 @@ Future<bool> showAudioDownloadToPlayModal({
       isAvailableRemotely: isAvailableRemotely,
       promptMessage: promptMessage,
       completedActionLabel: completedActionLabel,
+      arabicActionLabel: arabicActionLabel,
+      isWolofMissing: missingWolof.isMissing,
+      wolofBytes: missingWolof.bytes,
+      mode: mode,
     ),
   );
 
-  return result ?? false;
+  return result ?? AudioDownloadChoice.dismissed;
 }
 
 enum _DownloadModalStep { prompt, downloading, completed, failed }
@@ -47,6 +74,12 @@ class _AudioDownloadToPlayModal extends StatefulWidget {
   final bool isAvailableRemotely;
   final String? promptMessage;
   final String? completedActionLabel;
+  final String? arabicActionLabel;
+
+  /// Whether the recitation is there already.
+  final bool isWolofMissing;
+  final int? wolofBytes;
+  final AudioMode? mode;
 
   const _AudioDownloadToPlayModal({
     required this.reciterId,
@@ -55,6 +88,10 @@ class _AudioDownloadToPlayModal extends StatefulWidget {
     required this.isAvailableRemotely,
     this.promptMessage,
     this.completedActionLabel,
+    this.arabicActionLabel,
+    this.isWolofMissing = false,
+    this.wolofBytes,
+    this.mode,
   });
 
   @override
@@ -221,14 +258,24 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
                       LinearProgressIndicator(value: progress),
                     ],
                     const SizedBox(height: 20),
-                    Row(
-                      children: _buildActions(
+                    if (_step == _DownloadModalStep.prompt &&
+                        widget.isWolofMissing &&
+                        widget.isAvailableRemotely)
+                      ..._buildWolofChoices(
                         context: context,
                         localizations: localizations,
                         secondaryButtonStyle: secondaryButtonStyle,
                         primaryButtonStyle: primaryButtonStyle,
+                      )
+                    else
+                      Row(
+                        children: _buildActions(
+                          context: context,
+                          localizations: localizations,
+                          secondaryButtonStyle: secondaryButtonStyle,
+                          primaryButtonStyle: primaryButtonStyle,
+                        ),
                       ),
-                    ),
                   ],
                 );
               },
@@ -293,7 +340,9 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
     switch (_step) {
       case _DownloadModalStep.prompt:
         return widget.isAvailableRemotely
-            ? widget.promptMessage ?? localizations.audioNotAvailable
+            ? widget.isWolofMissing
+                  ? localizations.wolofMissing
+                  : widget.promptMessage ?? localizations.audioNotAvailable
             : localizations.audioNotYetAvailable;
       case _DownloadModalStep.downloading:
         return progressPercent == null
@@ -306,6 +355,45 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             ? localizations.downloadFailed
             : localizations.downloadFailedWithError(_errorMessage!);
     }
+  }
+
+  /// One under the other: their labels are long.
+  List<Widget> _buildWolofChoices({
+    required BuildContext context,
+    required AppLocalizations localizations,
+    required ButtonStyle secondaryButtonStyle,
+    required ButtonStyle primaryButtonStyle,
+  }) {
+    final bytes = widget.wolofBytes;
+    final isToSwitch = widget.mode != null;
+    return [
+      FilledButton(
+        style: primaryButtonStyle,
+        onPressed: () => _handleDownloadPressed(context),
+        child: Text(
+          bytes == null
+              ? localizations.downloadWolof
+              : localizations.downloadWolofSize((bytes / 1e6).ceil()),
+          textAlign: TextAlign.center,
+        ),
+      ),
+      const SizedBox(height: 10),
+      FilledButton(
+        style: secondaryButtonStyle,
+        onPressed: () => Navigator.of(context).pop(
+          isToSwitch
+              ? AudioDownloadChoice.dismissed
+              : AudioDownloadChoice.arabicThisTime,
+        ),
+        child: Text(
+          isToSwitch
+              ? localizations.cancel
+              : widget.arabicActionLabel ??
+                    localizations.listenInArabicThisTime,
+          textAlign: TextAlign.center,
+        ),
+      ),
+    ];
   }
 
   List<Widget> _buildActions({
@@ -321,7 +409,8 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             flex: 4,
             child: FilledButton(
               style: secondaryButtonStyle,
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: () =>
+                  Navigator.of(context).pop(AudioDownloadChoice.dismissed),
               child: Text(localizations.cancel),
             ),
           ),
@@ -332,7 +421,9 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
               style: primaryButtonStyle,
               onPressed: widget.isAvailableRemotely
                   ? () => _handleDownloadPressed(context)
-                  : () => Navigator.of(context).pop(false),
+                  : () => Navigator.of(
+                      context,
+                    ).pop(AudioDownloadChoice.dismissed),
               child: Text(
                 widget.isAvailableRemotely
                     ? localizations.downloadLabel
@@ -346,7 +437,8 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
           Expanded(
             child: FilledButton(
               style: secondaryButtonStyle,
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: () =>
+                  Navigator.of(context).pop(AudioDownloadChoice.dismissed),
               child: Text(localizations.close),
             ),
           ),
@@ -356,7 +448,8 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
           Expanded(
             child: FilledButton(
               style: primaryButtonStyle,
-              onPressed: () => Navigator.of(context).pop(true),
+              onPressed: () =>
+                  Navigator.of(context).pop(AudioDownloadChoice.downloaded),
               child: Text(
                 widget.completedActionLabel ??
                     MaterialLocalizations.of(context).okButtonLabel,
@@ -369,7 +462,8 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
           Expanded(
             child: FilledButton(
               style: secondaryButtonStyle,
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: () =>
+                  Navigator.of(context).pop(AudioDownloadChoice.dismissed),
               child: Text(localizations.close),
             ),
           ),
@@ -450,6 +544,7 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
     context.read<AudioManagementCubit>().downloadSurahAudio(
       widget.reciterId,
       widget.surahNumber,
+      mode: widget.mode,
     );
   }
 }

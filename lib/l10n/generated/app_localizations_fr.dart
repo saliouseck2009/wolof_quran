@@ -764,59 +764,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quranSettingsDescription => 'Personnalisez votre lecture du Coran';
 
   @override
-  String get audioAndReciters => 'Audio et auteur(s) de tafsir';
+  String get audioAndReciters => 'Audio et récitateurs';
 
   @override
   String get manageRecitersAndDownloadAudio =>
-      'Gérer les auteur(s) de tafsir et télécharger l\'audio';
+      'Choisir un récitateur et télécharger l\'audio';
 
   @override
-  String get viewAvailableReciters =>
-      'Voir les auteur(s) de tafsir disponibles';
+  String get viewAvailableReciters => 'Voir les récitateurs disponibles';
 
   @override
   String get unknown => 'Inconnu';
 
   @override
-  String get availableReciters => 'Auteur(s) de tafsir disponibles';
+  String get availableReciters => 'Récitateurs disponibles';
 
   @override
   String get errorLoadingReciters =>
-      'Erreur lors du chargement des auteur(s) de tafsir';
+      'Erreur lors du chargement des récitateurs';
 
   @override
   String get retry => 'Réessayer';
 
   @override
-  String get noRecitersAvailable => 'Aucun auteur de tafsir disponible';
+  String get noRecitersAvailable => 'Aucun récitateur disponible';
 
   @override
   String get checkBackLaterReciters =>
-      'Revenez plus tard pour voir les auteur(s) de tafsir disponibles';
+      'Revenez plus tard pour voir les récitateurs disponibles';
 
   @override
-  String get selectReciter => 'Sélectionner un auteur de tafsir';
+  String get selectReciter => 'Choisir un récitateur';
 
   @override
   String get browseAndSelectReciterHint =>
       'Touchez la carte pour parcourir • Touchez le bouton pour définir par défaut';
 
   @override
-  String get defaultReciter => 'Auteur de tafsir par défaut';
+  String get defaultReciter => 'Récitateur par défaut';
 
   @override
   String get available => 'Disponible';
 
   @override
   String selectedAsDefaultReciter(String name) {
-    return '$name sélectionné comme auteur de tafsir par défaut';
+    return '$name choisi comme récitateur par défaut';
   }
 
   @override
   String get audioDownloads => 'Téléchargements audio';
 
   @override
-  String get noReciterSelected => 'Aucun auteur de tafsir sélectionné';
+  String get noReciterSelected => 'Aucun récitateur choisi';
 
   @override
   String get change => 'Changer';
@@ -1043,8 +1042,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Écouter la traduction sans la récitation en arabe';
 
   @override
-  String get changeAudioContent =>
-      'Changer entre « Wolof seul » et « Arabe et wolof »';
+  String get changeAudioContent => 'Changer ce que vous écoutez';
 
   @override
   String get playThisVerse => 'Ce verset';
@@ -2536,4 +2534,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String surahAudioUpdated(String surah) {
     return 'Audio de la sourate $surah mis à jour';
   }
+
+  @override
+  String get quranAndWolof => 'Coran et wolof';
+
+  @override
+  String get quranOnly => 'Coran seul';
+
+  @override
+  String get arabicAndWolofDescription =>
+      'La récitation de l\'imam, puis son explication en wolof';
+
+  @override
+  String get quranAndWolofDescription =>
+      'Chaque verset, puis son explication en wolof par Imam Sarr';
+
+  @override
+  String get quranOnlyDescription => 'La récitation, sans explication';
+
+  @override
+  String get recitersSection => 'Récitateurs';
+
+  @override
+  String get recitersCredit => 'Récitations : EveryAyah.com';
+
+  @override
+  String get reciterWithdrawn => 'N\'est plus proposé';
+
+  @override
+  String reciterNoLongerAvailable(String name) {
+    return '$name n\'est plus proposé. Vous écoutez de nouveau Imam Sarr.';
+  }
+
+  @override
+  String get wolofMissing =>
+      'La récitation est sur votre téléphone, mais pas encore l\'explication en wolof de cette sourate.';
+
+  @override
+  String get downloadWolof => 'Télécharger le wolof';
+
+  @override
+  String downloadWolofSize(int megabytes) {
+    return 'Télécharger le wolof · $megabytes Mo';
+  }
+
+  @override
+  String get listenInArabicThisTime => 'Écouter en arabe cette fois';
+
+  @override
+  String get shareVideoArabicOnly => 'Vidéo en arabe seul';
+
+  @override
+  String shareVideoVoiceNotAllowed(String name) {
+    return 'Le partage en vidéo n\'est pas permis avec la voix de $name. Vous pouvez partager l\'image, ou faire la vidéo avec l\'audio d\'Imam Sarr.';
+  }
+
+  @override
+  String get shareVideoWithImamSarr => 'Vidéo avec Imam Sarr';
 }

@@ -5,9 +5,16 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/services/audio_player_service.dart';
+import '../../../domain/entities/audio_mode.dart';
+import '../../../domain/entities/reciter.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../cubits/audio_availability_cubit.dart';
+import '../../cubits/audio_management_cubit.dart';
 import '../../cubits/quran_settings_cubit.dart';
+import '../../cubits/reciter_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
+import '../../utils/audio_mode_label.dart';
+import '../audio_download_to_play_modal.dart';
 import '../seasonal/night_sky.dart';
 import '../../views/quiz/after_listening_pages.dart';
 
@@ -91,13 +98,13 @@ class _FullscreenContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final t = _ThemeTokens.of(context);
-    final selectedReciterName = context
-        .watch<QuranSettingsCubit>()
-        .state
-        .selectedReciter
-        ?.name;
     final activeReciterName =
-        selectedReciterName ?? _formatReciterName(state.reciterId);
+        _nameOf(
+          state.reciterId,
+          context.watch<QuranSettingsCubit>().state.selectedReciter,
+          context.watch<ReciterCubit?>()?.state,
+        ) ??
+        _formatReciterName(state.reciterId);
     final isPlaying =
         state.playerState == AudioPlayerState.playing ||
         state.playerState == AudioPlayerState.loading;
@@ -171,10 +178,7 @@ class _FullscreenContent extends StatelessWidget {
                               state.playbackMode,
                             ),
                           ),
-                          _AudioContentButton(
-                            reciterId: state.reciterId,
-                            tokens: t,
-                          ),
+                          _AudioContentButton(state: state, tokens: t),
                         ],
                       ),
                     ],
@@ -481,6 +485,16 @@ class _AnimatedMusicNoteState extends State<_AnimatedMusicNote>
   }
 }
 
+/// The one who is heard, who may no longer be the one selected.
+String? _nameOf(String? id, Reciter? selected, ReciterState? reciters) {
+  if (selected?.id == id) return selected?.name;
+  if (reciters is! ReciterLoaded) return null;
+  for (final reciter in reciters.reciters) {
+    if (reciter.id == id) return reciter.name;
+  }
+  return null;
+}
+
 String _formatReciterName(String? reciterId) {
   if (reciterId == null || reciterId.isEmpty) {
     return 'Imam Sarr';
@@ -609,41 +623,75 @@ class _FullscreenControls extends StatelessWidget {
   }
 }
 
-// ── Wolof only ────────────────────────────────────────────────────────────────
+// ── What is heard ─────────────────────────────────────────────────────────────
 
-/// Says what is heard, « Wolof seul » or « Arabe et wolof », and switches
-/// between the two. It changes the setting of the reciter itself: a choice for
-/// this time only would contradict the list of reciters.
+/// Says what is heard, « Coran et wolof » or « Coran seul » for instance, and
+/// switches between the two. It changes the setting of the reciter itself: a
+/// choice for this time only would contradict the list of reciters.
 class _AudioContentButton extends StatelessWidget {
-  const _AudioContentButton({required this.reciterId, required this.tokens});
+  const _AudioContentButton({required this.state, required this.tokens});
 
-  final String? reciterId;
+  final SurahMiniPlayerState state;
   final _ThemeTokens tokens;
+
+  Future<void> _switch(BuildContext context, Reciter reciter) async {
+    final settings = context.read<QuranSettingsCubit>();
+    final player = context.read<SurahMiniPlayerCubit>();
+    final surah = state.surahNumber;
+    final target = reciter.modes.firstWhere((mode) => mode != state.mode);
+
+    if (needsWolofArchive(reciter.id, target) && surah != null) {
+      final wolof = await context.read<AudioManagementCubit>().missingWolof(
+        reciter.id,
+        surah,
+        mode: target,
+      );
+      if (!context.mounted) return;
+      if (wolof.isMissing) {
+        final choice = await showAudioDownloadToPlayModal(
+          context: context,
+          reciterId: reciter.id,
+          surahNumber: surah,
+          surahName: state.surahName ?? quran.getSurahName(surah),
+          isAvailableRemotely: context
+              .read<AudioAvailabilityCubit>()
+              .state
+              .isSurahAvailable(reciter.id, surah),
+          mode: target,
+        );
+        if (choice != AudioDownloadChoice.downloaded) return;
+      }
+    }
+
+    if (settings.state.audioModeOf(reciter.id) == target) {
+      // Heard in Arabic for one time: only the player has to change.
+      await player.reloadAudio();
+    } else {
+      await settings.updateAudioMode(reciter, target);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<QuranSettingsCubit>().state;
     final reciter = settings.selectedReciter;
     if (reciter == null ||
-        reciter.id != reciterId ||
-        !reciter.canPlayWolofOnly) {
+        reciter.id != state.reciterId ||
+        reciter.modes.length < 2) {
       return const SizedBox.shrink();
     }
     final localizations = AppLocalizations.of(context)!;
-    final wolofOnly = settings.isWolofOnly;
+    final isUsual = state.mode == reciter.modes.first;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Flexible(
       child: Tooltip(
         message: localizations.changeAudioContent,
         child: TextButton.icon(
-          onPressed: () => context.read<QuranSettingsCubit>().updateWolofOnly(
-            reciter,
-            !wolofOnly,
-          ),
+          onPressed: () => _switch(context, reciter),
           style: TextButton.styleFrom(
-            foregroundColor: wolofOnly ? colorScheme.onPrimary : tokens.muted,
-            backgroundColor: wolofOnly ? colorScheme.primary : null,
+            foregroundColor: isUsual ? tokens.muted : colorScheme.onPrimary,
+            backgroundColor: isUsual ? null : colorScheme.primary,
             // Small to the eye, 48 pixels high under the finger.
             minimumSize: const Size(48, 32),
             tapTargetSize: MaterialTapTargetSize.padded,
@@ -652,7 +700,7 @@ class _AudioContentButton extends StatelessWidget {
           ),
           icon: const Icon(Icons.swap_horiz_rounded, size: 20),
           label: Text(
-            wolofOnly ? localizations.wolofOnly : localizations.arabicAndWolof,
+            audioModeLabel(localizations, reciter.id, state.mode),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),

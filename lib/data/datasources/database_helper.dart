@@ -318,9 +318,27 @@ class DatabaseHelper {
     return {'total': 0, 'completed': 0};
   }
 
-  Future<void> enqueueDownloadTask(String reciterId, int surahNumber) async {
+  /// Writes all of [tasks], or none: an app killed here never keeps the
+  /// recitation of a surah without its Wolof.
+  Future<void> enqueueDownloadTasks(
+    List<({String reciterId, int surahNumber})> tasks,
+  ) async {
     final db = await database;
     final now = DateTime.now().millisecondsSinceEpoch;
+    await db.transaction((txn) async {
+      for (final (index, task) in tasks.indexed) {
+        // The queue goes from the oldest to the newest.
+        await _enqueueDownloadTask(txn, task, now + index);
+      }
+    });
+  }
+
+  Future<void> _enqueueDownloadTask(
+    DatabaseExecutor db,
+    ({String reciterId, int surahNumber}) task,
+    int now,
+  ) async {
+    final (:reciterId, :surahNumber) = task;
     final existing = await db.query(
       downloadQueueTable,
       where: 'reciter_id = ? AND surah_number = ?',

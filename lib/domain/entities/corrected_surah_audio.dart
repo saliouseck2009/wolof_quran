@@ -15,13 +15,24 @@ class CorrectedSurahAudio extends Equatable {
   /// Size of the archive to download, in millions of bytes.
   final int megabytes;
 
+  /// The archives to download again, when the catalogue tells the versions:
+  /// the recitation, its Wolof, or both. Empty for Imam Sarr.
+  final Map<String, int> versions;
+
   const CorrectedSurahAudio({
     required this.surahNumber,
-    required this.markerAyah,
-    required this.oldSizes,
+    this.markerAyah = 0,
+    this.oldSizes = const {},
     required this.megabytes,
+    this.versions = const {},
   });
 
   @override
-  List<Object?> get props => [surahNumber, markerAyah, oldSizes, megabytes];
+  List<Object?> get props => [
+    surahNumber,
+    markerAyah,
+    oldSizes,
+    megabytes,
+    versions,
+  ];
 }

@@ -4,9 +4,11 @@ import 'package:quran/quran.dart' as quran;
 
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/services/audio_player_service.dart';
+import '../../../domain/entities/audio_mode.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
+import '../../utils/audio_mode_label.dart';
 import 'surah_fullscreen_player.dart';
 
 class SurahMiniPlayerOverlay extends StatelessWidget {
@@ -23,7 +25,7 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
           previous.position != current.position ||
           previous.duration != current.duration ||
           previous.isSeekReady != current.isSeekReady ||
-          previous.wolofOnly != current.wolofOnly ||
+          previous.mode != current.mode ||
           previous.playbackMode != current.playbackMode ||
           previous.shuffleHistoryDepth != current.shuffleHistoryDepth ||
           previous.downloadedQueue != current.downloadedQueue,
@@ -190,7 +192,8 @@ class _CollapsedMiniPlayer extends StatelessWidget {
   }
 }
 
-/// The Arabic name of the surah, and « Wolof seul » when it is heard so.
+/// The Arabic name of the surah, and what is heard, except for the usual
+/// recordings of Imam Sarr.
 class _MiniSubtitle extends StatelessWidget {
   final SurahMiniPlayerState state;
 
@@ -210,10 +213,11 @@ class _MiniSubtitle extends StatelessWidget {
           maxLines: 1,
           style: style,
         ),
-        if (state.wolofOnly)
+        if (state.mode != AudioMode.arabicAndWolof ||
+            (state.reciterId ?? imamSarrId) != imamSarrId)
           Flexible(
             child: Text(
-              '  ·  ${AppLocalizations.of(context)!.wolofOnly}',
+              '  ·  ${audioModeLabel(AppLocalizations.of(context)!, state.reciterId, state.mode)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: style,

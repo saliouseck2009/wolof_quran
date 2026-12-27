@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/quiz/quiz_clock.dart';
 import '../../../core/services/verse_completion.dart';
+import '../../entities/audio_mode.dart';
 import '../../entities/quiz/epreuve_catalog.dart';
 import '../../entities/quiz/listening_passage.dart';
 import '../../entities/quiz/progress/answer_outcome.dart';
@@ -128,6 +129,12 @@ class AfterListeningTracker {
   Future<void> _onVerse(VerseCompletedEvent event) async {
     // The introduction of a surah (file 000) is not a verse.
     if (event.ayah < 1) return;
+    // The questions are about the explanation in Wolof.
+    if (event.mode == AudioMode.arabicOnly) {
+      _run = null;
+      _runPassageId = null;
+      return;
+    }
     final run = _run;
     if (run != null &&
         run.surah == event.surah &&

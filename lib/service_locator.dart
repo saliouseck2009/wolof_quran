@@ -20,7 +20,9 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 // Data Sources
 import 'data/datasources/reciter_local_data_source.dart';
 import 'data/datasources/wolof_only_audio_data_source.dart';
+import 'data/datasources/audio_catalog_data_source.dart';
 import 'data/datasources/audio_local_data_source.dart';
+import 'data/datasources/joined_audio_data_source.dart';
 import 'data/datasources/database_helper.dart';
 import 'data/datasources/downloaded_files_check.dart';
 import 'data/datasources/audio_availability_local_data_source.dart';
@@ -37,8 +39,10 @@ import 'data/repositories/bookmark_repository_impl.dart';
 import 'data/repositories/audio_availability_repository_impl.dart';
 import 'data/repositories/corrected_audio_repository_impl.dart';
 import 'data/repositories/free_reading_repository_impl.dart';
+import 'data/repositories/heard_surahs_repository.dart';
 import 'data/repositories/reading_goal_repository_impl.dart';
 import 'data/repositories/seasonal_theme_repository_impl.dart';
+import 'domain/entities/audio_mode.dart';
 import 'domain/repositories/reciter_repository.dart';
 import 'domain/repositories/audio_repository.dart';
 import 'domain/repositories/download_repository.dart';
@@ -179,12 +183,30 @@ Future<void> setupDependencies() async {
   );
 
   // Data Sources
+  locator.registerLazySingleton<AudioCatalogDataSource>(
+    () => AudioCatalogDataSource(),
+  );
   locator.registerLazySingleton<ReciterLocalDataSource>(
-    () => ReciterLocalDataSource(),
+    () => ReciterLocalDataSource(
+      catalog: locator<AudioCatalogDataSource>(),
+      // The remote config is registered later.
+      defaultReciter: () => locator.isRegistered<RemoteConfigService>()
+          ? locator<RemoteConfigService>().defaultReciter
+          : null,
+      defaultReciterChanges: Rx.defer(
+        () => locator<RemoteConfigService>().defaultReciterChanges,
+        reusable: true,
+      ),
+      hasFiles: (reciterId) async =>
+          (await locator<DownloadRepositoryImpl>().getDownloadedSurahs(
+            reciterId,
+          )).isNotEmpty,
+    ),
   );
   locator.registerLazySingleton<AudioLocalDataSource>(() {
     final source = AudioLocalDataSource(
       locator<Dio>(),
+      catalog: locator<AudioCatalogDataSource>(),
       isInUse: audioPlayerService.holdsSurah,
     );
     // Corrected files wait for the player to leave their surah. The delay
@@ -197,12 +219,18 @@ Future<void> setupDependencies() async {
   locator.registerLazySingleton<WolofOnlyAudioDataSource>(
     () => WolofOnlyAudioDataSource(),
   );
+  locator.registerLazySingleton<JoinedAudioDataSource>(
+    () => JoinedAudioDataSource(isInUse: audioPlayerService.holdsSurah),
+  );
   locator.registerLazySingleton<DatabaseHelper>(() => DatabaseHelper());
   locator.registerLazySingleton<AudioAvailabilityLocalDataSource>(
     () => AudioAvailabilityLocalDataSource(),
   );
   locator.registerLazySingleton<AudioAvailabilityRemoteDataSource>(
-    () => AudioAvailabilityRemoteDataSource(locator<Dio>()),
+    () => AudioAvailabilityRemoteDataSource(
+      locator<Dio>(),
+      catalog: locator<AudioCatalogDataSource>(),
+    ),
   );
   locator.registerLazySingleton<ReadingGoalLocalDataSource>(
     () => ReadingGoalLocalDataSource(locator<DatabaseHelper>()),
@@ -220,9 +248,14 @@ Future<void> setupDependencies() async {
       locator<AudioLocalDataSource>(),
       reciters: locator<ReciterLocalDataSource>(),
       wolofOnlyDataSource: locator<WolofOnlyAudioDataSource>(),
+      joinedDataSource: locator<JoinedAudioDataSource>(),
+      receivedVersion: locator<AudioLocalDataSource>().receivedVersion,
+      otherReciterHas: locator<AudioLocalDataSource>().hasOtherReciter,
     ),
   );
-  locator.registerLazySingleton<DownloadRepository>(
+  // One record per archive, for the queue; the screens go through
+  // [DownloadRepository], which counts the Wolof of a reciter with him.
+  locator.registerLazySingleton<DownloadRepositoryImpl>(
     () => DownloadRepositoryImpl(
       locator<DatabaseHelper>(),
       beforeFirstRead: () async {
@@ -236,10 +269,22 @@ Future<void> setupDependencies() async {
       },
     ),
   );
+  locator.registerLazySingleton<DownloadRepository>(
+    () => HeardSurahsRepository(
+      locator<DownloadRepositoryImpl>(),
+      locator<ReciterLocalDataSource>().modeOf,
+    ),
+  );
+  Future<List<String>> archivesOf(String reciterId) async => archivesFor(
+    reciterId,
+    await locator<ReciterLocalDataSource>().modeOf(reciterId),
+  );
   locator.registerLazySingleton<CorrectedAudioRepository>(
     () => CorrectedAudioRepositoryImpl(
-      locator<DownloadRepository>(),
+      locator<DownloadRepositoryImpl>(),
       locator<AudioLocalDataSource>(),
+      catalog: locator<AudioCatalogDataSource>(),
+      archivesOf: archivesOf,
     ),
   );
   locator.registerLazySingleton<DownloadQueueRepository>(
@@ -306,8 +351,9 @@ Future<void> setupDependencies() async {
     () => AudioDownloadQueueService(
       queueRepository: locator<DownloadQueueRepository>(),
       audioRepository: locator<AudioRepository>(),
-      downloadRepository: locator<DownloadRepository>(),
+      downloadRepository: locator<DownloadRepositoryImpl>(),
       hasWifi: DownloadNetworkGuard.canAutoDownload,
+      archivesOf: archivesOf,
     ),
   );
   DownloadAnalytics.follow(locator<AudioDownloadQueueService>());
@@ -725,15 +771,15 @@ void _registerAfterListening() {
   );
   final audio = locator<AudioPlayerService>();
   final verses = TafsirVersePlayer(
-    findFile: (surah, ayah, reciterId) async {
-      final id =
-          reciterId ??
-          await locator<ReciterLocalDataSource>().getSelectedReciterId();
-      if (id == null) return null;
-      final ayahs = await locator<AudioRepository>().getAyahAudios(id, surah);
-      for (final audio in ayahs) {
-        if (audio.ayahNumber == ayah && File(audio.localPath).existsSync()) {
-          return (path: audio.localPath, duration: audio.duration);
+    // Always the voice of Imam Sarr: this player explains a verse in Wolof,
+    // whoever recites the Quran in the app.
+    findFile: (surah, ayah, _) async {
+      for (final id in const [imamSarrId, wolofArchiveId]) {
+        final ayahs = await locator<AudioRepository>().getAyahAudios(id, surah);
+        for (final audio in ayahs) {
+          if (audio.ayahNumber == ayah && File(audio.localPath).existsSync()) {
+            return (path: audio.localPath, duration: audio.duration);
+          }
         }
       }
       return null;
@@ -788,7 +834,6 @@ Future<bool> resumeTafsirAfterPassage(
   final reciterId =
       passage.reciterId ??
       await locator<ReciterLocalDataSource>().getSelectedReciterId();
-  if (reciterId == null) return false;
   try {
     final ayahs = await locator<AudioRepository>().getAyahAudios(
       reciterId,
@@ -816,6 +861,7 @@ Future<void> initializeBackgroundAudio() async {
     builder: () => QuranAudioHandler(
       audioPlayerService,
       coordinator: locator<AudioCoordinator>(),
+      reciterName: locator<AudioCatalogDataSource>().nameOf,
     ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.saliouseck.wolofquran.audio',

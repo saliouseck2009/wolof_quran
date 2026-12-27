@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/data/models/downloaded_surah.dart';
+import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/ayah_audio.dart';
 import 'package:wolof_quran/domain/entities/ayah_range.dart';
 import 'package:wolof_quran/domain/entities/surah_audio_status.dart';
@@ -14,6 +15,9 @@ import 'package:wolof_quran/presentation/cubits/surah_mini_player_cubit.dart';
 import 'package:wolof_quran/presentation/widgets/ayah_range_play_sheet.dart';
 
 class _FakeAudioRepository implements AudioRepository {
+  @override
+  Future<bool> hasOtherReciter(int surahNumber) async => false;
+
   final Map<int, List<int>> ayahsBySurah;
 
   _FakeAudioRepository(this.ayahsBySurah);
@@ -31,8 +35,9 @@ class _FakeAudioRepository implements AudioRepository {
   @override
   Future<List<AyahAudio>> getAyahAudios(
     String reciterId,
-    int surahNumber,
-  ) async {
+    int surahNumber, {
+    AudioMode? mode,
+  }) async {
     return [
       for (final ayah in ayahsBySurah[surahNumber] ?? const <int>[])
         AyahAudio(

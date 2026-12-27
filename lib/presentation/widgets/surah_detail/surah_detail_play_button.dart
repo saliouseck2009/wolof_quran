@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/config/theme/app_color.dart';
 import '../../../core/services/audio_player_service.dart';
+import '../../../domain/entities/audio_mode.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../blocs/surah_download_status_bloc.dart';
 import '../../cubits/audio_availability_cubit.dart';
@@ -11,6 +12,7 @@ import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
 import '../../utils/audio_error_formatter.dart';
 import '../../utils/download_network_guard.dart';
+import '../audio_download_to_play_modal.dart';
 import '../snackbar.dart';
 
 enum SurahPlayButtonVariant { pill, icon }
@@ -32,7 +34,18 @@ class SurahPlayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
+    return BlocConsumer<QuranSettingsCubit, QuranSettingsState>(
+      // What must be downloaded depends on what is heard.
+      listenWhen: (previous, current) =>
+          previous.selectedReciter?.id == current.selectedReciter?.id &&
+          previous.audioMode != current.audioMode,
+      listener: (context, settings) =>
+          context.read<SurahDownloadStatusBloc>().add(
+            RefreshSurahDownloadStatus(
+              reciterId: settings.selectedReciter!.id,
+              surahNumber: surahNumber,
+            ),
+          ),
       builder: (context, quranSettingsState) {
         if (quranSettingsState.selectedReciter == null) {
           return const SizedBox.shrink();
@@ -427,6 +440,33 @@ class _DownloadSurahButton extends StatelessWidget {
   }
 
   Future<void> _handleDownloadPressed(BuildContext context) async {
+    // Only the Wolof is missing: the recitation can be heard already.
+    final wolof = await context.read<AudioManagementCubit>().missingWolof(
+      reciterId,
+      surahNumber,
+    );
+    if (!context.mounted) return;
+    if (wolof.isMissing) {
+      final choice = await showAudioDownloadToPlayModal(
+        context: context,
+        reciterId: reciterId,
+        surahNumber: surahNumber,
+        surahName: surahName,
+        isAvailableRemotely: isAvailableRemotely,
+      );
+      if (!context.mounted || choice == AudioDownloadChoice.dismissed) return;
+      await _playSurah(
+        context,
+        reciterId,
+        surahNumber,
+        surahName,
+        mode: choice == AudioDownloadChoice.arabicThisTime
+            ? AudioMode.arabicOnly
+            : null,
+      );
+      return;
+    }
+
     final canProceed = await DownloadNetworkGuard.confirmManualDownload(
       context,
     );
@@ -627,8 +667,6 @@ class _PlaySurahButton extends StatelessWidget {
     required bool isPaused,
     required AudioPlayerService audioPlayerService,
   }) async {
-    final audioManagementCubit = context.read<AudioManagementCubit>();
-
     if (isThisSurahPlaying) {
       if (isPlaying) {
         await audioPlayerService.pause();
@@ -638,22 +676,30 @@ class _PlaySurahButton extends StatelessWidget {
       return;
     }
 
-    await audioManagementCubit.loadAyahAudios(selectedReciter, surahNumber);
-
-    await audioManagementCubit.playSurahPlaylist(
-      selectedReciter,
-      surahNumber,
-      surahName: surahName,
-      startAyahIndex: 0,
-    );
-
-    if (!context.mounted) {
-      return;
-    }
-
-    await context.read<SurahMiniPlayerCubit>().attachToCurrentPlayback(
-      expanded: false,
-      resetShuffleHistory: true,
-    );
+    await _playSurah(context, selectedReciter, surahNumber, surahName);
   }
+}
+
+/// Plays a whole surah, in [mode] for this time or as set.
+Future<void> _playSurah(
+  BuildContext context,
+  String reciterId,
+  int surahNumber,
+  String surahName, {
+  AudioMode? mode,
+}) async {
+  final audio = context.read<AudioManagementCubit>();
+  await audio.loadAyahAudios(reciterId, surahNumber, mode: mode);
+  await audio.playSurahPlaylist(
+    reciterId,
+    surahNumber,
+    surahName: surahName,
+    startAyahIndex: 0,
+    mode: mode,
+  );
+  if (!context.mounted) return;
+  await context.read<SurahMiniPlayerCubit>().attachToCurrentPlayback(
+    expanded: false,
+    resetShuffleHistory: true,
+  );
 }
