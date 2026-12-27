@@ -188,6 +188,7 @@ void main() {
   var downloaded = <String>{};
   var versions = <String, int>{};
   var knownBytes = <String, int>{};
+  var separate = <String>{};
 
   String folderOf(String id, int surah) =>
       p.join(root.path, 'audio', id, '$surah'.padLeft(3, '0'));
@@ -203,9 +204,12 @@ void main() {
       isMobileDataAllowed: () => isMobileAllowed,
       keepersOf: (id, surah) async => downloaded.contains(id) ? {id} : {},
       addressOf: (id, surah) async => (
-        url: site.urlOf('$id-$surah.zip'),
+        url: site.urlOf('$id-$surah.${separate.contains(id) ? 'json' : 'zip'}'),
         bytes: knownBytes['$id-$surah.zip'],
         version: versions[id],
+        verseUrl: separate.contains(id)
+            ? site.urlOf('$id-{surah}-{ayah}.mp3')
+            : null,
       ),
       retryDelays: const [Duration(milliseconds: 20)],
     );
@@ -218,6 +222,7 @@ void main() {
     versions = {};
     downloaded = {};
     knownBytes = {};
+    separate = {};
     site = _Site();
     await site.open();
     launch();
@@ -347,6 +352,105 @@ void main() {
       await (await fetch(55)).done;
       expect(onPhone('a', 55), hasLength(79));
       expect(site._link, greaterThan(3));
+    });
+  });
+
+  group('a voice with one file per verse', () {
+    void publish(int surah, {int seed = 0, Set<int> without = const {}}) {
+      final list = <String, Object>{};
+      for (var ayah = 0; ayah <= quran.getVerseCount(surah); ayah++) {
+        final bytes = _verse(ayah, seed: seed);
+        site.files['b-${_name(surah, ayah)}'] = bytes;
+        if (without.contains(ayah)) continue;
+        list['$ayah'] = {
+          'bytes': bytes.length,
+          'crc': getCrc32(bytes),
+          'ms': 520,
+        };
+      }
+      site.files['b-$surah.json'] = utf8.encode(jsonEncode({'verses': list}));
+    }
+
+    final failed = throwsA(
+      isA<FetchException>().having((e) => e.block, 'b', FetchBlock.failed),
+    );
+    setUp(() => separate = {'b'});
+
+    test('is kept as the others are, with its list', () async {
+      publish(112);
+      await (await fetch(112, archives: ['b'])).done;
+      for (var ayah = 0; ayah <= 4; ayah++) {
+        expectVerse(112, ayah, id: 'b');
+      }
+      expect(site.requests, hasLength(6));
+      final manifest = (await store.read('b', 112))!;
+      expect(manifest.isComplete, isTrue);
+      expect(manifest.source, endsWith('b-112.json'));
+
+      // Everything is there: nothing is asked for again.
+      await (await fetch(112, archives: ['b'])).done;
+      expect(site.requests, hasLength(6));
+    });
+
+    test('one verse alone, with the Wolof of a zip', () async {
+      publish(55);
+      site.files['a-55.zip'] = _zip(55);
+      final request = await fetch(
+        55,
+        archives: ['b', 'a'],
+        ayahs: {30},
+        from: 30,
+      );
+      await request.done;
+      expect(onPhone('b', 55), {30});
+      expect(onPhone('a', 55), {30});
+      expect(
+        [
+          for (final asked in site.requests)
+            if (asked.startsWith('b')) asked,
+        ],
+        ['b-55.json whole', 'b-055-030.mp3 whole'],
+      );
+    });
+
+    test('a file that its platform changed is refused', () async {
+      publish(112);
+      site.files['b-${_name(112, 2)}'] = _verse(2, seed: 700);
+      await expectLater((await fetch(112, archives: ['b'])).done, failed);
+      expect(onPhone('b', 112), isNot(contains(2)));
+      expect((await store.read('b', 112))!.isComplete, isFalse);
+
+      // As it was again: the missing verse comes.
+      publish(112);
+      await (await fetch(112, archives: ['b'])).done;
+      expect((await store.read('b', 112))!.isComplete, isTrue);
+    });
+
+    test('so is one longer than announced', () async {
+      publish(112);
+      site.files['b-${_name(112, 2)}'] = Uint8List(4000000);
+      final request = await fetch(112, archives: ['b'], ayahs: {2}, from: 2);
+      await expectLater(request.done, failed);
+      expect(onPhone('b', 112), isEmpty);
+    });
+
+    test('a list that lacks a verse says nothing is ready', () async {
+      publish(112, without: {3});
+      await expectLater(fetch(112, archives: ['b']), failed);
+      // Without an introduction, it is whole.
+      publish(112, without: {0});
+      await (await fetch(112, archives: ['b'])).done;
+      expect(onPhone('b', 112), {1, 2, 3, 4});
+    });
+
+    test('its weight is asked for on mobile data', () async {
+      publish(112);
+      network.kind = NetworkKind.mobile;
+      final request = await fetch(112, archives: ['b']);
+      expect(request.block, FetchBlock.mobileData);
+      expect(request.missingBytes, _verse(0).length * 5);
+      fetcher.answer(request, accepts: true);
+      await request.done;
     });
   });
 

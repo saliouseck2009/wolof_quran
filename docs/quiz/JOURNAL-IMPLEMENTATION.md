@@ -798,6 +798,20 @@ Contrat 6 codé. `AudioSeparateSwitch` applique la clé du Gist, `ReciterLocalDa
 
 **Limite connue** : une personne qui touche « Écouter » dans les toutes premières secondes, avant l'arrivée de la config, entend et garde les anciens enregistrements. La règle 7 passe avant.
 
+### E5 : une voix sur une autre plateforme (27/12)
+
+Préparé, rien d'ouvert. Le catalogue peut dire comment une voix est rangée :
+
+| `layout` | `baseUrl` | En plus |
+| --- | --- | --- |
+| absent ou `zip` | le dossier des archives `NNN.zip` | |
+| `files` | le dossier des listes de contrôle `NNN.json`, sur notre GitHub | `verseUrl`, l'adresse d'un verset avec `{surah}` et `{ayah}` sur trois chiffres (`000` pour l'introduction) |
+
+- **Liste de contrôle obligatoire** : taille, CRC et durée de chaque verset. `preparer.py listes basfar` la fait à partir des fichiers contrôlés. Une liste où il manque un verset est refusée, et un fichier changé par la plateforme aussi.
+- Lecteur, cache et écrans ne voient pas la différence. Une sourate corrigée se télécharge aussi verset par verset.
+- **Les sites permis restent fixés dans l'app** : aujourd'hui, notre GitHub seul. Une autre plateforme demande une nouvelle version de l'app, après la mesure de son format sur le Galaxy A16 : l'app colle les deux voix sans les convertir, ce qui ne marche qu'avec notre format.
+- Un `layout` inconnu écarte la voix.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

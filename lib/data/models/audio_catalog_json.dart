@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 
 import '../../domain/entities/audio_catalog.dart';
 
-/// The app downloads from nowhere else, whatever the catalogue says.
-const _allowedAddress = 'https://github.com/saliouseck2009/';
+/// The app downloads from nowhere else, whatever the catalogue says. Another
+/// platform needs a new version of the app: its format must be tried first.
+const _allowedAddresses = ['https://github.com/saliouseck2009/'];
 
 /// Only for the trials on this computer, before a voice is published.
 const _localAddress = r'^http://(10\.0\.2\.2|127\.0\.0\.1|localhost):\d+/';
@@ -11,9 +12,14 @@ const _localAddress = r'^http://(10\.0\.2\.2|127\.0\.0\.1|localhost):\d+/';
 bool isAllowedAudioAddress(String url) {
   // Once read, an address has no « /../ » left that would lead elsewhere.
   final address = '${Uri.tryParse(url) ?? ''}';
-  return address.startsWith(_allowedAddress) ||
+  return _allowedAddresses.any(address.startsWith) ||
       (kDebugMode && RegExp(_localAddress).hasMatch(address));
 }
+
+/// The address of one verse, 0 for the introduction.
+String verseAddress(String verseUrl, int surah, int ayah) => verseUrl
+    .replaceAll('{surah}', '$surah'.padLeft(3, '0'))
+    .replaceAll('{ayah}', '$ayah'.padLeft(3, '0'));
 
 /// Reads the voices of a list, and leaves out those it cannot trust: one bad
 /// entry never hides the others.
@@ -44,6 +50,22 @@ AudioArchive? _archiveFromJson(Map<dynamic, dynamic> json) {
   if (name is! String || name.trim().isEmpty) return null;
   if (baseUrl is! String || !isAllowedAudioAddress(baseUrl)) return null;
   if (surahs is! Map) return null;
+  final String? verseUrl;
+  switch (json['layout']) {
+    case null || 'zip':
+      verseUrl = null;
+    case 'files':
+      final url = json['verseUrl'];
+      if (url is! String ||
+          !url.contains('{surah}') ||
+          !url.contains('{ayah}') ||
+          !isAllowedAudioAddress(verseAddress(url, 1, 1))) {
+        return null;
+      }
+      verseUrl = url;
+    default:
+      return null; // For a later version of the app.
+  }
 
   final arabicName = json['arabicName'];
   return AudioArchive(
@@ -52,6 +74,7 @@ AudioArchive? _archiveFromJson(Map<dynamic, dynamic> json) {
     arabicName: arabicName is String ? arabicName : '',
     content: content,
     baseUrl: baseUrl,
+    verseUrl: verseUrl,
     allowVideoExport: json['allowVideoExport'] == true,
     isWithdrawn: json['withdrawn'] == true,
     surahs: {
@@ -75,6 +98,10 @@ List<Map<String, Object?>> archivesToJson(List<AudioArchive> archives) => [
       'arabicName': archive.arabicName,
       'content': archive.content.name,
       'baseUrl': archive.baseUrl,
+      if (archive.verseUrl case final url?) ...{
+        'layout': 'files',
+        'verseUrl': url,
+      },
       'allowVideoExport': archive.allowVideoExport,
       if (archive.isWithdrawn) 'withdrawn': true,
       'surahs': {

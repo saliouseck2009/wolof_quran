@@ -24,6 +24,7 @@ import 'package:wolof_quran/data/repositories/corrected_audio_repository_impl.da
 import 'package:wolof_quran/data/repositories/download_queue_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/download_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/heard_surahs_repository.dart';
+import 'package:wolof_quran/domain/entities/audio_catalog.dart';
 import 'package:wolof_quran/domain/entities/audio_mode.dart';
 import 'package:wolof_quran/domain/entities/queued_audio_download_task.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
@@ -578,6 +579,84 @@ void main() {
         [wolofArchiveId, 'basfar', 'husary'],
       );
     });
+
+    test('says how a voice is kept', () {
+      const url = '$_releases/files/{surah}{ayah}.mp3';
+      AudioArchive? read(Map<String, Object?> more) => archivesFromJson([
+        {..._voice('a'), ...more},
+      ]).firstOrNull;
+
+      expect(read({})!.urlOf(2), endsWith('/a/002.zip'));
+      expect(read({'layout': 'zip'})!.verseUrl, isNull);
+      final apart = read({'layout': 'files', 'verseUrl': url})!;
+      expect(apart.urlOf(2), endsWith('/a/002.json'));
+      expect(
+        verseAddress(apart.verseUrl!, 2, 7),
+        endsWith('/files/002007.mp3'),
+      );
+      expect(archivesFromJson(archivesToJson([apart])), [apart]);
+
+      for (final wrong in [
+        {'layout': 'files'},
+        {'layout': 'files', 'verseUrl': '$_releases/files/{surah}.mp3'},
+        {'layout': 'files', 'verseUrl': 'https://a.com/{surah}{ayah}.mp3'},
+        {
+          'layout': 'files',
+          'verseUrl':
+              'https://github.com/saliouseck2009/../a/{surah}{ayah}.mp3',
+        },
+        {'layout': 'later'},
+      ]) {
+        expect(read(wrong), isNull, reason: '$wrong');
+      }
+    });
+
+    test(
+      'a voice with one file per verse, downloaded then corrected',
+      () async {
+        void publish(int seed) {
+          final list = <String, Object>{};
+          for (var ayah = 0; ayah <= 4; ayah++) {
+            final bytes = _verse(100, seed: seed + ayah);
+            host.online['files/112-00$ayah.mp3'] = bytes;
+            list['$ayah'] = {
+              'bytes': bytes.length,
+              'crc': getCrc32(bytes),
+              'ms': 2600,
+            };
+          }
+          host.online['apart/112.json'] = utf8.encode(
+            jsonEncode({'verses': list}),
+          );
+        }
+
+        Future<void> offer(int version) => receive([
+          {
+            ..._voice('apart', version: version),
+            'layout': 'files',
+            'verseUrl': '$_releases/files/{surah}-{ayah}.mp3',
+          },
+          _wolof,
+        ]);
+        Future<List<int>> second() => File(
+          p.join(root.path, 'quran_audio', 'apart', '112', '112-002.mp3'),
+        ).readAsBytes();
+
+        publish(1);
+        await offer(1);
+        await app.download('apart', 112);
+        expect(await app.audio.getAyahAudios('apart', 112), hasLength(5));
+        expect(await second(), _verse(100, seed: 3));
+
+        publish(300);
+        await offer(2);
+        final corrections = await app.corrections.outdatedSurahs('apart');
+        expect(corrections, hasLength(1));
+        await app.files.downloadSurahAudio('apart', 112);
+        expect(await second(), _verse(100, seed: 302));
+        expect(await app.corrections.outdatedSurahs('apart'), isEmpty);
+      },
+    );
 
     test('a voice taken out is left, and its files can be deleted', () async {
       await app.reciters.setSelectedReciterId('basfar');

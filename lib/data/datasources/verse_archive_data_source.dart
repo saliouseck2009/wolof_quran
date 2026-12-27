@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
@@ -8,8 +9,10 @@ import 'package:archive/archive.dart' show getCrc32;
 import 'package:dio/dio.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../models/audio_catalog_json.dart' show verseAddress;
+
 /// One verse inside a zip: its bytes go from [offset] to [end], header
-/// included.
+/// included. Or a file of its own, at [url].
 class ArchivedVerse {
   const ArchivedVerse({
     required this.ayah,
@@ -19,6 +22,7 @@ class ArchivedVerse {
     required this.crc,
     required this.packedBytes,
     required this.bytes,
+    this.url,
   });
 
   /// 0 for the introduction.
@@ -31,9 +35,10 @@ class ArchivedVerse {
   /// What it takes to download, and to keep.
   final int packedBytes;
   final int bytes;
+  final String? url;
 }
 
-/// The table of contents of the zip of a surah.
+/// The table of contents of the zip of a surah, or its list of files.
 class ArchiveIndex {
   const ArchiveIndex({
     required this.url,
@@ -107,6 +112,7 @@ class VerseArchiveDataSource {
   static const int _tailBytes = 65557;
   static const int maxArchiveBytes = 300 * 1000 * 1000;
   static const int maxVerseBytes = 16 * 1000 * 1000;
+  static const int _maxListBytes = 1000 * 1000;
 
   /// What may lie between two verses read in one go.
   static const int maxGapBytes = 32 * 1024;
@@ -157,6 +163,87 @@ class VerseArchiveDataSource {
         : (await _part(url, start, start + length - 1, cancelToken)).$2;
     return _index(url, total, start, table, surah) ??
         (throw PartsNotServed(total));
+  }
+
+  /// The list of the files of a surah, for a voice that has one per verse. It
+  /// was made while the voice was checked: a file that changed since then on
+  /// its platform is refused.
+  ///
+  /// `{"verses": {"1": {"bytes": 24000, "crc": 123456789, "ms": 3000}, …}}`,
+  /// with every verse, and 0 for an introduction.
+  Future<ArchiveIndex> openList(
+    String url,
+    String verseUrl,
+    int surah, {
+    CancelToken? cancelToken,
+  }) async {
+    final list = await _whole(url, _maxListBytes, cancelToken);
+    final json = jsonDecode(utf8.decode(list));
+    final verses = json is Map ? json['verses'] : null;
+    final found = <int, ArchivedVerse>{};
+    var total = 0;
+    for (var ayah = 0; ayah <= quran.getVerseCount(surah); ayah++) {
+      switch (verses is Map ? verses['$ayah'] : null) {
+        case {
+              'bytes': final int bytes,
+              'crc': final int crc,
+              'ms': final int ms,
+            }
+            when bytes > 0 && bytes <= maxVerseBytes && ms > 0:
+          found[ayah] = ArchivedVerse(
+            ayah: ayah,
+            url: verseAddress(verseUrl, surah, ayah),
+            offset: total,
+            end: total += bytes,
+            method: _stored,
+            crc: crc,
+            packedBytes: bytes,
+            bytes: bytes,
+          );
+        case null when ayah == 0:
+          break;
+        default:
+          throw FormatException('No verse $ayah in the list of surah $surah');
+      }
+    }
+    return ArchiveIndex(
+      url: url,
+      totalBytes: total,
+      fingerprint: 'files-${getCrc32(list).toRadixString(16)}',
+      verses: found,
+    );
+  }
+
+  /// A small file, all at once.
+  Future<Uint8List> _whole(
+    String url,
+    int maxBytes,
+    CancelToken? cancelToken,
+  ) async {
+    final response = await _dio.get<ResponseBody>(
+      url,
+      cancelToken: cancelToken,
+      options: Options(
+        responseType: ResponseType.stream,
+        receiveTimeout: _silence,
+        validateStatus: (_) => true,
+      ),
+    );
+    final status = response.statusCode;
+    if (status != HttpStatus.ok) {
+      unawaited(_drop(response));
+      throw status == HttpStatus.notFound || status == HttpStatus.gone
+          ? ArchiveNotFound(url)
+          : HttpException('Status $status for $url');
+    }
+    final builder = BytesBuilder(copy: false);
+    await for (final chunk in response.data!.stream) {
+      builder.add(chunk);
+      if (builder.length > maxBytes) {
+        throw FormatException('More than $maxBytes bytes in $url');
+      }
+    }
+    return builder.takeBytes();
   }
 
   /// The table of contents of an archive downloaded whole.
@@ -217,6 +304,19 @@ class VerseArchiveDataSource {
     List<ArchivedVerse> run, {
     CancelToken? cancelToken,
   }) async* {
+    if (run.first.url != null) {
+      for (final verse in run) {
+        final Uint8List bytes;
+        try {
+          bytes = await _whole(verse.url!, verse.bytes, cancelToken);
+        } on FormatException {
+          throw DamagedVerse(verse.ayah, 'longer than announced');
+        }
+        _check(verse, bytes);
+        yield (verse, bytes);
+      }
+      return;
+    }
     if (index.file case final file?) {
       final input = await file.open();
       try {
@@ -273,6 +373,7 @@ class VerseArchiveDataSource {
     Iterable<ArchivedVerse> following,
   ) {
     final run = [first];
+    if (first.url != null) return run;
     for (final verse in following) {
       final gap = verse.offset - run.last.end;
       if (gap < 0 || gap > maxGapBytes) break;
@@ -523,11 +624,15 @@ class VerseArchiveDataSource {
     final bytes = verse.method == _stored
         ? Uint8List.fromList(packed)
         : _inflate(verse, packed);
+    _check(verse, bytes);
+    return bytes;
+  }
+
+  static void _check(ArchivedVerse verse, Uint8List bytes) {
     if (bytes.length != verse.bytes || getCrc32(bytes) != verse.crc) {
       throw DamagedVerse(verse.ayah, 'wrong checksum');
     }
     if (!isMp3(bytes)) throw DamagedVerse(verse.ayah, 'not an mp3');
-    return bytes;
   }
 
   static Uint8List _inflate(ArchivedVerse verse, Uint8List packed) {

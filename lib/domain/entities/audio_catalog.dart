@@ -5,15 +5,20 @@ typedef ArchivedSurah = ({int bytes, int version});
 
 enum AudioArchiveContent { arabic, wolof }
 
-/// The audio of one voice, cut in one zip per surah.
+/// The audio of one voice: one zip per surah, or one file per verse on
+/// another platform.
 class AudioArchive extends Equatable {
   final String id;
   final String name;
   final String arabicName;
   final AudioArchiveContent content;
 
-  /// The folder of its zips, `NNN.zip`.
+  /// The folder of its zips, `NNN.zip`, or of its lists of files, `NNN.json`.
   final String baseUrl;
+
+  /// Where each verse is when they are files of their own, with `{surah}` and
+  /// `{ayah}` for their numbers in three digits. Null for zips.
+  final String? verseUrl;
 
   /// Whether a video with this voice may be shared. False unless the
   /// catalogue says yes: a video that is out cannot be taken back.
@@ -31,11 +36,14 @@ class AudioArchive extends Equatable {
     required this.content,
     required this.baseUrl,
     required this.surahs,
+    this.verseUrl,
     this.allowVideoExport = false,
     this.isWithdrawn = false,
   });
 
-  String urlOf(int surah) => '$baseUrl/${'$surah'.padLeft(3, '0')}.zip';
+  /// The zip of a surah, or the list of its files.
+  String urlOf(int surah) =>
+      '$baseUrl/${'$surah'.padLeft(3, '0')}.${verseUrl == null ? 'zip' : 'json'}';
 
   AudioArchive withdrawn() => AudioArchive(
     id: id,
@@ -43,6 +51,7 @@ class AudioArchive extends Equatable {
     arabicName: arabicName,
     content: content,
     baseUrl: baseUrl,
+    verseUrl: verseUrl,
     surahs: const {},
     isWithdrawn: true,
   );
@@ -54,6 +63,7 @@ class AudioArchive extends Equatable {
     arabicName,
     content,
     baseUrl,
+    verseUrl,
     allowVideoExport,
     surahs,
     isWithdrawn,

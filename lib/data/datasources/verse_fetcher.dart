@@ -13,8 +13,14 @@ import '../../domain/entities/arriving_audio.dart';
 import 'surah_files_store.dart';
 import 'verse_archive_data_source.dart';
 
-/// Where the archive of a surah is.
-typedef ArchiveAddress = ({String url, int? bytes, int? version});
+/// Where the archive of a surah is, or the list of its files when each verse
+/// has its own, at [verseUrl].
+typedef ArchiveAddress = ({
+  String url,
+  int? bytes,
+  int? version,
+  String? verseUrl,
+});
 
 /// Fetches the verses of a surah by itself, in the order they are heard.
 ///
@@ -212,7 +218,7 @@ class VerseFetcher {
       _indexes.remove((id, surah));
     }
     try {
-      index = await _indexOf(id, surah, address.url, address.bytes);
+      index = await _indexOf(id, surah, address);
     } on PartsNotServed catch (e) {
       final bytes = e.totalBytes ?? address.bytes ?? mobileLimit + 1;
       if (bytes > VerseArchiveDataSource.maxArchiveBytes) {
@@ -227,16 +233,14 @@ class VerseFetcher {
   Future<ArchiveIndex> _indexOf(
     String id,
     int surah,
-    String url,
-    int? bytes,
+    ArchiveAddress address,
   ) async {
     final key = (id, surah);
     if (_indexes[key] case final index?) return index;
-    final reading = _beingRead[key] ??= _archives.open(
-      url,
-      surah,
-      knownBytes: bytes,
-    );
+    final reading = _beingRead[key] ??= switch (address.verseUrl) {
+      final verseUrl? => _archives.openList(address.url, verseUrl, surah),
+      null => _archives.open(address.url, surah, knownBytes: address.bytes),
+    };
     try {
       return _indexes[key] = await reading;
     } finally {
@@ -261,7 +265,7 @@ class VerseFetcher {
                 (await _store.versesWithoutManifest(id, surah)).isNotEmpty;
             final address = there ? null : await addressOf(id, surah);
             if (address == null) return;
-            await _indexOf(id, surah, address.url, address.bytes);
+            await _indexOf(id, surah, address);
           } catch (e) {
             log('Contents of $id $surah not read: $e');
           }

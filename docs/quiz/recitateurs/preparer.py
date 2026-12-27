@@ -7,6 +7,9 @@ end to end with the Wolof of the imam. Needs Python 3 and ffmpeg.
   preparer.py coller basfar 1 36      fichiers/basfar+wolof/… as the app will do it
 
   preparer.py archives basfar 1 36    fichiers/archives/basfar/001.zip …
+  preparer.py listes basfar 1 36      fichiers/listes/basfar/001.json …: size, CRC and
+                                      length of each file, for a voice kept as one
+                                      file per verse on another platform
   preparer.py catalogue               fichiers/archives/availability.json, from the
                                       archives made and voix.json: never by hand
 
@@ -26,6 +29,7 @@ import statistics
 import subprocess
 import sys
 import zipfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -36,7 +40,7 @@ from couper import AUDIO, ONE_EAR, verses  # noqa: E402
 from isoler import CUTS, graph  # noqa: E402
 
 SOURCES, OUT = HERE / "sources", HERE / "fichiers"
-ARCHIVES = OUT / "archives"
+ARCHIVES, LISTS = OUT / "archives", OUT / "listes"
 RELEASES = "https://github.com/saliouseck2009/wolof_quran_content/releases/download"
 WOLOF = "wolof-imamsarr"
 FORMAT = ["-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "64k",
@@ -183,8 +187,8 @@ def join(voice, surah, ayahs):
     print(f"{voice}+wolof {surah}: joined", flush=True)
 
 
-def archive(voice, surah, ayahs):
-    """NNN.zip: every verse, and nothing else. An mp3 does not get smaller."""
+def complete(voice, surah, ayahs):
+    """The folder of a surah and its files: every verse, and nothing else."""
     folder = OUT / voice / f"{surah:03d}"
     names = [f"{surah:03d}-{ayah:03d}.mp3" for ayah in ayahs]
     if voice != WOLOF and surah not in WITHOUT_BASMALA:
@@ -192,6 +196,27 @@ def archive(voice, surah, ayahs):
     found = sorted(path.name for path in folder.glob("*.mp3"))
     if found != names:
         raise SystemExit(f"{folder}: {sorted(set(found) ^ set(names))[:5]} missing or unexpected")
+    return folder, names
+
+
+def listing(voice, surah, ayahs):
+    """NNN.json: what the app checks before it keeps a file of a platform that is
+    not ours. Made from the files that were listened to and checked."""
+    folder, names = complete(voice, surah, ayahs)
+    result = {}
+    for name in names:
+        data = (folder / name).read_bytes()
+        result[str(int(name[4:7]))] = {"bytes": len(data), "crc": zlib.crc32(data),
+                                       "ms": round(check(folder / name) * 1000)}
+    target = LISTS / voice / f"{surah:03d}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"verses": result}, separators=(",", ":")) + "\n",
+                      encoding="utf-8")
+
+
+def archive(voice, surah, ayahs):
+    """NNN.zip. An mp3 does not get smaller."""
+    folder, names = complete(voice, surah, ayahs)
     target = ARCHIVES / voice / f"{surah:03d}.zip"
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as out:
@@ -237,7 +262,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("what", choices=["voix", "wolof", "coller", "archives",
-                                         "catalogue"])
+                                         "listes", "catalogue"])
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--versets", nargs="+", default=[])
     parser.add_argument("--egaliser", type=float, default=0.0)
@@ -272,6 +297,8 @@ def main():
                     args.egaliser, WOLOF)
         elif args.what == "archives":
             archive(voice, surah, ayahs)
+        elif args.what == "listes":
+            listing(voice, surah, ayahs)
         else:
             join(args.dossier or voice, surah, ayahs)
 

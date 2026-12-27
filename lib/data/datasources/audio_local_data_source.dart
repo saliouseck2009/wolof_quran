@@ -18,6 +18,8 @@ import '../datasources/audio_data_source.dart';
 import 'audio_catalog_data_source.dart';
 import 'corrected_audio_data_source.dart';
 import 'surah_files_store.dart';
+import 'verse_archive_data_source.dart';
+import 'verse_fetcher.dart' show ArchiveAddress;
 
 /// Local implementation of AudioDataSource for downloading and managing audio files
 class AudioLocalDataSource implements AudioDataSource {
@@ -106,16 +108,14 @@ class AudioLocalDataSource implements AudioDataSource {
       (_areVoicesClosed?.call() ?? false);
 
   /// Where a surah is online, null when it is not, or not for us any more.
-  Future<({String url, int? bytes, int? version})?> addressOf(
-    String archiveId,
-    int surahNumber,
-  ) async {
+  Future<ArchiveAddress?> addressOf(String archiveId, int surahNumber) async {
     if (archiveId == imamSarrId || _catalog == null) {
       final name = surahNumber.toString().padLeft(3, '0');
       return (
         url: '$_baseUrl/$archiveId/$name.zip',
         bytes: null,
         version: null,
+        verseUrl: null,
       );
     }
     if (isClosed(archiveId)) return null;
@@ -126,6 +126,7 @@ class AudioLocalDataSource implements AudioDataSource {
       url: archive.urlOf(surahNumber),
       bytes: surah.bytes,
       version: surah.version,
+      verseUrl: archive.verseUrl,
     );
   }
 
@@ -160,24 +161,31 @@ class AudioLocalDataSource implements AudioDataSource {
       await _deleteDirectory(preparing);
       preparing.createSync(recursive: true);
 
-      // Download the ZIP file
-      final tempDir = await getTemporaryDirectory();
-      final zipFilePath = p.join(tempDir.path, '${reciterId}_$surahString.zip');
-      zipFile = File(zipFilePath);
+      if (address.verseUrl != null) {
+        await _downloadVerses(address, surahNumber, preparing, onProgress);
+      } else {
+        // Download the ZIP file
+        final tempDir = await getTemporaryDirectory();
+        final zipFilePath = p.join(
+          tempDir.path,
+          '${reciterId}_$surahString.zip',
+        );
+        zipFile = File(zipFilePath);
 
-      await _dio.download(
-        address.url,
-        zipFilePath,
-        onReceiveProgress: (received, total) {
-          if (total != -1 && onProgress != null) {
-            final progress = received / total;
-            onProgress(progress);
-          }
-        },
-      );
+        await _dio.download(
+          address.url,
+          zipFilePath,
+          onReceiveProgress: (received, total) {
+            if (total != -1 && onProgress != null) {
+              final progress = received / total;
+              onProgress(progress);
+            }
+          },
+        );
 
-      // Extract the ZIP file
-      await compute(_extractAudioFiles, (zipFilePath, preparing.path));
+        // Extract the ZIP file
+        await compute(_extractAudioFiles, (zipFilePath, preparing.path));
+      }
       await SurahFilesStore.describe(
         preparing.path,
         surahNumber,
@@ -239,6 +247,36 @@ class AudioLocalDataSource implements AudioDataSource {
         log('Archive not deleted: $e');
       }
     }
+  }
+
+  /// The verses of a surah whose files are apart, in [folder].
+  Future<void> _downloadVerses(
+    ArchiveAddress address,
+    int surahNumber,
+    Directory folder,
+    void Function(double progress)? onProgress,
+  ) async {
+    final source = VerseArchiveDataSource(_dio);
+    final list = await source.openList(
+      address.url,
+      address.verseUrl!,
+      surahNumber,
+    );
+    var received = 0;
+    final waiting = list.verses.values.iterator;
+    Future<void> work() async {
+      while (waiting.moveNext()) {
+        final verse = waiting.current;
+        await for (final (_, bytes) in source.read(list, [verse])) {
+          final name = SurahFilesStore.fileName(surahNumber, verse.ayah);
+          await File(p.join(folder.path, name)).writeAsBytes(bytes);
+          onProgress?.call((received += bytes.length) / list.totalBytes);
+        }
+      }
+    }
+
+    // Three at a time, as when they are listened to.
+    await Future.wait([work(), work(), work()], eagerError: false);
   }
 
   /// « Télécharger », for a surah that the app may have begun to fetch by
