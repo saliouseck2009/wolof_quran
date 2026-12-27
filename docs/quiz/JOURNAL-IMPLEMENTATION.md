@@ -649,7 +649,7 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12). **Arrêt A passé le 27/12** : réglage 1, partage vidéo permis | `6142c8a` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
-| RC2 | Le code complet, avec Basfar entier | Codé (27/12), **arrêt B** : l'essai sur les deux téléphones | `3866a2d` | Essayé sur l'émulateur seulement. Basfar n'est pas en ligne : voir « La licence ». |
+| RC2 | Le code complet, avec Basfar entier | Codé (27/12), **arrêt B** : l'essai sur les deux téléphones | `3866a2d` | Essayé sur l'émulateur seulement. Basfar en ligne, réponse d'EveryAyah attendue : voir « La licence ». |
 | RC3 | Deuxième voix, Al-Husary | Attend l'essai sur les deux téléphones | | |
 | RC4 | Les sept autres voix | Attend l'arrêt C | | |
 
@@ -670,11 +670,20 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 
 **Choix de Saliou à l'arrêt A** : réglage 1, le volume d'origine d'un verset à l'autre. Rien à corriger dans les dix autres versets. Partage vidéo permis avec cette voix.
 
-**La licence, à trancher avant de publier Basfar.** La proposition disait qu'EveryAyah n'écrit rien sur le droit de republier. C'est faux : l'archive de Basfar contient une page `000_license.html`. Elle dit que l'usage de ces mp3 n'est permis qu'en respectant une licence, à l'adresse `versebyversequran.com/site/license`. Cette page n'existe plus et son texte n'a pas été retrouvé. L'accord de Saliou a été donné avant de le savoir : la publication attend sa réponse. Le wolof d'Imam Sarr n'est pas concerné.
+**La licence, à trancher avant de publier Basfar.** La proposition disait qu'EveryAyah n'écrit rien sur le droit de republier. C'est faux : l'archive de Basfar contient une page `000_license.html`. Elle dit que l'usage de ces mp3 n'est permis qu'en respectant une licence, à l'adresse `versebyversequran.com/site/license`. Cette page n'existe plus et son texte n'a pas été retrouvé. Le premier accord de Saliou a été donné avant de le savoir. Le wolof d'Imam Sarr n'est pas concerné.
 
 Vérifié à sa demande le 27/12 : la même note est dans l'archive des neuf voix. Aucune page d'EveryAyah n'interdit ni n'autorise la republication ; versebyversequran.com est aujourd'hui le même site, sans page de licence. À côté : quranicaudio.com permet l'usage personnel, pas commercial ; alquran.cloud écrit que les récitations restent la propriété des récitateurs.
 
-**Message envoyé à EveryAyah par Saliou le 27/12**, pour les neuf voix. Rien n'est publié avant leur réponse ; relance prévue le 10 janvier.
+**Message envoyé à EveryAyah par Saliou le 27/12**, pour les neuf voix. Relance prévue le 10 janvier.
+
+**Basfar publié le 27/12**, sur décision de Saliou, sans attendre la réponse : aucune app sortie ne lit encore cette voix. `recitation-basfar-v1` dans `wolof_quran_content`, 114 archives comparées une à une. Les huit autres voix ne sont pas publiées.
+
+**Si EveryAyah refuse**, dans cet ordre :
+1. enlever `basfar` de `availability.json` s'il y est, l'app revient alors à Imam Sarr ;
+2. `gh release delete recitation-basfar-v1 --cleanup-tag -R saliouseck2009/wolof_quran_content` ;
+3. chercher une autre source.
+
+Le wolof (`wolof-imamsarr-v1`) reste. Les copies déjà téléchargées ne se reprennent pas : une raison de ne pas sortir l'app avec Basfar avant la réponse.
 
 **Le corpus de Basfar** (6 236 versets et 112 basmalas) :
 - chaque verset écouté par le modèle au début et à la fin : aucun ne manque ; 73 doutes, tous expliqués (façons d'écrire, lettres isolées, réverbération) ;

@@ -25,7 +25,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Parcours de maîtrise** (sourates et numéros), codé le 24/12 : l'essayer sur tes téléphones, sur deux jours (la médaille demande une confirmation le lendemain). Commencer par An-Nas, puis une sourate longue.
 - [ ] **Maîtrise à l'oreille, en wolof**, codée le 26/12 : écouter une courte sourate en entier et vérifier que chaque voix est bien celle du verset affiché. Puis une longue, pour juger le téléchargement (`FICHE-ESSAI.md`).
 - [x] **Message envoyé à EveryAyah** par Saliou le 27/12 : licence, copie sur GitHub, vidéos, téléchargement direct (quiz), pour les neuf voix.
-- [ ] **Réponse d'EveryAyah** : la coller à Claude Code. Sans réponse le 10 janvier, les relancer ou écrire aux récitateurs. Aucune récitation n'est publiée d'ici là.
+- [ ] **Réponse d'EveryAyah** : la coller à Claude Code. Sans réponse le 10 janvier, les relancer ou écrire aux récitateurs. Basfar est en ligne depuis le 27/12, à retirer s'ils refusent (journal, « La licence »). Attendre leur réponse avant d'ouvrir Basfar au public.
 - [ ] **Écouter dix versets de Basfar**, remplacés ou douteux : `recitateurs/pages/ecoute-basfar.html`.
 - [ ] **Essayer Basfar sur l'iPhone 13 et le Galaxy A16** avec Al-Baqara (`FICHE-ESSAI.md`). La deuxième voix attend cet essai.
 - [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs (`lib/l10n/app_ar.arb`).
