@@ -716,6 +716,29 @@ Le wolof (`wolof-imamsarr-v1`) reste. Les copies déjà téléchargées ne se re
 
 **Pas vérifié** : l'iPhone 13 et le Galaxy A16 ; l'arabe des nouveaux textes de l'app ; dans l'app, le téléchargement depuis GitHub (essayé seulement avec un serveur local).
 
+## Écouter sans télécharger (27/12)
+
+`PROPOSITION-ECOUTE-SANS-TELECHARGER.md`, version 3 validée par Saliou le 27/12. Étapes E1 à E6 ; arrêts après E1 et à E6.
+
+### E1 : le lecteur attend les versets (27/12)
+
+`AudioPlayerService.playArrivingSurah` commence avec les versets déjà là, et `verseArrived` donne les suivants. **Aucun écran ne s'en sert encore** : c'est E2. L'état est dans `arriving_surah.dart`.
+
+**Prouvé sur l'émulateur Android et le simulateur iOS**, avec Al-Baqara (versets coupés à 2,5 s) :
+- le verset 3 finit, le 4 manque : le 3 compte une fois, la sourate attend, le 4 part à son arrivée ;
+- « Pause » pendant l'attente : le 4 se range et ne démarre pas ;
+- saut au verset 200 pendant l'attente : l'arrivée du 4 ne ramène pas la lecture ;
+- deux lectures demandées ensemble : la dernière gagne ;
+- écran éteint et connexion coupée : silence au premier verset absent, puis reprise seule au bon verset. Sur Android, téléphone en veille profonde.
+
+**Blancs entre les versets** : aucun sur Android (2,53 s par verset, comme avec tous les fichiers). Sur l'iPhone, 0,1 à 0,35 s après un ajout, entre deux versets et jamais au milieu (mesuré avec le moteur d'Apple, sur l'ordinateur). Les versets s'ajoutent donc par groupes.
+
+**Deux défauts que l'app avait déjà**, trouvés et corrigés :
+- lancer une sourate pendant le verset 6 d'une autre comptait le verset 6 de la nouvelle comme entendu ;
+- sur l'iPhone, ajouter des fichiers juste au passage d'un verset au suivant faisait revenir au verset d'avant et le recompter. L'enchaînement de deux sourates avait le même risque.
+
+**Pas vérifié** : les vrais téléphones, dont l'iPhone 13 verrouillé, plus strict que le simulateur ; le délai du premier son, que E1 ne mesure pas ; le vrai réseau.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

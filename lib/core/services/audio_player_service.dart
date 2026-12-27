@@ -7,6 +7,7 @@ import 'dart:async';
 
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
+import 'arriving_surah.dart';
 import 'verse_completion.dart';
 
 /// Enum for audio player state
@@ -126,7 +127,10 @@ class _PlaylistSegment {
   final int surahNumber;
   final String reciterId;
   final String? surahName;
-  final int startIndex;
+
+  /// Negative when the player starts in the middle of an [ArrivingSurah]: the
+  /// first tracks of the surah are then not in it.
+  int startIndex;
   final int length;
   final List<String> filePaths;
   final int firstAyahNumber;
@@ -243,7 +247,13 @@ class AudioPlayerService {
   final _playerSubscriptions = <StreamSubscription<dynamic>>[];
   bool _initialized = false;
   int _playbackRevision = 0;
+
+  /// The surah that plays while its verses come, if any. It is always the
+  /// first segment of the queue.
+  ArrivingSurah? _arriving;
   int _reloadRequests = 0;
+  int _loads = 0;
+  Timer? _settleLater;
   bool quizAudioActive = false;
   Future<void>? _initializationFuture;
 
@@ -291,15 +301,27 @@ class AudioPlayerService {
   Stream<PositionDiscontinuity> get seekEvents => _audioPlayer
       .positionDiscontinuityStream
       .where((event) => event.reason == PositionDiscontinuityReason.seek);
-  bool get nativePlaying => _audioPlayer.playing;
+
+  /// While a verse is awaited, what the person last asked for.
+  bool get nativePlaying => switch (_arriving) {
+    ArrivingSurah(isWaiting: true, :final playWhenReady) => playWhenReady,
+    _ => _audioPlayer.playing,
+  };
+
+  /// Whether the next verse of the surah is not on the phone yet.
+  bool get isWaitingForVerse => _arriving?.isWaiting ?? false;
   int get playbackRevision => _playbackRevision;
-  ProcessingState get processingState => _audioPlayer.processingState;
+  ProcessingState get processingState => isWaitingForVerse
+      ? ProcessingState.buffering
+      : _audioPlayer.processingState;
   double get speed => _audioPlayer.speed;
   Duration get notificationPosition => _isPlayingPlaylist
       ? computeGlobalPosition(
           segmentDurations: _playlistCachedDurations,
           currentIndex: _localIndexForCurrentPosition(),
-          currentPosition: _audioPlayer.position,
+          currentPosition: _arriving?.wanted == null
+              ? _audioPlayer.position
+              : _arriving!.offset,
         )
       : _audioPlayer.position;
 
@@ -357,34 +379,14 @@ class AudioPlayerService {
 
     // Listen to player state changes
     _playerSubscriptions.add(
-      _audioPlayer.playerStateStream.listen((playerState) {
-        switch (playerState.processingState) {
-          case ProcessingState.idle:
-            _playerStateSubject.add(AudioPlayerState.idle);
-            break;
-          case ProcessingState.loading:
-          case ProcessingState.buffering:
-            _playerStateSubject.add(AudioPlayerState.loading);
-            break;
-          case ProcessingState.ready:
-            if (_audioPlayer.playing) {
-              _playerStateSubject.add(AudioPlayerState.playing);
-            } else {
-              _playerStateSubject.add(AudioPlayerState.paused);
-            }
-            break;
-          case ProcessingState.completed:
-            // Published before the completion handler resets the session.
-            _emitVerseCompleted(_audioPlayer.currentIndex ?? 0);
-            _handlePlaybackCompleted();
-            break;
-        }
-      }),
+      _audioPlayer.playerStateStream.listen(_handlePlayerState),
     );
 
     // Listen to position changes
     _playerSubscriptions.add(
       _audioPlayer.positionStream.listen((position) {
+        // The player still stands on the former verse.
+        if (isWaitingForVerse) return;
         _positionSubject.add(position);
         _emitPosition(position);
       }),
@@ -400,10 +402,11 @@ class AudioPlayerService {
 
     _playerSubscriptions.add(
       _audioPlayer.currentIndexStream.listen((globalIndex) {
-        if (!_isPlayingPlaylist || globalIndex == null) {
+        if (!_isPlayingPlaylist || globalIndex == null || isWaitingForVerse) {
           return;
         }
         _handleGlobalIndexChange(globalIndex);
+        unawaited(_settleArriving());
       }),
     );
 
@@ -416,13 +419,59 @@ class AudioPlayerService {
     _playerSubscriptions.add(
       _audioPlayer.positionDiscontinuityStream.listen((discontinuity) {
         _lastCompletionEmitted = null;
-        if (discontinuity.reason != PositionDiscontinuityReason.autoAdvance) {
+        if (_loads > 0 ||
+            discontinuity.reason != PositionDiscontinuityReason.autoAdvance) {
           return;
         }
         final finished = discontinuity.previousEvent.currentIndex;
-        if (finished != null) _emitVerseCompleted(finished);
+        // Already told when it ended: the next verse has just been added.
+        if (finished == null || finished == _arriving?.endedAt) return;
+        _emitVerseCompleted(finished);
       }),
     );
+  }
+
+  /// Gives other files to the player. It then reports that the track changed
+  /// by itself, as at the end of a verse, though none was heard to its end.
+  Future<void> _load(Future<void> Function() change) async {
+    _loads++;
+    try {
+      await change();
+    } finally {
+      _loads--;
+    }
+  }
+
+  void _handlePlayerState(PlayerState playerState) {
+    if (isWaitingForVerse) {
+      _publishWaiting();
+      return;
+    }
+    switch (playerState.processingState) {
+      case ProcessingState.idle:
+        _playerStateSubject.add(AudioPlayerState.idle);
+      case ProcessingState.loading:
+      case ProcessingState.buffering:
+        _playerStateSubject.add(AudioPlayerState.loading);
+      case ProcessingState.ready:
+        _playerStateSubject.add(
+          _audioPlayer.playing
+              ? AudioPlayerState.playing
+              : AudioPlayerState.paused,
+        );
+      case ProcessingState.completed:
+        final track = _audioPlayer.currentIndex ?? 0;
+        // An end told late: other verses were added behind it since.
+        if (_arriving case final arriving?
+            when _currentSegmentIdx == 0 &&
+                arriving.windowStart + track < arriving.windowEnd - 1) {
+          return;
+        }
+        // Published before the completion handler resets the session.
+        _emitVerseCompleted(track);
+        if (_waitAfter(track)) return;
+        _handlePlaybackCompleted();
+    }
   }
 
   List<PlaylistSpan> get _playlistSpans => [
@@ -489,6 +538,12 @@ class AudioPlayerService {
         local = ayah - segment.firstAyahNumber;
       }
       if (local < 0 || local >= segment.length) continue;
+      if (_arriving != null && identical(segment, _segments.first)) {
+        _currentSegmentIdx = 0;
+        await _goToLocal(local);
+        unawaited(resume());
+        return true;
+      }
       await _audioPlayer.seek(Duration.zero, index: segment.startIndex + local);
       // `play()` completes when playback stops; do not wait for it.
       unawaited(_audioPlayer.play());
@@ -519,7 +574,7 @@ class AudioPlayerService {
         ),
       );
 
-      await _audioPlayer.setFilePath(filePath);
+      await _load(() => _audioPlayer.setFilePath(filePath));
       await _audioPlayer.play();
       _emitSurahTimeline();
     } catch (e) {
@@ -571,10 +626,12 @@ class AudioPlayerService {
 
       _currentAudioSubject.add(_segments.single.infoAt(_currentPlaylistIndex));
 
-      await _audioPlayer.setAudioSources(
-        filePaths.map((path) => AudioSource.file(path)).toList(),
-        initialIndex: _currentPlaylistIndex,
-        initialPosition: Duration.zero,
+      await _load(
+        () => _audioPlayer.setAudioSources(
+          filePaths.map((path) => AudioSource.file(path)).toList(),
+          initialIndex: _currentPlaylistIndex,
+          initialPosition: Duration.zero,
+        ),
       );
       _emitSurahTimeline();
       await _audioPlayer.play();
@@ -631,13 +688,15 @@ class AudioPlayerService {
 
       _currentAudioSubject.add(first.infoAt(0));
 
-      await _audioPlayer.setAudioSources(
-        [
-          for (final segment in _segments)
-            ...segment.filePaths.map((path) => AudioSource.file(path)),
-        ],
-        initialIndex: 0,
-        initialPosition: Duration.zero,
+      await _load(
+        () => _audioPlayer.setAudioSources(
+          [
+            for (final segment in _segments)
+              ...segment.filePaths.map((path) => AudioSource.file(path)),
+          ],
+          initialIndex: 0,
+          initialPosition: Duration.zero,
+        ),
       );
       _emitSurahTimeline();
       await _audioPlayer.play();
@@ -645,6 +704,240 @@ class AudioPlayerService {
       _playerStateSubject.add(AudioPlayerState.error);
       rethrow;
     }
+  }
+
+  /// Plays a surah whose verses are still coming, from [startAyah] on.
+  /// [verses] are all those it will have, with the files they will be in;
+  /// [ready] are the ones already there, and [verseArrived] tells the others.
+  ///
+  /// [onNeeded] is given the verse the player waits for. Returns the ticket
+  /// that [verseArrived] asks for.
+  Future<int> playArrivingSurah({
+    required List<AyahAudio> verses,
+    required Iterable<int> ready,
+    required int startAyah,
+    required void Function(int ayah) onNeeded,
+    String? surahName,
+  }) async {
+    assert(verses.isNotEmpty);
+    final replaced = _replaceCurrentPlayback();
+    final ticket = _playbackRevision;
+    await replaced;
+    // Another playback was asked for in the meantime.
+    if (ticket != _playbackRevision) return ticket;
+
+    final AyahAudio(:surahNumber, :reciterId) = verses.first;
+    final paths = [for (final verse in verses) verse.localPath];
+    final durations = _normalizeDurations(
+      rawDurations: [for (final verse in verses) verse.duration],
+      expectedLength: verses.length,
+    );
+    _segments.add(
+      _PlaylistSegment(
+        surahNumber: surahNumber,
+        reciterId: reciterId,
+        surahName: surahName,
+        startIndex: 0,
+        length: paths.length,
+        filePaths: paths,
+        ayahDurations: durations,
+        firstAyahNumber: verses.first.ayahNumber,
+      ),
+    );
+    _currentSegmentIdx = 0;
+    _currentPlaylist = List<String>.from(paths);
+    _playlistCachedDurations = List<Duration?>.from(durations);
+    _isPlayingPlaylist = true;
+
+    final ayahs = [for (final verse in verses) verse.ayahNumber];
+    final start = ayahs.indexOf(startAyah);
+    _arriving = ArrivingSurah(
+      ticket: ticket,
+      ayahs: ayahs,
+      ready: ready,
+      start: start < 0 ? 0 : start,
+      onNeeded: onNeeded,
+    );
+    _awaitTrack(_arriving!);
+    return ticket;
+  }
+
+  /// A verse of [playArrivingSurah] is whole on the phone. Nothing happens
+  /// when another playback has started since, or when it was already there.
+  void verseArrived(int ticket, int ayah, {String? path, Duration? duration}) {
+    final arriving = _arriving;
+    if (arriving == null || arriving.ticket != ticket) return;
+    final track = arriving.markReady(ayah);
+    if (track == null) return;
+    final segment = _segments.first;
+    if (path != null) segment.filePaths[track] = path;
+    if (duration != null && duration > Duration.zero) {
+      segment.ayahDurations[track] = duration;
+    }
+    if (_currentSegmentIdx == 0) {
+      _currentPlaylist[track] = segment.filePaths[track];
+      _playlistCachedDurations[track] ??= segment.ayahDurations[track];
+      _emitSurahTimeline();
+    }
+    unawaited(_settleArriving());
+  }
+
+  /// The player reached the last verse it holds: true when others are still
+  /// to come, so that the surah is not over.
+  bool _waitAfter(int track) {
+    final arriving = _arriving;
+    if (arriving == null || arriving.reachesEnd || _currentSegmentIdx != 0) {
+      return false;
+    }
+    arriving
+      ..endedAt = track
+      ..playWhenReady = _audioPlayer.playing
+      ..goTo(arriving.windowEnd);
+    _awaitTrack(arriving);
+    return true;
+  }
+
+  /// Shows the awaited verse as the current one, and asks for it.
+  void _awaitTrack(ArrivingSurah arriving) {
+    final track = arriving.wanted!;
+    _currentSegmentIdx = 0;
+    _currentPlaylistIndex = track;
+    _currentAudioSubject.add(_segments.first.infoAt(track));
+    _positionSubject.add(arriving.offset);
+    _emitSurahTimeline();
+    _publishWaiting();
+    if (!arriving.isReady(track)) arriving.onNeeded(arriving.ayahs[track]);
+    unawaited(_settleArriving());
+  }
+
+  void _publishWaiting() => _playerStateSubject.add(
+    _arriving!.playWhenReady
+        ? AudioPlayerState.loading
+        : AudioPlayerState.paused,
+  );
+
+  /// Moves to a track of the current surah, on the phone or not.
+  Future<void> _goToLocal(int local, [Duration offset = Duration.zero]) async {
+    final arriving = _arriving;
+    if (arriving == null || _currentSegmentIdx != 0) {
+      await _audioPlayer.seek(offset, index: _globalIndexForLocal(local));
+      return;
+    }
+    arriving.endedAt = null;
+    if (!arriving.isWaiting) {
+      if (arriving.holds(local)) {
+        await _audioPlayer.seek(offset, index: _globalIndexForLocal(local));
+        return;
+      }
+      arriving.playWhenReady = _audioPlayer.playing;
+    }
+    arriving.goTo(local, offset);
+    _awaitTrack(arriving);
+  }
+
+  /// Gives the player the verses that are there, one change at a time. The
+  /// last thing asked for wins: everything is looked at again after each wait.
+  Future<void> _settleArriving() async {
+    final arriving = _arriving;
+    if (arriving == null || arriving.isSettling) return;
+    arriving.isSettling = true;
+    bool isCurrent() => identical(arriving, _arriving);
+    try {
+      while (isCurrent()) {
+        final track = arriving.wanted;
+        final moves = arriving.moves;
+        if (track != null && arriving.holds(track)) {
+          await _audioPlayer.seek(
+            arriving.offset,
+            index: _globalIndexForLocal(track),
+          );
+          if (isCurrent() && moves == arriving.moves) _resume(arriving);
+        } else if (arriving.shouldAppend(_currentPlaylistIndex) &&
+            (track == null || track == arriving.windowEnd) &&
+            arriving.windowStart < arriving.windowEnd &&
+            _segments.length == 1) {
+          if (track == null && !_canAddFiles) {
+            _settleLater ??= Timer(_addRetry, () {
+              _settleLater = null;
+              unawaited(_settleArriving());
+            });
+            return;
+          }
+          final end = arriving.runFrom(arriving.windowEnd);
+          await _audioPlayer.addAudioSources(
+            _sourcesOf(_segments.first, arriving.windowEnd, end),
+          );
+          arriving.windowEnd = end;
+        } else if (track != null && arriving.isReady(track)) {
+          final end = arriving.runFrom(track);
+          // The surahs queued behind go away with the former tracks.
+          _segments.removeRange(1, _segments.length);
+          _segments.first.startIndex = -track;
+          arriving
+            ..windowStart = track
+            ..windowEnd = end
+            ..endedAt = null;
+          await _load(
+            () => _audioPlayer.setAudioSources(
+              _sourcesOf(_segments.first, track, end),
+              initialIndex: 0,
+              initialPosition: arriving.offset,
+            ),
+          );
+          if (isCurrent() && moves == arriving.moves) _resume(arriving);
+        } else {
+          // Nothing of the former verse is heard meanwhile. One that ended by
+          // itself is silent already, and the app stays alive a bit longer.
+          if (track == null ||
+              arriving.endedAt != null ||
+              !_audioPlayer.playing) {
+            return;
+          }
+          await _audioPlayer.pause();
+        }
+      }
+    } catch (_) {
+      // A load replaced by the one of another playback is no error.
+      if (isCurrent()) _playerStateSubject.add(AudioPlayerState.error);
+    } finally {
+      arriving.isSettling = false;
+    }
+  }
+
+  static const _addRetry = Duration(milliseconds: 100);
+  static const _verseStart = Duration(milliseconds: 400);
+  static const _verseEnd = Duration(milliseconds: 300);
+
+  /// Whether files can be added without being heard. An iPhone announces the
+  /// next track slightly before it is on it: files added in between send it
+  /// back to the former verse, which is heard and counted again.
+  bool get _canAddFiles {
+    if (!_audioPlayer.playing ||
+        _audioPlayer.processingState == ProcessingState.completed) {
+      return true;
+    }
+    final position = _audioPlayer.position;
+    final duration = _audioPlayer.duration;
+    return position >= _verseStart &&
+        (duration == null || position <= duration - _verseEnd);
+  }
+
+  List<AudioSource> _sourcesOf(_PlaylistSegment segment, int from, int to) => [
+    for (final path in segment.filePaths.sublist(from, to))
+      AudioSource.file(path),
+  ];
+
+  /// The awaited verse is in the player.
+  void _resume(ArrivingSurah arriving) {
+    arriving.arrived();
+    if (arriving.playWhenReady) {
+      // `play()` completes when playback stops; do not wait for it.
+      if (!_audioPlayer.playing) unawaited(_audioPlayer.play());
+      _playerStateSubject.add(AudioPlayerState.playing);
+    } else {
+      _playerStateSubject.add(AudioPlayerState.paused);
+    }
+    _emitSurahTimeline();
   }
 
   /// Append the next surah's ayahs to the currently playing ConcatenatingAudioSource.
@@ -663,23 +956,13 @@ class AudioPlayerService {
     String? surahName,
     List<Duration?>? ayahDurations,
   }) async {
-    if (!_isPlayingPlaylist ||
-        _isPlayingRange ||
-        filePaths.isEmpty ||
-        _segments.isEmpty) {
-      return false;
+    if (filePaths.isEmpty || !_canQueue(reciterId, surahNumber)) return false;
+    final revision = _playbackRevision;
+    // A verse of less than a second has no such moment: a few are waited for.
+    for (var i = 0; i < 50 && !_canAddFiles; i++) {
+      await Future<void>.delayed(_addRetry);
     }
-    // Skip if the surah is already queued ahead of the currently-playing one
-    // (avoids unbounded growth when the cubit re-triggers a top-up).
-    final currentIdx = _currentSegmentIdx ?? 0;
-    final alreadyQueuedAhead = _segments
-        .skip(currentIdx + 1)
-        .any(
-          (segment) =>
-              segment.surahNumber == surahNumber &&
-              segment.reciterId == reciterId,
-        );
-    if (alreadyQueuedAhead) {
+    if (revision != _playbackRevision || !_canQueue(reciterId, surahNumber)) {
       return false;
     }
 
@@ -712,6 +995,26 @@ class AudioPlayerService {
     return true;
   }
 
+  bool _canQueue(String reciterId, int surahNumber) {
+    if (!_isPlayingPlaylist ||
+        _isPlayingRange ||
+        _segments.isEmpty ||
+        // Its last verses come first.
+        !(_arriving?.reachesEnd ?? true) ||
+        isWaitingForVerse) {
+      return false;
+    }
+    // Skip if the surah is already queued ahead of the currently-playing one
+    // (avoids unbounded growth when the cubit re-triggers a top-up).
+    return !_segments
+        .skip((_currentSegmentIdx ?? 0) + 1)
+        .any(
+          (segment) =>
+              segment.surahNumber == surahNumber &&
+              segment.reciterId == reciterId,
+        );
+  }
+
   /// A full surah starts with its introduction, `SSS-000.mp3`, when it has
   /// one: without this, every verse would be counted one too far.
   static int _firstAyahOf(List<String> filePaths) =>
@@ -733,6 +1036,8 @@ class AudioPlayerService {
         currentPlayingAudio == null;
 
     if (isOutdated()) return;
+    // Its other files are not there either: whoever gives them starts again.
+    if (!(_arriving?.isComplete ?? true)) return;
     if (!_isPlayingPlaylist) {
       final verse = currentPlayingAudio!;
       final audios = await audiosOf(verse.reciterId, verse.surahNumber);
@@ -750,7 +1055,7 @@ class AudioPlayerService {
           mode: audioModeOf(audios[index].localPath, verse.reciterId),
         ),
       );
-      await _audioPlayer.setFilePath(audios[index].localPath);
+      await _load(() => _audioPlayer.setFilePath(audios[index].localPath));
       _emitSurahTimeline();
       return;
     }
@@ -802,6 +1107,7 @@ class AudioPlayerService {
     );
 
     _playbackRevision++;
+    _arriving = null;
     _segments
       ..clear()
       ..addAll(segments);
@@ -811,13 +1117,15 @@ class AudioPlayerService {
     _currentPlaylistIndex = local;
     _currentAudioSubject.add(current.infoAt(local));
     // A player that is playing goes on by itself with its new files.
-    await _audioPlayer.setAudioSources(
-      [
-        for (final segment in segments)
-          ...segment.filePaths.map((path) => AudioSource.file(path)),
-      ],
-      initialIndex: current.startIndex + local,
-      initialPosition: Duration.zero,
+    await _load(
+      () => _audioPlayer.setAudioSources(
+        [
+          for (final segment in segments)
+            ...segment.filePaths.map((path) => AudioSource.file(path)),
+        ],
+        initialIndex: current.startIndex + local,
+        initialPosition: Duration.zero,
+      ),
     );
     _emitSurahTimeline();
   }
@@ -942,12 +1250,21 @@ class AudioPlayerService {
 
   /// Pause playback
   Future<void> pause() async {
+    if (_arriving case final arriving? when arriving.isWaiting) {
+      arriving.playWhenReady = false;
+      _publishWaiting();
+    }
     await _audioPlayer.pause();
   }
 
   /// Resume playback
   Future<void> resume() async {
     if (quizAudioActive) return;
+    if (_arriving case final arriving? when arriving.isWaiting) {
+      arriving.playWhenReady = true;
+      _publishWaiting();
+      return;
+    }
     await _audioPlayer.play();
   }
 
@@ -1018,10 +1335,7 @@ class AudioPlayerService {
     );
     _currentPlaylistIndex = seekTarget.ayahIndex;
     _syncCurrentAudioAyahIndex(seekTarget.ayahIndex);
-    await _audioPlayer.seek(
-      seekTarget.offset,
-      index: _globalIndexForLocal(seekTarget.ayahIndex),
-    );
+    await _goToLocal(seekTarget.ayahIndex, seekTarget.offset);
     _emitSurahTimeline();
   }
 
@@ -1053,10 +1367,7 @@ class AudioPlayerService {
       final nextIndex = _currentPlaylistIndex + 1;
       _currentPlaylistIndex = nextIndex;
       _syncCurrentAudioAyahIndex(nextIndex);
-      await _audioPlayer.seek(
-        Duration.zero,
-        index: _globalIndexForLocal(nextIndex),
-      );
+      await _goToLocal(nextIndex);
       _emitSurahTimeline();
     }
   }
@@ -1067,10 +1378,7 @@ class AudioPlayerService {
       final previousIndex = _currentPlaylistIndex - 1;
       _currentPlaylistIndex = previousIndex;
       _syncCurrentAudioAyahIndex(previousIndex);
-      await _audioPlayer.seek(
-        Duration.zero,
-        index: _globalIndexForLocal(previousIndex),
-      );
+      await _goToLocal(previousIndex);
       _emitSurahTimeline();
     }
   }
@@ -1150,6 +1458,7 @@ class AudioPlayerService {
 
   /// Dispose resources
   Future<void> dispose() async {
+    _settleLater?.cancel();
     await _interruptionSub?.cancel();
     await _becomingNoisySub?.cancel();
     for (final subscription in _playerSubscriptions) {
@@ -1205,11 +1514,8 @@ class AudioPlayerService {
           }
           _currentPlaylistIndex = 0;
           _syncCurrentAudioAyahIndex(0);
-          await _audioPlayer.seek(
-            Duration.zero,
-            index: _globalIndexForLocal(0),
-          );
-          await _audioPlayer.play();
+          await _goToLocal(0);
+          await resume();
           _emitSurahTimeline();
           return;
         case PlaybackMode.repeatAll:
@@ -1222,6 +1528,7 @@ class AudioPlayerService {
           _playbackCompletedSubject.add(
             PlaybackCompletedEvent(audioInfo: currentAudio, playbackMode: mode),
           );
+          _arriving = null;
           _isPlayingPlaylist = false;
           _playerStateSubject.add(AudioPlayerState.stopped);
           _currentAudioSubject.add(null);
@@ -1270,6 +1577,7 @@ class AudioPlayerService {
     required bool clearCurrentAudio,
     required bool emitStoppedState,
   }) {
+    _arriving = null;
     _isPlayingPlaylist = false;
     _isPlayingRange = false;
     _currentPlaylist.clear();
@@ -1346,6 +1654,7 @@ class AudioPlayerService {
   }
 
   int _localIndexForCurrentPosition() {
+    if (isWaitingForVerse) return _currentPlaylistIndex;
     final globalIndex = _audioPlayer.currentIndex;
     final segmentIdx = _currentSegmentIdx;
     if (globalIndex != null &&
@@ -1377,12 +1686,10 @@ class AudioPlayerService {
       return sequence.map((source) => source.duration).toList();
     }
     final segment = _segments[segmentIdx];
-    final end = segment.endIndex.clamp(0, sequence.length);
-    final start = segment.startIndex.clamp(0, end);
-    return sequence
-        .getRange(start, end)
-        .map((source) => source.duration)
-        .toList();
+    return [
+      for (var i = segment.startIndex; i < segment.endIndex; i++)
+        i >= 0 && i < sequence.length ? sequence[i].duration : null,
+    ];
   }
 
   List<Duration?> _effectivePlaylistDurations() {

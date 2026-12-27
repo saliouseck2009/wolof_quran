@@ -15,6 +15,7 @@ class FakeAudioPlatform {
 
   static const _codec = StandardMethodCodec();
   static const _ready = 3;
+  static const _completed = 4;
 
   final _messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -22,7 +23,24 @@ class FakeAudioPlatform {
   /// The files of each load, and the one it starts with.
   final loads = <({List<String> files, int index})>[];
   bool playing = false;
+
+  /// What the player holds now, and where it stands.
+  final files = <String>[];
+  int index = 0;
+  bool ended = false;
+
+  /// Android goes to the next file by itself when one is added after the end.
+  /// An iPhone waits to be told.
+  bool advancesAfterEnd = true;
+
+  /// Where a file is when the phone tells about it.
+  Duration startsAt = Duration.zero;
+
+  /// Holds back the answer to a load or an addition.
+  Future<void> Function()? slow;
   String? _id;
+
+  String get heard => files[index];
 
   void _handle(String channel, Future<Object?> Function(MethodCall) handler) =>
       _messenger.setMockMethodCallHandler(MethodChannel(channel), handler);
@@ -37,14 +55,24 @@ class FakeAudioPlatform {
         case 'load':
           final arguments = call.arguments as Map;
           final index = arguments['initialIndex'] as int? ?? 0;
-          loads.add((
-            files: _filesOf(arguments['audioSource'] as Map),
-            index: index,
-          ));
+          files
+            ..clear()
+            ..addAll(_filesOf(arguments['audioSource'] as Map));
+          loads.add((files: [...files], index: index));
+          await slow?.call();
           await goTo(index);
           return {'duration': 10000000};
+        case 'concatenatingInsertAll':
+          final added = (call.arguments as Map)['children'] as List;
+          for (final child in added) {
+            files.addAll(_filesOf(child as Map));
+          }
+          await slow?.call();
+          if (ended && advancesAfterEnd) {
+            await goTo(playing ? index + 1 : index);
+          }
         case 'seek':
-          await goTo((call.arguments as Map)['index'] as int? ?? 0);
+          await goTo((call.arguments as Map)['index'] as int? ?? index);
         case 'play':
           playing = true;
         case 'pause':
@@ -55,12 +83,27 @@ class FakeAudioPlatform {
   }
 
   /// The player moves to the file [index].
-  Future<void> goTo(int index) => _messenger.handlePlatformMessage(
+  Future<void> goTo(int index) {
+    this.index = index;
+    ended = false;
+    return _tell(_ready);
+  }
+
+  /// The current file is heard to its end.
+  Future<void> finish() {
+    if (index + 1 < files.length) return goTo(index + 1);
+    ended = true;
+    return _tell(_completed);
+  }
+
+  Future<void> _tell(int state) => _messenger.handlePlatformMessage(
     'com.ryanheise.just_audio.events.$_id',
     _codec.encodeSuccessEnvelope({
-      'processingState': _ready,
+      'processingState': state,
       'updateTime': DateTime.now().millisecondsSinceEpoch,
-      'updatePosition': 0,
+      'updatePosition': state == _completed
+          ? 10000000
+          : startsAt.inMicroseconds,
       'bufferedPosition': 0,
       'duration': 10000000,
       'currentIndex': index,
