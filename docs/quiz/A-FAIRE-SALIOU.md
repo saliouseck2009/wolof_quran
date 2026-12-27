@@ -28,7 +28,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Réponse d'EveryAyah** : la coller à Claude Code. Sans réponse le 10 janvier, les relancer ou écrire aux récitateurs. Basfar est en ligne depuis le 27/12, à retirer s'ils refusent (journal, « La licence »). Attendre leur réponse avant d'ouvrir Basfar au public.
 - [ ] **Écouter dix versets de Basfar**, remplacés ou douteux : `recitateurs/pages/ecoute-basfar.html`.
 - [ ] **Essayer Basfar sur l'iPhone 13 et le Galaxy A16** avec Al-Baqara (`FICHE-ESSAI.md`). La deuxième voix attend cet essai.
-- [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs et de l'écoute sans télécharger : `preparingAudio`, `mobileData*`, `listening*` (`lib/l10n/app_ar.arb`).
+- [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs et de l'écoute sans télécharger : `preparingAudio`, `mobileData*`, `listening*`, `keptAudio*` (`lib/l10n/app_ar.arb`).
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
 - [x] **Sons du quiz** : la goutte d'eau, choisie par Saliou le 24/12, éteinte par défaut.

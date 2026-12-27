@@ -2633,4 +2633,44 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mobileDataSettingSubtitle =>
       'Sans Wi-Fi, demander seulement au-dessus de 20 Mo';
+
+  @override
+  String get keptAudioSetting => 'Audio gardé par l\'application';
+
+  @override
+  String get keptAudioSettingSubtitle =>
+      'Ce que vous écoutez reste sur le téléphone, jusqu\'à cette taille';
+
+  @override
+  String get keptAudioDescription =>
+      'Au-delà, l\'audio écouté il y a le plus longtemps est effacé. Ce que vous avez téléchargé vous-même n\'est jamais effacé.';
+
+  @override
+  String keptAudioUsed(String used, String limit) {
+    return '$used sur $limit';
+  }
+
+  @override
+  String get keptAudioLimit => 'Place maximale';
+
+  @override
+  String keptAudioClear(String size) {
+    return 'Vider ($size)';
+  }
+
+  @override
+  String get keptAudioEmpty => 'Rien à vider';
+
+  @override
+  String get keptAudioInUse => 'L\'audio en cours d\'écoute est gardé.';
+
+  @override
+  String megabytesShort(int count) {
+    return '$count Mo';
+  }
+
+  @override
+  String gigabytesShort(int count) {
+    return '$count Go';
+  }
 }

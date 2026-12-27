@@ -2612,4 +2612,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileDataSettingSubtitle => 'Without Wi-Fi, only ask above 20 MB';
+
+  @override
+  String get keptAudioSetting => 'Audio kept by the app';
+
+  @override
+  String get keptAudioSettingSubtitle =>
+      'What you listen to stays on the phone, up to this size';
+
+  @override
+  String get keptAudioDescription =>
+      'Beyond it, the audio heard the longest ago is deleted. What you downloaded yourself is never deleted.';
+
+  @override
+  String keptAudioUsed(String used, String limit) {
+    return '$used of $limit';
+  }
+
+  @override
+  String get keptAudioLimit => 'Maximum size';
+
+  @override
+  String keptAudioClear(String size) {
+    return 'Clear ($size)';
+  }
+
+  @override
+  String get keptAudioEmpty => 'Nothing to clear';
+
+  @override
+  String get keptAudioInUse => 'The audio being played is kept.';
+
+  @override
+  String megabytesShort(int count) {
+    return '$count MB';
+  }
+
+  @override
+  String gigabytesShort(int count) {
+    return '$count GB';
+  }
 }

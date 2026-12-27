@@ -725,5 +725,15 @@
   "listeningNeedsMobileData": "هذا الصوت غير موجود بعد على هاتفك، والواي فاي غير متاح.",
   "listeningNextOnMobileData": "ما يلي يحتاج {megabytes} ميغابايت من بيانات الهاتف.",
   "mobileDataSetting": "الاستماع عبر بيانات الهاتف",
-  "mobileDataSettingSubtitle": "بدون واي فاي، السؤال فقط فوق 20 ميغابايت"
+  "mobileDataSettingSubtitle": "بدون واي فاي، السؤال فقط فوق 20 ميغابايت",
+  "keptAudioSetting": "الصوتيات المحفوظة تلقائيًا",
+  "keptAudioSettingSubtitle": "ما تستمع إليه يبقى في الهاتف حتى هذا الحجم",
+  "keptAudioDescription": "بعد ذلك تُحذف الصوتيات الأقدم استماعًا. أما ما قمت بتنزيله بنفسك فلا يُحذف أبدًا.",
+  "keptAudioUsed": "{used} من {limit}",
+  "keptAudioLimit": "الحجم الأقصى",
+  "keptAudioClear": "إفراغ ({size})",
+  "keptAudioEmpty": "لا شيء لإفراغه",
+  "keptAudioInUse": "يُحتفظ بالصوت الجاري الاستماع إليه.",
+  "megabytesShort": "{count} ميغابايت",
+  "gigabytesShort": "{count} غيغابايت"
 }

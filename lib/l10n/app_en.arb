@@ -2547,5 +2547,46 @@
     }
   },
   "mobileDataSetting": "Listen on mobile data",
-  "mobileDataSettingSubtitle": "Without Wi-Fi, only ask above 20 MB"
+  "mobileDataSettingSubtitle": "Without Wi-Fi, only ask above 20 MB",
+  "keptAudioSetting": "Audio kept by the app",
+  "keptAudioSettingSubtitle": "What you listen to stays on the phone, up to this size",
+  "keptAudioDescription": "Beyond it, the audio heard the longest ago is deleted. What you downloaded yourself is never deleted.",
+  "keptAudioUsed": "{used} of {limit}",
+  "@keptAudioUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "keptAudioLimit": "Maximum size",
+  "keptAudioClear": "Clear ({size})",
+  "@keptAudioClear": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "keptAudioEmpty": "Nothing to clear",
+  "keptAudioInUse": "The audio being played is kept.",
+  "megabytesShort": "{count} MB",
+  "@megabytesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gigabytesShort": "{count} GB",
+  "@gigabytesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

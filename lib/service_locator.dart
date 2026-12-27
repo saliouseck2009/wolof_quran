@@ -21,6 +21,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'data/datasources/reciter_local_data_source.dart';
 import 'data/datasources/wolof_only_audio_data_source.dart';
 import 'data/datasources/audio_catalog_data_source.dart';
+import 'data/datasources/audio_cache_keeper.dart';
 import 'data/datasources/audio_local_data_source.dart';
 import 'data/datasources/joined_audio_data_source.dart';
 import 'data/datasources/database_helper.dart';
@@ -44,6 +45,7 @@ import 'data/repositories/reading_goal_repository_impl.dart';
 import 'data/repositories/seasonal_theme_repository_impl.dart';
 import 'domain/entities/audio_mode.dart';
 import 'domain/repositories/reciter_repository.dart';
+import 'domain/repositories/audio_cache_repository.dart';
 import 'domain/repositories/audio_repository.dart';
 import 'domain/repositories/download_repository.dart';
 import 'domain/repositories/download_queue_repository.dart';
@@ -309,6 +311,7 @@ Future<void> setupDependencies() async {
       audio: locator<AudioRepositoryImpl>(),
       prefs: locator<SharedPreferences>(),
       isOn: isAutoDownloadOn,
+      cache: locator<AudioCacheKeeper>(),
     ),
   );
   locator.registerLazySingleton<ListeningService>(
@@ -438,6 +441,24 @@ Future<void> setupDependencies() async {
   // Remote Config
   final prefs = await SharedPreferences.getInstance();
   locator.registerSingleton<SharedPreferences>(prefs);
+  final audioCache = AudioCacheKeeper(
+    audio: locator<AudioLocalDataSource>(),
+    joined: locator<JoinedAudioDataSource>(),
+    wolofOnly: locator<WolofOnlyAudioDataSource>(),
+    prefs: prefs,
+    isHeld: audioPlayerService.holdsSurah,
+    isComing: (archiveId, surah) =>
+        locator<VerseFetcher>().isComing(archiveId, surah),
+    comingBytes: () => locator<VerseFetcher>().comingBytes,
+    stopComing: (isNeeded) => locator<VerseFetcher>().stopUnless(isNeeded),
+  );
+  audioCache.follow(
+    verses: audioPlayerService.verseCompleted,
+    isStopped: audioPlayerService.currentAudio.map((audio) => audio == null),
+  );
+  locator
+    ..registerSingleton<AudioCacheKeeper>(audioCache)
+    ..registerSingleton<AudioCacheRepository>(audioCache);
   final remoteConfigService = RemoteConfigService(
     dio: locator<Dio>(),
     prefs: prefs,

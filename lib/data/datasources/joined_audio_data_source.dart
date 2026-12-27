@@ -92,7 +92,12 @@ class JoinedAudioDataSource {
   static Duration? _sum(Duration? a, Duration? b) =>
       a == null || b == null ? null : a + b;
 
-  Future<void> delete(String reciterId, int surahNumber) async {
+  /// Returns false when nothing was deleted: [unless] it is needed now.
+  Future<bool> delete(
+    String reciterId,
+    int surahNumber, {
+    bool Function()? unless,
+  }) async {
     final folder = Directory(
       p.join(
         (await _temporary()).path,
@@ -101,8 +106,10 @@ class JoinedAudioDataSource {
         '$surahNumber'.padLeft(3, '0'),
       ),
     );
-    await _oneAtATime(() async {
-      if (folder.existsSync()) await folder.delete(recursive: true);
+    return _oneAtATime(() async {
+      if (!folder.existsSync() || (unless?.call() ?? false)) return false;
+      await folder.delete(recursive: true);
+      return true;
     });
   }
 

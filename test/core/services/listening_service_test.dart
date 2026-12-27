@@ -13,6 +13,7 @@ import 'package:wolof_quran/core/services/audio_network.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/listening_service.dart';
 import 'package:wolof_quran/core/services/verse_completion.dart';
+import 'package:wolof_quran/data/datasources/audio_cache_keeper.dart';
 import 'package:wolof_quran/data/datasources/audio_catalog_data_source.dart';
 import 'package:wolof_quran/data/datasources/audio_local_data_source.dart';
 import 'package:wolof_quran/data/datasources/joined_audio_data_source.dart';
@@ -20,6 +21,7 @@ import 'package:wolof_quran/data/datasources/reciter_local_data_source.dart';
 import 'package:wolof_quran/data/datasources/surah_files_store.dart';
 import 'package:wolof_quran/data/datasources/verse_archive_data_source.dart';
 import 'package:wolof_quran/data/datasources/verse_fetcher.dart';
+import 'package:wolof_quran/data/datasources/wolof_only_audio_data_source.dart';
 import 'package:wolof_quran/data/models/audio_catalog_json.dart';
 import 'package:wolof_quran/data/repositories/audio_repository_impl.dart';
 import 'package:wolof_quran/data/repositories/listening_repository_impl.dart';
@@ -126,6 +128,8 @@ void main() {
   late VerseFetcher fetcher;
   late ListeningRepositoryImpl repository;
   late ListeningService listening;
+  late JoinedAudioDataSource joined;
+  late AudioCacheKeeper cache;
   var isOn = true;
   final asked = <int>[];
 
@@ -189,7 +193,9 @@ void main() {
     audio = AudioRepositoryImpl(
       files,
       reciters: reciters,
-      joinedDataSource: JoinedAudioDataSource(isInUse: player.holdsSurah),
+      joinedDataSource: joined = JoinedAudioDataSource(
+        isInUse: player.holdsSurah,
+      ),
       receivedVersion: files.receivedVersion,
       wolofReleaser: files.releaseWolof,
     );
@@ -200,6 +206,20 @@ void main() {
       audio: audio,
       prefs: prefs,
       isOn: () => isOn,
+      cache: cache = AudioCacheKeeper(
+        audio: files,
+        joined: joined,
+        wolofOnly: WolofOnlyAudioDataSource(),
+        prefs: prefs,
+        isHeld: player.holdsSurah,
+        isComing: (id, surah) => fetcher.isComing(id, surah),
+        comingBytes: () => fetcher.comingBytes,
+        stopComing: (isNeeded) => fetcher.stopUnless(isNeeded),
+      ),
+    );
+    cache.follow(
+      verses: player.verseCompleted,
+      isStopped: player.currentAudio.map((audio) => audio == null),
     );
     listening = ListeningService(
       player: player,
@@ -242,6 +262,7 @@ void main() {
   tearDown(() async {
     await player.stop();
     await listening.dispose();
+    await cache.dispose();
     await fetcher.dispose();
     await Future<void>.delayed(const Duration(milliseconds: 20));
     messenger.setMockMethodCallHandler(pathProvider, null);
@@ -518,6 +539,42 @@ void main() {
     expect(inPlayer(), [3, 4]);
     expect(File(phone.files.first).lengthSync(), 80 * fakeMp3FrameSize);
     expect(phone.playing, isFalse);
+  });
+
+  test(
+    'without room, the former surah goes while the next one comes',
+    () async {
+      await play(67);
+      await until(() => isWhole(67));
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(AudioCacheKeeper.limitKey, 0);
+      // Nothing of what is heard goes, even without any room.
+      await cache.makeRoom();
+      expect(await isWhole(67), isTrue);
+
+      expect(await play(112), isTrue);
+      await until(() => isWhole(112));
+      await until(() => phone.playing && phone.files.length == 4);
+      expect(heard(), 1);
+      // It was still held when the next one was asked for.
+      await phone.finish();
+      await until(() async => !await isWhole(67));
+      expect(await isWhole(112), isTrue);
+      for (final path in phone.files) {
+        expect(File(path).existsSync(), isTrue);
+      }
+    },
+  );
+
+  test('« Vider » while a surah comes stops neither of them', () async {
+    unawaited(play(67));
+    await until(() => phone.playing);
+    await cache.clear();
+    await until(() => isWhole(67));
+    await until(() => phone.files.length == 30);
+    for (final path in phone.files) {
+      expect(File(path).existsSync(), isTrue);
+    }
   });
 
   test('closed from a distance, only whole surahs are given', () async {

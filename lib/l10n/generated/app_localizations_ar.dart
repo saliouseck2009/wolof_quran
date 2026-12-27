@@ -2639,4 +2639,44 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mobileDataSettingSubtitle =>
       'بدون واي فاي، السؤال فقط فوق 20 ميغابايت';
+
+  @override
+  String get keptAudioSetting => 'الصوتيات المحفوظة تلقائيًا';
+
+  @override
+  String get keptAudioSettingSubtitle =>
+      'ما تستمع إليه يبقى في الهاتف حتى هذا الحجم';
+
+  @override
+  String get keptAudioDescription =>
+      'بعد ذلك تُحذف الصوتيات الأقدم استماعًا. أما ما قمت بتنزيله بنفسك فلا يُحذف أبدًا.';
+
+  @override
+  String keptAudioUsed(String used, String limit) {
+    return '$used من $limit';
+  }
+
+  @override
+  String get keptAudioLimit => 'الحجم الأقصى';
+
+  @override
+  String keptAudioClear(String size) {
+    return 'إفراغ ($size)';
+  }
+
+  @override
+  String get keptAudioEmpty => 'لا شيء لإفراغه';
+
+  @override
+  String get keptAudioInUse => 'يُحتفظ بالصوت الجاري الاستماع إليه.';
+
+  @override
+  String megabytesShort(int count) {
+    return '$count ميغابايت';
+  }
+
+  @override
+  String gigabytesShort(int count) {
+    return '$count غيغابايت';
+  }
 }

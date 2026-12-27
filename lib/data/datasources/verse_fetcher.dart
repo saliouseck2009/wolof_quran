@@ -340,6 +340,38 @@ class VerseFetcher {
     }
   }
 
+  /// Whether verses of this surah are being downloaded, or wait for it.
+  bool isComing(String archiveId, int surah) =>
+      _running.any(
+        (run) =>
+            !run.token.isCancelled &&
+            run.archiveId == archiveId &&
+            run.request.surah == surah,
+      ) ||
+      _requests.any(
+        (request) =>
+            request._failure == null &&
+            request.surah == surah &&
+            request.archives.contains(archiveId),
+      );
+
+  /// Gives up the surahs the app fetches by itself and nobody listens to any
+  /// more. What has come stays, and the rest comes the next time.
+  void stopUnless(bool Function(String archiveId, int surah) isNeeded) {
+    for (final request in [..._requests]) {
+      if (request.isExplicit ||
+          request.archives.any((id) => isNeeded(id, request.surah))) {
+        continue;
+      }
+      cancel(request);
+    }
+  }
+
+  /// What the app still has to write by itself.
+  int get comingBytes => _requests
+      .where((request) => !request.isExplicit && request._failure == null)
+      .fold(0, (sum, request) => sum + request.missingBytes);
+
   /// Before the files of a surah are replaced or deleted.
   void forget(String archiveId, int surah) {
     _indexes.remove((archiveId, surah));
@@ -392,7 +424,9 @@ class VerseFetcher {
   /// Tries again what failed for good.
   void retry(VerseRequest request) {
     _damages.removeWhere((key, _) => key.$2 == request.surah);
-    request._failure = null;
+    request
+      .._failure = null
+      .._isStarted = true;
     if (!_requests.contains(request) && !request.isDone) {
       _requests.insert(0, request);
     }

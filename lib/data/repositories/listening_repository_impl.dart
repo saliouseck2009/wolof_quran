@@ -11,6 +11,7 @@ import '../../domain/entities/arriving_audio.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../domain/repositories/listening_repository.dart';
+import '../datasources/audio_cache_keeper.dart';
 import '../datasources/audio_local_data_source.dart';
 import '../datasources/surah_files_store.dart';
 import '../datasources/verse_fetcher.dart';
@@ -24,6 +25,7 @@ class ListeningRepositoryImpl implements ListeningRepository {
     required AudioRepositoryImpl audio,
     required SharedPreferences prefs,
     required bool Function() isOn,
+    AudioCacheKeeper? cache,
     Future<Directory> Function() temporary = getTemporaryDirectory,
   }) : _fetcher = fetcher,
        _store = store,
@@ -31,6 +33,7 @@ class ListeningRepositoryImpl implements ListeningRepository {
        _audio = audio,
        _prefs = prefs,
        _isOn = isOn,
+       _cache = cache,
        _temporary = temporary;
 
   /// Also read by the fetcher, before this repository exists.
@@ -42,6 +45,7 @@ class ListeningRepositoryImpl implements ListeningRepository {
   final AudioRepositoryImpl _audio;
   final SharedPreferences _prefs;
   final bool Function() _isOn;
+  final AudioCacheKeeper? _cache;
   final Future<Directory> Function() _temporary;
 
   @override
@@ -71,12 +75,20 @@ class ListeningRepositoryImpl implements ListeningRepository {
     // Someone who listens to a reciter keeps him, even if the reciter offered
     // at first changes later.
     await _audio.keepSelection();
-    final request = await _fetcher.open(
-      surah: surah,
-      archives: archivesFor(reciterId, heard),
-      ayahs: ayahs,
-      from: from,
-    );
+    final archives = archivesFor(reciterId, heard);
+    _cache?.hold(archives, surah);
+    final VerseRequest request;
+    try {
+      request = await _fetcher.open(
+        surah: surah,
+        archives: archives,
+        ayahs: ayahs,
+        from: from,
+      );
+    } catch (_) {
+      _cache?.release(archives, surah);
+      rethrow;
+    }
     return _ArrivingSurahAudio(
       this,
       reciterId,
@@ -176,6 +188,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
   final Set<int> _given = {};
   bool _isPreparing = false;
   bool _isLeft = false;
+  bool _isCancelled = false;
   FetchBlock? _failure;
 
   VerseFetcher get _fetcher => _repository._fetcher;
@@ -230,7 +243,24 @@ class _ArrivingSurahAudio implements ArrivingAudio {
   int get missingBytes => _request.missingBytes;
 
   @override
-  void start() => _fetcher.start(_request);
+  void start() {
+    final cache = _repository._cache;
+    if (cache == null) return _fetcher.start(_request);
+    unawaited(
+      cache
+          .makeRoomFor(
+            reciterId: _reciterId,
+            surah: _request.surah,
+            mode: _mode,
+            missingBytes: _request.missingBytes,
+            isWhole: _request.ayahs == null,
+          )
+          .whenComplete(() {
+            // Left, it comes all the same.
+            if (!_isCancelled) _fetcher.start(_request);
+          }),
+    );
+  }
 
   @override
   Stream<AyahAudio> get arrivals => _arrivals.stream;
@@ -275,6 +305,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
   void leave() {
     if (_isLeft) return;
     _isLeft = true;
+    _repository._cache?.release(_request.archives, _request.surah);
     unawaited(_arrivalsOnDisk.cancel());
     unawaited(_blocksOfRequest.cancel());
     unawaited(_arrivals.close());
@@ -283,6 +314,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
 
   @override
   void cancel() {
+    _isCancelled = true;
     leave();
     _fetcher.cancel(_request);
   }

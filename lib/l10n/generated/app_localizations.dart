@@ -4328,6 +4328,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without Wi-Fi, only ask above 20 MB'**
   String get mobileDataSettingSubtitle;
+
+  /// No description provided for @keptAudioSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio kept by the app'**
+  String get keptAudioSetting;
+
+  /// No description provided for @keptAudioSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you listen to stays on the phone, up to this size'**
+  String get keptAudioSettingSubtitle;
+
+  /// No description provided for @keptAudioDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond it, the audio heard the longest ago is deleted. What you downloaded yourself is never deleted.'**
+  String get keptAudioDescription;
+
+  /// No description provided for @keptAudioUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit}'**
+  String keptAudioUsed(String used, String limit);
+
+  /// No description provided for @keptAudioLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum size'**
+  String get keptAudioLimit;
+
+  /// No description provided for @keptAudioClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear ({size})'**
+  String keptAudioClear(String size);
+
+  /// No description provided for @keptAudioEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to clear'**
+  String get keptAudioEmpty;
+
+  /// No description provided for @keptAudioInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio being played is kept.'**
+  String get keptAudioInUse;
+
+  /// No description provided for @megabytesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} MB'**
+  String megabytesShort(int count);
+
+  /// No description provided for @gigabytesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} GB'**
+  String gigabytesShort(int count);
 }
 
 class _AppLocalizationsDelegate

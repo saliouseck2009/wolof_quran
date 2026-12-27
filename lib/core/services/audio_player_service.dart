@@ -354,14 +354,14 @@ class AudioPlayerService {
 
   /// Whether files of this surah are loaded, playing or not, the surahs
   /// queued before and after the current one included.
-  bool holdsSurah(String reciterId, int surahNumber) {
+  /// Without [reciterId], whoever recites it.
+  bool holdsSurah(String? reciterId, int surahNumber) {
+    bool isIt(String id, int surah) =>
+        surah == surahNumber && (reciterId == null || id == reciterId);
     final current = currentPlayingAudio;
-    return (current?.surahNumber == surahNumber &&
-            current?.reciterId == reciterId) ||
+    return current != null && isIt(current.reciterId, current.surahNumber) ||
         _segments.any(
-          (segment) =>
-              segment.surahNumber == surahNumber &&
-              segment.reciterId == reciterId,
+          (segment) => isIt(segment.reciterId, segment.surahNumber),
         );
   }
 

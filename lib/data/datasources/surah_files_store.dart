@@ -293,7 +293,7 @@ class SurahFilesStore {
       throw const ArchiveChanged();
     }
     final target = File(p.join(folder, fileName(surah, verse.ayah)));
-    await _writeWhole(target, bytes);
+    await writeWhole(target, bytes);
     final stored = (
       bytes: bytes.length,
       crc: verse.crc,
@@ -323,6 +323,52 @@ class SurahFilesStore {
     final changed = manifest.copyWith(keepFor: keepFor);
     await _put((archiveId, surah), folder, changed);
     return changed;
+  });
+
+  /// What a surah the app fetched by itself takes, and when it last changed.
+  /// Null for a chosen download, and for anything without a manifest.
+  Future<({int bytes, DateTime changed})?> fetchedAlone(
+    String archiveId,
+    int surah,
+  ) => alone(archiveId, surah, (folder) async {
+    final manifest = await _read((archiveId, surah), folder);
+    if (manifest == null || manifest.keepFor.isNotEmpty) return null;
+    return (
+      bytes: manifest.verses.values.fold(0, (sum, verse) => sum + verse.bytes),
+      changed: File(p.join(folder, manifestName)).lastModifiedSync(),
+    );
+  });
+
+  /// Deletes a surah the app fetched by itself. Returns false when it stays:
+  /// it was chosen meanwhile, or is needed ([unless]).
+  Future<bool> deleteFetched(
+    String archiveId,
+    int surah, {
+    required bool Function() unless,
+  }) => alone(archiveId, surah, (folder) async {
+    final manifest = await _read((archiveId, surah), folder);
+    if (manifest == null || manifest.keepFor.isNotEmpty || unless()) {
+      return false;
+    }
+    try {
+      await _deleteAside(folder);
+    } finally {
+      // Read again if some files could not be deleted.
+      _known.remove((archiveId, surah));
+      _checked.remove((archiveId, surah));
+    }
+    return true;
+  });
+
+  /// The manifest goes last: files left alone would look like an older
+  /// download if the app was killed meanwhile.
+  static Future<void> _deleteAside(String folder) => Isolate.run(() {
+    for (final entity in Directory(folder).listSync()) {
+      if (p.basename(entity.path) != manifestName) {
+        entity.deleteSync(recursive: true);
+      }
+    }
+    Directory(folder).deleteSync(recursive: true);
   });
 
   /// The manifest of files that were extracted whole in [folder], which is not
@@ -385,12 +431,13 @@ class SurahFilesStore {
   }
 
   static Future<void> _write(String folder, SurahManifest manifest) =>
-      _writeWhole(
+      writeWhole(
         File(p.join(folder, manifestName)),
         utf8.encode(jsonEncode(manifest.toJson())),
       );
 
-  static Future<void> _writeWhole(File target, List<int> bytes) async {
+  /// Under another name first: a file is there whole, or not at all.
+  static Future<void> writeWhole(File target, List<int> bytes) async {
     final part = File('${target.path}.part');
     try {
       await part.writeAsBytes(bytes, flush: true);

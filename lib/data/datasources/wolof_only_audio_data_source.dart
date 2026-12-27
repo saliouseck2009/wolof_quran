@@ -86,11 +86,18 @@ class WolofOnlyAudioDataSource {
     ];
   }
 
-  Future<void> delete(String reciterId, int surahNumber) async {
+  /// Returns false when nothing was deleted: [unless] it is needed now.
+  Future<bool> delete(
+    String reciterId,
+    int surahNumber, {
+    bool Function()? unless,
+  }) async {
     final path = await _folder(reciterId, surahNumber);
-    await _oneAtATime(path, () async {
+    return _oneAtATime(path, () async {
       final folder = Directory(path);
-      if (folder.existsSync()) await folder.delete(recursive: true);
+      if (!folder.existsSync() || (unless?.call() ?? false)) return false;
+      await folder.delete(recursive: true);
+      return true;
     });
   }
 

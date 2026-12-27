@@ -473,15 +473,19 @@ class AudioLocalDataSource implements AudioDataSource {
 
   /// The reciters other than Imam Sarr who have a folder: they may need the
   /// Wolof.
-  Future<List<String>> _otherReciters() async {
+  Future<List<String>> _otherReciters() async => [
+    for (final id in await archivesHere())
+      if (id != imamSarrId && id != wolofArchiveId) id,
+  ];
+
+  /// The archives that have a folder on the phone.
+  Future<List<String>> archivesHere() async {
     final appDocDir = await getApplicationDocumentsDirectory();
     final audioDir = Directory(p.join(appDocDir.path, folderName));
     if (!audioDir.existsSync()) return const [];
     return [
       for (final folder in audioDir.listSync().whereType<Directory>())
-        if (p.basename(folder.path) case final id
-            when id != imamSarrId && id != wolofArchiveId)
-          id,
+        p.basename(folder.path),
     ];
   }
 

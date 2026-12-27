@@ -771,6 +771,18 @@ Les premières mesures montaient à 3,2 s et 4,3 s (7,6 s une fois), avec l'ordi
 
 **Pas vérifié** : l'iPhone, même simulé, pour E2 ; les vrais téléphones ; la vraie 4G. C'est l'essai de E6.
 
+### E3 : le cache de 300 Mo (27/12)
+
+Contrat 5 codé dans `AudioCacheKeeper`. Réglage « Audio gardé par l'application » dans « Paramètres du Coran » : place prise, 100 Mo, 300 Mo ou 1 Go, et « Vider ».
+
+- Il compte ce que l'app a pris d'elle-même, le Coran et le wolof collés, et le wolof découpé (« Wolof seul »). Un téléchargement choisi ou d'une ancienne version n'est ni compté ni effacé : le manifeste est relu juste avant chaque effacement.
+- Une sourate jamais écoutée jusqu'au bout d'un verset (un rappel, une vidéo) prend la date de son dernier verset reçu. Sinon elle partirait la première.
+- La place se fait avant le téléchargement, et de nouveau à la fin du premier verset entendu.
+
+**Ajout au contrat** : passer vite d'une sourate à l'autre laissait chacune se télécharger, et le cache dépassait sa taille (145 Mo pour 100, vu sur l'émulateur). Quand la place manque, les téléchargements que plus personne n'écoute s'arrêtent, et ces sourates peuvent partir. Avec assez de place, rien ne change : arrêter le son n'arrête pas le téléchargement.
+
+**Vérifié sur l'émulateur**, limite à 100 Mo, vraies archives : ordre d'effacement ; Al-Baqara (plus grande que la limite) seule dans le cache ; « Vider » pendant l'écoute, qui continue. Mesurer le cache prend 1 à 12 ms.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

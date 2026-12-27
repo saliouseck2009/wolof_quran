@@ -716,5 +716,15 @@
   "listeningNeedsMobileData": "Cet audio n'est pas encore sur votre téléphone, et le Wi-Fi n'est pas disponible.",
   "listeningNextOnMobileData": "La suite demande {megabytes} Mo de données mobiles.",
   "mobileDataSetting": "Écouter avec les données mobiles",
-  "mobileDataSettingSubtitle": "Sans Wi-Fi, demander seulement au-dessus de 20 Mo"
+  "mobileDataSettingSubtitle": "Sans Wi-Fi, demander seulement au-dessus de 20 Mo",
+  "keptAudioSetting": "Audio gardé par l'application",
+  "keptAudioSettingSubtitle": "Ce que vous écoutez reste sur le téléphone, jusqu'à cette taille",
+  "keptAudioDescription": "Au-delà, l'audio écouté il y a le plus longtemps est effacé. Ce que vous avez téléchargé vous-même n'est jamais effacé.",
+  "keptAudioUsed": "{used} sur {limit}",
+  "keptAudioLimit": "Place maximale",
+  "keptAudioClear": "Vider ({size})",
+  "keptAudioEmpty": "Rien à vider",
+  "keptAudioInUse": "L'audio en cours d'écoute est gardé.",
+  "megabytesShort": "{count} Mo",
+  "gigabytesShort": "{count} Go"
 }
