@@ -30,7 +30,8 @@ class AudioAvailabilityRepositoryImpl implements AudioAvailabilityRepository {
 
     if (!force &&
         cachedSnapshot?.lastCheckedAt != null &&
-        now.difference(cachedSnapshot!.lastCheckedAt!) < ttl) {
+        now.difference(cachedSnapshot!.lastCheckedAt!) < ttl &&
+        !await remoteDataSource.isListMissing()) {
       return cachedSnapshot;
     }
 

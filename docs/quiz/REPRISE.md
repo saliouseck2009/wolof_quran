@@ -76,7 +76,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - En cours : rien.
 - En attente de Saliou : la réponse d'EveryAyah, à qui Saliou a écrit le 27/12 (relance le 10 janvier ; Basfar publié entre-temps sur sa décision) ; écouter les dix versets de `recitateurs/pages/ecoute-basfar.html`.
 - Le catalogue en ligne contient Basfar et le wolof depuis le 27/12 ; la 1.4.1 les ignore.
-- Prochaine étape : reconstruire « Quiz TEST » avec ce code et l'installer sur les deux téléphones, puis arrêt B, `FICHE-ESSAI.md`, « Plusieurs récitateurs ». Al-Husary seulement après un essai réussi sur les deux téléphones.
+- « Quiz TEST » reconstruite et installée sur les deux téléphones le 27/12 à 11 h 18.
+- Prochaine étape : arrêt B, Saliou essaie sur les deux téléphones (cahier de test, « Plusieurs récitateurs », ou `FICHE-ESSAI.md`). Al-Husary seulement après un essai réussi sur les deux téléphones.
 - À savoir : l'app lit son catalogue une fois toutes les 6 heures. Pour un essai sans rien publier : un serveur local et `--dart-define=AUDIO_CATALOG_URL=…`.
 
 ### 27/12/2026 · Claude Code (Opus 5.6) · récitateurs, pilote Basfar

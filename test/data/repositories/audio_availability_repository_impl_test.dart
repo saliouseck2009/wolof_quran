@@ -28,6 +28,10 @@ class _FakeRemoteDataSource extends AudioAvailabilityRemoteDataSource {
   AudioReciterAvailabilityEntry? nextAvailability;
   Object? nextError;
   int fetchCalls = 0;
+  bool listMissing = false;
+
+  @override
+  Future<bool> isListMissing() async => listMissing;
 
   @override
   Future<AudioReciterAvailabilityEntry?> fetchReciterAvailability(
@@ -72,6 +76,30 @@ void main() {
       expect(snapshot.unreadNewSurahs, isEmpty);
       expect(snapshot.catalogVersion, 1);
       expect(localDataSource.storedSnapshot, isNotNull);
+    });
+
+    test('a recent check does not hide the voices from an app just updated, '
+        'which never had their list', () async {
+      final checked = localDataSource.storedSnapshot =
+          AudioAvailabilitySnapshot(
+            reciterId: 'imamsarr',
+            catalogVersion: 1,
+            availableSurahs: const [1, 2],
+            unreadNewSurahs: const [],
+            lastCheckedAt: DateTime.now(),
+          );
+      remoteDataSource.nextAvailability = const AudioReciterAvailabilityEntry(
+        id: 'imamsarr',
+        catalogVersion: 1,
+        availableSurahs: [1, 2],
+      );
+
+      expect(await repository.refreshSnapshot('imamsarr'), checked);
+      expect(remoteDataSource.fetchCalls, 0);
+
+      remoteDataSource.listMissing = true;
+      await repository.refreshSnapshot('imamsarr');
+      expect(remoteDataSource.fetchCalls, 1);
     });
 
     test('sync computes new surahs as unread updates', () async {

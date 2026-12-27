@@ -58,9 +58,9 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
 <body>
 <header><div class="in">
   <h1>Cahier de test</h1>
-  <p>App « Quiz TEST » du 26 décembre, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
+  <p>App « Quiz TEST » du 27 décembre, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
   <p>Les essais essentiels : <span id="short"></span>.</p>
-  <p>Vingt minutes seulement ? Fais « À l'oreille » et « Wolof seul ». Sur le deuxième téléphone, commence par ces deux parties, l'audio et l'affichage.</p>
+  <p>Vingt minutes seulement ? Fais « Plusieurs récitateurs », sur les deux téléphones : la deuxième voix attend cet essai. Continue avec « À l'oreille », « Wolof seul », l'audio et l'affichage.</p>
   <nav id="board" aria-label="Les parties du cahier"></nav>
   <div class="key"><span><span class="cells"><i class="star"></i></span>essentiel</span><span><span class="cells"><i class="ok"></i></span>ça marche</span><span><span class="cells"><i class="ko"></i></span>problème</span><span><span class="cells"><i class="non"></i></span>passé</span></div>
 </div></header>
@@ -98,7 +98,18 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
 {
 // id, minutes, essential (1) or not (0), title, steps, what must be seen, phones when only one
 const S=[
-['oreille',"À l'oreille, en wolof","Le plus nouveau : personne ne l'a encore écouté dans l'app.",[
+['voix',"Plusieurs récitateurs","Le plus nouveau : Abdullah Basfar, puis Imam Sarr en wolof. En Wi-Fi, avec 300 Mo libres.",[
+ ['b1',1,1,"Choisir Abdullah Basfar",["Paramètres, « Paramètres du Coran », puis « Audio et récitateurs ».","Touche le bouton à droite d'Abdullah Basfar et garde « Coran et wolof ». S'il n'apparaît pas, ferme l'app et rouvre-la avec une connexion."],"Imam Sarr est en haut, Basfar en dessous. Le choix se comprend sans aide."],
+ ['b2',5,1,"Fermer l'app pendant Al-Baqara",["Touche la carte d'Abdullah Basfar et télécharge Al-Baqara, environ 125 Mo.","Quand le cercle dépasse 60 %, ferme complètement l'app, puis rouvre-la."],"Le téléchargement reprend tout seul, sans repartir de zéro."],
+ ['b3',1,1,"Le temps avant le premier verset",["Lance Al-Baqara et compte les secondes jusqu'au premier son. Écris-les dans la note."],"L'attente est acceptable pour toi."],
+ ['b4',4,1,"Basfar, puis le wolof",["Écoute au moins cinq versets de suite."],"Chaque verset : Basfar, puis Imam Sarr en wolof. Aucun mot coupé, aucun clic entre les deux."],
+ ['b5',5,1,"Sans connexion, écran éteint",["Mode avion, lance Al-Baqara, éteins l'écran et laisse tourner cinq minutes."],"La lecture ne s'arrête pas."],
+ ['b6',2,1,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le bouton du mode : « Coran seul », puis de nouveau « Coran et wolof »."],"Le verset en cours reprend à son début, dans l'autre mode."],
+ ['b7',2,0,"Le volume des deux voix",["Écoute sur le haut-parleur, puis au casque."],"Pas besoin de toucher au volume entre Basfar et le wolof."],
+ ['b8',2,1,"Partager une vidéo",["Dans Al-Baqara, partage le verset 1 ou 2 en vidéo, puis regarde-la en entier."],"On entend les deux voix, jusqu'au dernier mot."],
+ ['b9',2,0,"Le wolof manquant",["En « Coran seul », télécharge Al-Ikhlas (112). Reviens en « Coran et wolof » et lance-la."],"L'app propose de télécharger le wolof, avec son poids, ou d'écouter en arabe cette fois."],
+ ['b10',1,1,"Revenir à Imam Sarr",["Choisis de nouveau Imam Sarr."],"Ses sourates déjà téléchargées sont toujours là et se lisent comme avant."]]],
+['oreille',"À l'oreille, en wolof","Personne ne l'a encore écouté dans l'app.",[
  ['o1',3,1,"Ouvrir une sourate à l'oreille",["Quiz, puis « Apprendre une sourate ». Si ce n'est pas Al-Humaza (104), touche la grille en haut et choisis-la, puis « Apprendre ses versets ».","Touche « À l'oreille », puis « Télécharger l'audio »."],"Le poids est affiché avant. Le pourcentage avance, puis la page s'ouvre toute seule. Si la sourate est déjà téléchargée, elle s'ouvre tout de suite."],
  ['o2',4,1,"Chaque voix est celle du bon verset",["Découvre les 9 versets d'Al-Humaza un par un, en lisant le texte pendant l'écoute."],"La récitation, puis la traduction en wolof, sont bien celles du verset affiché. Note le numéro du verset si une voix ne va pas."],
  ['o3',2,1,"Traduction seule",["Touche « Traduction seule » sur plusieurs versets."],"Aucun mot en arabe, et le premier mot en wolof n'est pas coupé."],
@@ -109,13 +120,13 @@ const S=[
  ['o8',2,0,"Sans connexion",["Mode avion, puis rouvre Al-Humaza à l'oreille."],"Tout marche comme avec une connexion."],
  ['o9',2,0,"Un appel pendant une question",["Fais-toi appeler pendant que la voix parle, puis raccroche."],"La voix s'arrête pendant l'appel et tu peux la relancer après."]]],
 ['wolof',"« Wolof seul »","Écouter la traduction sans la récitation en arabe, partout dans l'app.",[
- ['w1',1,1,"Allumer le réglage",["Paramètres, « Paramètres du Coran », puis la liste des auteurs de tafsir.","Sous Imam Sarr, allume « Wolof seul »."],"L'interrupteur se voit bien et sa phrase est claire."],
+ ['w1',1,1,"Allumer le réglage",["Paramètres, « Paramètres du Coran », puis « Audio et récitateurs ».","Sous Imam Sarr, touche « Wolof seul »."],"Les deux choix se voient bien et la phrase en dessous est claire."],
  ['w2',3,1,"Écouter une sourate",["Écoute une sourate de ton choix, au moins cinq versets de suite."],"Seulement du wolof. Les versets s'enchaînent sans trou, et le bon verset est mis en valeur."],
- ['w3',2,0,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le petit bouton « Wolof seul », plusieurs fois.","Recommence en pause."],"Le verset en cours reprend à son début, dans l'autre mode. En pause, il reste en pause."],
+ ['w3',2,0,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le bouton du mode, plusieurs fois.","Recommence en pause."],"Le verset en cours reprend à son début, dans l'autre mode. En pause, il reste en pause."],
  ['w4',1,0,"Un seul verset",["Dans une sourate, ouvre « Écouter » sur un verset, choisis « Ce verset », puis « Lire 1 verset en wolof »."],"Un seul verset est lu, puis la lecture s'arrête."],
  ['w5',2,0,"Des versets difficiles",["Écoute la sourate 98, versets 5, 6 et 8 : l'imam y revient à l'arabe au milieu."],"Pas d'arabe, et pas de coupure bizarre entre les morceaux."],
  ['w6',1,0,"Petit lecteur et notification",["Laisse l'écoute tourner, reviens à l'accueil, puis regarde la notification ou l'écran verrouillé."],"« Wolof seul » est écrit dans les deux."],
- ['w7',2,1,"Revenir comme avant",["Ferme complètement l'app et rouvre-la : le réglage est gardé.","Éteins-le et relance la sourate."],"L'arabe puis le wolof sont de retour, comme dans l'app publiée."]]],
+ ['w7',2,1,"Revenir comme avant",["Ferme complètement l'app et rouvre-la : le réglage est gardé.","Reviens à « Arabe et wolof » et relance la sourate."],"L'arabe puis le wolof sont de retour, comme dans l'app publiée."]]],
 ['apprendre',"Apprendre une sourate","Les médailles, la prière et les numéros. La médaille demande de revenir demain.",[
  ['m1',2,1,"Comprendre ma prière",["Accueil du quiz, « Comprendre ma prière »."],"Onze sourates, et un bouton pour commencer. Après l'essai suivant, la barre a avancé."],
  ['m2',5,1,"Une étape en lisant",["Dans cette liste, ouvre An-Nas, puis « En lisant ».","Lis les versets, « Je suis prêt », réponds jusqu'au bout."],"« Étape 1 apprise ! », puis « Reviens demain ». Aucune médaille le jour même."],
@@ -287,7 +298,7 @@ $('board').onclick=e=>{const a=e.target.closest('a');if(a&&$(a.hash.slice(1)).hi
 
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 function text(){
-  const out=['Cahier de test, app « Quiz TEST » du 26 décembre'];
+  const out=['Cahier de test, app « Quiz TEST » du 27 décembre'];
   for(const p in PH){
     const l=tests.filter(t=>!t.only||t.only===p),by=k=>l.filter(t=>at(p,t.id).etat===k);
     out.push('',PH[p].toUpperCase()+' : '+by('ok').length+' ça marche, '+pl(by('ko').length,'problème')+', '+pl(by('non').length,'passé')+', '+l.filter(t=>!at(p,t.id).etat).length+' à faire');

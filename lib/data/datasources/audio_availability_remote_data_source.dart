@@ -30,6 +30,13 @@ class AudioAvailabilityRemoteDataSource {
     AudioCatalogDataSource? catalog,
   }) : _catalog = catalog;
 
+  /// Whether this phone has never had the list of the voices, as right after
+  /// an update from an app that knew only Imam Sarr.
+  Future<bool> isListMissing() async {
+    final catalog = _catalog;
+    return catalog != null && !(await catalog.load()).isReceived;
+  }
+
   Future<AudioAvailabilityManifest> fetchManifest() {
     final now = DateTime.now();
     final last = _last;

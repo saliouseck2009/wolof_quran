@@ -2,7 +2,7 @@
 
 **Le cahier de test complet, à cocher par téléphone : `cahier-de-test/index.html`**, aussi en ligne, visible de Saliou seul : https://claude.ai/artifact/RAv4HjfzymjNXLVU3boHAt. Il reprend cette fiche. Les résultats y sont notés, et Claude Code peut les lire (collection `resultats`).
 
-App « Quiz TEST », reconstruite le 26/12/2026 à partir de `feat/quiz` (commit `9a87ec2`, plus « Wolof seul » et « À l'oreille », pas encore commités), installée et ouverte sur l'iPhone 13 et le Galaxy A16 le 27/12. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 27/12/2026 à 11 h 18 à partir de `feat/quiz`, avec les récitateurs, et installée le jour même sur l'iPhone 13 et le Galaxy A16. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
@@ -25,12 +25,12 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 **Le mode « Wolof seul » (5 min)**
 
-- [ ] Liste des récitateurs : allumer « Wolof seul » sous Imam Sarr, puis écouter une sourate. Plus de récitation en arabe.
+- [ ] Liste des récitateurs : toucher « Wolof seul » sous Imam Sarr, puis écouter une sourate. Plus de récitation en arabe.
 - [ ] Grand lecteur : le petit bouton change de mode, et le verset en cours reprend à son début.
 
-## Plusieurs récitateurs (15 min par téléphone, pas encore dans « Quiz TEST »)
+## Plusieurs récitateurs, à essayer en premier (25 min par téléphone)
 
-À faire quand Basfar sera ouvert dans l'app de test. En Wi-Fi, avec 300 Mo libres.
+En Wi-Fi, avec 300 Mo libres. La deuxième voix attend cet essai.
 
 - [ ] Paramètres du Coran, « Audio et récitateurs » : choisir Abdullah Basfar, en « Coran et wolof ».
 - [ ] Télécharger Al-Baqara (125 Mo). **Fermer l'app quand le cercle a dépassé la moitié**, puis la rouvrir : le téléchargement reprend sans tout refaire.

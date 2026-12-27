@@ -709,7 +709,8 @@ Le wolof (`wolof-imamsarr-v1`) reste. Les copies déjà téléchargées ne se re
 **Défauts trouvés et corrigés pendant l'essai et les tests** :
 - le message « n'est plus proposé » ne s'affichait jamais ;
 - une adresse avec `/../` passait le contrôle des adresses permises ;
-- un fichier collé ne se refaisait pas quand le wolof corrigé avait la même taille.
+- un fichier collé ne se refaisait pas quand le wolof corrigé avait la même taille ;
+- après une mise à jour depuis la 1.4.1, les nouvelles voix pouvaient rester cachées 6 heures : la liste est maintenant demandée tout de suite si le téléphone ne l'a jamais reçue.
 
 **Tests** : `mastery_listening_flow_test.dart` échouait parfois quand l'ordinateur est chargé ; il attend maintenant la fin de l'écriture en base.
 
