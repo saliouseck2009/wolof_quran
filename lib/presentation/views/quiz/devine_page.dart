@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,6 +19,7 @@ import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_box.dart';
+import '../../widgets/quiz/quiz_wave.dart';
 import '../mushaf_page.dart';
 import 'devine_audio_controller.dart';
 import 'devine_end_page.dart';
@@ -488,14 +488,7 @@ class _DevinePageState extends State<DevinePage> {
                   );
             return Column(
               children: [
-                CustomPaint(
-                  size: const Size(double.infinity, 60),
-                  painter: _DevineWavePainter(
-                    progress: ratio,
-                    active: c.green,
-                    inactive: c.track,
-                  ),
-                ),
+                QuizWave(progress: ratio, height: 60),
                 const SizedBox(height: 6),
                 Text(
                   '${clock(position)} / ${clock(duration)}',
@@ -566,43 +559,4 @@ class _DevinePageState extends State<DevinePage> {
         );
     }
   }
-}
-
-class _DevineWavePainter extends CustomPainter {
-  const _DevineWavePainter({
-    required this.progress,
-    required this.active,
-    required this.inactive,
-  });
-
-  final double progress;
-  final Color active;
-  final Color inactive;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const count = 36;
-    final gap = size.width / count;
-    final paint = Paint()..strokeCap = StrokeCap.round;
-    for (var i = 0; i < count; i++) {
-      final wave =
-          (math.sin(i * 1.7).abs() * 0.6 + math.sin(i * 0.43).abs() * 0.4)
-              .clamp(0.18, 1.0);
-      final height = 10 + wave * (size.height - 14);
-      final x = gap * (i + 0.5);
-      paint.color = i / count <= progress ? active : inactive;
-      paint.strokeWidth = math.min(5, gap * 0.55);
-      canvas.drawLine(
-        Offset(x, (size.height - height) / 2),
-        Offset(x, (size.height + height) / 2),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DevineWavePainter oldDelegate) =>
-      progress != oldDelegate.progress ||
-      active != oldDelegate.active ||
-      inactive != oldDelegate.inactive;
 }

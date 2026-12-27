@@ -8,10 +8,29 @@ import '../../../core/reading/local_date.dart';
 import 'memorisation.dart' show MemoCatalog;
 import 'quiz_rules.dart';
 
+/// How the meaning of the verses is learned: from a translation to read, or
+/// by ear, from the one the imam gives in Wolof after each verse.
+enum MasteryWay {
+  reading('verset'),
+  listening('oreille');
+
+  /// What the keys and the games of this way start with (`verset:67:3`).
+  final String kind;
+
+  const MasteryWay(this.kind);
+
+  /// The way of a key or of the ref of a game (`oreille:67:1-7`).
+  static MasteryWay of(String ref) => values.firstWhere(
+    (way) => ref.startsWith('${way.kind}:'),
+    orElse: () => throw FormatException('Not about a verse', ref),
+  );
+}
+
 /// The two ways a thing is asked, in the order they are asked.
 enum MasteryDirection {
   /// The Arabic verse is shown and its translation is to find, or the name
-  /// of a surah and its number.
+  /// of a surah and its number. By ear, the translation is heard and its
+  /// verse is to find.
   forward('A'),
 
   /// The other way round.
@@ -460,17 +479,28 @@ class MasteryGenerator {
   /// with the rest of the surah.
   static const int _fromStep = 2;
 
+  /// Translations to hear in one question: each one takes time.
+  static const int _heardChoices = 3;
+
+  /// [heard]: the choices are heard. They then all come from the surah, the
+  /// only one whose audio is needed.
   MasteryQuestion question(
     MasteryStep step,
     int ayah,
     MasteryDirection direction,
-    Random random,
-  ) {
+    Random random, {
+    bool heard = false,
+  }) {
     final surah = step.surah;
     final right = '$surah:$ayah';
     final length = catalog.wordsOf(surah, ayah);
     final wanted =
-        (length > rules.longVerseWords ? rules.longChoices : rules.choices) - 1;
+        (heard
+            ? _heardChoices
+            : length > rules.longVerseWords
+            ? rules.longChoices
+            : rules.choices) -
+        1;
     final wrong = <String>[];
 
     void add(Iterable<int> verses, {int? of, int? upTo}) {
@@ -502,7 +532,7 @@ class MasteryGenerator {
     // A surah of three verses: the last choice comes from its neighbours.
     for (
       var away = 1;
-      wrong.length < wanted && away < MasteryCatalog.surahCount;
+      !heard && wrong.length < wanted && away < MasteryCatalog.surahCount;
       away++
     ) {
       for (final other in [surah - away, surah + away]..shuffle(random)) {

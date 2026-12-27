@@ -103,13 +103,19 @@ class QuizStoryCard extends StatelessWidget {
                 ),
                 Align(
                   alignment: Alignment.centerRight,
-                  child: Text(
-                    arabic,
-                    textDirection: TextDirection.rtl,
-                    style: QuizTextStyles.arabic(
-                      size: 54,
-                      color: arabicColor,
-                    ).copyWith(height: 1.25),
+                  // Smaller rather than cut in two, on a small phone with
+                  // large text.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      arabic,
+                      maxLines: 1,
+                      textDirection: TextDirection.rtl,
+                      style: QuizTextStyles.arabic(
+                        size: 54,
+                        color: arabicColor,
+                      ).copyWith(height: 1.25),
+                    ),
                   ),
                 ),
               ],

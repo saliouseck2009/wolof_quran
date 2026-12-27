@@ -41,8 +41,12 @@ class PrayerGoal extends Equatable {
       paths.fold(0, (sum, path) => sum + of(path));
 
   int get verses => _sum((path) => path.total);
-  int get learned => _sum((path) => path.learned);
-  int get confirmed => _sum((path) => path.confirmed);
+
+  // A surah won is known, even if the player learns it again another way.
+  int get learned =>
+      _sum((path) => path.medalAt == null ? path.learned : path.total);
+  int get confirmed =>
+      _sum((path) => path.medalAt == null ? path.confirmed : path.total);
 
   /// The day of the last medal, null before.
   DateTime? get completedAt => isComplete

@@ -3,6 +3,7 @@ import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/domain/entities/quiz/mastery.dart';
 import 'package:wolof_quran/domain/entities/quiz/progress/knowledge_key.dart';
 import 'package:wolof_quran/domain/entities/quiz/quiz_settings.dart';
+import 'package:wolof_quran/domain/usecases/quiz/mastery_usecases.dart';
 import 'package:wolof_quran/domain/usecases/quiz/numbers_usecases.dart';
 import 'package:wolof_quran/presentation/views/quiz/challenge_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/collection_page.dart';
@@ -34,6 +35,21 @@ const _longestVerse = MasteryStep(
   verses: [282],
 );
 
+/// Not one of the surahs of the prayer: their page is still to start.
+const _alAsr = MasteryStep(surah: 103, start: 1, end: 3, verses: [1, 2, 3]);
+
+/// Its audio is not on the phone.
+const _alMasad = MasteryStep(
+  surah: 111,
+  start: 1,
+  end: 5,
+  verses: [1, 2, 3, 4, 5],
+);
+
+/// The route of a page of [quizScreens]: what comes after a space tells
+/// apart two states of the same page.
+String routeOfScreen(String screen) => screen.split(' ').first;
+
 /// Every page of the quiz that opens on its own: route, arguments and a text
 /// that shows it is ready.
 final quizScreens = <String, (Object?, String)>{
@@ -59,6 +75,22 @@ final quizScreens = <String, (Object?, String)>{
   MasteryGamePage.routeName: (
     MasteryGameArguments.practice(_longestVerse),
     'Quelle est sa traduction',
+  ),
+  '${MasteryDiscoverPage.routeName} by ear': (
+    MasteryStepArguments(_longestVerse, MasteryWay.listening),
+    'Traduction seule',
+  ),
+  '${MasteryDiscoverPage.routeName} without its audio': (
+    MasteryStepArguments(_alMasad, MasteryWay.listening),
+    'Télécharger',
+  ),
+  '${MasteryGamePage.routeName} by ear': (
+    MasteryGameArguments.practice(_longestVerse, MasteryWay.listening),
+    'Quel verset est traduit',
+  ),
+  '${MasteryGamePage.routeName} by ear, the other way': (
+    MasteryGameArguments.practice(_alAsr, MasteryWay.listening),
+    'Traduction A',
   ),
   NumbersDiscoverPage.routeName: (
     NumberGroupArguments(NumberGroup(67, 72)),
@@ -97,6 +129,7 @@ Future<QuizGameHarness> openQuizScreens(
         'duel',
         'collection',
         'maitrise',
+        'oreille',
         'ma_priere',
         'memorisation',
       },
@@ -112,7 +145,22 @@ Future<QuizGameHarness> openQuizScreens(
     await h.challenge.load();
     await h.memorisation.load();
     // Already shown: the page has nothing to write while the test ends.
-    await h.masteryRepository.discover([KnowledgeKey.verse(2, 282)]);
+    await h.masteryRepository.discover([
+      for (final way in MasteryWay.values) KnowledgeKey.verse(2, 282, way),
+      for (final ayah in _alAsr.verses)
+        KnowledgeKey.verse(103, ayah, MasteryWay.listening),
+    ]);
+    await h.startMastery.practice(_longestVerse, MasteryWay.listening);
+    var heard = (await h.startMastery.practice(_alAsr, MasteryWay.listening))!;
+    // Up to the first question whose choices are heard.
+    while (!MasteryItems.choosesSound(heard.items[heard.current!.itemIndex])) {
+      heard = (await h.answer(
+        heard,
+        correct: true,
+        recorder: h.recordMastery,
+      )).session;
+    }
+    h.sounds.missing.add(111);
     await h.startMastery.practice(_longestVerse);
     // Learned the day before: they wait to be typed.
     await h.learnNumbers(const NumberGroup(1, 6));

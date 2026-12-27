@@ -13,6 +13,7 @@ import '../../../core/quiz/verse_text_service.dart';
 import '../../../domain/entities/quiz/progress/answer_outcome.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_answer_button.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
@@ -527,8 +528,12 @@ class _QuizQuestionViewState extends State<QuizQuestionView>
       arabicName: named == null ? null : quran.getSurahNameArabic(named),
       letter: _letters[i],
       text: item.choices[i].text,
-      // Format B: « Quel est ce verset en arabe ? »
-      arabic: verse && item.context['format'] != 'A',
+      // « Quel est ce verset en arabe ? »
+      arabic:
+          verse &&
+          (item.game == 'maitrise'
+              ? MasteryItems.choosesVerse(item)
+              : item.context['format'] != 'A'),
       quran: verse,
       compact: item.choices.any((choice) => choice.text.length > 100),
       state: _answerState(state, item, i),

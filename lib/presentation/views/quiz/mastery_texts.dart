@@ -57,13 +57,19 @@ String comeBackText(QuizTexts texts, int n) => countedText(
   many: QuizTextKeys.maitriseDemainTexte,
 );
 
-/// « Encore 3 versets à confirmer pour gagner la médaille. »
-String leftToConfirmText(QuizTexts texts, int n) => countedText(
-  texts,
-  n,
-  one: QuizTextKeys.maitriseFinResteUn,
-  many: QuizTextKeys.maitriseFinReste,
-);
+/// « Encore 3 versets à confirmer pour gagner la médaille. », or what is
+/// left when the [medal] was won before, in the other way.
+String leftToConfirmText(QuizTexts texts, int n, {required bool medal}) =>
+    medal && n == 0
+    ? texts.of(QuizTextKeys.oreilleDeuxFacons)
+    : countedText(
+        texts,
+        n,
+        one: medal
+            ? QuizTextKeys.oreilleResteUn
+            : QuizTextKeys.maitriseFinResteUn,
+        many: medal ? QuizTextKeys.oreilleReste : QuizTextKeys.maitriseFinReste,
+      );
 
 /// « 7 versets confirmés ! », at the end of a confirmation.
 String justConfirmedText(QuizTexts texts, int n) => n == 0

@@ -23,11 +23,12 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
   - Devine : pas de basmala avant 2:1 ni avant un extrait, pas de blanc entre deux versets, casque, appel pendant une récitation, « Continuer en lecture ? » en mode avion ;
   - rappels et invocations : écoute au casque, puis en mode avion.
 - [ ] **Parcours de maîtrise** (sourates et numéros), codé le 24/12 : l'essayer sur tes téléphones, sur deux jours (la médaille demande une confirmation le lendemain). Commencer par An-Nas, puis une sourate longue.
+- [ ] **Maîtrise à l'oreille, en wolof**, codée le 26/12 : écouter une courte sourate en entier et vérifier que chaque voix est bien celle du verset affiché. Puis une longue, pour juger le téléchargement (`FICHE-ESSAI.md`).
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
 - [x] **Sons du quiz** : la goutte d'eau, choisie par Saliou le 24/12, éteinte par défaut.
 - [ ] **Écouter les sons dans l'app**, sur les deux téléphones (`FICHE-ESSAI.md`).
-- [ ] **Essai avec 10 à 20 personnes**, une à deux semaines (Google Play et TestFlight), une fois tout codé. Tu peux déjà chercher des volontaires. Ordre complet : `PLAN-PROCHAINE-VERSION.md`.
+- [ ] **Essai avec 10 à 20 personnes**, du 11 au 24 janvier : tout est dans `ESSAI-PUBLIC.md` (qui inviter, étapes, message, questionnaire). Tu peux déjà chercher des volontaires, dont 4 à 6 qui parlent wolof et lisent peu le français.
 - [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
@@ -36,7 +37,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Google Analytics activé** par Saliou le 22/12, projet `coran-wolof-app`. Les fichiers de configuration n'ont pas changé.
 - [x] **Événements vus dans DebugView** par Saliou le 22/12 (Android).
-- [ ] Regarder une fois dans Crashlytics que le plantage de test `CrashedByAdbException` est là, puis le fermer.
+- [x] **Plantages de test vus dans Crashlytics** par Saliou le 22/12 (Android et simulateur iPhone).
+- [ ] À la première archive iOS : vérifier dans Crashlytics qu'aucun symbole (dSYM) ne manque.
 - [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
 - [ ] **Politique en ligne** (privacypolicies.com) : y reporter le texte de la politique de l'app, qui parle maintenant des statistiques et, depuis le 24/12, de la sauvegarde du téléphone et du fichier.
 - [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*`, `prayerGoal*`, et ceux de la lecture libre : `freeReadingDescription`, `autoTrackingDescription`, `freePagesToday`, `stat*`, `noStatsYet`, dans `lib/l10n/app_ar.arb`, écrits par Claude), et le mot « الصلاة » sur la médaille « Ma prière ».
@@ -49,19 +51,23 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 3. Ouvrir les autres jeux, un par un
 
+**Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
+
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 
 | Jeu | À faire avant | Dans `regles.json` |
 | --- | --- | --- |
-| Collection, Défi, Duel | Relire les 63 sens de noms du pack `sourates` (numéros et noms contrôlés par script) | vague 3 dans `vagues_actives`, puis `collection`, `defi`, `duel` |
+| Collection, Défi, Duel | Relire les 63 sens de noms et les 12 questions générales : page `noms-des-sourates.html` (numéros et noms contrôlés par script) | vague 3 dans `vagues_actives`, puis `collection`, `defi`, `duel` |
 | Parcours de maîtrise (remplace l'épreuve, à ne plus ouvrir) | Recette sur appareil ; décider pour 36:70, « pour qu'ils avertisse », faute du texte source | vague 3, `maitrise`, et `ma_priere` pour l'objectif du Ramadan |
+| Maîtrise à l'oreille, en wolof | L'avoir écoutée sur téléphone | `oreille`, avec `maitrise` ouverte |
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
-| Rappels et invocations | Relire les 495 rappels `verifie: false` de `rappels/rappels_v2.json` (les 71 invocations sont relues) | `rappels`, `invocations` (sans vague) |
+| Rappels et invocations | Relire les 495 rappels non vérifiés : pages `rappels-1.html` à `rappels-5.html`, 100 par page, une personne par page (les 71 invocations sont relues) | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
 | Quiz en anglais | **Trouver une personne qui lit bien l'anglais** : elle commence par `docs/quiz/textes/traductions/A-RELIRE-EN.md`. | `langues` à la racine : `["fr", "en"]` |
 
 - [ ] Collection, Défi, Duel
 - [ ] Parcours de maîtrise
+- [ ] Maîtrise à l'oreille
 - [ ] Devine, Mémorisation
 - [ ] Rappels et invocations en français
 - [ ] Rappels en anglais et en arabe
@@ -71,7 +77,7 @@ Le Duel utilise les extraits de Devine en lecture seulement, sans récitation : 
 
 ## 4. À relire quand tu peux (non bloquant)
 
-- [ ] **Les mots du Coran** (après la sortie) : répondre aux quatre questions de `PROPOSITION-MOTS-DU-CORAN.md`, section 6.
+- [ ] **Les mots du Coran** (après la sortie) : répondre aux quatre questions de `PROPOSITION-MOTS-DU-CORAN.md`, section 6. La feuille d'essai est prête : `mots-al-fatiha.html`, à donner à une personne qui connaît l'arabe du Coran.
 - [ ] **Textes ajoutés** par Claude Code (tableau « Clés de textes ajoutées » du journal), et 37 textes des rappels (`reminder*` dans `lib/l10n/app_fr.arb`, `app_en.arb`, `app_ar.arb` ; l'arabe est de Claude).
 - [ ] **« Décisions à valider »** du journal, phases 2 à 6.
 - [ ] **Règle de repli de la révision Devine** : si un extrait n'est pas en cache, la révision propose « Lire le verset » et attend ce choix ; à confirmer pour les extraits exclus du mode lecture.

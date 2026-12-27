@@ -75,6 +75,7 @@ import 'domain/repositories/quiz/listening_passage_repository.dart';
 import 'domain/usecases/quiz/after_listening_usecases.dart';
 import 'presentation/utils/download_network_guard.dart';
 import 'presentation/views/quiz/after_listening_services.dart';
+import 'core/services/quiz_clip_player.dart';
 import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
@@ -148,6 +149,7 @@ import 'domain/repositories/quiz/mastery_repository.dart';
 import 'data/repositories/quiz/mastery_repository_impl.dart';
 import 'domain/repositories/quiz/surah_facts_repository.dart';
 import 'data/repositories/quiz/surah_facts_repository_impl.dart';
+import 'data/repositories/quiz/surah_sound_repository_impl.dart';
 import 'domain/usecases/quiz/reset_quiz_usecase.dart';
 import 'core/services/backup_files.dart';
 import 'data/repositories/progress_backup_repository_impl.dart';
@@ -954,6 +956,15 @@ MasteryServices _masteryServices() {
     record: RecordVerseAnswerUseCase(progress, clock, items, repository),
     audio: () =>
         locator.isRegistered<ReminderAudio>() ? locator<ReminderAudio>() : null,
+    sounds: SurahSoundRepositoryImpl(
+      locator<AudioLocalDataSource>(),
+      locator<WolofOnlyAudioDataSource>(),
+      locator<AudioDownloadQueueService>(),
+    ),
+    clips: DefaultQuizClipPlayer(
+      coordinator: locator<AudioCoordinator>(),
+      player: locator<QuizRecitationPlayer>(),
+    ),
   );
 }
 

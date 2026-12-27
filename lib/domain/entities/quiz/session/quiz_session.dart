@@ -39,7 +39,8 @@ enum QuizSessionKind {
   challenge('defi'),
 
   /// The mastery path. The ref says what is learned: verses (`verset:67:1-7`,
-  /// `verset:67`) or numbers of surahs (`numero:1-6`, `numero`).
+  /// `verset:67`, or `oreille:…` by ear) or numbers of surahs (`numero:1-6`,
+  /// `numero`).
   masteryPractice('maitrise_exercice', MasteryStage.practice),
   masteryConfirmation('maitrise_confirmation', MasteryStage.confirmation),
   masteryUpkeep('maitrise_entretien', MasteryStage.upkeep);

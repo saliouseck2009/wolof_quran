@@ -30,11 +30,19 @@ class MasteryRecord extends Equatable {
 /// What the player masters. Only an answer changes a state, through
 /// `QuizProgressRepository.recordAnswer`.
 abstract class MasteryRepository {
-  /// The verses of [surah], by number.
-  Future<Map<int, MasteryRecord>> verses(int surah);
+  /// The verses of [surah] learned in this [way], by number.
+  Future<Map<int, MasteryRecord>> verses(
+    int surah, [
+    MasteryWay way = MasteryWay.reading,
+  ]);
 
-  /// Every verse met so far, by surah then by number.
-  Future<Map<int, Map<int, MasteryRecord>>> allVerses();
+  /// Every verse met so far in this [way], by surah then by number.
+  Future<Map<int, Map<int, MasteryRecord>>> allVerses([
+    MasteryWay way = MasteryWay.reading,
+  ]);
+
+  /// The way verses were learned in last; null before the first one.
+  Future<MasteryWay?> lastWay();
 
   /// The numbers of the surahs, by surah.
   Future<Map<int, MasteryRecord>> numbers();

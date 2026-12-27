@@ -63,8 +63,9 @@ class SurahCardArguments {
 
 class MasteryStepArguments {
   final MasteryStep step;
+  final MasteryWay way;
 
-  const MasteryStepArguments(this.step);
+  const MasteryStepArguments(this.step, [this.way = MasteryWay.reading]);
 }
 
 /// A game of the mastery path: a step to learn, or the verses of a surah to
@@ -72,19 +73,24 @@ class MasteryStepArguments {
 class MasteryGameArguments {
   final MasteryStage stage;
   final int surah;
+  final MasteryWay way;
 
   /// The step to learn; null for the other two.
   final MasteryStep? step;
 
-  MasteryGameArguments.practice(MasteryStep this.step)
-    : stage = MasteryStage.practice,
-      surah = step.surah;
+  MasteryGameArguments.practice(
+    MasteryStep this.step, [
+    this.way = MasteryWay.reading,
+  ]) : stage = MasteryStage.practice,
+       surah = step.surah;
 
-  const MasteryGameArguments.confirmation(this.surah)
-    : stage = MasteryStage.confirmation,
-      step = null;
+  const MasteryGameArguments.confirmation(
+    this.surah, [
+    this.way = MasteryWay.reading,
+  ]) : stage = MasteryStage.confirmation,
+       step = null;
 
-  const MasteryGameArguments.upkeep(this.surah)
+  const MasteryGameArguments.upkeep(this.surah, [this.way = MasteryWay.reading])
     : stage = MasteryStage.upkeep,
       step = null;
 }

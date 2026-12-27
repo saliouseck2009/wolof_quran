@@ -8,6 +8,7 @@ import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
+import '../../../domain/entities/quiz/surah_sound.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../widgets/quiz/mastery_widgets.dart';
 import '../../widgets/quiz/medal_coin.dart';
@@ -20,12 +21,14 @@ import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_swap.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
+import '../../widgets/quiz/verse_clips.dart';
 import 'collection_page.dart';
 import 'mastery_game_page.dart';
 import 'mastery_texts.dart';
 import 'medal_pages.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
+import 'surah_sound_gate.dart';
 
 /// Where to go for what [surah] has to do next, null when nothing waits
 /// today.
@@ -33,25 +36,29 @@ import 'quiz_services.dart';
     switch (surah.next) {
       MasteryNextKind.confirm => (
         MasteryGamePage.routeName,
-        MasteryGameArguments.confirmation(surah.surah),
+        MasteryGameArguments.confirmation(surah.surah, surah.way),
       ),
       MasteryNextKind.check => (
         MasteryGamePage.routeName,
-        MasteryGameArguments.upkeep(surah.surah),
+        MasteryGameArguments.upkeep(surah.surah, surah.way),
       ),
       MasteryNextKind.discover => (
         MasteryDiscoverPage.routeName,
-        MasteryStepArguments(surah.openStep!.step),
+        MasteryStepArguments(surah.openStep!.step, surah.way),
       ),
       MasteryNextKind.practise => (
         MasteryGamePage.routeName,
-        MasteryGameArguments.practice(surah.openStep!.step),
+        MasteryGameArguments.practice(surah.openStep!.step, surah.way),
       ),
       MasteryNextKind.comeBack || MasteryNextKind.done => null,
     };
 
 class _Path {
-  final MasteryOverview surah;
+  /// The path of the surah in each way open to the player.
+  final Map<MasteryWay, MasteryOverview> ways;
+
+  /// The one on screen.
+  final MasteryWay way;
   final QuizTexts texts;
 
   /// The surah advised after this one, and its name.
@@ -60,7 +67,23 @@ class _Path {
   /// The collection, where another surah is chosen, is open.
   final bool collection;
 
-  const _Path(this.surah, this.texts, this.following, this.collection);
+  const _Path({
+    required this.ways,
+    required this.way,
+    required this.texts,
+    required this.following,
+    required this.collection,
+  });
+
+  MasteryOverview get surah => ways[way]!;
+
+  _Path inWay(MasteryWay way) => _Path(
+    ways: ways,
+    way: way,
+    texts: texts,
+    following: following,
+    collection: collection,
+  );
 }
 
 /// The path of a surah to its medal: its steps, and one button for what
@@ -75,12 +98,12 @@ class MasteryPage extends StatelessWidget {
 
   Future<_Path> _load(QuizServices services) async {
     final load = services.mastery!.load;
-    final following = await services.mastery!.following(surah);
     return _Path(
-      await load(surah),
-      await services.textsRepository.texts(),
-      following,
-      QuizFeatures(
+      following: await services.mastery!.following(surah),
+      ways: await load.ways(surah),
+      way: (await load(surah)).way,
+      texts: await services.textsRepository.texts(),
+      collection: QuizFeatures(
         await services.rules.rules(),
       ).isAvailable(QuizFeature.collection),
     );
@@ -93,64 +116,171 @@ class MasteryPage extends StatelessWidget {
       // The day may change while a game is open: verses are then to confirm.
       reloadOnReturn: true,
       load: () => _load(services),
-      builder: (context, path, _) {
-        final c = QuizColors.of(context);
-        final MasteryOverview(:steps) = path.surah;
-        return Scaffold(
-          backgroundColor: c.background,
-          body: QuizStatusBar(
-            color: c.greenHeader,
-            child: Column(
-              children: [
-                Expanded(
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(child: _Header(path: path)),
-                      SliverToBoxAdapter(child: _Message(path: path)),
-                      SliverPadding(
-                        padding: QuizLayout.padding(
-                          context,
-                          const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                          safeSides: true,
+      builder: (context, path, _) => _PathBody(path: path),
+    );
+  }
+}
+
+class _PathBody extends StatefulWidget {
+  const _PathBody({required this.path});
+
+  final _Path path;
+
+  @override
+  State<_PathBody> createState() => _PathBodyState();
+}
+
+class _PathBodyState extends State<_PathBody> {
+  /// Kept when the player is back from a game: only a touch changes it.
+  late MasteryWay _way = widget.path.way;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    final path = widget.path.inWay(
+      widget.path.ways.containsKey(_way) ? _way : widget.path.way,
+    );
+    final MasteryOverview(:steps) = path.surah;
+    return Scaffold(
+      backgroundColor: c.background,
+      body: QuizStatusBar(
+        color: c.greenHeader,
+        child: Column(
+          children: [
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: _Header(
+                      path: path,
+                      onWay: (way) => setState(() => _way = way),
+                    ),
+                  ),
+                  SliverToBoxAdapter(child: _Message(path: path)),
+                  SliverPadding(
+                    padding: QuizLayout.padding(
+                      context,
+                      const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                      safeSides: true,
+                    ),
+                    sliver: SliverList.separated(
+                      itemCount: steps.length + 1,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (context, i) => i == 0
+                          ? Text(
+                              path.texts.of(QuizTextKeys.maitriseEtapesTitre),
+                              style: QuizTextStyles.poppins(
+                                weight: FontWeight.w700,
+                                color: c.ink,
+                              ),
+                            )
+                          : _StepTile(
+                              // Another way is another step: its mark must
+                              // not hop as if it had just been learned.
+                              key: ValueKey((path.way, i)),
+                              number: i,
+                              status: steps[i - 1],
+                              way: path.way,
+                              texts: path.texts,
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SafeArea(top: false, child: _Actions(path: path)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// « En lisant » or « À l'oreille », on the green of the header.
+class _WaySwitch extends StatelessWidget {
+  const _WaySwitch({required this.path, required this.onWay});
+
+  final _Path path;
+  final ValueChanged<MasteryWay> onWay;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: c.onFill.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          for (final way in path.ways.keys)
+            Expanded(
+              child: Semantics(
+                container: true,
+                button: true,
+                selected: way == path.way,
+                child: GestureDetector(
+                  key: ValueKey('way-${way.name}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onWay(way),
+                  child: AnimatedContainer(
+                    duration: QuizMotion.reduced(context)
+                        ? Duration.zero
+                        : QuizMotion.fade,
+                    constraints: const BoxConstraints(minHeight: 40),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: way == path.way
+                          ? c.onFill
+                          : c.onFill.withValues(alpha: 0),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          way == MasteryWay.reading
+                              ? Icons.menu_book_rounded
+                              : Icons.headphones_rounded,
+                          size: 18,
+                          color: way == path.way ? c.greenDark : c.onFill,
                         ),
-                        sliver: SliverList.separated(
-                          itemCount: steps.length + 1,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 10),
-                          itemBuilder: (context, i) => i == 0
-                              ? Text(
-                                  path.texts.of(
-                                    QuizTextKeys.maitriseEtapesTitre,
-                                  ),
-                                  style: QuizTextStyles.poppins(
-                                    weight: FontWeight.w700,
-                                    color: c.ink,
-                                  ),
-                                )
-                              : _StepTile(
-                                  number: i,
-                                  status: steps[i - 1],
-                                  texts: path.texts,
-                                ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            path.texts.of(
+                              way == MasteryWay.reading
+                                  ? QuizTextKeys.oreilleChoixLire
+                                  : QuizTextKeys.oreilleChoixEcouter,
+                            ),
+                            style: QuizTextStyles.poppins(
+                              size: 14,
+                              weight: FontWeight.w700,
+                              color: way == path.way ? c.greenDark : c.onFill,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-                SafeArea(top: false, child: _Actions(path: path)),
-              ],
+              ),
             ),
-          ),
-        );
-      },
+        ],
+      ),
     );
   }
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.path});
+  const _Header({required this.path, required this.onWay});
 
   final _Path path;
+  final ValueChanged<MasteryWay> onWay;
 
   @override
   Widget build(BuildContext context) {
@@ -242,8 +372,13 @@ class _Header extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    if (path.ways.length > 1) ...[
+                      const SizedBox(height: 14),
+                      _WaySwitch(path: path, onWay: onWay),
+                    ],
+                    const SizedBox(height: 14),
                     MasteryFillingBar(
+                      key: ValueKey(path.way),
                       learned: surah.learned / surah.total,
                       confirmed: surah.confirmed / surah.total,
                       track: c.onFill.withValues(alpha: 0.2),
@@ -313,7 +448,13 @@ class _Message extends StatelessWidget {
             : texts.of(QuizTextKeys.maitriseGagnee, {
                 'date': medalDate(surah.medalAt!, texts),
               }),
-        texts.of(QuizTextKeys.maitriseGagneeTexte),
+        texts.of(
+          path.ways.length > 1 && path.ways.values.every((s) => s.isComplete)
+              ? QuizTextKeys.oreilleDeuxFacons
+              : surah.way == MasteryWay.listening
+              ? QuizTextKeys.oreilleGagneeTexte
+              : QuizTextKeys.maitriseGagneeTexte,
+        ),
       ),
       MasteryNextKind.discover || MasteryNextKind.practise =>
         surah.started
@@ -321,7 +462,14 @@ class _Message extends StatelessWidget {
             : (
                 Icons.workspace_premium_outlined,
                 null,
-                texts.of(QuizTextKeys.maitriseRegle),
+                texts.of(switch ((surah.way, surah.medalAt)) {
+                  (MasteryWay.reading, null) => QuizTextKeys.maitriseRegle,
+                  (MasteryWay.listening, null) => QuizTextKeys.oreilleRegle,
+                  (MasteryWay.reading, _) =>
+                    QuizTextKeys.oreilleRegleMedailleLire,
+                  (MasteryWay.listening, _) =>
+                    QuizTextKeys.oreilleRegleMedaille,
+                }),
               ),
     };
     if (message == null) return const SizedBox.shrink();
@@ -341,13 +489,16 @@ class _Message extends StatelessWidget {
 /// A step: a tap shows its verses, or goes back to the game left open.
 class _StepTile extends StatelessWidget {
   const _StepTile({
+    super.key,
     required this.number,
     required this.status,
+    required this.way,
     required this.texts,
   });
 
   final int number;
   final MasteryStepStatus status;
+  final MasteryWay way;
   final QuizTexts texts;
 
   @override
@@ -370,11 +521,11 @@ class _StepTile extends StatelessWidget {
       onTap: () => status.inProgress
           ? Navigator.of(context).pushNamed(
               MasteryGamePage.routeName,
-              arguments: MasteryGameArguments.practice(step),
+              arguments: MasteryGameArguments.practice(step, way),
             )
           : Navigator.of(context).pushNamed(
               MasteryDiscoverPage.routeName,
-              arguments: MasteryStepArguments(step),
+              arguments: MasteryStepArguments(step, way),
             ),
       child: Row(
         children: [
@@ -595,6 +746,10 @@ class _Actions extends StatelessWidget {
 
 class _Verses {
   final MasteryStep step;
+  final MasteryWay way;
+
+  /// The files of each verse of the surah, by ear only.
+  final Map<int, VerseSound>? sounds;
   final int number;
   final String name;
   final MasteryCatalog catalog;
@@ -608,6 +763,8 @@ class _Verses {
 
   const _Verses({
     required this.step,
+    required this.way,
+    required this.sounds,
     required this.number,
     required this.name,
     required this.catalog,
@@ -630,21 +787,39 @@ class _Verses {
 class MasteryDiscoverPage extends StatelessWidget {
   static const String routeName = '/quiz-parcours-versets';
 
-  const MasteryDiscoverPage({super.key, required this.step, this.services});
+  const MasteryDiscoverPage({
+    super.key,
+    required this.step,
+    this.way = MasteryWay.reading,
+    this.services,
+  });
 
   final MasteryStep step;
+  final MasteryWay way;
   final QuizServices? services;
 
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
+    return way == MasteryWay.reading
+        ? _page(services, null)
+        : SurahSoundGate(
+            surah: step.surah,
+            services: services,
+            builder: (_, sounds) => _page(services, sounds),
+          );
+  }
+
+  Widget _page(QuizServices services, Map<int, VerseSound>? sounds) {
     final mastery = services.mastery!;
     return QuizLoading<_Verses>(
       load: () async {
         final content = await mastery.content();
-        final records = await mastery.repository.verses(step.surah);
+        final records = await mastery.repository.verses(step.surah, way);
         return _Verses(
           step: step,
+          way: way,
+          sounds: sounds,
           number: content.plan.stepsOf(step.surah).indexOf(step) + 1,
           name: await mastery.load.nameOf(step.surah),
           catalog: content.catalog,
@@ -692,7 +867,8 @@ class _DiscoverState extends State<_Discover> {
     super.dispose();
   }
 
-  KnowledgeKey _key(int ayah) => KnowledgeKey.verse(_step.surah, ayah);
+  KnowledgeKey _key(int ayah) =>
+      KnowledgeKey.verse(_step.surah, ayah, widget.verses.way);
 
   Future<void> _shown() async {
     if (_step.verses.contains(_ayah) && !widget.verses.seen.contains(_ayah)) {
@@ -715,14 +891,14 @@ class _DiscoverState extends State<_Discover> {
     if (!mounted) return;
     await navigator.pushReplacementNamed(
       MasteryGamePage.routeName,
-      arguments: MasteryGameArguments.practice(_step),
+      arguments: MasteryGameArguments.practice(_step, widget.verses.way),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final _Verses(:texts, :catalog) = widget.verses;
+    final _Verses(:texts, :catalog, :sounds) = widget.verses;
     final surah = _step.surah;
     final ref = '$surah:$_ayah';
     final last = _ayah == _step.end;
@@ -788,7 +964,11 @@ class _DiscoverState extends State<_Discover> {
                 ),
                 children: [
                   Text(
-                    texts.of(QuizTextKeys.maitriseDecouvrirTexte),
+                    texts.of(
+                      sounds == null
+                          ? QuizTextKeys.maitriseDecouvrirTexte
+                          : QuizTextKeys.oreilleDecouvrirTexte,
+                    ),
                     style: QuizTextStyles.poppins(
                       size: 14,
                       color: c.inkSecondary,
@@ -803,6 +983,16 @@ class _DiscoverState extends State<_Discover> {
                     translation: catalog.translation[ref],
                     texts: texts,
                     audio: _audio,
+                    sound: sounds == null
+                        ? null
+                        : VerseClipChips(
+                            key: ValueKey('clips-$ref'),
+                            reference: ref,
+                            sound: sounds[_ayah]!,
+                            texts: texts,
+                            clips: widget.mastery.clips,
+                            plays: true,
+                          ),
                   ),
                   if (note != null)
                     Padding(

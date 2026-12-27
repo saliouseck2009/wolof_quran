@@ -13,6 +13,7 @@ import '../../../core/navigation/quiz_arguments.dart';
 import '../../../core/navigation/quiz_page_route.dart';
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_sounds.dart';
+import '../../../domain/entities/quiz/mastery.dart' show MasteryWay;
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/surah_facts_catalog.dart';
@@ -46,6 +47,9 @@ class MedalView {
 
   final String title;
   final String text;
+
+  /// How it was learned.
+  final String? detail;
   final DateTime? earnedAt;
 
   /// Three numbers and what they count.
@@ -68,6 +72,7 @@ class MedalView {
     required this.imageLine,
     required this.imageDiscover,
     this.surah,
+    this.detail,
   });
 }
 
@@ -104,7 +109,12 @@ Future<_MedalData> _loadMedal(QuizServices services, String id) async {
   if (id.startsWith('sourate-')) {
     final surah = int.parse(id.substring('sourate-'.length));
     final mastery = services.mastery!;
-    final path = await mastery.load(surah);
+    final ways = await mastery.load.ways(surah);
+    final path = ways.values.first;
+    final complete = {
+      for (final way in ways.values)
+        if (way.isComplete) way.way,
+    };
     final count = (await mastery.repository.medals()).length;
     return _MedalData(
       MedalView(
@@ -113,6 +123,15 @@ Future<_MedalData> _loadMedal(QuizServices services, String id) async {
         surah: surah,
         title: path.name,
         text: texts.of(QuizTextKeys.bilansMedailleSourateTexte),
+        detail: ways.length == 1 || complete.isEmpty
+            ? null
+            : texts.of(
+                complete.length > 1
+                    ? QuizTextKeys.oreilleMedailleDeux
+                    : complete.single == MasteryWay.listening
+                    ? QuizTextKeys.oreilleMedailleEcouter
+                    : QuizTextKeys.oreilleMedailleLire,
+              ),
         earnedAt: path.medalAt,
         figures: [
           ('${path.total}', texts.of(QuizTextKeys.maitriseMedailleVersets)),
@@ -454,6 +473,19 @@ class MedalPage extends StatelessWidget {
                               color: c.inkBody,
                             ),
                           ),
+                          if (medal.detail case final detail?)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(
+                                detail,
+                                textAlign: TextAlign.center,
+                                style: QuizTextStyles.poppins(
+                                  size: 14,
+                                  weight: FontWeight.w700,
+                                  color: c.green,
+                                ),
+                              ),
+                            ),
                           const SizedBox(height: 18),
                           IntrinsicHeight(
                             child: Row(

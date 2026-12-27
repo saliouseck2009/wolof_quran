@@ -17,6 +17,90 @@ class QuizTextKey {
 
 /// Every text key the quiz uses.
 abstract final class QuizTextKeys {
+  static const oreilleMedailleDeux = QuizTextKey('oreille', 'medaille_deux');
+  static const oreilleMedailleEcouter = QuizTextKey(
+    'oreille',
+    'medaille_ecouter',
+  );
+  static const oreilleMedailleLire = QuizTextKey('oreille', 'medaille_lire');
+  static const oreilleSonIndisponible = QuizTextKey(
+    'oreille',
+    'son_indisponible',
+  );
+  static const oreilleChoisir = QuizTextKey('oreille', 'choisir', {'lettre'});
+  static const oreilleChoix = QuizTextKey('oreille', 'choix', {'lettre'});
+  static const oreilleChoixAide = QuizTextKey('oreille', 'choix_aide');
+  static const oreilleQuestionTraduction = QuizTextKey(
+    'oreille',
+    'question_traduction',
+  );
+  static const oreilleQuestionVerset = QuizTextKey(
+    'oreille',
+    'question_verset',
+  );
+  static const oreilleEcouter = QuizTextKey('oreille', 'ecouter');
+  static const oreilleEcouterTraduction = QuizTextKey(
+    'oreille',
+    'ecouter_traduction',
+  );
+  static const oreilleEcouterVerset = QuizTextKey('oreille', 'ecouter_verset');
+  static const oreilleDecouvrirTexte = QuizTextKey(
+    'oreille',
+    'decouvrir_texte',
+  );
+  static const oreilleAudioPlaceTexte = QuizTextKey(
+    'oreille',
+    'audio_place_texte',
+  );
+  static const oreilleAudioPlaceTitre = QuizTextKey(
+    'oreille',
+    'audio_place_titre',
+  );
+  static const oreilleAudioEchecTexte = QuizTextKey(
+    'oreille',
+    'audio_echec_texte',
+  );
+  static const oreilleAudioEchecTitre = QuizTextKey(
+    'oreille',
+    'audio_echec_titre',
+  );
+  static const oreilleAudioAttenteTexte = QuizTextKey(
+    'oreille',
+    'audio_attente_texte',
+  );
+  static const oreilleAudioAttente = QuizTextKey('oreille', 'audio_attente', {
+    'n',
+  });
+  static const oreilleAudioBouton = QuizTextKey('oreille', 'audio_bouton');
+  static const oreilleAudioAncienTexte = QuizTextKey(
+    'oreille',
+    'audio_ancien_texte',
+    {'taille'},
+  );
+  static const oreilleAudioAncienTitre = QuizTextKey(
+    'oreille',
+    'audio_ancien_titre',
+  );
+  static const oreilleAudioTexte = QuizTextKey('oreille', 'audio_texte', {
+    'taille',
+  });
+  static const oreilleAudioTitre = QuizTextKey('oreille', 'audio_titre');
+  static const oreilleResteUn = QuizTextKey('oreille', 'reste_un');
+  static const oreilleReste = QuizTextKey('oreille', 'reste', {'n'});
+  static const oreilleFinMedailleTexte = QuizTextKey(
+    'oreille',
+    'fin_medaille_texte',
+  );
+  static const oreilleDeuxFacons = QuizTextKey('oreille', 'deux_facons');
+  static const oreilleGagneeTexte = QuizTextKey('oreille', 'gagnee_texte');
+  static const oreilleRegleMedailleLire = QuizTextKey(
+    'oreille',
+    'regle_medaille_lire',
+  );
+  static const oreilleRegleMedaille = QuizTextKey('oreille', 'regle_medaille');
+  static const oreilleRegle = QuizTextKey('oreille', 'regle');
+  static const oreilleChoixEcouter = QuizTextKey('oreille', 'choix_ecouter');
+  static const oreilleChoixLire = QuizTextKey('oreille', 'choix_lire');
   static const maPriereMessagePartage = QuizTextKey(
     'ma_priere',
     'message_partage',
@@ -2455,6 +2539,40 @@ abstract final class QuizTextKeys {
   static const questionVoirVerset = QuizTextKey('question', 'voir_verset');
 
   static const List<QuizTextKey> all = [
+    oreilleMedailleDeux,
+    oreilleMedailleEcouter,
+    oreilleMedailleLire,
+    oreilleSonIndisponible,
+    oreilleChoisir,
+    oreilleChoix,
+    oreilleChoixAide,
+    oreilleQuestionTraduction,
+    oreilleQuestionVerset,
+    oreilleEcouter,
+    oreilleEcouterTraduction,
+    oreilleEcouterVerset,
+    oreilleDecouvrirTexte,
+    oreilleAudioPlaceTexte,
+    oreilleAudioPlaceTitre,
+    oreilleAudioEchecTexte,
+    oreilleAudioEchecTitre,
+    oreilleAudioAttenteTexte,
+    oreilleAudioAttente,
+    oreilleAudioBouton,
+    oreilleAudioAncienTexte,
+    oreilleAudioAncienTitre,
+    oreilleAudioTexte,
+    oreilleAudioTitre,
+    oreilleResteUn,
+    oreilleReste,
+    oreilleFinMedailleTexte,
+    oreilleDeuxFacons,
+    oreilleGagneeTexte,
+    oreilleRegleMedailleLire,
+    oreilleRegleMedaille,
+    oreilleRegle,
+    oreilleChoixEcouter,
+    oreilleChoixLire,
     maPriereMessagePartage,
     maPriereMedailleNom,
     maPriereTuileFini,

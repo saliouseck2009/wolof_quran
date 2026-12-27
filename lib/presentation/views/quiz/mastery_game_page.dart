@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
@@ -8,6 +10,7 @@ import '../../../core/quiz/quiz_sounds.dart';
 import '../../../domain/entities/quiz/mastery.dart';
 import '../../../domain/entities/quiz/quiz_texts.dart';
 import '../../../domain/entities/quiz/session/quiz_session.dart';
+import '../../../domain/entities/quiz/surah_sound.dart';
 import '../../../domain/usecases/quiz/mastery_usecases.dart';
 import '../../../domain/usecases/quiz/prayer_goal_usecases.dart';
 import '../../cubits/quiz/quiz_game_cubit.dart';
@@ -19,6 +22,7 @@ import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_report_button.dart';
 import '../../widgets/quiz/quiz_verse_card.dart';
+import '../../widgets/quiz/verse_clips.dart';
 import 'collection_page.dart';
 import 'manche_page.dart';
 import 'mastery_page.dart';
@@ -29,6 +33,7 @@ import 'quiz_home_page.dart';
 import 'quiz_loading.dart';
 import 'quiz_question_view.dart';
 import 'quiz_services.dart';
+import 'surah_sound_gate.dart';
 
 /// Things learned in an exercise: those with no turn left. A thing not
 /// learned yet always has one, added with its last answer.
@@ -51,14 +56,34 @@ class MasteryGamePage extends StatelessWidget {
 
   Future<QuizSession?> _start(MasteryServices mastery) =>
       switch (arguments.stage) {
-        MasteryStage.practice => mastery.start.practice(arguments.step!),
-        MasteryStage.confirmation => mastery.start.confirm(arguments.surah),
-        MasteryStage.upkeep => mastery.start.check(arguments.surah),
+        MasteryStage.practice => mastery.start.practice(
+          arguments.step!,
+          arguments.way,
+        ),
+        MasteryStage.confirmation => mastery.start.confirm(
+          arguments.surah,
+          arguments.way,
+        ),
+        MasteryStage.upkeep => mastery.start.check(
+          arguments.surah,
+          arguments.way,
+        ),
       };
 
   @override
   Widget build(BuildContext context) {
     final services = this.services ?? QuizServices.registered;
+    // The audio first: a game starts with something to hear.
+    return arguments.way == MasteryWay.reading
+        ? _page(services, null)
+        : SurahSoundGate(
+            surah: arguments.surah,
+            services: services,
+            builder: (_, sounds) => _page(services, sounds),
+          );
+  }
+
+  Widget _page(QuizServices services, Map<int, VerseSound>? sounds) {
     final mastery = services.mastery!;
     return QuizLoading<_Game>(
       load: () async {
@@ -69,6 +94,7 @@ class MasteryGamePage extends StatelessWidget {
           resources: await services.resources(),
           name: await mastery.load.nameOf(arguments.surah),
           translation: content.catalog.translation,
+          sounds: sounds,
           stage: arguments.stage,
           stepNumber: step == null
               ? 0
@@ -98,6 +124,9 @@ class _Game {
   final QuizResources resources;
   final String name;
   final Map<String, String> translation;
+
+  /// The files of each verse of the surah, by ear only.
+  final Map<int, VerseSound>? sounds;
   final MasteryStage stage;
 
   /// The step learned: its number and how many verses it has.
@@ -109,6 +138,7 @@ class _Game {
     required this.resources,
     required this.name,
     required this.translation,
+    required this.sounds,
     required this.stage,
     required this.stepNumber,
     required this.stepVerses,
@@ -149,13 +179,19 @@ class _MasteryGameState extends State<_MasteryGame> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<QuizGameCubit, QuizGameState>(
-      listenWhen: (previous, current) =>
-          previous.phase != current.phase &&
-          current.phase == QuizGamePhase.finished,
-      listener: (context, state) => Navigator.of(context).pushReplacementNamed(
-        MasteryEndPage.routeName,
-        arguments: MasteryEndArguments(state.session),
-      ),
+      listenWhen: (previous, current) => previous.phase != current.phase,
+      listener: (context, state) {
+        if (state.phase == QuizGamePhase.submitting) {
+          // The voice stops with the answer.
+          unawaited(widget.mastery.clips.stop());
+        }
+        if (state.phase == QuizGamePhase.finished) {
+          Navigator.of(context).pushReplacementNamed(
+            MasteryEndPage.routeName,
+            arguments: MasteryEndArguments(state.session),
+          );
+        }
+      },
       child: PopScope(
         canPop: false,
         onPopInvokedWithResult: (didPop, _) {
@@ -184,6 +220,7 @@ class _MasteryGameState extends State<_MasteryGame> {
             },
             cardArabic: (item) => quran.getSurahNameArabic(item.link.surah),
             cardLead: _verse,
+            answers: _clips,
             progress: _practice ? _progress : null,
             resultBody: _result,
           ),
@@ -201,11 +238,30 @@ class _MasteryGameState extends State<_MasteryGame> {
         text: _learned(state.session),
       );
 
-  /// The verse asked about: in Arabic (format A) or its translation.
+  /// The translations in Wolof to choose from.
+  Widget? _clips(BuildContext context, QuizGameState state, QuizItem item) =>
+      MasteryItems.choosesSound(item)
+      ? VerseClipChoices(
+          key: ValueKey('clips-${state.number}'),
+          id: 'choice-${state.number}',
+          // They all come from the surah.
+          paths: [
+            for (final ref in item.context['refs']!.split(','))
+              _game.sounds![int.parse(ref.split(':').last)]!.wolof,
+          ],
+          texts: _texts,
+          clips: widget.mastery.clips,
+          onChosen: state.phase == QuizGamePhase.answering
+              ? context.read<QuizGameCubit>().answer
+              : null,
+        )
+      : null;
+
+  /// The verse asked about: in Arabic, or its translation to read or hear.
   Widget _verse(BuildContext context, QuizItem item) {
     final c = QuizColors.of(context);
     final link = item.link;
-    if (item.context['format'] == MasteryDirection.forward.id) {
+    if (!MasteryItems.choosesVerse(item)) {
       return SizedBox(
         width: double.infinity,
         child: Text(
@@ -214,6 +270,16 @@ class _MasteryGameState extends State<_MasteryGame> {
           textAlign: TextAlign.right,
           style: QuizTextStyles.arabic(size: 26, color: c.ink),
         ),
+      );
+    }
+    if (_game.sounds case final sounds?) {
+      final number = context.read<QuizGameCubit>().state.number;
+      return VerseClipCue(
+        key: ValueKey('cue-$number'),
+        id: 'cue-$number',
+        path: sounds[link.ayah]!.wolof,
+        texts: _texts,
+        clips: widget.mastery.clips,
       );
     }
     return Text(
@@ -269,6 +335,19 @@ class _MasteryGameState extends State<_MasteryGame> {
         translation: _game.translation[refs[i]],
         texts: _texts,
         audio: _audio,
+        sound: _game.sounds == null
+            ? null
+            // A verse of another surah, beside those of one that has three:
+            // its audio may not be on the phone.
+            : surah != item.link.surah
+            ? const SizedBox.shrink()
+            : VerseClipChips(
+                key: ValueKey('clips-${refs[i]}'),
+                reference: refs[i],
+                sound: _game.sounds![ayah]!,
+                texts: _texts,
+                clips: widget.mastery.clips,
+              ),
         tone: tone,
         badges: [badge],
       );
@@ -308,6 +387,7 @@ class _MasteryGameState extends State<_MasteryGame> {
       ),
       onContinue: () {
         _audio?.stop();
+        unawaited(widget.mastery.clips.stop());
         context.read<QuizGameCubit>().next();
       },
     );
@@ -389,19 +469,21 @@ class MasteryEndPage extends StatelessWidget {
     return QuizLoading<_End>(
       load: () async {
         final number = StartMasteryUseCase.surahOf(session.ref);
+        final way = MasteryWay.of(session.ref);
         final content = await mastery.content();
         final prayer = await mastery.prayer();
         return _End(
           session: session,
           stage: session.kind.masteryStage!,
-          surah: await mastery.load(number),
+          surah: await mastery.load(number, way),
           texts: await services.textsRepository.texts(),
           translation: content.catalog.translation,
           stepNumber:
               content.plan
                   .stepsOf(number)
                   .indexWhere(
-                    (step) => StartMasteryUseCase.stepRef(step) == session.ref,
+                    (step) =>
+                        StartMasteryUseCase.stepRef(step, way) == session.ref,
                   ) +
               1,
           following: await mastery.following(number),
@@ -506,6 +588,8 @@ class _MedalWon extends StatelessWidget {
                             texts.of(
                               prayerDone
                                   ? QuizTextKeys.maPriereFinComplet
+                                  : surah.way == MasteryWay.listening
+                                  ? QuizTextKeys.oreilleFinMedailleTexte
                                   : QuizTextKeys.maitriseFinMedailleTexte,
                             ),
                             textAlign: TextAlign.center,
@@ -607,7 +691,7 @@ class _Report extends StatelessWidget {
       ),
       MasteryStage.confirmation => (
         justConfirmedText(texts, end.right),
-        leftToConfirmText(texts, left),
+        leftToConfirmText(texts, left, medal: surah.medalAt != null),
       ),
       MasteryStage.upkeep => (
         texts.of(

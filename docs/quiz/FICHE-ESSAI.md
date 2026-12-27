@@ -1,12 +1,34 @@
 # Fiche d'essai sur téléphone
 
-App « Quiz TEST », reconstruite le 24/12/2026 à partir de `feat/quiz` (commit `68f3d09`). Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+**Le cahier de test complet, à cocher par téléphone : `cahier-de-test/index.html`**, aussi en ligne, visible de Saliou seul : https://claude.ai/artifact/RAv4HjfzymjNXLVU3boHAt. Il reprend cette fiche. Les résultats y sont notés, et Claude Code peut les lire (collection `resultats`).
+
+App « Quiz TEST », reconstruite le 26/12/2026 à partir de `feat/quiz` (commit `9a87ec2`, plus « Wolof seul » et « À l'oreille », pas encore commités), installée et ouverte sur l'iPhone 13 et le Galaxy A16 le 27/12. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
 Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par téléphone pour les parties 1 à 5 ; les nouveautés demandent d'y revenir le lendemain. Note ce qui ne va pas avec une capture d'écran.
 
-## Nouveautés du 24/12, à essayer d'abord (sur deux jours)
+## Nouveautés du 26/12, à essayer d'abord
+
+**La maîtrise à l'oreille, en wolof (10 min, puis 5 min le lendemain)**
+
+- [ ] Accueil du quiz, « Apprendre une sourate », une courte sourate, puis « À l'oreille » : l'audio se télécharge, et la page s'ouvre toute seule.
+- [ ] Découvrir : chaque verset se lit tout seul. « Traduction seule » : **aucun mot en arabe**, et le début du wolof n'est pas coupé.
+- [ ] **Écouter toute la sourate : chaque voix est bien celle du verset affiché.** C'est le point le plus important, personne ne l'a encore vérifié dans l'app.
+- [ ] « Quel verset est traduit ici ? » puis « Quelle est sa traduction en wolof ? » : écouter les trois, choisir. Le bouton « Choisir la traduction B » est-il clair ?
+- [ ] Répondre, passer à la suite ou fermer la page pendant que la voix parle : elle s'arrête.
+- [ ] Une longue sourate (Ya-Sin, 14 Mo) : le téléchargement est supportable, l'ouverture est rapide.
+- [ ] Mode avion, sourate déjà téléchargée : tout marche.
+- [ ] Un appel pendant une question : la voix s'arrête, on peut la relancer.
+- [ ] Le lendemain, confirmer à l'oreille : la médaille dit « Apprise à l'oreille, en wolof ».
+- [ ] La question qui compte : est-ce que tu préfères ainsi, ou en lisant ?
+
+**Le mode « Wolof seul » (5 min)**
+
+- [ ] Liste des récitateurs : allumer « Wolof seul » sous Imam Sarr, puis écouter une sourate. Plus de récitation en arabe.
+- [ ] Grand lecteur : le petit bouton change de mode, et le verset en cours reprend à son début.
+
+## Nouveautés du 24/12 (sur deux jours)
 
 **Les animations (10 min, sur les deux téléphones)**
 
@@ -54,7 +76,7 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 
 **Premier jour**
 
-- [ ] Accueil du quiz, « Apprendre une sourate » : An-Nas est proposée. Lire les versets, « Je suis prêt », répondre jusqu'à « Étape 1 apprise ! ».
+- [ ] Accueil du quiz, « Comprendre ma prière », puis An-Nas (« Apprendre une sourate » commence par Al-Humaza). Lire les versets, « Je suis prêt », répondre jusqu'à « Étape 1 apprise ! ».
 - [ ] Donner une mauvaise réponse exprès : le verset revient un peu plus tard.
 - [ ] La sourate affiche « Reviens demain » : aucune médaille le jour même.
 - [ ] Accueil du quiz, « Comprendre ma prière » : la page montre onze sourates, « Commencer · Al-Fatiha » ouvre son parcours. Au retour, la barre a avancé. La carte de l'accueil de l'app et le rythme par jour n'apparaissent que pendant le Ramadan.
@@ -105,10 +127,15 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Taille de texte du téléphone au maximum : rien n'est coupé dans l'accueil du quiz, une question, un duel.
 - [ ] Tout recommencer (réglages du quiz) : la progression s'efface.
 
-## Déjà vérifié sur émulateur Android (24/12)
+## Déjà vérifié sur émulateur Android
+
+Le 26/12, à l'oreille avec le vrai audio d'Al-Humaza : téléchargement, découverte, questions dans les deux sens, départ de la page qui coupe la voix. Vérifié par la mesure (un son joue, ou non), pas en écoutant.
+
+**Le 24/12**
+
 
 Sons, avec la version d'avant (`14dfaa6`) : éteints à l'installation, ils partent une fois allumés, et se taisent en vibreur, en silencieux et pendant une récitation. Personne ne les a encore écoutés dans l'app.
 
 Avec la version de midi (`df83fbc`) : installation par-dessus la version précédente, progression gardée, ouverture et fermeture d'une page depuis sa tuile, une question du Duel, la fin d'une manche rapide, et une page ouverte avec les animations d'Android supprimées (seulement un fondu). Une vie perdue, la fin du Défi et six sourates gagnées ont été filmées sur la version construite juste avant. **Pas vu en vrai** : l'arrivée d'une médaille et d'un badge, l'iPhone, la fluidité sur un vrai téléphone.
 
-Avec la version du matin (`c92addb`) : découverte d'An-Nas, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier. C'est cette version qui est installée sur l'iPhone 13 et le Galaxy A16 tant que la nouvelle ne l'est pas.
+Avec la version du matin (`c92addb`) : découverte d'An-Nas, « Signaler une erreur » qui ouvre la messagerie, création d'un fichier de sauvegarde, restauration d'un autre fichier.

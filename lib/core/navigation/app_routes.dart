@@ -242,7 +242,7 @@ class AppRoutes {
       case MasteryDiscoverPage.routeName:
         if (args is! MasteryStepArguments) return _errorRoute(settings);
         return _materialRoute(
-          view: MasteryDiscoverPage(step: args.step),
+          view: MasteryDiscoverPage(step: args.step, way: args.way),
           settings: settings,
         );
       case MasteryGamePage.routeName:

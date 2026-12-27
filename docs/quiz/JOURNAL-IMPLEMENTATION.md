@@ -615,6 +615,33 @@ Demandé par Saliou le 07/11, reporté après la 1.4.0. Jusqu'ici, lire le Musha
 - Vérifié : 2 180 (quatre, trop longs sur un ordinateur très chargé, relancés seuls) tests, et l'app « Quiz TEST » sur l'émulateur Android, en anglais et en arabe : page lue comptée, page tournée vite ignorée sans message, feuille « Lecture », « Ma lecture », app fermée puis rouverte. Pages vues aussi en images : clair, sombre, Ramadan, petit écran avec grand texte.
 - **Pas vérifié** : iPhone et vrais téléphones ; le passage de minuit et la lecture sur deux pages, par des tests seulement.
 
+## La maîtrise à l'oreille, en wolof (26/12, I4)
+
+Demandée par Saliou une fois la découpe des 6 236 versets finie. Ce que la personne voit et les choix faits : `PROPOSITION-MAITRISE-OREILLE.md`.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| I4 | Apprendre une sourate en écoutant sa traduction en wolof | Fait (26/12), à essayer sur téléphone | `COMMIT_I4` | `MasteryWay` (en lisant, à l'oreille), clés `oreille:67:3` dans `quiz_mastery`. Page `SurahSoundGate` (audio à télécharger), `VerseClipCue` et `VerseClipChoices` (questions), `QuizClipPlayer` (lecture). Contenu `20261226-d3d1d019`, pas publié. |
+
+- **Dépend du mode « Wolof seul »** (`PROPOSITION-WOLOF-SEUL.md`, étape W2) : `WolofOnlyAudioDataSource` prépare les petits fichiers. Ce code n'est pas compilable sans lui.
+- **La base ne change pas** (version 11), et l'audio existant non plus.
+- **Médaille** : une sourate se gagne d'un côté ou de l'autre. « Comprendre ma prière » et les réglages comptent un verset une seule fois, su d'un côté ou des deux.
+- **Le parcours s'ouvre** du côté où quelque chose attend aujourd'hui, sinon du côté utilisé la dernière fois. `LoadMasteryUseCase.several` suit la même règle pour l'accueil.
+- **Trois traductions à écouter**, toutes de la sourate : vérifié pour les 6 122 versets à savoir.
+- Corrigé au passage : un titre arabe (« الإخلاص ») se coupait en deux lignes sur un petit téléphone avec un grand texte ; il rétrécit.
+- `quizScreens` accepte deux états d'une même page : ce qui suit une espace dans la clé ne sert qu'aux tests.
+- Vérifié : 2 337 tests, et l'app d'essai sur l'émulateur Android avec le vrai audio d'Al-Humaza.
+- **Pas vérifié** : personne n'a écouté dans l'app ; iPhone, vrais téléphones, longue sourate, appel pendant une question, lecteurs d'écran.
+
+## Préparer la relecture et l'essai (26/12, I1, I2 et I5)
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| I1b | Pages de relecture du contenu | Fait (26/12) | `2f8c9f4` | `python3 docs/quiz/tools/relecture.py` crée 7 pages dans `build/relecture/` : 63 sens de noms et 12 questions générales, 495 rappels en 5 parties, et les 23 mots d'Al-Fatiha. La personne marque « Juste », « À corriger » ou « Pas sûr », puis envoie ses remarques en texte. Rien ne change dans le contenu : les corrections se font à la main. |
+| I2 | Guide de l'essai avec 10 à 20 personnes | Écrit (26/12), l'essai attend Saliou | `2f8c9f4` | `ESSAI-PUBLIC.md` : qui inviter, étapes, message, questionnaire, ce qui décide. |
+
+- Les 23 mots (`relecture/mots-al-fatiha.json`) sont un **brouillon** : mots et nombre de fois pris de quran.ai, sens français écrits par Claude. Rien n'entre dans l'app.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1517,6 +1544,40 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `ma_priere.tuile_fini` | Tu connais le sens des onze sourates | Comprendre ma prière (PR1) |
 | `ma_priere.medaille_nom` | Ma prière | Comprendre ma prière (PR1) |
 | `ma_priere.message_partage` | J'ai appris le sens d'Al-Fatiha et des dix dernières sourates avec Coran Wolof 🏅 Apprends le Coran avec le tafsir en wolof : … (liens des stores) | Comprendre ma prière (PR1) |
+| `oreille.choix_lire` | En lisant | Maîtrise à l'oreille (I4) |
+| `oreille.choix_ecouter` | À l'oreille | Maîtrise à l'oreille (I4) |
+| `oreille.regle` | Écoute la traduction de ses versets en wolof, étape par étape, et apprends à les reconnaître. Un autre jour, tu les confirmes : une fois tous confirmés, la médaille est à toi. | Maîtrise à l'oreille (I4) |
+| `oreille.regle_medaille` | Tu as déjà sa médaille. Ici, tu apprends à reconnaître ses versets à l'oreille, en wolof. | Maîtrise à l'oreille (I4) |
+| `oreille.regle_medaille_lire` | Tu as déjà sa médaille. Ici, tu apprends la traduction de ses versets en la lisant. | Maîtrise à l'oreille (I4) |
+| `oreille.gagnee_texte` | Tu reconnais tous ses versets à l'oreille, en wolof. | Maîtrise à l'oreille (I4) |
+| `oreille.deux_facons` | Tu connais tous ses versets, en les lisant et à l'oreille. | Maîtrise à l'oreille (I4) |
+| `oreille.fin_medaille_texte` | Tu reconnais tous ses versets à l'oreille, en wolof, et tu l'as confirmé un autre jour. | Maîtrise à l'oreille (I4) |
+| `oreille.reste` | Encore {n} versets à confirmer. | Maîtrise à l'oreille (I4) |
+| `oreille.reste_un` | Encore 1 verset à confirmer. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_titre` | Il te faut l'audio de la sourate | Maîtrise à l'oreille (I4) |
+| `oreille.audio_texte` | L'imam récite chaque verset, puis donne sa traduction en wolof. À télécharger une seule fois, environ {taille} Mo. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_ancien_titre` | L'audio de cette sourate a changé | Maîtrise à l'oreille (I4) |
+| `oreille.audio_ancien_texte` | Télécharge-le à nouveau pour apprendre à l'oreille, environ {taille} Mo. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_bouton` | Télécharger l'audio | Maîtrise à l'oreille (I4) |
+| `oreille.audio_attente` | Téléchargement en cours : {n} % | Maîtrise à l'oreille (I4) |
+| `oreille.audio_attente_texte` | Tu peux quitter cette page, il continue. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_echec_titre` | Le téléchargement n'a pas abouti | Maîtrise à l'oreille (I4) |
+| `oreille.audio_echec_texte` | Vérifie ta connexion et la place libre sur ton téléphone, puis réessaie. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_place_titre` | L'audio n'a pas pu être préparé | Maîtrise à l'oreille (I4) |
+| `oreille.audio_place_texte` | Il manque peut-être de la place sur ton téléphone. Libères-en un peu, puis réessaie. | Maîtrise à l'oreille (I4) |
+| `oreille.decouvrir_texte` | Écoute chaque verset et sa traduction en wolof, puis passe au suivant. | Maîtrise à l'oreille (I4) |
+| `oreille.ecouter_verset` | Verset et traduction | Maîtrise à l'oreille (I4) |
+| `oreille.ecouter_traduction` | Traduction seule | Maîtrise à l'oreille (I4) |
+| `oreille.ecouter` | Écouter la traduction | Maîtrise à l'oreille (I4) |
+| `oreille.question_verset` | Quel verset est traduit ici ? | Maîtrise à l'oreille (I4) |
+| `oreille.question_traduction` | Quelle est sa traduction en wolof ? | Maîtrise à l'oreille (I4) |
+| `oreille.choix_aide` | Écoute, puis choisis | Maîtrise à l'oreille (I4) |
+| `oreille.choix` | Traduction {lettre} | Maîtrise à l'oreille (I4) |
+| `oreille.choisir` | Choisir la traduction {lettre} | Maîtrise à l'oreille (I4) |
+| `oreille.son_indisponible` | Ce verset ne peut pas être lu pour l'instant. | Maîtrise à l'oreille (I4) |
+| `oreille.medaille_lire` | Apprise en lisant | Maîtrise à l'oreille (I4) |
+| `oreille.medaille_ecouter` | Apprise à l'oreille, en wolof | Maîtrise à l'oreille (I4) |
+| `oreille.medaille_deux` | Apprise en lisant et à l'oreille | Maîtrise à l'oreille (I4) |
 
 ## Manques de contenu constatés
 

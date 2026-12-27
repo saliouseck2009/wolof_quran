@@ -55,7 +55,7 @@ void main() {
         ),
         onGenerateInitialRoutes: (_) => [
           quizTestRoutes(
-            RouteSettings(name: route, arguments: arguments),
+            RouteSettings(name: routeOfScreen(route), arguments: arguments),
             h.services,
           ),
         ],

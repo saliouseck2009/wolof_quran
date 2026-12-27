@@ -1,6 +1,6 @@
 # Plan de la prochaine version
 
-Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant le Ramadan**, attendu vers le 8 février 2027 (elle remplace « pas urgente »). Calendrier proposé, à confirmer : dernier ajout le 10 janvier, envoi aux stores le 25 janvier (`PROPOSITION-RAMADAN.md`). **Les lignes 1 à 9 sont codées** (24/12, à la demande de Saliou). Une ligne par chantier, le détail est dans le document cité.
+Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant le Ramadan**, attendu vers le 8 février 2027 (elle remplace « pas urgente »). Calendrier proposé, à confirmer : dernier ajout le 10 janvier, envoi aux stores le 25 janvier (`PROPOSITION-RAMADAN.md`). **Les lignes 1 à 10 sont codées** (24 et 26/12, à la demande de Saliou). Une ligne par chantier, le détail est dans le document cité.
 
 ## Avant la sortie, dans l'ordre
 
@@ -15,20 +15,20 @@ Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant
 | 7 | Animations, puis sons discrets | **Codés (N1 à N4)**, à juger sur téléphone ; les sons sont éteints par défaut | `PROPOSITION-ANIMATIONS.md` |
 | 8 | Un quiz pour le Ramadan (demande du 24/12) | **Codé** : « Comprendre ma prière », choisi par Saliou ; à essayer sur téléphone | `PROPOSITION-RAMADAN.md`, B |
 | 9 | Lecture libre comptée dans « Ma lecture » (I6) | **Codé** le 24/12 ; à essayer sur téléphone | `PROPOSITIONS-AMELIORATION.md` |
-| 10 | Essai avec 10 à 20 personnes (I2), corrections | Après le reste, vers le 11 janvier | `PROPOSITIONS-AMELIORATION.md` |
+| 10 | Maîtrise à l'oreille, en wolof (I4), demandée le 26/12 | **Codée**, fermée à distance ; à essayer sur téléphone | `PROPOSITION-MAITRISE-OREILLE.md` |
+| 11 | Essai avec 10 à 20 personnes (I2), corrections | **Guide écrit** ; vers le 11 janvier | `ESSAI-PUBLIC.md` |
 
-**Pendant ce temps, côté Saliou** : relire les sens des noms et les rappels (`A-FAIRE-SALIOU.md`, section 3), trouver une personne pour l'anglais et des volontaires pour l'essai.
+**Pendant ce temps, côté Saliou** : relire les sens des noms et les rappels (pages à remplir sur téléphone : `A-FAIRE-SALIOU.md`, section 3), trouver une personne pour l'anglais et des volontaires pour l'essai.
 
 ## Après la sortie
 
 | Chantier | Détail |
 | --- | --- |
-| Maîtrise à l'oreille, en wolof (I4) | `PROPOSITIONS-AMELIORATION.md`. La découpe de l'audio peut avancer dès maintenant avec un autre agent : `decoupe-wolof/BRIEF.md` |
-| Les mots du Coran (I5) | `PROPOSITION-MOTS-DU-CORAN.md` : sources étudiées le 24/12, **au choix de Saliou**, rien n'est codé |
+| Les mots du Coran (I5) | `PROPOSITION-MOTS-DU-CORAN.md` : sources étudiées le 24/12, **au choix de Saliou**, rien n'est codé. La feuille d'essai (23 mots d'Al-Fatiha) est prête à relire |
 
 ## À prévoir dès la base version 11
 
-- Une ligne par savoir, quel que soit son type : `verset:67:3`, `numero:67`, plus tard `oreille:67:3` et `mot:…`.
+- Une ligne par savoir, quel que soit son type : `verset:67:3`, `numero:67`, `oreille:67:3`, plus tard `mot:…`.
 - La date du prochain contrôle, pour l'entretien des médailles.
 - Des parties terminées légères (limite de 25 Mo de la sauvegarde Android).
 - Du code prêt pour le français et l'anglais.

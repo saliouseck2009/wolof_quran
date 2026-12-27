@@ -27,6 +27,8 @@ import '../../../domain/usecases/quiz/quiz_reminder_usecases.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../domain/usecases/quiz/reset_quiz_usecase.dart';
 import '../../../domain/repositories/quiz/mastery_repository.dart';
+import '../../../domain/repositories/quiz/surah_sound_repository.dart';
+import '../../../core/services/quiz_clip_player.dart';
 import '../../../core/services/reminder_audio.dart';
 import '../../../service_locator.dart';
 
@@ -145,6 +147,10 @@ class MasteryServices {
   /// (tests).
   final ReminderAudio? Function() audio;
 
+  /// The audio of the imam, to learn by ear, and what plays it.
+  final SurahSoundRepository sounds;
+  final QuizClipPlayer clips;
+
   const MasteryServices({
     required this.repository,
     required this.content,
@@ -153,6 +159,8 @@ class MasteryServices {
     required this.start,
     required this.record,
     required this.audio,
+    required this.sounds,
+    required this.clips,
   });
 
   /// The surah advised after [surah] and its name: the goal goes first when

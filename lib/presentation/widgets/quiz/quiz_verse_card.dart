@@ -36,6 +36,7 @@ class QuizVerseCard extends StatelessWidget {
     this.translation,
     required this.texts,
     required this.audio,
+    this.sound,
     this.tone = QuizVerseTone.plain,
     this.badges = const [],
   });
@@ -50,6 +51,9 @@ class QuizVerseCard extends StatelessWidget {
   final String? translation;
   final QuizTexts texts;
   final ReminderAudio? audio;
+
+  /// Replaces the sounds of [audio].
+  final Widget? sound;
   final QuizVerseTone tone;
 
   /// « BONNE RÉPONSE », « NOUVEAU », « TON CHOIX » and their colours.
@@ -116,15 +120,17 @@ class QuizVerseCard extends StatelessWidget {
               ),
             ),
           ],
-          if (audio case final audio?)
+          if (sound != null || audio != null)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: QuizVerseAudio(
-                surah: surah,
-                ayah: ayah,
-                texts: texts,
-                audio: audio,
-              ),
+              child:
+                  sound ??
+                  QuizVerseAudio(
+                    surah: surah,
+                    ayah: ayah,
+                    texts: texts,
+                    audio: audio!,
+                  ),
             ),
         ],
       ),
@@ -190,7 +196,7 @@ class _QuizVerseAudioState extends State<QuizVerseAudio> {
         spacing: 8,
         runSpacing: 8,
         children: [
-          _chip(
+          QuizSoundChip(
             icon: reciting ? Icons.stop_rounded : Icons.play_arrow_rounded,
             label: widget.texts.of(
               reciting
@@ -203,7 +209,7 @@ class _QuizVerseAudioState extends State<QuizVerseAudio> {
             future: _tafsir,
             builder: (context, snapshot) => snapshot.data == null
                 ? const SizedBox.shrink()
-                : _chip(
+                : QuizSoundChip(
                     icon: explaining
                         ? Icons.stop_rounded
                         : Icons.headphones_rounded,
@@ -219,12 +225,23 @@ class _QuizVerseAudioState extends State<QuizVerseAudio> {
       );
     },
   );
+}
 
-  Widget _chip({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
+/// A sound to play or to stop under a verse.
+class QuizSoundChip extends StatelessWidget {
+  const QuizSoundChip({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     final c = QuizColors.of(context);
     return Semantics(
       container: true,

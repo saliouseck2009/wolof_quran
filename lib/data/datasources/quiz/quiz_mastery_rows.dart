@@ -17,7 +17,7 @@ abstract final class QuizMasteryRows {
     lapses: row['lapses']! as int,
   );
 
-  /// The surah of `verset:67:3` or `numero:67`.
+  /// The surah of `verset:67:3`, `oreille:67:3` or `numero:67`.
   static int surahOf(KnowledgeKey key) => int.parse(key.value.split(':')[1]);
 
   /// Creates the row of [key] when there is none (no UPSERT on the sqlite of

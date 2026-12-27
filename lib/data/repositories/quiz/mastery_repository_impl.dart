@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/quiz/quiz_clock.dart';
+import '../../../domain/entities/quiz/mastery.dart' show MasteryWay;
 import '../../../domain/entities/quiz/progress/knowledge_key.dart';
 import '../../../domain/repositories/quiz/mastery_repository.dart';
 import '../../datasources/quiz/quiz_mastery_rows.dart';
@@ -39,19 +40,37 @@ class MasteryRepositoryImpl implements MasteryRepository {
       int.parse(record.key.value.split(':')[2]);
 
   @override
-  Future<Map<int, MasteryRecord>> verses(int surah) async => {
-    for (final record in await _records('verset', surah: surah))
+  Future<Map<int, MasteryRecord>> verses(
+    int surah, [
+    MasteryWay way = MasteryWay.reading,
+  ]) async => {
+    for (final record in await _records(way.kind, surah: surah))
       _ayahOf(record): record,
   };
 
   @override
-  Future<Map<int, Map<int, MasteryRecord>>> allVerses() async {
+  Future<Map<int, Map<int, MasteryRecord>>> allVerses([
+    MasteryWay way = MasteryWay.reading,
+  ]) async {
     final all = <int, Map<int, MasteryRecord>>{};
-    for (final record in await _records('verset')) {
+    for (final record in await _records(way.kind)) {
       (all[QuizMasteryRows.surahOf(record.key)] ??= {})[_ayahOf(record)] =
           record;
     }
     return all;
+  }
+
+  @override
+  Future<MasteryWay?> lastWay() async {
+    final rows = await (await _database()).query(
+      QuizSchema.mastery,
+      columns: ['key'],
+      where: [for (final _ in MasteryWay.values) 'key LIKE ?'].join(' OR '),
+      whereArgs: [for (final way in MasteryWay.values) '${way.kind}:%'],
+      orderBy: 'updated_at DESC',
+      limit: 1,
+    );
+    return rows.isEmpty ? null : MasteryWay.of(rows.single['key']! as String);
   }
 
   @override

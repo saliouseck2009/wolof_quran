@@ -13,6 +13,9 @@ enum QuizFeature {
   invocations('invocations', {'invocations'}),
   collection('collection', {'sourates'}),
   mastery('maitrise', {'epreuve', 'sourates'}),
+
+  /// The same path by ear, in Wolof: inside the pages of [mastery].
+  masteryByEar('oreille', {'epreuve', 'sourates'}),
   prayerGoal('ma_priere', {'epreuve', 'sourates'}),
   memorisation('memorisation', {'memorisation', 'audio', 'sourates'}),
   challenge('defi', {'recits', 'sourates'}),
@@ -43,6 +46,7 @@ class QuizFeatures {
     QuizFeature.guessSurah,
     QuizFeature.collection,
     QuizFeature.mastery,
+    QuizFeature.masteryByEar,
     QuizFeature.prayerGoal,
     QuizFeature.memorisation,
     QuizFeature.challenge,

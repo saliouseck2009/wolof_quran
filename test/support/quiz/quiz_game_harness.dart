@@ -51,6 +51,7 @@ import 'package:wolof_quran/domain/usecases/quiz/performance_usecases.dart';
 import '../fake_progress_backup.dart';
 import '../fake_reading_goal_repository.dart';
 import 'fake_quiz_settings.dart';
+import 'fake_surah_sound.dart';
 import 'installed_dist.dart';
 import 'test_database.dart';
 
@@ -174,6 +175,10 @@ class QuizGameHarness {
     ),
   );
 
+  /// The audio of the imam, on the phone unless a test says otherwise.
+  final FakeSurahSounds sounds = FakeSurahSounds();
+  final FakeClipPlayer clips = FakeClipPlayer();
+
   late final MasteryServices mastery = MasteryServices(
     repository: masteryRepository,
     content: masteryContent,
@@ -182,6 +187,8 @@ class QuizGameHarness {
     start: startMastery,
     record: recordMastery,
     audio: () => audio,
+    sounds: sounds,
+    clips: clips,
   );
 
   late final MemorisationRepositoryImpl memorisationRepository =

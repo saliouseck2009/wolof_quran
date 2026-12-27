@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../mastery.dart' show MasteryWay;
 import '../memorisation.dart';
 
 /// What a review card is about: one piece of knowledge, whatever the
@@ -40,9 +41,13 @@ class KnowledgeKey extends Equatable {
   factory KnowledgeKey.memo(int surah, int ayah, MemoFormat format) =>
       KnowledgeKey._('memo:$surah:$ayah:${format.id}');
 
-  /// A verse of the mastery path: `verset:<surah>:<ayah>`.
-  factory KnowledgeKey.verse(int surah, int ayah) =>
-      KnowledgeKey._('verset:$surah:$ayah');
+  /// A verse of the mastery path: `verset:<surah>:<ayah>`, or
+  /// `oreille:<surah>:<ayah>` by ear.
+  factory KnowledgeKey.verse(
+    int surah,
+    int ayah, [
+    MasteryWay way = MasteryWay.reading,
+  ]) => KnowledgeKey._('${way.kind}:$surah:$ayah');
 
   /// The number of a surah, to know by heart: `numero:<surah>`.
   factory KnowledgeKey.surahNumber(int surah) =>
@@ -65,6 +70,7 @@ class KnowledgeKey extends Equatable {
     'sourate': 'sourates',
     'memo': 'memorisation',
     'verset': 'maitrise',
+    'oreille': 'maitrise',
     'numero': 'sourates',
   };
 

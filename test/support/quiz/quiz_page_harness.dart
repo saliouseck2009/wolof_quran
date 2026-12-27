@@ -91,6 +91,7 @@ Route<dynamic> quizTestRoutes(RouteSettings settings, QuizServices services) {
     PrayerGoalPage.routeName => PrayerGoalPage(services: services),
     MasteryDiscoverPage.routeName => MasteryDiscoverPage(
       step: (args! as MasteryStepArguments).step,
+      way: (args as MasteryStepArguments).way,
       services: services,
     ),
     MasteryGamePage.routeName => MasteryGamePage(

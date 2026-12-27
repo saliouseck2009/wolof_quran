@@ -11,6 +11,7 @@ import '../../entities/quiz/mastery.dart';
 import '../../entities/quiz/progress/answer_outcome.dart';
 import '../../entities/quiz/progress/knowledge_key.dart';
 import '../../entities/quiz/progress/progress_rules.dart';
+import '../../entities/quiz/quiz_features.dart';
 import '../../entities/quiz/quiz_rules.dart';
 import '../../entities/quiz/quiz_texts.dart';
 import '../../entities/quiz/quiz_verse.dart';
@@ -40,6 +41,13 @@ class MasteryContent {
 
   MasteryCatalog get catalog => plan.catalog;
 
+  /// The ways open to the player.
+  List<MasteryWay> get ways => [
+    MasteryWay.reading,
+    if (QuizFeatures(rules).isAvailable(QuizFeature.masteryByEar))
+      MasteryWay.listening,
+  ];
+
   MasteryStep stepOf(int surah, int ayah) =>
       plan.stepsOf(surah).firstWhere((step) => step.verses.contains(ayah));
 }
@@ -60,7 +68,7 @@ class LoadMasteryContentUseCase {
     final current = _content;
     if (current != null &&
         identical(source, _source) &&
-        current.rules.mastery == rules.mastery) {
+        current.rules == rules) {
       return current;
     }
     _source = source;
@@ -138,9 +146,10 @@ mixin MasteryWork {
   }
 }
 
-/// The path of one surah.
+/// The path of one surah, in one way.
 class MasteryOverview extends Equatable with MasteryWork {
   final int surah;
+  final MasteryWay way;
   final String name;
   final int verseCount;
   final List<MasteryStepStatus> steps;
@@ -158,10 +167,12 @@ class MasteryOverview extends Equatable with MasteryWork {
 
   /// A confirmed verse was missed in a check: « à rafraîchir ».
   final bool needsRefresh;
+
+  /// One medal for the surah: it is won in either way.
   final DateTime? medalAt;
 
-  /// From the day its first verse was shown to the day of the medal, both
-  /// counted; null without a medal.
+  /// From the day its first verse was shown, in either way, to the day of
+  /// the medal, both counted; null without a medal.
   final int? daysToMedal;
 
   /// The last answer or verse shown; null when not started.
@@ -169,6 +180,7 @@ class MasteryOverview extends Equatable with MasteryWork {
 
   const MasteryOverview({
     required this.surah,
+    required this.way,
     required this.name,
     required this.verseCount,
     required this.steps,
@@ -184,6 +196,9 @@ class MasteryOverview extends Equatable with MasteryWork {
   });
 
   bool get started => updatedAt != null;
+
+  /// Every verse is confirmed in this way.
+  bool get isComplete => confirmed == total;
 
   /// The first step not learned yet.
   MasteryStepStatus? get openStep {
@@ -202,6 +217,7 @@ class MasteryOverview extends Equatable with MasteryWork {
   @override
   List<Object?> get props => [
     surah,
+    way,
     name,
     verseCount,
     steps,
@@ -262,15 +278,17 @@ class LoadMasteryUseCase {
     this._clock,
   );
 
-  static MasteryOverview overviewOf({
+  static MasteryOverview _overviewOf({
     required MasteryPlan plan,
     required int surah,
+    required MasteryWay way,
     required String name,
-    required Map<int, MasteryRecord> records,
+    required Map<MasteryWay, Map<int, MasteryRecord>> allRecords,
     required Set<String> running,
     required DateTime? medalAt,
     required LocalDate today,
   }) {
+    final records = allRecords[way]!;
     final verses = plan.catalog.versesOf(surah);
     MasteryState state(int ayah) =>
         records[ayah]?.state ?? const MasteryState();
@@ -278,6 +296,7 @@ class LoadMasteryUseCase {
         verses.where((ayah) => test(state(ayah))).length;
     return MasteryOverview(
       surah: surah,
+      way: way,
       name: name,
       verseCount: plan.catalog.verseCount(surah),
       total: verses.length,
@@ -290,7 +309,8 @@ class LoadMasteryUseCase {
       daysToMedal: medalAt == null
           ? null
           : _daysTo(medalAt, [
-              for (final record in records.values) ?record.discoveredAt,
+              for (final records in allRecords.values)
+                for (final record in records.values) ?record.discoveredAt,
             ]),
       updatedAt: [for (final record in records.values) record.updatedAt]
           .fold<DateTime?>(
@@ -302,7 +322,9 @@ class LoadMasteryUseCase {
           MasteryStepStatus(
             step: step,
             learned: step.verses.where((v) => state(v).isLearned).length,
-            inProgress: running.contains(StartMasteryUseCase.stepRef(step)),
+            inProgress: running.contains(
+              StartMasteryUseCase.stepRef(step, way),
+            ),
             stage: step.verses.every((v) => state(v).isConfirmed)
                 ? MasteryStepStage.confirmed
                 : step.verses.every((v) => state(v).isLearned)
@@ -334,37 +356,86 @@ class LoadMasteryUseCase {
       session.ref,
   };
 
-  /// The path of [surah].
-  Future<MasteryOverview> call(int surah) async => overviewOf(
-    plan: (await _content()).plan,
-    surah: surah,
-    name: await nameOf(surah),
-    records: await _mastery.verses(surah),
-    running: await _running(),
-    medalAt: (await _mastery.medals())[surah],
-    today: _clock.today(),
-  );
+  /// The way shown first among the [paths] of a surah: the one where
+  /// something waits today, else the one used last. A surah not started
+  /// opens in [last], the way used last in any surah.
+  static MasteryOverview _shown(
+    Iterable<MasteryOverview> paths,
+    MasteryWay? last,
+  ) {
+    int recent(MasteryOverview a, MasteryOverview b) =>
+        b.updatedAt!.compareTo(a.updatedAt!);
+    final started = paths.where((path) => path.started).toList()..sort(recent);
+    return started
+            .where((path) => path.toConfirm > 0 || path.toCheck > 0)
+            .firstOrNull ??
+        started.firstOrNull ??
+        paths.where((path) => path.way == last).firstOrNull ??
+        paths.first;
+  }
+
+  /// The path of [surah] in each way open to the player.
+  Future<Map<MasteryWay, MasteryOverview>> ways(int surah) async {
+    final content = await _content();
+    final name = await nameOf(surah);
+    final running = await _running();
+    final medalAt = (await _mastery.medals())[surah];
+    final records = {
+      for (final way in MasteryWay.values)
+        way: await _mastery.verses(surah, way),
+    };
+    return {
+      for (final way in content.ways)
+        way: _overviewOf(
+          plan: content.plan,
+          surah: surah,
+          way: way,
+          name: name,
+          allRecords: records,
+          running: running,
+          medalAt: medalAt,
+          today: _clock.today(),
+        ),
+    };
+  }
+
+  /// The path of [surah] in this [way], or in the one to show first.
+  Future<MasteryOverview> call(int surah, [MasteryWay? way]) async {
+    final paths = await ways(surah);
+    return paths[way] ?? _shown(paths.values, await _mastery.lastWay());
+  }
 
   /// The paths of [surahs], in the same order; of every surah started when
-  /// null.
+  /// null. Each one in the way to show first.
   Future<List<MasteryOverview>> several([Iterable<int>? surahs]) async {
-    final plan = (await _content()).plan;
+    final content = await _content();
     final medals = await _mastery.medals();
     final running = await _running();
-    final records = await _mastery.allVerses();
+    final records = {
+      for (final way in MasteryWay.values) way: await _mastery.allVerses(way),
+    };
+    final last = await _mastery.lastWay();
     // Read once: each call looks at the installed content again.
     final facts = await _facts.catalog();
     return [
-      for (final surah in surahs ?? records.keys)
-        overviewOf(
-          plan: plan,
-          surah: surah,
-          name: facts?.names[surah] ?? quran.getSurahName(surah),
-          records: records[surah] ?? const {},
-          running: running,
-          medalAt: medals[surah],
-          today: _clock.today(),
-        ),
+      for (final surah
+          in surahs ?? {for (final way in content.ways) ...records[way]!.keys})
+        _shown([
+          for (final way in content.ways)
+            _overviewOf(
+              plan: content.plan,
+              surah: surah,
+              way: way,
+              name: facts?.names[surah] ?? quran.getSurahName(surah),
+              allRecords: {
+                for (final MapEntry(key: way, value: surahs) in records.entries)
+                  way: surahs[surah] ?? const {},
+              },
+              running: running,
+              medalAt: medals[surah],
+              today: _clock.today(),
+            ),
+        ], last),
     ];
   }
 
@@ -408,38 +479,61 @@ class MasteryItems {
   MasteryItems(this._content, this._texts, {Random? random})
     : _random = random ?? Random();
 
+  static bool _byEar(QuizItem item) =>
+      item.knowledgeKey.value.startsWith('${MasteryWay.listening.kind}:');
+
+  /// Whether the choices of [item] are verses in Arabic, and not
+  /// translations to read or to hear.
+  static bool choosesVerse(QuizItem item) =>
+      (item.context['format'] == MasteryDirection.backward.id) != _byEar(item);
+
+  /// Whether the choices of [item] are translations in Wolof to hear.
+  static bool choosesSound(QuizItem item) =>
+      _byEar(item) && !choosesVerse(item);
+
   /// The question about the verse [ayah] of [surah] asked in [direction],
-  /// with new choices at each call.
+  /// with new choices at each call. By ear, a translation to choose keeps
+  /// its text for the reports of errors: the screen lets it be heard.
   Future<QuizItem> verse(
     int surah,
     int ayah,
-    MasteryDirection direction,
-  ) async {
+    MasteryDirection direction, [
+    MasteryWay way = MasteryWay.reading,
+  ]) async {
     final content = await _content();
+    final byEar = way == MasteryWay.listening;
+    final forward = direction == MasteryDirection.forward;
     final question = content.generator.question(
       content.stepOf(surah, ayah),
       ayah,
       direction,
       _random,
+      heard: byEar && !forward,
     );
     final texts = await _texts.texts();
-    final forward = direction == MasteryDirection.forward;
     final translation = content.catalog.translation;
     final refs = [...question.refs]..shuffle(_random);
     return QuizItem(
-      questionId: 'verset:$surah:$ayah:${direction.id}',
-      knowledgeKey: KnowledgeKey.verse(surah, ayah),
+      questionId: '${way.kind}:$surah:$ayah:${direction.id}',
+      knowledgeKey: KnowledgeKey.verse(surah, ayah, way),
       game: 'maitrise',
       reformulated: false,
-      question: texts.of(
-        forward
-            ? QuizTextKeys.epreuveTraductionQuestion
-            : QuizTextKeys.epreuveVersetQuestion,
-      ),
+      question: texts.of(switch ((way, direction)) {
+        (MasteryWay.reading, MasteryDirection.forward) =>
+          QuizTextKeys.epreuveTraductionQuestion,
+        (MasteryWay.reading, MasteryDirection.backward) =>
+          QuizTextKeys.epreuveVersetQuestion,
+        (MasteryWay.listening, MasteryDirection.forward) =>
+          QuizTextKeys.oreilleQuestionVerset,
+        (MasteryWay.listening, MasteryDirection.backward) =>
+          QuizTextKeys.oreilleQuestionTraduction,
+      }),
       choices: [
         for (final ref in refs)
           QuizChoice(
-            text: forward ? translation[ref]! : MasteryCatalog.arabicOf(ref),
+            text: forward == byEar
+                ? MasteryCatalog.arabicOf(ref)
+                : translation[ref]!,
             correct: ref == question.refs.first,
           ),
       ],
@@ -531,26 +625,37 @@ class StartMasteryUseCase {
        _random = random ?? Random();
 
   /// `verset:67:1-7`.
-  static String stepRef(MasteryStep step) =>
-      'verset:${step.surah}:${step.start}-${step.end}';
+  static String stepRef(
+    MasteryStep step, [
+    MasteryWay way = MasteryWay.reading,
+  ]) => '${way.kind}:${step.surah}:${step.start}-${step.end}';
 
   /// `verset:67`.
-  static String surahRef(int surah) => 'verset:$surah';
+  static String surahRef(int surah, [MasteryWay way = MasteryWay.reading]) =>
+      '${way.kind}:$surah';
 
   /// The surah a game of verses is about.
   static int surahOf(String ref) => int.parse(ref.split(':')[1]);
 
-  Future<QuizSession?> practice(MasteryStep step) => _start(
+  Future<QuizSession?> practice(
+    MasteryStep step, [
+    MasteryWay way = MasteryWay.reading,
+  ]) => _start(
     MasteryStage.practice,
-    stepRef(step),
+    way,
+    stepRef(step, way),
     step.surah,
     (states, today, rules) =>
         MasterySeries.practice(step.verses, states, _random),
   );
 
-  Future<QuizSession?> confirm(int surah) => _start(
+  Future<QuizSession?> confirm(
+    int surah, [
+    MasteryWay way = MasteryWay.reading,
+  ]) => _start(
     MasteryStage.confirmation,
-    surahRef(surah),
+    way,
+    surahRef(surah, way),
     surah,
     (states, today, rules) => MasterySeries.confirmation(
       states,
@@ -560,9 +665,13 @@ class StartMasteryUseCase {
     ),
   );
 
-  Future<QuizSession?> check(int surah) => _start(
+  Future<QuizSession?> check(
+    int surah, [
+    MasteryWay way = MasteryWay.reading,
+  ]) => _start(
     MasteryStage.upkeep,
-    surahRef(surah),
+    way,
+    surahRef(surah, way),
     surah,
     (states, today, rules) =>
         MasterySeries.upkeep(states, today, _random, max: rules.checkMax),
@@ -570,6 +679,7 @@ class StartMasteryUseCase {
 
   Future<QuizSession?> _start(
     MasteryStage stage,
+    MasteryWay way,
     String ref,
     int surah,
     List<MasteryAsk> Function(
@@ -581,7 +691,7 @@ class StartMasteryUseCase {
   ) => _sessions.start(stage, ref, () async {
     final content = await _content();
     final verses = content.catalog.versesOf(surah);
-    final records = await _mastery.verses(surah);
+    final records = await _mastery.verses(surah, way);
     final asks = asksOf(
       // A verse no longer asked since the content changed is left out.
       {
@@ -596,10 +706,13 @@ class StartMasteryUseCase {
       rules: content.rules,
       items: [
         for (final ask in asks)
-          await _items.verse(surah, ask.id, ask.direction),
+          await _items.verse(surah, ask.id, ask.direction, way),
       ],
       medalKeys: stage == MasteryStage.confirmation
-          ? [for (final ayah in verses) KnowledgeKey.verse(surah, ayah).value]
+          ? [
+              for (final ayah in verses)
+                KnowledgeKey.verse(surah, ayah, way).value,
+            ]
           : null,
     );
   });
@@ -667,10 +780,17 @@ class RecordVerseAnswerUseCase extends RecordMasteryAnswerUseCase {
   );
 
   @override
-  Future<MasteryState?> stateOf(QuizItem item) async =>
-      (await _mastery.verses(item.link.surah))[item.link.ayah]?.state;
+  Future<MasteryState?> stateOf(QuizItem item) async => (await _mastery.verses(
+    item.link.surah,
+    MasteryWay.of(item.knowledgeKey.value),
+  ))[item.link.ayah]?.state;
 
   @override
   Future<QuizItem> ask(QuizItem item, MasteryDirection direction) =>
-      _items.verse(item.link.surah, item.link.ayah, direction);
+      _items.verse(
+        item.link.surah,
+        item.link.ayah,
+        direction,
+        MasteryWay.of(item.knowledgeKey.value),
+      );
 }

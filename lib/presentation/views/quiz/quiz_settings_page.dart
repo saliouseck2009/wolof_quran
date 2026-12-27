@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
 import '../../../core/quiz/quiz_sounds.dart';
+import '../../../domain/entities/quiz/mastery.dart' show MasteryWay;
 import '../../../domain/entities/quiz/quiz_features.dart';
 import '../../../domain/entities/quiz/quiz_rules.dart';
 import '../../../domain/entities/quiz/quiz_settings.dart';
@@ -338,12 +339,15 @@ class ResetSummary {
       surahs: collection?.completedCount ?? 0,
       surahMedals:
           collection?.surahs.where((s) => s.medalAt != null).length ?? 0,
-      learnedVerses: [
-        for (final surah
-            in (await services.mastery?.repository.allVerses() ?? const {})
-                .values)
-          ...surah.values.where((verse) => verse.state.isLearned),
-      ].length,
+      // Once, even learned by reading and by ear.
+      learnedVerses: {
+        if (services.mastery?.repository case final verses?)
+          for (final way in MasteryWay.values)
+            for (final MapEntry(key: surah, value: records)
+                in (await verses.allVerses(way)).entries)
+              for (final MapEntry(key: ayah, value: verse) in records.entries)
+                if (verse.state.isLearned) (surah, ayah),
+      }.length,
       memorisedVerses: memoLastByVerse(
         await services.progress.lastAnswers('memo:'),
       ).length,
