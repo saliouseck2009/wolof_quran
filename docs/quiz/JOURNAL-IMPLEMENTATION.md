@@ -674,6 +674,8 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 
 Vérifié à sa demande le 27/12 : la même note est dans l'archive des neuf voix. Aucune page d'EveryAyah n'interdit ni n'autorise la republication ; versebyversequran.com est aujourd'hui le même site, sans page de licence. À côté : quranicaudio.com permet l'usage personnel, pas commercial ; alquran.cloud écrit que les récitations restent la propriété des récitateurs.
 
+**Message envoyé à EveryAyah par Saliou le 27/12**, pour les neuf voix. Rien n'est publié avant leur réponse ; relance prévue le 10 janvier.
+
 **Le corpus de Basfar** (6 236 versets et 112 basmalas) :
 - chaque verset écouté par le modèle au début et à la fin : aucun ne manque ; 73 doutes, tous expliqués (façons d'écrire, lettres isolées, réverbération) ;
 - le milieu des 1 013 versets longs aussi ;
