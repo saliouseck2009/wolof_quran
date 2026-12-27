@@ -14,6 +14,7 @@ import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/reciter_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
 import '../../utils/audio_mode_label.dart';
+import 'listening_notice.dart';
 import '../audio_download_to_play_modal.dart';
 import '../seasonal/night_sky.dart';
 import '../../views/quiz/after_listening_pages.dart';
@@ -151,6 +152,10 @@ class _FullscreenContent extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      ListeningNotice(
+                        state: state,
+                        margin: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                      ),
                       _SeekBar(state: state, total: total, tokens: t),
                       const SizedBox(height: 12),
                       _FullscreenControls(
@@ -640,7 +645,9 @@ class _AudioContentButton extends StatelessWidget {
     final surah = state.surahNumber;
     final target = reciter.modes.firstWhere((mode) => mode != state.mode);
 
-    if (needsWolofArchive(reciter.id, target) && surah != null) {
+    if (!player.listensAtOnce &&
+        needsWolofArchive(reciter.id, target) &&
+        surah != null) {
       final wolof = await context.read<AudioManagementCubit>().missingWolof(
         reciter.id,
         surah,
@@ -896,7 +903,9 @@ class _SeekBar extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  _formatDuration(state.position),
+                  state.isSeekReady || state.position > Duration.zero
+                      ? _formatDuration(state.position)
+                      : '--:--',
                   style: TextStyle(
                     color: t.muted,
                     fontSize: 12,

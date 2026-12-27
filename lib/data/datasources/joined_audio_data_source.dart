@@ -153,7 +153,8 @@ class JoinedAudioDataSource {
     Directory(folder).createSync(recursive: true);
     final statusFile = File(p.join(folder, _statusFileName));
     final known = _readStatus(statusFile, version);
-    final status = <String, List<int>>{};
+    // A surah may be joined a few verses at a time, as they come.
+    final status = {...known};
     final files = <String>[];
 
     for (final (:recitation, :wolof) in sources) {

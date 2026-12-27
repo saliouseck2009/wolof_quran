@@ -739,6 +739,38 @@ Le wolof (`wolof-imamsarr-v1`) reste. Les copies déjà téléchargées ne se re
 
 **Pas vérifié** : les vrais téléphones, dont l'iPhone 13 verrouillé, plus strict que le simulateur ; le délai du premier son, que E1 ne mesure pas ; le vrai réseau.
 
+### E2 : toucher « Écouter » suffit (27/12)
+
+Contrats 1, 2 et 4 codés. Clé du Gist `auto_download` : ouverte sauf si elle vaut `false`, l'app revient alors à « Télécharger d'abord ».
+
+**Où est quoi** : `ListeningService` relie le lecteur et le téléchargement ; `VerseFetcher` télécharge les versets, un groupe de voisins par requête ; `VerseArchiveDataSource` lit dans les archives ; `SurahFilesStore` tient les manifestes. Les écrans passent par `presentation/utils/listening.dart`.
+
+**Délai du premier son**, cache vide, émulateur Android sur le réseau de l'ordinateur (limite fixée : 3 s) :
+
+| Cas | Délai |
+|---|---|
+| Al-Baqara, Imam Sarr | 1,1 s |
+| Al-Baqara, Basfar et le wolof | 1,5 s |
+| Sourates 12 et 56, Imam Sarr | 1,1 s et 1,5 s |
+| Sourate 6, 17, 18 ou 79, page ouverte depuis 2 s | 0,2 à 1,0 s |
+
+Les premières mesures montaient à 3,2 s et 4,3 s (7,6 s une fois), avec l'ordinateur chargé. En Wi-Fi, l'app lit maintenant le sommaire de l'archive (64 Ko) à l'ouverture de la page.
+
+**Vérifié avec les vraies archives** :
+- le sommaire des 342 archives en ligne se lit, tous les versets y sont ;
+- sourates 2 et 112 : les fichiers du téléphone sont identiques aux originaux ;
+- Al-Baqara coupée par le mode avion après 20 versets : ce qui est là se joue, l'app tuée puis rouverte aussi, et le téléchargement reprend seul au retour du réseau ;
+- pause pendant l'attente : le verset arrive et ne démarre pas ;
+- données mobiles : question avec le poids, réponse retenue, réglage dans « Paramètres du Coran » ;
+- « Télécharger » pendant l'écoute ; un verset seul ne prend que ce verset.
+
+**Trouvé et corrigé pendant l'essai** :
+- le téléphone presque plein vide lui-même le dossier temporaire où l'app colle le Coran et le wolof : le son s'arrêtait. L'app refait les fichiers, sans connexion, et le verset recommence ;
+- la barre du petit lecteur paraissait pleine, et le temps écoulé était faux après un saut, tant que des versets manquaient ;
+- la page audio téléchargeait la Fatiha d'elle-même et la marquait « choisie ». Elle ne le fait plus quand l'écoute est directe.
+
+**Pas vérifié** : l'iPhone, même simulé, pour E2 ; les vrais téléphones ; la vraie 4G. C'est l'essai de E6.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

@@ -11,13 +11,13 @@ import 'package:path/path.dart' as p;
 import 'package:quran/quran.dart' as quran;
 import '../../core/services/verse_video_builder.dart';
 import '../../core/utils/mp3_duration_parser.dart';
-import '../../domain/entities/audio_catalog.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../datasources/audio_data_source.dart';
 import 'audio_catalog_data_source.dart';
 import 'corrected_audio_data_source.dart';
+import 'surah_files_store.dart';
 
 /// Local implementation of AudioDataSource for downloading and managing audio files
 class AudioLocalDataSource implements AudioDataSource {
@@ -50,12 +50,64 @@ class AudioLocalDataSource implements AudioDataSource {
   final Map<String, (String, int)> _waiting = {};
   Future<void>? _interruptedFinished;
 
+  /// What each folder holds, and what it should.
+  late final SurahFilesStore files = SurahFilesStore(getSurahAudioPath);
+
+  /// Downloads only the verses that are missing. Returns false when the app
+  /// may not: the whole archive is then downloaded.
+  final Future<bool> Function(
+    String archiveId,
+    int surahNumber, {
+    void Function(double progress)? onProgress,
+  })?
+  _fetchMissing;
+
+  /// Before the files of a surah are replaced or deleted.
+  final void Function(String archiveId, int surahNumber)? _onReplacing;
+
+  /// Whether a surah that lacks a verse is read as if nothing was there.
+  final bool Function()? _isWholeRequired;
+
   AudioLocalDataSource(
     this._dio, {
     AudioCatalogDataSource? catalog,
     bool Function(String reciterId, int surahNumber)? isInUse,
+    Future<bool> Function(
+      String archiveId,
+      int surahNumber, {
+      void Function(double progress)? onProgress,
+    })?
+    fetchMissing,
+    void Function(String archiveId, int surahNumber)? onReplacing,
+    bool Function()? isWholeRequired,
   }) : _catalog = catalog,
-       _isInUse = isInUse;
+       _isInUse = isInUse,
+       _fetchMissing = fetchMissing,
+       _onReplacing = onReplacing,
+       _isWholeRequired = isWholeRequired;
+
+  /// Where a surah is online, null when it is not.
+  Future<({String url, int? bytes, int? version})?> addressOf(
+    String archiveId,
+    int surahNumber,
+  ) async {
+    if (archiveId == imamSarrId || _catalog == null) {
+      final name = surahNumber.toString().padLeft(3, '0');
+      return (
+        url: '$_baseUrl/$archiveId/$name.zip',
+        bytes: null,
+        version: null,
+      );
+    }
+    final archive = (await _catalog.load()).byId(archiveId);
+    final surah = archive?.surahs[surahNumber];
+    if (archive == null || surah == null) return null;
+    return (
+      url: archive.urlOf(surahNumber),
+      bytes: surah.bytes,
+      version: surah.version,
+    );
+  }
 
   /// The files already there keep working until the new ones are complete:
   /// the archive is extracted next to them, then both folders are swapped. A
@@ -68,6 +120,10 @@ class AudioLocalDataSource implements AudioDataSource {
   }) async {
     await finishInterruptedReplacements();
     final replacing = await isSurahAudioDownloaded(reciterId, surahNumber);
+    if (!replacing &&
+        await _keepWhatCameByItself(reciterId, surahNumber, onProgress)) {
+      return;
+    }
     final surahPath = await getSurahAudioPath(reciterId, surahNumber);
     final preparing = Directory('$surahPath$_preparingSuffix');
     final ready = Directory('$surahPath$_readySuffix');
@@ -76,18 +132,10 @@ class AudioLocalDataSource implements AudioDataSource {
     try {
       // Create URL for the ZIP file
       final surahString = surahNumber.toString().padLeft(3, '0');
-      final AudioArchive? archive;
-      if (reciterId == imamSarrId || _catalog == null) {
-        archive = null;
-      } else {
-        archive = (await _catalog.load()).byId(reciterId);
-        if (archive?.surahs[surahNumber] == null) {
-          throw StateError('Surah $surahNumber of $reciterId is not online');
-        }
+      final address = await addressOf(reciterId, surahNumber);
+      if (address == null) {
+        throw StateError('Surah $surahNumber of $reciterId is not online');
       }
-      final url =
-          archive?.urlOf(surahNumber) ??
-          '$_baseUrl/$reciterId/$surahString.zip';
 
       await _deleteDirectory(preparing);
       preparing.createSync(recursive: true);
@@ -98,7 +146,7 @@ class AudioLocalDataSource implements AudioDataSource {
       zipFile = File(zipFilePath);
 
       await _dio.download(
-        url,
+        address.url,
         zipFilePath,
         onReceiveProgress: (received, total) {
           if (total != -1 && onProgress != null) {
@@ -110,11 +158,21 @@ class AudioLocalDataSource implements AudioDataSource {
 
       // Extract the ZIP file
       await compute(_extractAudioFiles, (zipFilePath, preparing.path));
+      await SurahFilesStore.describe(
+        preparing.path,
+        surahNumber,
+        source: address.url,
+        version: address.version,
+        keepFor: {
+          ...?(await files.read(reciterId, surahNumber))?.keepFor,
+          ...await keepersOf(reciterId, surahNumber),
+        },
+      );
       final sortedFiles = await _getSortedAyahFiles(preparing);
       if (sortedFiles.isEmpty) {
         throw FormatException('No verse in the archive of surah $surahNumber');
       }
-      if (replacing || archive != null) {
+      if (replacing || address.version != null) {
         _checkVerses(reciterId, surahNumber, preparing, sortedFiles);
       }
 
@@ -133,7 +191,7 @@ class AudioLocalDataSource implements AudioDataSource {
       if (_mustWait(reciterId, surahNumber, surahPath)) {
         _waiting[surahPath] = (reciterId, surahNumber);
       } else {
-        await _putReadyFilesInPlace(surahPath);
+        await _replace(reciterId, surahNumber);
       }
 
       // Update download status
@@ -141,8 +199,9 @@ class AudioLocalDataSource implements AudioDataSource {
         reciterId,
         surahNumber,
         true,
-        version: archive?.surahs[surahNumber]?.version,
+        version: address.version,
       );
+      await _keepWolofFor(reciterId, surahNumber);
     } catch (e) {
       _waiting.remove(surahPath);
       await _deleteDirectory(ready);
@@ -160,6 +219,94 @@ class AudioLocalDataSource implements AudioDataSource {
         log('Archive not deleted: $e');
       }
     }
+  }
+
+  /// « Télécharger », for a surah that the app may have begun to fetch by
+  /// itself: only what is missing is downloaded, and no file moves. Returns
+  /// false when the whole archive must be downloaded.
+  Future<bool> _keepWhatCameByItself(
+    String reciterId,
+    int surahNumber,
+    void Function(double progress)? onProgress,
+  ) async {
+    final isFetched =
+        await _fetchMissing?.call(
+          reciterId,
+          surahNumber,
+          onProgress: onProgress,
+        ) ??
+        false;
+    var manifest = await files.read(reciterId, surahNumber);
+    if (!(manifest?.isComplete ?? false)) {
+      if (!isFetched) return false;
+      throw FileSystemException('Surah $surahNumber is not complete');
+    }
+    final keepers = await keepersOf(reciterId, surahNumber);
+    manifest = await files.updateKeepFor(
+      reciterId,
+      surahNumber,
+      (former) => {...former, ...keepers},
+    );
+    await _updateDownloadStatus(
+      reciterId,
+      surahNumber,
+      true,
+      version: manifest?.version,
+    );
+    await _keepWolofFor(reciterId, surahNumber);
+    return true;
+  }
+
+  /// For whom the person keeps a surah. The Wolof is shared by the reciters
+  /// whose recitation is downloaded.
+  Future<Set<String>> keepersOf(String archiveId, int surahNumber) async {
+    if (archiveId != wolofArchiveId) return {archiveId};
+    final reciters = {
+      for (final id in await _otherReciters())
+        if (await isSurahAudioDownloaded(id, surahNumber)) id,
+    };
+    return reciters.isEmpty ? {wolofArchiveId} : reciters;
+  }
+
+  /// The Wolof already there is now kept for this reciter too.
+  Future<void> _keepWolofFor(String reciterId, int surahNumber) async {
+    if (reciterId == imamSarrId ||
+        reciterId == wolofArchiveId ||
+        !await isSurahAudioDownloaded(wolofArchiveId, surahNumber)) {
+      return;
+    }
+    await files.updateKeepFor(
+      wolofArchiveId,
+      surahNumber,
+      (former) => {...former, reciterId},
+    );
+  }
+
+  /// This reciter does not need the Wolof of a surah any more. Returns whether
+  /// it no longer counts as downloaded: it goes with the last reciter who has
+  /// something of this surah, even fetched by the app itself.
+  Future<bool> releaseWolof(String reciterId, int surahNumber) async {
+    var isDownloadedForOther = false;
+    var isUsed = false;
+    for (final id in await _otherReciters()) {
+      if (id == reciterId) continue;
+      if (await isSurahAudioDownloaded(id, surahNumber)) {
+        isDownloadedForOther = true;
+      }
+      if ((await versesThere(id, surahNumber)).isNotEmpty) isUsed = true;
+    }
+    await files.updateKeepFor(wolofArchiveId, surahNumber, (former) {
+      final others = {...former}..remove(reciterId);
+      if (!isDownloadedForOther) others.remove(wolofArchiveId);
+      return others;
+    });
+    if (isDownloadedForOther) return false;
+    if (isUsed) {
+      await _updateDownloadStatus(wolofArchiveId, surahNumber, false);
+    } else {
+      await deleteSurahAudio(wolofArchiveId, surahNumber);
+    }
+    return true;
   }
 
   /// Files that replace others must hold every verse, in their corrected
@@ -201,7 +348,7 @@ class AudioLocalDataSource implements AudioDataSource {
       if (_mustWait(reciterId, surahNumber, surahPath)) continue;
       if (_waiting.remove(surahPath) == null) continue;
       try {
-        await _putReadyFilesInPlace(surahPath);
+        await _replace(reciterId, surahNumber);
       } on FileSystemException catch (e) {
         // The former files are still there, and the message comes back.
         log('Audio of surah $surahNumber not replaced: $e');
@@ -213,6 +360,11 @@ class AudioLocalDataSource implements AudioDataSource {
   bool _mustWait(String reciterId, int surahNumber, String surahPath) =>
       Directory(surahPath).existsSync() &&
       (_isInUse?.call(reciterId, surahNumber) ?? false);
+
+  Future<void> _replace(String reciterId, int surahNumber) {
+    _onReplacing?.call(reciterId, surahNumber);
+    return files.replacing(reciterId, surahNumber, _putReadyFilesInPlace);
+  }
 
   /// Nothing can run between the two renames, and [finishInterruptedReplacements]
   /// repairs an app killed there.
@@ -313,22 +465,33 @@ class AudioLocalDataSource implements AudioDataSource {
 
   /// The version of the archive these files came from, null when it had none.
   Future<int?> receivedVersion(String reciterId, int surahNumber) async {
+    final manifest = await files.read(reciterId, surahNumber);
+    if (manifest != null) return manifest.version;
     final entry = (await _getDownloadStatusMap(reciterId))['$surahNumber'];
     return entry is Map ? entry['version'] as int? : null;
   }
 
-  /// Whether a reciter other than Imam Sarr has this surah on the phone, and
-  /// so may need its Wolof.
-  Future<bool> hasOtherReciter(int surahNumber) async {
+  /// The reciters other than Imam Sarr who have a folder: they may need the
+  /// Wolof.
+  Future<List<String>> _otherReciters() async {
     final appDocDir = await getApplicationDocumentsDirectory();
     final audioDir = Directory(p.join(appDocDir.path, folderName));
-    if (!audioDir.existsSync()) return false;
-    for (final folder in audioDir.listSync().whereType<Directory>()) {
-      final id = p.basename(folder.path);
-      if (id == imamSarrId || id == wolofArchiveId) continue;
-      if (await isSurahAudioDownloaded(id, surahNumber)) return true;
-    }
-    return false;
+    if (!audioDir.existsSync()) return const [];
+    return [
+      for (final folder in audioDir.listSync().whereType<Directory>())
+        if (p.basename(folder.path) case final id
+            when id != imamSarrId && id != wolofArchiveId)
+          id,
+    ];
+  }
+
+  /// The surahs that have a folder, whole or not.
+  Future<List<int>> surahFolders(String archiveId) async {
+    final directory = await _getReciterDirectory(archiveId);
+    return [
+      for (final folder in directory.listSync().whereType<Directory>())
+        ?int.tryParse(p.basename(folder.path)),
+    ]..sort();
   }
 
   @override
@@ -356,6 +519,21 @@ class AudioLocalDataSource implements AudioDataSource {
     int surahNumber,
   ) async {
     await finishInterruptedReplacements();
+    final manifest = await files.read(reciterId, surahNumber);
+    if (manifest != null && !manifest.isComplete) return [];
+    final audios = await versesThere(reciterId, surahNumber);
+    if (manifest == null && (_isWholeRequired?.call() ?? false)) {
+      final verses = {for (final audio in audios) audio.ayahNumber};
+      for (var ayah = 1; ayah <= quran.getVerseCount(surahNumber); ayah++) {
+        if (!verses.contains(ayah)) return [];
+      }
+    }
+    return audios;
+  }
+
+  /// The verses that can be played now, even when others are missing.
+  Future<List<AyahAudio>> versesThere(String reciterId, int surahNumber) async {
+    await finishInterruptedReplacements();
     final surahPath = await getSurahAudioPath(reciterId, surahNumber);
     final surahDir = Directory(surahPath);
 
@@ -363,12 +541,40 @@ class AudioLocalDataSource implements AudioDataSource {
       return [];
     }
 
-    final files = await _getSortedAyahFiles(surahDir);
-    final durationsMs = await _readDurationsCacheMs(surahDir, files);
+    final manifest = await files.read(reciterId, surahNumber);
+    if (manifest != null &&
+        manifest.verses.values.every((verse) => verse.milliseconds != null)) {
+      return [
+        for (final ayah in manifest.verses.keys.toList()..sort())
+          AyahAudio(
+            surahNumber: surahNumber,
+            ayahNumber: ayah,
+            reciterId: reciterId,
+            localPath: p.join(
+              surahPath,
+              SurahFilesStore.fileName(surahNumber, ayah),
+            ),
+            duration: Duration(
+              milliseconds: manifest.verses[ayah]!.milliseconds!,
+            ),
+          ),
+      ];
+    }
+
+    final audioPaths = [
+      for (final file in await _getSortedAyahFiles(surahDir))
+        // A file without its line belongs to another version.
+        if (manifest?.verses.containsKey(
+              _extractAyahNumberFromPath(file.path),
+            ) ??
+            true)
+          file,
+    ];
+    final durationsMs = await _readDurationsCacheMs(surahDir, audioPaths);
     final audioFiles = <AyahAudio>[];
 
-    for (var index = 0; index < files.length; index++) {
-      final file = files[index];
+    for (var index = 0; index < audioPaths.length; index++) {
+      final file = audioPaths[index];
       final ayahNumber = _extractAyahNumberFromPath(file.path);
       if (ayahNumber == null) {
         continue;
@@ -417,12 +623,13 @@ class AudioLocalDataSource implements AudioDataSource {
     final surahDir = Directory(surahPath);
 
     _waiting.remove(surahPath);
-    for (final suffix in [_preparingSuffix, _readySuffix, _replacedSuffix]) {
-      await _deleteDirectory(Directory('$surahPath$suffix'));
-    }
-    if (surahDir.existsSync()) {
-      await surahDir.delete(recursive: true);
-    }
+    _onReplacing?.call(reciterId, surahNumber);
+    await files.replacing(reciterId, surahNumber, (_) async {
+      for (final suffix in [_preparingSuffix, _readySuffix, _replacedSuffix]) {
+        await _deleteDirectory(Directory('$surahPath$suffix'));
+      }
+      if (surahDir.existsSync()) await surahDir.delete(recursive: true);
+    });
 
     // Update download status
     await _updateDownloadStatus(reciterId, surahNumber, false);
@@ -575,6 +782,11 @@ class AudioLocalDataSource implements AudioDataSource {
     final surahPath = await getSurahAudioPath(reciterId, surahNumber);
     final surahDir = Directory(surahPath);
     if (!surahDir.existsSync()) {
+      return;
+    }
+
+    final known = await versesThere(reciterId, surahNumber);
+    if (known.every((audio) => (audio.duration?.inMilliseconds ?? 0) > 0)) {
       return;
     }
 

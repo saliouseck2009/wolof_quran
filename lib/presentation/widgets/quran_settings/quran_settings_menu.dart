@@ -5,6 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/audio_availability_cubit.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../settings/settings_choice_menu_item.dart';
+import '../settings/mobile_data_settings_item.dart';
 import '../settings/settings_menu_item.dart';
 
 class QuranSettingsMenu extends StatelessWidget {
@@ -40,7 +41,8 @@ class QuranSettingsMenu extends StatelessWidget {
           title: localizations.translationSettings,
           subtitle: localizations.currentTranslation,
           value: currentTranslationValue,
-          selected: currentTranslationOption ??
+          selected:
+              currentTranslationOption ??
               QuranSettingsCubit.availableTranslations.first,
           choices: [
             for (final option in QuranSettingsCubit.availableTranslations)
@@ -118,6 +120,10 @@ class QuranSettingsMenu extends StatelessWidget {
             );
           },
         ),
+        if (MobileDataSettingsItem.isAvailable) ...[
+          const SizedBox(height: 16),
+          const MobileDataSettingsItem(),
+        ],
       ],
     );
   }

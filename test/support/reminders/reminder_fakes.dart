@@ -125,13 +125,13 @@ ReminderServices fakeReminderServices({
   FakeReminderRepository? repository,
   FakeReminderRules? rules,
   FakeReminderAudio? audio,
-  Future<bool> Function(BuildContext, int)? offerTafsirDownload,
+  Future<bool> Function(BuildContext, int, Set<int>)? offerTafsirDownload,
 }) => ReminderServices(
   repository: repository ?? FakeReminderRepository(),
   rules: rules ?? FakeReminderRules(),
   audio: audio ?? FakeReminderAudio(),
   today: () => '2026-12-19',
-  offerTafsirDownload: offerTafsirDownload ?? (_, _) async => false,
+  offerTafsirDownload: offerTafsirDownload ?? (_, _, _) async => false,
 );
 
 /// The app around a reminder screen, in [locale], optionally narrow and

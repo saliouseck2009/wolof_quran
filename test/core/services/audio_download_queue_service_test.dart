@@ -206,7 +206,7 @@ class _InMemoryDownloadQueueRepository implements DownloadQueueRepository {
 
 class _FakeAudioRepository implements AudioRepository {
   @override
-  Future<bool> hasOtherReciter(int surahNumber) async => false;
+  Future<bool> releaseWolof(String reciterId, int surahNumber) async => false;
 
   final Map<int, int> failuresLeftBySurah;
   final List<int> downloadCalls = <int>[];

@@ -152,7 +152,7 @@ void main() {
                 reminders: const [reminder945],
               ),
               audio: FakeReminderAudio(tafsirDownloaded: false),
-              offerTafsirDownload: (_, surah) async {
+              offerTafsirDownload: (_, surah, _) async {
                 offered.add(surah);
                 return false;
               },

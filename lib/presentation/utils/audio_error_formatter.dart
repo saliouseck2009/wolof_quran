@@ -1,4 +1,6 @@
+import '../../domain/entities/arriving_audio.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'listening.dart';
 
 /// Maps technical audio/download errors to localized, user-friendly messages.
 String formatAudioError(String error, AppLocalizations localizations) {
@@ -8,6 +10,15 @@ String formatAudioError(String error, AppLocalizations localizations) {
   final lower = trimmed.toLowerCase();
   if (lower.contains('download_in_progress')) {
     return localizations.downloadInProgress;
+  }
+  if (lower.startsWith('fetchexception')) {
+    for (final block in FetchBlock.values) {
+      if (lower.contains(': ${block.name.toLowerCase()}')) {
+        return block == FetchBlock.offline
+            ? localizations.checkInternetConnection
+            : fetchBlockMessage(localizations, block);
+      }
+    }
   }
   const dio404Signature =
       'status code of 404 and requestoptions.validatestatus';

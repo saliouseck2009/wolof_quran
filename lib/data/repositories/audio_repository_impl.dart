@@ -24,8 +24,8 @@ class AudioRepositoryImpl implements AudioRepository {
   final Future<int?> Function(String archiveId, int surahNumber)?
   receivedVersion;
 
-  /// See `AudioLocalDataSource.hasOtherReciter`.
-  final Future<bool> Function(int surahNumber)? otherReciterHas;
+  /// See `AudioLocalDataSource.releaseWolof`.
+  final Future<bool> Function(String reciterId, int surahNumber)? wolofReleaser;
 
   AudioRepositoryImpl(
     this.localDataSource, {
@@ -33,11 +33,13 @@ class AudioRepositoryImpl implements AudioRepository {
     this.wolofOnlyDataSource,
     this.joinedDataSource,
     this.receivedVersion,
-    this.otherReciterHas,
+    this.wolofReleaser,
   });
 
-  Future<AudioMode> _modeOf(String reciterId) async =>
+  Future<AudioMode> modeOf(String reciterId) async =>
       await reciters?.modeOf(reciterId) ?? AudioMode.arabicAndWolof;
+
+  Future<void> keepSelection() async => await reciters?.keepSelection();
 
   @override
   Future<void> downloadSurahAudio(
@@ -47,7 +49,7 @@ class AudioRepositoryImpl implements AudioRepository {
   }) async {
     // Someone who downloads for a reciter keeps him, even if the reciter
     // offered at first changes later.
-    await reciters?.keepSelection();
+    await keepSelection();
     await localDataSource.downloadSurahAudio(
       reciterId,
       surahNumber,
@@ -57,7 +59,7 @@ class AudioRepositoryImpl implements AudioRepository {
 
   @override
   Future<bool> isSurahAudioDownloaded(String reciterId, int surahNumber) async {
-    for (final id in archivesFor(reciterId, await _modeOf(reciterId))) {
+    for (final id in archivesFor(reciterId, await modeOf(reciterId))) {
       if (!await localDataSource.isSurahAudioDownloaded(id, surahNumber)) {
         return false;
       }
@@ -98,12 +100,10 @@ class AudioRepositoryImpl implements AudioRepository {
   }) async {
     final own = await localDataSource.getAyahAudios(reciterId, surahNumber);
     if (own.isEmpty) return own;
-    final heard = mode ?? await _modeOf(reciterId);
-    if (heard == AudioMode.wolofOnly) {
-      return _wolofOnly(own, surahNumber);
+    final heard = mode ?? await modeOf(reciterId);
+    if (joinedDataSource == null || !needsWolofArchive(reciterId, heard)) {
+      return asHeard(own, const [], surahNumber, heard);
     }
-    final joined = joinedDataSource;
-    if (joined == null || !needsWolofArchive(reciterId, heard)) return own;
 
     // Nothing, rather than the recitation alone: the person is asked first.
     final wolof = await localDataSource.getAyahAudios(
@@ -111,6 +111,21 @@ class AudioRepositoryImpl implements AudioRepository {
       surahNumber,
     );
     if (wolof.isEmpty) return const [];
+    return asHeard(own, wolof, surahNumber, heard);
+  }
+
+  /// The files to play for these verses of a reciter: his own, or prepared
+  /// from them, and from the same verses of [wolof].
+  Future<List<AyahAudio>> asHeard(
+    List<AyahAudio> own,
+    List<AyahAudio> wolof,
+    int surahNumber,
+    AudioMode heard,
+  ) async {
+    final AyahAudio(:reciterId) = own.first;
+    if (heard == AudioMode.wolofOnly) return _wolofOnly(own, surahNumber);
+    final joined = joinedDataSource;
+    if (joined == null || !needsWolofArchive(reciterId, heard)) return own;
     return joined.joined(
       own,
       wolof,
@@ -137,7 +152,7 @@ class AudioRepositoryImpl implements AudioRepository {
 
   @override
   Future<void> warmUpAyahDurations(String reciterId, int surahNumber) async {
-    for (final id in archivesFor(reciterId, await _modeOf(reciterId))) {
+    for (final id in archivesFor(reciterId, await modeOf(reciterId))) {
       await localDataSource.warmUpAyahDurations(id, surahNumber);
     }
   }
@@ -159,6 +174,6 @@ class AudioRepositoryImpl implements AudioRepository {
   }
 
   @override
-  Future<bool> hasOtherReciter(int surahNumber) async =>
-      await otherReciterHas?.call(surahNumber) ?? false;
+  Future<bool> releaseWolof(String reciterId, int surahNumber) async =>
+      await wolofReleaser?.call(reciterId, surahNumber) ?? false;
 }

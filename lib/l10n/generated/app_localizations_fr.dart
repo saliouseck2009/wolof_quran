@@ -2598,4 +2598,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareVideoWithImamSarr => 'Vidéo avec Imam Sarr';
+
+  @override
+  String get preparingAudio => 'Préparation de l\'audio…';
+
+  @override
+  String get mobileDataListenTitle => 'Écouter sans Wi-Fi';
+
+  @override
+  String mobileDataListenMessage(int megabytes) {
+    return '$megabytes Mo vont passer par vos données mobiles.';
+  }
+
+  @override
+  String get mobileDataListenNote =>
+      'Au-dessus de 20 Mo, l\'application vous redemandera. Ce choix se change dans les réglages du Coran.';
+
+  @override
+  String get listeningNeedsConnection =>
+      'Il faut une connexion pour écouter la suite.';
+
+  @override
+  String get listeningNeedsMobileData =>
+      'Cet audio n\'est pas encore sur votre téléphone, et le Wi-Fi n\'est pas disponible.';
+
+  @override
+  String listeningNextOnMobileData(int megabytes) {
+    return 'La suite demande $megabytes Mo de données mobiles.';
+  }
+
+  @override
+  String get mobileDataSetting => 'Écouter avec les données mobiles';
+
+  @override
+  String get mobileDataSettingSubtitle =>
+      'Sans Wi-Fi, demander seulement au-dessus de 20 Mo';
 }

@@ -25,6 +25,8 @@ import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_mini_player_cubit.dart';
 import '../utils/audio_error_formatter.dart';
 import '../utils/download_network_guard.dart';
+import '../utils/listening.dart';
+import '../widgets/audio/opening_indicator.dart';
 import '../widgets/audio_download_to_play_modal.dart';
 import '../widgets/corrected_audio_notice.dart';
 import '../widgets/snackbar.dart';
@@ -466,6 +468,8 @@ class _SurahAudioListBody extends StatelessWidget {
     BuildContext context,
     ReciterChaptersLoaded chaptersState,
   ) async {
+    // Something can be heard at once: nothing to download in advance.
+    if (listensAtOnce(context)) return;
     if (chaptersState.downloadedSurahNumbers.isNotEmpty) {
       return;
     }
@@ -878,7 +882,9 @@ class _SurahTrackTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: isDownloaded ? () => _play(context) : null,
+          onTap: isDownloaded || isAvailableRemotely && listensAtOnce(context)
+              ? () => _play(context)
+              : null,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             child: Row(
@@ -889,12 +895,18 @@ class _SurahTrackTile extends StatelessWidget {
                   height: 42,
                   child: isPlaying
                       ? _EqualizerBadge(color: accentColor)
-                      : _NumberBadge(
-                          number: surahNumber,
-                          isDownloaded: isDownloaded,
-                          isNowPlaying: isNowPlaying,
-                          accentColor: accentColor,
-                          colorScheme: colorScheme,
+                      : OpeningIndicator(
+                          reciterId: reciterId,
+                          surahNumber: surahNumber,
+                          size: 24,
+                          color: accentColor,
+                          child: _NumberBadge(
+                            number: surahNumber,
+                            isDownloaded: isDownloaded,
+                            isNowPlaying: isNowPlaying,
+                            accentColor: accentColor,
+                            colorScheme: colorScheme,
+                          ),
                         ),
                 ),
 
@@ -990,6 +1002,15 @@ class _SurahTrackTile extends StatelessWidget {
   }
 
   Future<void> _play(BuildContext context, {AudioMode? mode}) async {
+    if (listensAtOnce(context)) {
+      return listenToSurah(
+        context,
+        reciterId: reciterId,
+        surahNumber: surahNumber,
+        surahName: surahNameTranslated,
+        expanded: true,
+      );
+    }
     final audioMgmt = context.read<AudioManagementCubit>();
     await audioMgmt.loadAyahAudios(reciterId, surahNumber, mode: mode);
     if (!context.mounted) return;
@@ -1026,12 +1047,14 @@ class _SurahTrackTile extends StatelessWidget {
     }
 
     // Only the Wolof is missing: the recitation can be heard already.
-    final wolof = await context.read<AudioManagementCubit>().missingWolof(
-      reciterId,
-      surahNumber,
-    );
+    final isWolofMissing =
+        !listensAtOnce(context) &&
+        (await context.read<AudioManagementCubit>().missingWolof(
+          reciterId,
+          surahNumber,
+        )).isMissing;
     if (!context.mounted) return;
-    if (wolof.isMissing) {
+    if (isWolofMissing) {
       final choice = await showAudioDownloadToPlayModal(
         context: context,
         reciterId: reciterId,

@@ -707,5 +707,14 @@
   "shareVideoArabicKept": "L'arabe n'a pas pu être retiré de tous ces versets : il restera dans la vidéo.",
   "shareVideoArabicOnly": "Vidéo en arabe seul",
   "shareVideoVoiceNotAllowed": "Le partage en vidéo n'est pas permis avec la voix de {name}. Vous pouvez partager l'image, ou faire la vidéo avec l'audio d'Imam Sarr.",
-  "shareVideoWithImamSarr": "Vidéo avec Imam Sarr"
+  "shareVideoWithImamSarr": "Vidéo avec Imam Sarr",
+  "preparingAudio": "Préparation de l'audio…",
+  "mobileDataListenTitle": "Écouter sans Wi-Fi",
+  "mobileDataListenMessage": "{megabytes} Mo vont passer par vos données mobiles.",
+  "mobileDataListenNote": "Au-dessus de 20 Mo, l'application vous redemandera. Ce choix se change dans les réglages du Coran.",
+  "listeningNeedsConnection": "Il faut une connexion pour écouter la suite.",
+  "listeningNeedsMobileData": "Cet audio n'est pas encore sur votre téléphone, et le Wi-Fi n'est pas disponible.",
+  "listeningNextOnMobileData": "La suite demande {megabytes} Mo de données mobiles.",
+  "mobileDataSetting": "Écouter avec les données mobiles",
+  "mobileDataSettingSubtitle": "Sans Wi-Fi, demander seulement au-dessus de 20 Mo"
 }

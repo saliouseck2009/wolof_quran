@@ -12,18 +12,29 @@ import 'reminder_services.dart';
 import 'reminder_texts.dart';
 
 /// FunRappelTafsir: the Wolof tafsir of the card's verses, verse by verse.
-/// When the surah is not downloaded, the app's usual download window opens
-/// first (Q8).
+/// Those that are not on the phone are fetched first, or the app's usual
+/// download window opens (Q8).
 Future<void> showReminderTafsirSheet(
   BuildContext context, {
   required ReminderCard card,
   required ReminderServices services,
 }) async {
-  final first = await services.audio.tafsirFile(card.surah, card.startAyah);
+  final ayahs = {
+    for (var ayah = card.startAyah; ayah <= card.endAyah; ayah++) ayah,
+  };
+  final files = await Future.wait([
+    for (final ayah in ayahs) services.audio.tafsirFile(card.surah, ayah),
+  ]);
   if (!context.mounted) return;
-  if (first == null) {
-    final downloaded = await services.offerTafsirDownload(context, card.surah);
-    if (!downloaded || !context.mounted) return;
+  if (files.contains(null)) {
+    final isThere = await services.offerTafsirDownload(
+      context,
+      card.surah,
+      ayahs,
+    );
+    if (!context.mounted) return;
+    // What is there can be heard all the same.
+    if (!isThere && files.first == null) return;
   }
   await showModalBottomSheet<void>(
     context: context,

@@ -8,6 +8,7 @@ import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/reminder_repository.dart';
 import '../../../service_locator.dart';
 import '../../cubits/audio_availability_cubit.dart';
+import '../../utils/listening.dart';
 import '../../widgets/audio_download_to_play_modal.dart';
 import 'reminder_texts.dart';
 
@@ -28,9 +29,9 @@ class ReminderServices {
   /// Local date of today, `2026-12-19`.
   final String Function() today;
 
-  /// Offers to download the Wolof tafsir of a surah, as everywhere in the
-  /// app; true once it is there.
-  final Future<bool> Function(BuildContext context, int surah)
+  /// Fetches the Wolof tafsir of these verses, or offers to download their
+  /// surah, as everywhere in the app; true once it is there.
+  final Future<bool> Function(BuildContext context, int surah, Set<int> ayahs)
   offerTafsirDownload;
 
   static ReminderServices get registered => ReminderServices(
@@ -44,9 +45,19 @@ class ReminderServices {
   static Future<bool> _offerTafsirDownload(
     BuildContext context,
     int surah,
+    Set<int> ayahs,
   ) async {
     // The explanation in Wolof, whoever recites the Quran in the app.
     const reciterId = imamSarrId;
+    if (listensAtOnce(context)) {
+      final files = await fetchVerses(
+        context,
+        reciterId: reciterId,
+        surahNumber: surah,
+        ayahs: ayahs,
+      );
+      return files != null;
+    }
     var remote = true;
     try {
       remote = context.read<AudioAvailabilityCubit>().state.isSurahAvailable(

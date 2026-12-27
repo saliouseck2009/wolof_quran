@@ -16,7 +16,7 @@ import 'package:wolof_quran/presentation/widgets/ayah_range_play_sheet.dart';
 
 class _FakeAudioRepository implements AudioRepository {
   @override
-  Future<bool> hasOtherReciter(int surahNumber) async => false;
+  Future<bool> releaseWolof(String reciterId, int surahNumber) async => false;
 
   final Map<int, List<int>> ayahsBySurah;
 

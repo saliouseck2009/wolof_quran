@@ -7,6 +7,7 @@ import '../../../core/layout/content_constraint.dart';
 import '../../cubits/audio_management_cubit.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_detail_cubit.dart';
+import '../../cubits/surah_mini_player_cubit.dart';
 import '../go_to_verse_dialog.dart';
 import 'surah_ayahs_list.dart';
 import 'surah_basmala_widget.dart';
@@ -101,6 +102,12 @@ class _SurahDetailContentState extends State<SurahDetailContent> {
     final quranSettingsState = quranSettingsCubit.state;
 
     final reciterId = quranSettingsState.selectedReciter?.id;
+    if (reciterId != null) {
+      context.read<SurahMiniPlayerCubit?>()?.prepareSurah(
+        reciterId,
+        widget.surahNumber,
+      );
+    }
     // Putting two voices together takes room and time: only to be heard.
     if (reciterId != null && !quranSettingsState.needsWolofOf(reciterId)) {
       audioManagementCubit.loadAyahAudios(reciterId, widget.surahNumber);

@@ -127,7 +127,7 @@ class _App {
         isInUse: (reciter, surah) => inPlayer.contains((reciter, surah)),
       ),
       receivedVersion: files.receivedVersion,
-      otherReciterHas: files.hasOtherReciter,
+      wolofReleaser: files.releaseWolof,
     );
     archives = DownloadRepositoryImpl(DatabaseHelper());
     downloads = HeardSurahsRepository(archives, reciters.modeOf);

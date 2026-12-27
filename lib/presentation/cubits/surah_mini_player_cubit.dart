@@ -2,14 +2,17 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
 import '../../core/services/audio_player_service.dart';
+import '../../core/services/listening_service.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../../domain/entities/ayah_range.dart';
 import '../../domain/repositories/audio_repository.dart';
+import '../../domain/entities/arriving_audio.dart';
 import '../../domain/repositories/download_repository.dart';
 import 'quran_settings_cubit.dart';
 
@@ -41,6 +44,9 @@ class SurahMiniPlayerState extends Equatable {
   final PlaybackMode playbackMode;
   final int shuffleHistoryDepth;
 
+  /// Set while verses of this surah are missing.
+  final ListeningStatus? listening;
+
   const SurahMiniPlayerState({
     this.uiState = SurahMiniPlayerUiState.hidden,
     this.reciterId,
@@ -54,6 +60,7 @@ class SurahMiniPlayerState extends Equatable {
     this.mode = AudioMode.arabicAndWolof,
     this.playbackMode = PlaybackMode.off,
     this.shuffleHistoryDepth = 0,
+    this.listening,
   });
 
   bool get hasActiveSurah => reciterId != null && surahNumber != null;
@@ -108,6 +115,7 @@ class SurahMiniPlayerState extends Equatable {
     AudioMode? mode,
     PlaybackMode? playbackMode,
     int? shuffleHistoryDepth,
+    ListeningStatus? Function()? listening,
     bool clearTrack = false,
   }) {
     return SurahMiniPlayerState(
@@ -123,6 +131,7 @@ class SurahMiniPlayerState extends Equatable {
       mode: mode ?? this.mode,
       playbackMode: playbackMode ?? this.playbackMode,
       shuffleHistoryDepth: shuffleHistoryDepth ?? this.shuffleHistoryDepth,
+      listening: listening == null ? this.listening : listening(),
     );
   }
 
@@ -140,6 +149,7 @@ class SurahMiniPlayerState extends Equatable {
     mode,
     playbackMode,
     shuffleHistoryDepth,
+    listening,
   ];
 }
 
@@ -148,6 +158,11 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
   final DownloadRepository _downloadRepository;
   final AudioRepository _audioRepository;
 
+  /// Plays what is not on the phone yet. Without it, or once it is closed from
+  /// a distance, a surah must be downloaded first.
+  final ListeningService? _listening;
+
+  StreamSubscription<ListeningStatus?>? _listeningSub;
   StreamSubscription<PlayingAudioInfo?>? _audioSub;
   StreamSubscription<AudioPlayerState>? _playerStateSub;
   StreamSubscription<Duration>? _globalPositionSub;
@@ -169,10 +184,12 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     required AudioPlayerService audioPlayerService,
     required DownloadRepository downloadRepository,
     required AudioRepository audioRepository,
+    ListeningService? listening,
     int Function(int max)? randomIndexGenerator,
   }) : _audioPlayerService = audioPlayerService,
        _downloadRepository = downloadRepository,
        _audioRepository = audioRepository,
+       _listening = listening,
        _nextRandomInt = randomIndexGenerator ?? Random().nextInt,
        super(
          SurahMiniPlayerState(
@@ -194,6 +211,15 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
 
   void _listenToPlayerStreams() {
     _audioSub = _audioPlayerService.currentAudio.listen(_handleCurrentAudio);
+    _listeningSub = _listening?.status.listen((status) {
+      final wasMissing = state.listening != null;
+      emit(state.copyWith(listening: () => status));
+      // The surah may be whole now: it joins the others, and may be followed.
+      final reciterId = state.reciterId;
+      if (wasMissing && status == null && reciterId != null) {
+        unawaited(refreshQueueForReciter(reciterId));
+      }
+    });
     _playerStateSub = _audioPlayerService.playerState.listen((playerState) {
       if (_isAdvancingQueue &&
           (playerState == AudioPlayerState.stopped ||
@@ -331,6 +357,9 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     );
 
     await refreshQueueForReciter(audioInfo.reciterId);
+    // A surah whose verses were still coming when it started has nothing
+    // behind it yet.
+    if (_listening != null && !isClosed) await _topUpQueueIfNeeded();
   }
 
   Future<void> attachToCurrentPlayback({
@@ -408,6 +437,10 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         await _audioPlayerService.pause();
         break;
       case AudioPlayerState.loading:
+        // Waiting for a verse that is still coming, it loads nothing yet.
+        if (_audioPlayerService.isWaitingForVerse) {
+          await _audioPlayerService.pause();
+        }
         // Calling pause() while just_audio is loading a source interrupts the
         // platform activation and throws "Loading interrupted". Ignore the tap.
         break;
@@ -438,7 +471,12 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
   Future<void> reloadAudio() async {
     _filesVersion++;
     try {
-      await _audioPlayerService.reloadFiles(_ayahsWithDurations);
+      final listening = _listening;
+      if (listening == null) {
+        await _audioPlayerService.reloadFiles(_ayahsWithDurations);
+      } else {
+        await listening.reload(_ayahsWithDurations);
+      }
     } catch (_) {
       // The load was replaced by a newer one.
     }
@@ -468,21 +506,22 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
 
   Future<void> refreshQueueForReciter(String reciterId) async {
     final downloaded = await _downloadRepository.getDownloadedSurahs(reciterId);
-    final queue =
-        downloaded
-            .where(
-              (item) =>
-                  item.isComplete ||
-                  // Heard in Arabic this time.
-                  item.isWolofMissing &&
-                      item.surahNumber == state.surahNumber &&
-                      reciterId == state.reciterId,
-            )
-            .map((item) => item.surahNumber)
-            .toSet()
-            .toList()
-          ..sort();
+    final fetched =
+        await _listening?.completeSurahs(reciterId) ?? const <int>{};
     if (isClosed) return;
+    final queue = <int>{
+      ...fetched,
+      // Its missing verses are on their way.
+      if (state.listening?.reciterId == reciterId)
+        ?state.listening?.surahNumber,
+      for (final item in downloaded)
+        if (item.isComplete ||
+            // Heard in Arabic this time.
+            item.isWolofMissing &&
+                item.surahNumber == state.surahNumber &&
+                reciterId == state.reciterId)
+          item.surahNumber,
+    }.toList()..sort();
 
     emit(
       state.copyWith(
@@ -723,13 +762,145 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         .toList();
   }
 
+  /// Whether what is not on the phone is heard without downloading it first.
+  bool get listensAtOnce => _listening?.isOn ?? false;
+
+  /// The page of this surah was opened: it may be heard soon.
+  void prepareSurah(String reciterId, int surahNumber) =>
+      _listening?.prepare(reciterId, surahNumber);
+
+  /// The reciter and the surah about to be heard.
+  ValueListenable<(String, int)?> get opening =>
+      _listening?.opening ?? _neverOpening;
+  static final ValueNotifier<(String, int)?> _neverOpening = ValueNotifier(
+    null,
+  );
+
+  /// Why what is heard could not change with the setting.
+  Stream<FetchBlock> get listeningFailures =>
+      _listening?.failures ?? const Stream.empty();
+
+  Future<void> acceptMobileData() async => _listening?.acceptMobileData();
+
+  void retryListening() => _listening?.retry();
+
+  /// Plays a whole surah, whatever of it is on the phone. Throws a
+  /// [FetchException] when nothing can be heard.
+  Future<void> listenToSurah({
+    required String reciterId,
+    required int surahNumber,
+    required String surahName,
+    bool expanded = false,
+    AskMobileData? ask,
+  }) async {
+    final isPlayed = await _listening!.playSurah(
+      reciterId: reciterId,
+      surahNumber: surahNumber,
+      surahName: surahName,
+      ask: ask,
+    );
+    if (!isPlayed || isClosed) return;
+    await attachToCurrentPlayback(
+      expanded: expanded,
+      resetShuffleHistory: true,
+    );
+  }
+
+  /// The files of these verses, once they are all there. Null when the person
+  /// refused or gave up. Throws a [FetchException] when they cannot come.
+  Future<List<AyahAudio>?> fetchVerses(
+    String reciterId,
+    int surahNumber,
+    Set<int> ayahs, {
+    AudioMode? mode,
+    AskMobileData? ask,
+    void Function(double progress)? onProgress,
+    Future<void>? cancelled,
+  }) => _listening!.versesOf(
+    reciterId,
+    {surahNumber: ayahs},
+    mode: mode,
+    ask: ask,
+    onProgress: onProgress,
+    cancelled: cancelled,
+  );
+
+  /// The verses that are on the phone, even when others are missing.
+  Future<List<AyahAudio>> versesThere(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) => _listening!.versesThere(reciterId, surahNumber, mode: mode);
+
+  /// Plays the verses of [range] that may not be on the phone yet: as they
+  /// come when they are all in one surah, once they are there otherwise.
+  ///
+  /// Throws a [FetchException] when they cannot come.
+  Future<AyahRangePlaybackResult> listenToRange({
+    required String reciterId,
+    required AyahRange range,
+    AskMobileData? ask,
+    void Function(double progress)? onProgress,
+    Future<void>? cancelled,
+  }) async {
+    final listening = _listening!;
+    final ayahs = {
+      for (final surah in range.surahNumbers)
+        surah: {
+          for (
+            var ayah = range.firstAyahIn(surah);
+            ayah <=
+                range.lastAyahIn(surah, verseCount: quran.getVerseCount(surah));
+            ayah++
+          )
+            ayah,
+        },
+    };
+    if (ayahs.length > 1) {
+      final files = await listening.versesOf(
+        reciterId,
+        ayahs,
+        ask: ask,
+        onProgress: onProgress,
+        cancelled: cancelled,
+      );
+      if (files == null) return AyahRangePlaybackResult.superseded;
+      return playAyahRange(
+        reciterId: reciterId,
+        range: range,
+        audiosOf: (surah) => [
+          for (final audio in files)
+            if (audio.surahNumber == surah) audio,
+        ],
+      );
+    }
+
+    final translation = await QuranSettingsCubit.getCurrentTranslation();
+    final MapEntry(key: surah, value: verses) = ayahs.entries.single;
+    final isPlayed = await listening.playSurah(
+      reciterId: reciterId,
+      surahNumber: surah,
+      ayahs: verses,
+      surahName: QuranSettingsCubit.getSurahNameInTranslation(
+        surah,
+        translation,
+      ),
+      ask: ask,
+    );
+    if (!isPlayed) return AyahRangePlaybackResult.superseded;
+    await attachToCurrentPlayback(expanded: false, resetShuffleHistory: true);
+    return AyahRangePlaybackResult.started;
+  }
+
   /// Play the verses of [range] with [reciterId] through the mini player.
-  /// Every surah of the range must already be downloaded. With [mode], what is
-  /// heard differs from the setting for this time.
+  /// Every surah of the range must already be downloaded, unless [audiosOf]
+  /// gives its verses. With [mode], what is heard differs from the setting for
+  /// this time.
   Future<AyahRangePlaybackResult> playAyahRange({
     required String reciterId,
     required AyahRange range,
     AudioMode? mode,
+    List<AyahAudio> Function(int surahNumber)? audiosOf,
   }) async {
     assert(range.isValid, 'Invalid verse range: $range');
     final myToken = ++_navigationToken;
@@ -744,11 +915,12 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
       );
 
       var selected = _ayahsBetween(
-        await _audioRepository.getAyahAudios(
-          reciterId,
-          surahNumber,
-          mode: mode,
-        ),
+        audiosOf?.call(surahNumber) ??
+            await _audioRepository.getAyahAudios(
+              reciterId,
+              surahNumber,
+              mode: mode,
+            ),
         firstAyah,
         lastAyah,
       );
@@ -864,6 +1036,8 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     final currentSurah = state.surahNumber;
     if (reciterId == null || currentSurah == null) return;
     if (_audioPlayerService.hasQueuedSurahAhead) return;
+    // Its last verses come first: tried again at the next verse.
+    if (!_audioPlayerService.holdsSurahEnd) return;
 
     final nextSurahNumber = _nextSurahForQueue(currentSurah);
     if (nextSurahNumber == null) return;
@@ -1021,6 +1195,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
   Future<void> close() async {
     _audioPlayerService.clearChapterNavigation();
     await _audioSub?.cancel();
+    await _listeningSub?.cancel();
     await _playerStateSub?.cancel();
     await _globalPositionSub?.cancel();
     await _globalDurationSub?.cancel();

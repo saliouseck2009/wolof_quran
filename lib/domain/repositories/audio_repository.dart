@@ -37,8 +37,10 @@ abstract class AudioRepository {
   /// Delete downloaded audio for a surah
   Future<void> deleteSurahAudio(String reciterId, int surahNumber);
 
-  /// Whether a reciter other than Imam Sarr has this surah on the phone
-  Future<bool> hasOtherReciter(int surahNumber);
+  /// This reciter does not need the Wolof of this surah any more. It is
+  /// shared: true when nobody keeps it now, so that it no longer counts as
+  /// downloaded.
+  Future<bool> releaseWolof(String reciterId, int surahNumber);
 
   /// Get local path for surah audio directory
   Future<String> getSurahAudioPath(String reciterId, int surahNumber);

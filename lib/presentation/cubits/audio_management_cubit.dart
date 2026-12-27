@@ -285,15 +285,14 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     } catch (e) {
       log('Failed to remove download record: $e');
     }
-    if (reciterId != imamSarrId) await _deleteUnusedWolof(surahNumber);
+    if (reciterId != imamSarrId) await _releaseWolof(reciterId, surahNumber);
     await refreshSurahStatus(reciterId, surahNumber);
   }
 
-  /// The Wolof is shared: it goes with the last reciter who used it.
-  Future<void> _deleteUnusedWolof(int surahNumber) async {
+  /// The Wolof is shared: it goes with the last reciter who keeps it.
+  Future<void> _releaseWolof(String reciterId, int surahNumber) async {
     try {
-      if (await _audioRepository.hasOtherReciter(surahNumber)) return;
-      await _audioRepository.deleteSurahAudio(wolofArchiveId, surahNumber);
+      if (!await _audioRepository.releaseWolof(reciterId, surahNumber)) return;
       await downloadRepository.removeSurahDownload(wolofArchiveId, surahNumber);
     } catch (e) {
       log('Failed to delete the Wolof of surah $surahNumber: $e');

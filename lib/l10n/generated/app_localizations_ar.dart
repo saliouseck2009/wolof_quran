@@ -2605,4 +2605,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareVideoWithImamSarr => 'فيديو بصوت الإمام سار';
+
+  @override
+  String get preparingAudio => 'جارٍ تحضير الصوت…';
+
+  @override
+  String get mobileDataListenTitle => 'الاستماع بدون واي فاي';
+
+  @override
+  String mobileDataListenMessage(int megabytes) {
+    return 'سيُستهلك $megabytes ميغابايت من بيانات الهاتف.';
+  }
+
+  @override
+  String get mobileDataListenNote =>
+      'فوق 20 ميغابايت سيسألك التطبيق من جديد. يمكنك تغيير هذا الاختيار في إعدادات القرآن.';
+
+  @override
+  String get listeningNeedsConnection => 'يلزم الاتصال بالإنترنت لسماع ما يلي.';
+
+  @override
+  String get listeningNeedsMobileData =>
+      'هذا الصوت غير موجود بعد على هاتفك، والواي فاي غير متاح.';
+
+  @override
+  String listeningNextOnMobileData(int megabytes) {
+    return 'ما يلي يحتاج $megabytes ميغابايت من بيانات الهاتف.';
+  }
+
+  @override
+  String get mobileDataSetting => 'الاستماع عبر بيانات الهاتف';
+
+  @override
+  String get mobileDataSettingSubtitle =>
+      'بدون واي فاي، السؤال فقط فوق 20 ميغابايت';
 }

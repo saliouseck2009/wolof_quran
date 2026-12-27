@@ -12,6 +12,8 @@ import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
 import '../../utils/audio_error_formatter.dart';
 import '../../utils/download_network_guard.dart';
+import '../../utils/listening.dart';
+import '../audio/opening_indicator.dart';
 import '../audio_download_to_play_modal.dart';
 import '../snackbar.dart';
 
@@ -188,7 +190,8 @@ class SurahPlayButton extends StatelessWidget {
                 .state
                 .isSurahAvailable(selectedReciter.id, surahNumber);
 
-            if (!isDownloaded) {
+            if (!isDownloaded &&
+                !(isAvailableRemotely && listensAtOnce(context))) {
               return _DownloadSurahButton(
                 reciterId: selectedReciter.id,
                 surahNumber: surahNumber,
@@ -582,14 +585,19 @@ class _PlaySurahButton extends StatelessWidget {
                         isPaused: isPaused,
                         audioPlayerService: audioPlayerService,
                       ),
-                      icon: Icon(
-                        isPlaying
-                            ? Icons.pause_circle_filled
-                            : Icons.play_circle_filled,
-                        color: isThisSurahPlaying
-                            ? theme.colorScheme.secondary
-                            : null,
+                      icon: OpeningIndicator(
+                        reciterId: selectedReciter,
+                        surahNumber: surahNumber,
                         size: 22,
+                        child: Icon(
+                          isPlaying
+                              ? Icons.pause_circle_filled
+                              : Icons.play_circle_filled,
+                          color: isThisSurahPlaying
+                              ? theme.colorScheme.secondary
+                              : null,
+                          size: 22,
+                        ),
                       ),
                     );
                   }
@@ -604,14 +612,19 @@ class _PlaySurahButton extends StatelessWidget {
                         isPaused: isPaused,
                         audioPlayerService: audioPlayerService,
                       ),
-                      icon: Icon(
-                        isPlaying
-                            ? Icons.pause_circle_filled
-                            : Icons.play_circle_filled,
-                        color: isThisSurahPlaying
-                            ? theme.colorScheme.secondary
-                            : theme.colorScheme.primary,
+                      icon: OpeningIndicator(
+                        reciterId: selectedReciter,
+                        surahNumber: surahNumber,
                         size: 20,
+                        child: Icon(
+                          isPlaying
+                              ? Icons.pause_circle_filled
+                              : Icons.play_circle_filled,
+                          color: isThisSurahPlaying
+                              ? theme.colorScheme.secondary
+                              : theme.colorScheme.primary,
+                          size: 20,
+                        ),
                       ),
                       label: Text(
                         isPlaying
@@ -688,6 +701,14 @@ Future<void> _playSurah(
   String surahName, {
   AudioMode? mode,
 }) async {
+  if (listensAtOnce(context)) {
+    return listenToSurah(
+      context,
+      reciterId: reciterId,
+      surahNumber: surahNumber,
+      surahName: surahName,
+    );
+  }
   final audio = context.read<AudioManagementCubit>();
   await audio.loadAyahAudios(reciterId, surahNumber, mode: mode);
   await audio.playSurahPlaylist(

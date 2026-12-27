@@ -23,6 +23,10 @@ class RemoteConfigService {
   /// Key of the [DefaultReciterConfig] object in the remote JSON.
   static const String defaultReciterKey = 'default_reciter';
 
+  /// Key of the switch that lets the app fetch by itself what is listened to.
+  /// Only `false` closes it.
+  static const String autoDownloadKey = 'auto_download';
+
   /// ── IMPORTANT ──
   /// Replace this URL with the **raw** URL of your GitHub Gist file.
   /// Format: `https://gist.githubusercontent.com/{user}/{gist_id}/raw/{filename}`
@@ -36,6 +40,7 @@ class RemoteConfigService {
   SupportConfig _config = SupportConfig.defaults;
   SeasonalThemeConfig _seasonalTheme = SeasonalThemeConfig.disabled;
   bool _quizEnabled = false;
+  bool _autoDownload = true;
   DefaultReciterConfig? _defaultReciter;
   final StreamController<void> _defaultReciterChanges =
       StreamController<void>.broadcast();
@@ -62,6 +67,10 @@ class RemoteConfigService {
   /// Whether the quiz shows on the home page; off until the remote config
   /// switches it on, once the version is accepted by the stores.
   bool get quizEnabled => _quizEnabled;
+
+  /// Whether the app fetches by itself what is listened to. Closed, it asks to
+  /// download a surah first.
+  bool get autoDownload => _autoDownload;
 
   /// The reciter of someone who has not chosen one yet; null for Imam Sarr.
   DefaultReciterConfig? get defaultReciter => _defaultReciter;
@@ -136,6 +145,7 @@ class RemoteConfigService {
       _seasonalThemeChanges.add(seasonalTheme);
     }
     _quizEnabled = json[quizEnabledKey] == true;
+    _autoDownload = json[autoDownloadKey] != false;
     final defaultReciter = defaultReciterFromJson(json[defaultReciterKey]);
     if (defaultReciter != _defaultReciter) {
       _defaultReciter = defaultReciter;

@@ -4274,6 +4274,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video with Imam Sarr'**
   String get shareVideoWithImamSarr;
+
+  /// No description provided for @preparingAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the audio…'**
+  String get preparingAudio;
+
+  /// No description provided for @mobileDataListenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen without Wi-Fi'**
+  String get mobileDataListenTitle;
+
+  /// No description provided for @mobileDataListenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{megabytes} MB will use your mobile data.'**
+  String mobileDataListenMessage(int megabytes);
+
+  /// No description provided for @mobileDataListenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Above 20 MB, the app will ask you again. You can change this choice in the Quran settings.'**
+  String get mobileDataListenNote;
+
+  /// No description provided for @listeningNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'A connection is needed to hear what follows.'**
+  String get listeningNeedsConnection;
+
+  /// No description provided for @listeningNeedsMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'This audio is not on your phone yet, and Wi-Fi is not available.'**
+  String get listeningNeedsMobileData;
+
+  /// No description provided for @listeningNextOnMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'What follows needs {megabytes} MB of mobile data.'**
+  String listeningNextOnMobileData(int megabytes);
+
+  /// No description provided for @mobileDataSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen on mobile data'**
+  String get mobileDataSetting;
+
+  /// No description provided for @mobileDataSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Wi-Fi, only ask above 20 MB'**
+  String get mobileDataSettingSubtitle;
 }
 
 class _AppLocalizationsDelegate

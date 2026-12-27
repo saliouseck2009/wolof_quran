@@ -36,6 +36,34 @@ class DownloadNetworkGuard {
       return false;
     }
 
+    return _confirmMobileData(
+      context,
+      title: localizations.mobileDataDownloadTitle,
+      message: localizations.mobileDataDownloadMessage,
+    );
+  }
+
+  /// Whether [bytes] may come through mobile data, to be heard.
+  static Future<bool> confirmListening(
+    BuildContext context, {
+    required int bytes,
+  }) {
+    final localizations = AppLocalizations.of(context)!;
+    return _confirmMobileData(
+      context,
+      title: localizations.mobileDataListenTitle,
+      message:
+          '${localizations.mobileDataListenMessage((bytes / 1e6).ceil())}\n\n'
+          '${localizations.mobileDataListenNote}',
+    );
+  }
+
+  static Future<bool> _confirmMobileData(
+    BuildContext context, {
+    required String title,
+    required String message,
+  }) async {
+    final localizations = AppLocalizations.of(context)!;
     final result = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -102,7 +130,7 @@ class DownloadNetworkGuard {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          localizations.mobileDataDownloadTitle,
+                          title,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
@@ -112,7 +140,7 @@ class DownloadNetworkGuard {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    localizations.mobileDataDownloadMessage,
+                    message,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                       height: 1.35,

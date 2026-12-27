@@ -14,6 +14,7 @@ class FakeAudioPlatform {
   }
 
   static const _codec = StandardMethodCodec();
+  static const _idle = 0;
   static const _ready = 3;
   static const _completed = 4;
 
@@ -96,20 +97,25 @@ class FakeAudioPlatform {
     return _tell(_completed);
   }
 
-  Future<void> _tell(int state) => _messenger.handlePlatformMessage(
-    'com.ryanheise.just_audio.events.$_id',
-    _codec.encodeSuccessEnvelope({
-      'processingState': state,
-      'updateTime': DateTime.now().millisecondsSinceEpoch,
-      'updatePosition': state == _completed
-          ? 10000000
-          : startsAt.inMicroseconds,
-      'bufferedPosition': 0,
-      'duration': 10000000,
-      'currentIndex': index,
-    }),
-    (_) {},
-  );
+  /// The current file cannot be read.
+  Future<void> fail() => _tell(_idle, errorCode: 0);
+
+  Future<void> _tell(int state, {int? errorCode}) =>
+      _messenger.handlePlatformMessage(
+        'com.ryanheise.just_audio.events.$_id',
+        _codec.encodeSuccessEnvelope({
+          'processingState': state,
+          'updateTime': DateTime.now().millisecondsSinceEpoch,
+          'updatePosition': state == _completed
+              ? 10000000
+              : startsAt.inMicroseconds,
+          'bufferedPosition': 0,
+          'duration': 10000000,
+          'currentIndex': index,
+          'errorCode': ?errorCode,
+        }),
+        (_) {},
+      );
 
   static List<String> _filesOf(Map<dynamic, dynamic> source) => [
     if (source['uri'] case final String uri) Uri.parse(uri).toFilePath(),

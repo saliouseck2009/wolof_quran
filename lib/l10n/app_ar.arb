@@ -716,5 +716,14 @@
   "shareVideoArabicKept": "تعذّر حذف العربية من بعض هذه الآيات، وستبقى في الفيديو.",
   "shareVideoArabicOnly": "فيديو بالعربية فقط",
   "shareVideoVoiceNotAllowed": "لا يُسمح بمشاركة فيديو بصوت {name}. يمكنك مشاركة الصورة، أو إنشاء الفيديو بصوت الإمام سار.",
-  "shareVideoWithImamSarr": "فيديو بصوت الإمام سار"
+  "shareVideoWithImamSarr": "فيديو بصوت الإمام سار",
+  "preparingAudio": "جارٍ تحضير الصوت…",
+  "mobileDataListenTitle": "الاستماع بدون واي فاي",
+  "mobileDataListenMessage": "سيُستهلك {megabytes} ميغابايت من بيانات الهاتف.",
+  "mobileDataListenNote": "فوق 20 ميغابايت سيسألك التطبيق من جديد. يمكنك تغيير هذا الاختيار في إعدادات القرآن.",
+  "listeningNeedsConnection": "يلزم الاتصال بالإنترنت لسماع ما يلي.",
+  "listeningNeedsMobileData": "هذا الصوت غير موجود بعد على هاتفك، والواي فاي غير متاح.",
+  "listeningNextOnMobileData": "ما يلي يحتاج {megabytes} ميغابايت من بيانات الهاتف.",
+  "mobileDataSetting": "الاستماع عبر بيانات الهاتف",
+  "mobileDataSettingSubtitle": "بدون واي فاي، السؤال فقط فوق 20 ميغابايت"
 }

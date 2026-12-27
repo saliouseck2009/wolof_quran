@@ -422,6 +422,11 @@ void main() {
     );
     await pumpEventQueue();
     expect(service.currentSurahGlobalDuration, isNull);
+    // How long verse 1 lasts is not known: nor is where the surah stands.
+    service.verseArrived(ticket, 3, duration: const Duration(seconds: 5));
+    await service.playFromAyah(surah: 108, ayah: 3);
+    await pumpEventQueue();
+    expect(service.currentSurahGlobalPosition, Duration.zero);
     for (final ayah in [1, 2, 3]) {
       service.verseArrived(ticket, ayah, duration: const Duration(seconds: 5));
     }

@@ -148,7 +148,8 @@ class WolofOnlyAudioDataSource {
     Directory(folder).createSync(recursive: true);
     final statusFile = File(p.join(folder, _statusFileName));
     final known = _readStatus(statusFile, version);
-    final status = <String, List<int>>{};
+    // A surah may be cut a few verses at a time, as they come.
+    final status = {...known};
     final files = <_WolofFile>[];
 
     for (final (:path, :cut) in sources) {

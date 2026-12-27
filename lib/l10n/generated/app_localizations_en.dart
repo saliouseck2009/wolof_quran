@@ -2578,4 +2578,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareVideoWithImamSarr => 'Video with Imam Sarr';
+
+  @override
+  String get preparingAudio => 'Preparing the audio…';
+
+  @override
+  String get mobileDataListenTitle => 'Listen without Wi-Fi';
+
+  @override
+  String mobileDataListenMessage(int megabytes) {
+    return '$megabytes MB will use your mobile data.';
+  }
+
+  @override
+  String get mobileDataListenNote =>
+      'Above 20 MB, the app will ask you again. You can change this choice in the Quran settings.';
+
+  @override
+  String get listeningNeedsConnection =>
+      'A connection is needed to hear what follows.';
+
+  @override
+  String get listeningNeedsMobileData =>
+      'This audio is not on your phone yet, and Wi-Fi is not available.';
+
+  @override
+  String listeningNextOnMobileData(int megabytes) {
+    return 'What follows needs $megabytes MB of mobile data.';
+  }
+
+  @override
+  String get mobileDataSetting => 'Listen on mobile data';
+
+  @override
+  String get mobileDataSettingSubtitle => 'Without Wi-Fi, only ask above 20 MB';
 }

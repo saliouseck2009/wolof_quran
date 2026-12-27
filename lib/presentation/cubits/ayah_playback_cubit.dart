@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../core/services/listening_service.dart';
+import '../../domain/entities/arriving_audio.dart';
 import '../../domain/entities/audio_mode.dart';
 import 'audio_management_cubit.dart';
 
@@ -34,14 +38,18 @@ class AyahPlaybackError extends AyahPlaybackState {
   final int surahNumber;
   final int ayahNumber;
 
+  /// Why the verse did not come, when it was not on the phone.
+  final FetchBlock? block;
+
   const AyahPlaybackError({
     required this.message,
     required this.surahNumber,
     required this.ayahNumber,
+    this.block,
   });
 
   @override
-  List<Object?> get props => [message, surahNumber, ayahNumber];
+  List<Object?> get props => [message, surahNumber, ayahNumber, block];
 }
 
 // Cubit
@@ -49,21 +57,46 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
   final AudioPlayerService _audioPlayerService;
   final AudioManagementCubit _audioManagementCubit;
 
+  /// Plays a verse that is not on the phone yet.
+  final ListeningService? _listening;
+  int _requests = 0;
+  Completer<void>? _cancelled;
+
   AyahPlaybackCubit({
     required AudioPlayerService audioPlayerService,
     required AudioManagementCubit audioManagementCubit,
-  }) : _audioPlayerService = audioPlayerService,
+    ListeningService? listening,
+  }) : _listening = listening,
+       _audioPlayerService = audioPlayerService,
        _audioManagementCubit = audioManagementCubit,
        super(AyahPlaybackInitial());
 
-  /// Play or pause a specific ayah, in [mode] for this time or as set
+  /// Whether a verse is heard without downloading its surah first.
+  bool get fetchesVerses => _listening?.isOn ?? false;
+
+  /// Play or pause a specific ayah, in [mode] for this time or as set. With
+  /// [ask], a verse that is not there may come through mobile data.
   Future<void> toggleAyahPlayback({
     required int surahNumber,
     required int ayahNumber,
     required String reciterId,
     String? surahName,
     AudioMode? mode,
+    AskMobileData? ask,
   }) async {
+    final waiting = state;
+    if (fetchesVerses &&
+        waiting is AyahPlaybackLoading &&
+        waiting.surahNumber == surahNumber &&
+        waiting.ayahNumber == ayahNumber &&
+        waiting.reciterId == reciterId) {
+      // Touched again while it is coming: no longer wanted.
+      _requests++;
+      _cancelled?.complete();
+      _cancelled = null;
+      emit(AyahPlaybackInitial());
+      return;
+    }
     try {
       // Check if this ayah is currently playing
       final currentAudio = _audioPlayerService.currentPlayingAudio;
@@ -90,6 +123,7 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
           reciterId: reciterId,
           surahName: surahName,
           mode: mode,
+          ask: ask,
         );
       }
     } catch (e) {
@@ -109,7 +143,9 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
     required String reciterId,
     String? surahName,
     AudioMode? mode,
+    AskMobileData? ask,
   }) async {
+    final request = ++_requests;
     emit(
       AyahPlaybackLoading(
         surahNumber: surahNumber,
@@ -117,6 +153,47 @@ class AyahPlaybackCubit extends Cubit<AyahPlaybackState> {
         reciterId: reciterId,
       ),
     );
+
+    final listening = _listening;
+    if (listening != null && listening.isOn) {
+      _cancelled?.complete();
+      final cancelled = _cancelled = Completer<void>();
+      try {
+        final files = await listening.versesOf(
+          reciterId,
+          {
+            surahNumber: {ayahNumber},
+          },
+          mode: mode,
+          ask: ask,
+          cancelled: cancelled.future,
+        );
+        // Another verse was asked for meanwhile, or this one was refused.
+        if (request != _requests || isClosed) return;
+        emit(AyahPlaybackInitial());
+        if (files == null) return;
+        await _audioPlayerService.playAyah(
+          filePath: files.single.localPath,
+          surahNumber: surahNumber,
+          ayahNumber: ayahNumber,
+          reciterId: reciterId,
+          surahName: surahName,
+        );
+      } catch (e) {
+        if (request != _requests || isClosed) return;
+        emit(
+          AyahPlaybackError(
+            message: e.toString(),
+            surahNumber: surahNumber,
+            ayahNumber: ayahNumber,
+            block: e is FetchException ? e.block : null,
+          ),
+        );
+      } finally {
+        if (identical(_cancelled, cancelled)) _cancelled = null;
+      }
+      return;
+    }
 
     try {
       // Ensure AudioManagementCubit is in loaded state first

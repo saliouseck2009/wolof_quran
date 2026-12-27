@@ -2524,5 +2524,28 @@
       }
     }
   },
-  "shareVideoWithImamSarr": "Video with Imam Sarr"
+  "shareVideoWithImamSarr": "Video with Imam Sarr",
+  "preparingAudio": "Preparing the audio…",
+  "mobileDataListenTitle": "Listen without Wi-Fi",
+  "mobileDataListenMessage": "{megabytes} MB will use your mobile data.",
+  "@mobileDataListenMessage": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileDataListenNote": "Above 20 MB, the app will ask you again. You can change this choice in the Quran settings.",
+  "listeningNeedsConnection": "A connection is needed to hear what follows.",
+  "listeningNeedsMobileData": "This audio is not on your phone yet, and Wi-Fi is not available.",
+  "listeningNextOnMobileData": "What follows needs {megabytes} MB of mobile data.",
+  "@listeningNextOnMobileData": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "mobileDataSetting": "Listen on mobile data",
+  "mobileDataSettingSubtitle": "Without Wi-Fi, only ask above 20 MB"
 }

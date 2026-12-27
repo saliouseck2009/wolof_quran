@@ -4,6 +4,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
+import 'dart:io' show File;
 
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
@@ -244,6 +245,7 @@ class AudioPlayerService {
   final PublishSubject<QueuedSurahChange> _queuedSurahPlayingSubject =
       PublishSubject<QueuedSurahChange>();
   Duration _segmentOffset = Duration.zero;
+  bool _isOffsetKnown = true;
   final _playerSubscriptions = <StreamSubscription<dynamic>>[];
   bool _initialized = false;
   int _playbackRevision = 0;
@@ -298,6 +300,16 @@ class AudioPlayerService {
       _queuedSurahPlayingSubject.stream;
 
   Stream<PlaybackEvent> get playbackEvents => _audioPlayer.playbackEventStream;
+
+  /// The file that stopped the sound because it is no longer there: a phone
+  /// short of room empties the temporary folder by itself.
+  Stream<String> get lostFiles => _audioPlayer.errorStream
+      .map((_) => _audioPlayer.sequenceState.currentSource)
+      .whereType<UriAudioSource>()
+      .where((source) => source.uri.isScheme('file'))
+      .map((source) => source.uri.toFilePath())
+      .where((path) => !File(path).existsSync());
+
   Stream<PositionDiscontinuity> get seekEvents => _audioPlayer
       .positionDiscontinuityStream
       .where((event) => event.reason == PositionDiscontinuityReason.seek);
@@ -310,6 +322,14 @@ class AudioPlayerService {
 
   /// Whether the next verse of the surah is not on the phone yet.
   bool get isWaitingForVerse => _arriving?.isWaiting ?? false;
+
+  /// Whether the surah of this ticket, see [playArrivingSurah], is still the
+  /// one being played.
+  bool isArriving(int ticket) => _arriving?.ticket == ticket;
+
+  /// Whether the player has the surah up to its end, so that another one may
+  /// follow it.
+  bool get holdsSurahEnd => _arriving?.reachesEnd ?? true;
   int get playbackRevision => _playbackRevision;
   ProcessingState get processingState => isWaitingForVerse
       ? ProcessingState.buffering
@@ -710,14 +730,16 @@ class AudioPlayerService {
   /// [verses] are all those it will have, with the files they will be in;
   /// [ready] are the ones already there, and [verseArrived] tells the others.
   ///
-  /// [onNeeded] is given the verse the player waits for. Returns the ticket
-  /// that [verseArrived] asks for.
+  /// [onNeeded] is given the verse the player waits for. With [isRange], they
+  /// are a passage and not the whole surah. Returns the ticket that
+  /// [verseArrived] asks for.
   Future<int> playArrivingSurah({
     required List<AyahAudio> verses,
     required Iterable<int> ready,
     required int startAyah,
     required void Function(int ayah) onNeeded,
     String? surahName,
+    bool isRange = false,
   }) async {
     assert(verses.isNotEmpty);
     final replaced = _replaceCurrentPlayback();
@@ -748,6 +770,7 @@ class AudioPlayerService {
     _currentPlaylist = List<String>.from(paths);
     _playlistCachedDurations = List<Duration?>.from(durations);
     _isPlayingPlaylist = true;
+    _isPlayingRange = isRange;
 
     final ayahs = [for (final verse in verses) verse.ayahNumber];
     final start = ayahs.indexOf(startAyah);
@@ -1492,11 +1515,17 @@ class AudioPlayerService {
       // range, other modes stop on its last verse. No completion event is
       // emitted since listeners use it to drive surah queue advances.
       if (mode == PlaybackMode.repeatOne || mode == PlaybackMode.repeatAll) {
+        if (_arriving != null) {
+          await _goToLocal(0);
+          await resume();
+          return;
+        }
         await _audioPlayer.seek(Duration.zero, index: 0);
         _handleGlobalIndexChange(0);
         await _audioPlayer.play();
         return;
       }
+      _arriving = null;
       _isPlayingPlaylist = false;
       _isPlayingRange = false;
       _playerStateSubject.add(AudioPlayerState.stopped);
@@ -1640,13 +1669,20 @@ class AudioPlayerService {
       currentIndex: localIndex,
       currentPosition: Duration.zero,
     );
+    _isOffsetKnown = durations.take(localIndex).every((d) => d != null);
     _surahGlobalDurationSubject.add(total);
     _emitPosition(_positionSubject.value);
     _surahSeekReadySubject.add(total != null && total.inMilliseconds > 0);
   }
 
+  /// Zero while the verses before this one have not come: nobody knows how
+  /// long they last.
   void _emitPosition(Duration local) {
-    final position = _isPlayingPlaylist ? _segmentOffset + local : local;
+    final position = !_isPlayingPlaylist
+        ? local
+        : _isOffsetKnown
+        ? _segmentOffset + local
+        : Duration.zero;
     final total = currentSurahGlobalDuration;
     _surahGlobalPositionSubject.add(
       total != null && position > total ? total : position,

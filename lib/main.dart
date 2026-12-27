@@ -10,6 +10,7 @@ import 'package:wolof_quran/core/analytics/analytics.dart';
 import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
 import 'package:wolof_quran/core/helpers/bloc_observer.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
+import 'package:wolof_quran/core/services/listening_service.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/core/services/backup_exclusions.dart';
 import 'package:wolof_quran/domain/repositories/reciter_repository.dart';
@@ -53,6 +54,7 @@ import 'presentation/cubits/theme_cubit.dart';
 import 'presentation/views/quiz/quiz_notification_taps.dart';
 import 'presentation/widgets/analytics/analytics_consent_prompt.dart';
 import 'presentation/widgets/seasonal/seasonal_theme_lifecycle.dart';
+import 'presentation/utils/listening.dart';
 import 'presentation/widgets/snackbar.dart';
 import 'data/datasources/audio_catalog_data_source.dart';
 import 'domain/entities/audio_mode.dart';
@@ -156,6 +158,7 @@ class MyApp extends StatelessWidget {
           create: (context) => AyahPlaybackCubit(
             audioPlayerService: locator<AudioPlayerService>(),
             audioManagementCubit: context.read<AudioManagementCubit>(),
+            listening: locator<ListeningService>(),
           ),
         ),
         BlocProvider(
@@ -166,11 +169,19 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           lazy: false,
-          create: (context) => SurahMiniPlayerCubit(
-            audioPlayerService: locator<AudioPlayerService>(),
-            downloadRepository: locator<DownloadRepository>(),
-            audioRepository: locator<AudioRepository>(),
-          ),
+          create: (context) =>
+              SurahMiniPlayerCubit(
+                  audioPlayerService: locator<AudioPlayerService>(),
+                  downloadRepository: locator<DownloadRepository>(),
+                  audioRepository: locator<AudioRepository>(),
+                  listening: locator<ListeningService>(),
+                )
+                ..listeningFailures.listen(
+                  (block) => CustomSnackbar.showOverPages(
+                    AppRoutes.navigatorKey,
+                    (localizations) => fetchBlockMessage(localizations, block),
+                  ),
+                ),
         ),
       ],
       child: Builder(

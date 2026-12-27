@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../../cubits/surah_mini_player_cubit.dart';
 import '../../utils/audio_mode_label.dart';
+import 'listening_notice.dart';
 import 'surah_fullscreen_player.dart';
 
 class SurahMiniPlayerOverlay extends StatelessWidget {
@@ -28,7 +29,8 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
           previous.mode != current.mode ||
           previous.playbackMode != current.playbackMode ||
           previous.shuffleHistoryDepth != current.shuffleHistoryDepth ||
-          previous.downloadedQueue != current.downloadedQueue,
+          previous.downloadedQueue != current.downloadedQueue ||
+          previous.listening != current.listening,
       builder: (context, state) {
         if (state.uiState == SurahMiniPlayerUiState.hidden ||
             state.uiState == SurahMiniPlayerUiState.fullscreen ||
@@ -57,36 +59,52 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
               },
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeOutCubic,
-                  height: isExpanded ? expandedHeight : 76,
-                  // Full width on a phone, a centred bar on a tablet.
-                  width: double.infinity,
-                  constraints: const BoxConstraints(
-                    maxWidth: ContentWidths.sheet,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                    // color: Theme.of(context).colorScheme.onPrimary,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: Colors.black.withValues(alpha: 0.12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: ContentWidths.sheet,
+                      ),
+                      child: ListeningNotice(
+                        state: state,
+                        margin: const EdgeInsets.only(bottom: 6),
+                      ),
                     ),
-                    // boxShadow: [
-                    //   BoxShadow(
-                    //     color: Colors.black.withValues(alpha: 0.18),
-                    //     blurRadius: 24,
-                    //     offset: const Offset(0, 6),
-                    //   ),
-                    // ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: isExpanded
-                        ? _ExpandedMiniPlayer(state: state)
-                        : _CollapsedMiniPlayer(state: state),
-                  ),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeOutCubic,
+                      height: isExpanded ? expandedHeight : 76,
+                      // Full width on a phone, a centred bar on a tablet.
+                      width: double.infinity,
+                      constraints: const BoxConstraints(
+                        maxWidth: ContentWidths.sheet,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHigh,
+                        // color: Theme.of(context).colorScheme.onPrimary,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Colors.black.withValues(alpha: 0.12),
+                        ),
+                        // boxShadow: [
+                        //   BoxShadow(
+                        //     color: Colors.black.withValues(alpha: 0.18),
+                        //     blurRadius: 24,
+                        //     offset: const Offset(0, 6),
+                        //   ),
+                        // ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: isExpanded
+                            ? _ExpandedMiniPlayer(state: state)
+                            : _CollapsedMiniPlayer(state: state),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -356,9 +374,10 @@ class _ProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    // Empty until the length of every verse is known.
     final value = state.isSeekReady
         ? _progressValue(state.position, state.duration)
-        : null;
+        : 0.0;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -374,31 +393,15 @@ class _ProgressBar extends StatelessWidget {
                 ),
               ),
               // Fill
-              if (value != null)
-                FractionallySizedBox(
-                  widthFactor: value,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: colorScheme.primary,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
-                )
-              else
-                // Indeterminate shimmer
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(seconds: 1),
-                  builder: (_, v, __) => FractionallySizedBox(
-                    widthFactor: v,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
+              FractionallySizedBox(
+                widthFactor: value,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary,
+                    borderRadius: BorderRadius.circular(3),
                   ),
                 ),
+              ),
             ],
           ),
         );
@@ -575,7 +578,9 @@ class _ExpandedMiniPlayer extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  _formatDuration(state.position),
+                  state.isSeekReady || state.position > Duration.zero
+                      ? _formatDuration(state.position)
+                      : '--:--',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),

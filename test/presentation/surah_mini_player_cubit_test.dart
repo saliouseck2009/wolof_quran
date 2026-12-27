@@ -11,7 +11,7 @@ import 'package:wolof_quran/presentation/cubits/surah_mini_player_cubit.dart';
 
 class _FakeAudioRepository implements AudioRepository {
   @override
-  Future<bool> hasOtherReciter(int surahNumber) async => false;
+  Future<bool> releaseWolof(String reciterId, int surahNumber) async => false;
 
   @override
   Future<void> deleteSurahAudio(String reciterId, int surahNumber) async {}

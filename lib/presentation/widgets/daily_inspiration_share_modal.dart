@@ -26,7 +26,9 @@ import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_detail_cubit.dart';
+import '../cubits/surah_mini_player_cubit.dart';
 import '../utils/audio_mode_label.dart';
+import '../utils/listening.dart';
 import '../utils/verse_video_selection.dart';
 import 'audio_download_to_play_modal.dart';
 import 'snackbar.dart';
@@ -1367,6 +1369,20 @@ class _DailyInspirationShareModalState
     if (!mounted) return false;
     if (selection != null && selection.isComplete) return true;
 
+    if (listensAtOnce(context)) {
+      final files = await fetchVerses(
+        context,
+        reciterId: reciterId,
+        surahNumber: surah,
+        ayahs: {for (var ayah = _firstVerse; ayah <= _lastVerse; ayah++) ayah},
+        mode: _videoMode,
+      );
+      if (files == null || !mounted) return false;
+      _surahAudios = null;
+      await _refreshAudioSelection();
+      return mounted;
+    }
+
     final localizations = AppLocalizations.of(context)!;
     final choice = await showAudioDownloadToPlayModal(
       context: context,
@@ -1821,11 +1837,19 @@ class _DailyInspirationShareModalState
 
     final List<AyahAudio> ayahAudios;
     try {
-      ayahAudios = await context.read<AudioManagementCubit>().readAyahAudios(
-        _videoReciterId ?? selectedReciter.id,
-        widget.surahNumber,
-        mode: _videoMode,
-      );
+      final reciterId = _videoReciterId ?? selectedReciter.id;
+      // The whole surah may not be there, and is not needed.
+      ayahAudios = listensAtOnce(context)
+          ? await context.read<SurahMiniPlayerCubit>().versesThere(
+              reciterId,
+              widget.surahNumber,
+              mode: _videoMode,
+            )
+          : await context.read<AudioManagementCubit>().readAyahAudios(
+              reciterId,
+              widget.surahNumber,
+              mode: _videoMode,
+            );
     } catch (_) {
       tell(localizations.shareAudioUnavailableForSurah);
       return null;

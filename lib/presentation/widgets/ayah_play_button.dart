@@ -7,6 +7,7 @@ import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/ayah_playback_cubit.dart';
+import '../utils/listening.dart';
 import 'audio_download_to_play_modal.dart';
 import 'snackbar.dart';
 
@@ -36,14 +37,24 @@ class AyahPlayButton extends StatelessWidget {
     this.backgroundColor,
   });
 
+  /// The verse is coming.
+  Widget _spinner(Color color) => SizedBox.square(
+    dimension: size,
+    child: Padding(
+      padding: EdgeInsets.all(size / 8),
+      child: CircularProgressIndicator(strokeWidth: 2, color: color),
+    ),
+  );
+
   Widget _pill({
     required IconData icon,
     required Color color,
     required VoidCallback? onPressed,
+    bool isFetching = false,
   }) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: Icon(icon, size: size, color: color),
+      icon: isFetching ? _spinner(color) : Icon(icon, size: size, color: color),
       label: Text(
         label!,
         maxLines: 1,
@@ -94,9 +105,12 @@ class AyahPlayButton extends StatelessWidget {
                 playbackState.ayahNumber == ayahNumber) {
               final localizations = AppLocalizations.of(context)!;
 
+              final block = playbackState.block;
               CustomSnackbar.showErrorSnackbar(
                 context,
-                localizations.audioNotAvailable,
+                block == null
+                    ? localizations.audioNotAvailable
+                    : fetchBlockMessage(localizations, block),
                 duration: 3,
               );
             }
@@ -126,6 +140,10 @@ class AyahPlayButton extends StatelessWidget {
                         playbackState.ayahNumber == ayahNumber &&
                         playbackState.reciterId == selectedReciter.id;
 
+                    final isFetching =
+                        isThisAyahLoading &&
+                        context.read<AyahPlaybackCubit>().fetchesVerses;
+
                     // Determine the icon and state
                     IconData iconData;
                     if (isThisAyahLoading ||
@@ -142,6 +160,7 @@ class AyahPlayButton extends StatelessWidget {
                     if (label != null) {
                       return _pill(
                         icon: iconData,
+                        isFetching: isFetching,
                         color: resolvedColor,
                         onPressed: () =>
                             _handlePlayButtonPress(context, selectedReciter.id),
@@ -149,7 +168,9 @@ class AyahPlayButton extends StatelessWidget {
                     }
 
                     return IconButton(
-                      icon: isThisAyahLoading
+                      icon: isFetching
+                          ? _spinner(resolvedColor)
+                          : isThisAyahLoading
                           ? Icon(
                               iconData,
                               color: isThisAyahPlaying
@@ -194,6 +215,11 @@ class AyahPlayButton extends StatelessWidget {
         heard.reciterId == reciterId &&
         (player.currentPlayerState == AudioPlayerState.playing ||
             player.currentPlayerState == AudioPlayerState.paused)) {
+      await _toggle(context, reciterId);
+      return;
+    }
+
+    if (context.read<AyahPlaybackCubit>().fetchesVerses) {
       await _toggle(context, reciterId);
       return;
     }
@@ -271,5 +297,6 @@ class AyahPlayButton extends StatelessWidget {
     reciterId: reciterId,
     surahName: surahName,
     mode: mode,
+    ask: askMobileDataIn(context),
   );
 }

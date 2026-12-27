@@ -9,6 +9,7 @@ import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_mini_player_cubit.dart';
+import '../utils/listening.dart';
 import 'audio_download_to_play_modal.dart';
 import 'snackbar.dart';
 
@@ -81,6 +82,27 @@ class AyahRangePlayButton extends StatelessWidget {
     }
 
     final miniPlayerCubit = context.read<SurahMiniPlayerCubit>();
+    if (miniPlayerCubit.listensAtOnce) {
+      try {
+        final result = await showFetching(
+          context,
+          (onProgress, cancelled) => miniPlayerCubit.listenToRange(
+            reciterId: reciterId,
+            range: range,
+            ask: askMobileDataIn(context),
+            onProgress: onProgress,
+            cancelled: cancelled,
+          ),
+        );
+        if (result == AyahRangePlaybackResult.started && context.mounted) {
+          onPlaybackStarted?.call();
+        }
+      } catch (e) {
+        if (context.mounted) showListeningError(context, e);
+      }
+      return;
+    }
+
     final missingSurahs = await miniPlayerCubit.missingSurahsForRange(
       reciterId: reciterId,
       range: range,
