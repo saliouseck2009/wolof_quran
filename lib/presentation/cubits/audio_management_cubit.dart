@@ -634,6 +634,20 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
     }
   }
 
+  /// The files of a surah in [mode], for a use of its own such as a video: the
+  /// players keep the files of the setting.
+  Future<List<AyahAudio>> readAyahAudios(
+    String reciterId,
+    int surahNumber, {
+    AudioMode? mode,
+  }) => getAyahAudiosUseCase(
+    params: GetAyahAudiosParams(
+      reciterId: reciterId,
+      surahNumber: surahNumber,
+      mode: mode,
+    ),
+  );
+
   /// Play a specific ayah
   Future<void> playAyahAudio(AyahAudio ayahAudio, {String? surahName}) async {
     try {

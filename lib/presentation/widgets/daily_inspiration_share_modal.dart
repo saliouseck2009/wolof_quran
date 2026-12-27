@@ -14,6 +14,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/analytics/analytics.dart';
 import '../../core/config/app_links.dart';
 import '../../core/config/theme/seasonal_theme.dart';
+import '../../core/services/verse_completion.dart' show audioModeOf;
 import '../../core/services/verse_video_builder.dart';
 import 'package:wolof_quran/core/mushaf/mushaf_theme.dart';
 import 'package:wolof_quran/core/utils/constants/constants.dart';
@@ -25,6 +26,7 @@ import '../cubits/audio_availability_cubit.dart';
 import '../cubits/audio_management_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_detail_cubit.dart';
+import '../utils/audio_mode_label.dart';
 import '../utils/verse_video_selection.dart';
 import 'audio_download_to_play_modal.dart';
 import 'snackbar.dart';
@@ -102,10 +104,11 @@ class _DailyInspirationShareModalState
   /// Audios of the surah for the reciter of the video, once loaded.
   List<AyahAudio>? _surahAudios;
 
-  /// For this video only: Imam Sarr instead of a voice that may not be shared,
-  /// or the recitation while its Wolof is missing.
+  /// For this video only: Imam Sarr instead of a voice that may not be shared.
   String? _videoReciterId;
-  AudioMode? _videoMode;
+
+  /// What is heard in the video, when it is not the setting of the reciter.
+  AudioMode? _chosenMode;
   final Map<String, Duration> _probedDurations = {};
 
   /// Audios of the selected verses; `null` until loaded, or when the
@@ -172,6 +175,41 @@ class _DailyInspirationShareModalState
       _audioSelection = null;
     });
     _refreshAudioSelection();
+  }
+
+  void _setVideoMode(AudioMode mode) {
+    setState(() {
+      _chosenMode = mode;
+      _surahAudios = null;
+      _audioSelection = null;
+    });
+    _refreshAudioSelection();
+  }
+
+  /// The mode of the files to read; `null` for the setting of the reciter.
+  AudioMode? get _videoMode => _videoReciterId == null ? _chosenMode : null;
+
+  /// The ways to hear the video and the one it has; `null` when there is
+  /// nothing to pick.
+  ({String reciterId, List<AudioMode> modes, AudioMode mode})? get _sounds {
+    if (!_canPickRange) return null;
+    final QuranSettingsState settings;
+    try {
+      settings = context.watch<QuranSettingsCubit>().state;
+    } catch (_) {
+      return null;
+    }
+    final reciter = settings.selectedReciter;
+    if (reciter == null ||
+        !reciter.allowVideoExport ||
+        reciter.modes.length < 2) {
+      return null;
+    }
+    return (
+      reciterId: reciter.id,
+      modes: reciter.modes,
+      mode: _chosenMode ?? settings.audioModeOf(reciter.id),
+    );
   }
 
   void _showPreviewVerse(int verse) {
@@ -698,6 +736,7 @@ class _DailyInspirationShareModalState
     final textTheme = theme.textTheme;
     final isDark = colorScheme.brightness == Brightness.dark;
     final selection = _audioSelection;
+    final sounds = _sounds;
 
     String? notice;
     var noticeIsError = false;
@@ -716,6 +755,14 @@ class _DailyInspirationShareModalState
         notice = localizations.shareVideoLongForStatus(
           VerseVideoLimits.statusDuration.inSeconds,
         );
+      } else if (sounds?.mode == AudioMode.wolofOnly &&
+          selection.audios.any(
+            (audio) =>
+                audioModeOf(audio.localPath, audio.reciterId) !=
+                AudioMode.wolofOnly,
+          )) {
+        // Another recording than the one that was cut.
+        notice = localizations.shareVideoArabicKept;
       }
     }
 
@@ -747,6 +794,44 @@ class _DailyInspirationShareModalState
               if (notice != null) ...[
                 _buildNotice(notice, isError: noticeIsError),
                 const SizedBox(height: 8),
+              ],
+              if (sounds != null) ...[
+                Row(
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 104),
+                      child: Text(
+                        localizations.shareVideoSound,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildSegments(
+                        keyPrefix: 'share-sound',
+                        segments: [
+                          for (final mode in sounds.modes)
+                            (
+                              mode,
+                              audioModeLabel(
+                                localizations,
+                                sounds.reciterId,
+                                mode,
+                              ),
+                              1,
+                            ),
+                        ],
+                        selected: sounds.mode,
+                        onSelected: _setVideoMode,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
               ],
               Row(
                 children: [
@@ -1114,15 +1199,32 @@ class _DailyInspirationShareModalState
 
   /// What the card shows: one control with three segments.
   Widget _buildDisplayModeSelector(AppLocalizations localizations) {
+    return _buildSegments(
+      keyPrefix: 'share-mode',
+      segments: [
+        (AyahDisplayMode.both, localizations.shareModeBoth, 3),
+        (AyahDisplayMode.arabicOnly, localizations.shareModeArabic, 2),
+        (
+          AyahDisplayMode.translationOnly,
+          localizations.shareModeTranslation,
+          2,
+        ),
+      ],
+      selected: _selectedDisplayMode,
+      onSelected: (mode) => setState(() => _selectedDisplayMode = mode),
+    );
+  }
+
+  /// One control with a few segments: value, label and share of the width.
+  Widget _buildSegments<T extends Enum>({
+    required String keyPrefix,
+    required List<(T, String, int)> segments,
+    required T selected,
+    required ValueChanged<T> onSelected,
+  }) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
-
-    final modes = [
-      (AyahDisplayMode.both, localizations.shareModeBoth, 3),
-      (AyahDisplayMode.arabicOnly, localizations.shareModeArabic, 2),
-      (AyahDisplayMode.translationOnly, localizations.shareModeTranslation, 2),
-    ];
 
     return Container(
       padding: const EdgeInsets.all(3),
@@ -1132,27 +1234,27 @@ class _DailyInspirationShareModalState
       ),
       child: Row(
         children: [
-          for (final (mode, label, flex) in modes)
+          for (final (value, label, flex) in segments)
             Expanded(
               flex: flex,
               child: Semantics(
                 button: true,
-                selected: mode == _selectedDisplayMode,
+                selected: value == selected,
                 child: GestureDetector(
-                  key: ValueKey('share-mode-${mode.name}'),
+                  key: ValueKey('$keyPrefix-${value.name}'),
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _selectedDisplayMode = mode),
+                  onTap: () => onSelected(value),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 150),
                     height: 44,
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: mode == _selectedDisplayMode
+                      color: value == selected
                           ? (isDark ? colorScheme.surface : Colors.white)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(11),
-                      boxShadow: mode == _selectedDisplayMode
+                      boxShadow: value == selected
                           ? [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.14),
@@ -1169,7 +1271,7 @@ class _DailyInspirationShareModalState
                         maxLines: 1,
                         style: theme.textTheme.labelLarge?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: mode == _selectedDisplayMode
+                          color: value == selected
                               ? _accentOn(colorScheme)
                               : colorScheme.onSurfaceVariant,
                         ),
@@ -1206,7 +1308,6 @@ class _DailyInspirationShareModalState
     if (_checkingVideoAudio) return;
     _checkingVideoAudio = true;
     _videoReciterId = null;
-    _videoMode = null;
     final bool canBuild;
     try {
       canBuild = await _ensureVideoAudio();
@@ -1231,7 +1332,8 @@ class _DailyInspirationShareModalState
   /// download the surah and waits for it; true when the video can go ahead.
   /// Without a reciter or a real surah, lets [_prepareVideo] say why not.
   Future<bool> _ensureVideoAudio() async {
-    final reciter = context.read<QuranSettingsCubit>().state.selectedReciter;
+    final settings = context.read<QuranSettingsCubit>().state;
+    final reciter = settings.selectedReciter;
     final surah = widget.surahNumber;
     if (reciter == null || surah < 1 || surah > 114) return true;
     if (!reciter.allowVideoExport) {
@@ -1278,13 +1380,13 @@ class _DailyInspirationShareModalState
       promptMessage: localizations.shareVideoNeedsAudio,
       completedActionLabel: localizations.shareVideoCreate,
       arabicActionLabel: localizations.shareVideoArabicOnly,
+      mode: _videoMode == settings.audioModeOf(reciterId) ? null : _videoMode,
     );
     if (!mounted || choice == AudioDownloadChoice.dismissed) return false;
-    if (choice == AudioDownloadChoice.arabicThisTime) {
-      _videoMode = AudioMode.arabicOnly;
-    }
-
     _surahAudios = null;
+    if (choice == AudioDownloadChoice.arabicThisTime) {
+      setState(() => _chosenMode = AudioMode.arabicOnly);
+    }
     await _refreshAudioSelection();
     return mounted;
   }
@@ -1717,28 +1819,14 @@ class _DailyInspirationShareModalState
       return null;
     }
 
-    final audioCubit = context.read<AudioManagementCubit>();
-    if (audioCubit.state is! AudioManagementLoaded &&
-        audioCubit.state is! AudioDownloading) {
-      audioCubit.initialize();
-    }
-
-    final reciterId = _videoReciterId ?? selectedReciter.id;
-    await audioCubit.loadAyahAudios(
-      reciterId,
-      widget.surahNumber,
-      mode: _videoMode,
-    );
-
-    final audioState = audioCubit.state;
-
-    List<AyahAudio> ayahAudios = [];
-    if (audioState is AudioManagementLoaded) {
-      ayahAudios = audioState.getAyahAudios(reciterId, widget.surahNumber);
-    } else if (audioState is AudioDownloading) {
-      final key = '${reciterId}_${widget.surahNumber}';
-      ayahAudios = audioState.previousAyahAudiosMap[key] ?? [];
-    } else {
+    final List<AyahAudio> ayahAudios;
+    try {
+      ayahAudios = await context.read<AudioManagementCubit>().readAyahAudios(
+        _videoReciterId ?? selectedReciter.id,
+        widget.surahNumber,
+        mode: _videoMode,
+      );
+    } catch (_) {
       tell(localizations.shareAudioUnavailableForSurah);
       return null;
     }
@@ -1758,11 +1846,13 @@ class _DailyInspirationShareModalState
     required bool silent,
   }) async {
     // A share reads the files again: one may have been deleted since.
+    final sound = (_videoReciterId, _videoMode);
     final surahAudios = silent && _surahAudios != null
         ? _surahAudios
         : await _loadSurahAudios(silent: silent);
     if (surahAudios == null) return null;
-    _surahAudios = surahAudios;
+    // Another sound may have been picked while these were prepared.
+    if (sound == (_videoReciterId, _videoMode)) _surahAudios = surahAudios;
 
     final selection = VerseAudioSelection.resolve(
       available: surahAudios,

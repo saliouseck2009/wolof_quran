@@ -4245,6 +4245,18 @@ abstract class AppLocalizations {
   /// **'Listen in Arabic this time'**
   String get listenInArabicThisTime;
 
+  /// Share sheet: what is heard in the video, before the choice between Arabic and Wolof, or one of them
+  ///
+  /// In en, this message translates to:
+  /// **'Video sound'**
+  String get shareVideoSound;
+
+  /// No description provided for @shareVideoArabicKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The Arabic could not be removed from all these verses: it will stay in the video.'**
+  String get shareVideoArabicKept;
+
   /// No description provided for @shareVideoArabicOnly.
   ///
   /// In en, this message translates to:

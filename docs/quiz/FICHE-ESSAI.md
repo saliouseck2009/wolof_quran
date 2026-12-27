@@ -40,6 +40,7 @@ En Wi-Fi, avec 300 Mo libres. La deuxième voix attend cet essai.
 - [ ] Grand lecteur : passer en « Coran seul » pendant la lecture. Le verset en cours reprend.
 - [ ] Le volume des deux voix est confortable, au casque et sur le haut-parleur.
 - [ ] Partager un verset en vidéo : on entend tout, jusqu'au dernier mot.
+- [ ] (Prochaine « Quiz TEST ») Dans la feuille de partage, changer « Son de la vidéo » : la durée change, la vidéo a le son choisi, et le réglage du lecteur reste le même.
 - [ ] Revenir à Imam Sarr : ses sourates déjà téléchargées sont toujours là.
 
 ## Nouveautés du 24/12 (sur deux jours)

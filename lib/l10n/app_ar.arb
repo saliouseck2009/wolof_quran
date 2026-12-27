@@ -712,6 +712,8 @@
   "downloadWolof": "تنزيل الولوفية",
   "downloadWolofSize": "تنزيل الولوفية · {megabytes} ميغابايت",
   "listenInArabicThisTime": "الاستماع بالعربية هذه المرة",
+  "shareVideoSound": "صوت الفيديو",
+  "shareVideoArabicKept": "تعذّر حذف العربية من بعض هذه الآيات، وستبقى في الفيديو.",
   "shareVideoArabicOnly": "فيديو بالعربية فقط",
   "shareVideoVoiceNotAllowed": "لا يُسمح بمشاركة فيديو بصوت {name}. يمكنك مشاركة الصورة، أو إنشاء الفيديو بصوت الإمام سار.",
   "shareVideoWithImamSarr": "فيديو بصوت الإمام سار"

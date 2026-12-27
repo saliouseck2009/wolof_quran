@@ -2562,6 +2562,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listenInArabicThisTime => 'Listen in Arabic this time';
 
   @override
+  String get shareVideoSound => 'Video sound';
+
+  @override
+  String get shareVideoArabicKept =>
+      'The Arabic could not be removed from all these verses: it will stay in the video.';
+
+  @override
   String get shareVideoArabicOnly => 'Video in Arabic only';
 
   @override

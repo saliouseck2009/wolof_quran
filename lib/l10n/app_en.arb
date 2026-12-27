@@ -2512,6 +2512,9 @@
     }
   },
   "listenInArabicThisTime": "Listen in Arabic this time",
+  "shareVideoSound": "Video sound",
+  "@shareVideoSound": {"description": "Share sheet: what is heard in the video, before the choice between Arabic and Wolof, or one of them"},
+  "shareVideoArabicKept": "The Arabic could not be removed from all these verses: it will stay in the video.",
   "shareVideoArabicOnly": "Video in Arabic only",
   "shareVideoVoiceNotAllowed": "Sharing a video is not allowed with the voice of {name}. You can share the picture, or make the video with Imam Sarr's audio.",
   "@shareVideoVoiceNotAllowed": {

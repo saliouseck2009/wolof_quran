@@ -703,6 +703,8 @@
   "downloadWolof": "Télécharger le wolof",
   "downloadWolofSize": "Télécharger le wolof · {megabytes} Mo",
   "listenInArabicThisTime": "Écouter en arabe cette fois",
+  "shareVideoSound": "Son de la vidéo",
+  "shareVideoArabicKept": "L'arabe n'a pas pu être retiré de tous ces versets : il restera dans la vidéo.",
   "shareVideoArabicOnly": "Vidéo en arabe seul",
   "shareVideoVoiceNotAllowed": "Le partage en vidéo n'est pas permis avec la voix de {name}. Vous pouvez partager l'image, ou faire la vidéo avec l'audio d'Imam Sarr.",
   "shareVideoWithImamSarr": "Vidéo avec Imam Sarr"

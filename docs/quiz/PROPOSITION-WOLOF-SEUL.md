@@ -84,7 +84,7 @@ La méthode a été essayée avec `decoupe-wolof/recopier.py`, puis réécrite e
 | W1 | L'essai de précision. **Fait.** |
 | W2 | La découpe dans l'app, la recopie des fichiers, les versets en plusieurs passages, l'ancien audio, le contenu et le réglage du récitateur. **Codé** (`5565a67`). |
 | W3 | **Codé le 26 décembre.** La liste des récitateurs, le bouton du lecteur, « Ce verset », petit lecteur, notification, rappels, textes. Changer de mode pendant l'écoute reprend le verset en cours au début. Aussi un défaut déjà présent, corrigé : quand une sourate jouait avec son introduction, le bouton du verset en cours était décalé d'un verset. Textes arabes à faire relire (liste au point 8) |
-| W4 | Le partage en vidéo |
+| W4 | **Codé le 27 décembre.** Le partage en vidéo. Une vidéo suivait déjà le réglage ; la feuille de partage a maintenant un choix « Son de la vidéo », qui part du réglage et ne le change pas. Pour les autres récitateurs : « Coran et wolof » ou « Coran seul » |
 | W5 | Recette sur émulateur, puis sur les téléphones de Saliou. Sur l'émulateur Android, la sourate 1 est faite : interrupteur, changement de mode en écoute, en pause et cinq fois de suite, « Ce verset », notification, réglage gardé après un redémarrage |
 
 ## 5. Ce qui change dans le code
@@ -103,9 +103,12 @@ Fait en W3 :
 - `reciter_list_item.dart`, `surah_fullscreen_player.dart`, `surah_mini_player_overlay.dart`, `ayah_range_play_sheet.dart`, `quran_audio_handler.dart`, `reminder_tafsir_sheet.dart` et les textes ;
 - la fenêtre d'un verset s'appelle maintenant « Écouter » : « Lire plusieurs versets » ne convenait plus avec « Ce verset ».
 
-Reste à faire :
+Fait en W4 :
 
-- `daily_inspiration_share_modal.dart` pour le partage, avec les mêmes petits fichiers. Il contient déjà une modification non commitée (`useSafeArea`), à garder.
+- `daily_inspiration_share_modal.dart` : le choix du son, et la durée de la vidéo qui le suit. Si un verset garde son arabe (audio différent de celui qui a été mesuré), la feuille le dit ;
+- `audio_management_cubit.dart` : `readAyahAudios` lit les fichiers d'une vidéo sans toucher à ceux des lecteurs.
+
+Vérifié sur Mac avec le vrai audio et les commandes de l'app (15 versets : 1:1 à 1:7, 112, 85:9 à 85:11, 2:255) : le premier et le dernier mot de chaque verset sont dans la vidéo. Pas encore essayé sur un téléphone.
 
 Aucun changement de la base, aucune nouvelle dépendance. « Après l'écoute » (quiz) compte un verset écouté en wolof seul comme écouté, puisque le quiz porte sur le sens.
 
@@ -135,4 +138,6 @@ Saliou a demandé la suite le 26 décembre sans revenir sur ces quatre points. I
 | Grand lecteur, appui long | Changer entre « Wolof seul » et « Arabe et wolof » | التبديل بين «الولوفية فقط» و«العربية والولوفية» |
 | Fenêtre d'un verset | Ce verset | هذه الآية |
 | Fenêtre d'un verset | Lire 1 verset en wolof | تشغيل آية واحدة بالولوفية |
+| Partage | Son de la vidéo | صوت الفيديو |
+| Partage | L'arabe n'a pas pu être retiré de tous ces versets : il restera dans la vidéo. | تعذّر حذف العربية من بعض هذه الآيات، وستبقى في الفيديو. |
 | Rappels | Le verset est expliqué en wolof, sans la récitation en arabe. | شرح الآية بالولوفية دون التلاوة بالعربية. |
