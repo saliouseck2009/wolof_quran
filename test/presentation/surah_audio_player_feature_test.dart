@@ -1789,6 +1789,89 @@ void main() {
     expect(miniPlayerCubit.state.playbackMode, PlaybackMode.shuffle);
   });
 
+  group('Leaving the fullscreen player brings the mini player back', () {
+    Future<_SpySurahMiniPlayerCubit> openPlayer(WidgetTester tester) async {
+      final downloadRepository = _ConfigurableDownloadRepository();
+      final audioRepository = _FakeAudioRepository();
+      _registerLocatorDependencies(
+        audioRepository: audioRepository,
+        downloadRepository: downloadRepository,
+      );
+      final player = _SpySurahMiniPlayerCubit(
+        audioPlayerService: AudioPlayerService(),
+        downloadRepository: downloadRepository,
+        audioRepository: audioRepository,
+      );
+      addTearDown(player.close);
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<SurahMiniPlayerCubit>.value(value: player),
+            BlocProvider<QuranSettingsCubit>(
+              create: (_) => _TestQuranSettingsCubit(),
+            ),
+          ],
+          child: _buildLocalizedApp(
+            child: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () =>
+                      Navigator.of(context).push(buildFullscreenRoute(context)),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      player.showForTest(
+        surahNumber: 1,
+        uiState: SurahMiniPlayerUiState.fullscreen,
+        playbackMode: PlaybackMode.off,
+      );
+      await tester.tap(find.text('open'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SurahFullscreenPlayer), findsOneWidget);
+      return player;
+    }
+
+    Future<void> expectMiniPlayer(
+      WidgetTester tester,
+      _SpySurahMiniPlayerCubit player,
+    ) async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SurahFullscreenPlayer), findsNothing);
+      expect(player.state.uiState, SurahMiniPlayerUiState.expanded);
+    }
+
+    testWidgets('with the back of Android', (tester) async {
+      final player = await openPlayer(tester);
+      await tester.binding.handlePopRoute();
+      await expectMiniPlayer(tester, player);
+    });
+
+    testWidgets('with the collapse button', (tester) async {
+      final player = await openPlayer(tester);
+      await tester.tap(find.byIcon(Icons.keyboard_arrow_down));
+      await expectMiniPlayer(tester, player);
+    });
+
+    testWidgets('but not once the audio was closed', (tester) async {
+      final player = await openPlayer(tester);
+      player.showForTest(
+        surahNumber: 1,
+        uiState: SurahMiniPlayerUiState.hidden,
+        playbackMode: PlaybackMode.off,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SurahFullscreenPlayer), findsNothing);
+      expect(player.state.uiState, SurahMiniPlayerUiState.hidden);
+    });
+  });
+
   group('Fullscreen player layout', () {
     Future<void> pumpPlayer(WidgetTester tester, Size size) async {
       final downloadRepository = _ConfigurableDownloadRepository();

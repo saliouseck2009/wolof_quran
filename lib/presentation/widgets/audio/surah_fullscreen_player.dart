@@ -46,7 +46,18 @@ class SurahFullscreenPlayer extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        return _FullscreenContent(state: state);
+        return PopScope<void>(
+          // Whatever closes the page (the collapse button, a swipe, the back
+          // of Android), the mini player comes back.
+          onPopInvokedWithResult: (didPop, _) {
+            final player = context.read<SurahMiniPlayerCubit>();
+            if (didPop &&
+                player.state.uiState == SurahMiniPlayerUiState.fullscreen) {
+              player.closeFullscreen();
+            }
+          },
+          child: _FullscreenContent(state: state),
+        );
       },
     );
   }
@@ -235,7 +246,6 @@ class _FullscreenContent extends StatelessWidget {
   }
 
   void _dismiss(BuildContext context) {
-    context.read<SurahMiniPlayerCubit>().closeFullscreen();
     if (Navigator.of(context).canPop()) {
       Navigator.of(context).pop();
     }

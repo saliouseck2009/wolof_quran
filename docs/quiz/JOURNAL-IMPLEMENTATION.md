@@ -823,7 +823,7 @@ Installée sur l'iPhone 13 et le Galaxy A16, par-dessus la précédente. La basc
 
 - Saliou ne comprenait pas les cas de test. Chaque test dit maintenant à quoi il sert, quoi préparer, où toucher, « Ça marche si » et « Problème si », avec quatre images des écrans. Mêmes identifiants, résultats gardés. Règle : écrire les noms vus à l’écran (« 2 La Vache », pas « Al-Baqara ») et essayer les étapes avant de les écrire.
 - Trois tests étaient faux : le ▶ d’un verset lit ce verset seulement ; pour partir de là, il faut l’icône de liste. L’app s’arrête à la fin d’une sourate, sauf en « répéter la file ». Le bouton de mode bascule directement.
-- Défaut trouvé, pas corrigé, déjà là avant : sur Android, quitter le plein écran avec le retour du téléphone laisse l’état « plein écran », et le petit lecteur ne revient pas (`surah_fullscreen_player.dart`, seul `_dismiss` appelle `closeFullscreen`).
+- Défaut trouvé et corrigé le même jour, déjà là avant : sur Android, quitter le plein écran avec le retour du téléphone laissait l’état « plein écran », et le petit lecteur ne revenait pas. La page elle-même (`PopScope`, `surah_fullscreen_player.dart`) prévient maintenant, quelle que soit la façon de la quitter. Pas encore dans « Quiz TEST » sur les téléphones.
 - `docs/CONFIG-GIST.md` : tous les champs du Gist, leurs valeurs et les erreurs courantes. `enabled` (soutien) est lu mais ne sert à rien. Les champs inconnus sont ignorés, d’où les `_aide…` proposés à la place des commentaires.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
