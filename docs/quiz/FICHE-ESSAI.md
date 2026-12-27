@@ -1,6 +1,6 @@
 # Fiche d'essai sur téléphone
 
-**Le cahier de test complet, à cocher par téléphone : `cahier-de-test/index.html`**, aussi en ligne, visible de Saliou seul : https://claude.ai/artifact/RAv4HjfzymjNXLVU3boHAt. Il reprend cette fiche. Les résultats y sont notés, et Claude Code peut les lire (collection `resultats`).
+**Le cahier de test complet, à cocher par téléphone : `cahier-de-test/index.html`**, aussi en ligne, visible de Saliou seul : https://claude.ai/artifact/RAv4HjfzymjNXLVU3boHAt. Il reprend cette fiche, test par test, avec les étapes et des images des boutons. Les résultats y sont notés, et Claude Code peut les lire (collection `resultats`).
 
 App « Quiz TEST », reconstruite le 27/12/2026 à 21 h 56 à partir de `feat/quiz`, avec l'écoute sans télécharger et la bascule des récitateurs **ouverte dans cette app seulement**, et installée le jour même sur l'iPhone 13 et le Galaxy A16. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 

@@ -20,6 +20,7 @@ Layered, under `lib/`:
 - `data/`: datasources (sqflite `DatabaseHelper`, remote), models, repository implementations
 - `domain/`: entities, abstract repositories, use cases
 - `presentation/`: cubits/blocs (`flutter_bloc`), views, widgets
+- Remote switches: one GitHub Gist, read by `RemoteConfigService`. Every field and its values: `docs/CONFIG-GIST.md` (keep it up to date when a field changes).
 - Dependency injection with `get_it` in `lib/service_locator.dart`: datasource → repository → use cases → cubit.
 
 Code, names, comments and commit messages are in English.

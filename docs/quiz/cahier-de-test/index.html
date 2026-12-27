@@ -38,9 +38,15 @@ h2{font-size:25px;line-height:1.2;margin:0 0 4px}
 article{border-top:1px solid var(--line);padding-block:18px;margin-top:14px}
 h3{font-size:18px;line-height:1.3;margin:0}
 .tag{font-size:13px;font-weight:600;color:var(--green)}
-ol{margin:8px 0;padding-inline-start:22px;max-width:68ch}
-.see{background:var(--panel);border-radius:12px;padding:10px 14px;margin:8px 0 12px;max-width:70ch}
-.see b{font-weight:600}
+h4{font-size:15px;line-height:1.3;font-weight:600;margin:16px 0 4px}
+h4.bad{color:var(--red)}
+.why{margin:4px 0 0;max-width:66ch;color:var(--soft)}
+.before{margin:0;max-width:66ch}
+ol,ul{margin:4px 0;padding-inline-start:22px;max-width:66ch}
+li{margin-block:5px}
+b{font-weight:600}
+.see{background:var(--panel);border-radius:12px;padding:2px 16px 12px;margin:16px 0 14px;max-width:72ch}
+.see p{margin:0}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .act .ok[aria-pressed=true]{background:var(--greenbg);border-color:var(--green);color:var(--ink)}
 .act .ko[aria-pressed=true]{background:var(--redbg);border-color:var(--red);color:var(--ink)}
@@ -48,11 +54,21 @@ ol{margin:8px 0;padding-inline-start:22px;max-width:68ch}
 .other{font-size:14px;color:var(--soft)}
 textarea{font:inherit;width:100%;max-width:70ch;min-height:74px;margin-top:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);display:block}
 label{font-weight:600;display:block;margin-top:16px}
+#where{border-bottom:1px solid var(--line);padding-block:18px}
+summary{font-size:19px;font-weight:600;cursor:pointer;min-height:44px;padding-block:7px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;margin-top:12px}
+figure{margin:0}
+.shot{position:relative;max-width:300px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shot i{position:absolute;translate:-50% -50%;width:27px;height:27px;border-radius:50%;background:var(--gold);color:#17211f;font:600 14px/27px Poppins,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #17211f}
+figcaption{font-weight:600;margin-bottom:8px}
+figure ol{font-size:15px}
+#back{font-size:15px;color:var(--soft);max-width:66ch}
 [hidden]{display:none!important}
 footer{background:var(--panel);margin-top:36px;padding-block:28px 48px}
-footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
+footer ul{margin:8px 0 22px;max-width:70ch}
 #sync{font-size:14px;color:var(--soft);margin:10px 0 0}
-@media(max-width:520px){html{scroll-padding-top:116px}article{scroll-margin-top:0}.row{grid-template-columns:minmax(0,1fr) 154px;gap:8px}.row .cells{gap:3px}.row .cells i{width:14px;height:14px}#bar button{padding-inline:11px;font-size:15px}}
+@media(max-width:520px){#count{order:1}#f-star,#f-todo{order:2}.pics{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:116px}article{scroll-margin-top:0}.row{grid-template-columns:minmax(0,1fr) 154px;gap:8px}.row .cells{gap:3px}.row .cells i{width:14px;height:14px}#bar button{padding-inline:11px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -60,7 +76,8 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
   <h1>Cahier de test</h1>
   <p>App « Quiz TEST » du 27 décembre au soir, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
   <p>Les essais essentiels : <span id="short"></span>.</p>
-  <p>Vingt minutes seulement ? Fais « Écouter sans télécharger » puis « Plusieurs récitateurs », sur les deux téléphones : la deuxième voix attend cet essai. Continue avec « À l'oreille », « Wolof seul », l'audio et l'affichage.</p>
+  <p>Pour chaque test : prépare, fais les étapes, puis compare avec « Ça marche si ». Touche « Ça marche » ou « Problème ». En cas de doute, touche « Problème » et écris ce que tu as vu, même en deux mots.</p>
+  <p>Commence par « Écouter sans télécharger », puis « Plusieurs récitateurs », sur les deux téléphones.</p>
   <nav id="board" aria-label="Les parties du cahier"></nav>
   <div class="key"><span><span class="cells"><i class="star"></i></span>essentiel</span><span><span class="cells"><i class="ok"></i></span>ça marche</span><span><span class="cells"><i class="ko"></i></span>problème</span><span><span class="cells"><i class="non"></i></span>passé</span></div>
 </div></header>
@@ -70,6 +87,12 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
   <button id="f-todo">Ce qui reste</button>
   <span id="count" role="status"></span>
 </div></div>
+<details class="in" id="where" open>
+  <summary>Où sont les boutons</summary>
+  <p>Les tests utilisent toujours ces mots. Ferme cette partie quand tu les connais.</p>
+  <div class="pics" id="pics"></div>
+  <p id="back">Pour quitter le plein écran, touche la flèche en haut à gauche. Sur Android, le retour du téléphone fait aussi disparaître le petit lecteur : ce défaut est déjà connu, ne le note pas.</p>
+</details>
 <main class="in" id="list"></main>
 <footer><div class="in">
   <h2>Ce que cette app ne permet pas d'essayer</h2>
@@ -96,137 +119,139 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
 </div></footer>
 <script>
 {
-// id, minutes, essential (1) or not (0), title, steps, what must be seen, phones when only one
+// id, minutes, essential (1) or not (0), title, what it is for, what to prepare, steps, what must be seen, what is a problem, phone when only one
 const S=[
-['ecouter',"Écouter sans télécharger","Le plus nouveau : toucher « Écouter » suffit, l'app télécharge toute seule. Prends des sourates jamais téléchargées.",[
- ['e1',2,1,"Le premier son en Wi-Fi",["Lance une sourate jamais téléchargée, par exemple Yusuf (12). Compte les secondes jusqu'au premier son et écris-les dans la note."],"Trois secondes au plus. Aucune question n'est posée."],
- ['e2',2,1,"Le premier son avec les données mobiles",["Coupe le Wi-Fi. Lance une autre sourate, par exemple Maryam (19). Réponds oui, puis compte les secondes."],"La première fois, l'app dit le poids et demande. Trois secondes au plus après ta réponse."],
- ['e3',2,1,"L'app ne redemande que pour le lourd",["Toujours sans Wi-Fi, lance une sourate courte, puis Al-Baqara.","Réponds non pour Al-Baqara."],"Rien pour la courte. Pour Al-Baqara, plus de 20 Mo, l'app redemande."],
- ['e4',4,1,"Perdre la connexion pendant l'écoute",["En Wi-Fi, lance une longue sourate jamais téléchargée. Au bout de dix secondes, passe en mode avion et laisse jouer.","Quand le son s'arrête, coupe le mode avion."],"Ce qui est déjà là se lit jusqu'au bout. Puis l'app dit qu'il faut une connexion, et reprend toute seule au bon verset."],
- ['e5',2,1,"Pause pendant l'attente",["Refais la même chose, mais touche « Pause » pendant que l'app attend. Remets la connexion."],"Le son ne repart pas tout seul. Il repart quand tu touches « Lecture »."],
- ['e6',5,1,"Al-Baqara, écran éteint",["En Wi-Fi, lance Al-Baqara et éteins l'écran cinq minutes."],"La lecture ne s'arrête pas."],
- ['e7',1,0,"Sauter loin",["Pendant qu'Al-Baqara arrive, touche le verset 200 dans la liste des versets."],"Le son reprend au verset 200 en quelques secondes, puis continue avec le 201."],
- ['e8',1,0,"Un seul verset",["Dans une sourate jamais écoutée, écoute un seul verset."],"Il se lit sans aucune question, puis la lecture s'arrête."],
- ['e9',2,1,"Télécharger après l'écoute",["Écoute une sourate courte en entier, puis touche « Télécharger » pour cette sourate."],"C'est immédiat : elle était déjà là. Elle est maintenant marquée comme téléchargée."],
- ['e10',2,1,"L'audio gardé par l'app",["Paramètres du Coran, « Audio gardé par l'application » : choisis 100 Mo, puis « Vider »."],"La place prise est claire. « Vider » n'enlève aucune sourate téléchargée exprès."]]],
-['voix',"Plusieurs récitateurs","Abdullah Basfar, puis Imam Sarr en wolof. En Wi-Fi, avec 300 Mo libres.",[
- ['b1',1,1,"Choisir Abdullah Basfar",["Paramètres, « Paramètres du Coran », puis « Audio et récitateurs ».","Touche le bouton à droite d'Abdullah Basfar et garde « Coran et wolof ». S'il n'apparaît pas, ferme l'app et rouvre-la avec une connexion."],"Imam Sarr est en haut, Basfar en dessous. Le choix se comprend sans aide."],
- ['b2',5,1,"Fermer l'app pendant Al-Baqara",["Touche la carte d'Abdullah Basfar et télécharge Al-Baqara, environ 125 Mo.","Quand le cercle dépasse 60 %, ferme complètement l'app, puis rouvre-la."],"Le téléchargement reprend tout seul, sans repartir de zéro."],
- ['b3',1,1,"Le temps avant le premier verset",["Lance Al-Baqara et compte les secondes jusqu'au premier son. Écris-les dans la note."],"L'attente est acceptable pour toi."],
- ['b4',4,1,"Basfar, puis le wolof",["Écoute au moins cinq versets de suite."],"Chaque verset : Basfar, puis Imam Sarr en wolof. Aucun mot coupé, aucun clic entre les deux."],
- ['b5',5,1,"Sans connexion, écran éteint",["Mode avion, lance Al-Baqara, éteins l'écran et laisse tourner cinq minutes."],"La lecture ne s'arrête pas."],
- ['b6',2,1,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le bouton du mode : « Coran seul », puis de nouveau « Coran et wolof »."],"Le verset en cours reprend à son début, dans l'autre mode."],
- ['b7',2,0,"Le volume des deux voix",["Écoute sur le haut-parleur, puis au casque."],"Pas besoin de toucher au volume entre Basfar et le wolof."],
- ['b8',2,1,"Partager une vidéo",["Dans Al-Baqara, partage le verset 1 ou 2 en vidéo, puis regarde-la en entier."],"On entend les deux voix, jusqu'au dernier mot."],
- ['b11',2,0,"Le wolof manquant",["En « Coran seul », télécharge Al-Ikhlas (112). Reviens en « Coran et wolof » et lance-la."],"Le wolof arrive tout seul, sans question en Wi-Fi."],
- ['b12',2,0,"Choisir le son de la vidéo",["Dans la feuille de partage d'un verset, change « Son de la vidéo »."],"La durée change, la vidéo a le son choisi, et le réglage du lecteur reste le même."],
- ['b10',1,1,"Revenir à Imam Sarr",["Choisis de nouveau Imam Sarr."],"Ses sourates déjà téléchargées sont toujours là et se lisent comme avant."],
- ['b13',5,1,"Comme un nouvel utilisateur",["À faire en dernier : cela efface ta progression dans Quiz TEST. Désinstalle Quiz TEST, puis demande à Claude de la réinstaller.","Ouvre-la avec une connexion et touche « Écouter » sur le verset du jour."],"Basfar récite, puis Imam Sarr explique en wolof. Dans la liste, Imam Sarr est là avec son wolof seulement."]]],
-['oreille',"À l'oreille, en wolof","Personne ne l'a encore écouté dans l'app.",[
- ['o1',3,1,"Ouvrir une sourate à l'oreille",["Quiz, puis « Apprendre une sourate ». Si ce n'est pas Al-Humaza (104), touche la grille en haut et choisis-la, puis « Apprendre ses versets ».","Touche « À l'oreille », puis « Télécharger l'audio »."],"Le poids est affiché avant. Le pourcentage avance, puis la page s'ouvre toute seule. Si la sourate est déjà téléchargée, elle s'ouvre tout de suite."],
- ['o2',4,1,"Chaque voix est celle du bon verset",["Découvre les 9 versets d'Al-Humaza un par un, en lisant le texte pendant l'écoute."],"La récitation, puis la traduction en wolof, sont bien celles du verset affiché. Note le numéro du verset si une voix ne va pas."],
- ['o3',2,1,"Traduction seule",["Touche « Traduction seule » sur plusieurs versets."],"Aucun mot en arabe, et le premier mot en wolof n'est pas coupé."],
- ['o4',4,1,"Les deux sortes de questions",["Touche « Je suis prêt » et réponds jusqu'au bout de l'étape.","Pour « Quelle est sa traduction en wolof ? », écoute les trois voix avant de choisir."],"« Quel verset est traduit ici ? » et « Quelle est sa traduction en wolof ? » se comprennent sans aide. À la fin : « Étape 1 apprise ! »."],
- ['o5',1,0,"Se tromper exprès",["Donne une mauvaise réponse, puis continue."],"Tu peux réécouter la bonne réponse et la tienne. Le verset revient un peu plus tard."],
- ['o6',1,1,"La voix s'arrête quand tu pars",["Pendant que la voix parle, réponds et passe à la suite. Recommence en fermant la page."],"La voix se coupe tout de suite, dans les deux cas."],
- ['o7',4,0,"Une longue sourate",["Fais la même chose avec Ya-Sin (36), environ 14 Mo."],"L'attente est supportable, la page s'ouvre vite et la liste des étapes ne saute pas."],
- ['o8',2,0,"Sans connexion",["Mode avion, puis rouvre Al-Humaza à l'oreille."],"Tout marche comme avec une connexion."],
- ['o9',2,0,"Un appel pendant une question",["Fais-toi appeler pendant que la voix parle, puis raccroche."],"La voix s'arrête pendant l'appel et tu peux la relancer après."]]],
-['wolof',"« Wolof seul »","Écouter la traduction sans la récitation en arabe, partout dans l'app.",[
- ['w1',1,1,"Allumer le réglage",["Paramètres, « Paramètres du Coran », puis « Audio et récitateurs ».","Sous Imam Sarr, touche « Wolof seul »."],"Les deux choix se voient bien et la phrase en dessous est claire."],
- ['w2',3,1,"Écouter une sourate",["Écoute une sourate de ton choix, au moins cinq versets de suite."],"Seulement du wolof. Les versets s'enchaînent sans trou, et le bon verset est mis en valeur."],
- ['w3',2,0,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le bouton du mode, plusieurs fois.","Recommence en pause."],"Le verset en cours reprend à son début, dans l'autre mode. En pause, il reste en pause."],
- ['w4',1,0,"Un seul verset",["Dans une sourate, ouvre « Écouter » sur un verset, choisis « Ce verset », puis « Lire 1 verset en wolof »."],"Un seul verset est lu, puis la lecture s'arrête."],
- ['w5',2,0,"Des versets difficiles",["Écoute la sourate 98, versets 5, 6 et 8 : l'imam y revient à l'arabe au milieu."],"Pas d'arabe, et pas de coupure bizarre entre les morceaux."],
- ['w6',1,0,"Petit lecteur et notification",["Laisse l'écoute tourner, reviens à l'accueil, puis regarde la notification ou l'écran verrouillé."],"« Wolof seul » est écrit dans les deux."],
- ['w7',2,1,"Revenir comme avant",["Ferme complètement l'app et rouvre-la : le réglage est gardé.","Reviens à « Arabe et wolof » et relance la sourate."],"L'arabe puis le wolof sont de retour, comme dans l'app publiée."]]],
-['apprendre',"Apprendre une sourate","Les médailles, la prière et les numéros. La médaille demande de revenir demain.",[
- ['m1',2,1,"Comprendre ma prière",["Accueil du quiz, « Comprendre ma prière »."],"Onze sourates, et un bouton pour commencer. Après l'essai suivant, la barre a avancé."],
- ['m2',5,1,"Une étape en lisant",["Dans cette liste, ouvre An-Nas, puis « En lisant ».","Lis les versets, « Je suis prêt », réponds jusqu'au bout."],"« Étape 1 apprise ! », puis « Reviens demain ». Aucune médaille le jour même."],
- ['m3',1,0,"Écouter la récitation",["Pendant la découverte, écoute un verset."],"C'est le bon verset, et le son part vite."],
- ['m4',2,0,"S'arrêter au milieu",["Quitte pendant une série de questions, ferme l'app, puis reviens."],"Tu reprends l'étape, et ce que tu savais déjà est gardé."],
- ['m5',1,0,"Une très longue sourate",["Ouvre Al-Baqara depuis « Les 114 sourates »."],"La liste des étapes s'ouvre vite, et les étapes ont une bonne longueur."],
- ['m6',3,1,"Les numéros",["« Les 114 sourates », « Apprendre · Sourates 1 à 6 », puis réponds jusqu'au bout."],"« Sourates 1 à 6 apprises ! ». Elles seront à confirmer demain."],
- ['m7',1,0,"La fiche d'une sourate",["Touche une case des 114 sourates.","Essaie « Trouver le sens de son nom », puis « Lire et écouter le tafsir »."],"La question porte sur la bonne sourate, et la lecture s'ouvre au bon endroit."]]],
-['jour',"Question du jour et récits","",[
- ['q1',2,1,"Le rappel quotidien",["À faire avant la question du jour : sinon, le rappel n'arrive que demain.","Réglages du quiz (la roue), « Rappel quotidien ». Prends le prochain moment : 6 h 30, 13 h ou 20 h 30. Ferme l'app."],"La notification arrive, avec jusqu'à une heure de retard sur Android. La toucher ouvre la question du jour."],
- ['q2',2,1,"La question du jour",["Ouvre-la depuis l'accueil de l'app et réponds."],"La carte de l'accueil dit « C'est fait pour aujourd'hui », et le jour est compté dans le quiz."],
- ['q3',8,1,"Finir le récit d'Adam",["« Récits du Coran », Adam, toutes les manches.","À la fin, « Recevoir ma médaille »."],"Les étoiles et le bilan sont justes, la médaille apparaît dans « Mes médailles »."],
- ['q4',2,1,"Partager la médaille",["« Partager ma médaille », puis « Partager l'image » vers WhatsApp."],"L'image arrive entière, nette, avec le texte."],
- ['q5',1,0,"Un coup de pouce",["Sur une question, « Retirer une réponse », puis « Voir le verset »."],"Une réponse disparaît, le verset s'affiche, et le bilan compte « avec un indice »."],
- ['q6',1,0,"Faire une pause",["Quitte une manche au milieu, puis reviens."],"Tu reprends à la même question."],
- ['q7',1,0,"Manche rapide",["Joue une manche rapide."],"Trois questions, puis un bilan."],
- ['q8',1,0,"Signaler une erreur",["Sous un résultat, « Signaler une erreur »."],"Le message s'ouvre déjà rempli, avec la question. Pas besoin de l'envoyer."],
- ['q9',4,1,"Après l'écoute",["Dans « Sourates », écoute au moins cinq versets de suite jusqu'au bout, lecteur ouvert.","Touche « Répondre » sur la carte."],"La carte « Après l'écoute » arrive, et les deux questions portent sur les versets entendus."]]],
-['recitation',"Devine et Mémorisation","Avec un casque, puis sans.",[
- ['d1',4,1,"Devine la sourate, à l'écoute",["Joue une série en « Écouter »."],"Pas de basmala avant l'extrait, pas de blanc entre deux versets."],
- ['d2',2,0,"Devine, en silence",["Joue quelques questions en « Lire en silence »."],"L'arabe se lit bien, sans aucun son."],
- ['d3',1,0,"Débrancher le casque",["Débranche-le pendant un extrait."],"Le son s'arrête, il ne passe pas sur le haut-parleur."],
- ['d4',1,0,"Devine sans connexion",["Mode avion, puis lance un extrait pas encore téléchargé."],"« Continuer en lecture ? » est proposé, et tes réponses sont gardées."],
- ['d5',4,1,"Une partie de Mémorisation",["Choisis une sourate que tu connais, 10 questions, niveau Normal."],"Les bonnes réponses sont justes, et le bilan donne un pourcentage par sourate."],
- ['d6',2,0,"Le niveau Pièges",["Même zone, niveau « Pièges »."],"Les propositions se ressemblent vraiment, mais une seule est juste."],
- ['d7',3,0,"Un juz sans connexion",["Télécharge un juz, passe en mode avion, joue et écoute."],"Tous les versets de ce juz se lisent."],
- ['d8',1,0,"La place utilisée",["Réglages du quiz, « Hors connexion », « Gérer »."],"Les tailles sont justes, et « Vider le cache audio » les remet à zéro."]]],
+['ecouter',"Écouter sans télécharger","Avant, il fallait accepter de télécharger une sourate pour l'entendre. Maintenant, toucher ▶ suffit : l'app va chercher l'audio toute seule. Avant de commencer cette partie, choisis Abdullah Basfar en « Coran et wolof » (Accueil, la roue, « Paramètres du Coran », « Audio et récitateurs »).",[
+ ['e1',2,1,"Le premier son en Wi-Fi","Savoir combien de temps on attend avant d'entendre quelque chose.","Wi-Fi allumé. Une sourate que tu n'as jamais écoutée.",["Accueil, « Sourates », « 12 Joseph ».","Touche ▶ tout en haut de la page et compte les secondes.","Arrête de compter au premier son. Écris le nombre dans la remarque, par exemple « 2 s »."],["Le son part en 3 secondes au plus.","L'app ne pose aucune question."],"tu attends plus de 3 secondes, ou l'app te demande de télécharger."],
+ ['e2',2,1,"Le premier son sans Wi-Fi","La première fois, l'app doit prévenir avant d'utiliser ton forfait.","Wi-Fi coupé, données mobiles allumées.",["Accueil, « Sourates », « 67 La royauté », puis ▶ en haut.","Lis le message « Écouter sans Wi-Fi », puis touche « Continuer ».","Compte les secondes entre « Continuer » et le premier son. Écris-les dans la remarque."],["Le message annonce environ 7 Mo.","Après « Continuer », le son part en 3 secondes au plus."],"le son part sans te prévenir, ou le message n'est pas clair."],
+ ['e3',2,1,"L'app ne redemande que pour les grosses sourates","Une fois que tu as dit oui, elle ne doit plus te déranger pour les petites.","Fais le test précédent juste avant. Wi-Fi toujours coupé.",["Ouvre « 93 Le jour montant » et touche ▶ en haut.","Ouvre ensuite « 4 Les femmes » et touche ▶ en haut.","Quand le message arrive, touche « Annuler »."],["Pour la 93, le son part sans question.","Pour la 4, l'app redemande, car elle pèse environ 75 Mo (la limite est de 20 Mo).","Après « Annuler », rien ne se télécharge."],"l'app demande pour la 93, ou ne demande pas pour la 4."],
+ ['e4',3,1,"Perdre la connexion pendant l'écoute","Dans la vraie vie, le réseau coupe. L'app doit le dire, attendre, puis reprendre.","Wi-Fi allumé.",["Ouvre « 7 Les murailles » et touche ▶ en haut.","Dès que tu entends le premier verset, allume le mode avion.","Dans « Aller à un verset », écris 200 et valide : la page descend au verset 200.","Sur ce verset, touche l'icône de liste, à droite du ▶, puis « Lire 7 versets ».","Lis le message, puis coupe le mode avion et ne touche plus à rien."],["Sans connexion : un message jaune « Il faut une connexion pour écouter la suite. »","Avec la connexion : le message part et le verset 200 se lit tout seul, en quelques secondes."],"il ne se passe rien, l'app se ferme, ou le son ne revient pas tout seul."],
+ ['e5',2,1,"Mettre en pause pendant l'attente","Si tu as touché Pause, le son ne doit pas repartir sans toi.","Wi-Fi allumé.",["Ouvre « 5 La table servie » et touche ▶ en haut.","Dès le premier verset, allume le mode avion.","Va au verset 115, touche l'icône de liste, puis « Lire 6 versets ».","Quand le message jaune est là, touche Pause dans le petit lecteur.","Coupe le mode avion et attends dix secondes.","Touche ▶ dans le petit lecteur."],["Pendant les dix secondes : silence.","Après ▶ : le verset 115 se lit."],"le son repart tout seul, ou ne repart plus du tout."],
+ ['e6',6,1,"Une longue sourate, écran éteint","La sourate continue d'arriver pendant que tu écoutes, même écran noir.","Wi-Fi allumé, téléphone non branché.",["Ouvre « 4 Les femmes » et touche ▶ en haut.","Après le premier verset, éteins l'écran et pose le téléphone.","Écoute cinq minutes sans y toucher."],["Le son continue pendant les cinq minutes, verset après verset."],"le son s'arrête ou saute un verset. Note au bout de combien de minutes."],
+ ['e7',2,0,"Commencer loin dans une sourate","On peut vouloir le verset 150 sans attendre les 149 premiers.","Wi-Fi allumé.",["Ouvre « 3 La famille d'Imran » et touche ▶ en haut.","Tout de suite après, va au verset 150 avec « Aller à un verset ».","Touche l'icône de liste de ce verset, puis « Lire 51 versets »."],["Le verset 150 se lit en quelques secondes, puis le 151.","La lecture ne revient pas au début."],"tu attends plus de dix secondes, ou un autre verset se lit."],
+ ['e8',1,0,"Écouter un seul verset","Le ▶ posé sur un verset lit ce verset, et rien d'autre.","Wi-Fi allumé.",["Ouvre « 78 La nouvelle », sans toucher le ▶ du haut.","Touche le ▶ du verset 5."],["Le verset 5 se lit, puis tout s'arrête."],"le verset 6 commence, ou l'app parle de télécharger."],
+ ['e9',2,1,"Télécharger ce que tu viens d'écouter","L'audio est déjà sur le téléphone : l'app ne doit pas le reprendre.","Wi-Fi allumé.",["Ouvre « 110 Les secours » et écoute-la en entier : trois versets.","Accueil, « Lecteur audio ». Regarde le nombre « Téléchargée » en haut.","Sur la ligne « 110 Les secours », touche la flèche ⬇."],["C'est fait tout de suite.","Le nombre en haut augmente de 1."],"un long téléchargement commence."],
+ ['e10',2,1,"La place prise par l'audio","Ce que tu écoutes reste sur le téléphone, mais sans jamais le remplir.","Avoir fait le test précédent : la 110 est téléchargée.",["Accueil, la roue, « Paramètres du Coran », descends jusqu'à « Audio gardé par l'application ».","Regarde la place prise, puis touche cette ligne et choisis 100 Mo.","Touche « Vider ».","Retourne dans « Lecteur audio »."],["La place prise est écrite, par exemple « 59 Mo sur 300 Mo », puis elle baisse.","Dans « Lecteur audio », la 110 est toujours téléchargée."],"une sourate que tu avais téléchargée toi-même a disparu."]]],
+['voix',"Plusieurs récitateurs","Abdullah Basfar récite en arabe, puis Imam Sarr explique en wolof. À faire en Wi-Fi, avec 300 Mo libres.",[
+ ['b1',1,1,"Choisir Abdullah Basfar","Voir si on trouve et comprend le choix sans aide.","Une connexion.",["Accueil, la roue en haut à droite, « Paramètres du Coran », « Audio et récitateurs ».","Touche le rond à droite d'Abdullah Basfar.","Laisse « Coran et wolof »."],["Imam Sarr est en haut, Basfar en dessous, sous le titre « Récitateurs ».","Basfar porte « Récitateur par défaut »."],"Basfar n'est pas dans la liste, même après avoir fermé puis rouvert l'app."],
+ ['b2',5,1,"Fermer l'app pendant un gros téléchargement","Un téléchargement coupé ne doit pas repartir de zéro.","Wi-Fi allumé. Compte environ 125 Mo.",["Dans « Récitateurs disponibles », touche la carte d'Abdullah Basfar.","Sur la ligne « 2 La Vache », touche la flèche ⬇.","Quand le cercle a dépassé la moitié, ferme complètement l'app.","Rouvre-la et reviens sur cette page."],["Le téléchargement reprend tout seul, là où il en était."],"il repart de zéro, ou reste bloqué."],
+ ['b3',1,1,"Le premier verset d'une longue sourate","L'app assemble les deux voix : il ne faut pas que cela se sente.","La Vache téléchargée avec Basfar.",["Ouvre « 2 La Vache » et touche ▶ en haut.","Compte les secondes jusqu'au premier son et écris-les dans la remarque."],["L'attente te paraît normale."],"elle t'agace : dis combien de secondes."],
+ ['b4',4,1,"Basfar, puis le wolof","C'est l'écoute que tout le monde aura.","Basfar en « Coran et wolof ».",["Lance La Vache et écoute cinq versets de suite, sans toucher au téléphone.","Tends l'oreille au passage entre l'arabe et le wolof."],["Pour chaque verset : Basfar, puis Imam Sarr en wolof.","C'est bien le même verset dans les deux voix."],"un mot est coupé, tu entends un clic, ou une voix manque. Note le numéro du verset."],
+ ['b5',6,1,"Sans connexion, écran éteint","Une sourate téléchargée doit marcher partout.","La Vache téléchargée avec Basfar.",["Allume le mode avion.","Ouvre « 2 La Vache » et touche ▶ en haut.","Éteins l'écran et écoute cinq minutes."],["Le son continue pendant les cinq minutes."],"le son s'arrête. Note au bout de combien de minutes."],
+ ['b6',2,1,"Changer de mode pendant l'écoute","Passer de l'arabe avec wolof à l'arabe seul, sans rien relancer.","Une sourate en cours d'écoute.",["Touche le petit lecteur, puis les deux flèches ⤢ pour le plein écran.","Tout en bas, touche « Coran et wolof » : il devient « Coran seul ».","Écoute un verset, puis touche-le de nouveau."],["Le verset en cours reprend à son début, dans le nouveau mode."],"la sourate repart du verset 1, ou le son s'arrête."],
+ ['b7',2,0,"Le volume des deux voix","Une voix trop forte ou trop faible oblige à toucher au volume.","Un casque ou des écouteurs.",["Écoute trois versets sur le haut-parleur.","Écoute les trois suivants au casque."],["Tu n'as pas besoin de toucher au volume entre Basfar et Imam Sarr."],"une voix est nettement plus forte. Dis laquelle."],
+ ['b8',2,1,"Partager une vidéo","La vidéo doit contenir les deux voix en entier.","La Vache téléchargée avec Basfar.",["Ouvre « 2 La Vache ». Sur le verset 1 ou 2, touche l'icône de partage.","Touche « Vidéo » et attends la fin de la préparation.","Envoie-la-toi sur WhatsApp et regarde-la en entier."],["On entend Basfar, puis Imam Sarr, jusqu'au dernier mot."],"la fin est coupée, ou la vidéo n'a pas de son."],
+ ['b11',2,0,"Quand il manque le wolof","L'arabe est là, le wolof non : l'app doit le chercher toute seule.","Wi-Fi allumé.",["Dans « Audio et récitateurs », mets Basfar en « Coran seul ».","Touche sa carte et télécharge « 112 Le monothéisme pur ».","Remets « Coran et wolof ».","Ouvre la 112 et touche ▶ en haut."],["Chaque verset se lit en arabe, puis en wolof, sans question."],"tu n'entends que l'arabe, ou l'app affiche une erreur."],
+ ['b12',2,0,"Choisir le son de la vidéo","On peut vouloir une vidéo en arabe seul sans changer ses réglages.","Basfar en « Coran et wolof ».",["Touche l'icône de partage d'un verset.","En bas, à « Son de la vidéo », choisis « Coran seul », puis touche « Vidéo ».","Regarde la vidéo, puis relance une sourate."],["La vidéo est en arabe seul, et plus courte.","La sourate, elle, se lit toujours en arabe puis en wolof."],"la vidéo a le mauvais son, ou ton réglage a changé."],
+ ['b10',1,1,"Revenir à Imam Sarr","Essayer un récitateur ne doit rien faire perdre.","Avoir déjà des sourates téléchargées avec Imam Sarr.",["Dans « Audio et récitateurs », touche le rond à droite d'Imam Sarr.","Ouvre « Lecteur audio », puis lance une de ses sourates."],["Tes sourates téléchargées sont toujours là et se lisent comme avant."],"une sourate a disparu ou demande à être téléchargée de nouveau."],
+ ['b13',5,1,"Comme un nouvel utilisateur","Voir ce que verra quelqu'un qui installe l'app pour la première fois. À faire en dernier : ta progression dans Quiz TEST sera effacée.","Désinstalle Quiz TEST (pas Coran Wolof), puis demande à Claude de la réinstaller.",["Ouvre l'app avec une connexion.","Accueil, « Sourates », « 1 L'ouverture », puis ▶ en haut.","Regarde ensuite « Audio et récitateurs »."],["Tu entends Basfar, puis Imam Sarr en wolof, sans avoir rien réglé.","Dans la liste, Imam Sarr est là, avec son wolof seulement."],"tu entends autre chose, ou il faut choisir un récitateur avant d'écouter."]]],
+['oreille',"À l'oreille, en wolof","Apprendre le sens d'une sourate en écoutant, sans avoir besoin de lire. Personne ne l'a encore écouté en entier dans l'app.",[
+ ['o1',3,1,"Ouvrir une sourate à l'oreille","Le jeu a besoin de l'audio : il doit le demander clairement.","Wi-Fi allumé.",["Accueil, « Quiz », « Apprendre une sourate ».","Si ce n'est pas Al-Humaza (104), touche la grille en haut à droite, choisis la case 104, puis « Apprendre ses versets ».","Touche « À l'oreille », puis « Découvrir l'étape 1 ».","Si l'app le demande, touche « Télécharger l'audio »."],["Le poids est écrit avant de télécharger.","Le pourcentage avance, puis la page s'ouvre toute seule.","Si l'audio était déjà là, la page s'ouvre tout de suite."],"le pourcentage reste bloqué, ou la page ne s'ouvre pas."],
+ ['o2',4,1,"Chaque voix est celle du bon verset","Le contrôle le plus important de cette partie.","Al-Humaza ouverte à l'oreille.",["Lis le verset affiché pendant que tu écoutes.","Touche « Verset suivant », jusqu'au neuvième."],["La récitation, puis l'explication en wolof, sont celles du verset affiché."],"une voix parle d'un autre verset. Note le numéro du verset."],
+ ['o3',2,1,"Traduction seule","Le wolof doit être bien séparé de l'arabe.","Al-Humaza ouverte à l'oreille.",["Sur au moins quatre versets, touche « Traduction seule »."],["Tu entends seulement du wolof, depuis le premier mot."],"tu entends un mot en arabe, ou le premier mot est coupé. Note le verset."],
+ ['o4',4,1,"Les deux sortes de questions","Voir si on comprend quoi faire sans explication.","Avoir découvert les neuf versets.",["Touche « Je suis prêt ».","À « Quel verset est traduit ici ? » : écoute, puis choisis le verset écrit.","À « Quelle est sa traduction en wolof ? » : écoute les trois voix A, B et C, puis choisis.","Continue jusqu'au bout."],["Tu comprends chaque question du premier coup.","À la fin : « Étape 1 apprise ! »"],"tu hésites sur ce qu'il faut faire, ou une bonne réponse est comptée fausse."],
+ ['o5',1,0,"Se tromper exprès","Une erreur doit aider à apprendre.","Une série de questions en cours.",["Choisis une mauvaise réponse.","Réécoute la bonne réponse, puis la tienne.","Continue."],["Les deux voix peuvent se réécouter.","Le verset raté revient un peu plus tard."],"le verset ne revient jamais."],
+ ['o6',1,1,"La voix s'arrête quand tu pars","Deux voix en même temps, c'est insupportable.","Une série de questions en cours.",["Pendant que la voix parle, réponds et passe à la suite.","Pendant la voix suivante, ferme la page."],["La voix se coupe tout de suite, les deux fois."],"elle continue de parler."],
+ ['o7',4,0,"Une longue sourate","Vérifier que l'attente reste supportable.","Wi-Fi allumé.",["Dans « Apprendre une sourate », touche la grille et choisis la 36, Ya-Sin.","« Apprendre ses versets », « À l'oreille », « Découvrir l'étape 1 ».","Télécharge l'audio, environ 14 Mo."],["L'attente te paraît normale.","La liste des étapes reste stable quand tu la fais défiler."],"c'est trop long : note combien de secondes."],
+ ['o8',2,0,"À l'oreille, sans connexion","Une sourate déjà là doit marcher partout.","Avoir déjà ouvert Al-Humaza à l'oreille.",["Allume le mode avion.","Rouvre Al-Humaza, « À l'oreille », et réponds à deux questions."],["Tout marche comme avec une connexion."],"l'app demande une connexion."],
+ ['o9',2,0,"Un appel pendant une question","L'imam ne doit pas parler par-dessus ton appel.","Quelqu'un qui peut t'appeler.",["Pendant que la voix parle, fais-toi appeler et décroche.","Raccroche et reviens dans l'app."],["La voix s'arrête pendant l'appel.","Tu peux la relancer après."],"elle continue pendant l'appel, ou ne repart plus."]]],
+['wolof',"« Wolof seul »","Écouter seulement l'explication d'Imam Sarr, sans l'arabe. Avant de commencer, choisis Imam Sarr dans « Audio et récitateurs ».",[
+ ['w1',1,1,"Allumer le réglage","Voir si le choix se comprend.","Imam Sarr choisi.",["Accueil, la roue, « Paramètres du Coran », « Audio et récitateurs ».","Sous Imam Sarr, touche « Wolof seul »."],["On voit bien lequel des deux choix est allumé.","La phrase en dessous est claire."],"tu ne sais pas ce que tu vas entendre."],
+ ['w2',3,1,"Écouter une sourate","Tout doit s'enchaîner, comme avec l'arabe.","« Wolof seul » allumé.",["Ouvre une sourate de ton choix et touche ▶ en haut.","Écoute cinq versets en regardant la page."],["Seulement du wolof, sans trou entre les versets.","Le verset lu est celui qui est mis en valeur."],"tu entends de l'arabe, ou un long silence. Note la sourate et le verset."],
+ ['w3',2,0,"Changer de mode pendant l'écoute","Le même bouton que pour Basfar, mais avec Imam Sarr.","Une sourate en cours d'écoute.",["Ouvre le plein écran : petit lecteur, puis les deux flèches ⤢.","En bas, touche « Wolof seul » : il devient « Arabe et wolof ». Touche encore pour revenir.","Touche Pause, change encore de mode."],["Le verset en cours reprend à son début, dans l'autre mode.","En pause, le son ne repart pas tout seul."],"la sourate repart du début, ou le son part alors que tu es en pause."],
+ ['w4',1,0,"Un seul verset en wolof","Même réglage pour un verset choisi.","« Wolof seul » allumé.",["Dans une sourate, touche l'icône de liste d'un verset.","Choisis « Ce verset », puis « Lire 1 verset en wolof »."],["Ce verset se lit en wolof, puis tout s'arrête."],"tu entends de l'arabe, ou le verset suivant."],
+ ['w5',2,0,"Trois versets difficiles","Dans ces versets, l'imam revient à l'arabe au milieu : l'app doit l'enlever.","« Wolof seul » allumé.",["Ouvre « 98 La preuve ».","Touche le ▶ du verset 5, puis du 6, puis du 8."],["Seulement du wolof, et la phrase se suit bien."],"tu entends de l'arabe, ou une coupure bizarre. Note le verset."],
+ ['w6',1,0,"Le nom du mode partout","On doit savoir ce qu'on écoute, même hors de la page.","« Wolof seul » allumé, une sourate en cours.",["Reviens à l'accueil et regarde le petit lecteur en bas.","Verrouille le téléphone et regarde l'écran verrouillé, ou la notification."],["« Wolof seul » est écrit aux deux endroits."],"un autre mode est écrit."],
+ ['w7',2,1,"Revenir comme avant","Le réglage doit rester, et pouvoir s'enlever.","« Wolof seul » allumé.",["Ferme complètement l'app, rouvre-la, et lance une sourate.","Retourne dans « Audio et récitateurs », touche « Arabe et wolof », relance la sourate."],["Après la réouverture : toujours le wolof seul.","Après le changement : l'arabe, puis le wolof."],"le réglage s'est perdu tout seul."]]],
+['apprendre',"Apprendre une sourate","Les médailles, la prière et les numéros. La médaille ne vient jamais le premier jour : l'app redemande les versets le lendemain, pour être sûre que tu les sais.",[
+ ['m1',2,1,"Comprendre ma prière","L'objectif principal du quiz : comprendre les sourates qu'on récite en priant.","",["Accueil, « Quiz », la carte jaune « Comprendre ma prière ».","Regarde la liste, sans rien commencer."],["Onze sourates : L'ouverture et les dix dernières.","Un bouton pour commencer, bien visible."],"tu ne comprends pas par où commencer."],
+ ['m2',5,1,"Une étape en lisant","Le parcours complet : lire, puis répondre.","",["Dans la liste de « Comprendre ma prière », ouvre An-Nas (114), puis « En lisant ».","« Découvrir l'étape 1 » : lis chaque verset, puis « Verset suivant ».","Touche « Je suis prêt » et réponds jusqu'au bout."],["« Étape 1 apprise ! », puis « Reviens demain ».","Pas de médaille aujourd'hui : c'est normal.","De retour dans « Comprendre ma prière », la barre a avancé."],"l'étape ne se termine pas, ou une bonne réponse est comptée fausse."],
+ ['m3',1,0,"Écouter un verset pendant la découverte","Lire et entendre en même temps.","Une connexion.",["Ouvre une étape « En lisant ».","Pendant la découverte, touche le bouton d'écoute d'un verset."],["C'est le bon verset, et le son part vite."],"c'est un autre verset, ou rien ne se passe."],
+ ['m4',2,0,"S'arrêter au milieu","Rien de ce que tu sais ne doit se perdre.","Une série de questions en cours, avec au moins deux bonnes réponses.",["Quitte la série, puis ferme complètement l'app.","Rouvre-la et reviens à la même sourate."],["Un bouton « Reprendre l'étape » ou « M'exercer » t'attend.","Les versets déjà sus sont toujours comptés."],"tout est à refaire."],
+ ['m5',1,0,"Une très longue sourate","La plus longue du Coran ne doit pas bloquer l'app.","",["« Quiz », « Les 114 sourates », touche la case 2.","Touche « Apprendre ses versets » et fais défiler les étapes."],["La liste s'ouvre vite.","Chaque étape est courte, de la taille d'une petite sourate."],"l'app se fige, ou une étape paraît beaucoup trop longue."],
+ ['m6',3,1,"Les numéros des sourates","Apprendre que Al-Baqara est la 2, Yusuf la 12, etc.","",["« Quiz », « Les 114 sourates ».","Touche « Apprendre · Sourates 1 à 6 » et réponds jusqu'au bout."],["« Sourates 1 à 6 apprises ! »","L'app dit qu'elles seront à confirmer un autre jour."],"la série ne se termine pas."],
+ ['m7',1,0,"La fiche d'une sourate","Tout ce qu'on peut faire avec une sourate, au même endroit.","",["Dans « Les 114 sourates », touche une case.","Touche « Trouver le sens de son nom » et réponds.","Reviens à la fiche et touche « Lire et écouter le tafsir »."],["La question porte sur la sourate choisie.","La lecture s'ouvre sur la même sourate."],"une autre sourate s'ouvre."]]],
+['jour',"Question du jour et récits","Une question par jour, et les récits des prophètes en plusieurs manches.",[
+ ['q1',2,1,"Le rappel quotidien","Une notification par jour pour ne pas oublier sa question.","À faire avant de répondre à la question du jour. Sinon, le rappel n'arrive que demain : c'est normal.",["Accueil, « Quiz », la roue en haut, « Rappel quotidien ».","Choisis le prochain moment : après Fajr (6 h 30), midi (13 h) ou le soir (20 h 30).","Accepte les notifications si le téléphone le demande, puis ferme l'app.","Quand la notification arrive, touche-la."],["Elle arrive à l'heure choisie. Sur Android, elle peut avoir jusqu'à une heure de retard.","La toucher ouvre la question du jour."],"rien n'arrive, ou la notification ouvre une autre page."],
+ ['q2',2,1,"La question du jour","Le geste de tous les jours.","",["Sur l'accueil de l'app, touche « Question du jour ».","Réponds, puis reviens à l'accueil."],["La carte dit « C'est fait pour aujourd'hui ».","Dans « Quiz », en haut à droite, le jour est compté."],"la même question est encore proposée comme si tu n'avais rien fait."],
+ ['q3',8,1,"Finir le récit d'Adam","Un récit entier, jusqu'à la médaille.","",["« Quiz », « Récits du Coran », Adam.","Joue toutes les manches, l'une après l'autre.","À la fin, touche « Recevoir ma médaille », puis « Voir mes médailles »."],["Le nombre de bonnes réponses est juste après chaque manche.","La médaille d'Adam est dans « Mes médailles »."],"un compte est faux, ou la médaille n'arrive pas."],
+ ['q4',2,1,"Partager la médaille","L'image sera vue par d'autres : elle doit être belle.","Avoir une médaille.",["Ouvre la médaille, touche « Partager ma médaille », puis « Partager l'image ».","Envoie-la-toi sur WhatsApp et ouvre-la."],["L'image est entière et nette, avec le texte."],"elle est coupée, floue, ou n'arrive pas."],
+ ['q5',1,0,"Un coup de pouce","Une aide pour ceux qui hésitent.","Une question d'un récit à l'écran.",["Touche « Un coup de pouce ? », puis « Retirer une réponse ».","Touche ensuite « Voir le verset »."],["Une mauvaise réponse disparaît.","Le verset s'affiche.","Le bilan de la manche compte la réponse « avec un indice »."],"la bonne réponse est retirée."],
+ ['q6',1,0,"Quitter au milieu d'une manche","On doit pouvoir s'arrêter à tout moment.","Une manche commencée.",["Quitte la manche après deux questions.","Reviens au même récit et reprends."],["Tu retrouves la question où tu étais."],"la manche repart du début."],
+ ['q7',1,0,"Manche rapide","Pour jouer trente secondes.","",["« Quiz », « Manche rapide », réponds aux trois questions."],["Trois questions, puis un bilan."],"il y en a plus, ou moins."],
+ ['q8',1,0,"Signaler une erreur","Les gens pourront nous dire si une question est fausse.","Avoir répondu à une question d'un récit.",["Sous la réponse, touche « Signaler une erreur ».","Regarde le message, puis reviens sans l'envoyer."],["Le message est déjà rempli, avec la question et le verset."],"rien ne s'ouvre, ou le message est vide."],
+ ['q9',5,1,"Les questions après l'écoute","Après une écoute, l'app demande ce qu'on a retenu.","",["« Sourates », ouvre « 12 Joseph » et touche ▶ en haut.","Ouvre le plein écran : petit lecteur, puis les deux flèches ⤢.","Laisse passer au moins cinq versets.","Quand la carte « Après l'écoute » arrive en bas, touche « Répondre »."],["La carte pose deux questions sur les versets que tu viens d'entendre.","Le son continue pendant que tu réponds."],"la carte n'arrive pas après cinq versets, ou les questions portent sur autre chose."]]],
+['recitation',"Devine et Mémorisation","Deux jeux sur la récitation en arabe. Prends un casque.",[
+ ['d1',4,1,"Devine la sourate, à l'écoute","Entendre un extrait et trouver sa sourate.","Une connexion.",["« Quiz », « Devine la sourate », « Écouter ».","Joue une série jusqu'au bout."],["L'extrait commence tout de suite sur le verset, sans la basmala.","Pas de silence entre deux versets."],"tu entends un blanc, ou la basmala avant l'extrait."],
+ ['d2',2,0,"Devine, sans le son","Pour jouer dans le bus, sans casque.","",["« Devine la sourate », « Lire en silence ».","Réponds à trois questions."],["Le verset en arabe se lit bien.","Aucun son ne sort."],"du son sort, ou le texte est trop petit."],
+ ['d3',1,0,"Débrancher le casque pendant un extrait","Personne ne veut que tout le bus entende.","Un casque ou des écouteurs branchés.",["Lance un extrait dans « Devine la sourate ».","Débranche le casque pendant le son."],["Le son s'arrête."],"il continue sur le haut-parleur."],
+ ['d4',1,0,"Devine sans connexion","Le jeu doit proposer une solution.","Une série commencée.",["Allume le mode avion.","Passe à la question suivante."],["L'app propose « Continuer en lecture ? ».","Tes réponses précédentes sont gardées."],"la partie est perdue."],
+ ['d5',4,1,"Une partie de Mémorisation","Tester ce que tu connais déjà par cœur.","",["« Quiz », « Mémorisation », onglet « Sourates ».","Choisis une sourate que tu connais bien, niveau « Normal », 10 questions.","Joue jusqu'au bout."],["Les réponses données comme justes le sont vraiment.","Le bilan donne un pourcentage pour la sourate."],"une réponse juste est comptée fausse. Note le verset."],
+ ['d6',2,0,"Le niveau Pièges","Le même jeu, avec des versets qui se ressemblent.","",["Même sourate, niveau « Pièges »."],["Les choix se ressemblent, mais un seul est juste."],"deux choix sont justes. Note le verset."],
+ ['d7',3,0,"Un juz sans connexion","Préparer un voyage.","Wi-Fi allumé au début.",["« Quiz », la roue, « Hors connexion », « Gérer » : télécharge un juz.","Allume le mode avion.","Dans « Mémorisation », onglet « Juz », choisis ce juz et écoute quelques versets."],["Tous les versets de ce juz se lisent."],"un verset ne se lit pas. Note-le."],
+ ['d8',1,0,"La place prise par les jeux","À ne pas confondre avec l'audio des sourates.","Avoir joué à « Devine la sourate ».",["« Quiz », la roue, « Hors connexion », « Gérer ».","Touche « Vider le cache audio », puis « Oui, vider le cache »."],["La taille passe à zéro."],"la taille ne change pas."]]],
 ['defi',"Défi et Duel","Il faut une deuxième personne pour le Duel.",[
- ['f1',3,1,"Défi 3 vies",["Joue jusqu'à perdre tes trois vies. Ferme l'app et reviens."],"Le cœur perdu se voit bien, et ton record est gardé."],
- ['f2',2,0,"Défi avec le chrono",["Même chose, chrono allumé. Laisse passer le temps une fois."],"15 secondes par question, et le temps écoulé coûte une vie."],
- ['u1',8,1,"Un duel complet",["Téléphone à plat, 10 questions en « Tout mélanger ».","Répondez une fois en même temps."],"Les deux réponses sont prises, la moitié haute se lit bien, 20 secondes suffisent."],
- ['u2',1,0,"Le duel en pause",["Quitte l'app au milieu d'une question, puis reviens."],"« Duel en pause », et le chrono était arrêté."]]],
-['rappels',"Rappels et invocations","",[
- ['r1',2,1,"Le rappel du jour",["Accueil de l'app, « Ton rappel du jour ». Glisse vers le haut plusieurs fois."],"L'arabe, la traduction et la référence se lisent bien, même sur un long verset."],
- ['r2',2,0,"Écouter",["« Écouter », puis « Tafsir wolof »."],"C'est le bon verset, dans les deux cas."],
- ['r3',1,0,"Garder un rappel",["« Garder », puis ouvre « Mes rappels ». Retire-le."],"Il apparaît, puis disparaît."],
- ['r4',1,0,"Partager un rappel",["« Partager », « Partager l'image », vers WhatsApp."],"L'image et les liens des stores arrivent."],
- ['r5',1,0,"Les invocations",["Onglet « Invocations », choisis un thème."],"Les cartes restent dans le thème choisi."],
- ['r6',1,0,"Sans connexion",["Mode avion, réécoute un rappel déjà entendu."],"Il se lit sans connexion."]]],
-['lecture',"Accueil et lecture","",[
- ['h1',2,1,"La nouvelle page d'accueil",["Regarde-la, puis ouvre chaque bouton une fois."],"Chaque bouton mène au bon endroit, et tu trouves vite ce que tu cherches."],
- ['h2',1,1,"Reprendre la lecture",["Ouvre une page du Mushaf, reviens à l'accueil, touche « Reprendre »."],"Tu reviens à la même page."],
- ['h3',2,1,"Lire sans objectif",["Sans objectif suivi, reste une minute sur une page, puis tourne."],"« 1 page aujourd'hui » en bas, et une coche sur la page."],
- ['h4',1,0,"Tourner vite",["Feuillette une dizaine de pages."],"Elles ne sont pas comptées, et rien ne te dérange."],
- ['h5',1,0,"Ma lecture",["Dans le Mushaf, bouton « Lecture », puis « Ma lecture »."],"La carte « Aujourd'hui » est juste. La lecture libre et les objectifs ont deux couleurs."],
- ['h6',2,1,"Lire avec un objectif",["Crée un objectif, ou reprends le tien. Lis une page."],"Elle avance dans l'objectif, comme avant."]]],
-['audio',"L'audio de l'app","À faire surtout sur l'iPhone : le son au lancement a changé.",[
- ['a1',1,1,"Ne pas couper la musique",["Musique ou podcast en cours, ferme complètement l'app et ouvre-la."],"L'autre audio continue."],
- ['a2',1,1,"Lancer un tafsir",["Toujours avec la musique, lance un tafsir."],"La musique s'arrête, le tafsir part sans attente gênante, la première fois aussi."],
- ['a3',3,1,"Écran verrouillé",["Verrouille pendant une courte sourate. Essaie pause et lecture, puis laisse finir."],"Les boutons marchent, et la sourate suivante s'enchaîne."],
- ['a4',2,0,"Un appel pendant le tafsir",["Fais-toi appeler, puis raccroche."],"Il se met en pause, puis reprend."],
- ['a5',1,0,"Débrancher le casque",["Débranche-le pendant un tafsir."],"Il se met en pause."],
- ['a6',2,0,"Télécharger, puis supprimer",["Télécharge une sourate, écoute-la en mode avion, puis supprime-la."],"Le téléchargement, l'écoute et la suppression marchent."]]],
-['sauvegarde',"Sauvegarde de la progression","À faire après les autres : la progression du second téléphone est remplacée.",[
- ['s1',4,1,"De l'Android vers l'iPhone",["Sur l'Android : Paramètres, « Sauvegarde de ma progression », « Sauvegarder ma progression ». Envoie-toi le fichier.","Sur l'iPhone, même page : « Restaurer un fichier »."],"Les deux dates sont affichées avant de remplacer. L'iPhone retrouve les médailles, les objectifs et les signets de l'Android.",'android'],
- ['s2',4,1,"De l'iPhone vers l'Android",["Réponds à quelques questions sur l'iPhone, puis fais le chemin inverse."],"L'Android retrouve tout, avec les nouvelles réponses.",'iphone'],
- ['s3',1,0,"Un mauvais fichier",["« Restaurer un fichier », et choisis une photo ou un PDF, si le téléphone le permet."],"Un message l'explique, et rien n'a changé."]]],
-['confort',"Confort et affichage","",[
- ['c1',2,1,"Les animations",["Ouvre plusieurs jeux, donne une bonne et une mauvaise réponse."],"C'est fluide, sans attente. Toucher l'écran passe à la suite."],
- ['c2',3,1,"Thème sombre",["Paramètres, thème sombre. Ouvre chaque jeu une fois."],"Tous les textes se lisent bien."],
- ['c3',2,0,"Les sons",["Réglages du quiz, allume « Sons ». Réponds juste, puis faux.","Mets le téléphone en silencieux."],"Éteints au départ, agréables une fois allumés, muets en silencieux."],
- ['c4',1,0,"Les vibrations",["Réponds juste, puis faux. Éteins « Vibrations » et recommence."],"Elles se sentent, puis s'arrêtent."],
- ['c5',2,0,"Très grand texte",["Mets la taille de texte du téléphone au maximum. Ouvre l'accueil du quiz, une question, un duel."],"Rien n'est coupé, rien ne se chevauche."],
- ['c6',3,0,"Lecteur d'écran",["Allume TalkBack ou VoiceOver. Choisis une réponse, ouvre une case des 114 sourates, essaie « À l'oreille »."],"Tout est annoncé, et la voix de l'imam ne parle pas en même temps."],
- ['c7',1,0,"Moins d'animations",["Réduis les animations dans les réglages du téléphone, puis ouvre le quiz."],"Il ne reste qu'un simple fondu."],
- ['c8',2,0,"Anglais et arabe",["Passe l'app en anglais, puis en arabe, et ouvre le quiz."],"En anglais, le quiz suit. En arabe, il reste en français et le dit. Rien ne déborde."],
- ['c9',1,1,"Partager l'application",["Paramètres, « Partager l'application », envoie-la-toi sur WhatsApp."],"L'aperçu apparaît, et le lien mène au bon store."]]],
-['ancien',"Ce qui marchait déjà","Une version qui ajoute autant peut abîmer l'ancien : un contrôle rapide.",[
- ['k1',2,1,"Lire et retrouver",["Ouvre une sourate, mets un signet, cherche un mot, puis rouvre le signet."],"La recherche trouve, et le signet ouvre le bon verset."],
- ['k2',3,1,"Partager un verset",["Partage un verset en image, puis en vidéo."],"L'image et la vidéo arrivent sur WhatsApp, avec le son."],
- ['k3',2,0,"Rappel de lecture",["Dans un objectif, règle un rappel dans quelques minutes. Laisse aussi le rappel du quiz allumé."],"Il arrive à l'heure, et celui du quiz arrive toujours aussi."],
- ['k4',1,0,"Réglages gardés",["Change le thème et la taille du texte arabe, ferme l'app, rouvre-la."],"Tes choix sont gardés."],
- ['k5',1,0,"Soutenir le projet",["Ouvre la page si elle est proposée, sans payer."],"Elle s'affiche normalement."]]],
+ ['f1',3,1,"Défi 3 vies","Aller le plus loin possible avant trois erreurs.","",["« Quiz », « Défi 3 vies », « Lancer le défi ».","Joue jusqu'à perdre tes trois vies : trompe-toi exprès si besoin.","Ferme complètement l'app et reviens au Défi."],["À chaque erreur, on voit bien le cœur perdu.","Ton record est toujours là."],"le record a disparu."],
+ ['f2',2,0,"Défi avec le chrono","Pour ceux qui aiment la pression.","",["« Défi 3 vies » : allume le chrono, puis « Lancer le défi ».","Laisse passer le temps sur une question."],["15 secondes par question.","Quand le temps est écoulé, tu perds une vie."],"le chrono ne s'arrête pas, ou aucune vie ne part."],
+ ['u1',8,1,"Un duel complet","Deux personnes sur le même téléphone, face à face.","Une deuxième personne. Le téléphone à plat entre vous.",["« Quiz », « Duel à deux », 10 questions, « Tout mélanger ».","Jouez jusqu'au bout.","Une fois au moins, répondez au même moment."],["Chacun lit sa moitié à l'endroit.","Les deux réponses comptent, même données ensemble.","20 secondes suffisent pour répondre."],"une réponse n'est pas prise, ou le score est faux."],
+ ['u2',1,0,"Le duel en pause","Un appel ne doit pas faire perdre un joueur.","Un duel commencé.",["Au milieu d'une question, passe dans une autre app.","Reviens après dix secondes."],["« Duel en pause » est affiché.","Le chrono n'a pas bougé."],"le temps a continué."]]],
+['rappels',"Rappels et invocations","De courts versets à lire et à garder, comme des cartes qu'on fait glisser.",[
+ ['r1',2,1,"Le rappel du jour","Lire vite et bien, même un long verset.","",["Accueil, « Ton rappel du jour ».","Glisse vers le haut au moins cinq fois."],["L'arabe, la traduction et la référence (par exemple 84:6) se lisent bien."],"un texte est coupé ou en recouvre un autre. Note la référence."],
+ ['r2',2,0,"Écouter un rappel","Deux sons différents pour le même verset.","Une connexion.",["Sur une carte, touche « Écouter ».","Touche ensuite « Tafsir wolof »."],["Les deux fois, c'est le verset affiché."],"un autre verset se lit, ou rien."],
+ ['r3',1,0,"Garder un rappel","Retrouver ceux qu'on aime.","",["Touche « Garder ».","Touche le cœur en haut à droite, « Mes rappels ».","Retire-le."],["Il apparaît dans la liste, puis il en part."],"il n'y est pas."],
+ ['r4',1,0,"Partager un rappel","Chaque partage fait connaître l'app.","",["Touche « Partager », puis « Partager l'image », vers WhatsApp."],["L'image arrive, avec les liens Google Play et App Store."],"l'image est coupée, ou les liens manquent."],
+ ['r5',1,0,"Les invocations","Les douas du Coran, par thème.","",["En haut, touche « Invocations ».","Choisis un thème et glisse plusieurs cartes."],["Toutes les cartes sont de ce thème."],"une carte d'un autre thème arrive."],
+ ['r6',1,0,"Un rappel sans connexion","Ce qui a déjà été entendu reste disponible.","Avoir écouté un rappel avec une connexion.",["Allume le mode avion.","Reviens sur le même rappel et touche « Écouter »."],["Il se lit."],"l'app demande une connexion."]]],
+['lecture',"Accueil et lecture","La nouvelle page d'accueil, et le Mushaf : le Coran page par page.",[
+ ['h1',2,1,"La nouvelle page d'accueil","C'est la première chose que tout le monde verra.","",["Regarde l'accueil quelques secondes.","Ouvre chaque bouton une fois : « Sourates », « Mushaf », « Lecteur audio », « Objectifs », « Signets », « Quiz »."],["Chaque bouton mène à la page qui porte son nom.","Tu trouves vite ce que tu cherches."],"un bouton mène ailleurs, ou un texte est coupé."],
+ ['h2',1,1,"Reprendre la lecture","Retrouver sa page sans la chercher.","",["« Mushaf », va à la page 50.","Reviens à l'accueil. Sur la carte verte du haut, touche « Reprendre »."],["Tu reviens à la page 50."],"une autre page s'ouvre."],
+ ['h3',2,1,"Lire sans objectif","Une page vraiment lue doit être comptée, même sans objectif.","Aucun objectif suivi.",["Ouvre le Mushaf et reste une minute sur une page.","Tourne la page."],["En bas : « 1 page aujourd'hui ».","Une coche sur la page lue."],"rien n'est compté."],
+ ['h4',1,0,"Tourner les pages vite","Feuilleter n'est pas lire.","",["Dans le Mushaf, tourne dix pages rapidement."],["Ces pages ne sont pas comptées.","Aucun message ne te gêne."],"le compteur monte."],
+ ['h5',1,0,"Ma lecture","Voir ce qu'on a lu.","Avoir lu une page aujourd'hui.",["Dans le Mushaf, touche « Lecture », puis « Ma lecture »."],["La carte « Aujourd'hui » a le bon nombre de pages.","La lecture libre et les objectifs ont deux couleurs."],"le nombre est faux."],
+ ['h6',2,1,"Lire avec un objectif","L'ancien suivi doit marcher comme avant.","",["Accueil, « Créer un objectif », ou reprends le tien.","Ouvre le Mushaf depuis l'objectif, reste une minute sur une page, puis tourne."],["L'objectif avance d'une page."],"il n'avance pas."]]],
+['audio',"L'audio de l'app","Le son au lancement a changé. À faire surtout sur l'iPhone.",[
+ ['a1',1,1,"Ouvrir l'app sans couper la musique","Avant, ouvrir l'app arrêtait la musique des autres.","Une musique ou un podcast en cours. Coran Wolof et Quiz TEST fermées.",["Ouvre Quiz TEST et attends cinq secondes."],["La musique continue."],"elle s'arrête ou baisse."],
+ ['a2',1,1,"Lancer une sourate pendant une musique","Là, c'est la musique qui doit laisser la place.","La musique toujours en cours.",["Ouvre une sourate et touche ▶ en haut."],["La musique s'arrête, la sourate se lit."],"les deux jouent ensemble, ou la sourate ne part pas du premier coup."],
+ ['a3',3,1,"Commander depuis l'écran verrouillé","Écouter sans rouvrir l'app.","Deux sourates courtes déjà écoutées, par exemple la 112 et la 113.",["Lance la 112. Dans le plein écran, touche deux fois les flèches de répétition, à gauche du mode : l'app enchaînera les sourates.","Verrouille le téléphone.","Sur l'écran verrouillé, touche Pause, puis Lecture.","Laisse finir la sourate. Après le test, touche encore deux fois les flèches : tout redevient comme avant."],["Les deux boutons marchent.","Une autre sourate commence toute seule."],"un bouton ne répond pas, ou le son s'arrête à la fin."],
+ ['a4',2,0,"Un appel pendant une sourate","Le son doit laisser la place à l'appel.","Quelqu'un qui peut t'appeler.",["Lance une sourate, fais-toi appeler et décroche.","Raccroche."],["Le son s'arrête pendant l'appel, puis reprend."],"il continue pendant l'appel, ou ne revient pas."],
+ ['a5',1,0,"Débrancher le casque pendant une sourate","Le son ne doit pas partir sur le haut-parleur.","Un casque branché, une sourate en cours.",["Débranche le casque."],["Le son se met en pause."],"il continue sur le haut-parleur."],
+ ['a6',2,0,"Télécharger, puis supprimer","L'ancien chemin existe toujours.","Wi-Fi allumé au début.",["« Lecteur audio » : touche la flèche ⬇ d'une sourate courte.","Allume le mode avion et écoute-la.","Dans « Lecteur audio », supprime son audio."],["Elle se lit sans connexion.","Après la suppression, la flèche ⬇ est revenue."],"elle ne se lit pas, ou ne se supprime pas."]]],
+['sauvegarde',"Sauvegarde de la progression","Passer sa progression d'un téléphone à l'autre avec un fichier. À faire après les autres parties : la progression du second téléphone est remplacée.",[
+ ['s1',4,1,"De l'Android vers l'iPhone","Changer de téléphone sans rien perdre.","Les deux téléphones. Une médaille ou un signet sur l'Android.",["Sur l'Android : la roue, « Sauvegarde de ma progression », « Sauvegarder ma progression ».","Envoie-toi le fichier, par exemple sur WhatsApp ou par e-mail, et enregistre-le sur l'iPhone.","Sur l'iPhone : même page, « Restaurer un fichier », choisis-le, puis confirme."],["Avant de remplacer, l'iPhone montre la date du fichier et la sienne.","Après, l'iPhone a les médailles, les objectifs et les signets de l'Android."],"quelque chose manque. Note quoi.",'android'],
+ ['s2',4,1,"De l'iPhone vers l'Android","Le même chemin, dans l'autre sens.","Avoir fait le test de l'Android vers l'iPhone.",["Sur l'iPhone, réponds à quelques questions du quiz.","La roue, « Sauvegarde de ma progression », « Sauvegarder ma progression ». Envoie-toi le fichier.","Sur l'Android : même page, « Restaurer un fichier »."],["L'Android a tout, avec tes nouvelles réponses."],"quelque chose manque. Note quoi.",'iphone'],
+ ['s3',1,0,"Un mauvais fichier","Une erreur de fichier ne doit rien casser.","",["« Restaurer un fichier », puis choisis une photo ou un PDF. Si le téléphone refuse de le choisir, touche « Passer »."],["Un message explique que ce n'est pas une sauvegarde.","Ta progression n'a pas changé."],"l'app se ferme, ou ta progression a disparu."]]],
+['confort',"Confort et affichage","Ce qui rend l'app agréable, ou fatigante.",[
+ ['c1',2,1,"Les animations","Elles doivent plaire, jamais faire attendre.","",["Joue à deux jeux différents.","Donne une bonne réponse, puis une mauvaise.","Pendant une animation, touche l'écran."],["C'est fluide.","Toucher l'écran passe à la suite."],"ça saccade, ou tu attends pour rien."],
+ ['c2',3,1,"Le thème sombre","Beaucoup de gens lisent le soir.","",["La roue, « Thème », choisis le sombre.","Ouvre une sourate, le lecteur en plein écran, puis chaque jeu du quiz."],["Tous les textes se lisent bien."],"un texte se confond avec le fond. Note la page."],
+ ['c3',2,0,"Les sons du quiz","Ils sont éteints au départ, exprès.","Le téléphone n'est pas en silencieux.",["« Quiz », la roue, allume « Sons ».","Réponds juste, puis faux.","Mets le téléphone en silencieux et réponds encore."],["Un son doux pour chaque réponse.","Plus rien en silencieux."],"un son te gêne, ou sort en silencieux."],
+ ['c4',1,0,"Les vibrations","Un petit retour dans la main.","",["Réponds juste, puis faux.","« Quiz », la roue, éteins « Vibrations », puis réponds encore."],["Tu les sens, puis plus du tout."],"elles continuent après avoir été éteintes."],
+ ['c5',2,0,"Un très grand texte","Pour les personnes qui voient moins bien.","Dans les réglages du téléphone, mets la taille du texte au maximum.",["Ouvre l'accueil de l'app, l'accueil du quiz, une question, puis un duel.","Remets la taille normale à la fin."],["Aucun texte n'est coupé, aucun n'en recouvre un autre."],"note la page où ça déborde."],
+ ['c6',3,0,"Le lecteur d'écran","Pour les personnes aveugles : le téléphone lit l'écran à voix haute.","Dans les réglages du téléphone, allume TalkBack (Android) ou VoiceOver (iPhone). On touche une fois pour entendre, deux fois pour valider.",["Réponds à une question du quiz.","Ouvre une case de « Les 114 sourates ».","Essaie « À l'oreille »."],["Chaque bouton est annoncé par son nom.","La voix du téléphone et celle de l'imam ne parlent pas ensemble."],"un bouton est annoncé sans nom."],
+ ['c7',1,0,"Moins d'animations","Certaines personnes ont le vertige avec les mouvements.","Dans l'accessibilité du téléphone, réduis ou supprime les animations.",["Ouvre le quiz et réponds à une question.","Remets le réglage à la fin."],["Les mouvements ont disparu, il reste un simple fondu."],"des éléments bougent encore."],
+ ['c8',2,0,"En anglais et en arabe","L'app existe en trois langues, le quiz en deux.","",["La roue, « Langue » : passe en anglais, puis ouvre le quiz.","Passe en arabe et ouvre encore le quiz.","Reviens au français."],["En anglais : le quiz est en anglais.","En arabe : le quiz reste en français, et l'app le dit."],"un texte déborde, ou les langues sont mélangées."],
+ ['c9',1,1,"Partager l'application","Le lien que les gens enverront à leurs proches.","",["La roue, « Partager l'application », envoie-la-toi sur WhatsApp.","Touche le lien reçu."],["Le message a un aperçu avec image.","Le lien mène au bon magasin : Google Play ou App Store."],"le lien ne s'ouvre pas."]]],
+['ancien',"Ce qui marchait déjà","Une version qui ajoute autant peut abîmer l'ancien. Un contrôle rapide.",[
+ ['k1',2,1,"Signets et recherche","Deux gestes de tous les jours.","",["Ouvre une sourate et touche le signet d'un verset.","À l'accueil, touche la loupe et cherche un mot, par exemple « lumière ».","Accueil, « Signets », touche ton verset."],["La recherche trouve des versets.","Le signet ouvre le bon verset."],"le mauvais verset s'ouvre."],
+ ['k2',3,1,"Partager un verset","En image, puis en vidéo, avec Imam Sarr.","Imam Sarr choisi dans « Audio et récitateurs ».",["Dans une sourate, touche l'icône de partage d'un verset.","« Image », vers WhatsApp.","Recommence avec « Vidéo »."],["Les deux arrivent, et la vidéo a le son."],"l'une des deux n'arrive pas, ou la vidéo est muette."],
+ ['k3',5,0,"Le rappel de lecture","Il ne doit pas gêner celui du quiz.","Un objectif de lecture. Le rappel du quiz allumé.",["Dans l'objectif, règle le rappel dans cinq minutes.","Ferme l'app et attends."],["Il arrive à l'heure.","Le rappel du quiz arrive toujours, à son heure."],"l'un des deux n'arrive pas."],
+ ['k4',1,0,"Les réglages restent","Rien ne doit revenir en arrière.","",["Change le thème et la taille du texte arabe.","Ferme complètement l'app et rouvre-la."],["Tes choix sont toujours là."],"un réglage est revenu comme avant."],
+ ['k5',1,0,"Soutenir le projet","Regarder seulement : ne paie rien dans cette app.","",["La roue, « Paramètres du Coran », tout en bas, « Soutenir le projet »."],["La page s'affiche normalement."],"elle est vide ou affiche une erreur."]]],
 ['demain',"Le lendemain","À partir du jour suivant : c'est là que les médailles arrivent.",[
- ['j1',2,1,"Confirmer en lisant",["« Comprendre ma prière », An-Nas, « Confirmer mes versets »."],"La médaille arrive : la pièce tourne, les confettis tombent."],
- ['j2',2,1,"Confirmer à l'oreille",["Al-Humaza, « À l'oreille », « Confirmer mes versets »."],"La médaille dit « Apprise à l'oreille, en wolof »."],
- ['j3',2,1,"Confirmer les numéros",["« Les 114 sourates », « Confirmer mes numéros »."],"Le clavier de l'app s'ouvre, et les sourates rejoignent ta collection."],
- ['j4',2,1,"La révision",["Ouvre la révision depuis l'accueil du quiz."],"Les questions ratées hier reviennent, et « Terminer » reste visible à la fin."],
- ['j5',1,0,"Mes performances",["Ouvre « Mes performances », le calendrier et « Tous mes chiffres »."],"Les deux jours et les nombres de questions sont justes."],
- ['j6',1,0,"Nouvelle question du jour",["Ouvre l'app le matin."],"Une nouvelle question attend."]]],
+ ['j1',2,1,"Confirmer en lisant","Le deuxième jour prouve que tu as retenu.","Avoir fait « Une étape en lisant » la veille, avec An-Nas.",["« Quiz », « Comprendre ma prière », An-Nas.","Touche « Confirmer mes versets » et réponds."],["La médaille arrive, avec son animation."],"toutes tes réponses sont justes, mais pas de médaille."],
+ ['j2',2,1,"Confirmer à l'oreille","La même chose, en écoutant.","Avoir appris Al-Humaza à l'oreille la veille.",["« Quiz », « Apprendre une sourate », Al-Humaza, « À l'oreille ».","Touche « Confirmer mes versets » et réponds."],["La médaille dit « Apprise à l'oreille, en wolof »."],"elle n'arrive pas, ou dit autre chose."],
+ ['j3',2,1,"Confirmer les numéros","Écrire le numéro de mémoire.","Avoir appris les sourates 1 à 6 la veille.",["« Quiz », « Les 114 sourates », « Confirmer mes numéros ».","Écris les numéros demandés."],["Un clavier de chiffres est dans la page.","Les sourates trouvées sont marquées complétées."],"un bon numéro est refusé."],
+ ['j4',2,1,"La révision","Les erreurs d'hier reviennent.","T'être trompé au moins une fois la veille, dans un récit.",["« Quiz », ouvre la révision et réponds à tout."],["Tu retrouves les questions ratées hier.","À la fin, le bouton « Terminer » est visible."],"aucune question ne revient."],
+ ['j5',1,0,"Mes performances","Les chiffres doivent être vrais.","",["« Quiz », touche les jours en haut à droite.","Ouvre « Mon calendrier », puis « Tous mes chiffres »."],["Hier et aujourd'hui sont marqués.","Le nombre de questions te paraît juste."],"un jour manque, ou un nombre est impossible."],
+ ['j6',1,0,"Une nouvelle question du jour","Une nouvelle chaque matin.","Avoir répondu la veille.",["Ouvre l'app le matin et regarde la carte « Question du jour »."],["« Une nouvelle question t'attend »."],"c'est encore celle d'hier."]]],
 ['fin',"Pour finir","Le tout dernier essai : il efface ta progression du quiz.",[
- ['x1',1,0,"Tout recommencer",["Réglages du quiz, « Recommencer à zéro »."],"Le quiz repart de zéro. Ta lecture, tes objectifs et tes signets sont toujours là."]]],
+ ['x1',1,0,"Tout recommencer","Effacer le quiz, et seulement le quiz.","Avoir fini tout le reste, le lendemain compris.",["« Quiz », la roue, « Recommencer à zéro », puis confirme.","Regarde tes objectifs, tes signets et « Ma lecture »."],["Le quiz est comme au premier jour.","Ta lecture, tes objectifs et tes signets sont toujours là."],"autre chose que le quiz a été effacé."]]],
 ];
 const A=[['v1',"À l'oreille ou en lisant : qu'est-ce que tu préfères ? Et tes proches ?"],['v2',"Une médaille en deux jours : bon rythme, ou trop long ?"],['v3',"Les animations : trop, pas assez, ou bien ?"],['v4',"Quel texte ou quel bouton n'était pas clair ?"],['v5',"Quels jeux ouvrir en premier ? Lesquels garder fermés ?"]];
 const $=i=>document.getElementById(i),nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:?!;])/g,'\u00a0$1'),mk=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=nb(t);return e};
+// The names of the buttons, between « and », stand out.
+const rich=(e,t)=>{for(const p of nb(t).split(/(«[^»]*»)/))e.append(p[0]==='«'?mk('b','',p):p);return e};
 const PH={android:'Android',iphone:'iPhone'},ET={ok:'Ça marche',ko:'Problème',non:'Passer'},SAID={ok:'ça marche',ko:'problème',non:'passé'};
-const tests=S.flatMap(s=>s[3].map(t=>({sec:s[0],id:t[0],min:t[1],star:!!t[2],t:t[3],steps:t[4],see:t[5],only:t[6]})));
+const tests=S.flatMap(s=>s[3].map(t=>({sec:s[0],id:t[0],min:t[1],star:!!t[2],t:t[3],why:t[4],before:t[5],steps:t[6],see:t[7],bad:t[8],only:t[9]})));
 const KEY='cahier-de-test-1';
 let st={r:{},wait:{},phone:/iPhone|iPad/.test(navigator.userAgent)?'iphone':'android',star:true,todo:false};
 let db=null,ready=false,stale=false;
@@ -253,13 +278,30 @@ function save(k,patch,slow){
   clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),slow?900:0);
 }
 
+// Where the buttons are: picture, title, then [left %, top %, name].
+const P=[
+ ['accueil',"L'accueil",[[88,11.2,"La roue : les paramètres"],[19,34.8,"« Sourates » : lire et écouter"],[80.5,34.8,"« Lecteur audio » : télécharger, supprimer"],[80.5,46.3,"« Quiz » : tous les jeux"]]],
+ ['sourate',"Une sourate",[[64,5.7,"Le ▶ du haut : toute la sourate. En cours de lecture, il devient Pause"],[10,16.5,"« Aller à un verset »"],[50.5,53.5,"Le ▶ d'un verset : ce verset seulement"],[62,77.6,"L'icône de liste : à partir de ce verset"],[85.5,53.5,"L'icône de partage : image ou vidéo"],[7,87.5,"Le petit lecteur : touche-le pour l'agrandir"]]],
+ ['lecteur',"Le lecteur en plein écran",[[10,11,"La flèche pour le quitter"],[50,80,"Pause et Lecture"],[32,89.5,"Les flèches de répétition"],[76,93.8,"Le mode : « Coran et wolof », « Coran seul »…"]]],
+ ['audio',"« Lecteur audio »",[[40,17.5,"Le nombre de sourates téléchargées"],[79,38.2,"La flèche ⬇ : télécharger cette sourate"]]]];
+for(const [n,t,l] of P){
+  const f=mk('figure'),s=mk('div','shot'),m=mk('img');m.src='img/'+n+'.webp';m.alt='';m.width=480;m.height=1067;s.append(m);
+  l.forEach(([x,y],i)=>{const d=mk('i','',String(i+1));d.style.cssText='left:'+x+'%;top:'+y+'%';s.append(d)});
+  const o=mk('ol');o.append(...l.map(p=>rich(mk('li'),p[2])));f.append(mk('figcaption','',t),s,o);$('pics').append(f);
+}
+$('where').ontoggle=()=>{st.where=$('where').open;keep()};
+if(st.where===false)$('where').open=false;
+
 const cards={};
 function card(t){
   const e=mk('article');e.id='t-'+t.id;
-  if(t.star)e.append(mk('div','tag','Essentiel'));
+  e.append(mk('div','tag',(t.star?'Essentiel, ':'')+t.min+' min'));
   e.append(mk('h3','',t.t));
-  const ol=mk('ol');ol.append(...t.steps.map(s=>mk('li','',s)));e.append(ol);
-  const see=mk('p','see');see.append(mk('b','','Tu dois voir : '),nb(t.see));e.append(see);
+  e.append(rich(mk('p','why'),t.why));
+  if(t.before)e.append(mk('h4','','À préparer'),rich(mk('p','before'),t.before));
+  const list=(tag,c,l)=>{const o=mk(tag,c);o.append(...l.map(s=>rich(mk('li'),s)));return o};
+  e.append(mk('h4','','Ce que tu fais'),list('ol','',t.steps));
+  const see=mk('div','see');see.append(mk('h4','','Ça marche si'),list('ul','',t.see),mk('h4','bad','Problème si'),rich(mk('p'),t.bad));e.append(see);
   const act=mk('div','act');act.setAttribute('role','group');act.setAttribute('aria-label',t.t);
   const b={};
   for(const k in ET){b[k]=mk('button',k,ET[k]);b[k].id=k+'-'+t.id;b[k].onclick=()=>{const p=st.phone+'-'+t.id,was=st.r[p]?.etat;save(p,{etat:was===k?'':k});paint();if(k==='ko'&&was!==k)note.focus()};act.append(b[k])}
@@ -271,7 +313,7 @@ function card(t){
   cards[t.id]={e,b,other,note,add};return e;
 }
 for(const [id,t,lead,list] of S){
-  const s=mk('section');s.id=id;s.append(mk('h2','',t),mk('p','time'));if(lead)s.append(mk('p','lead',lead));
+  const s=mk('section');s.id=id;s.append(mk('h2','',t),mk('p','time'));if(lead)s.append(rich(mk('p','lead'),lead));
   s.append(...tests.filter(x=>x.sec===id).map(card));$('list').append(s);
   const a=mk('a','row');a.href='#'+id;a.append(mk('span','',t),mk('div','cells'));$('board').append(a);
 }

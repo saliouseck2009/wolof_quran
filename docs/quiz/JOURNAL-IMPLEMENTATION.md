@@ -819,6 +819,13 @@ Installée sur l'iPhone 13 et le Galaxy A16, par-dessus la précédente. La basc
 - `oreille.audio_texte` disait « L'imam récite chaque verset », faux pour le wolof seul : corrigé, contenu reconstruit (à publier avec l'app).
 - **Reste à mesurer sur les téléphones** : le premier son en Wi-Fi et en 4G (3 s au plus), l'écran éteint, la batterie sur 30 minutes.
 
+### Le cahier de test réécrit et la fiche du Gist
+
+- Saliou ne comprenait pas les cas de test. Chaque test dit maintenant à quoi il sert, quoi préparer, où toucher, « Ça marche si » et « Problème si », avec quatre images des écrans. Mêmes identifiants, résultats gardés. Règle : écrire les noms vus à l’écran (« 2 La Vache », pas « Al-Baqara ») et essayer les étapes avant de les écrire.
+- Trois tests étaient faux : le ▶ d’un verset lit ce verset seulement ; pour partir de là, il faut l’icône de liste. L’app s’arrête à la fin d’une sourate, sauf en « répéter la file ». Le bouton de mode bascule directement.
+- Défaut trouvé, pas corrigé, déjà là avant : sur Android, quitter le plein écran avec le retour du téléphone laisse l’état « plein écran », et le petit lecteur ne revient pas (`surah_fullscreen_player.dart`, seul `_dismiss` appelle `closeFullscreen`).
+- `docs/CONFIG-GIST.md` : tous les champs du Gist, leurs valeurs et les erreurs courantes. `enabled` (soutien) est lu mais ne sert à rien. Les champs inconnus sont ignorés, d’où les `_aide…` proposés à la place des commentaires.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
