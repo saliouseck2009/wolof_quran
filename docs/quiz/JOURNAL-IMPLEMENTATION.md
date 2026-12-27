@@ -648,7 +648,7 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12), **arrêt A** : l'écoute et le feu vert de Saliou | `COMMIT_RC1` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
+| RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12), **arrêt A** : l'écoute et le feu vert de Saliou | `6142c8a` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
 | RC2 | Le code complet, avec Basfar entier | Attend l'arrêt A | | |
 | RC3 | Deuxième voix, Al-Husary | Attend l'essai sur les deux téléphones | | |
 | RC4 | Les sept autres voix | Attend l'arrêt C | | |
