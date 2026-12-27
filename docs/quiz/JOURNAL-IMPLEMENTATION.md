@@ -621,7 +621,7 @@ Demandée par Saliou une fois la découpe des 6 236 versets finie. Ce que la per
 
 | ID | Tâche | Statut | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| I4 | Apprendre une sourate en écoutant sa traduction en wolof | Fait (26/12), à essayer sur téléphone | `COMMIT_I4` | `MasteryWay` (en lisant, à l'oreille), clés `oreille:67:3` dans `quiz_mastery`. Page `SurahSoundGate` (audio à télécharger), `VerseClipCue` et `VerseClipChoices` (questions), `QuizClipPlayer` (lecture). Contenu `20261226-d3d1d019`, pas publié. |
+| I4 | Apprendre une sourate en écoutant sa traduction en wolof | Fait (26/12), à essayer sur téléphone | `62d4fc6` | `MasteryWay` (en lisant, à l'oreille), clés `oreille:67:3` dans `quiz_mastery`. Page `SurahSoundGate` (audio à télécharger), `VerseClipCue` et `VerseClipChoices` (questions), `QuizClipPlayer` (lecture). Contenu `20261226-d3d1d019`, pas publié. |
 
 - **Dépend du mode « Wolof seul »** (`PROPOSITION-WOLOF-SEUL.md`, étape W2) : `WolofOnlyAudioDataSource` prépare les petits fichiers. Ce code n'est pas compilable sans lui.
 - **La base ne change pas** (version 11), et l'audio existant non plus.

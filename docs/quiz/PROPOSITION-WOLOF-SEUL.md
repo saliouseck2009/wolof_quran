@@ -82,7 +82,7 @@ La méthode a été essayée avec `decoupe-wolof/recopier.py`, puis réécrite e
 | Étape | Contenu |
 |---|---|
 | W1 | L'essai de précision. **Fait.** |
-| W2 | La découpe dans l'app, la recopie des fichiers, les versets en plusieurs passages, l'ancien audio, le contenu et le réglage du récitateur. **Codé, non commité.** |
+| W2 | La découpe dans l'app, la recopie des fichiers, les versets en plusieurs passages, l'ancien audio, le contenu et le réglage du récitateur. **Codé** (`5565a67`). |
 | W3 | **Codé le 26 décembre.** La liste des récitateurs, le bouton du lecteur, « Ce verset », petit lecteur, notification, rappels, textes. Changer de mode pendant l'écoute reprend le verset en cours au début. Aussi un défaut déjà présent, corrigé : quand une sourate jouait avec son introduction, le bouton du verset en cours était décalé d'un verset. Textes arabes à faire relire (liste au point 8) |
 | W4 | Le partage en vidéo |
 | W5 | Recette sur émulateur, puis sur les téléphones de Saliou. Sur l'émulateur Android, la sourate 1 est faite : interrupteur, changement de mode en écoute, en pause et cinq fois de suite, « Ce verset », notification, réglage gardé après un redémarrage |
