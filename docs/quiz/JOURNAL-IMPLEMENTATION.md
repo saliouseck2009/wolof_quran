@@ -679,7 +679,7 @@ Vérifié à sa demande le 27/12 : la même note est dans l'archive des neuf voi
 **Basfar publié le 27/12**, sur décision de Saliou, sans attendre la réponse : aucune app sortie ne lit encore cette voix. `recitation-basfar-v1` dans `wolof_quran_content`, 114 archives comparées une à une. Les huit autres voix ne sont pas publiées.
 
 **Si EveryAyah refuse**, dans cet ordre :
-1. enlever `basfar` de `availability.json` s'il y est, l'app revient alors à Imam Sarr ;
+1. enlever `basfar` de `availability.json` (dépôt `algo-practice`), l'app revient alors à Imam Sarr ;
 2. `gh release delete recitation-basfar-v1 --cleanup-tag -R saliouseck2009/wolof_quran_content` ;
 3. chercher une autre source.
 
@@ -694,7 +694,7 @@ Le wolof (`wolof-imamsarr-v1`) reste. Les copies déjà téléchargées ne se re
 
 **Tailles** : Basfar 851 Mo, le wolof 725 Mo. Al-Baqara : 67 Mo et 58 Mo.
 
-**En ligne** (27/12, avec l'accord de Saliou) : `wolof-imamsarr-v1` dans `wolof_quran_content`, 114 archives comparées une à une après l'envoi. `audio-wolof-seul-v1` reste « Latest » et n'a pas changé. Le catalogue (`availability.json`, dépôt `algo-practice`) n'est pas modifié : aucune app ne voit encore de nouvelle voix.
+**En ligne** (27/12, avec l'accord de Saliou) : `wolof-imamsarr-v1` dans `wolof_quran_content`, 114 archives comparées une à une après l'envoi. `audio-wolof-seul-v1` reste « Latest » et n'a pas changé. Le catalogue (`availability.json`, dépôt `algo-practice`) contient `basfar` et `wolof-imamsarr` depuis le 27/12 (PR 14 de ce dépôt, avec l'accord de Saliou). L'entrée `imamsarr` n'a pas changé, et le code de la 1.4.1 la lit comme avant.
 
 **Essayé sur l'émulateur Android**, avec un serveur local :
 - app tuée entre les deux archives d'Al-Baqara : seul le wolof est redemandé ;

@@ -74,8 +74,9 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 - Fait, `feat/quiz` pas poussé : RC2 (`3866a2d`), la liste des récitateurs, les deux archives, les modes, et les 114 sourates de Basfar préparées et contrôlées. **En ligne** : `wolof-imamsarr-v1` dans `wolof_quran_content`, le wolof seul, 114 archives comparées une à une après l'envoi. Aucune app publiée ne s'en sert encore.
 - En cours : rien.
-- En attente de Saliou : la réponse d'EveryAyah, à qui Saliou a écrit le 27/12 (relance le 10 janvier ; Basfar publié entre-temps sur sa décision) ; écouter les dix versets de `recitateurs/pages/ecoute-basfar.html` ; permettre de changer `availability.json` (dépôt `algo-practice`), sans quoi les téléphones ne voient aucune voix.
-- Prochaine étape : arrêt B, `FICHE-ESSAI.md`, « Plusieurs récitateurs ». Al-Husary seulement après un essai réussi sur les deux téléphones.
+- En attente de Saliou : la réponse d'EveryAyah, à qui Saliou a écrit le 27/12 (relance le 10 janvier ; Basfar publié entre-temps sur sa décision) ; écouter les dix versets de `recitateurs/pages/ecoute-basfar.html`.
+- Le catalogue en ligne contient Basfar et le wolof depuis le 27/12 ; la 1.4.1 les ignore.
+- Prochaine étape : reconstruire « Quiz TEST » avec ce code et l'installer sur les deux téléphones, puis arrêt B, `FICHE-ESSAI.md`, « Plusieurs récitateurs ». Al-Husary seulement après un essai réussi sur les deux téléphones.
 - À savoir : l'app lit son catalogue une fois toutes les 6 heures. Pour un essai sans rien publier : un serveur local et `--dart-define=AUDIO_CATALOG_URL=…`.
 
 ### 27/12/2026 · Claude Code (Opus 5.6) · récitateurs, pilote Basfar
