@@ -1282,6 +1282,36 @@
   "@supportValue": {
     "description": "Short value text shown on the support settings card"
   },
+  "wolofOnly": "Wolof only",
+  "@wolofOnly": {
+    "description": "Audio without the recitation in Arabic: setting of a reciter, and label in the players"
+  },
+  "arabicAndWolof": "Arabic and Wolof",
+  "@arabicAndWolof": {
+    "description": "Audio with the recitation in Arabic, then its translation in Wolof"
+  },
+  "wolofOnlyDescription": "Listen to the translation without the recitation in Arabic",
+  "@wolofOnlyDescription": {
+    "description": "Explanation under the Wolof only setting"
+  },
+  "changeAudioContent": "Switch between “Wolof only” and “Arabic and Wolof”",
+  "@changeAudioContent": {
+    "description": "Tooltip of the button of the full-screen player"
+  },
+  "playThisVerse": "This verse",
+  "@playThisVerse": {
+    "description": "Option to play only the chosen verse"
+  },
+  "playVersesCountWolof": "{count, plural, =1{Play 1 verse in Wolof} other{Play {count} verses in Wolof}}",
+  "@playVersesCountWolof": {
+    "description": "Button starting playback of a verse range, in Wolof only",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of verses"
+      }
+    }
+  },
   "playVerseRange": "Play multiple verses",
   "@playVerseRange": {
     "description": "Tooltip and title of the sheet to play a range of verses"
@@ -2290,6 +2320,8 @@
   "@reminderTafsirTitle": {"description": "Title of the tafsir sheet of a reminder"},
   "reminderTafsirHint": "The tafsir first recites the verse in Arabic, then explains it in Wolof.",
   "@reminderTafsirHint": {"description": "Explanation in the tafsir sheet"},
+  "reminderTafsirHintWolof": "The verse is explained in Wolof, without the recitation in Arabic.",
+  "@reminderTafsirHintWolof": {"description": "Explanation in the tafsir sheet when the reciter is heard in Wolof only"},
   "reminderOpenInQuran": "Open in the Quran",
   "@reminderOpenInQuran": {"description": "Button opening the verses in the Quran reader"},
   "reminderShareTitle": "Share this reminder",

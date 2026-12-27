@@ -39,4 +39,12 @@ class ReciterRepositoryImpl implements ReciterRepository {
   Future<void> setSelectedReciter(String reciterId) async {
     await localDataSource.setSelectedReciterId(reciterId);
   }
+
+  @override
+  Future<bool> isWolofOnly(String reciterId) =>
+      localDataSource.isWolofOnly(reciterId);
+
+  @override
+  Future<void> setWolofOnly(String reciterId, bool wolofOnly) =>
+      localDataSource.setWolofOnly(reciterId, wolofOnly);
 }

@@ -1018,6 +1018,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportValue => 'Jazaakumullaahu khairan';
 
   @override
+  String get wolofOnly => 'Wolof only';
+
+  @override
+  String get arabicAndWolof => 'Arabic and Wolof';
+
+  @override
+  String get wolofOnlyDescription =>
+      'Listen to the translation without the recitation in Arabic';
+
+  @override
+  String get changeAudioContent =>
+      'Switch between “Wolof only” and “Arabic and Wolof”';
+
+  @override
+  String get playThisVerse => 'This verse';
+
+  @override
+  String playVersesCountWolof(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Play $count verses in Wolof',
+      one: 'Play 1 verse in Wolof',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get playVerseRange => 'Play multiple verses';
 
   @override
@@ -2169,6 +2197,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderTafsirHint =>
       'The tafsir first recites the verse in Arabic, then explains it in Wolof.';
+
+  @override
+  String get reminderTafsirHintWolof =>
+      'The verse is explained in Wolof, without the recitation in Arabic.';
 
   @override
   String get reminderOpenInQuran => 'Open in the Quran';

@@ -34,6 +34,9 @@ class SurahMiniPlayerState extends Equatable {
   final Duration position;
   final Duration? duration;
   final bool isSeekReady;
+
+  /// Whether what is playing is in Wolof only.
+  final bool wolofOnly;
   final PlaybackMode playbackMode;
   final int shuffleHistoryDepth;
 
@@ -47,6 +50,7 @@ class SurahMiniPlayerState extends Equatable {
     this.position = Duration.zero,
     this.duration,
     this.isSeekReady = false,
+    this.wolofOnly = false,
     this.playbackMode = PlaybackMode.off,
     this.shuffleHistoryDepth = 0,
   });
@@ -100,6 +104,7 @@ class SurahMiniPlayerState extends Equatable {
     Duration? duration,
     bool clearDuration = false,
     bool? isSeekReady,
+    bool? wolofOnly,
     PlaybackMode? playbackMode,
     int? shuffleHistoryDepth,
     bool clearTrack = false,
@@ -114,6 +119,7 @@ class SurahMiniPlayerState extends Equatable {
       position: position ?? this.position,
       duration: clearDuration ? null : (duration ?? this.duration),
       isSeekReady: isSeekReady ?? this.isSeekReady,
+      wolofOnly: wolofOnly ?? this.wolofOnly,
       playbackMode: playbackMode ?? this.playbackMode,
       shuffleHistoryDepth: shuffleHistoryDepth ?? this.shuffleHistoryDepth,
     );
@@ -130,6 +136,7 @@ class SurahMiniPlayerState extends Equatable {
     position,
     duration,
     isSeekReady,
+    wolofOnly,
     playbackMode,
     shuffleHistoryDepth,
   ];
@@ -153,6 +160,9 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
   bool _isAdvancingQueue = false;
   int _navigationToken = 0;
   bool _isTopUpInFlight = false;
+
+  /// Changes when the files of the verses are not the same any more.
+  int _filesVersion = 0;
 
   SurahMiniPlayerCubit({
     required AudioPlayerService audioPlayerService,
@@ -314,6 +324,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: audioInfo.reciterId,
         surahNumber: audioInfo.surahNumber,
         surahName: resolvedName,
+        wolofOnly: audioInfo.wolofOnly,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),
     );
@@ -344,6 +355,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: current.reciterId,
         surahNumber: current.surahNumber,
         surahName: resolvedName,
+        wolofOnly: current.wolofOnly,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),
     );
@@ -417,6 +429,36 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
 
   Future<void> cyclePlaybackMode() async {
     await _audioPlayerService.cyclePlaybackMode();
+  }
+
+  /// The choice between Wolof only, and Arabic and Wolof, changed: the verse
+  /// being heard starts again in the new way. Also for a verse played alone,
+  /// without this player.
+  Future<void> reloadAudio() async {
+    _filesVersion++;
+    try {
+      await _audioPlayerService.reloadFiles(_ayahsWithDurations);
+    } catch (_) {
+      // The load was replaced by a newer one.
+    }
+    if (!isClosed) unawaited(_topUpQueueIfNeeded());
+  }
+
+  Future<List<AyahAudio>> _ayahsWithDurations(
+    String reciterId,
+    int surahNumber,
+  ) async {
+    final audios = await _audioRepository.getAyahAudios(reciterId, surahNumber);
+    final isComplete = audios.every(
+      (audio) => (audio.duration?.inMilliseconds ?? 0) > 0,
+    );
+    if (isComplete) return audios;
+    try {
+      await _audioRepository.warmUpAyahDurations(reciterId, surahNumber);
+      return await _audioRepository.getAyahAudios(reciterId, surahNumber);
+    } catch (_) {
+      return audios; // The progress bar waits for the player's own durations.
+    }
   }
 
   Future<void> refreshQueueForReciter(String reciterId) async {
@@ -796,6 +838,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     if (nextSurahNumber == null) return;
 
     _isTopUpInFlight = true;
+    final filesVersion = _filesVersion;
     try {
       var ayahAudios = await _audioRepository.getAyahAudios(
         reciterId,
@@ -833,6 +876,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
 
       if (state.reciterId != reciterId ||
           state.surahNumber != currentSurah ||
+          filesVersion != _filesVersion ||
           _audioPlayerService.hasQueuedSurahAhead) {
         // The player's state changed while we were fetching; another top-up
         // will run on the new state if needed.
@@ -855,6 +899,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
     } finally {
       _isTopUpInFlight = false;
     }
+    if (filesVersion != _filesVersion && !isClosed) await _topUpQueueIfNeeded();
   }
 
   Future<void> _playLinearSurah({

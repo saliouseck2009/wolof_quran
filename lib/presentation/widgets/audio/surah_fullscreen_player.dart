@@ -171,6 +171,10 @@ class _FullscreenContent extends StatelessWidget {
                               state.playbackMode,
                             ),
                           ),
+                          _AudioContentButton(
+                            reciterId: state.reciterId,
+                            tokens: t,
+                          ),
                         ],
                       ),
                     ],
@@ -600,6 +604,60 @@ class _FullscreenControls extends StatelessWidget {
             tooltip: AppLocalizations.of(context)!.nextSurah,
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ── Wolof only ────────────────────────────────────────────────────────────────
+
+/// Says what is heard, « Wolof seul » or « Arabe et wolof », and switches
+/// between the two. It changes the setting of the reciter itself: a choice for
+/// this time only would contradict the list of reciters.
+class _AudioContentButton extends StatelessWidget {
+  const _AudioContentButton({required this.reciterId, required this.tokens});
+
+  final String? reciterId;
+  final _ThemeTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<QuranSettingsCubit>().state;
+    final reciter = settings.selectedReciter;
+    if (reciter == null ||
+        reciter.id != reciterId ||
+        !reciter.canPlayWolofOnly) {
+      return const SizedBox.shrink();
+    }
+    final localizations = AppLocalizations.of(context)!;
+    final wolofOnly = settings.isWolofOnly;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Flexible(
+      child: Tooltip(
+        message: localizations.changeAudioContent,
+        child: TextButton.icon(
+          onPressed: () => context.read<QuranSettingsCubit>().updateWolofOnly(
+            reciter,
+            !wolofOnly,
+          ),
+          style: TextButton.styleFrom(
+            foregroundColor: wolofOnly ? colorScheme.onPrimary : tokens.muted,
+            backgroundColor: wolofOnly ? colorScheme.primary : null,
+            // Small to the eye, 48 pixels high under the finger.
+            minimumSize: const Size(48, 32),
+            tapTargetSize: MaterialTapTargetSize.padded,
+            visualDensity: VisualDensity.standard,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+          ),
+          icon: const Icon(Icons.swap_horiz_rounded, size: 20),
+          label: Text(
+            wolofOnly ? localizations.wolofOnly : localizations.arabicAndWolof,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+        ),
       ),
     );
   }

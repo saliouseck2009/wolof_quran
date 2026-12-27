@@ -78,10 +78,15 @@ Le début de chaque fichier des 114 sourates a été comparé au texte.
 
 Saliou a corrigé les archives le 24 décembre. Elles ont maintenant un fichier par verset. Avant, l'audio était décalé à partir de 28:27 et de 35:18.
 
+## Le wolof seul
+
+`isoler.py` écrit la traduction en wolof sans la récitation, dans `extraits/wolof-seul/` (hors de git) : un mp3 par verset et un par sourate, 25 h en tout, environ 700 Mo pour chaque série. Fait le 26 décembre pour les 114 sourates. Les 6 236 fichiers ont été comparés à l'original : même son, bon instant, rien d'autre que du silence retiré à la fin. À refaire si une coupe change. L'imam a donné son accord, et ces fichiers se partagent librement (Saliou, 26 décembre).
+
 ## À savoir avant d'utiliser ces coupes dans l'app
 
-- **L'app ne remplace pas un audio déjà téléchargé** (vu dans le code le 26 décembre, pas essayé sur un téléphone). Ceux qui avaient une des sourates 17, 19, 26, 28, 29, 35, 46, 55, 83 ou 85 avant le remplacement gardent l'ancien fichier. Le champ `octets` permet de le reconnaître : si la taille diffère, la coupe n'est pas valable.
+- **Un audio déjà téléchargé peut être l'ancien.** Douze sourates ont été remplacées (9, 11, 17, 19, 26, 28, 29, 35, 46, 55, 83 et 85) et l'app les propose à nouveau, sans obliger. Une coupe ne vaut que pour le fichier mesuré : l'app compare les durées, à 0,1 seconde près.
+- **L'app ne lit pas `debuts-wolof.json`.** Après toute correction d'une coupe, lancer `exporter.py`, qui écrit `assets/audio/wolof_cuts_imamsarr.json`.
 
-## À vérifier avant de construire le jeu
+## Jouer une coupe sur un téléphone
 
-Les mp3 ont un débit variable : un téléphone peut démarrer un peu à côté de l'instant demandé. À mesurer sur un iPhone et un Android.
+Mesuré le 26 décembre : démarrer au milieu du mp3 ne suffit pas, le début du premier mot peut rester muet jusqu'à 0,1 seconde. `recopier.py` écrit un petit mp3 qui commence au bon échantillon, sans réencoder : aucun écart sur un émulateur Android ni avec le moteur audio d'Apple. L'app fait la même chose dans `lib/core/utils/mp3_cutter.dart`. Les chiffres sont dans [PROPOSITION-WOLOF-SEUL.md](../PROPOSITION-WOLOF-SEUL.md). Reste à écouter sur de vrais téléphones.

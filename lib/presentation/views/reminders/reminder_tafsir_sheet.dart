@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../core/services/tafsir_verse_player.dart';
 import '../../utils/home_card_colors.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../cubits/quran_settings_cubit.dart';
 import 'reminder_services.dart';
 import 'reminder_texts.dart';
 
@@ -78,6 +80,8 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
     final l = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final card = widget.card;
+    final wolofOnly =
+        context.watch<QuranSettingsCubit?>()?.state.isWolofOnly ?? false;
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -125,7 +129,7 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              l.reminderTafsirHint,
+              wolofOnly ? l.reminderTafsirHintWolof : l.reminderTafsirHint,
               style: TextStyle(color: colors.onSurfaceVariant),
             ),
             const SizedBox(height: 12),

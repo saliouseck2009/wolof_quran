@@ -180,6 +180,49 @@ void main() {
     expect(find.byType(Scrollable), findsNothing);
   });
 
+  testWidgets('opens below the status bar of the phone', (tester) async {
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(top: 62, bottom: 34);
+    tester.view.viewPadding = const FakeViewPadding(top: 62, bottom: 34);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('fr'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showDailyInspirationShareModal(
+              context,
+              1,
+              _arabic(112, 1),
+              _french(112, 1),
+              'Hamidullah',
+              quran.getSurahName(112),
+              112,
+              translationId: _translation,
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    final sheet = tester.getRect(find.byType(DailyInspirationShareModal));
+    expect(sheet.top, greaterThanOrEqualTo(62));
+    expect(sheet.bottom, 874);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a tool opens its options and closes them again', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 2);
     expect(find.byKey(const ValueKey('share-tray-text')), findsNothing);

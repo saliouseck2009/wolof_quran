@@ -40,14 +40,19 @@ class AyahRangePlayButton extends StatelessWidget {
 
     return BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
       buildWhen: (previous, current) =>
-          previous.selectedReciter != current.selectedReciter,
+          previous.selectedReciter != current.selectedReciter ||
+          previous.isWolofOnly != current.isWolofOnly,
       builder: (context, settingsState) {
         final reciterId = settingsState.selectedReciter?.id;
         return IconButton(
           tooltip: localizations.playVerseRange,
           onPressed: reciterId == null
               ? null
-              : () => _handlePressed(context, reciterId),
+              : () => _handlePressed(
+                  context,
+                  reciterId,
+                  wolofOnly: settingsState.isWolofOnly,
+                ),
           icon: Icon(
             Icons.playlist_play_rounded,
             size: size,
@@ -58,12 +63,17 @@ class AyahRangePlayButton extends StatelessWidget {
     );
   }
 
-  Future<void> _handlePressed(BuildContext context, String reciterId) async {
+  Future<void> _handlePressed(
+    BuildContext context,
+    String reciterId, {
+    required bool wolofOnly,
+  }) async {
     final localizations = AppLocalizations.of(context)!;
     final range = await showAyahRangePlaySheet(
       context,
       surahNumber: surahNumber,
       ayahNumber: ayahNumber,
+      wolofOnly: wolofOnly,
     );
     if (range == null || !context.mounted) {
       return;
@@ -150,12 +160,14 @@ class AyahRangePlayButton extends StatelessWidget {
 }
 
 /// Lets the user choose which verses to play from [surahNumber]:[ayahNumber]:
-/// up to the end of the surah (default), or a custom range. Returns `null`
+/// this verse, up to the end of the surah (default), or a custom range. With
+/// [wolofOnly], its button says that the Wolof alone is heard. Returns `null`
 /// when dismissed.
 Future<AyahRange?> showAyahRangePlaySheet(
   BuildContext context, {
   required int surahNumber,
   required int ayahNumber,
+  bool wolofOnly = false,
 }) {
   // The sheet route strips the bottom padding, so read the system
   // navigation bar height from the caller.
@@ -168,12 +180,13 @@ Future<AyahRange?> showAyahRangePlaySheet(
     builder: (_) => _AyahRangePlaySheet(
       surahNumber: surahNumber,
       ayahNumber: ayahNumber,
+      wolofOnly: wolofOnly,
       navigationBarHeight: navigationBarHeight,
     ),
   );
 }
 
-enum _RangeMode { untilSurahEnd, custom }
+enum _RangeMode { singleVerse, untilSurahEnd, custom }
 
 enum _RangeEndpoint { start, end }
 
@@ -182,11 +195,13 @@ const _quickVerseCounts = [5, 10, 20];
 class _AyahRangePlaySheet extends StatefulWidget {
   final int surahNumber;
   final int ayahNumber;
+  final bool wolofOnly;
   final double navigationBarHeight;
 
   const _AyahRangePlaySheet({
     required this.surahNumber,
     required this.ayahNumber,
+    required this.wolofOnly,
     required this.navigationBarHeight,
   });
 
@@ -204,19 +219,26 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
   /// Endpoint being edited in the verse picker, `null` on the range view.
   _RangeEndpoint? _picking;
 
-  AyahRange get _selectedRange => _mode == _RangeMode.untilSurahEnd
-      ? AyahRange(
-          startSurah: widget.surahNumber,
-          startAyah: widget.ayahNumber,
-          endSurah: widget.surahNumber,
-          endAyah: quran.getVerseCount(widget.surahNumber),
-        )
-      : AyahRange(
-          startSurah: _startSurah,
-          startAyah: _startAyah,
-          endSurah: _endSurah,
-          endAyah: _endAyah,
-        );
+  AyahRange get _selectedRange => switch (_mode) {
+    _RangeMode.singleVerse => AyahRange(
+      startSurah: widget.surahNumber,
+      startAyah: widget.ayahNumber,
+      endSurah: widget.surahNumber,
+      endAyah: widget.ayahNumber,
+    ),
+    _RangeMode.untilSurahEnd => AyahRange(
+      startSurah: widget.surahNumber,
+      startAyah: widget.ayahNumber,
+      endSurah: widget.surahNumber,
+      endAyah: quran.getVerseCount(widget.surahNumber),
+    ),
+    _RangeMode.custom => AyahRange(
+      startSurah: _startSurah,
+      startAyah: _startAyah,
+      endSurah: _endSurah,
+      endAyah: _endAyah,
+    ),
+  };
 
   int _minEndAyah(int endSurah) => endSurah == _startSurah ? _startAyah : 1;
 
@@ -290,6 +312,9 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
     final range = _selectedRange;
     final isCustom = _mode == _RangeMode.custom;
     final startSurahVerseCount = quran.getVerseCount(_startSurah);
+    final verse =
+        '${quran.getSurahName(widget.surahNumber)} '
+        '${widget.surahNumber}:${widget.ayahNumber}';
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -304,17 +329,16 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localizations.playVerseRange,
+                      localizations.listenAction,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      localizations.verseRangeSubtitle(
-                        '${quran.getSurahName(widget.surahNumber)} '
-                        '${widget.surahNumber}:${widget.ayahNumber}',
-                      ),
+                      _mode == _RangeMode.singleVerse
+                          ? verse
+                          : localizations.verseRangeSubtitle(verse),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -333,8 +357,11 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
           const SizedBox(height: 16),
           _ModeSwitch(
             mode: _mode,
-            untilEndLabel: localizations.playUntilSurahEnd,
-            customLabel: localizations.customVerseRange,
+            labels: {
+              _RangeMode.singleVerse: localizations.playThisVerse,
+              _RangeMode.untilSurahEnd: localizations.playUntilSurahEnd,
+              _RangeMode.custom: localizations.customVerseRange,
+            },
             onChanged: (mode) => setState(() => _mode = mode),
           ),
           const SizedBox(height: 12),
@@ -389,7 +416,11 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
               ),
             ),
             icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(localizations.playVersesCount(_countVerses(range))),
+            label: Text(
+              widget.wolofOnly
+                  ? localizations.playVersesCountWolof(_countVerses(range))
+                  : localizations.playVersesCount(_countVerses(range)),
+            ),
           ),
         ],
       ),
@@ -411,17 +442,15 @@ class _AyahRangePlaySheetState extends State<_AyahRangePlaySheet> {
   }
 }
 
-/// Two-option segmented control: until the end of the surah / custom.
+/// Segmented control: this verse / until the end of the surah / custom.
 class _ModeSwitch extends StatelessWidget {
   final _RangeMode mode;
-  final String untilEndLabel;
-  final String customLabel;
+  final Map<_RangeMode, String> labels;
   final ValueChanged<_RangeMode> onChanged;
 
   const _ModeSwitch({
     required this.mode,
-    required this.untilEndLabel,
-    required this.customLabel,
+    required this.labels,
     required this.onChanged,
   });
 
@@ -437,7 +466,7 @@ class _ModeSwitch extends StatelessWidget {
           onTap: () => onChanged(value),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
             decoration: BoxDecoration(
               color: selected ? colorScheme.primary : Colors.transparent,
               borderRadius: BorderRadius.circular(11),
@@ -452,13 +481,18 @@ class _ModeSwitch extends StatelessWidget {
                   : null,
             ),
             alignment: Alignment.center,
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected
-                    ? colorScheme.onPrimary
-                    : colorScheme.onSurfaceVariant,
+            // Three labels on a narrow phone, or with large texts.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected
+                      ? colorScheme.onPrimary
+                      : colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
@@ -474,8 +508,8 @@ class _ModeSwitch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          segment(_RangeMode.untilSurahEnd, untilEndLabel),
-          segment(_RangeMode.custom, customLabel),
+          for (final MapEntry(key: mode, value: label) in labels.entries)
+            segment(mode, label),
         ],
       ),
     );

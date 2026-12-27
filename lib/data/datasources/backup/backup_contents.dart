@@ -47,6 +47,7 @@ abstract final class BackupContents {
     'selected_reciter_id': String,
     'ayah_font_size': double,
     'audio_playback_mode': String,
+    'audio_wolof_only_reciters': List<String>,
     'mushaf_theme': int,
     'mushaf_tajweed_enabled': bool,
     'mushaf_long_press_hint_seen': bool,

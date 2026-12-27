@@ -40,6 +40,7 @@ void showDailyInspirationShareModal(
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     backgroundColor: Colors.transparent,
     builder: (context) => DailyInspirationShareModal(
       verseNumber: verseNumber,

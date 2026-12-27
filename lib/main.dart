@@ -128,7 +128,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           lazy: false,
-          create: (context) => QuranSettingsCubit()..loadSettings(),
+          create: (context) => QuranSettingsCubit(
+            reciterRepository: locator<ReciterRepository>(),
+          )..loadSettings(),
         ),
         BlocProvider(
           lazy: false,
@@ -181,6 +183,14 @@ class MyApp extends StatelessWidget {
                     );
                   }
                 },
+              ),
+              BlocListener<QuranSettingsCubit, QuranSettingsState>(
+                listenWhen: (previous, current) => !setEquals(
+                  previous.wolofOnlyReciters,
+                  current.wolofOnlyReciters,
+                ),
+                listener: (context, _) =>
+                    context.read<SurahMiniPlayerCubit>().reloadAudio(),
               ),
             ],
             child: SeasonalThemeLifecycle(

@@ -1894,6 +1894,42 @@ abstract class AppLocalizations {
   /// **'Jazaakumullaahu khairan'**
   String get supportValue;
 
+  /// Audio without the recitation in Arabic: setting of a reciter, and label in the players
+  ///
+  /// In en, this message translates to:
+  /// **'Wolof only'**
+  String get wolofOnly;
+
+  /// Audio with the recitation in Arabic, then its translation in Wolof
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic and Wolof'**
+  String get arabicAndWolof;
+
+  /// Explanation under the Wolof only setting
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the translation without the recitation in Arabic'**
+  String get wolofOnlyDescription;
+
+  /// Tooltip of the button of the full-screen player
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between “Wolof only” and “Arabic and Wolof”'**
+  String get changeAudioContent;
+
+  /// Option to play only the chosen verse
+  ///
+  /// In en, this message translates to:
+  /// **'This verse'**
+  String get playThisVerse;
+
+  /// Button starting playback of a verse range, in Wolof only
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Play 1 verse in Wolof} other{Play {count} verses in Wolof}}'**
+  String playVersesCountWolof(int count);
+
   /// Tooltip and title of the sheet to play a range of verses
   ///
   /// In en, this message translates to:
@@ -3639,6 +3675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The tafsir first recites the verse in Arabic, then explains it in Wolof.'**
   String get reminderTafsirHint;
+
+  /// Explanation in the tafsir sheet when the reciter is heard in Wolof only
+  ///
+  /// In en, this message translates to:
+  /// **'The verse is explained in Wolof, without the recitation in Arabic.'**
+  String get reminderTafsirHintWolof;
 
   /// Button opening the verses in the Quran reader
   ///

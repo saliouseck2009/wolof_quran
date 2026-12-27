@@ -66,6 +66,12 @@ int? ayahOfTafsirFile(String path) {
   return match == null ? null : int.parse(match.group(2)!);
 }
 
+/// The folder of the files that hold only the Wolof of a verse.
+const wolofOnlyFolder = 'wolof_only';
+
+/// Whether [path] holds only the Wolof of its verse.
+bool isWolofOnlyFile(String path) => path.contains('/$wolofOnlyFolder/');
+
 /// The verse held by the track at [globalIndex] of a queue made of [spans]
 /// (a queue can cross several surahs), or null outside the queue.
 ({int surah, int ayah, String reciterId})? verseAtGlobalIndex(

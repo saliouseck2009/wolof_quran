@@ -145,7 +145,9 @@ class QuranAudioHandler extends BaseAudioHandler
     final item = _buildSingleMediaItem(
       currentAudio: audio,
       baseSurahName: _normalizedSurahName(audio),
-      reciterLabel: _reciterLabel(audio.reciterId),
+      reciterLabel: audio.wolofOnly
+          ? '${_reciterLabel(audio.reciterId)} · ${_wolofOnlyLabel()}'
+          : _reciterLabel(audio.reciterId),
     );
     if (old != null &&
         old.id == item.id &&
@@ -315,6 +317,18 @@ class QuranAudioHandler extends BaseAudioHandler
       case 'fr':
       default:
         return 'Verset';
+    }
+  }
+
+  String _wolofOnlyLabel() {
+    switch (_languageCode) {
+      case 'ar':
+        return 'الولوفية فقط';
+      case 'en':
+        return 'Wolof only';
+      case 'fr':
+      default:
+        return 'Wolof seul';
     }
   }
 

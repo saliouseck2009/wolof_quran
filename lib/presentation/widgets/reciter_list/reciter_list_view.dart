@@ -16,6 +16,8 @@ class ReciterListView extends StatelessWidget {
     required this.onSelectReciter,
     required this.onOpenChapters,
     required this.onOpenUpdates,
+    this.wolofOnlyReciters = const {},
+    this.onWolofOnlyChanged,
   });
 
   final List<Reciter> reciters;
@@ -23,6 +25,8 @@ class ReciterListView extends StatelessWidget {
   final ValueChanged<Reciter> onSelectReciter;
   final ValueChanged<Reciter> onOpenChapters;
   final ValueChanged<Reciter> onOpenUpdates;
+  final Set<String> wolofOnlyReciters;
+  final void Function(Reciter reciter, bool wolofOnly)? onWolofOnlyChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,7 @@ class ReciterListView extends StatelessWidget {
                 delegate: SliverChildBuilderDelegate((context, index) {
                   final reciter = reciters[index];
                   final isSelected = selectedReciter?.id == reciter.id;
+                  final onWolofOnlyChanged = this.onWolofOnlyChanged;
                   final unreadCount = availabilityState.unreadCountForReciter(
                     reciter.id,
                   );
@@ -51,6 +56,10 @@ class ReciterListView extends StatelessWidget {
                     onSelect: () => onSelectReciter(reciter),
                     onOpenChapters: () => onOpenChapters(reciter),
                     onOpenUpdates: () => onOpenUpdates(reciter),
+                    isWolofOnly: wolofOnlyReciters.contains(reciter.id),
+                    onWolofOnlyChanged: onWolofOnlyChanged == null
+                        ? null
+                        : (value) => onWolofOnlyChanged(reciter, value),
                   );
                 }, childCount: reciters.length),
               ),

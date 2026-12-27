@@ -19,6 +19,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 
 // Data Sources
 import 'data/datasources/reciter_local_data_source.dart';
+import 'data/datasources/wolof_only_audio_data_source.dart';
 import 'data/datasources/audio_local_data_source.dart';
 import 'data/datasources/database_helper.dart';
 import 'data/datasources/downloaded_files_check.dart';
@@ -191,6 +192,9 @@ Future<void> setupDependencies() async {
         .listen((_) => source.applyReadyReplacements());
     return source;
   });
+  locator.registerLazySingleton<WolofOnlyAudioDataSource>(
+    () => WolofOnlyAudioDataSource(),
+  );
   locator.registerLazySingleton<DatabaseHelper>(() => DatabaseHelper());
   locator.registerLazySingleton<AudioAvailabilityLocalDataSource>(
     () => AudioAvailabilityLocalDataSource(),
@@ -210,7 +214,11 @@ Future<void> setupDependencies() async {
     () => ReciterRepositoryImpl(locator<ReciterLocalDataSource>()),
   );
   locator.registerLazySingleton<AudioRepository>(
-    () => AudioRepositoryImpl(locator<AudioLocalDataSource>()),
+    () => AudioRepositoryImpl(
+      locator<AudioLocalDataSource>(),
+      reciters: locator<ReciterLocalDataSource>(),
+      wolofOnlyDataSource: locator<WolofOnlyAudioDataSource>(),
+    ),
   );
   locator.registerLazySingleton<DownloadRepository>(
     () => DownloadRepositoryImpl(

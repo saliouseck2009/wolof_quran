@@ -23,6 +23,7 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
           previous.position != current.position ||
           previous.duration != current.duration ||
           previous.isSeekReady != current.isSeekReady ||
+          previous.wolofOnly != current.wolofOnly ||
           previous.playbackMode != current.playbackMode ||
           previous.shuffleHistoryDepth != current.shuffleHistoryDepth ||
           previous.downloadedQueue != current.downloadedQueue,
@@ -146,15 +147,7 @@ class _CollapsedMiniPlayer extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    state.surahNumber != null
-                        ? quran.getSurahNameArabic(state.surahNumber!)
-                        : '',
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
+                  _MiniSubtitle(state: state),
                   const SizedBox(height: 6),
                   _ProgressBar(state: state),
                 ],
@@ -193,6 +186,40 @@ class _CollapsedMiniPlayer extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The Arabic name of the surah, and « Wolof seul » when it is heard so.
+class _MiniSubtitle extends StatelessWidget {
+  final SurahMiniPlayerState state;
+
+  const _MiniSubtitle({required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelSmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    return Row(
+      children: [
+        Text(
+          state.surahNumber != null
+              ? quran.getSurahNameArabic(state.surahNumber!)
+              : '',
+          maxLines: 1,
+          style: style,
+        ),
+        if (state.wolofOnly)
+          Flexible(
+            child: Text(
+              '  ·  ${AppLocalizations.of(context)!.wolofOnly}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style,
+            ),
+          ),
+      ],
     );
   }
 }
@@ -470,14 +497,7 @@ class _ExpandedMiniPlayer extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
-                      Text(
-                        state.surahNumber != null
-                            ? quran.getSurahNameArabic(state.surahNumber!)
-                            : '',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      _MiniSubtitle(state: state),
                     ],
                   ),
                 ),

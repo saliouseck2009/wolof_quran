@@ -1,12 +1,17 @@
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran/quran.dart' as quran;
 import '../../domain/entities/reciter.dart';
+import '../../domain/repositories/reciter_repository.dart';
 
 // Single State class with default values
 class QuranSettingsState {
   final quran.Translation selectedTranslation;
   final Reciter? selectedReciter;
+
+  /// The reciters heard in Wolof only, by every player of the app.
+  final Set<String> wolofOnlyReciters;
   final double ayahFontSize;
 
   /// Whether mushaf pages are validated in the followed goal after staying
@@ -21,6 +26,7 @@ class QuranSettingsState {
   const QuranSettingsState({
     this.selectedTranslation = quran.Translation.frHamidullah,
     this.selectedReciter,
+    this.wolofOnlyReciters = const {},
     this.ayahFontSize = 28.0,
     this.autoTrackingEnabled = true,
     this.autoTrackingThresholdSeconds =
@@ -28,12 +34,16 @@ class QuranSettingsState {
     this.remindersEnabled = false,
   });
 
+  /// Whether what is played now, with the selected reciter, is in Wolof only.
+  bool get isWolofOnly => wolofOnlyReciters.contains(selectedReciter?.id);
+
   Duration get autoTrackingThreshold =>
       Duration(seconds: autoTrackingThresholdSeconds);
 
   QuranSettingsState copyWith({
     quran.Translation? selectedTranslation,
     Reciter? selectedReciter,
+    Set<String>? wolofOnlyReciters,
     double? ayahFontSize,
     bool? autoTrackingEnabled,
     int? autoTrackingThresholdSeconds,
@@ -42,6 +52,7 @@ class QuranSettingsState {
     return QuranSettingsState(
       selectedTranslation: selectedTranslation ?? this.selectedTranslation,
       selectedReciter: selectedReciter ?? this.selectedReciter,
+      wolofOnlyReciters: wolofOnlyReciters ?? this.wolofOnlyReciters,
       ayahFontSize: ayahFontSize ?? this.ayahFontSize,
       autoTrackingEnabled: autoTrackingEnabled ?? this.autoTrackingEnabled,
       autoTrackingThresholdSeconds:
@@ -83,7 +94,12 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
   static const int defaultAutoTrackingThresholdSeconds = 30;
   static const List<int> autoTrackingThresholdOptions = [30, 45, 60];
 
-  QuranSettingsCubit() : super(const QuranSettingsState());
+  /// Keeps the choice between Wolof only, and Arabic and Wolof.
+  final ReciterRepository? _reciters;
+
+  QuranSettingsCubit({ReciterRepository? reciterRepository})
+    : _reciters = reciterRepository,
+      super(const QuranSettingsState());
 
   // Getter for easy access to config items directly from context.read<QuranSettingsCubit>().configItem
   // However, users can also just use state.selectedTranslation since state is always available and has defaults.
@@ -237,8 +253,32 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
     }
   }
 
+  /// The players follow by themselves, see [QuranSettingsState.isWolofOnly].
+  Future<void> updateWolofOnly(Reciter reciter, bool wolofOnly) async {
+    try {
+      await _reciters?.setWolofOnly(reciter.id, wolofOnly);
+      final reciters = {...state.wolofOnlyReciters};
+      wolofOnly ? reciters.add(reciter.id) : reciters.remove(reciter.id);
+      emit(state.copyWith(wolofOnlyReciters: reciters));
+    } catch (e) {
+      // Handle error
+    }
+  }
+
+  Future<void> _loadWolofOnly(List<Reciter> reciters) async {
+    final repository = _reciters;
+    if (repository == null) return;
+    final wolofOnly = {
+      for (final reciter in reciters)
+        if (await repository.isWolofOnly(reciter.id)) reciter.id,
+    };
+    if (setEquals(wolofOnly, state.wolofOnlyReciters)) return;
+    emit(state.copyWith(wolofOnlyReciters: wolofOnly));
+  }
+
   void loadReciterFromPrefs(List<Reciter> availableReciters) async {
     try {
+      await _loadWolofOnly(availableReciters);
       final prefs = await SharedPreferences.getInstance();
       final selectedReciterId = prefs.getString(_reciterKey);
 

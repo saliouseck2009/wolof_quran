@@ -1010,6 +1010,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportValue => 'جزاكم الله خيرًا';
 
   @override
+  String get wolofOnly => 'الولوفية فقط';
+
+  @override
+  String get arabicAndWolof => 'العربية والولوفية';
+
+  @override
+  String get wolofOnlyDescription =>
+      'الاستماع إلى الترجمة دون التلاوة بالعربية';
+
+  @override
+  String get changeAudioContent =>
+      'التبديل بين «الولوفية فقط» و«العربية والولوفية»';
+
+  @override
+  String get playThisVerse => 'هذه الآية';
+
+  @override
+  String playVersesCountWolof(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تشغيل $count آية بالولوفية',
+      few: 'تشغيل $count آيات بالولوفية',
+      two: 'تشغيل آيتين بالولوفية',
+      one: 'تشغيل آية واحدة بالولوفية',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get playVerseRange => 'تشغيل عدة آيات';
 
   @override
@@ -2188,6 +2218,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reminderTafsirHint =>
       'يتلو التفسير الآية بالعربية أولًا ثم يشرحها بالولوفية.';
+
+  @override
+  String get reminderTafsirHintWolof =>
+      'شرح الآية بالولوفية دون التلاوة بالعربية.';
 
   @override
   String get reminderOpenInQuran => 'افتح في المصحف';

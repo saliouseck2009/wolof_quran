@@ -5,6 +5,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
+import '../../domain/entities/ayah_audio.dart';
 import 'verse_completion.dart';
 
 /// Enum for audio player state
@@ -53,9 +54,13 @@ class PlayingAudioInfo {
   final String? surahName;
   final bool isPlaylist;
 
-  /// Verse number of the first track of the current playlist segment. It is 1
-  /// for full surah playback and the range start for verse range playback.
+  /// Verse number of the first track of the current playlist segment: 0 for a
+  /// full surah with its introduction, 1 without it, and the range start for
+  /// verse range playback.
   final int firstAyahNumber;
+
+  /// Whether the Wolof is heard without the recitation in Arabic.
+  final bool wolofOnly;
 
   const PlayingAudioInfo({
     required this.surahNumber,
@@ -64,9 +69,11 @@ class PlayingAudioInfo {
     this.surahName,
     this.isPlaylist = false,
     this.firstAyahNumber = 1,
+    this.wolofOnly = false,
   });
 
-  /// 1-based verse number currently playing, whatever the playback kind.
+  /// 1-based verse number currently playing, whatever the playback kind. 0 for
+  /// the introduction of a surah.
   int? get verseNumber {
     final raw = ayahNumber;
     if (raw == null) {
@@ -82,11 +89,12 @@ class PlayingAudioInfo {
           runtimeType == other.runtimeType &&
           surahNumber == other.surahNumber &&
           ayahNumber == other.ayahNumber &&
-          reciterId == other.reciterId;
+          reciterId == other.reciterId &&
+          wolofOnly == other.wolofOnly;
 
   @override
   int get hashCode =>
-      surahNumber.hashCode ^ ayahNumber.hashCode ^ reciterId.hashCode;
+      Object.hash(surahNumber, ayahNumber, reciterId, wolofOnly);
 }
 
 /// Target inside a split ayah playlist for a global surah seek.
@@ -133,6 +141,17 @@ class _PlaylistSegment {
   });
 
   int get endIndex => startIndex + length;
+
+  PlayingAudioInfo infoAt(int localIndex) => PlayingAudioInfo(
+    surahNumber: surahNumber,
+    ayahNumber: localIndex,
+    reciterId: reciterId,
+    surahName: surahName,
+    isPlaylist: true,
+    firstAyahNumber: firstAyahNumber,
+    wolofOnly: filePaths.any(isWolofOnlyFile),
+  );
+
   bool containsGlobalIndex(int idx) => idx >= startIndex && idx < endIndex;
 }
 
@@ -219,6 +238,7 @@ class AudioPlayerService {
   final _playerSubscriptions = <StreamSubscription<dynamic>>[];
   bool _initialized = false;
   int _playbackRevision = 0;
+  int _reloadRequests = 0;
   bool quizAudioActive = false;
   Future<void>? _initializationFuture;
 
@@ -482,6 +502,7 @@ class AudioPlayerService {
           reciterId: reciterId,
           surahName: surahName,
           isPlaylist: false,
+          wolofOnly: isWolofOnlyFile(filePath),
         ),
       );
 
@@ -525,6 +546,7 @@ class AudioPlayerService {
             length: filePaths.length,
             filePaths: List<String>.from(filePaths),
             ayahDurations: List<Duration?>.from(normalizedDurations),
+            firstAyahNumber: _firstAyahOf(filePaths),
           ),
         );
       _currentSegmentIdx = 0;
@@ -534,15 +556,7 @@ class AudioPlayerService {
       _isPlayingPlaylist = true;
       _playlistCachedDurations = List<Duration?>.from(normalizedDurations);
 
-      _currentAudioSubject.add(
-        PlayingAudioInfo(
-          surahNumber: surahNumber,
-          ayahNumber: _currentPlaylistIndex, // 0-based index in playlist
-          reciterId: reciterId,
-          surahName: surahName,
-          isPlaylist: true,
-        ),
-      );
+      _currentAudioSubject.add(_segments.single.infoAt(_currentPlaylistIndex));
 
       await _audioPlayer.setAudioSources(
         filePaths.map((path) => AudioSource.file(path)).toList(),
@@ -602,16 +616,7 @@ class AudioPlayerService {
       _isPlayingPlaylist = true;
       _isPlayingRange = true;
 
-      _currentAudioSubject.add(
-        PlayingAudioInfo(
-          surahNumber: first.surahNumber,
-          ayahNumber: 0,
-          reciterId: reciterId,
-          surahName: first.surahName,
-          isPlaylist: true,
-          firstAyahNumber: first.firstAyahNumber,
-        ),
-      );
+      _currentAudioSubject.add(first.infoAt(0));
 
       await _audioPlayer.setAudioSources(
         [
@@ -688,9 +693,120 @@ class AudioPlayerService {
         length: filePaths.length,
         filePaths: List<String>.from(filePaths),
         ayahDurations: List<Duration?>.from(normalizedDurations),
+        firstAyahNumber: _firstAyahOf(filePaths),
       ),
     );
     return true;
+  }
+
+  /// A full surah starts with its introduction, `SSS-000.mp3`, when it has
+  /// one: without this, every verse would be counted one too far.
+  static int _firstAyahOf(List<String> filePaths) =>
+      ayahOfTafsirFile(filePaths.first) ?? 1;
+
+  /// Plays the same verses from the files that [audiosOf] gives now, after a
+  /// choice that changes them (Wolof only or not). The current verse starts
+  /// again, or stays paused.
+  Future<void> reloadFiles(
+    Future<List<AyahAudio>> Function(String reciterId, int surahNumber)
+    audiosOf,
+  ) async {
+    final request = ++_reloadRequests;
+    final revision = _playbackRevision;
+    // Another choice, another playback, or the end came in the meantime.
+    bool isOutdated() =>
+        request != _reloadRequests ||
+        revision != _playbackRevision ||
+        currentPlayingAudio == null;
+
+    if (isOutdated()) return;
+    if (!_isPlayingPlaylist) {
+      final verse = currentPlayingAudio!;
+      final audios = await audiosOf(verse.reciterId, verse.surahNumber);
+      final index = audios.indexWhere(
+        (audio) => audio.ayahNumber == verse.ayahNumber,
+      );
+      if (isOutdated() || index < 0) return;
+      _playbackRevision++;
+      _currentAudioSubject.add(
+        PlayingAudioInfo(
+          surahNumber: verse.surahNumber,
+          ayahNumber: verse.ayahNumber,
+          reciterId: verse.reciterId,
+          surahName: verse.surahName,
+          wolofOnly: isWolofOnlyFile(audios[index].localPath),
+        ),
+      );
+      await _audioPlayer.setFilePath(audios[index].localPath);
+      _emitSurahTimeline();
+      return;
+    }
+
+    // A range loops on all its surahs; what a queue played is behind it.
+    final firstKept = _isPlayingRange ? 0 : _currentSegmentIdx ?? 0;
+    final segments = <_PlaylistSegment>[];
+    for (final old in _segments.sublist(firstKept)) {
+      var audios = await audiosOf(old.reciterId, old.surahNumber);
+      if (isOutdated()) return;
+      if (_isPlayingRange) {
+        audios = [
+          for (final audio in audios)
+            if (audio.ayahNumber >= old.firstAyahNumber &&
+                audio.ayahNumber < old.firstAyahNumber + old.length)
+              audio,
+        ];
+      }
+      final paths = audios.isEmpty
+          ? old.filePaths
+          : [for (final audio in audios) audio.localPath];
+      segments.add(
+        _PlaylistSegment(
+          surahNumber: old.surahNumber,
+          reciterId: old.reciterId,
+          surahName: old.surahName,
+          startIndex: segments.isEmpty ? 0 : segments.last.endIndex,
+          length: paths.length,
+          filePaths: paths,
+          ayahDurations: audios.isEmpty
+              ? old.ayahDurations
+              : [for (final audio in audios) audio.duration],
+          firstAyahNumber: audios.isEmpty
+              ? old.firstAyahNumber
+              : audios.first.ayahNumber,
+        ),
+      );
+    }
+
+    // The player went on while the files were being read.
+    final index = (_currentSegmentIdx ?? 0) - firstKept;
+    if (index >= segments.length) return;
+    final current = segments[index];
+    final heard = _segments[firstKept + index].infoAt(_currentPlaylistIndex);
+    // The introduction has no Wolof file: the surah then begins at verse 1.
+    final local = (heard.verseNumber! - current.firstAyahNumber).clamp(
+      0,
+      current.length - 1,
+    );
+
+    _playbackRevision++;
+    _segments
+      ..clear()
+      ..addAll(segments);
+    _currentSegmentIdx = index;
+    _currentPlaylist = List<String>.from(current.filePaths);
+    _playlistCachedDurations = List<Duration?>.from(current.ayahDurations);
+    _currentPlaylistIndex = local;
+    _currentAudioSubject.add(current.infoAt(local));
+    // A player that is playing goes on by itself with its new files.
+    await _audioPlayer.setAudioSources(
+      [
+        for (final segment in segments)
+          ...segment.filePaths.map((path) => AudioSource.file(path)),
+      ],
+      initialIndex: current.startIndex + local,
+      initialPosition: Duration.zero,
+    );
+    _emitSurahTimeline();
   }
 
   bool get hasQueuedSurahAhead {
@@ -748,16 +864,7 @@ class AudioPlayerService {
       _playlistCachedDurations = List<Duration?>.from(segment.ayahDurations);
       _currentPlaylistIndex = localIndex;
 
-      _currentAudioSubject.add(
-        PlayingAudioInfo(
-          surahNumber: segment.surahNumber,
-          ayahNumber: localIndex,
-          reciterId: segment.reciterId,
-          surahName: segment.surahName,
-          isPlaylist: true,
-          firstAyahNumber: segment.firstAyahNumber,
-        ),
-      );
+      _currentAudioSubject.add(segment.infoAt(localIndex));
       _queuedSurahPlayingSubject.add(
         QueuedSurahChange(
           fromSurahNumber: previousSegment?.surahNumber,
@@ -1183,6 +1290,7 @@ class AudioPlayerService {
         surahName: currentAudio.surahName,
         isPlaylist: true,
         firstAyahNumber: currentAudio.firstAyahNumber,
+        wolofOnly: currentAudio.wolofOnly,
       ),
     );
   }
