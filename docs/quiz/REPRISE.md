@@ -72,7 +72,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 27/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs, le code complet
 
-- Fait, `feat/quiz` pas poussé : RC2 (`COMMIT_RC2`), la liste des récitateurs, les deux archives, les modes, et les 114 sourates de Basfar préparées et contrôlées. **En ligne** : `wolof-imamsarr-v1` dans `wolof_quran_content`, le wolof seul, 114 archives comparées une à une après l'envoi. Aucune app publiée ne s'en sert encore.
+- Fait, `feat/quiz` pas poussé : RC2 (`3866a2d`), la liste des récitateurs, les deux archives, les modes, et les 114 sourates de Basfar préparées et contrôlées. **En ligne** : `wolof-imamsarr-v1` dans `wolof_quran_content`, le wolof seul, 114 archives comparées une à une après l'envoi. Aucune app publiée ne s'en sert encore.
 - En cours : rien.
 - En attente de Saliou : publier Basfar ou non, malgré une licence introuvable ; écouter les dix versets de `recitateurs/pages/ecoute-basfar.html` ; permettre de changer `availability.json` (dépôt `algo-practice`), sans quoi les téléphones ne voient aucune voix.
 - Prochaine étape : arrêt B, `FICHE-ESSAI.md`, « Plusieurs récitateurs ». Al-Husary seulement après un essai réussi sur les deux téléphones.
