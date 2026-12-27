@@ -642,6 +642,30 @@ Demandée par Saliou une fois la découpe des 6 236 versets finie. Ce que la per
 
 - Les 23 mots (`relecture/mots-al-fatiha.json`) sont un **brouillon** : mots et nombre de fois pris de quran.ai, sens français écrits par Claude. Rien n'entre dans l'app.
 
+## Plusieurs récitateurs (27/12)
+
+Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wolof est clair. Neuf récitateurs à terme, chacun en « Coran et wolof » ou « Coran seul ». Plan validé (version 3) : `PROPOSITION-RECITATEURS.md`.
+
+| ID | Tâche | Statut | Commit | Notes |
+| --- | --- | --- | --- | --- |
+| RC1 | Pilote Basfar, sur l'ordinateur et l'émulateur | Fait (27/12), **arrêt A** : l'écoute et le feu vert de Saliou | `COMMIT_RC1` | `recitateurs/preparer.py`, `verifier.py`, `ecouter.py`. Rien dans l'app, rien en ligne. |
+| RC2 | Le code complet, avec Basfar entier | Attend l'arrêt A | | |
+| RC3 | Deuxième voix, Al-Husary | Attend l'essai sur les deux téléphones | | |
+| RC4 | Les sept autres voix | Attend l'arrêt C | | |
+
+**Le collage marche** : les octets de l'arabe, puis ceux du wolof, font un seul mp3 correct. Mesuré sur 127 versets (sourates 1, 36, 67, 112, et 2:1, 2:282, 9:1) :
+- durée lue par l'app : juste à 1 ms près sur les fichiers collés ; 2:282 fait 5 min 45 s ;
+- Android (émulateur, son réellement envoyé au haut-parleur, 9 versets) : durée juste, on avance droit dans le wolof, le dernier mot est joué ;
+- moteur d'Apple (sur le Mac, 8 versets) : durée juste, avance sans décalage, pas de clic au collage ;
+- début du wolof : au même endroit que la coupe d'origine pour les 127 versets ;
+- vidéo (`VerseVideoBuilder` sur l'émulateur) : 2:282, 112:1 et trois versets à la suite vont jusqu'au dernier mot.
+
+**Contrôle des voix** : 9 copies coupées exprès, 9 signalées. Sur les 127 versets de Basfar, un seul doute, 2:1, dont la durée est normale (« Alif Lam Mim »).
+
+**Volume** : Basfar est 3 à 5 dB sous le wolof, et change de 12 dB d'un verset à l'autre dans Ya-Sin. Deux réglages à comparer : un volume par sourate (`basfar`), ou les écarts réduits de moitié (`basfar-egal`, conseillé). La page d'écoute fait entendre les deux.
+
+**Pas vérifié** : l'écoute par une personne ; l'iPhone et le Galaxy A16 ; les 6 109 autres versets de Basfar.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

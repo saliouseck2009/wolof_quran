@@ -30,6 +30,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Animations du quiz** (demande du 23/12) : `PROPOSITION-ANIMATIONS.md`. **N1 à N3 codés le 24/12** (écran de question, pages, fins de partie, médailles, parcours, numéros, Défi, Duel), style à juger par Saliou. **N4 (sons) codé le 24/12** : la goutte d'eau (`sons/make_sounds.py`, famille E), réglage « Sons » éteint par défaut. Un son du quiz se joue par `QuizSounds` (`services.activeSounds()`, null quand c'est éteint), jamais par `just_audio`. Une animation prend ses durées et ses courbes dans `QuizMotion`, un changement de contenu passe par `QuizSwap`, une page qui arrive bloc par bloc est un `QuizStage`, une tuile qui ouvre une page appelle `QuizPageRoute.openFrom`, et un texte du Coran ne fait que des fondus.
 - **Lecture libre comptée** (I6) : codée le 24/12 (`68f3d09`), sans changer la base. Une session de `reading_sessions` avec un `goal_id` vide est un jour de lecture libre : lire ces lignes par `FreeReadingRepository`, jamais avec celles des objectifs.
 - **Maîtrise à l'oreille, en wolof** (I4) : `PROPOSITION-MAITRISE-OREILLE.md`. **Codée le 26/12**, `oreille` fermé dans `regles.json`. Un même parcours, deux façons (`MasteryWay`) : tout appel qui lit ou écrit `quiz_mastery` passe la façon. Le son d'un verset se joue par `QuizClipPlayer` ; ses fichiers viennent de `SurahSoundRepository`, redemandés à chaque ouverture, car le téléphone peut les effacer.
+- **Plusieurs récitateurs** (27/12) : `PROPOSITION-RECITATEURS.md`, version 3 validée. Pilote Basfar fait, **arrêt A en attente**. Aucune voix n'est publiée sans le feu vert de Saliou, une voix à la fois. Les scripts de `recitateurs/` lisent ceux de `decoupe-wolof/` sans les changer.
 - **Relecture et essai** (26/12) : `tools/relecture.py` crée les pages à relire, `ESSAI-PUBLIC.md` décrit l'essai avec 10 à 20 personnes.
 - **Ensuite** : préparation de la sortie, dans l'ordre de `A-FAIRE-SALIOU.md` : contenu publié le 22/12 ; restent la recette sur appareils, numéro de version, stores. Rien d'autre à coder sans demande.
 
@@ -68,6 +69,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 27/12/2026 · Claude Code (Opus 5.6) · récitateurs, pilote Basfar
+
+- Fait, rien de poussé ni publié : « Wolof seul » (`5565a67`) et la maîtrise à l'oreille (`62d4fc6`) commités ; pilote Basfar, contrôlé sur l'émulateur Android et le moteur d'Apple. Détails dans le journal, « Plusieurs récitateurs ».
+- En cours : rien. L'app n'a pas changé.
+- En attente de Saliou (arrêt A) : écouter `recitateurs/pages/ecoute-basfar.html`, autoriser ou non la publication de Basfar, dire si le partage vidéo de cette voix est permis.
+- Prochaine étape : RC2, le code complet avec Basfar entier (étape 2 de la proposition).
+- À savoir : `sources/`, `fichiers/`, `work/` et `pages/` de `recitateurs/` sont hors de git ; `preparer.py`, `verifier.py` et `ecouter.py` les refont.
 
 ### 24/12/2026 (soir) · Claude Code (Opus 5.6) · les sons du quiz
 
