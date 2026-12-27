@@ -672,6 +672,8 @@ Demandé par Saliou : dans l'audio d'Imam Sarr, le ton de l'arabe change, le wol
 
 **La licence, à trancher avant de publier Basfar.** La proposition disait qu'EveryAyah n'écrit rien sur le droit de republier. C'est faux : l'archive de Basfar contient une page `000_license.html`. Elle dit que l'usage de ces mp3 n'est permis qu'en respectant une licence, à l'adresse `versebyversequran.com/site/license`. Cette page n'existe plus et son texte n'a pas été retrouvé. L'accord de Saliou a été donné avant de le savoir : la publication attend sa réponse. Le wolof d'Imam Sarr n'est pas concerné.
 
+Vérifié à sa demande le 27/12 : la même note est dans l'archive des neuf voix. Aucune page d'EveryAyah n'interdit ni n'autorise la republication ; versebyversequran.com est aujourd'hui le même site, sans page de licence. À côté : quranicaudio.com permet l'usage personnel, pas commercial ; alquran.cloud écrit que les récitations restent la propriété des récitateurs.
+
 **Le corpus de Basfar** (6 236 versets et 112 basmalas) :
 - chaque verset écouté par le modèle au début et à la fin : aucun ne manque ; 73 doutes, tous expliqués (façons d'écrire, lettres isolées, réverbération) ;
 - le milieu des 1 013 versets longs aussi ;
