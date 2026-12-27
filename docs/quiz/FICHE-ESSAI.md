@@ -2,13 +2,26 @@
 
 **Le cahier de test complet, à cocher par téléphone : `cahier-de-test/index.html`**, aussi en ligne, visible de Saliou seul : https://claude.ai/artifact/RAv4HjfzymjNXLVU3boHAt. Il reprend cette fiche. Les résultats y sont notés, et Claude Code peut les lire (collection `resultats`).
 
-App « Quiz TEST », reconstruite le 27/12/2026 à 11 h 18 à partir de `feat/quiz`, avec les récitateurs, et installée le jour même sur l'iPhone 13 et le Galaxy A16. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
+App « Quiz TEST », reconstruite le 27/12/2026 à 21 h 56 à partir de `feat/quiz`, avec l'écoute sans télécharger et la bascule des récitateurs **ouverte dans cette app seulement**, et installée le jour même sur l'iPhone 13 et le Galaxy A16. Elle s'installe **à côté** de Coran Wolof et ne touche pas à ses données. Tous les jeux sont ouverts, rappels et invocations compris (français, anglais, arabe), le quiz en français et en anglais, sauf l'ancienne épreuve : le parcours « Apprendre une sourate » la remplace. Le contenu du quiz est dans l'app ; les récitations se téléchargent.
 
 Fichiers (non suivis par git) : `build/quiz-test/quiz-test-android.apk` et `build/quiz-test/quiz-test-iphone.ipa` (iPhone 13 seulement : l'autre iPhone n'est pas dans le profil de signature).
 
 Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par téléphone pour les parties 1 à 5 ; les nouveautés demandent d'y revenir le lendemain. Note ce qui ne va pas avec une capture d'écran.
 
-## Nouveautés du 26/12, à essayer d'abord
+## Écouter sans télécharger, à essayer en premier (20 min par téléphone)
+
+Prendre des sourates jamais téléchargées. Le détail est dans le cahier de test, première partie.
+
+- [ ] **Temps avant le premier son**, en Wi-Fi puis en 4G : trois secondes au plus. Le noter.
+- [ ] Données mobiles : la question vient la première fois, puis seulement au-dessus de 20 Mo.
+- [ ] Mode avion pendant l'écoute : ce qui est là se lit, l'app dit qu'il faut une connexion, puis reprend toute seule.
+- [ ] « Pause » pendant l'attente : le son ne repart pas tout seul.
+- [ ] Al-Baqara, écran éteint cinq minutes.
+- [ ] « Télécharger » après l'écoute est immédiat ; « Vider » ne touche pas aux sourates téléchargées exprès.
+- [ ] **En dernier, comme un nouvel utilisateur** : désinstaller Quiz TEST (sa progression s'efface), la faire réinstaller par Claude Code, puis toucher « Écouter ». Basfar, puis le wolof d'Imam Sarr. Sans désinstaller, ces téléphones gardent les anciens enregistrements d'Imam Sarr : c'est voulu.
+
+## Nouveautés du 26/12
+
 
 **La maîtrise à l'oreille, en wolof (10 min, puis 5 min le lendemain)**
 
@@ -28,7 +41,7 @@ Ne pas faire de don ni d'achat dans cette app. Compte environ 45 minutes par té
 - [ ] Liste des récitateurs : toucher « Wolof seul » sous Imam Sarr, puis écouter une sourate. Plus de récitation en arabe.
 - [ ] Grand lecteur : le petit bouton change de mode, et le verset en cours reprend à son début.
 
-## Plusieurs récitateurs, à essayer en premier (25 min par téléphone)
+## Plusieurs récitateurs (25 min par téléphone)
 
 En Wi-Fi, avec 300 Mo libres. La deuxième voix attend cet essai.
 
@@ -40,7 +53,7 @@ En Wi-Fi, avec 300 Mo libres. La deuxième voix attend cet essai.
 - [ ] Grand lecteur : passer en « Coran seul » pendant la lecture. Le verset en cours reprend.
 - [ ] Le volume des deux voix est confortable, au casque et sur le haut-parleur.
 - [ ] Partager un verset en vidéo : on entend tout, jusqu'au dernier mot.
-- [ ] (Prochaine « Quiz TEST ») Dans la feuille de partage, changer « Son de la vidéo » : la durée change, la vidéo a le son choisi, et le réglage du lecteur reste le même.
+- [ ] Dans la feuille de partage, changer « Son de la vidéo » : la durée change, la vidéo a le son choisi, et le réglage du lecteur reste le même.
 - [ ] Revenir à Imam Sarr : ses sourates déjà téléchargées sont toujours là.
 
 ## Nouveautés du 24/12 (sur deux jours)

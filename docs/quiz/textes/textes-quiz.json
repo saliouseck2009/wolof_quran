@@ -524,7 +524,7 @@
     "reste": "Encore {n} versets à confirmer.",
     "reste_un": "Encore 1 verset à confirmer.",
     "audio_titre": "Il te faut l'audio de la sourate",
-    "audio_texte": "L'imam récite chaque verset, puis donne sa traduction en wolof. À télécharger une seule fois, environ {taille} Mo.",
+    "audio_texte": "L'imam donne la traduction de chaque verset en wolof. À télécharger une seule fois, environ {taille} Mo.",
     "audio_ancien_titre": "L'audio de cette sourate a changé",
     "audio_ancien_texte": "Télécharge-le à nouveau pour apprendre à l'oreille, environ {taille} Mo.",
     "audio_bouton": "Télécharger l'audio",

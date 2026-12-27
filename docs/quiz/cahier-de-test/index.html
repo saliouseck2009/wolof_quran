@@ -58,9 +58,9 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
 <body>
 <header><div class="in">
   <h1>Cahier de test</h1>
-  <p>App « Quiz TEST » du 27 décembre, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
+  <p>App « Quiz TEST » du 27 décembre au soir, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
   <p>Les essais essentiels : <span id="short"></span>.</p>
-  <p>Vingt minutes seulement ? Fais « Plusieurs récitateurs », sur les deux téléphones : la deuxième voix attend cet essai. Continue avec « À l'oreille », « Wolof seul », l'audio et l'affichage.</p>
+  <p>Vingt minutes seulement ? Fais « Écouter sans télécharger » puis « Plusieurs récitateurs », sur les deux téléphones : la deuxième voix attend cet essai. Continue avec « À l'oreille », « Wolof seul », l'audio et l'affichage.</p>
   <nav id="board" aria-label="Les parties du cahier"></nav>
   <div class="key"><span><span class="cells"><i class="star"></i></span>essentiel</span><span><span class="cells"><i class="ok"></i></span>ça marche</span><span><span class="cells"><i class="ko"></i></span>problème</span><span><span class="cells"><i class="non"></i></span>passé</span></div>
 </div></header>
@@ -78,12 +78,12 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
     <li>L'ouverture des jeux à distance : ici, tout est déjà ouvert.</li>
     <li>Les statistiques et les rapports de plantage, éteints dans cette app.</li>
     <li>L'audio corrigé proposé à ceux qui ont une ancienne sourate : il faut avoir gardé un ancien fichier. S'il apparaît quand même dans « Lecteur audio », essaie-le.</li>
+    <li>Une voix fermée à distance : la bascule est ouverte ici. Essayé sur l'émulateur seulement.</li>
     <li>L'habillage du Ramadan et le rythme par jour de « Comprendre ma prière », visibles seulement pendant le mois.</li>
     <li>La sauvegarde automatique de Google, qui passe la nuit.</li>
   </ul>
   <h2>Ce qui n'est pas encore fait</h2>
   <ul>
-    <li>Le partage en vidéo ne suit pas « Wolof seul ».</li>
     <li>« Les mots du Coran » n'est pas commencé.</li>
     <li>L'anglais du quiz n'a pas été relu : il est ouvert ici, pas dans la vraie version.</li>
   </ul>
@@ -98,7 +98,18 @@ footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
 {
 // id, minutes, essential (1) or not (0), title, steps, what must be seen, phones when only one
 const S=[
-['voix',"Plusieurs récitateurs","Le plus nouveau : Abdullah Basfar, puis Imam Sarr en wolof. En Wi-Fi, avec 300 Mo libres.",[
+['ecouter',"Écouter sans télécharger","Le plus nouveau : toucher « Écouter » suffit, l'app télécharge toute seule. Prends des sourates jamais téléchargées.",[
+ ['e1',2,1,"Le premier son en Wi-Fi",["Lance une sourate jamais téléchargée, par exemple Yusuf (12). Compte les secondes jusqu'au premier son et écris-les dans la note."],"Trois secondes au plus. Aucune question n'est posée."],
+ ['e2',2,1,"Le premier son avec les données mobiles",["Coupe le Wi-Fi. Lance une autre sourate, par exemple Maryam (19). Réponds oui, puis compte les secondes."],"La première fois, l'app dit le poids et demande. Trois secondes au plus après ta réponse."],
+ ['e3',2,1,"L'app ne redemande que pour le lourd",["Toujours sans Wi-Fi, lance une sourate courte, puis Al-Baqara.","Réponds non pour Al-Baqara."],"Rien pour la courte. Pour Al-Baqara, plus de 20 Mo, l'app redemande."],
+ ['e4',4,1,"Perdre la connexion pendant l'écoute",["En Wi-Fi, lance une longue sourate jamais téléchargée. Au bout de dix secondes, passe en mode avion et laisse jouer.","Quand le son s'arrête, coupe le mode avion."],"Ce qui est déjà là se lit jusqu'au bout. Puis l'app dit qu'il faut une connexion, et reprend toute seule au bon verset."],
+ ['e5',2,1,"Pause pendant l'attente",["Refais la même chose, mais touche « Pause » pendant que l'app attend. Remets la connexion."],"Le son ne repart pas tout seul. Il repart quand tu touches « Lecture »."],
+ ['e6',5,1,"Al-Baqara, écran éteint",["En Wi-Fi, lance Al-Baqara et éteins l'écran cinq minutes."],"La lecture ne s'arrête pas."],
+ ['e7',1,0,"Sauter loin",["Pendant qu'Al-Baqara arrive, touche le verset 200 dans la liste des versets."],"Le son reprend au verset 200 en quelques secondes, puis continue avec le 201."],
+ ['e8',1,0,"Un seul verset",["Dans une sourate jamais écoutée, écoute un seul verset."],"Il se lit sans aucune question, puis la lecture s'arrête."],
+ ['e9',2,1,"Télécharger après l'écoute",["Écoute une sourate courte en entier, puis touche « Télécharger » pour cette sourate."],"C'est immédiat : elle était déjà là. Elle est maintenant marquée comme téléchargée."],
+ ['e10',2,1,"L'audio gardé par l'app",["Paramètres du Coran, « Audio gardé par l'application » : choisis 100 Mo, puis « Vider »."],"La place prise est claire. « Vider » n'enlève aucune sourate téléchargée exprès."]]],
+['voix',"Plusieurs récitateurs","Abdullah Basfar, puis Imam Sarr en wolof. En Wi-Fi, avec 300 Mo libres.",[
  ['b1',1,1,"Choisir Abdullah Basfar",["Paramètres, « Paramètres du Coran », puis « Audio et récitateurs ».","Touche le bouton à droite d'Abdullah Basfar et garde « Coran et wolof ». S'il n'apparaît pas, ferme l'app et rouvre-la avec une connexion."],"Imam Sarr est en haut, Basfar en dessous. Le choix se comprend sans aide."],
  ['b2',5,1,"Fermer l'app pendant Al-Baqara",["Touche la carte d'Abdullah Basfar et télécharge Al-Baqara, environ 125 Mo.","Quand le cercle dépasse 60 %, ferme complètement l'app, puis rouvre-la."],"Le téléchargement reprend tout seul, sans repartir de zéro."],
  ['b3',1,1,"Le temps avant le premier verset",["Lance Al-Baqara et compte les secondes jusqu'au premier son. Écris-les dans la note."],"L'attente est acceptable pour toi."],
@@ -107,8 +118,10 @@ const S=[
  ['b6',2,1,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le bouton du mode : « Coran seul », puis de nouveau « Coran et wolof »."],"Le verset en cours reprend à son début, dans l'autre mode."],
  ['b7',2,0,"Le volume des deux voix",["Écoute sur le haut-parleur, puis au casque."],"Pas besoin de toucher au volume entre Basfar et le wolof."],
  ['b8',2,1,"Partager une vidéo",["Dans Al-Baqara, partage le verset 1 ou 2 en vidéo, puis regarde-la en entier."],"On entend les deux voix, jusqu'au dernier mot."],
- ['b9',2,0,"Le wolof manquant",["En « Coran seul », télécharge Al-Ikhlas (112). Reviens en « Coran et wolof » et lance-la."],"L'app propose de télécharger le wolof, avec son poids, ou d'écouter en arabe cette fois."],
- ['b10',1,1,"Revenir à Imam Sarr",["Choisis de nouveau Imam Sarr."],"Ses sourates déjà téléchargées sont toujours là et se lisent comme avant."]]],
+ ['b11',2,0,"Le wolof manquant",["En « Coran seul », télécharge Al-Ikhlas (112). Reviens en « Coran et wolof » et lance-la."],"Le wolof arrive tout seul, sans question en Wi-Fi."],
+ ['b12',2,0,"Choisir le son de la vidéo",["Dans la feuille de partage d'un verset, change « Son de la vidéo »."],"La durée change, la vidéo a le son choisi, et le réglage du lecteur reste le même."],
+ ['b10',1,1,"Revenir à Imam Sarr",["Choisis de nouveau Imam Sarr."],"Ses sourates déjà téléchargées sont toujours là et se lisent comme avant."],
+ ['b13',5,1,"Comme un nouvel utilisateur",["À faire en dernier : cela efface ta progression dans Quiz TEST. Désinstalle Quiz TEST, puis demande à Claude de la réinstaller.","Ouvre-la avec une connexion et touche « Écouter » sur le verset du jour."],"Basfar récite, puis Imam Sarr explique en wolof. Dans la liste, Imam Sarr est là avec son wolof seulement."]]],
 ['oreille',"À l'oreille, en wolof","Personne ne l'a encore écouté dans l'app.",[
  ['o1',3,1,"Ouvrir une sourate à l'oreille",["Quiz, puis « Apprendre une sourate ». Si ce n'est pas Al-Humaza (104), touche la grille en haut et choisis-la, puis « Apprendre ses versets ».","Touche « À l'oreille », puis « Télécharger l'audio »."],"Le poids est affiché avant. Le pourcentage avance, puis la page s'ouvre toute seule. Si la sourate est déjà téléchargée, elle s'ouvre tout de suite."],
  ['o2',4,1,"Chaque voix est celle du bon verset",["Découvre les 9 versets d'Al-Humaza un par un, en lisant le texte pendant l'écoute."],"La récitation, puis la traduction en wolof, sont bien celles du verset affiché. Note le numéro du verset si une voix ne va pas."],

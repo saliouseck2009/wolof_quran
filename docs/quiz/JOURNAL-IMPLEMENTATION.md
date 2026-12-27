@@ -812,6 +812,13 @@ Préparé, rien d'ouvert. Le catalogue peut dire comment une voix est rangée :
 - **Les sites permis restent fixés dans l'app** : aujourd'hui, notre GitHub seul. Une autre plateforme demande une nouvelle version de l'app, après la mesure de son format sur le Galaxy A16 : l'app colle les deux voix sans les convertir, ce qui ne marche qu'avec notre format.
 - Un `layout` inconnu écarte la voix.
 
+### E6 : « Quiz TEST » (27/12), arrêt pour l'essai de Saliou
+
+Installée sur l'iPhone 13 et le Galaxy A16, par-dessus la précédente. La bascule y est ouverte par une retouche de la copie d'essai ; le vrai Gist n'est pas modifié. Essayée avant sur l'émulateur, comme un nouvel utilisateur : verset du jour avec Basfar au premier toucher, liste des récitateurs, « À l'oreille » avec le wolof seul (0,4 Mo pour Al-Humaza).
+
+- `oreille.audio_texte` disait « L'imam récite chaque verset », faux pour le wolof seul : corrigé, contenu reconstruit (à publier avec l'app).
+- **Reste à mesurer sur les téléphones** : le premier son en Wi-Fi et en 4G (3 s au plus), l'écran éteint, la batterie sur 30 minutes.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1725,7 +1732,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 | `oreille.reste` | Encore {n} versets à confirmer. | Maîtrise à l'oreille (I4) |
 | `oreille.reste_un` | Encore 1 verset à confirmer. | Maîtrise à l'oreille (I4) |
 | `oreille.audio_titre` | Il te faut l'audio de la sourate | Maîtrise à l'oreille (I4) |
-| `oreille.audio_texte` | L'imam récite chaque verset, puis donne sa traduction en wolof. À télécharger une seule fois, environ {taille} Mo. | Maîtrise à l'oreille (I4) |
+| `oreille.audio_texte` | L'imam donne la traduction de chaque verset en wolof. À télécharger une seule fois, environ {taille} Mo. | Maîtrise à l'oreille (I4) |
 | `oreille.audio_ancien_titre` | L'audio de cette sourate a changé | Maîtrise à l'oreille (I4) |
 | `oreille.audio_ancien_texte` | Télécharge-le à nouveau pour apprendre à l'oreille, environ {taille} Mo. | Maîtrise à l'oreille (I4) |
 | `oreille.audio_bouton` | Télécharger l'audio | Maîtrise à l'oreille (I4) |

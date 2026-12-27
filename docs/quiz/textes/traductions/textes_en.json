@@ -523,7 +523,7 @@
    "reste": "{n} more verses to confirm.",
    "reste_un": "1 more verse to confirm.",
    "audio_titre": "You need the audio of the surah",
-   "audio_texte": "The imam recites each verse, then gives its translation in Wolof. To download only once, about {taille} MB.",
+   "audio_texte": "The imam gives the translation of each verse in Wolof. To download only once, about {taille} MB.",
    "audio_ancien_titre": "The audio of this surah has changed",
    "audio_ancien_texte": "Download it again to learn by ear, about {taille} MB.",
    "audio_bouton": "Download the audio",
