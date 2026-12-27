@@ -47,14 +47,14 @@ class AudioRepositoryImpl implements AudioRepository {
     int surahNumber, {
     Function(double progress)? onProgress,
   }) async {
-    // Someone who downloads for a reciter keeps him, even if the reciter
-    // offered at first changes later.
-    await keepSelection();
     await localDataSource.downloadSurahAudio(
       reciterId,
       surahNumber,
       onProgress: onProgress,
     );
+    // Someone who downloads for a reciter keeps him, even if the reciter
+    // offered at first changes later.
+    await keepSelection();
   }
 
   @override

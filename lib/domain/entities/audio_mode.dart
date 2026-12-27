@@ -26,7 +26,8 @@ enum AudioMode {
 const imamSarrId = 'imamsarr';
 
 /// The Wolof of Imam Sarr alone, that the app puts after each verse of another
-/// reciter. Downloaded and stored like a reciter, but never offered as one.
+/// reciter. Downloaded and stored like a reciter, and offered as one to those
+/// who never had the recordings of [imamSarrId].
 const wolofArchiveId = 'wolof-imamsarr';
 
 /// Whether this reciter needs [wolofArchiveId] to be heard in this mode.

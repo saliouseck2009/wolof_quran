@@ -66,6 +66,9 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
       widget.services.audio.tafsirFile(widget.card.surah, ayah),
   ]);
 
+  static bool _isWolofAlone(TafsirVerseFile? file) =>
+      file?.path.contains('/$wolofArchiveId/') ?? false;
+
   static String _duration(Duration? value) {
     if (value == null) return '';
     final seconds = value.inSeconds;
@@ -141,9 +144,14 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
-              wolofOnly ? l.reminderTafsirHintWolof : l.reminderTafsirHint,
-              style: TextStyle(color: colors.onSurfaceVariant),
+            FutureBuilder<List<TafsirVerseFile?>>(
+              future: _files,
+              builder: (context, snapshot) => Text(
+                wolofOnly || (snapshot.data ?? const []).any(_isWolofAlone)
+                    ? l.reminderTafsirHintWolof
+                    : l.reminderTafsirHint,
+                style: TextStyle(color: colors.onSurfaceVariant),
+              ),
             ),
             const SizedBox(height: 12),
             FutureBuilder<List<TafsirVerseFile?>>(

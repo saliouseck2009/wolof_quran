@@ -20,6 +20,10 @@ abstract class ReciterRepository {
   /// From then on, Imam Sarr is selected.
   Future<String?> takeWithdrawnSelection();
 
+  /// The recordings of Imam Sarr that explain a verse to this person: with the
+  /// Arabic, or his Wolof alone
+  Future<String> imamId();
+
   /// What is heard of this reciter, in every player of the app
   Future<AudioMode> modeOf(String reciterId);
 

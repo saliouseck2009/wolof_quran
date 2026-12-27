@@ -48,6 +48,7 @@ abstract final class BackupContents {
     'ayah_font_size': double,
     'audio_playback_mode': String,
     'audio_reciter_modes': List<String>,
+    'audio_first_recordings': bool,
     'mushaf_theme': int,
     'mushaf_tajweed_enabled': bool,
     'mushaf_long_press_hint_seen': bool,

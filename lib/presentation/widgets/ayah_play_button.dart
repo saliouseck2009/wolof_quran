@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/services/audio_player_service.dart';
+import '../../domain/entities/arriving_audio.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_availability_cubit.dart';
@@ -106,6 +109,10 @@ class AyahPlayButton extends StatelessWidget {
               final localizations = AppLocalizations.of(context)!;
 
               final block = playbackState.block;
+              if (block == FetchBlock.closed) {
+                unawaited(_offerImamSarr(context));
+                return;
+              }
               CustomSnackbar.showErrorSnackbar(
                 context,
                 block == null
@@ -285,6 +292,12 @@ class AyahPlayButton extends StatelessWidget {
     }
 
     await _toggle(context, reciterId);
+  }
+
+  Future<void> _offerImamSarr(BuildContext context) async {
+    if (await offerImamSarr(context) && context.mounted) {
+      await _toggle(context, imamSarrId);
+    }
   }
 
   Future<void> _toggle(

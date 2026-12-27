@@ -27,6 +27,10 @@ class RemoteConfigService {
   /// Only `false` closes it.
   static const String autoDownloadKey = 'auto_download';
 
+  /// Key of the switch that offers the Quran and the Wolof as separate
+  /// recordings. Only `true` opens it.
+  static const String separateAudioKey = 'audio_separate';
+
   /// ── IMPORTANT ──
   /// Replace this URL with the **raw** URL of your GitHub Gist file.
   /// Format: `https://gist.githubusercontent.com/{user}/{gist_id}/raw/{filename}`
@@ -41,8 +45,11 @@ class RemoteConfigService {
   SeasonalThemeConfig _seasonalTheme = SeasonalThemeConfig.disabled;
   bool _quizEnabled = false;
   bool _autoDownload = true;
+  bool _separateAudio = false;
   DefaultReciterConfig? _defaultReciter;
   final StreamController<void> _defaultReciterChanges =
+      StreamController<void>.broadcast();
+  final StreamController<void> _separateAudioChanges =
       StreamController<void>.broadcast();
   final StreamController<SeasonalThemeConfig> _seasonalThemeChanges =
       StreamController<SeasonalThemeConfig>.broadcast();
@@ -72,7 +79,15 @@ class RemoteConfigService {
   /// download a surah first.
   bool get autoDownload => _autoDownload;
 
-  /// The reciter of someone who has not chosen one yet; null for Imam Sarr.
+  /// Whether the Quran and the Wolof are offered as separate recordings, see
+  /// `AudioSeparateSwitch`.
+  bool get separateAudio => _separateAudio;
+
+  /// Emits each time a fetch changes [separateAudio].
+  Stream<void> get separateAudioChanges => _separateAudioChanges.stream;
+
+  /// The reciter of someone who has not chosen one yet; null when the config
+  /// names nobody.
   DefaultReciterConfig? get defaultReciter => _defaultReciter;
 
   /// Emits each time a fetch changes [defaultReciter].
@@ -150,6 +165,12 @@ class RemoteConfigService {
     if (defaultReciter != _defaultReciter) {
       _defaultReciter = defaultReciter;
       _defaultReciterChanges.add(null);
+    }
+    // After the reciter it gives to a new user.
+    final separateAudio = json[separateAudioKey] == true;
+    if (separateAudio != _separateAudio) {
+      _separateAudio = separateAudio;
+      _separateAudioChanges.add(null);
     }
     _config = SupportConfig.fromJson(json);
   }

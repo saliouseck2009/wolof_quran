@@ -29,6 +29,7 @@ class VerseFetcher {
     required this.addressOf,
     required this.isMobileDataAllowed,
     this.keepersOf,
+    this.isClosed = _isNeverClosed,
     Future<Directory> Function() temporary = getTemporaryDirectory,
     this.retryDelays = const [
       Duration(seconds: 2),
@@ -51,6 +52,11 @@ class VerseFetcher {
   final SurahFilesStore _store;
   final AudioNetwork _network;
   final Future<Directory> Function() _temporary;
+
+  /// Whether nothing more of this voice may be fetched.
+  final bool Function(String archiveId) isClosed;
+
+  static bool _isNeverClosed(String archiveId) => false;
 
   /// Null for a surah that is not online.
   final Future<ArchiveAddress?> Function(String archiveId, int surah) addressOf;
@@ -124,7 +130,7 @@ class VerseFetcher {
       await Future.wait([
         for (final id in request.archives)
           _openArchive(request, id, isAgain: isAgain),
-      ]);
+      ], eagerError: true);
     } on FetchException {
       rethrow;
     } catch (e) {
@@ -194,6 +200,7 @@ class VerseFetcher {
       }
     }
 
+    if (isClosed(id)) throw const FetchException(FetchBlock.closed);
     if (isOffline) throw const FetchException(FetchBlock.offline);
     if (address == null) throw const FetchException(FetchBlock.unavailable);
 

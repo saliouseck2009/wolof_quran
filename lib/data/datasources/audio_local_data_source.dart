@@ -68,6 +68,15 @@ class AudioLocalDataSource implements AudioDataSource {
   /// Whether a surah that lacks a verse is read as if nothing was there.
   final bool Function()? _isWholeRequired;
 
+  /// Whether the voices besides Imam Sarr are no longer offered.
+  final bool Function()? _areVoicesClosed;
+
+  /// Whether his Wolof can be listened to by itself, like a reciter.
+  final Future<bool> Function()? _isWolofOffered;
+
+  /// Surahs whose Wolof was asked for by itself, not for a reciter.
+  final Set<int> _wolofAskedAlone = {};
+
   AudioLocalDataSource(
     this._dio, {
     AudioCatalogDataSource? catalog,
@@ -80,13 +89,23 @@ class AudioLocalDataSource implements AudioDataSource {
     fetchMissing,
     void Function(String archiveId, int surahNumber)? onReplacing,
     bool Function()? isWholeRequired,
+    bool Function()? areVoicesClosed,
+    Future<bool> Function()? isWolofOffered,
   }) : _catalog = catalog,
        _isInUse = isInUse,
        _fetchMissing = fetchMissing,
        _onReplacing = onReplacing,
-       _isWholeRequired = isWholeRequired;
+       _isWholeRequired = isWholeRequired,
+       _areVoicesClosed = areVoicesClosed,
+       _isWolofOffered = isWolofOffered;
 
-  /// Where a surah is online, null when it is not.
+  /// Whether nothing more of this voice may be downloaded.
+  bool isClosed(String archiveId) =>
+      archiveId != imamSarrId &&
+      archiveId != wolofArchiveId &&
+      (_areVoicesClosed?.call() ?? false);
+
+  /// Where a surah is online, null when it is not, or not for us any more.
   Future<({String url, int? bytes, int? version})?> addressOf(
     String archiveId,
     int surahNumber,
@@ -99,6 +118,7 @@ class AudioLocalDataSource implements AudioDataSource {
         version: null,
       );
     }
+    if (isClosed(archiveId)) return null;
     final archive = (await _catalog.load()).byId(archiveId);
     final surah = archive?.surahs[surahNumber];
     if (archive == null || surah == null) return null;
@@ -265,7 +285,28 @@ class AudioLocalDataSource implements AudioDataSource {
       for (final id in await _otherReciters())
         if (await isSurahAudioDownloaded(id, surahNumber)) id,
     };
-    return reciters.isEmpty ? {wolofArchiveId} : reciters;
+    return {
+      ...reciters,
+      if (reciters.isEmpty || _wolofAskedAlone.contains(surahNumber))
+        wolofArchiveId,
+    };
+  }
+
+  /// The Wolof of a surah is asked for by itself: it no longer goes with the
+  /// last reciter who needs it.
+  Future<void> keepWolofAlone(int surahNumber) async {
+    _wolofAskedAlone.add(surahNumber);
+    await files.updateKeepFor(
+      wolofArchiveId,
+      surahNumber,
+      (former) => former.isEmpty ? former : {...former, wolofArchiveId},
+    );
+  }
+
+  /// Whether the Wolof of a downloaded surah was asked for by itself.
+  Future<bool> isWolofKeptAlone(int surahNumber) async {
+    final manifest = await files.read(wolofArchiveId, surahNumber);
+    return manifest == null || manifest.keepFor.contains(wolofArchiveId);
   }
 
   /// The Wolof already there is now kept for this reciter too.
@@ -284,7 +325,8 @@ class AudioLocalDataSource implements AudioDataSource {
 
   /// This reciter does not need the Wolof of a surah any more. Returns whether
   /// it no longer counts as downloaded: it goes with the last reciter who has
-  /// something of this surah, even fetched by the app itself.
+  /// something of this surah, even fetched by the app itself, unless it was
+  /// asked for by itself. [wolofArchiveId] gives that up.
   Future<bool> releaseWolof(String reciterId, int surahNumber) async {
     var isDownloadedForOther = false;
     var isUsed = false;
@@ -295,12 +337,19 @@ class AudioLocalDataSource implements AudioDataSource {
       }
       if ((await versesThere(id, surahNumber)).isNotEmpty) isUsed = true;
     }
-    await files.updateKeepFor(wolofArchiveId, surahNumber, (former) {
+    if (reciterId == wolofArchiveId) _wolofAskedAlone.remove(surahNumber);
+    final isOffered = await _isWolofOffered?.call() ?? false;
+    final kept = await files.updateKeepFor(wolofArchiveId, surahNumber, (
+      former,
+    ) {
       final others = {...former}..remove(reciterId);
-      if (!isDownloadedForOther) others.remove(wolofArchiveId);
+      if (!isDownloadedForOther && !isOffered) others.remove(wolofArchiveId);
       return others;
     });
-    if (isDownloadedForOther) return false;
+    if (isDownloadedForOther ||
+        (kept?.keepFor.contains(wolofArchiveId) ?? false)) {
+      return false;
+    }
     if (isUsed) {
       await _updateDownloadStatus(wolofArchiveId, surahNumber, false);
     } else {

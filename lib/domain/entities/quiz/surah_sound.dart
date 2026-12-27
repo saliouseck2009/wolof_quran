@@ -1,9 +1,10 @@
 import 'package:equatable/equatable.dart';
 
-/// A verse said by the imam, in two files.
+/// A verse said by the imam.
 class VerseSound extends Equatable {
-  /// The verse in Arabic, then its translation in Wolof.
-  final String whole;
+  /// The verse in Arabic, then its translation in Wolof. Null for someone who
+  /// only has the translation.
+  final String? whole;
 
   /// The translation alone.
   final String wolof;

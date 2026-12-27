@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/reading/local_date.dart';
 import '../../../core/services/reminder_audio.dart';
-import '../../../domain/entities/audio_mode.dart';
+import '../../../domain/repositories/reciter_repository.dart';
 import '../../../domain/repositories/quiz/quiz_rules_repository.dart';
 import '../../../domain/repositories/reminder_repository.dart';
 import '../../../service_locator.dart';
@@ -48,7 +48,8 @@ class ReminderServices {
     Set<int> ayahs,
   ) async {
     // The explanation in Wolof, whoever recites the Quran in the app.
-    const reciterId = imamSarrId;
+    final reciterId = await locator<ReciterRepository>().imamId();
+    if (!context.mounted) return false;
     if (listensAtOnce(context)) {
       final files = await fetchVerses(
         context,

@@ -35,6 +35,9 @@ class AudioDownloadQueueService {
   final PublishSubject<QueuedAudioDownloadTask> _failedSubject =
       PublishSubject<QueuedAudioDownloadTask>();
 
+  /// The Wolof of a surah is asked for by itself, not for a reciter.
+  final Future<void> Function(int surahNumber)? onWolofAlone;
+
   /// See [QueuedAudioDownloadTask.isSecondHalf].
   final Set<String> _secondHalves = <String>{};
 
@@ -52,6 +55,7 @@ class AudioDownloadQueueService {
     required DownloadRepository downloadRepository,
     Future<bool> Function()? hasWifi,
     Future<List<String>> Function(String reciterId)? archivesOf,
+    this.onWolofAlone,
   }) : _queueRepository = queueRepository,
        _audioRepository = audioRepository,
        _downloadRepository = downloadRepository,
@@ -94,6 +98,11 @@ class AudioDownloadQueueService {
     List<String>? archives,
   }) async {
     archives ??= await archivesOf(reciterId);
+    if (reciterId == wolofArchiveId) {
+      for (final surahNumber in surahNumbers) {
+        await onWolofAlone?.call(surahNumber);
+      }
+    }
     final results = <int, EnqueueAudioDownloadResult>{};
     final missing = <({String reciterId, int surahNumber})>[];
     for (final surahNumber in surahNumbers) {

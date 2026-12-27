@@ -726,5 +726,8 @@
   "keptAudioEmpty": "Rien à vider",
   "keptAudioInUse": "L'audio en cours d'écoute est gardé.",
   "megabytesShort": "{count} Mo",
-  "gigabytesShort": "{count} Go"
+  "gigabytesShort": "{count} Go",
+  "voiceClosed": "Cette voix n'est plus proposée pour le moment. Ce qui est sur votre téléphone reste là.",
+  "voiceClosedQuestion": "Écouter avec Imam Sarr cette fois ? Votre réglage ne change pas.",
+  "listenWithImamSarr": "Écouter avec Imam Sarr"
 }

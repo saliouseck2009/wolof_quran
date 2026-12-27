@@ -12,11 +12,13 @@ import 'package:wolof_quran/domain/entities/quiz/surah_sound.dart';
 
 class _Files implements AudioDataSource {
   List<int> ayahs = [];
+  void Function(String reciterId)? onRead;
 
   @override
-  Future<List<AyahAudio>> getAyahAudios(String reciterId, int surah) async => [
-    for (final ayah in ayahs) _audio(ayah, '/whole/$ayah.mp3'),
-  ];
+  Future<List<AyahAudio>> getAyahAudios(String reciterId, int surah) async {
+    onRead?.call(reciterId);
+    return [for (final ayah in ayahs) _audio(ayah, '/whole/$ayah.mp3')];
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -170,6 +172,30 @@ void main() {
       ..downloaded = true;
     await sounds.download(112);
     expect(queue.log, ['new imamsarr 112', 'again imamsarr [112] true']);
+  });
+
+  test('someone who only has the Wolof of the imam', () async {
+    final asked = <String>[];
+    sounds = SurahSoundRepositoryImpl(
+      files..onRead = asked.add,
+      wolof,
+      queue,
+      imamId: () async => 'wolof-imamsarr',
+      wolofBytes: (surah) => surah == 112 ? 250000 : null,
+    );
+    expect(await now(), const SurahSoundMissing(outdated: false));
+    expect(sounds.megabytes(112), 0.25);
+    files.ayahs = [1, 2, 3, 4];
+    expect(
+      await now(),
+      SurahSoundReady({
+        for (var ayah = 1; ayah <= 4; ayah++)
+          ayah: VerseSound(whole: null, wolof: '/whole/$ayah.mp3'),
+      }),
+    );
+    await sounds.download(112);
+    expect(queue.log, ['new wolof-imamsarr 112']);
+    expect(asked.toSet(), {'wolof-imamsarr'});
   });
 
   test('knows the size of the 114 surahs', () {

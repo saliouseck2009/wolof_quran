@@ -94,7 +94,12 @@ class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
   @override
   void initState() {
     super.initState();
-    if (widget.plays) playFirst(() => _play(_whole, widget.sound.whole));
+    final VerseSound(:whole, :wolof) = widget.sound;
+    if (widget.plays) {
+      playFirst(
+        () => whole == null ? _play(_wolof, wolof) : _play(_whole, whole),
+      );
+    }
   }
 
   void _play(String id, String path) => unawaited(
@@ -116,12 +121,13 @@ class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
         spacing: 8,
         runSpacing: 8,
         children: [
-          chip(
-            _whole,
-            widget.sound.whole,
-            Icons.play_arrow_rounded,
-            QuizTextKeys.oreilleEcouterVerset,
-          ),
+          if (widget.sound.whole case final whole?)
+            chip(
+              _whole,
+              whole,
+              Icons.play_arrow_rounded,
+              QuizTextKeys.oreilleEcouterVerset,
+            ),
           chip(
             _wolof,
             widget.sound.wolof,

@@ -30,17 +30,20 @@ class ReciterListView extends StatelessWidget {
   final AudioMode Function(String reciterId)? modeOf;
   final void Function(Reciter reciter, AudioMode mode)? onModeChanged;
 
+  static bool _isImam(Reciter reciter) =>
+      reciter.id == imamSarrId || reciter.id == wolofArchiveId;
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final imam = [
       for (final reciter in reciters)
-        if (reciter.id == imamSarrId) reciter,
+        if (_isImam(reciter)) reciter,
     ];
     final others = [
       for (final reciter in reciters)
-        if (reciter.id != imamSarrId) reciter,
+        if (!_isImam(reciter)) reciter,
     ];
 
     return BlocBuilder<AudioAvailabilityCubit, AudioAvailabilityState>(

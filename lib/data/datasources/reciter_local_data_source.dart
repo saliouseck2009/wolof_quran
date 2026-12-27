@@ -17,7 +17,16 @@ class ReciterLocalDataSource implements ReciterDataSource {
   static const String _modesKey = 'audio_reciter_modes';
 
   final AudioCatalogDataSource? _catalog;
+
+  /// Set for someone who listened to the recordings of Imam Sarr with the
+  /// Arabic: they stay offered to them, whatever they choose next.
+  static const String firstRecordingsKey = 'audio_first_recordings';
+
   final DefaultReciterConfig? Function()? _defaultReciter;
+
+  /// Whether the Quran and the Wolof are offered as separate recordings.
+  final bool Function() _isOpen;
+  final Stream<void>? _openChanges;
   final Stream<void>? _defaultReciterChanges;
 
   /// Whether a reciter has files on the phone.
@@ -28,44 +37,103 @@ class ReciterLocalDataSource implements ReciterDataSource {
     DefaultReciterConfig? Function()? defaultReciter,
     Stream<void>? defaultReciterChanges,
     Future<bool> Function(String reciterId)? hasFiles,
-  }) : _catalog = catalog,
+    bool Function() isOpen = _isClosed,
+    Stream<void>? openChanges,
+  }) : _isOpen = isOpen,
+       _openChanges = openChanges,
+       _catalog = catalog,
        _defaultReciter = defaultReciter,
        _defaultReciterChanges = defaultReciterChanges,
        _hasFiles = hasFiles;
 
+  static bool _isClosed() => false;
+
   @override
   Stream<void> get changes =>
-      MergeStream([?_catalog?.changes, ?_defaultReciterChanges]);
+      MergeStream([?_catalog?.changes, ?_defaultReciterChanges, ?_openChanges]);
+
+  /// Whether this person never had the recordings of Imam Sarr with the
+  /// Arabic, and hears the Quran and the Wolof as separate recordings.
+  Future<bool> isSeparate() async =>
+      !await _hasFirstRecordings() &&
+      (await _savedReciterId() != null || await _firstVoice() != null);
+
+  /// Version 1.4.1 wrote Imam Sarr down at its first launch.
+  Future<bool> _hasFirstRecordings() async {
+    if (await _savedReciterId() == imamSarrId) return true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(firstRecordingsKey) ?? false) return true;
+    } catch (_) {
+      // Then its files tell.
+    }
+    return await _hasFiles?.call(imamSarrId) ?? false;
+  }
+
+  /// The voice offered at first to a new user, null while none is.
+  Future<String?> _firstVoice() async {
+    if (!_isOpen()) return null;
+    final catalog = await _loadCatalog();
+    final voice = catalog.archives
+        .where((archive) => _isVoice(archive) && !archive.isWithdrawn)
+        .firstOrNull;
+    if (voice == null) return null;
+    final wanted = _defaultReciter?.call()?.id;
+    if (wanted == imamSarrId) return wolofArchiveId;
+    return wanted != null && _isOffered(wanted, catalog) ? wanted : voice.id;
+  }
+
+  static bool _isVoice(AudioArchive archive) =>
+      archive.content == AudioArchiveContent.arabic;
+
+  @override
+  Future<String> imamId() async =>
+      await isSeparate() ? wolofArchiveId : imamSarrId;
 
   /// Imam Sarr first, then the voices of the catalogue in its order, then
   /// those taken out of it that still have files to delete.
+  ///
+  /// Once the separate recordings are no longer offered, a voice stays for
+  /// those who chose it or downloaded it.
   @override
   Future<List<Reciter>> getReciters() async {
     final catalog = await _loadCatalog();
     final voices = [
       for (final archive in catalog.archives)
-        if (archive.content == AudioArchiveContent.arabic) archive,
+        if (_isVoice(archive)) archive,
     ];
+    final isOpen = _isOpen();
+    final selected = await getSelectedReciterId();
+    final isWolofOffered = await isSeparate() && await _firstVoice() != null;
     return [
-      Reciter(
-        id: imamSarrId,
-        name: 'Imam Sarr',
-        arabicName: 'إمام سار',
-        modes: _modesOf(imamSarrId, catalog),
-      ),
+      if (isWolofOffered || selected == wolofArchiveId)
+        _imamSarr(wolofArchiveId, catalog),
+      if (!isWolofOffered) _imamSarr(imamSarrId, catalog),
       for (final voice in voices)
-        if (!voice.isWithdrawn) _reciterOf(voice, catalog),
+        if (!voice.isWithdrawn &&
+            (isOpen ||
+                voice.id == selected ||
+                (await _hasFiles?.call(voice.id) ?? false)))
+          _reciterOf(voice, catalog),
       for (final voice in voices)
         if (voice.isWithdrawn && (await _hasFiles?.call(voice.id) ?? false))
           _reciterOf(voice, catalog),
     ];
   }
 
+  Reciter _imamSarr(String id, AudioCatalog catalog) => Reciter(
+    id: id,
+    name: 'Imam Sarr',
+    arabicName: 'إمام سار',
+    modes: _modesOf(id, catalog),
+  );
+
   Reciter _reciterOf(AudioArchive voice, AudioCatalog catalog) => Reciter(
     id: voice.id,
     name: voice.name,
     arabicName: voice.arabicName,
     isAvailable: !voice.isWithdrawn,
+    isClosed: !voice.isWithdrawn && !_isOpen(),
     modes: _modesOf(voice.id, catalog),
     allowVideoExport: voice.allowVideoExport,
   );
@@ -77,6 +145,7 @@ class ReciterLocalDataSource implements ReciterDataSource {
         if (WolofOnlyAudioDataSource.hasCuts(imamSarrId)) AudioMode.wolofOnly,
       ];
     }
+    if (reciterId == wolofArchiveId) return const [AudioMode.wolofOnly];
     final hasWolof = catalog.byId(wolofArchiveId) != null;
     return [
       if (hasWolof && _isOffered(reciterId, catalog)) AudioMode.arabicAndWolof,
@@ -88,11 +157,9 @@ class ReciterLocalDataSource implements ReciterDataSource {
       await _catalog?.load() ?? const AudioCatalog();
 
   static bool _isOffered(String reciterId, AudioCatalog catalog) {
-    if (reciterId == imamSarrId) return true;
+    if (reciterId == imamSarrId || reciterId == wolofArchiveId) return true;
     final voice = catalog.byId(reciterId);
-    return voice != null &&
-        voice.content == AudioArchiveContent.arabic &&
-        !voice.isWithdrawn;
+    return voice != null && _isVoice(voice) && !voice.isWithdrawn;
   }
 
   @override
@@ -114,9 +181,12 @@ class ReciterLocalDataSource implements ReciterDataSource {
 
   @override
   Future<String> getSelectedReciterId() async {
-    final catalog = await _loadCatalog();
-    final wanted = await _savedReciterId() ?? _defaultReciter?.call()?.id;
-    return wanted != null && _isOffered(wanted, catalog) ? wanted : imamSarrId;
+    final saved = await _savedReciterId();
+    if (saved != null) {
+      return _isOffered(saved, await _loadCatalog()) ? saved : imamSarrId;
+    }
+    if (await _hasFirstRecordings()) return imamSarrId;
+    return await _firstVoice() ?? imamSarrId;
   }
 
   @override
@@ -125,6 +195,9 @@ class ReciterLocalDataSource implements ReciterDataSource {
       // The mode offered with him at first is part of the choice.
       final mode = await modeOf(reciterId);
       final prefs = await SharedPreferences.getInstance();
+      if (reciterId != imamSarrId && await _hasFirstRecordings()) {
+        await prefs.setBool(firstRecordingsKey, true);
+      }
       await prefs.setString(_selectedReciterKey, reciterId);
       if (mode != AudioMode.arabicAndWolof) await setMode(reciterId, mode);
     } catch (_) {
@@ -185,6 +258,11 @@ class ReciterLocalDataSource implements ReciterDataSource {
   Future<void> setMode(String reciterId, AudioMode mode) async {
     final modes = {...await _savedModes(), reciterId: mode};
     final prefs = await SharedPreferences.getInstance();
+    // The way to hear a reciter is a choice of this reciter too.
+    if (await _savedReciterId() == null &&
+        reciterId == await getSelectedReciterId()) {
+      await prefs.setString(_selectedReciterKey, reciterId);
+    }
     await prefs.setStringList(_modesKey, [
       for (final MapEntry(:key, :value) in modes.entries) '$key=${value.key}',
     ]);

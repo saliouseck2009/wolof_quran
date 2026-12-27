@@ -22,6 +22,10 @@ class AudioCatalogDataSource {
   /// The names shown where nothing can be awaited. Empty before [load].
   String? nameOf(String reciterId) => _current?.byId(reciterId)?.name;
 
+  /// The size of a surah, where nothing can be awaited.
+  int? bytesOf(String archiveId, int surah) =>
+      _current?.byId(archiveId)?.surahs[surah]?.bytes;
+
   Future<AudioCatalog> load() async => _current ?? await (_loading ??= _read());
 
   Future<AudioCatalog> _read() async {

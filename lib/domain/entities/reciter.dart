@@ -12,6 +12,10 @@ class Reciter extends Equatable {
   /// the phone: they can only be deleted.
   final bool isAvailable;
 
+  /// Whether only what is on the phone can be heard: his voice is no longer
+  /// offered to be downloaded.
+  final bool isClosed;
+
   /// The ways to hear him, the usual one first.
   final List<AudioMode> modes;
 
@@ -23,6 +27,7 @@ class Reciter extends Equatable {
     required this.name,
     required this.arabicName,
     this.isAvailable = true,
+    this.isClosed = false,
     this.modes = const [AudioMode.arabicAndWolof],
     this.allowVideoExport = true,
   });
@@ -33,6 +38,7 @@ class Reciter extends Equatable {
     name,
     arabicName,
     isAvailable,
+    isClosed,
     modes,
     allowVideoExport,
   ];

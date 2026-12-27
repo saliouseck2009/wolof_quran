@@ -11,6 +11,10 @@ enum FetchBlock {
   /// Not online, or not any more.
   unavailable,
 
+  /// A voice that is no longer offered to be downloaded: only what is on the
+  /// phone can be heard.
+  closed,
+
   /// No room left on the phone.
   noSpace,
 

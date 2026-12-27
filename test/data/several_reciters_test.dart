@@ -114,11 +114,19 @@ final _wolof = _voice(wolofArchiveId, content: 'wolof');
 class _App {
   _App(Directory root, this.host) {
     final dio = Dio()..httpClientAdapter = host;
-    reciters = ReciterLocalDataSource(catalog: catalog);
+    reciters = ReciterLocalDataSource(
+      catalog: catalog,
+      isOpen: () => isOpen,
+      defaultReciter: () => offered,
+      hasFiles: (id) async =>
+          (await archives.getDownloadedSurahs(id)).isNotEmpty,
+    );
     files = AudioLocalDataSource(
       dio,
       catalog: catalog,
       isInUse: (reciter, surah) => inPlayer.contains((reciter, surah)),
+      areVoicesClosed: () => !isOpen,
+      isWolofOffered: reciters.isSeparate,
     );
     audio = AudioRepositoryImpl(
       files,
@@ -130,22 +138,32 @@ class _App {
       wolofReleaser: files.releaseWolof,
     );
     archives = DownloadRepositoryImpl(DatabaseHelper());
-    downloads = HeardSurahsRepository(archives, reciters.modeOf);
+    downloads = HeardSurahsRepository(
+      archives,
+      reciters.modeOf,
+      isWolofKeptAlone: files.isWolofKeptAlone,
+    );
     queue = AudioDownloadQueueService(
       queueRepository: DownloadQueueRepositoryImpl(DatabaseHelper()),
       audioRepository: audio,
       downloadRepository: archives,
       archivesOf: archivesOf,
+      onWolofAlone: files.keepWolofAlone,
     );
     corrections = CorrectedAudioRepositoryImpl(
       archives,
       files,
       catalog: catalog,
       archivesOf: archivesOf,
+      isClosed: files.isClosed,
     );
   }
 
   final _Host host;
+
+  /// The remote switch, and the reciter of the config.
+  bool isOpen = true;
+  ({String id, AudioMode? mode})? offered;
   final Set<(String, int)> inPlayer = {};
   final catalog = AudioCatalogDataSource();
   late final ReciterLocalDataSource reciters;
@@ -557,7 +575,7 @@ void main() {
       app = _App(root, host);
       expect(
         [for (final reciter in await app.reciters.getReciters()) reciter.id],
-        ['imamsarr', 'basfar', 'husary'],
+        [wolofArchiveId, 'basfar', 'husary'],
       );
     });
 
@@ -566,6 +584,7 @@ void main() {
       final withFiles = ReciterLocalDataSource(
         catalog: app.catalog,
         hasFiles: (id) async => id == 'basfar',
+        isOpen: () => true,
       );
       expect(await withFiles.takeWithdrawnSelection(), isNull);
 
@@ -595,6 +614,7 @@ void main() {
 
   group('the reciter offered at first', () {
     ({String id, AudioMode? mode})? offered;
+    var isOpen = true;
     late ReciterLocalDataSource reciters;
 
     Future<Set<String>> written() async =>
@@ -606,12 +626,16 @@ void main() {
       reciters = ReciterLocalDataSource(
         catalog: app.catalog,
         defaultReciter: () => offered,
+        isOpen: () => isOpen,
       );
+      isOpen = true;
     });
 
     test('is Imam Sarr, then the one of the config once it comes', () async {
+      isOpen = false;
       expect(await reciters.getSelectedReciterId(), 'imamsarr');
       expect(await written(), isEmpty, reason: 'reading writes nothing');
+      isOpen = true;
 
       offered = (id: 'basfar', mode: AudioMode.arabicOnly);
       expect(await reciters.getSelectedReciterId(), 'basfar');
@@ -632,11 +656,229 @@ void main() {
       expect(await reciters.getSelectedReciterId(), 'imamsarr');
     });
 
-    test('is Imam Sarr when the config names nobody known', () async {
+    test('is the first voice when the config names nobody known', () async {
       offered = (id: 'nobody', mode: null);
+      expect(await reciters.getSelectedReciterId(), 'basfar');
+      // Imam Sarr is then his Wolof alone.
+      offered = (id: 'imamsarr', mode: null);
+      expect(await reciters.getSelectedReciterId(), wolofArchiveId);
+      expect(await reciters.modeOf(wolofArchiveId), AudioMode.wolofOnly);
+      // Nobody to offer: as before.
+      await receive([_wolof]);
       expect(await reciters.getSelectedReciterId(), 'imamsarr');
-      offered = (id: wolofArchiveId, mode: null);
-      expect(await reciters.getSelectedReciterId(), 'imamsarr');
+    });
+  });
+
+  group('the switch of the separate recordings', () {
+    Future<List<String>> listed() async => [
+      for (final reciter in await app.reciters.getReciters())
+        reciter.isClosed ? '${reciter.id} (closed)' : reciter.id,
+    ];
+    Future<String> selected() => app.reciters.getSelectedReciterId();
+
+    /// Listening or downloading: a choice.
+    Future<void> hear() => app.audio.keepSelection();
+
+    setUp(() => app.offered = (id: 'husary', mode: null));
+
+    test('a new user, nothing heard yet', () async {
+      app.isOpen = false;
+      expect(await listed(), ['imamsarr']);
+      expect(await selected(), 'imamsarr');
+      expect(await app.reciters.imamId(), 'imamsarr');
+
+      app.isOpen = true;
+      expect(await selected(), 'husary');
+      expect(await app.reciters.modeOf('husary'), AudioMode.arabicAndWolof);
+      expect(await listed(), [wolofArchiveId, 'basfar', 'husary']);
+      expect(await app.reciters.imamId(), wolofArchiveId);
+
+      await hear();
+      app.offered = null;
+      expect(await selected(), 'husary');
+    });
+
+    test(
+      'offline, or before the list of voices: Imam Sarr as before',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        app = _App(root, host);
+        expect(await selected(), 'imamsarr');
+        expect(await listed(), ['imamsarr']);
+      },
+    );
+
+    test('someone who has version 1.4.1 changes nothing', () async {
+      // It writes this at its first launch.
+      SharedPreferences.setMockInitialValues({
+        'selected_reciter_id': 'imamsarr',
+      });
+      app = _App(root, host)..offered = (id: 'husary', mode: null);
+      await receive([_voice('basfar'), _voice('husary'), _wolof]);
+      for (final isOpen in [false, true]) {
+        app.isOpen = isOpen;
+        expect(await selected(), 'imamsarr');
+        expect(await app.reciters.modeOf('imamsarr'), AudioMode.arabicAndWolof);
+        expect(await app.reciters.imamId(), 'imamsarr');
+      }
+      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+
+      // Trying another voice does not take his recordings away.
+      await app.reciters.setSelectedReciterId('basfar');
+      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+      expect(await app.reciters.imamId(), 'imamsarr');
+      await app.reciters.setSelectedReciterId('imamsarr');
+      expect(await selected(), 'imamsarr');
+    });
+
+    test('someone who heard something before the switch opens', () async {
+      app.isOpen = false;
+      await hear();
+      app.isOpen = true;
+      expect(await selected(), 'imamsarr');
+      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+    });
+
+    test('a download that failed is not a choice', () async {
+      app.isOpen = false;
+      await app.download('imamsarr', 112);
+      expect(await app.waiting(), ['imamsarr/112 failed']);
+      app.isOpen = true;
+      expect(await selected(), 'husary');
+    });
+
+    test('so does someone who only chose the way to hear him', () async {
+      app.isOpen = false;
+      await app.reciters.setMode('imamsarr', AudioMode.wolofOnly);
+      app.isOpen = true;
+      expect(await selected(), 'imamsarr');
+      expect(await app.reciters.modeOf('imamsarr'), AudioMode.wolofOnly);
+    });
+
+    test('closed again, a reciter stays with what is on the phone', () async {
+      await app.download('husary', 112);
+      await app.download('basfar', 113);
+      app.isOpen = false;
+      expect(await selected(), 'husary');
+      expect(await listed(), [
+        'imamsarr',
+        'basfar (closed)',
+        'husary (closed)',
+      ]);
+      expect(await app.reciters.takeWithdrawnSelection(), isNull);
+      host.requests.clear();
+      expect(await app.audio.getAyahAudios('husary', 112), hasLength(5));
+
+      // Nothing more of him comes, but the Wolof still does.
+      await app.download('husary', 114);
+      expect(host.requests, ['$wolofArchiveId/114.zip']);
+      expect(await app.downloads.isSurahDownloaded('husary', 114), isFalse);
+
+      // Opened again: nothing to do again.
+      app.isOpen = true;
+      expect(await selected(), 'husary');
+      expect(await listed(), [wolofArchiveId, 'basfar', 'husary']);
+      expect(await app.audio.getAyahAudios('husary', 112), hasLength(5));
+    });
+
+    test('Imam Sarr heard once meanwhile changes no setting', () async {
+      await app.download('husary', 112);
+      app.isOpen = false;
+      await hear();
+      expect(await selected(), 'husary');
+      expect(await app.reciters.imamId(), wolofArchiveId);
+    });
+
+    test('a corrected surah of a closed voice is not offered', () async {
+      await app.download('husary', 112);
+      await receive([_voice('husary', version: 2), _wolof]);
+      expect(await app.corrections.outdatedSurahs('husary'), hasLength(1));
+      app.isOpen = false;
+      expect(await app.corrections.outdatedSurahs('husary'), isEmpty);
+    });
+
+    test('a voice taken out goes back to Imam Sarr, switch or not', () async {
+      await app.download('husary', 112);
+      await receive([_voice('basfar'), _wolof]);
+      for (final isOpen in [false, true]) {
+        app.isOpen = isOpen;
+        await app.reciters.setSelectedReciterId('husary');
+        expect(await app.reciters.takeWithdrawnSelection(), 'Voice husary');
+        expect(await selected(), 'imamsarr');
+        expect((await listed()).first, 'imamsarr');
+      }
+    });
+  });
+
+  group('the Wolof of Imam Sarr, listened to by itself', () {
+    late AudioManagementCubit cubit;
+
+    setUp(() async {
+      locator.registerSingleton<AudioRepository>(app.audio);
+      cubit = AudioManagementCubit(
+        downloadSurahAudioUseCase: DownloadSurahAudioUseCase(app.audio),
+        getSurahAudioStatusUseCase: GetSurahAudioStatusUseCase(app.audio),
+        getAyahAudiosUseCase: GetAyahAudiosUseCase(app.audio),
+        audioPlayerService: AudioPlayerService(),
+        downloadRepository: app.downloads,
+        downloadQueue: app.queue,
+      );
+      await app.reciters.setSelectedReciterId('basfar');
+    });
+    tearDown(() async {
+      await cubit.close();
+      await locator.unregister<AudioRepository>();
+    });
+    Future<bool> isOwn() =>
+        app.downloads.isSurahDownloaded(wolofArchiveId, 112);
+
+    test('is heard as it is, and never from the older recordings', () async {
+      await cubit.downloadSurahAudio(wolofArchiveId, 112);
+      expect(host.requests, ['$wolofArchiveId/112.zip']);
+      final verses = await app.audio.getAyahAudios(wolofArchiveId, 112);
+      expect(verses.last.localPath, contains('/$wolofArchiveId/112/'));
+      expect(
+        audioModeOf(verses.last.localPath, wolofArchiveId),
+        AudioMode.wolofOnly,
+      );
+    });
+
+    test('stays when the reciter who shares it is deleted', () async {
+      await cubit.downloadSurahAudio(wolofArchiveId, 112);
+      await cubit.downloadSurahAudio('basfar', 112);
+      await cubit.deleteSurahAudio('basfar', 112);
+      expect(await isOwn(), isTrue);
+      expect(await app.audio.getAyahAudios(wolofArchiveId, 112), isNotEmpty);
+
+      await cubit.deleteSurahAudio(wolofArchiveId, 112);
+      expect(await isOwn(), isFalse);
+      expect(await app.files.versesThere(wolofArchiveId, 112), isEmpty);
+    });
+
+    test('downloaded for a reciter only, it goes with him', () async {
+      await cubit.downloadSurahAudio('basfar', 112);
+      expect(await isOwn(), isFalse);
+      // Kept without downloading it again.
+      host.requests.clear();
+      await cubit.downloadSurahAudio(wolofArchiveId, 112);
+      expect(host.requests, isEmpty);
+      expect(await isOwn(), isTrue);
+
+      // Deleted here, it stays for the reciter.
+      await cubit.deleteSurahAudio(wolofArchiveId, 112);
+      expect(await isOwn(), isFalse);
+      expect(await app.downloads.isSurahDownloaded('basfar', 112), isTrue);
+      await cubit.deleteSurahAudio('basfar', 112);
+      expect(await app.files.versesThere(wolofArchiveId, 112), isEmpty);
+    });
+
+    test('is kept when it is asked for before it is there', () async {
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      await cubit.downloadSurahAudio('basfar', 112);
+      await cubit.downloadSurahAudio(wolofArchiveId, 112);
+      expect(await isOwn(), isTrue);
+      await cubit.deleteSurahAudio('basfar', 112);
+      expect(await isOwn(), isTrue);
     });
   });
 

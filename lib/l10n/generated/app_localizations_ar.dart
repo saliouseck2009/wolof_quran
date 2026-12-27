@@ -2679,4 +2679,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String gigabytesShort(int count) {
     return '$count غيغابايت';
   }
+
+  @override
+  String get voiceClosed =>
+      'هذا الصوت غير متاح حاليًا. ما هو موجود في هاتفك يبقى فيه.';
+
+  @override
+  String get voiceClosedQuestion =>
+      'هل تريد الاستماع مع الإمام سار هذه المرة؟ لن يتغير إعدادك.';
+
+  @override
+  String get listenWithImamSarr => 'الاستماع مع الإمام سار';
 }

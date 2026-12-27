@@ -783,6 +783,21 @@ Contrat 5 codé dans `AudioCacheKeeper`. Réglage « Audio gardé par l'applicat
 
 **Vérifié sur l'émulateur**, limite à 100 Mo, vraies archives : ordre d'effacement ; Al-Baqara (plus grande que la limite) seule dans le cache ; « Vider » pendant l'écoute, qui continue. Mesurer le cache prend 1 à 12 ms.
 
+### E4 : la bascule `audio_separate` (27/12)
+
+Contrat 6 codé. `AudioSeparateSwitch` applique la clé du Gist, `ReciterLocalDataSource` décide qui garde quel audio. Seul `true` ouvre ; rien n'est ouvert aujourd'hui.
+
+- **Qui garde les anciens enregistrements** : toute personne dont le réglage est Imam Sarr (la 1.4.1 l'écrit à son premier lancement), ou qui a ses fichiers. Une marque (`audio_first_recordings`) le retient si elle change ensuite de récitateur. Elle est dans la sauvegarde.
+- **Les autres** ont Imam Sarr en wolof seul (`wolof-imamsarr`), partout : lecteur, rappels, « Réécouter en wolof », maîtrise à l'oreille.
+- **Bascule ouverte sans `default_reciter` valable** : la première voix du catalogue. `default_reciter` à `imamsarr` : son wolof seul.
+- **Écouter compte comme un choix seulement si l'audio est venu.** Avant, une écoute ratée hors ligne enregistrait Imam Sarr, et la personne n'aurait jamais eu les récitateurs.
+- **Voix fermée** : ce qui est là se joue ; une sourate absente propose Imam Sarr pour cette fois. Son wolof et les corrections d'Imam Sarr viennent toujours, celles de la voix fermée non.
+- Le wolof demandé pour lui-même reste quand on supprime le récitateur qui le partageait.
+
+**Vérifié sur l'émulateur**, app neuve, vraies archives : la liste des voix arrive 3,7 s après l'ouverture ; premier son de Basfar et du wolof en 2,9 s à froid, puis 0,7 s ; bascule fermée pendant l'écoute, appliquée à l'arrêt ; refermée, la sourate présente se joue en 0,1 s et l'absente propose Imam Sarr.
+
+**Limite connue** : une personne qui touche « Écouter » dans les toutes premières secondes, avant l'arrivée de la config, entend et garde les anciens enregistrements. La règle 7 passe avant.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

@@ -5,6 +5,7 @@ import 'package:quran/quran.dart' as quran;
 import 'package:rxdart/rxdart.dart';
 
 import '../../../core/services/audio_download_queue_service.dart';
+import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/entities/ayah_audio.dart';
 import '../../../domain/entities/queued_audio_download_task.dart';
 import '../../../domain/entities/quiz/surah_sound.dart';
@@ -15,20 +16,43 @@ import '../../datasources/wolof_only_audio_data_source.dart';
 /// Reads the same files as the tafsir of the app, whatever the player chose
 /// to hear there, and downloads them through the same queue.
 class SurahSoundRepositoryImpl implements SurahSoundRepository {
-  /// The imam whose Wolof was found in every verse.
-  static const String reciterId = 'imamsarr';
-
   final AudioDataSource _files;
   final WolofOnlyAudioDataSource _wolof;
   final AudioDownloadQueueService _queue;
 
-  SurahSoundRepositoryImpl(this._files, this._wolof, this._queue);
+  /// The recordings of the imam this person has: with the Arabic, whose Wolof
+  /// was found in every verse, or his Wolof alone.
+  final Future<String> Function() _imamId;
+  final int? Function(int surah)? _wolofBytes;
+
+  /// Known once a surah is watched.
+  String _reciterId = imamSarrId;
+
+  SurahSoundRepositoryImpl(
+    this._files,
+    this._wolof,
+    this._queue, {
+    Future<String> Function()? imamId,
+    int? Function(int surah)? wolofBytes,
+  }) : _imamId = imamId ?? (() async => imamSarrId),
+       _wolofBytes = wolofBytes;
 
   @override
-  double megabytes(int surah) => _megabytes[surah - 1];
+  double megabytes(int surah) {
+    final bytes = _reciterId == wolofArchiveId
+        ? _wolofBytes?.call(surah)
+        : null;
+    return bytes == null ? _megabytes[surah - 1] : bytes / 1e6;
+  }
 
   @override
-  Stream<SurahSound> watch(int surah) => _queue.tasks
+  Stream<SurahSound> watch(int surah) =>
+      Stream.fromFuture(_imamId()).switchMap((id) {
+        _reciterId = id;
+        return _watch(id, surah);
+      });
+
+  Stream<SurahSound> _watch(String reciterId, int surah) => _queue.tasks
       .map(
         (tasks) => tasks
             .where(
@@ -38,10 +62,14 @@ class SurahSoundRepositoryImpl implements SurahSoundRepository {
             .firstOrNull,
       )
       .distinct((a, b) => a?.status == b?.status && a?.progress == b?.progress)
-      .switchMap((task) => Stream.fromFuture(_state(surah, task)))
+      .switchMap((task) => Stream.fromFuture(_state(reciterId, surah, task)))
       .distinct();
 
-  Future<SurahSound> _state(int surah, QueuedAudioDownloadTask? task) async {
+  Future<SurahSound> _state(
+    String reciterId,
+    int surah,
+    QueuedAudioDownloadTask? task,
+  ) async {
     if (task != null) {
       if (task.isFailed) return const SurahSoundFailed();
       if (!task.isCompleted) return SurahSoundLoading(task.progress);
@@ -52,6 +80,12 @@ class SurahSoundRepositoryImpl implements SurahSoundRepository {
     };
     if (whole.length < quran.getVerseCount(surah)) {
       return SurahSoundMissing(outdated: whole.isNotEmpty);
+    }
+    if (reciterId == wolofArchiveId) {
+      return SurahSoundReady({
+        for (final MapEntry(:key, :value) in whole.entries)
+          key: VerseSound(whole: null, wolof: value.localPath),
+      });
     }
     final List<AyahAudio> wolof;
     try {
@@ -76,6 +110,7 @@ class SurahSoundRepositoryImpl implements SurahSoundRepository {
 
   @override
   Future<void> download(int surah) async {
+    final reciterId = _reciterId = await _imamId();
     final result = await _queue.enqueue(reciterId, surah);
     if (result != EnqueueAudioDownloadResult.alreadyDownloaded) return;
     // The player has just read its size and asked for it.

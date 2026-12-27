@@ -351,7 +351,8 @@ class QuranAudioHandler extends BaseAudioHandler
     };
   }
 
-  String _reciterLabel(String reciterId) => reciterId == imamSarrId
+  String _reciterLabel(String reciterId) =>
+      reciterId == imamSarrId || reciterId == wolofArchiveId
       ? 'Imam Sarr'
       : _reciterName?.call(reciterId) ?? reciterId;
 

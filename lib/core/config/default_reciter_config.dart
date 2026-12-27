@@ -1,6 +1,7 @@
 import '../../domain/entities/audio_mode.dart';
 
-/// The reciter of someone who has not chosen one yet, read from the
+/// The reciter of someone who has not chosen one yet, once the Quran and the
+/// Wolof are separate recordings (`audio_separate`), read from the
 /// `default_reciter` object of the remote config JSON (the same Gist as
 /// `SupportConfig`):
 ///
@@ -9,7 +10,8 @@ import '../../domain/entities/audio_mode.dart';
 /// ```
 ///
 /// - `mode` is `arabic_wolof` or `arabic`, and `wolof` for `imamsarr` only.
-/// - Without the object, or with a reciter who is not offered: Imam Sarr.
+/// - Without the object, or with a reciter who is not offered: the first voice
+///   of the catalogue. `imamsarr` is then his Wolof alone.
 typedef DefaultReciterConfig = ({String id, AudioMode? mode});
 
 DefaultReciterConfig? defaultReciterFromJson(Object? json) {

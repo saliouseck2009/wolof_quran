@@ -436,6 +436,7 @@ class _SurahAudioListBody extends StatelessWidget {
                                       queuePosition: queuePosition,
                                       downloadProgress: downloadProgress,
                                       isAvailableRemotely: isAvailableRemotely,
+                                      isClosed: reciter.isClosed,
                                       correction: offeredUpdate(
                                         correctedAudio.correctionOf(
                                           surahNumber,
@@ -819,6 +820,9 @@ class _SurahTrackTile extends StatelessWidget {
   final double downloadProgress;
   final bool isAvailableRemotely;
 
+  /// See [Reciter.isClosed].
+  final bool isClosed;
+
   /// Set when the files of this surah on the phone are old ones.
   final CorrectedSurahAudio? correction;
   final bool isNowPlaying;
@@ -838,6 +842,7 @@ class _SurahTrackTile extends StatelessWidget {
     required this.queuePosition,
     required this.downloadProgress,
     required this.isAvailableRemotely,
+    required this.isClosed,
     required this.correction,
     required this.isNowPlaying,
     required this.playerState,
@@ -983,7 +988,8 @@ class _SurahTrackTile extends StatelessWidget {
                   isFailed: isFailed,
                   queuePosition: queuePosition,
                   downloadProgress: downloadProgress,
-                  isAvailableRemotely: isAvailableRemotely,
+                  isAvailableRemotely: isAvailableRemotely && !isClosed,
+                  isClosed: isClosed,
                   isNowPlaying: isNowPlaying,
                   isPlaying: isPlaying,
                   accentColor: accentColor,
@@ -1282,6 +1288,9 @@ class _TrackAction extends StatelessWidget {
   final int queuePosition;
   final double downloadProgress;
   final bool isAvailableRemotely;
+
+  /// See [Reciter.isClosed].
+  final bool isClosed;
   final bool isNowPlaying;
   final bool isPlaying;
   final Color accentColor;
@@ -1299,6 +1308,7 @@ class _TrackAction extends StatelessWidget {
     required this.queuePosition,
     required this.downloadProgress,
     required this.isAvailableRemotely,
+    required this.isClosed,
     required this.isNowPlaying,
     required this.isPlaying,
     required this.accentColor,
@@ -1437,7 +1447,9 @@ class _TrackAction extends StatelessWidget {
     // Not available remotely → disabled appearance (Material spec: 8–12% onSurface bg, 35% icon)
     if (!isAvailableRemotely) {
       return Tooltip(
-        message: localizations.audioNotYetAvailable,
+        message: isClosed
+            ? localizations.voiceClosed
+            : localizations.audioNotYetAvailable,
         child: Container(
           width: 40,
           height: 40,

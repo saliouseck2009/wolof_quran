@@ -32,8 +32,46 @@ Future<void> listenToSurah(
       ask: askMobileDataIn(context),
     );
   } catch (e) {
-    if (context.mounted) showListeningError(context, e);
+    if (!context.mounted) return;
+    if (!isVoiceClosed(e)) return showListeningError(context, e);
+    if (!await offerImamSarr(context) || !context.mounted) return;
+    return listenToSurah(
+      context,
+      reciterId: imamSarrId,
+      surahNumber: surahNumber,
+      surahName: surahName,
+      expanded: expanded,
+    );
   }
+}
+
+/// Whether nothing was heard because this voice is no longer offered.
+bool isVoiceClosed(Object error) =>
+    error is FetchException && error.block == FetchBlock.closed;
+
+/// Offers Imam Sarr for what is asked for now, without changing the setting.
+Future<bool> offerImamSarr(BuildContext context) async {
+  final localizations = AppLocalizations.of(context)!;
+  final accepts = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      content: Text(
+        '${localizations.voiceClosed}\n\n'
+        '${localizations.voiceClosedQuestion}',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(localizations.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(localizations.listenWithImamSarr),
+        ),
+      ],
+    ),
+  );
+  return accepts ?? false;
 }
 
 /// The files of the verses [ayahs] of one surah, fetched under the eyes of the
@@ -155,6 +193,7 @@ String fetchBlockMessage(AppLocalizations localizations, FetchBlock block) =>
       FetchBlock.offline => localizations.listeningNeedsConnection,
       FetchBlock.mobileData => localizations.listeningNeedsMobileData,
       FetchBlock.unavailable => localizations.audioNotYetAvailable,
+      FetchBlock.closed => localizations.voiceClosed,
       FetchBlock.noSpace => localizations.notEnoughStorage,
       FetchBlock.failed => localizations.downloadFailed,
     };

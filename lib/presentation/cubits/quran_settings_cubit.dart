@@ -41,7 +41,18 @@ class QuranSettingsState {
   });
 
   AudioMode audioModeOf(String? reciterId) =>
-      audioModes[reciterId] ?? AudioMode.arabicAndWolof;
+      audioModes[reciterId] ??
+      (reciterId == wolofArchiveId
+          ? AudioMode.wolofOnly
+          : AudioMode.arabicAndWolof);
+
+  /// The recordings of Imam Sarr that are offered: with the Arabic, or his
+  /// Wolof alone.
+  String get imamId =>
+      !audioModes.containsKey(imamSarrId) &&
+          audioModes.containsKey(wolofArchiveId)
+      ? wolofArchiveId
+      : imamSarrId;
 
   /// What is heard of the selected reciter.
   AudioMode get audioMode => audioModeOf(selectedReciter?.id);

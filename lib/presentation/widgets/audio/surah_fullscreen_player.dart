@@ -505,7 +505,7 @@ String _formatReciterName(String? reciterId) {
     return 'Imam Sarr';
   }
 
-  const aliases = {'imamsarr': 'Imam Sarr'};
+  const aliases = {imamSarrId: 'Imam Sarr', wolofArchiveId: 'Imam Sarr'};
   final alias = aliases[reciterId.toLowerCase()];
   if (alias != null) {
     return alias;

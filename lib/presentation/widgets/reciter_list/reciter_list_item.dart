@@ -105,6 +105,16 @@ class ReciterListItem extends StatelessWidget {
                                     ),
                               ),
                             ],
+                            if (reciter.id == wolofArchiveId) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                localizations.wolofOnlyDescription,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             Wrap(
                               spacing: 8,
@@ -123,11 +133,13 @@ class ReciterListItem extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(
-                                    isSelected
+                                    // The check mark already tells who
+                                    // is chosen.
+                                    reciter.isClosed || !reciter.isAvailable
+                                        ? localizations.reciterWithdrawn
+                                        : isSelected
                                         ? localizations.defaultReciter
-                                        : reciter.isAvailable
-                                        ? localizations.available
-                                        : localizations.reciterWithdrawn,
+                                        : localizations.available,
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(
                                           fontWeight: FontWeight.w500,

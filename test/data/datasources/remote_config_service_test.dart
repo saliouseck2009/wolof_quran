@@ -157,6 +157,27 @@ void main() {
     expect(service.config.waveUrl, SupportConfig.defaults.waveUrl);
   });
 
+  test('only a clear yes opens the separate recordings', () async {
+    final service = await createService();
+    var changes = 0;
+    service.separateAudioChanges.listen((_) => changes++);
+    await service.init();
+    expect(service.separateAudio, isFalse);
+    for (final (value, isOpen) in [
+      ('true', false),
+      (1, false),
+      (true, true),
+      (null, false),
+    ]) {
+      now = now.add(const Duration(hours: 2));
+      gist.body = jsonEncode({'audio_separate': value});
+      await service.refresh(minInterval: const Duration(hours: 1));
+      expect(service.separateAudio, isOpen, reason: '$value');
+    }
+    await pumpEventQueue();
+    expect(changes, 2);
+  });
+
   test('the reciter offered at first can be changed remotely', () async {
     final service = await createService();
     var changes = 0;

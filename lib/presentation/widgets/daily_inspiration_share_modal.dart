@@ -1349,7 +1349,7 @@ class _DailyInspirationShareModalState
           unawaited(Future.microtask(_shareImage));
           return false;
         case _VoiceChoice.imamSarr:
-          _videoReciterId = imamSarrId;
+          _videoReciterId = settings.imamId;
       }
     }
     final reciterId = _videoReciterId ?? reciter.id;

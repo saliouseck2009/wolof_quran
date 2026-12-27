@@ -83,24 +83,7 @@ class AyahRangePlayButton extends StatelessWidget {
 
     final miniPlayerCubit = context.read<SurahMiniPlayerCubit>();
     if (miniPlayerCubit.listensAtOnce) {
-      try {
-        final result = await showFetching(
-          context,
-          (onProgress, cancelled) => miniPlayerCubit.listenToRange(
-            reciterId: reciterId,
-            range: range,
-            ask: askMobileDataIn(context),
-            onProgress: onProgress,
-            cancelled: cancelled,
-          ),
-        );
-        if (result == AyahRangePlaybackResult.started && context.mounted) {
-          onPlaybackStarted?.call();
-        }
-      } catch (e) {
-        if (context.mounted) showListeningError(context, e);
-      }
-      return;
+      return _listen(context, reciterId, range);
     }
 
     final missingSurahs = await miniPlayerCubit.missingSurahsForRange(
@@ -156,6 +139,35 @@ class AyahRangePlayButton extends StatelessWidget {
         break;
       case AyahRangePlaybackResult.superseded:
         break;
+    }
+  }
+
+  /// Plays verses that may not be on the phone yet.
+  Future<void> _listen(
+    BuildContext context,
+    String reciterId,
+    AyahRange range,
+  ) async {
+    final player = context.read<SurahMiniPlayerCubit>();
+    try {
+      final result = await showFetching(
+        context,
+        (onProgress, cancelled) => player.listenToRange(
+          reciterId: reciterId,
+          range: range,
+          ask: askMobileDataIn(context),
+          onProgress: onProgress,
+          cancelled: cancelled,
+        ),
+      );
+      if (result == AyahRangePlaybackResult.started && context.mounted) {
+        onPlaybackStarted?.call();
+      }
+    } catch (e) {
+      if (!context.mounted) return;
+      if (!isVoiceClosed(e)) return showListeningError(context, e);
+      if (!await offerImamSarr(context) || !context.mounted) return;
+      return _listen(context, imamSarrId, range);
     }
   }
 

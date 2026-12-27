@@ -131,6 +131,7 @@ void main() {
   late JoinedAudioDataSource joined;
   late AudioCacheKeeper cache;
   var isOn = true;
+  var isOpen = true;
   final asked = <int>[];
 
   Future<bool> agree(int bytes) async {
@@ -154,6 +155,7 @@ void main() {
           : root.path,
     );
     isOn = true;
+    isOpen = true;
     asked.clear();
     host = _Host();
     for (final surah in const [67, 112]) {
@@ -163,7 +165,10 @@ void main() {
     }
     network = _Network();
     final catalog = AudioCatalogDataSource();
-    final reciters = ReciterLocalDataSource(catalog: catalog);
+    final reciters = ReciterLocalDataSource(
+      catalog: catalog,
+      isOpen: () => isOpen,
+    );
     files = AudioLocalDataSource(
       Dio()..httpClientAdapter = host,
       catalog: catalog,
@@ -174,6 +179,7 @@ void main() {
         return true;
       },
       onReplacing: (id, surah) => fetcher.forget(id, surah),
+      areVoicesClosed: () => !isOpen,
     );
     final prefs = await SharedPreferences.getInstance();
     fetcher = VerseFetcher(
@@ -188,6 +194,7 @@ void main() {
           ? files.keepersOf(id, surah)
           : const {},
       addressOf: files.addressOf,
+      isClosed: files.isClosed,
       retryDelays: const [Duration(milliseconds: 20)],
     );
     audio = AudioRepositoryImpl(
@@ -381,7 +388,8 @@ void main() {
     await until(() async {
       if (!player.isWaitingForVerse) await phone.finish();
       await pumpEventQueue();
-      return listening.status.value?.isWaiting ?? false;
+      // A short wait is possible before, while two voices are joined.
+      return heard() == 4 && (listening.status.value?.isWaiting ?? false);
     });
     expect(listening.status.value!.block, FetchBlock.offline);
     expect(player.currentPlayerState, AudioPlayerState.loading);
@@ -575,6 +583,78 @@ void main() {
     for (final path in phone.files) {
       expect(File(path).existsSync(), isTrue);
     }
+  });
+
+  Matcher blockedBy(FetchBlock block) =>
+      throwsA(isA<FetchException>().having((e) => e.block, 'block', block));
+
+  test(
+    'a voice no longer offered: what is there plays, nothing comes',
+    () async {
+      await play(112);
+      await until(() => isWhole(112));
+      await player.stop();
+      isOpen = false;
+      final sent = host.sent;
+      expect(await play(112), isTrue);
+      await until(() => phone.playing);
+      expect(host.sent, sent);
+      await expectLater(play(67), blockedBy(FetchBlock.closed));
+      network.become(NetworkKind.offline);
+      await expectLater(play(67), blockedBy(FetchBlock.closed));
+
+      // Offered again: as if nothing had happened.
+      network.become(NetworkKind.wifi);
+      isOpen = true;
+      expect(await play(67), isTrue);
+    },
+  );
+
+  test('only what was heard is a choice of reciter', () async {
+    Future<String?> saved() async => (await SharedPreferences.getInstance())
+        .getString('selected_reciter_id');
+    network.become(NetworkKind.offline);
+    await expectLater(play(112), blockedBy(FetchBlock.offline));
+    expect(await saved(), isNull);
+    network.become(NetworkKind.wifi);
+    await play(112);
+    expect(await saved(), 'basfar');
+  });
+
+  test('closed, a surah begun plays what is there, then says it', () async {
+    await listening.versesOf('basfar', {
+      67: {1, 2, 3},
+    });
+    isOpen = false;
+    expect(await play(67, startAyah: 1), isTrue);
+    await until(() => phone.files.length == 3);
+    await until(() => listening.status.value?.block == FetchBlock.closed);
+    expect(phone.playing, isTrue);
+    expect(inPlayer(), [1, 2, 3]);
+  });
+
+  test('the Wolof of a closed voice still comes', () async {
+    await play(112, mode: AudioMode.arabicOnly);
+    await until(
+      () => files.files.read('basfar', 112).then((m) => m!.isComplete),
+    );
+    await player.stop();
+    isOpen = false;
+    expect(await play(112), isTrue);
+    await until(() => isWhole(112));
+  });
+
+  test('Imam Sarr in Wolof is heard from his own files', () async {
+    expect(
+      await listening.playSurah(reciterId: wolofArchiveId, surahNumber: 112),
+      isTrue,
+    );
+    await until(() => phone.playing && phone.files.length == 4);
+    for (final path in phone.files) {
+      expect(path, contains('/$wolofArchiveId/112/'));
+      expect(File(path).existsSync(), isTrue);
+    }
+    expect(player.currentPlayingAudio!.mode, AudioMode.wolofOnly);
   });
 
   test('closed from a distance, only whole surahs are given', () async {

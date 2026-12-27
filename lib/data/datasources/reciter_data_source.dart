@@ -17,6 +17,10 @@ abstract class ReciterDataSource {
   /// From then on, Imam Sarr is selected.
   Future<String?> takeWithdrawnSelection();
 
+  /// The recordings of Imam Sarr that explain a verse to this person: with
+  /// the Arabic, or his Wolof alone.
+  Future<String> imamId();
+
   Future<AudioMode> modeOf(String reciterId);
   Future<void> setMode(String reciterId, AudioMode mode);
 

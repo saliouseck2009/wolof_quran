@@ -254,10 +254,10 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
               surah.isComplete &&
                   mode != null &&
                   needsWolofArchive(reciterId, mode) &&
-                  !await downloadRepository.isSurahDownloaded(
+                  !(await _audioRepository.getSurahAudioStatus(
                     wolofArchiveId,
                     surahNumber,
-                  ));
+                  )).isDownloaded);
       if (isMissing) {
         return (isMissing: true, bytes: await wolofBytes?.call(surahNumber));
       }
@@ -275,6 +275,11 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
 
   /// Delete a downloaded surah (files + database) and refresh status.
   Future<void> deleteSurahAudio(String reciterId, int surahNumber) async {
+    if (reciterId == wolofArchiveId) {
+      // Another reciter may still need it.
+      await _releaseWolof(reciterId, surahNumber);
+      return refreshSurahStatus(reciterId, surahNumber);
+    }
     try {
       await _audioRepository.deleteSurahAudio(reciterId, surahNumber);
     } catch (e) {

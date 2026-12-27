@@ -351,7 +351,9 @@ class _DownloadActions extends StatelessWidget {
 
         if (!isAvailableRemotely) {
           return Tooltip(
-            message: localizations.audioNotYetAvailable,
+            message: reciter.isClosed
+                ? localizations.voiceClosed
+                : localizations.audioNotYetAvailable,
             child: Container(
               width: 40,
               height: 40,

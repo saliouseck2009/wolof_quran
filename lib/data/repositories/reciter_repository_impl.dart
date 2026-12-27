@@ -39,4 +39,7 @@ class ReciterRepositoryImpl implements ReciterRepository {
 
   @override
   Stream<void> get changes => localDataSource.changes;
+
+  @override
+  Future<String> imamId() => localDataSource.imamId();
 }

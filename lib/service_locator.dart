@@ -72,6 +72,7 @@ import 'core/analytics/analytics.dart';
 import 'core/analytics/audio_analytics.dart';
 import 'core/analytics/download_analytics.dart';
 import 'core/services/audio_player_service.dart';
+import 'core/services/audio_separate_switch.dart';
 import 'core/services/audio_coordinator.dart';
 import 'core/services/tafsir_verse_player.dart';
 import 'data/datasources/quiz/quiz_listening_local_data_source.dart';
@@ -178,6 +179,11 @@ bool isAutoDownloadOn() =>
     locator.isRegistered<RemoteConfigService>() &&
     locator<RemoteConfigService>().autoDownload;
 
+/// Whether the voices besides Imam Sarr are offered, see [AudioSeparateSwitch].
+bool areSeparateVoicesOffered() =>
+    locator.isRegistered<AudioSeparateSwitch>() &&
+    locator<AudioSeparateSwitch>().isOpen;
+
 Future<void> setupDependencies() async {
   // External dependencies
   locator.registerLazySingleton<Dio>(() => Dio());
@@ -215,6 +221,11 @@ Future<void> setupDependencies() async {
           (await locator<DownloadRepositoryImpl>().getDownloadedSurahs(
             reciterId,
           )).isNotEmpty,
+      isOpen: areSeparateVoicesOffered,
+      openChanges: Rx.defer(
+        () => locator<AudioSeparateSwitch>().changes,
+        reusable: true,
+      ),
     ),
   );
   locator.registerLazySingleton<AudioLocalDataSource>(() {
@@ -223,6 +234,8 @@ Future<void> setupDependencies() async {
       catalog: locator<AudioCatalogDataSource>(),
       isInUse: audioPlayerService.holdsSurah,
       isWholeRequired: isAutoDownloadOn,
+      areVoicesClosed: () => !areSeparateVoicesOffered(),
+      isWolofOffered: () => locator<ReciterLocalDataSource>().isSeparate(),
       fetchMissing: (archiveId, surah, {onProgress}) async {
         if (!isAutoDownloadOn()) return false;
         await locator<VerseFetcher>().fetchAll(
@@ -252,6 +265,7 @@ Future<void> setupDependencies() async {
       store: files.files,
       network: locator<AudioNetwork>(),
       addressOf: files.addressOf,
+      isClosed: files.isClosed,
       keepersOf: (archiveId, surah) async =>
           await files.isSurahAudioDownloaded(archiveId, surah)
           ? files.keepersOf(archiveId, surah)
@@ -341,6 +355,7 @@ Future<void> setupDependencies() async {
     () => HeardSurahsRepository(
       locator<DownloadRepositoryImpl>(),
       locator<ReciterLocalDataSource>().modeOf,
+      isWolofKeptAlone: locator<AudioLocalDataSource>().isWolofKeptAlone,
     ),
   );
   Future<List<String>> archivesOf(String reciterId) async => archivesFor(
@@ -353,6 +368,7 @@ Future<void> setupDependencies() async {
       locator<AudioLocalDataSource>(),
       catalog: locator<AudioCatalogDataSource>(),
       archivesOf: archivesOf,
+      isClosed: locator<AudioLocalDataSource>().isClosed,
     ),
   );
   locator.registerLazySingleton<DownloadQueueRepository>(
@@ -422,6 +438,7 @@ Future<void> setupDependencies() async {
       downloadRepository: locator<DownloadRepositoryImpl>(),
       hasWifi: DownloadNetworkGuard.canAutoDownload,
       archivesOf: archivesOf,
+      onWolofAlone: locator<AudioLocalDataSource>().keepWolofAlone,
     ),
   );
   DownloadAnalytics.follow(locator<AudioDownloadQueueService>());
@@ -466,6 +483,14 @@ Future<void> setupDependencies() async {
   // Non-blocking init — fetches config in background.
   remoteConfigService.init();
   locator.registerSingleton<RemoteConfigService>(remoteConfigService);
+  locator.registerSingleton<AudioSeparateSwitch>(
+    AudioSeparateSwitch(
+      received: () => remoteConfigService.separateAudio,
+      receptions: remoteConfigService.separateAudioChanges,
+      isHeard: () => audioPlayerService.currentPlayingAudio != null,
+      stops: audioPlayerService.currentAudio.where((audio) => audio == null),
+    ),
+  );
   locator.registerLazySingleton<SeasonalThemeRepository>(
     () => SeasonalThemeRepositoryImpl(
       remoteConfig: remoteConfigService,
@@ -1105,6 +1130,9 @@ MasteryServices _masteryServices() {
       locator<AudioLocalDataSource>(),
       locator<WolofOnlyAudioDataSource>(),
       locator<AudioDownloadQueueService>(),
+      imamId: locator<ReciterLocalDataSource>().imamId,
+      wolofBytes: (surah) =>
+          locator<AudioCatalogDataSource>().bytesOf(wolofArchiveId, surah),
     ),
     clips: DefaultQuizClipPlayer(
       coordinator: locator<AudioCoordinator>(),

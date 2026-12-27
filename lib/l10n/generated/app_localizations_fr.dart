@@ -2673,4 +2673,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String gigabytesShort(int count) {
     return '$count Go';
   }
+
+  @override
+  String get voiceClosed =>
+      'Cette voix n\'est plus proposée pour le moment. Ce qui est sur votre téléphone reste là.';
+
+  @override
+  String get voiceClosedQuestion =>
+      'Écouter avec Imam Sarr cette fois ? Votre réglage ne change pas.';
+
+  @override
+  String get listenWithImamSarr => 'Écouter avec Imam Sarr';
 }

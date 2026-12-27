@@ -4388,6 +4388,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} GB'**
   String gigabytesShort(int count);
+
+  /// No description provided for @voiceClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This voice is not offered for now. What is on your phone stays there.'**
+  String get voiceClosed;
+
+  /// No description provided for @voiceClosedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with Imam Sarr this time? Your setting does not change.'**
+  String get voiceClosedQuestion;
+
+  /// No description provided for @listenWithImamSarr.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with Imam Sarr'**
+  String get listenWithImamSarr;
 }
 
 class _AppLocalizationsDelegate

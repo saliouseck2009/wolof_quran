@@ -214,8 +214,9 @@ class ReciterChaptersContent extends StatelessWidget {
             final surahNumber = index + 1;
             final isDownloaded = state.isSurahDownloaded(surahNumber);
             final isAvailableRemotely =
-                !hasAvailabilityData ||
-                (remoteAvailableSet?.contains(surahNumber) ?? false);
+                !reciter.isClosed &&
+                (!hasAvailabilityData ||
+                    (remoteAvailableSet?.contains(surahNumber) ?? false));
 
             return ChapterCard(
               reciter: reciter,

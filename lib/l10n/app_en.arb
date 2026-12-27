@@ -2588,5 +2588,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "voiceClosed": "This voice is not offered for now. What is on your phone stays there.",
+  "voiceClosedQuestion": "Listen with Imam Sarr this time? Your setting does not change.",
+  "listenWithImamSarr": "Listen with Imam Sarr"
 }

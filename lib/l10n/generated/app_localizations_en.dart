@@ -2652,4 +2652,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String gigabytesShort(int count) {
     return '$count GB';
   }
+
+  @override
+  String get voiceClosed =>
+      'This voice is not offered for now. What is on your phone stays there.';
+
+  @override
+  String get voiceClosedQuestion =>
+      'Listen with Imam Sarr this time? Your setting does not change.';
+
+  @override
+  String get listenWithImamSarr => 'Listen with Imam Sarr';
 }

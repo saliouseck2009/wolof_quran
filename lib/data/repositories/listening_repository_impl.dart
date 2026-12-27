@@ -72,9 +72,6 @@ class ListeningRepositoryImpl implements ListeningRepository {
     int from = 0,
   }) async {
     final heard = mode ?? await _audio.modeOf(reciterId);
-    // Someone who listens to a reciter keeps him, even if the reciter offered
-    // at first changes later.
-    await _audio.keepSelection();
     final archives = archivesFor(reciterId, heard);
     _cache?.hold(archives, surah);
     final VerseRequest request;
@@ -89,6 +86,9 @@ class ListeningRepositoryImpl implements ListeningRepository {
       _cache?.release(archives, surah);
       rethrow;
     }
+    // Someone who listens to a reciter keeps him, even if the reciter offered
+    // at first changes later. Not before: nothing may have come.
+    await _audio.keepSelection();
     return _ArrivingSurahAudio(
       this,
       reciterId,
@@ -204,6 +204,8 @@ class _ArrivingSurahAudio implements ArrivingAudio {
     await _request.known;
     final surah = _request.surah;
     final folder = switch (_mode) {
+      // Nothing to cut in his Wolof alone.
+      _ when _reciterId == wolofArchiveId => null,
       AudioMode.wolofOnly => p.join(_temporary, wolofOnlyFolder, _reciterId),
       _ when needsWolofArchive(_reciterId, _mode) => p.join(
         _temporary,

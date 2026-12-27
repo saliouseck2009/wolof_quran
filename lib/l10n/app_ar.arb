@@ -735,5 +735,8 @@
   "keptAudioEmpty": "لا شيء لإفراغه",
   "keptAudioInUse": "يُحتفظ بالصوت الجاري الاستماع إليه.",
   "megabytesShort": "{count} ميغابايت",
-  "gigabytesShort": "{count} غيغابايت"
+  "gigabytesShort": "{count} غيغابايت",
+  "voiceClosed": "هذا الصوت غير متاح حاليًا. ما هو موجود في هاتفك يبقى فيه.",
+  "voiceClosedQuestion": "هل تريد الاستماع مع الإمام سار هذه المرة؟ لن يتغير إعدادك.",
+  "listenWithImamSarr": "الاستماع مع الإمام سار"
 }

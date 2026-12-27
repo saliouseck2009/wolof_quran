@@ -50,6 +50,10 @@ class _FakeListeningRepository implements ListeningRepository {
   FetchBlock? block;
   Completer<void>? held;
   final opened = <String>[];
+
+  /// Who can still be downloaded, once some voices are closed.
+  String? onlyOpen;
+  final heardWith = <String>[];
   Set<int> complete = {};
 
   @override
@@ -74,6 +78,10 @@ class _FakeListeningRepository implements ListeningRepository {
     int from = 0,
   }) async {
     opened.add('$surah: ${ayahs?.join(',')}');
+    heardWith.add(reciterId);
+    if (onlyOpen != null && onlyOpen != reciterId) {
+      throw const FetchException(FetchBlock.closed);
+    }
     if (block case final block?) throw FetchException(block);
     return _Arriving(held?.future ?? Future.value());
   }
@@ -129,12 +137,12 @@ class _FakeAvailabilityRepository extends Fake
     implements AudioAvailabilityRepository {}
 
 class _SettingsCubit extends QuranSettingsCubit {
-  _SettingsCubit() {
+  _SettingsCubit(String reciterId) {
     emit(
       state.copyWith(
-        selectedReciter: const Reciter(
-          id: 'imamsarr',
-          name: 'Imam Sarr',
+        selectedReciter: Reciter(
+          id: reciterId,
+          name: reciterId,
           arabicName: 'x',
         ),
       ),
@@ -170,7 +178,11 @@ void main() {
     );
   });
 
-  Future<void> pump(WidgetTester tester, Widget child) async {
+  Future<void> pump(
+    WidgetTester tester,
+    Widget child, {
+    String reciterId = 'imamsarr',
+  }) async {
     final audio = AudioManagementCubit(
       downloadSurahAudioUseCase: DownloadSurahAudioUseCase(
         _FakeAudioRepository(),
@@ -185,7 +197,9 @@ void main() {
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
-          BlocProvider<QuranSettingsCubit>(create: (_) => _SettingsCubit()),
+          BlocProvider<QuranSettingsCubit>(
+            create: (_) => _SettingsCubit(reciterId),
+          ),
           BlocProvider<AudioManagementCubit>.value(value: audio),
           BlocProvider<SurahMiniPlayerCubit>.value(value: miniPlayer),
           BlocProvider(
@@ -299,6 +313,50 @@ void main() {
     expect(find.textContaining('Il faut une connexion'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+  });
+
+  group('a voice that is no longer offered', () {
+    const question = 'Écouter avec Imam Sarr';
+    setUp(() => repository.onlyOpen = 'imamsarr');
+
+    for (final (name, button, label) in const [
+      (
+        'a surah',
+        SurahPlayButton(surahNumber: 36, surahName: 'Ya-Sin'),
+        'Lire la Sourate',
+      ),
+      (
+        'a verse',
+        AyahPlayButton(surahNumber: 2, ayahNumber: 255, label: 'Écouter'),
+        'Écouter',
+      ),
+    ]) {
+      testWidgets('$name: offers Imam Sarr for this time', (tester) async {
+        await pump(tester, button, reciterId: 'basfar');
+        await tester.pump();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining("n'est plus proposée pour le moment"),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('Annuler'));
+        await tester.pumpAndSettle();
+        expect(repository.heardWith, ['basfar']);
+
+        // Then the block of the fake ends the second listening.
+        repository.block = FetchBlock.offline;
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(question));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(repository.heardWith, ['basfar', 'basfar', 'imamsarr']);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getString('selected_reciter_id'), isNull);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      });
+    }
   });
 
   testWidgets('closed from a distance, it is downloaded first, as before', (

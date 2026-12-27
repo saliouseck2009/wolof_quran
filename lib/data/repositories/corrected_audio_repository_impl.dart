@@ -20,12 +20,17 @@ class CorrectedAudioRepositoryImpl implements CorrectedAudioRepository {
   /// What a surah of a reciter needs, in the way he is heard now.
   final Future<List<String>> Function(String reciterId)? _archivesOf;
 
+  /// Whether nothing more of a voice may be downloaded.
+  final bool Function(String archiveId)? _isClosed;
+
   CorrectedAudioRepositoryImpl(
     this._downloads,
     this._audio, {
     AudioCatalogDataSource? catalog,
     Future<List<String>> Function(String reciterId)? archivesOf,
-  }) : _catalog = catalog,
+    bool Function(String archiveId)? isClosed,
+  }) : _isClosed = isClosed,
+       _catalog = catalog,
        _archivesOf = archivesOf;
 
   static String _dismissedKey(String reciterId) =>
@@ -66,6 +71,7 @@ class CorrectedAudioRepositoryImpl implements CorrectedAudioRepository {
     if (catalog == null) return const [];
     final surahs = <int, CorrectedSurahAudio>{};
     for (final id in await _archivesOf?.call(reciterId) ?? [reciterId]) {
+      if (_isClosed?.call(id) ?? false) continue;
       final online = catalog.byId(id)?.surahs ?? const {};
       for (final surah in await _downloads.getDownloadedSurahs(id)) {
         final latest = online[surah.surahNumber];

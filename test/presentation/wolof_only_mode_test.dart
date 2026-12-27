@@ -265,6 +265,52 @@ void main() {
     });
   });
 
+  group('the list of reciters, once the recordings are separate', () {
+    Widget item(Reciter reciter, {bool isSelected = false}) => app(
+      ReciterListItem(
+        reciter: reciter,
+        isSelected: isSelected,
+        unreadNewCount: 0,
+        onSelect: () {},
+        onOpenChapters: () {},
+        onOpenUpdates: () {},
+      ),
+    );
+
+    testWidgets('says that Imam Sarr is in Wolof', (tester) async {
+      await tester.pumpWidget(
+        item(
+          const Reciter(
+            id: wolofArchiveId,
+            name: 'Imam Sarr',
+            arabicName: 'x',
+            modes: [AudioMode.wolofOnly],
+          ),
+        ),
+      );
+      expect(
+        find.text('Écouter la traduction sans la récitation en arabe'),
+        findsOneWidget,
+      );
+      expect(find.text('Disponible'), findsOneWidget);
+    });
+
+    testWidgets('a closed voice can still be chosen', (tester) async {
+      const closed = Reciter(
+        id: 'basfar',
+        name: 'Basfar',
+        arabicName: 'x',
+        isClosed: true,
+      );
+      await tester.pumpWidget(item(closed));
+      expect(find.text("N'est plus proposé"), findsOneWidget);
+      expect(find.byIcon(Icons.radio_button_unchecked), findsOneWidget);
+
+      await tester.pumpWidget(item(closed, isSelected: true));
+      expect(find.text("N'est plus proposé"), findsOneWidget);
+    });
+  });
+
   group('the full-screen player', () {
     Future<void> open(WidgetTester tester, {Size? size, String? font}) async {
       tester.view.physicalSize = size ?? const Size(390, 844);
