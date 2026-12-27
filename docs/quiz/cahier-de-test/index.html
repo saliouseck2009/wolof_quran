@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier de test</title>
+<meta name="claude:search" content="Cahier de test à cocher pour l'application d'essai Quiz TEST de Coran Wolof. Chaque essai dit quoi faire et ce que l'on doit voir ; on note « Ça marche » ou « Problème » pour l'Android et pour l'iPhone, avec une remarque. Liste de contrôle, recette d'application.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1614);--ink:light-dark(#17211f,#edf3f1);--soft:light-dark(#54625f,#a6b5b1);--line:light-dark(#d9e1de,#2c3a37);--panel:light-dark(#f1f6f4,#16211f);--band:light-dark(#00564b,#06332d);--green:light-dark(#00695c,#5fcdb9);--greenbg:light-dark(#d5ebe6,#17443c);--red:light-dark(#b3261e,#ff9a90);--redbg:light-dark(#fbe1de,#54211d);--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:860px;margin:0 auto;padding-inline:18px}
+header{background:var(--band);color:#fff;padding-block:28px 26px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:700;margin:0 0 10px}
+header p{margin:0 0 6px;max-width:62ch}
+#board{display:grid;gap:9px;margin-top:22px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;color:#fff;text-decoration:none;font-size:14px;line-height:1.25;padding-block:3px}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells i{width:17px;height:17px;border-radius:4px;background:#ffffff2b}
+.cells i.star{box-shadow:inset 0 0 0 2px var(--gold)}
+.cells i.ok{background:#8fe3cf}.cells i.ko{background:#ff8d7d}.cells i.non{background:#ffffff80}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:14px}
+.key span{display:flex;align-items:center;gap:7px}.key .cells{display:inline-flex}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:9px}
+#count{margin-inline-start:auto;font-weight:600;font-size:15px}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#06231e)}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:12px 0 0 12px}.seg button:last-child{border-radius:0 12px 12px 0;border-inline-start:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding-block:30px 6px}
+h2{font-size:25px;line-height:1.2;margin:0 0 4px}
+.time{color:var(--soft);font-size:15px;margin:0}
+.lead{margin:8px 0 0;max-width:66ch}
+article{border-top:1px solid var(--line);padding-block:18px;margin-top:14px}
+h3{font-size:18px;line-height:1.3;margin:0}
+.tag{font-size:13px;font-weight:600;color:var(--green)}
+ol{margin:8px 0;padding-inline-start:22px;max-width:68ch}
+.see{background:var(--panel);border-radius:12px;padding:10px 14px;margin:8px 0 12px;max-width:70ch}
+.see b{font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.act .ok[aria-pressed=true]{background:var(--greenbg);border-color:var(--green);color:var(--ink)}
+.act .ko[aria-pressed=true]{background:var(--redbg);border-color:var(--red);color:var(--ink)}
+.act .non[aria-pressed=true]{background:var(--panel);border-color:var(--soft);color:var(--ink)}
+.other{font-size:14px;color:var(--soft)}
+textarea{font:inherit;width:100%;max-width:70ch;min-height:74px;margin-top:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);display:block}
+label{font-weight:600;display:block;margin-top:16px}
+[hidden]{display:none!important}
+footer{background:var(--panel);margin-top:36px;padding-block:28px 48px}
+footer ul{padding-inline-start:20px;margin:8px 0 22px;max-width:70ch}
+#sync{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:520px){html{scroll-padding-top:116px}article{scroll-margin-top:0}.row{grid-template-columns:minmax(0,1fr) 154px;gap:8px}.row .cells{gap:3px}.row .cells i{width:14px;height:14px}#bar button{padding-inline:11px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Cahier de test</h1>
+  <p>App « Quiz TEST » du 26 décembre, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
+  <p>Les essais essentiels : <span id="short"></span>.</p>
+  <p>Vingt minutes seulement ? Fais « À l'oreille » et « Wolof seul ». Sur le deuxième téléphone, commence par ces deux parties, l'audio et l'affichage.</p>
+  <nav id="board" aria-label="Les parties du cahier"></nav>
+  <div class="key"><span><span class="cells"><i class="star"></i></span>essentiel</span><span><span class="cells"><i class="ok"></i></span>ça marche</span><span><span class="cells"><i class="ko"></i></span>problème</span><span><span class="cells"><i class="non"></i></span>passé</span></div>
+</div></header>
+<div id="bar"><div class="in">
+  <div class="seg" role="group" aria-label="Téléphone testé"><button id="p-android">Android</button><button id="p-iphone">iPhone</button></div>
+  <button id="f-star">Essentiels seulement</button>
+  <button id="f-todo">Ce qui reste</button>
+  <span id="count" role="status"></span>
+</div></div>
+<main class="in" id="list"></main>
+<footer><div class="in">
+  <h2>Ce que cette app ne permet pas d'essayer</h2>
+  <ul>
+    <li>La mise à jour depuis la 1.4.1, avec les objectifs, les signets et l'audio déjà présents. À faire avec la vraie version, sur la piste de test des stores : c'est l'essai le plus important avant la sortie.</li>
+    <li>L'ouverture des jeux à distance : ici, tout est déjà ouvert.</li>
+    <li>Les statistiques et les rapports de plantage, éteints dans cette app.</li>
+    <li>L'audio corrigé proposé à ceux qui ont une ancienne sourate : il faut avoir gardé un ancien fichier. S'il apparaît quand même dans « Lecteur audio », essaie-le.</li>
+    <li>L'habillage du Ramadan et le rythme par jour de « Comprendre ma prière », visibles seulement pendant le mois.</li>
+    <li>La sauvegarde automatique de Google, qui passe la nuit.</li>
+  </ul>
+  <h2>Ce qui n'est pas encore fait</h2>
+  <ul>
+    <li>Le partage en vidéo ne suit pas « Wolof seul ».</li>
+    <li>« Les mots du Coran » n'est pas commencé.</li>
+    <li>L'anglais du quiz n'a pas été relu : il est ouvert ici, pas dans la vraie version.</li>
+  </ul>
+  <h2>Quand tu as fini</h2>
+  <p>Dis simplement à Claude « lis mes résultats ». Si tu préfères, copie-les et colle-les dans la conversation.</p>
+  <button id="copy">Copier mes résultats</button>
+  <p id="copied" role="status"></p>
+  <textarea id="text" readonly hidden aria-label="Mes résultats"></textarea>
+  <p id="sync" role="status"></p>
+</div></footer>
+<script>
+{
+// id, minutes, essential (1) or not (0), title, steps, what must be seen, phones when only one
+const S=[
+['oreille',"À l'oreille, en wolof","Le plus nouveau : personne ne l'a encore écouté dans l'app.",[
+ ['o1',3,1,"Ouvrir une sourate à l'oreille",["Quiz, puis « Apprendre une sourate ». Si ce n'est pas Al-Humaza (104), touche la grille en haut et choisis-la, puis « Apprendre ses versets ».","Touche « À l'oreille », puis « Télécharger l'audio »."],"Le poids est affiché avant. Le pourcentage avance, puis la page s'ouvre toute seule. Si la sourate est déjà téléchargée, elle s'ouvre tout de suite."],
+ ['o2',4,1,"Chaque voix est celle du bon verset",["Découvre les 9 versets d'Al-Humaza un par un, en lisant le texte pendant l'écoute."],"La récitation, puis la traduction en wolof, sont bien celles du verset affiché. Note le numéro du verset si une voix ne va pas."],
+ ['o3',2,1,"Traduction seule",["Touche « Traduction seule » sur plusieurs versets."],"Aucun mot en arabe, et le premier mot en wolof n'est pas coupé."],
+ ['o4',4,1,"Les deux sortes de questions",["Touche « Je suis prêt » et réponds jusqu'au bout de l'étape.","Pour « Quelle est sa traduction en wolof ? », écoute les trois voix avant de choisir."],"« Quel verset est traduit ici ? » et « Quelle est sa traduction en wolof ? » se comprennent sans aide. À la fin : « Étape 1 apprise ! »."],
+ ['o5',1,0,"Se tromper exprès",["Donne une mauvaise réponse, puis continue."],"Tu peux réécouter la bonne réponse et la tienne. Le verset revient un peu plus tard."],
+ ['o6',1,1,"La voix s'arrête quand tu pars",["Pendant que la voix parle, réponds et passe à la suite. Recommence en fermant la page."],"La voix se coupe tout de suite, dans les deux cas."],
+ ['o7',4,0,"Une longue sourate",["Fais la même chose avec Ya-Sin (36), environ 14 Mo."],"L'attente est supportable, la page s'ouvre vite et la liste des étapes ne saute pas."],
+ ['o8',2,0,"Sans connexion",["Mode avion, puis rouvre Al-Humaza à l'oreille."],"Tout marche comme avec une connexion."],
+ ['o9',2,0,"Un appel pendant une question",["Fais-toi appeler pendant que la voix parle, puis raccroche."],"La voix s'arrête pendant l'appel et tu peux la relancer après."]]],
+['wolof',"« Wolof seul »","Écouter la traduction sans la récitation en arabe, partout dans l'app.",[
+ ['w1',1,1,"Allumer le réglage",["Paramètres, « Paramètres du Coran », puis la liste des auteurs de tafsir.","Sous Imam Sarr, allume « Wolof seul »."],"L'interrupteur se voit bien et sa phrase est claire."],
+ ['w2',3,1,"Écouter une sourate",["Écoute une sourate de ton choix, au moins cinq versets de suite."],"Seulement du wolof. Les versets s'enchaînent sans trou, et le bon verset est mis en valeur."],
+ ['w3',2,0,"Changer pendant l'écoute",["Dans le lecteur plein écran, touche le petit bouton « Wolof seul », plusieurs fois.","Recommence en pause."],"Le verset en cours reprend à son début, dans l'autre mode. En pause, il reste en pause."],
+ ['w4',1,0,"Un seul verset",["Dans une sourate, ouvre « Écouter » sur un verset, choisis « Ce verset », puis « Lire 1 verset en wolof »."],"Un seul verset est lu, puis la lecture s'arrête."],
+ ['w5',2,0,"Des versets difficiles",["Écoute la sourate 98, versets 5, 6 et 8 : l'imam y revient à l'arabe au milieu."],"Pas d'arabe, et pas de coupure bizarre entre les morceaux."],
+ ['w6',1,0,"Petit lecteur et notification",["Laisse l'écoute tourner, reviens à l'accueil, puis regarde la notification ou l'écran verrouillé."],"« Wolof seul » est écrit dans les deux."],
+ ['w7',2,1,"Revenir comme avant",["Ferme complètement l'app et rouvre-la : le réglage est gardé.","Éteins-le et relance la sourate."],"L'arabe puis le wolof sont de retour, comme dans l'app publiée."]]],
+['apprendre',"Apprendre une sourate","Les médailles, la prière et les numéros. La médaille demande de revenir demain.",[
+ ['m1',2,1,"Comprendre ma prière",["Accueil du quiz, « Comprendre ma prière »."],"Onze sourates, et un bouton pour commencer. Après l'essai suivant, la barre a avancé."],
+ ['m2',5,1,"Une étape en lisant",["Dans cette liste, ouvre An-Nas, puis « En lisant ».","Lis les versets, « Je suis prêt », réponds jusqu'au bout."],"« Étape 1 apprise ! », puis « Reviens demain ». Aucune médaille le jour même."],
+ ['m3',1,0,"Écouter la récitation",["Pendant la découverte, écoute un verset."],"C'est le bon verset, et le son part vite."],
+ ['m4',2,0,"S'arrêter au milieu",["Quitte pendant une série de questions, ferme l'app, puis reviens."],"Tu reprends l'étape, et ce que tu savais déjà est gardé."],
+ ['m5',1,0,"Une très longue sourate",["Ouvre Al-Baqara depuis « Les 114 sourates »."],"La liste des étapes s'ouvre vite, et les étapes ont une bonne longueur."],
+ ['m6',3,1,"Les numéros",["« Les 114 sourates », « Apprendre · Sourates 1 à 6 », puis réponds jusqu'au bout."],"« Sourates 1 à 6 apprises ! ». Elles seront à confirmer demain."],
+ ['m7',1,0,"La fiche d'une sourate",["Touche une case des 114 sourates.","Essaie « Trouver le sens de son nom », puis « Lire et écouter le tafsir »."],"La question porte sur la bonne sourate, et la lecture s'ouvre au bon endroit."]]],
+['jour',"Question du jour et récits","",[
+ ['q1',2,1,"Le rappel quotidien",["À faire avant la question du jour : sinon, le rappel n'arrive que demain.","Réglages du quiz (la roue), « Rappel quotidien ». Prends le prochain moment : 6 h 30, 13 h ou 20 h 30. Ferme l'app."],"La notification arrive, avec jusqu'à une heure de retard sur Android. La toucher ouvre la question du jour."],
+ ['q2',2,1,"La question du jour",["Ouvre-la depuis l'accueil de l'app et réponds."],"La carte de l'accueil dit « C'est fait pour aujourd'hui », et le jour est compté dans le quiz."],
+ ['q3',8,1,"Finir le récit d'Adam",["« Récits du Coran », Adam, toutes les manches.","À la fin, « Recevoir ma médaille »."],"Les étoiles et le bilan sont justes, la médaille apparaît dans « Mes médailles »."],
+ ['q4',2,1,"Partager la médaille",["« Partager ma médaille », puis « Partager l'image » vers WhatsApp."],"L'image arrive entière, nette, avec le texte."],
+ ['q5',1,0,"Un coup de pouce",["Sur une question, « Retirer une réponse », puis « Voir le verset »."],"Une réponse disparaît, le verset s'affiche, et le bilan compte « avec un indice »."],
+ ['q6',1,0,"Faire une pause",["Quitte une manche au milieu, puis reviens."],"Tu reprends à la même question."],
+ ['q7',1,0,"Manche rapide",["Joue une manche rapide."],"Trois questions, puis un bilan."],
+ ['q8',1,0,"Signaler une erreur",["Sous un résultat, « Signaler une erreur »."],"Le message s'ouvre déjà rempli, avec la question. Pas besoin de l'envoyer."],
+ ['q9',4,1,"Après l'écoute",["Dans « Sourates », écoute au moins cinq versets de suite jusqu'au bout, lecteur ouvert.","Touche « Répondre » sur la carte."],"La carte « Après l'écoute » arrive, et les deux questions portent sur les versets entendus."]]],
+['recitation',"Devine et Mémorisation","Avec un casque, puis sans.",[
+ ['d1',4,1,"Devine la sourate, à l'écoute",["Joue une série en « Écouter »."],"Pas de basmala avant l'extrait, pas de blanc entre deux versets."],
+ ['d2',2,0,"Devine, en silence",["Joue quelques questions en « Lire en silence »."],"L'arabe se lit bien, sans aucun son."],
+ ['d3',1,0,"Débrancher le casque",["Débranche-le pendant un extrait."],"Le son s'arrête, il ne passe pas sur le haut-parleur."],
+ ['d4',1,0,"Devine sans connexion",["Mode avion, puis lance un extrait pas encore téléchargé."],"« Continuer en lecture ? » est proposé, et tes réponses sont gardées."],
+ ['d5',4,1,"Une partie de Mémorisation",["Choisis une sourate que tu connais, 10 questions, niveau Normal."],"Les bonnes réponses sont justes, et le bilan donne un pourcentage par sourate."],
+ ['d6',2,0,"Le niveau Pièges",["Même zone, niveau « Pièges »."],"Les propositions se ressemblent vraiment, mais une seule est juste."],
+ ['d7',3,0,"Un juz sans connexion",["Télécharge un juz, passe en mode avion, joue et écoute."],"Tous les versets de ce juz se lisent."],
+ ['d8',1,0,"La place utilisée",["Réglages du quiz, « Hors connexion », « Gérer »."],"Les tailles sont justes, et « Vider le cache audio » les remet à zéro."]]],
+['defi',"Défi et Duel","Il faut une deuxième personne pour le Duel.",[
+ ['f1',3,1,"Défi 3 vies",["Joue jusqu'à perdre tes trois vies. Ferme l'app et reviens."],"Le cœur perdu se voit bien, et ton record est gardé."],
+ ['f2',2,0,"Défi avec le chrono",["Même chose, chrono allumé. Laisse passer le temps une fois."],"15 secondes par question, et le temps écoulé coûte une vie."],
+ ['u1',8,1,"Un duel complet",["Téléphone à plat, 10 questions en « Tout mélanger ».","Répondez une fois en même temps."],"Les deux réponses sont prises, la moitié haute se lit bien, 20 secondes suffisent."],
+ ['u2',1,0,"Le duel en pause",["Quitte l'app au milieu d'une question, puis reviens."],"« Duel en pause », et le chrono était arrêté."]]],
+['rappels',"Rappels et invocations","",[
+ ['r1',2,1,"Le rappel du jour",["Accueil de l'app, « Ton rappel du jour ». Glisse vers le haut plusieurs fois."],"L'arabe, la traduction et la référence se lisent bien, même sur un long verset."],
+ ['r2',2,0,"Écouter",["« Écouter », puis « Tafsir wolof »."],"C'est le bon verset, dans les deux cas."],
+ ['r3',1,0,"Garder un rappel",["« Garder », puis ouvre « Mes rappels ». Retire-le."],"Il apparaît, puis disparaît."],
+ ['r4',1,0,"Partager un rappel",["« Partager », « Partager l'image », vers WhatsApp."],"L'image et les liens des stores arrivent."],
+ ['r5',1,0,"Les invocations",["Onglet « Invocations », choisis un thème."],"Les cartes restent dans le thème choisi."],
+ ['r6',1,0,"Sans connexion",["Mode avion, réécoute un rappel déjà entendu."],"Il se lit sans connexion."]]],
+['lecture',"Accueil et lecture","",[
+ ['h1',2,1,"La nouvelle page d'accueil",["Regarde-la, puis ouvre chaque bouton une fois."],"Chaque bouton mène au bon endroit, et tu trouves vite ce que tu cherches."],
+ ['h2',1,1,"Reprendre la lecture",["Ouvre une page du Mushaf, reviens à l'accueil, touche « Reprendre »."],"Tu reviens à la même page."],
+ ['h3',2,1,"Lire sans objectif",["Sans objectif suivi, reste une minute sur une page, puis tourne."],"« 1 page aujourd'hui » en bas, et une coche sur la page."],
+ ['h4',1,0,"Tourner vite",["Feuillette une dizaine de pages."],"Elles ne sont pas comptées, et rien ne te dérange."],
+ ['h5',1,0,"Ma lecture",["Dans le Mushaf, bouton « Lecture », puis « Ma lecture »."],"La carte « Aujourd'hui » est juste. La lecture libre et les objectifs ont deux couleurs."],
+ ['h6',2,1,"Lire avec un objectif",["Crée un objectif, ou reprends le tien. Lis une page."],"Elle avance dans l'objectif, comme avant."]]],
+['audio',"L'audio de l'app","À faire surtout sur l'iPhone : le son au lancement a changé.",[
+ ['a1',1,1,"Ne pas couper la musique",["Musique ou podcast en cours, ferme complètement l'app et ouvre-la."],"L'autre audio continue."],
+ ['a2',1,1,"Lancer un tafsir",["Toujours avec la musique, lance un tafsir."],"La musique s'arrête, le tafsir part sans attente gênante, la première fois aussi."],
+ ['a3',3,1,"Écran verrouillé",["Verrouille pendant une courte sourate. Essaie pause et lecture, puis laisse finir."],"Les boutons marchent, et la sourate suivante s'enchaîne."],
+ ['a4',2,0,"Un appel pendant le tafsir",["Fais-toi appeler, puis raccroche."],"Il se met en pause, puis reprend."],
+ ['a5',1,0,"Débrancher le casque",["Débranche-le pendant un tafsir."],"Il se met en pause."],
+ ['a6',2,0,"Télécharger, puis supprimer",["Télécharge une sourate, écoute-la en mode avion, puis supprime-la."],"Le téléchargement, l'écoute et la suppression marchent."]]],
+['sauvegarde',"Sauvegarde de la progression","À faire après les autres : la progression du second téléphone est remplacée.",[
+ ['s1',4,1,"De l'Android vers l'iPhone",["Sur l'Android : Paramètres, « Sauvegarde de ma progression », « Sauvegarder ma progression ». Envoie-toi le fichier.","Sur l'iPhone, même page : « Restaurer un fichier »."],"Les deux dates sont affichées avant de remplacer. L'iPhone retrouve les médailles, les objectifs et les signets de l'Android.",'android'],
+ ['s2',4,1,"De l'iPhone vers l'Android",["Réponds à quelques questions sur l'iPhone, puis fais le chemin inverse."],"L'Android retrouve tout, avec les nouvelles réponses.",'iphone'],
+ ['s3',1,0,"Un mauvais fichier",["« Restaurer un fichier », et choisis une photo ou un PDF, si le téléphone le permet."],"Un message l'explique, et rien n'a changé."]]],
+['confort',"Confort et affichage","",[
+ ['c1',2,1,"Les animations",["Ouvre plusieurs jeux, donne une bonne et une mauvaise réponse."],"C'est fluide, sans attente. Toucher l'écran passe à la suite."],
+ ['c2',3,1,"Thème sombre",["Paramètres, thème sombre. Ouvre chaque jeu une fois."],"Tous les textes se lisent bien."],
+ ['c3',2,0,"Les sons",["Réglages du quiz, allume « Sons ». Réponds juste, puis faux.","Mets le téléphone en silencieux."],"Éteints au départ, agréables une fois allumés, muets en silencieux."],
+ ['c4',1,0,"Les vibrations",["Réponds juste, puis faux. Éteins « Vibrations » et recommence."],"Elles se sentent, puis s'arrêtent."],
+ ['c5',2,0,"Très grand texte",["Mets la taille de texte du téléphone au maximum. Ouvre l'accueil du quiz, une question, un duel."],"Rien n'est coupé, rien ne se chevauche."],
+ ['c6',3,0,"Lecteur d'écran",["Allume TalkBack ou VoiceOver. Choisis une réponse, ouvre une case des 114 sourates, essaie « À l'oreille »."],"Tout est annoncé, et la voix de l'imam ne parle pas en même temps."],
+ ['c7',1,0,"Moins d'animations",["Réduis les animations dans les réglages du téléphone, puis ouvre le quiz."],"Il ne reste qu'un simple fondu."],
+ ['c8',2,0,"Anglais et arabe",["Passe l'app en anglais, puis en arabe, et ouvre le quiz."],"En anglais, le quiz suit. En arabe, il reste en français et le dit. Rien ne déborde."],
+ ['c9',1,1,"Partager l'application",["Paramètres, « Partager l'application », envoie-la-toi sur WhatsApp."],"L'aperçu apparaît, et le lien mène au bon store."]]],
+['ancien',"Ce qui marchait déjà","Une version qui ajoute autant peut abîmer l'ancien : un contrôle rapide.",[
+ ['k1',2,1,"Lire et retrouver",["Ouvre une sourate, mets un signet, cherche un mot, puis rouvre le signet."],"La recherche trouve, et le signet ouvre le bon verset."],
+ ['k2',3,1,"Partager un verset",["Partage un verset en image, puis en vidéo."],"L'image et la vidéo arrivent sur WhatsApp, avec le son."],
+ ['k3',2,0,"Rappel de lecture",["Dans un objectif, règle un rappel dans quelques minutes. Laisse aussi le rappel du quiz allumé."],"Il arrive à l'heure, et celui du quiz arrive toujours aussi."],
+ ['k4',1,0,"Réglages gardés",["Change le thème et la taille du texte arabe, ferme l'app, rouvre-la."],"Tes choix sont gardés."],
+ ['k5',1,0,"Soutenir le projet",["Ouvre la page si elle est proposée, sans payer."],"Elle s'affiche normalement."]]],
+['demain',"Le lendemain","À partir du jour suivant : c'est là que les médailles arrivent.",[
+ ['j1',2,1,"Confirmer en lisant",["« Comprendre ma prière », An-Nas, « Confirmer mes versets »."],"La médaille arrive : la pièce tourne, les confettis tombent."],
+ ['j2',2,1,"Confirmer à l'oreille",["Al-Humaza, « À l'oreille », « Confirmer mes versets »."],"La médaille dit « Apprise à l'oreille, en wolof »."],
+ ['j3',2,1,"Confirmer les numéros",["« Les 114 sourates », « Confirmer mes numéros »."],"Le clavier de l'app s'ouvre, et les sourates rejoignent ta collection."],
+ ['j4',2,1,"La révision",["Ouvre la révision depuis l'accueil du quiz."],"Les questions ratées hier reviennent, et « Terminer » reste visible à la fin."],
+ ['j5',1,0,"Mes performances",["Ouvre « Mes performances », le calendrier et « Tous mes chiffres »."],"Les deux jours et les nombres de questions sont justes."],
+ ['j6',1,0,"Nouvelle question du jour",["Ouvre l'app le matin."],"Une nouvelle question attend."]]],
+['fin',"Pour finir","Le tout dernier essai : il efface ta progression du quiz.",[
+ ['x1',1,0,"Tout recommencer",["Réglages du quiz, « Recommencer à zéro »."],"Le quiz repart de zéro. Ta lecture, tes objectifs et tes signets sont toujours là."]]],
+];
+const A=[['v1',"À l'oreille ou en lisant : qu'est-ce que tu préfères ? Et tes proches ?"],['v2',"Une médaille en deux jours : bon rythme, ou trop long ?"],['v3',"Les animations : trop, pas assez, ou bien ?"],['v4',"Quel texte ou quel bouton n'était pas clair ?"],['v5',"Quels jeux ouvrir en premier ? Lesquels garder fermés ?"]];
+const $=i=>document.getElementById(i),nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»:?!;])/g,'\u00a0$1'),mk=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=nb(t);return e};
+const PH={android:'Android',iphone:'iPhone'},ET={ok:'Ça marche',ko:'Problème',non:'Passer'},SAID={ok:'ça marche',ko:'problème',non:'passé'};
+const tests=S.flatMap(s=>s[3].map(t=>({sec:s[0],id:t[0],min:t[1],star:!!t[2],t:t[3],steps:t[4],see:t[5],only:t[6]})));
+const KEY='cahier-de-test-1';
+let st={r:{},wait:{},phone:/iPhone|iPad/.test(navigator.userAgent)?'iphone':'android',star:true,todo:false};
+let db=null,ready=false,stale=false;
+const load=o=>{if(o&&typeof o==='object')st={...st,...o,r:{...st.r,...o.r},wait:{...st.wait,...o.wait}}};
+try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(_){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
+const at=(p,id)=>st.r[p+'-'+id]||{};
+const mine=t=>!t.only||t.only===st.phone;
+const shown=t=>mine(t)&&(!st.star||t.star)&&(!st.todo||!at(st.phone,t.id).etat);
+
+const timers={},busy={};
+const say=t=>$('sync').textContent=t;
+async function push(k){
+  if(!db||!ready||busy[k]||!st.wait[k])return;
+  busy[k]=true;const sent=st.wait[k],v=st.r[k]||{};
+  try{await db.doc('resultats/'+k).set({etat:v.etat||'',note:v.note||'',le:v.le||''});if(st.wait[k]===sent)delete st.wait[k];stale=false}
+  catch(_){stale=true}
+  busy[k]=false;keep();
+  say(stale?"Résultats gardés sur cet appareil. L'envoi reprendra dès que possible.":'Résultats enregistrés, visibles sur tes autres appareils.');
+  if(st.wait[k]&&!stale)push(k);
+}
+function save(k,patch,slow){
+  st.r[k]={...st.r[k],...patch,le:new Date().toISOString()};st.wait[k]=Date.now()+Math.random();keep();
+  clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),slow?900:0);
+}
+
+const cards={};
+function card(t){
+  const e=mk('article');e.id='t-'+t.id;
+  if(t.star)e.append(mk('div','tag','Essentiel'));
+  e.append(mk('h3','',t.t));
+  const ol=mk('ol');ol.append(...t.steps.map(s=>mk('li','',s)));e.append(ol);
+  const see=mk('p','see');see.append(mk('b','','Tu dois voir : '),nb(t.see));e.append(see);
+  const act=mk('div','act');act.setAttribute('role','group');act.setAttribute('aria-label',t.t);
+  const b={};
+  for(const k in ET){b[k]=mk('button',k,ET[k]);b[k].id=k+'-'+t.id;b[k].onclick=()=>{const p=st.phone+'-'+t.id,was=st.r[p]?.etat;save(p,{etat:was===k?'':k});paint();if(k==='ko'&&was!==k)note.focus()};act.append(b[k])}
+  const other=mk('span','other');act.append(other);
+  const add=mk('button','','Ajouter une remarque');add.id='add-'+t.id;add.onclick=()=>{note.hidden=false;add.hidden=true;note.focus()};act.append(add);
+  const note=mk('textarea');note.id='note-'+t.id;note.placeholder="Ce qui ne va pas, la sourate, le numéro du verset…";note.setAttribute('aria-label','Remarque : '+t.t);
+  note.oninput=()=>save(st.phone+'-'+t.id,{note:note.value},true);
+  e.append(act,note);
+  cards[t.id]={e,b,other,note,add};return e;
+}
+for(const [id,t,lead,list] of S){
+  const s=mk('section');s.id=id;s.append(mk('h2','',t),mk('p','time'));if(lead)s.append(mk('p','lead',lead));
+  s.append(...tests.filter(x=>x.sec===id).map(card));$('list').append(s);
+  const a=mk('a','row');a.href='#'+id;a.append(mk('span','',t),mk('div','cells'));$('board').append(a);
+}
+const avis=mk('section');avis.id='avis';avis.append(mk('h2','','Ton avis'),mk('p','lead','Quelques mots suffisent, quand tu auras un peu joué.'));
+for(const [id,q] of A){const l=mk('label','',q),n=mk('textarea');n.id='note-'+id;l.htmlFor=n.id;n.oninput=()=>save('avis-'+id,{note:n.value},true);avis.append(l,n);cards[id]={note:n,avis:true}}
+$('list').append(avis);
+
+const put=(n,v)=>{if(document.activeElement!==n&&n.value!==v)n.value=v};
+function paint(){
+  for(const p in PH)$('p-'+p).setAttribute('aria-pressed',st.phone===p);
+  $('f-star').setAttribute('aria-pressed',st.star);$('f-todo').setAttribute('aria-pressed',st.todo);
+  for(const t of tests){
+    const c=cards[t.id],v=at(st.phone,t.id),op=st.phone==='android'?'iphone':'android',o=at(op,t.id).etat;
+    c.e.hidden=!shown(t)&&!(mine(t)&&c.e.contains(document.activeElement));
+    for(const k in ET)c.b[k].setAttribute('aria-pressed',v.etat===k);
+    c.other.textContent=!t.only&&o?PH[op]+' : '+SAID[o]:'';
+    put(c.note,v.note||'');
+    const open=v.etat==='ko'||!!v.note||document.activeElement===c.note;c.note.hidden=!open;c.add.hidden=open;
+  }
+  for(const [id] of A)put(cards[id].note,st.r['avis-'+id]?.note||'');
+  S.forEach(([id],i)=>{
+    const all=tests.filter(t=>t.sec===id&&mine(t)),vis=all.filter(t=>!cards[t.id].e.hidden),m=vis.reduce((n,t)=>n+t.min,0),s=$(id);
+    s.hidden=!vis.length;s.querySelector('.time').textContent='Environ '+m+' min';
+    const cells=$('board').children[i].lastChild;
+    cells.replaceChildren(...all.map(t=>mk('i',(at(st.phone,t.id).etat||'')+(t.star?' star':''))));
+    const done=all.filter(t=>at(st.phone,t.id).etat).length;$('board').children[i].setAttribute('aria-label',S[i][1]+', '+done+' sur '+all.length);
+  });
+  const pool=tests.filter(t=>mine(t)&&(!st.star||t.star)),done=pool.filter(t=>at(st.phone,t.id).etat).length;
+  $('count').textContent=done+' sur '+pool.length;
+  const es=tests.filter(t=>mine(t)&&t.star),day=es.filter(t=>t.sec!=='demain'),h=n=>{const q=Math.round(n/5)*5;return q<60?q+' min':Math.floor(q/60)+' h'+(q%60?' '+String(q%60).padStart(2,'0'):'')},sum=l=>l.reduce((n,t)=>n+t.min,0);
+  $('short').textContent=es.length+' par téléphone, environ '+h(sum(day))+' le premier jour et '+sum(es.filter(t=>t.sec==='demain'))+' min le lendemain';
+}
+for(const p in PH)$('p-'+p).onclick=()=>{document.activeElement?.blur?.();st.phone=p;keep();paint()};
+$('f-star').onclick=()=>{st.star=!st.star;keep();paint()};
+$('f-todo').onclick=()=>{st.todo=!st.todo;keep();paint()};
+$('board').onclick=e=>{const a=e.target.closest('a');if(a&&$(a.hash.slice(1)).hidden){st.star=false;st.todo=false;keep();paint()}};
+
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+function text(){
+  const out=['Cahier de test, app « Quiz TEST » du 26 décembre'];
+  for(const p in PH){
+    const l=tests.filter(t=>!t.only||t.only===p),by=k=>l.filter(t=>at(p,t.id).etat===k);
+    out.push('',PH[p].toUpperCase()+' : '+by('ok').length+' ça marche, '+pl(by('ko').length,'problème')+', '+pl(by('non').length,'passé')+', '+l.filter(t=>!at(p,t.id).etat).length+' à faire');
+    for(const t of l){const v=at(p,t.id);if(v.etat==='ko'||v.note)out.push('- '+t.id+' '+t.t+(v.etat?' ('+SAID[v.etat]+')':'')+(v.note?' : '+v.note.trim():''))}
+  }
+  const v=A.filter(([id])=>st.r['avis-'+id]?.note?.trim());
+  if(v.length)out.push('','AVIS',...v.map(([id,q])=>'- '+q+' '+st.r['avis-'+id].note.trim()));
+  return out.join('\n');
+}
+$('copy').onclick=async()=>{const t=text(),z=$('text');z.value=t;z.hidden=false;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copié.'}catch(_){z.focus();z.select();$('copied').textContent='Sélectionne ce texte et copie-le.'}};
+
+paint();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>st);
+if(hot?.ready)hot.ready(d=>{load(d);paint()});
+say('Tes résultats sont gardés sur cet appareil.');
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(_){}
+  if(!db)return;
+  db.collection('resultats').onSnapshot(snap=>{
+    for(const d of snap.docs){if(st.wait[d.id])continue;const v=d.data();st.r[d.id]={etat:['ok','ko','non'].includes(v?.etat)?v.etat:'',note:String(v?.note??''),le:String(v?.le??'')}}
+    // A row removed elsewhere goes away here too, unless it still waits to be sent.
+    if(!snap.metadata?.fromCache){const on=new Set(snap.docs.map(d=>d.id));for(const k in st.r)if(!on.has(k)&&!st.wait[k])delete st.r[k]}
+    keep();paint();
+    if(!snap.metadata?.fromCache&&!ready){ready=true;say('Résultats enregistrés, visibles sur tes autres appareils.');Object.keys(st.wait).forEach(push)}
+  },()=>say('Tes résultats sont gardés sur cet appareil. Copie-les à la fin.'));
+})();
+addEventListener('online',()=>Object.keys(st.wait).forEach(push));
+}
+</script>
+</body>
+</html>
