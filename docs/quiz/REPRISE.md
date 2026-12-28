@@ -79,7 +79,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
   - un long rappel ne laissait pas passer à la carte suivante, et « Gardé » restait après un retrait dans « Mes rappels » (`08c7f0e`) ;
   - la carte « Après l'écoute » ne se montre plus que sur sa propre sourate ; sinon elle attend sur l'accueil du quiz (`118b4bf`) ;
   - thème sombre : sur une surface, un texte ou une icône prend `primaryInk`, `errorInk` ou `quietInk` (`readable_inks.dart`), jamais `primary`, `error` ou `outline`, faits pour les fonds et les bordures (`43dec81`).
-- Regardé sur l'émulateur Android (temps, rappels, thème sombre) ; la carte « Après l'écoute » n'est vérifiée que par son test. Pas encore dans la « Quiz TEST » des deux téléphones, qui est reconstruite et prête à installer.
+- Nouvelle « Quiz TEST » installée le 28/12 à 6 h 02 sur l'iPhone 13 et le Galaxy A16. Les cinq corrections sont revérifiées sur le Galaxy (« Actif » dans « Mes objectifs » : sur l'émulateur seulement). Cahier : 75 tests sur 107, plus aucun problème, 32 à faire. L'iPhone n'est pas testé.
 - Vu, pas corrigé : en très grand texte, « Partager » se coupe en deux sous son rond dans les rappels.
 
 ### 27/12/2026 (nuit) · Claude Code (Opus 5.6) · écouter sans télécharger, E2 à E5

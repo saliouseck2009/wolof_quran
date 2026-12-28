@@ -74,7 +74,7 @@ footer ul{margin:8px 0 22px;max-width:70ch}
 <body>
 <header><div class="in">
   <h1>Cahier de test</h1>
-  <p>App « Quiz TEST » du 27 décembre au soir, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
+  <p>App « Quiz TEST » du 28 décembre au matin, sur l'Android et sur l'iPhone. Elle est installée à côté de Coran Wolof et ne touche pas à ses données.</p>
   <p>Les essais essentiels : <span id="short"></span>.</p>
   <p>Pour chaque test : prépare, fais les étapes, puis compare avec « Ça marche si ». Touche « Ça marche » ou « Problème ». En cas de doute, touche « Problème » et écris ce que tu as vu, même en deux mots.</p>
   <p>Commence par « Écouter sans télécharger », puis « Plusieurs récitateurs », sur les deux téléphones.</p>
@@ -353,7 +353,7 @@ $('board').onclick=e=>{const a=e.target.closest('a');if(a&&$(a.hash.slice(1)).hi
 
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 function text(){
-  const out=['Cahier de test, app « Quiz TEST » du 27 décembre'];
+  const out=['Cahier de test, app « Quiz TEST » du 28 décembre'];
   for(const p in PH){
     const l=tests.filter(t=>!t.only||t.only===p),by=k=>l.filter(t=>at(p,t.id).etat===k);
     out.push('',PH[p].toUpperCase()+' : '+by('ok').length+' ça marche, '+pl(by('ko').length,'problème')+', '+pl(by('non').length,'passé')+', '+l.filter(t=>!at(p,t.id).etat).length+' à faire');
