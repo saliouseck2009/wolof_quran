@@ -266,12 +266,28 @@ void main() {
     phone.playing = false;
   });
 
+  /// A verse being saved when its download is cancelled is still written: it
+  /// must not land in the folder of the next test.
+  Future<void> untilNothingIsWritten() async {
+    String written() => [
+      for (final file in root.listSync(recursive: true))
+        '${file.path} ${file.statSync().size}',
+    ].join('\n');
+    var before = written();
+    for (var quiet = 0, i = 0; quiet < 4 && i < 100; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+      final now = written();
+      quiet = now == before ? quiet + 1 : 0;
+      before = now;
+    }
+  }
+
   tearDown(() async {
     await player.stop();
     await listening.dispose();
     await cache.dispose();
     await fetcher.dispose();
-    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await untilNothingIsWritten();
     messenger.setMockMethodCallHandler(pathProvider, null);
     root.deleteSync(recursive: true);
   });
