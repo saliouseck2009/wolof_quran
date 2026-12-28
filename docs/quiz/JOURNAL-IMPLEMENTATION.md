@@ -828,6 +828,36 @@ Installée sur l'iPhone 13 et le Galaxy A16, par-dessus la précédente. La basc
 - Défaut trouvé et corrigé le même jour, déjà là avant : sur Android, quitter le plein écran avec le retour du téléphone laissait l’état « plein écran », et le petit lecteur ne revenait pas. La page elle-même (`PopScope`, `surah_fullscreen_player.dart`) prévient maintenant, quelle que soit la façon de la quitter. « Quiz TEST » reconstruite à 22 h 38 et installée par-dessus l’ancienne sur l’iPhone 13 et le Galaxy A16 ; elle s’ouvre sur les deux.
 - `docs/CONFIG-GIST.md` : tous les champs du Gist, leurs valeurs et les erreurs courantes. `enabled` (soutien) est lu mais ne sert à rien. Les champs inconnus sont ignorés, d’où les `_aide…` proposés à la place des commentaires.
 
+## Al-Husary depuis Quran Foundation (28/12)
+
+Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3 et Q4 faites, **rien n'est publié**. Arrêt avant Q5.
+
+### Q2 : le wolof au format d'Al-Husary
+
+- `recitateurs/preparer.py` : une deuxième série, `wolof-imamsarr-22k`, 114 archives, 22 kHz stéréo, au volume d'Al-Husary, avec 0,3 s de silence au début. Elle reste sur le Mac (dossier ignoré par Git).
+- Quatre versets d'Al-Husary ont un autre format (6:134, 6:158, 26:227, 52:49) : leur wolof aussi.
+- **Règles à tenir** : les copies d'Al-Husary sur le Mac (`sources/husary`, `fichiers/husary+wolof`, `pages/ecoute-husary.html`) s'effacent avant le 4 janvier. Ne jamais passer `verifier.py` dessus : leurs règles interdisent d'utiliser les récitations avec un modèle.
+- **À écouter par Saliou avant de publier** : `pages/ecoute-husary.html`, dix versets.
+
+### Q3 : les règles dans l'app
+
+- `RecitationKeeper` (`data/datasources/recitation_keeper.dart`) les applique toutes : sept jours, versets et voix retirés, adresses changées, fichiers collés. Il passe à l'ouverture, au retour dans l'app, et avant chaque lecture (`beforePlaying`). Ce qui est en train de jouer attend la fin.
+- `RecitationServiceDataSource` demande à notre serveur une fois par jour, une heure après un échec. Adresse : `--dart-define=RECITATION_SERVICE_URL`, sinon `recitation_service_url` du Gist, sinon le vrai serveur.
+- **Rien n'est effacé pour un simple retard sans redemander juste avant** : le serveur, puis le site audio. Seul un téléphone qui a internet peut être en retard ; hors ligne, tout reste.
+- La question « Garder les sourates que vous écoutez ? » vient une fois, à la première écoute. La fermer vaut non. La réponse se change dans les réglages du Coran.
+- Une voix retirée par le serveur se comporte comme une voix retirée du catalogue : retour à Imam Sarr. Le wolof, qui est à nous, reste.
+- Vidéos : récitateur et crédit sur l'image, et le fichier est effacé après le partage, au plus tard au lancement suivant (`SharedVideos`).
+- **Une nouvelle voix de Quran Foundation** : l'ajouter dans `_wolofSeries` (`audio_mode.dart`), avec la série de wolof à son format.
+- Tests : `recitation_keeper_test.dart`, un par règle.
+
+### Q4 : le quiz
+
+- Al-Husary partout, plus aucun autre site. Mêmes règles et même réglage que le reste : « Garder les versets écoutés » est la réponse donnée pour toute l'app, et vaut non au départ. Les extraits de Devine suivent aussi les sept jours ; seuls les juz téléchargés exprès restent.
+- `QuizRecitations` relie le cache du quiz au `RecitationKeeper`. La base ne change pas : `source` contient maintenant l'adresse du fichier. Les anciens fichiers de Basfar s'effacent au premier lancement.
+- **Essayé sur un émulateur Android**, avec un serveur local et l'horloge avancée : huit jours, verset retiré, voix retirée, pour l'app et pour le quiz. Deux défauts trouvés et corrigés, avec leur test pour le second : le ménage du quiz attendait la fin des téléchargements, et des versets en route au moment du retrait restaient. Pas essayé : iPhone, vrai serveur, vrais téléphones.
+- **Un juz pèse environ 40 Mo au lieu de 15**, une partie de Devine 2,3 Mo au lieu de 1. Avec le contenu encore en ligne, l'app affiche une taille estimée.
+- Contenu `20261228-3cbea9f7` construit, **pas publié**. Il n'a plus les données de Basfar : le publier seulement quand les « Quiz TEST » d'avant le 28/12 sont remplacées, elles n'auraient plus de son.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

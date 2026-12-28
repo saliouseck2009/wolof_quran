@@ -1,6 +1,6 @@
 # Les récitateurs depuis Quran Foundation
 
-**Validé par Saliou le 28/12/2026.** Q0 faite le jour même, rien n'est codé.
+**Validé par Saliou le 28/12/2026.** Q0, Q2, Q3 et Q4 faites le jour même, rien n'est publié : ni le wolof, ni le catalogue, ni le contenu du quiz. Prochaine étape : Q5.
 
 ## Décisions de Saliou (28/12)
 
@@ -46,7 +46,7 @@ Mesuré le 28/12, 2:3 : en préparant **notre** wolof au format de la voix, les 
 
 | Voix | Format (versets mesurés) | Wolof à préparer |
 | --- | --- | --- |
-| Al-Husary | 22 kHz stéréo, 64 kbit/s (40 versets) | une série à ce format |
+| Al-Husary | 22 kHz stéréo, 64 kbit/s, sauf quatre versets en 44 kHz, 128 kbit/s : 6:134, 6:158, 26:227 et 52:49 (les 6 236 regardés) | une série à ce format |
 | Les cinq autres | 44 kHz stéréo, 128 ou 192 kbit/s (1 verset chacun, à contrôler) | une seule série pour les cinq |
 
 - L'app retire l'en-tête et les étiquettes de leurs fichiers avant de coller, sinon la durée est fausse.

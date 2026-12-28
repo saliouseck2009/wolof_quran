@@ -64,7 +64,7 @@ Crée des pages dans `build/relecture/`, à ouvrir sur un téléphone ou un ordi
 | `memorisation` | `devine/index-versets.json` | Index des 6 236 versets (juz, hizb, quart, page, versets semblables) |
 | `rappels` | `rappels/rappels_v2.json` | 499 cartes de rappels |
 | `invocations` | `rappels/duaas_v2.json` | 71 invocations du Coran |
-| `audio` | `audio/recitateurs.json`, `audio/packs-basfar.json`, `audio/basfar-32-tailles.json` | Récitateurs, lots à télécharger, taille de chaque MP3 |
+| `audio` | `audio/lots.json`, `audio/husary-tailles.json` | Lots à télécharger, taille de chaque MP3 |
 
 Le tout fait environ 0,73 Mo compressé (dont 0,42 Mo pour l'épreuve, à cause de sa traduction française) ; la première version publique (récits, sourates, règles, textes) en demande moins de 0,1 Mo. Le nom d'un pack contient son empreinte (`recits-<hash>.json.gz`) : un pack inchangé n'est pas retéléchargé. `manifest.json` donne la version du contenu, la version minimale de l'app, la liste des packs (fichier, SHA-256, taille) et les retraits.
 
@@ -103,10 +103,10 @@ Les fichiers `PROMPT-*.md` sont les consignes données à l'agent (connecté à 
 
 La récitation ne passe pas par ce dossier : l'app télécharge chaque verset directement (récitation seule, jamais le tafsir).
 
-- Abdallah Basfar, 32 kbps : `https://everyayah.com/data/Abdullah_Basfar_32kbps/SSSAAA.mp3`
-- Secours : `https://cdn.islamic.network/quran/audio/32/ar.abdullahbasfar/N.mp3` (N = position du verset de 1 à 6 236, audio identique)
-- Un fichier n'entre dans le cache qu'une fois sa taille vérifiée (`audio/basfar-32-tailles.json`). Basfar 32 et 64 kbps sont deux enregistrements différents : ne jamais les mélanger.
-- Les MP3 ne sont ni hébergés ni redistribués par Coran Wolof. Détails et conditions d'utilisation : `audio/rapport-audio.md`.
+- Mahmoud Khalil Al-Husary, 64 kbps, chez Quran Foundation : `https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/SSSAAA.mp3`. Aucun autre site en secours.
+- Un fichier n'entre dans le cache que s'il a la taille annoncée par le site. `audio/husary-tailles.json` ne sert qu'à afficher les Mo.
+- Les règles de Quran Foundation valent ici aussi (`PROPOSITION-QURAN-FOUNDATION.md`) : un verset écouté est effacé au bout de sept jours, sauf un juz téléchargé exprès ou « Garder ». `QuizRecitations` les applique.
+- Les MP3 ne sont ni hébergés ni redistribués par Coran Wolof. `audio/rapport-audio.md` et les `PROMPT-*` racontent l'ancien choix (Basfar, EveryAyah), abandonné le 28/12.
 
 ## Reste à faire
 

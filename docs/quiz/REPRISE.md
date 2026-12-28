@@ -71,6 +71,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (midi) · Claude Code (Opus 5.6) · Al-Husary, Q2 à Q4 codées
+
+- Le wolof au format d'Al-Husary est prêt sur le Mac, l'app et le quiz lisent Al-Husary chez Quran Foundation et suivent leurs règles. Journal, « Al-Husary depuis Quran Foundation ». **Rien n'est publié ni poussé, rien n'est installé sur les téléphones.**
+- Tout effacement d'un fichier de Quran Foundation passe par `RecitationKeeper` ; pour le quiz, par `QuizRecitations`. Ne pas en écrire un autre.
+- **Prochaine étape : Q5**, sur demande de Saliou : une « Quiz TEST », et le cahier de test à réécrire pour Al-Husary.
+- Attendent l'accord de Saliou : publier la série `wolof-imamsarr-22k`, ajouter les deux entrées du catalogue, republier le contenu du quiz, ouvrir `audio_separate`.
+- Effacer du Mac les copies d'Al-Husary avant le 4 janvier.
+
 ### 28/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs depuis Quran Foundation, plan validé, Q0 faite
 
 - EveryAyah appartient à Quran Foundation : ses fichiers ne doivent pas être recopiés ailleurs. Saliou garde six voix, lues chez eux, Al-Husary par défaut. Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`, rien n'est codé. Le serveur (Cloudflare, offre gratuite) se discute dans une session à part : `PROPOSITION-SERVEUR-CLOUDFLARE.md`.

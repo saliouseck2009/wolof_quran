@@ -49,7 +49,18 @@ C'est un frein de secours. Normalement, on n'y touche pas.
 
 - Ceux qui écoutent déjà Imam Sarr gardent leur réglage : rien ne change pour eux.
 - Remettre `false` arrête les nouveaux téléchargements. Chacun garde les sourates déjà sur son téléphone.
-- Avant d'ouvrir : la réponse d'EveryAyah, et ton essai sur les deux téléphones.
+- Avant d'ouvrir : la réponse de Quran Foundation, notre petit serveur en marche, et ton essai sur les deux téléphones.
+
+### `recitation_service_url`
+
+L'adresse de notre petit serveur, qui dit à l'app quelles récitations de Quran Foundation ont été retirées ou changées. À écrire seulement si le serveur déménage.
+
+| Valeur | Effet |
+|---|---|
+| absent | l'app demande au vrai serveur, dont l'adresse est dans l'app |
+| une adresse `https://…` | l'app demande à cette adresse |
+
+Une mauvaise adresse fait effacer, au bout de sept jours, les récitations gardées sur les téléphones connectés.
 
 ### `default_reciter`
 

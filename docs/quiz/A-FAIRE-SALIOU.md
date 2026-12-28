@@ -27,10 +27,11 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Message envoyé à EveryAyah** par Saliou le 27/12 : licence, copie sur GitHub, vidéos, téléchargement direct (quiz), pour les neuf voix.
 - [ ] **Envoyer le message à Quran Foundation** (à la fin de `PROPOSITION-QURAN-FOUNDATION.md`), à qui EveryAyah appartient, puis coller la réponse à Claude Code. Remplace la relance d'EveryAyah prévue le 10 janvier.
 - [ ] **Créer le compte développeur Quran Foundation et le compte Cloudflare**, quand l'approche du serveur sera choisie.
-- [ ] **Écouter dix versets d'Al-Husary suivis du nouveau wolof**, quand Claude Code les aura préparés.
+- [ ] **Écouter dix versets d'Al-Husary suivis du nouveau wolof, avant le 4 janvier** : `docs/quiz/recitateurs/pages/ecoute-husary.html`, sur le Mac. Ensuite, dire à Claude Code s'il peut publier ce wolof.
+- [ ] **Compléter la politique de confidentialité** avant la sortie : l'app demande les récitations à Quran Foundation, et une fois par jour à notre petit serveur si elles ont changé. Aucun compte ni identifiant n'est envoyé.
 - [ ] **Essayer Al-Husary sur l'iPhone 13 et le Galaxy A16** avec Al-Baqara, dans une nouvelle « Quiz TEST ». Les cinq autres voix attendent cet essai.
 - [ ] **Ouvrir les récitateurs aux nouveaux utilisateurs** (Coran et wolof séparés), quand tu le décides : dans le Gist, `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. Avant : le serveur en marche, la réponse de Quran Foundation et ton essai sur les deux téléphones. `false` referme ; chacun garde ce qu'il a. Tous les champs du Gist et leurs valeurs : `docs/CONFIG-GIST.md`.
-- [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs et de l'écoute sans télécharger : `preparingAudio`, `mobileData*`, `listening*`, `keptAudio*`, `voiceClosed*`, `listenWithImamSarr` (`lib/l10n/app_ar.arb`).
+- [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs et de l'écoute sans télécharger : `preparingAudio`, `mobileData*`, `listening*`, `keptAudio*`, `voiceClosed*`, `listenWithImamSarr`, `keptRecitations*`, `recitationSourceTitle` (`lib/l10n/app_ar.arb`).
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
 - [x] **Sons du quiz** : la goutte d'eau, choisie par Saliou le 24/12, éteinte par défaut.
