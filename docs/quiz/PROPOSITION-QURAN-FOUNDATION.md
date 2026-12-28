@@ -30,7 +30,7 @@ Sources : `api-docs.quran.foundation/legal/developer-terms/` (20/11/2026, sectio
 Leur service refuse une app sans serveur : la clé secrète ne doit jamais être dans l'app. Il faut donc un très petit serveur, qui ne contient **aucun fichier audio** :
 
 1. une fois par jour, il demande à Quran Foundation ce qui a changé ;
-2. il donne à l'app, pour chaque voix : date du contrôle, versets retirés, versets changés, taille des fichiers.
+2. il donne à l'app, pour chaque voix : date du contrôle, versets retirés, versets changés. Quran Foundation ne donne pas la taille des fichiers : l'app la demande au site audio lui-même. Contrat détaillé : `PROPOSITION-SERVEUR-CLOUDFLARE.md`, à valider.
 
 Si l'app n'arrive pas à se renseigner :
 - **pas de connexion** : elle garde tout, comme leurs règles le permettent, et vérifie dès le retour d'internet ;
