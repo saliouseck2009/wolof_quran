@@ -61,11 +61,14 @@ bool isFoundationVoice(String reciterId) =>
 
 bool isWolofArchive(String archiveId) => wolofArchiveIds.contains(archiveId);
 
+/// Whether this reciter only recites: his Wolof is another archive, downloaded
+/// with him even when he is heard alone, so that it is there if it is wanted.
+bool hasWolofApart(String reciterId) =>
+    reciterId != imamSarrId && !isWolofArchive(reciterId);
+
 /// Whether this reciter needs [wolofArchiveFor] to be heard in this mode.
 bool needsWolofArchive(String reciterId, AudioMode mode) =>
-    mode == AudioMode.arabicAndWolof &&
-    reciterId != imamSarrId &&
-    !isWolofArchive(reciterId);
+    mode == AudioMode.arabicAndWolof && hasWolofApart(reciterId);
 
 /// What must be on the phone to hear this reciter in this mode.
 List<String> archivesFor(String reciterId, AudioMode mode) => [

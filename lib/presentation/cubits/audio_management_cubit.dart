@@ -340,9 +340,10 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
 
     show(0);
     try {
-      final archives = mode == null
-          ? await queue.archivesOf(reciterId)
-          : archivesFor(reciterId, mode);
+      final archives = {
+        if (mode != null) ...archivesFor(reciterId, mode),
+        ...await queue.archivesOf(reciterId),
+      }.toList();
       final withWolof = archives.length > 1;
       await queue.enqueue(reciterId, surahNumber, archives: archives);
       await for (final tasks in queue.tasks) {
@@ -355,6 +356,15 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
         );
         if (task == null) break;
         if (task.isFailed) {
+          // Heard in Arabic only, the recitation is enough: its Wolof will come
+          // when it is asked for.
+          if (mode != AudioMode.arabicAndWolof &&
+              await downloadRepository.isSurahDownloaded(
+                reciterId,
+                surahNumber,
+              )) {
+            break;
+          }
           emit(AudioManagementError(task.error ?? ''));
           return;
         }

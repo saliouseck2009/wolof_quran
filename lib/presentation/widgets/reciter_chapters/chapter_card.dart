@@ -215,7 +215,7 @@ class _DownloadActions extends StatelessWidget {
         final withWolof = context
             .watch<QuranSettingsCubit>()
             .state
-            .needsWolofOf(reciter.id);
+            .downloadsWolofOf(reciter.id);
         final task = queueState.taskFor(
           reciter.id,
           surahNumber,

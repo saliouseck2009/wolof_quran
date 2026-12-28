@@ -21,7 +21,8 @@ class AudioDownloadQueueService {
   final DownloadRepository _downloadRepository;
   final Future<bool> Function() _hasWifi;
 
-  /// What a surah of a reciter needs, in the way he is heard now.
+  /// What is downloaded with a surah of a reciter: his Wolof too, even when he
+  /// is heard alone.
   final Future<List<String>> Function(String reciterId) archivesOf;
 
   /// Updates that may use mobile data: the person said so in this session.
@@ -83,7 +84,7 @@ class AudioDownloadQueueService {
   /// written together: closing the app right after loses neither. Changing the
   /// mode later does not change what was asked for.
   ///
-  /// [archives] replaces what the way he is heard now asks for.
+  /// [archives] replaces [archivesOf].
   Future<EnqueueAudioDownloadResult> enqueue(
     String reciterId,
     int surahNumber, {

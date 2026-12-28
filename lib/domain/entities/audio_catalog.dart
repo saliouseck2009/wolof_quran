@@ -98,6 +98,15 @@ class AudioCatalog extends Equatable {
     return null;
   }
 
+  /// What « Télécharger » takes with a surah of this reciter. His Wolof comes
+  /// along even when he is heard alone, as long as it is online.
+  List<String> archivesToDownload(String reciterId, AudioMode mode) {
+    final heard = archivesFor(reciterId, mode);
+    if (heard.length > 1 || !hasWolofApart(reciterId)) return heard;
+    final wolof = byId(wolofArchiveFor(reciterId));
+    return [...heard, if (wolof != null && !wolof.isWithdrawn) wolof.id];
+  }
+
   @override
   List<Object?> get props => [isReceived, archives];
 }

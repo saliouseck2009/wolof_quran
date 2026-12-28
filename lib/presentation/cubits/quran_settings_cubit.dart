@@ -62,6 +62,10 @@ class QuranSettingsState {
   bool needsWolofOf(String reciterId) =>
       needsWolofArchive(reciterId, audioModeOf(reciterId));
 
+  /// Whether a download of this reciter also takes the Wolof of Imam Sarr,
+  /// however he is heard: both are shown as one download.
+  bool downloadsWolofOf(String reciterId) => hasWolofApart(reciterId);
+
   Duration get autoTrackingThreshold =>
       Duration(seconds: autoTrackingThresholdSeconds);
 

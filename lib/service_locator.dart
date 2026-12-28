@@ -460,7 +460,11 @@ Future<void> setupDependencies() async {
       audioRepository: locator<AudioRepository>(),
       downloadRepository: locator<DownloadRepositoryImpl>(),
       hasWifi: DownloadNetworkGuard.canAutoDownload,
-      archivesOf: archivesOf,
+      archivesOf: (reciterId) async =>
+          (await locator<AudioCatalogDataSource>().load()).archivesToDownload(
+            reciterId,
+            await locator<ReciterLocalDataSource>().modeOf(reciterId),
+          ),
       onWolofAlone: locator<AudioLocalDataSource>().keepWolofAlone,
     ),
   );

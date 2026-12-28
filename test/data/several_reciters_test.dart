@@ -148,7 +148,10 @@ class _App {
       queueRepository: DownloadQueueRepositoryImpl(DatabaseHelper()),
       audioRepository: audio,
       downloadRepository: archives,
-      archivesOf: archivesOf,
+      archivesOf: (id) async => (await catalog.load()).archivesToDownload(
+        id,
+        await reciters.modeOf(id),
+      ),
       onWolofAlone: files.keepWolofAlone,
     );
     corrections = CorrectedAudioRepositoryImpl(
@@ -476,6 +479,78 @@ void main() {
         await app.files.isSurahAudioDownloaded(wolofArchiveId, 112),
         isFalse,
       );
+    });
+
+    test('take it along even when only the Quran is heard', () async {
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      await app.reciters.setMode('ayyub', AudioMode.arabicOnly);
+      await cubit.downloadSurahAudio('basfar', 112);
+      await cubit.downloadSurahAudio('ayyub', 112);
+      expect(host.requests, [
+        'basfar/112.zip',
+        '$wolofArchiveId/112.zip',
+        'ayyub/112.zip',
+      ], reason: 'the Wolof already there is not downloaded again');
+      expect(cubit.isSurahDownloaded('ayyub', 112), isTrue);
+      expect(await app.audio.getAyahAudios('basfar', 112), hasLength(5));
+
+      // Without a connection, the other way to hear him is there at once.
+      host.broken.addAll({'basfar', wolofArchiveId});
+      await app.reciters.setMode('basfar', AudioMode.arabicAndWolof);
+      expect(await app.downloads.isSurahDownloaded('basfar', 112), isTrue);
+      final verses = await app.audio.getAyahAudios('basfar', 112);
+      expect(
+        File(verses[3].localPath).readAsBytesSync(),
+        _verse(100, seed: 4) + _verse(50, seed: 903),
+      );
+
+      await cubit.deleteSurahAudio('basfar', 112);
+      expect(await app.archives.isSurahDownloaded(wolofArchiveId, 112), isTrue);
+      await cubit.deleteSurahAudio('ayyub', 112);
+      expect(await app.files.versesThere(wolofArchiveId, 112), isEmpty);
+    });
+
+    test('many surahs asked for together take it along too', () async {
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      await app.queue.enqueueMany('basfar', [112, 113]);
+      await app.settled();
+      for (final surah in const [112, 113]) {
+        expect(
+          await app.archives.isSurahDownloaded(wolofArchiveId, surah),
+          isTrue,
+        );
+      }
+    });
+
+    test('without it, the Quran alone is downloaded all the same', () async {
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      host.broken.add(wolofArchiveId);
+      await cubit.downloadSurahAudio('basfar', 112);
+      expect(cubit.state, isA<AudioManagementLoaded>());
+      expect(cubit.isSurahDownloaded('basfar', 112), isTrue);
+
+      // Asked for with the Wolof, it is said and can be tried again.
+      await app.reciters.setMode('basfar', AudioMode.arabicAndWolof);
+      expect((await cubit.missingWolof('basfar', 112)).isMissing, isTrue);
+      host.broken.clear();
+      await cubit.downloadSurahAudio('basfar', 112);
+      expect(await app.downloads.isSurahDownloaded('basfar', 112), isTrue);
+    });
+
+    test('a recitation that fails is said, even without its Wolof', () async {
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      host.broken.add('basfar');
+      await cubit.downloadSurahAudio('basfar', 112);
+      expect(cubit.state, isA<AudioManagementError>());
+      expect(cubit.isSurahDownloaded('basfar', 112), isFalse);
+    });
+
+    test('a Wolof that is not online is not asked for', () async {
+      await receive([_voice('basfar')]);
+      await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      await cubit.downloadSurahAudio('basfar', 112);
+      expect(host.requests, ['basfar/112.zip']);
+      expect(cubit.state, isA<AudioManagementLoaded>());
     });
 
     test('the size of the missing Wolof is told', () async {
@@ -949,7 +1024,10 @@ void main() {
 
     test('is kept when it is asked for before it is there', () async {
       await app.reciters.setMode('basfar', AudioMode.arabicOnly);
+      host.broken.add(wolofArchiveId);
       await cubit.downloadSurahAudio('basfar', 112);
+      expect(await app.archives.isSurahDownloaded(wolofArchiveId, 112), false);
+      host.broken.clear();
       await cubit.downloadSurahAudio(wolofArchiveId, 112);
       expect(await isOwn(), isTrue);
       await cubit.deleteSurahAudio('basfar', 112);

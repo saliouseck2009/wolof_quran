@@ -95,7 +95,7 @@ class ReciterChaptersContent extends StatelessWidget {
           final withWolof = context
               .watch<QuranSettingsCubit>()
               .state
-              .needsWolofOf(reciter.id);
+              .downloadsWolofOf(reciter.id);
 
           return MultiBlocListener(
             listeners: [
@@ -137,9 +137,13 @@ class ReciterChaptersContent extends StatelessWidget {
                 listenWhen: (previous, current) =>
                     previous.failureVersion != current.failureVersion,
                 listener: (context, queueState) {
+                  // Heard in Arabic only, a surah does not need its Wolof.
                   final task = queueState.failedSurahOf(
                     reciter.id,
-                    withWolof: withWolof,
+                    withWolof: context
+                        .read<QuranSettingsCubit>()
+                        .state
+                        .needsWolofOf(reciter.id),
                   );
                   if (task == null) return;
                   final formattedError = formatAudioError(

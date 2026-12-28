@@ -76,7 +76,9 @@ class SurahAudioListPage extends StatelessWidget {
             ],
             child: _SurahAudioListBody(
               reciter: selectedReciter,
-              withWolof: quranSettingsState.needsWolofOf(selectedReciter.id),
+              withWolof: quranSettingsState.downloadsWolofOf(
+                selectedReciter.id,
+              ),
             ),
           ),
         );
@@ -227,9 +229,12 @@ class _SurahAudioListBody extends StatelessWidget {
           listenWhen: (previous, current) =>
               previous.failureVersion != current.failureVersion,
           listener: (context, queueState) {
+            // Heard in Arabic only, a surah does not need its Wolof.
             final task = queueState.failedSurahOf(
               reciter.id,
-              withWolof: withWolof,
+              withWolof: context.read<QuranSettingsCubit>().state.needsWolofOf(
+                reciter.id,
+              ),
             );
             if (task == null) return;
             CustomSnackbar.showErrorSnackbar(
