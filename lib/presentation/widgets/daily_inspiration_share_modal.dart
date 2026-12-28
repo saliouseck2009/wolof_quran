@@ -1041,6 +1041,8 @@ class _DailyInspirationShareModalState
     return isRealSurah ? '$name · ${widget.surahNumber}:$_previewVerse' : name;
   }
 
+  static final RegExp _arabicScript = RegExp(r'[؀-ۿ]');
+
   /// The shared image: always [_cardSize], whatever the screen.
   Widget _buildPreviewCard() {
     final (arabicText, translationText) = _textsOf(_previewVerse);
@@ -1055,7 +1057,8 @@ class _DailyInspirationShareModalState
     final reference = _cardReference;
     // Spacing out the letters would break a name written in Arabic script.
     final referenceIsLatin =
-        reference != null && !RegExp(r'[؀-ۿ]').hasMatch(reference);
+        reference != null && !_arabicScript.hasMatch(reference);
+    final appName = AppLocalizations.of(context)!.appTitle;
 
     return MediaQuery.withNoTextScaling(
       child: Container(
@@ -1105,11 +1108,11 @@ class _DailyInspirationShareModalState
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  Constants.appName,
+                  appName,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 0.4,
+                    letterSpacing: _arabicScript.hasMatch(appName) ? 0 : 0.4,
                     color: onBackgroundMuted,
                   ),
                 ),

@@ -897,6 +897,8 @@ Toutes les pages de l'app et du quiz, sur un émulateur Android, en clair et en 
 
 **Connu, sans effet visible** : changer de thème juste après la toute première ouverture du quiz donne une erreur interne de Flutter (`_updateSemanticsNodeGeometry`, l'arbre du lecteur d'écran), seulement quand un service d'accessibilité est actif.
 
+**Nom sur l'image partagée (28/12, demandé par Saliou)** : l'image et la vidéo d'un verset portent le nom de l'app dans la langue choisie : « Coran Wolof » en français, « Wolof Quran » en anglais, « القرآن الولوف » en arabe. 2 618 tests passent.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).

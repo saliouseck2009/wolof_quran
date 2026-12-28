@@ -22,6 +22,7 @@ void main() {
     required int verse,
     Size size = const Size(390, 844),
     ThemeData? theme,
+    Locale locale = const Locale('fr'),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -30,7 +31,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: theme,
-        locale: const Locale('fr'),
+        locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           AppLocalizations.delegate,
@@ -306,6 +307,27 @@ void main() {
         ),
       );
       expect(card.size, const Size(360, 640), reason: '$size');
+    }
+  });
+
+  testWidgets('the card is signed with the name the app has in each language', (
+    tester,
+  ) async {
+    for (final (code, name) in const [
+      ('fr', 'Coran Wolof'),
+      ('en', 'Wolof Quran'),
+      ('ar', 'القرآن الولوف'),
+    ]) {
+      await pumpSheet(tester, surah: 1, verse: 2, locale: Locale(code));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('share-card')),
+          matching: find.text(name),
+        ),
+        findsOneWidget,
+        reason: code,
+      );
     }
   });
 

@@ -1,5 +1,4 @@
 class Constants {
-  static const String appName = "Wolof Quran";
   static const String islamicLogoAsset = "assets/images/islamic_logo.png";
 
   /// The words Quran Foundation asks for, in every language.
