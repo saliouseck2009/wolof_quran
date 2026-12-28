@@ -49,7 +49,7 @@ C'est un frein de secours. Normalement, on n'y touche pas.
 
 - Ceux qui écoutent déjà Imam Sarr gardent leur réglage : rien ne change pour eux.
 - Remettre `false` arrête les nouveaux téléchargements. Chacun garde les sourates déjà sur son téléphone.
-- Avant d'ouvrir : la réponse de Quran Foundation, notre petit serveur en marche, et ton essai sur les deux téléphones.
+- Avant d'ouvrir : ton essai sur les deux téléphones. Notre petit serveur est en marche.
 
 ### `recitation_service_url`
 
@@ -68,7 +68,7 @@ La voix de quelqu'un qui n'a encore rien choisi ni écouté. Sert seulement si `
 
 | Partie | Valeurs possibles |
 |---|---|
-| `id` | `"husary"` : Mahmoud Khalil Al-Husary (pas encore dans le catalogue : tant qu'il n'y est pas, l'app prend Imam Sarr). `"imamsarr"` : Imam Sarr, avec son wolof seulement |
+| `id` | `"husary"` : Mahmoud Khalil Al-Husary. `"minshawi"`, `"abdulbasit"`, `"alafasy"`, `"sudais"`, `"shuraym"` : les cinq autres récitateurs. Aucun des six n'est encore dans le catalogue : tant qu'il n'y est pas, l'app prend Imam Sarr. `"imamsarr"` : Imam Sarr, avec son wolof seulement |
 | `mode` | `"arabic_wolof"` : l'arabe, puis le wolof. `"arabic"` : l'arabe seul. `"wolof"` : le wolof seul, pour `imamsarr` uniquement |
 
 Absent ou mal écrit : l'app prend la première voix du catalogue. D'autres `id` s'ajouteront avec les prochains récitateurs.
@@ -141,7 +141,7 @@ Les vrais commentaires (`//` ou `#`) sont interdits : l'app ne pourrait plus lir
 "auto_download": true,
 "_aide_audio_separate": "true = on peut choisir un recitateur ; false = Imam Sarr, comme avant",
 "audio_separate": false,
-"_aide_default_reciter": "id : husary ou imamsarr ; mode : arabic_wolof, arabic, ou wolof (imamsarr seulement)",
+"_aide_default_reciter": "id : husary, minshawi, abdulbasit, alafasy, sudais, shuraym ou imamsarr ; mode : arabic_wolof, arabic, ou wolof (imamsarr seulement)",
 "default_reciter": {"id": "husary", "mode": "arabic_wolof"},
 "_aide_seasonal_theme": "enabled : true ou false ; dates en annee-mois-jour, par exemple 2027-02-08",
 ```

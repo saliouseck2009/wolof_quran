@@ -830,7 +830,7 @@ Installée sur l'iPhone 13 et le Galaxy A16, par-dessus la précédente. La basc
 
 ## Al-Husary depuis Quran Foundation (28/12)
 
-Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3 et Q4 faites, **rien n'est publié**. Arrêt avant Q5.
+Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3, Q4 et Q6 faites, **rien n'est publié**. Reste Q5, l'essai sur les téléphones.
 
 ### Q2 : le wolof au format d'Al-Husary
 
@@ -847,7 +847,7 @@ Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3 et Q4 faites, **rien n'
 - La question « Garder les sourates que vous écoutez ? » vient une fois, à la première écoute. La fermer vaut non. La réponse se change dans les réglages du Coran.
 - Une voix retirée par le serveur se comporte comme une voix retirée du catalogue : retour à Imam Sarr. Le wolof, qui est à nous, reste.
 - Vidéos : récitateur et crédit sur l'image, et le fichier est effacé après le partage, au plus tard au lancement suivant (`SharedVideos`).
-- **Une nouvelle voix de Quran Foundation** : l'ajouter dans `_wolofSeries` (`audio_mode.dart`), avec la série de wolof à son format.
+- **Une nouvelle voix de Quran Foundation** : l'ajouter dans `_foundationVoices` (`audio_mode.dart`), et dans `_wolofSeries` seulement si elle n'est pas en 44 kHz stéréo.
 - Tests : `recitation_keeper_test.dart`, un par règle.
 
 ### Q4 : le quiz
@@ -857,6 +857,22 @@ Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3 et Q4 faites, **rien n'
 - **Essayé sur un émulateur Android**, avec un serveur local et l'horloge avancée : huit jours, verset retiré, voix retirée, pour l'app et pour le quiz. Deux défauts trouvés et corrigés, avec leur test pour le second : le ménage du quiz attendait la fin des téléchargements, et des versets en route au moment du retrait restaient. Pas essayé : iPhone, vrai serveur, vrais téléphones.
 - **Un juz pèse environ 40 Mo au lieu de 15**, une partie de Devine 2,3 Mo au lieu de 1. Avec le contenu encore en ligne, l'app affiche une taille estimée.
 - Contenu `20261228-3cbea9f7` construit, **pas publié**. Il n'a plus les données de Basfar : le publier seulement quand les « Quiz TEST » d'avant le 28/12 sont remplacées, elles n'auraient plus de son.
+
+### Q6 : les cinq autres voix
+
+- Al-Minshawi, Abdul Basit, Alafasy, As-Sudais et Ash-Shuraym, chez `verses.quran.foundation`, avec les mêmes règles qu'Al-Husary. Le vrai serveur suit déjà les six. Le quiz reste avec Al-Husary.
+- **Pas de nouvelle série de wolof.** `Mp3Joint` (`core/utils/mp3_joint.dart`) met la nôtre, en mono, dans des trames stéréo dont le deuxième canal est vide, après 0,3 s de silence. Rien n'est décodé : le son est le même, à l'échantillon près. Le débit change en route, donc le fichier commence par un en-tête « Xing » qui donne la durée. Lu à l'identique par ffmpeg et par le lecteur d'Apple.
+- **Les 31 180 fichiers ont été regardés**, début et fin ; environ 1 700 en entier. Trouvé, et accepté par `Mp3Sound` :
+  - trois versets d'Ash-Shuraym en 22 kHz (78:40, 91:14, 91:15) : leur wolof est dans l'app (`assets/audio/wolof-22k-…`, 260 Ko) ;
+  - 26 versets d'Abdul Basit et d'Ash-Shuraym coupés au milieu d'une trame, et le verset suivant qui commence par la fin de celle-ci ;
+  - trois versets dont le débit change en route (Alafasy 37:152 et 78:40, Ash-Shuraym 40:64) ;
+  - la trame « Info » deux octets avant sa place, dans les fichiers à somme de contrôle.
+- Un fichier arrivé entier mais abîmé au milieu n'est plus refusé : la sourate ne serait jamais complète. Il se joue seul, sans le wolof.
+- **Volume** : le catalogue porte `wolofGain`, par sourate, en pas de 1,5 dB. Fait par `preparer.py catalogue` d'après `minshawi.json`, `abdulbasit.json`… (trois versets mesurés par sourate). Mesuré sur 52 versets assemblés : écart médian de 0,5 dB au plus pour chaque voix.
+- Durée : pour 23 versets, le lecteur de durée prenait la fin du verset d'avant pour un début de son (217 s au lieu de 36). `Mp3DurationParser` demande maintenant deux trames qui se suivent. Aucun changement sur nos 18 822 fichiers.
+- **Essayé sur un émulateur Android**, avec les vrais fichiers de Quran Foundation, le wolof en ligne et un serveur local : Al-Fatiha avec quatre voix, la sourate 91 d'Ash-Shuraym jusqu'au bout après un saut, téléchargement, voix retirée, verset retiré. Pas essayé : iPhone, vrais téléphones, une longue sourate, une vidéo.
+- `recitateurs/coller.dart` fait les pages d'écoute avec le code de l'app. Mêmes règles que pour Al-Husary : les copies du Mac s'effacent avant le 4 janvier, jamais de `verifier.py`.
+- Tout le Coran pèse 1,1 Go (Ash-Shuraym) à 2,7 Go (Abdul Basit) ; Al-Husary, 1,2 Go.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 

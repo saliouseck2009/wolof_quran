@@ -71,6 +71,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (après-midi) · Claude Code (Opus 5.6) · les cinq autres voix, Q6 codée
+
+- Saliou a voulu tout finir avant d'essayer : Al-Minshawi, Abdul Basit, Alafasy, As-Sudais et Ash-Shuraym marchent comme Al-Husary, avec le wolof **déjà en ligne**. Journal, « Q6 : les cinq autres voix ». **Rien n'est publié ni poussé, rien n'est installé sur les téléphones.**
+- `docs/quiz/recitateurs/fichiers/archives/availability.json` (sur le Mac) est le catalogue à publier, avec les six voix. Ne pas l'écrire à la main.
+- **Prochaine étape : Q5**, sur demande de Saliou : une « Quiz TEST » avec les six voix, et le cahier de test à réécrire. Le serveur d'essai ne connaît qu'Al-Husary et Alafasy.
+- Effacer du Mac les copies des six voix avant le 4 janvier (`sources/`, `fichiers/*+wolof`, `pages/ecoute-*.html`).
+
 ### 28/12/2026 (midi) · Claude Code (Opus 5.6) · Al-Husary, Q2 à Q4 codées
 
 - Le wolof au format d'Al-Husary est prêt sur le Mac, l'app et le quiz lisent Al-Husary chez Quran Foundation et suivent leurs règles. Journal, « Al-Husary depuis Quran Foundation ». **Rien n'est publié ni poussé, rien n'est installé sur les téléphones.**

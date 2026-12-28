@@ -47,10 +47,11 @@ Mesuré le 28/12, 2:3 : en préparant **notre** wolof au format de la voix, les 
 | Voix | Format (versets mesurés) | Wolof à préparer |
 | --- | --- | --- |
 | Al-Husary | 22 kHz stéréo, 64 kbit/s, sauf quatre versets en 44 kHz, 128 kbit/s : 6:134, 6:158, 26:227 et 52:49 (les 6 236 regardés) | une série à ce format |
-| Les cinq autres | 44 kHz stéréo, 128 ou 192 kbit/s (1 verset chacun, à contrôler) | une seule série pour les cinq |
+| Les cinq autres | 44 kHz stéréo, 128 ou 192 kbit/s, sauf trois versets d'Ash-Shuraym en 22 kHz : 78:40, 91:14 et 91:15 (les 31 180 regardés) | aucun : l'app adapte la série déjà en ligne |
 
 - L'app retire l'en-tête et les étiquettes de leurs fichiers avant de coller, sinon la durée est fausse.
-- Le wolof est donc publié en deux séries de plus. L'actuelle reste, pour « Wolof seul ».
+- Le wolof est donc publié en **une** série de plus, pour Al-Husary. L'actuelle sert aux cinq autres et à « Wolof seul ».
+- Changé en Q6 (28/12) : une série pour les cinq n'aurait pas suffi, leurs débits diffèrent. L'app réécrit donc le début de chaque trame du wolof pour le mettre en stéréo, sans toucher au son, et ajoute l'en-tête qui donne la durée.
 - Al-Husary : 6 236 versets dans leur liste, 240 essayés et présents, environ 1,2 Go pour tout le Coran. Un verset arrive en 0,6 s environ depuis le Mac.
 - Leur liste n'a pas de basmala à part : l'app joue 1:1 avant chaque sourate, sauf 1 et 9.
 
@@ -75,7 +76,7 @@ Il lit Basfar chez EveryAyah, avec Islamic Network en secours, et propose des ju
 | **Q3** | L'app : Al-Husary seul, sept jours, question unique, contrôle des versets, effacement, crédits. Un test par règle du tableau |
 | **Q4** | Le quiz avec Al-Husary |
 | **Q5** | « Quiz TEST » sur l'iPhone 13 et le Galaxy A16, avec Al-Baqara. **Arrêt : essai de Saliou** |
-| **Q6** | Les cinq autres voix, une par une |
+| **Q6** | Les cinq autres voix. Demandées par Saliou avant l'essai (28/12) : Q5 les essaie avec Al-Husary |
 
 Gist, catalogue, publication et envoi de la branche : toujours demandés avant. Sortie visée : envoi aux stores le 25 janvier. Q6 peut venir après, à distance.
 
