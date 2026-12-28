@@ -71,6 +71,17 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · cahier de test sur le Galaxy, cinq défauts corrigés
+
+- Cahier de test joué sur le Galaxy A16 : 72 tests sur 107 marchent, 3 problèmes, 32 à faire (casque, appels, musique, écran verrouillé, données mobiles, lecteur d'écran, envois réels, deux téléphones). Détail dans la page privée.
+- Corrigé, chacun avec son test, `feat/quiz` pas poussé :
+  - le temps du lecteur à la première écoute comptait un verset de la sourate d'avant (`ede0b12`) ;
+  - un long rappel ne laissait pas passer à la carte suivante, et « Gardé » restait après un retrait dans « Mes rappels » (`08c7f0e`) ;
+  - la carte « Après l'écoute » ne se montre plus que sur sa propre sourate ; sinon elle attend sur l'accueil du quiz (`118b4bf`) ;
+  - thème sombre : sur une surface, un texte ou une icône prend `primaryInk`, `errorInk` ou `quietInk` (`readable_inks.dart`), jamais `primary`, `error` ou `outline`, faits pour les fonds et les bordures (`43dec81`).
+- Regardé sur l'émulateur Android (temps, rappels, thème sombre) ; la carte « Après l'écoute » n'est vérifiée que par son test. Pas encore dans la « Quiz TEST » des deux téléphones, qui est reconstruite et prête à installer.
+- Vu, pas corrigé : en très grand texte, « Partager » se coupe en deux sous son rond dans les rappels.
+
 ### 27/12/2026 (nuit) · Claude Code (Opus 5.6) · écouter sans télécharger, E2 à E5
 
 - Fait, `feat/quiz` pas poussé : E2, l'écoute sans « Télécharger » dans tous les écrans ; E3, le cache de 300 Mo et son réglage ; E4, la bascule `audio_separate` et la matrice de migration ; E5, une voix rangée en un fichier par verset, avec sa liste de contrôle. Mesures et essais dans le journal.
