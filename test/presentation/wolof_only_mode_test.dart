@@ -212,6 +212,27 @@ void main() {
       await pumpEventQueue();
       expect(handler.mediaItem.value!.artist, 'Imam Sarr · Wolof seul');
     });
+
+    test('the notification carries the name of the app, in the language chosen '
+        'even while listening', () async {
+      final handler = QuranAudioHandler(service);
+      addTearDown(handler.dispose);
+      await pumpEventQueue();
+      await playSurah();
+      expect(handler.mediaItem.value!.album, 'Coran Wolof');
+
+      // What is being heard is not published again for a change of language.
+      final published = <Object?>[];
+      final subscription = handler.mediaItem.skip(1).listen(published.add);
+      addTearDown(subscription.cancel);
+      handler.languageCode = 'en';
+      await pumpEventQueue();
+      expect(published, isEmpty);
+
+      await settings.updateAudioMode(_reciter, AudioMode.wolofOnly);
+      await pumpEventQueue();
+      expect(handler.mediaItem.value!.album, 'Wolof Quran');
+    });
   });
 
   group('the list of reciters', () {

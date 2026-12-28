@@ -11,11 +11,11 @@ import 'package:quran/quran.dart' as quran;
 import '../../domain/entities/audio_mode.dart';
 import 'audio_player_service.dart';
 import 'audio_coordinator.dart';
+import 'audio_notification_channel.dart';
 import '../config/localization/localization_service.dart';
 
 class QuranAudioHandler extends BaseAudioHandler
     with QueueHandler, SeekHandler {
-  static const String _appAlbumLabel = 'Wolof Quran';
   Uri? _appArtworkUri;
   final AudioPlayerService _audioPlayerService;
   final AudioCoordinator? _coordinator;
@@ -70,6 +70,10 @@ class QuranAudioHandler extends BaseAudioHandler
       ),
     );
   }
+
+  /// The language of what is written on the lock screen, from the next verse
+  /// on: what is being heard is left alone.
+  set languageCode(String code) => _languageCode = code;
 
   Future<void> dispose() async {
     _disposed = true;
@@ -279,7 +283,7 @@ class QuranAudioHandler extends BaseAudioHandler
           '_reciter_${currentAudio.reciterId}',
       title: title,
       artist: reciterLabel,
-      album: _appAlbumLabel,
+      album: appNameIn(_languageCode),
       artUri: _appArtworkUri,
       extras: <String, dynamic>{
         'surahNumber': currentAudio.surahNumber,

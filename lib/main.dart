@@ -194,6 +194,10 @@ class MyApp extends StatelessWidget {
           return MultiBlocListener(
             listeners: [
               ...readingGoalsAppListeners(),
+              BlocListener<LanguageCubit, Locale>(
+                listener: (_, locale) =>
+                    applyLanguageToAudio(locale.languageCode),
+              ),
               BlocListener<ReciterCubit, ReciterState>(
                 listener: (context, reciterState) {
                   // When reciters are loaded, update the settings cubit

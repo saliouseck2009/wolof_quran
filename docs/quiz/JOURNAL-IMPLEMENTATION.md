@@ -897,7 +897,13 @@ Toutes les pages de l'app et du quiz, sur un émulateur Android, en clair et en 
 
 **Connu, sans effet visible** : changer de thème juste après la toute première ouverture du quiz donne une erreur interne de Flutter (`_updateSemanticsNodeGeometry`, l'arbre du lecteur d'écran), seulement quand un service d'accessibilité est actif.
 
-**Nom sur l'image partagée (28/12, demandé par Saliou)** : l'image et la vidéo d'un verset portent le nom de l'app dans la langue choisie : « Coran Wolof » en français, « Wolof Quran » en anglais, « القرآن الولوف » en arabe. 2 618 tests passent.
+**Nom sur l'image partagée (28/12, demandé par Saliou)** : l'image et la vidéo d'un verset portent le nom de l'app dans la langue choisie : « Coran Wolof » en français, « Wolof Quran » en anglais, « القرآن الولوف » en arabe.
+
+**Nom sur l'écran verrouillé et dans les notifications d'Android (28/12, accord de Saliou)** : le son en cours et la ligne de l'écoute dans les réglages d'Android portent le nom de l'app dans la langue choisie (« Coran Wolof Audio » en français, « القرآن الولوف » en arabe).
+- `audio_service` crée cette ligne à la première écoute et ne la renomme jamais. `AudioNotificationChannel.rename` le fait à l'ouverture de l'app et à chaque changement de langue. **L'identifiant `com.saliouseck.wolofquran.audio` ne doit jamais changer** : les réglages de chacun y sont attachés.
+- Essayé sur un Android 16 simulé, en mettant à jour l'ancienne version : seul le nom change. Une ligne réduite ou coupée par la personne le reste. Changer de langue pendant l'écoute ne l'arrête pas. Installation neuve : le bon nom dès la première écoute.
+- `listening_service_test.dart` échouait parfois sur un ordinateur chargé : la dernière écriture d'un test tombait dans le dossier du suivant. Le test attend maintenant la fin des écritures (24 passages sur 24).
+- 2 625 tests passent. Pas essayé sur de vrais téléphones, ni sur un iPhone.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 

@@ -99,6 +99,7 @@ import 'core/quiz/quiz_clock.dart';
 import 'core/mushaf/mushaf_fonts.dart';
 import 'core/services/app_info_service.dart';
 import 'core/services/app_notifications.dart';
+import 'core/services/audio_notification_channel.dart';
 import 'core/quiz/quiz_config.dart';
 import 'core/quiz/quiz_sounds.dart';
 import 'data/datasources/quiz/quiz_content_installer.dart';
@@ -1038,24 +1039,35 @@ Future<bool> resumeTafsirAfterPassage(
   }
 }
 
+/// The lock screen and the notification settings follow the language chosen.
+void applyLanguageToAudio(String languageCode) {
+  // Not started yet: it will read the language by itself.
+  if (!locator.isRegistered<AudioHandler>()) return;
+  final handler = locator<AudioHandler>();
+  if (handler is QuranAudioHandler) handler.languageCode = languageCode;
+  unawaited(AudioNotificationChannel.rename(languageCode));
+}
+
 Future<void> initializeBackgroundAudio() async {
   final audioPlayerService = locator<AudioPlayerService>();
   await audioPlayerService.initialize();
+  final language = (await LocalizationService.getCurrentLocale()).languageCode;
   final audioHandler = await AudioService.init(
     builder: () => QuranAudioHandler(
       audioPlayerService,
       coordinator: locator<AudioCoordinator>(),
       reciterName: locator<AudioCatalogDataSource>().nameOf,
     ),
-    config: const AudioServiceConfig(
-      androidNotificationChannelId: 'com.saliouseck.wolofquran.audio',
-      androidNotificationChannelName: 'Wolof Quran Audio',
+    config: AudioServiceConfig(
+      androidNotificationChannelId: AudioNotificationChannel.id,
+      androidNotificationChannelName: AudioNotificationChannel.nameIn(language),
       androidNotificationIcon: 'mipmap/launcher_icon',
       androidNotificationOngoing: true,
       preloadArtwork: true,
     ),
   );
   locator.registerSingleton<AudioHandler>(audioHandler);
+  unawaited(AudioNotificationChannel.rename(language));
   unawaited(initializeQuizAudioDownloads().onError((_, __) {}));
 }
 
