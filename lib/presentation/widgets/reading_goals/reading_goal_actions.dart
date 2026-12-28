@@ -385,7 +385,7 @@ class ReadingGoalActions {
           ReadingGoalMenuAction.delete,
           Icons.delete_outline_rounded,
           localizations.deleteGoal,
-          color: colorScheme.error,
+          color: colorScheme.errorInk,
         ),
       ],
     );

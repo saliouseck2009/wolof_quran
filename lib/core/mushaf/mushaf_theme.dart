@@ -40,7 +40,7 @@ class MushafThemeData extends Equatable {
         ? Color.alphaBlend(Colors.black26, pageBg)
         : Color.alphaBlend(Colors.black.withAlpha(15), pageBg);
     final barFg = textColor;
-    final barSub = textColor.withAlpha(153);
+    final barSub = textColor.withAlpha(190);
 
     return MushafThemeData(
       index: index,

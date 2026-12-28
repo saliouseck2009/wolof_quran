@@ -25,6 +25,7 @@
   "searchInQuran": "Rechercher dans le Coran",
   "favorites": "Favoris",
   "bookmarks": "Signets",
+  "bookmarksCount": "{count, plural, =0{0 signet} =1{1 signet} other{{count} signets}}",
   "recitation": "Lecteur audio",
   "translation": "Traduction",
   "current": "Actuel",
@@ -61,6 +62,8 @@
   "downloadFailed": "Échec du téléchargement. Veuillez réessayer",
   "surahsDownloaded": "{count}/114 Sourates téléchargées",
   "downloaded": "Téléchargée",
+  "downloadedSurahsCount": "{count, plural, =0{0 / 114 téléchargée} =1{1 / 114 téléchargée} other{{count} / 114 téléchargées}}",
+  "fullScreen": "Plein écran",
   "notDownloaded": "Non téléchargée",
   "downloading": "Téléchargement...",
   "dioStatus404": "L’audio de ce chapitre n’est pas encore disponible. Merci de réessayer plus tard",
@@ -80,7 +83,7 @@
   "newAudioUpdatesTitle": "Nouveaux audios",
   "noNewAudioUpdates": "Aucune nouvelle disponibilité audio pour le moment.",
   "newAudioBadge": "Nouveau ({count})",
-  "newAudioUpdatesCount": "{count} nouvelle(s) sourate(s) audio disponible(s)",
+  "newAudioUpdatesCount": "{count, plural, =1{1 nouvelle sourate audio disponible} other{{count} nouvelles sourates audio disponibles}}",
   "pauseSurah": "Mettre en pause la Sourate",
   "resumeSurah": "Reprendre la Sourate",
   "playSurah": "Lire la Sourate",
@@ -237,7 +240,6 @@
   "audioDownloads": "Téléchargements audio",
   "noReciterSelected": "Aucun récitateur choisi",
   "change": "Changer",
-  "ayahCountLabel": "{count} verset(s)",
   "surahAudioDeleted": "Audio de {surahName} supprimé",
   "downloadInProgress": "Un téléchargement est déjà en cours. Veuillez attendre la fin avant d'en lancer un autre.",
   "surahDownloadAlreadyInProgress": "Le téléchargement de cette sourate est déjà en cours.",
@@ -258,7 +260,7 @@
   "pageNumberLabel": "Page {page}",
   "enterWordsToFindVerses": "Saisissez des mots pour trouver des versets dans le Coran",
   "enterWordsToSearch": "Saisissez des mots à rechercher...",
-  "foundOccurrences": "{occurrences} occurrence(s) dans {verses} verset(s)",
+  "foundOccurrences": "{occurrences, plural, =1{1 occurrence} other{{occurrences} occurrences}} dans {verses, plural, =1{1 verset} other{{verses} versets}}",
   "noResultsFound": "Aucun résultat trouvé",
   "searchError": "Erreur de recherche",
   "searchQuran": "Rechercher dans le Coran",
@@ -332,6 +334,10 @@
   "quizLanguageNotice": "Le quiz est en français pour l’instant.",
   "@quizLanguageNotice": {
     "description": "At the top of the quiz, when the app is in a language the quiz does not have yet"
+  },
+  "quizProblem": "Quelque chose n’a pas marché. Réessaie dans un instant.",
+  "@quizProblem": {
+    "description": "In place of a quiz page that could not open, or when an answer could not be saved"
   },
   "quizTile": "Quiz",
   "readingGoals": "Mes objectifs",

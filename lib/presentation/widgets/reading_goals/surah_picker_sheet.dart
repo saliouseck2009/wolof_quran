@@ -100,7 +100,7 @@ class _SurahPickerSheetState extends State<_SurahPickerSheet> {
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide(
-                    color: colorScheme.primary,
+                    color: colorScheme.primaryInk,
                     width: 1.5,
                   ),
                 ),

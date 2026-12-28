@@ -119,7 +119,7 @@ class _GoalSwitcherSheet extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                       side: BorderSide(
-                        color: colorScheme.primary.withValues(alpha: 0.5),
+                        color: colorScheme.primaryInk.withValues(alpha: 0.5),
                         width: 1.5,
                       ),
                       shape: RoundedRectangleBorder(

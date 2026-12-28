@@ -85,13 +85,17 @@ class RevisionEmptyView extends StatelessWidget {
                                 ),
                               ),
                               Flexible(
-                                child: QuizPill(
-                                  text: texts.of(
-                                    QuizTextKeys.jeuxRevisionARevoir,
-                                    {'n': 0},
+                                child: Align(
+                                  alignment: Alignment.centerRight,
+                                  heightFactor: 1,
+                                  child: QuizPill(
+                                    text: texts.of(
+                                      QuizTextKeys.jeuxRevisionARevoir,
+                                      {'n': 0},
+                                    ),
+                                    background: c.surface,
+                                    foreground: c.onSuccess,
                                   ),
-                                  background: c.surface,
-                                  foreground: c.onSuccess,
                                 ),
                               ),
                             ],

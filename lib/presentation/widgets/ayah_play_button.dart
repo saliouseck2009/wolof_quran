@@ -178,21 +178,7 @@ class AyahPlayButton extends StatelessWidget {
                     return IconButton(
                       icon: isFetching
                           ? _spinner(resolvedColor)
-                          : isThisAyahLoading
-                          ? Icon(
-                              iconData,
-                              color: isThisAyahPlaying
-                                  ? colorScheme.primaryInk
-                                  : resolvedColor,
-                              size: size,
-                            )
-                          : Icon(
-                              iconData,
-                              color: isThisAyahPlaying
-                                  ? colorScheme.primaryInk
-                                  : resolvedColor,
-                              size: size,
-                            ),
+                          : Icon(iconData, color: resolvedColor, size: size),
                       onPressed: () =>
                           _handlePlayButtonPress(context, selectedReciter.id),
                     );

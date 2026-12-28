@@ -741,9 +741,21 @@ class _SpySurahMiniPlayerCubit extends SurahMiniPlayerCubit {
 Widget _buildLocalizedApp({
   required Widget child,
   Map<String, WidgetBuilder> routes = const {},
+  Locale locale = const Locale('en'),
+  ThemeMode themeMode = ThemeMode.light,
+  double textScale = 1,
 }) {
   return MaterialApp(
-    locale: const Locale('en'),
+    locale: locale,
+    theme: ThemeData.light(),
+    darkTheme: ThemeData.dark(),
+    themeMode: themeMode,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(
+        context,
+      ).copyWith(textScaler: TextScaler.linear(textScale)),
+      child: child!,
+    ),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [
       AppLocalizations.delegate,
@@ -1790,6 +1802,8 @@ void main() {
   });
 
   group('Leaving the fullscreen player brings the mini player back', () {
+    final themeMode = ValueNotifier(ThemeMode.light);
+
     Future<_SpySurahMiniPlayerCubit> openPlayer(WidgetTester tester) async {
       final downloadRepository = _ConfigurableDownloadRepository();
       final audioRepository = _FakeAudioRepository();
@@ -1811,13 +1825,18 @@ void main() {
               create: (_) => _TestQuranSettingsCubit(),
             ),
           ],
-          child: _buildLocalizedApp(
-            child: Builder(
-              builder: (context) => Scaffold(
-                body: TextButton(
-                  onPressed: () =>
-                      Navigator.of(context).push(buildFullscreenRoute(context)),
-                  child: const Text('open'),
+          child: ValueListenableBuilder(
+            valueListenable: themeMode,
+            builder: (context, mode, _) => _buildLocalizedApp(
+              themeMode: mode,
+              child: Builder(
+                builder: (context) => Scaffold(
+                  body: TextButton(
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).push(buildFullscreenRoute(context)),
+                    child: const Text('open'),
+                  ),
                 ),
               ),
             ),
@@ -1846,6 +1865,18 @@ void main() {
       expect(player.state.uiState, SurahMiniPlayerUiState.expanded);
     }
 
+    testWidgets('and the open player follows a change of theme', (
+      tester,
+    ) async {
+      addTearDown(() => themeMode.value = ThemeMode.light);
+      await openPlayer(tester);
+      themeMode.value = ThemeMode.dark;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SurahFullscreenPlayer), findsOneWidget);
+    });
+
     testWidgets('with the back of Android', (tester) async {
       final player = await openPlayer(tester);
       await tester.binding.handlePopRoute();
@@ -1873,7 +1904,12 @@ void main() {
   });
 
   group('Fullscreen player layout', () {
-    Future<void> pumpPlayer(WidgetTester tester, Size size) async {
+    Future<void> pumpPlayer(
+      WidgetTester tester,
+      Size size, {
+      Locale locale = const Locale('en'),
+      double textScale = 1,
+    }) async {
       final downloadRepository = _ConfigurableDownloadRepository();
       final audioRepository = _FakeAudioRepository();
       _registerLocatorDependencies(
@@ -1895,6 +1931,8 @@ void main() {
 
       await tester.pumpWidget(
         _buildLocalizedApp(
+          locale: locale,
+          textScale: textScale,
           child: MultiBlocProvider(
             providers: [
               BlocProvider<SurahMiniPlayerCubit>.value(value: miniPlayerCubit),
@@ -1917,6 +1955,28 @@ void main() {
     Rect artwork(WidgetTester tester) =>
         tester.getRect(find.byIcon(Icons.music_note_rounded));
     Rect seekBar(WidgetTester tester) => tester.getRect(find.byType(Slider));
+
+    testWidgets('a small phone with a doubled text holds everything', (
+      tester,
+    ) async {
+      await pumpPlayer(tester, const Size(360, 560), textScale: 2);
+
+      expect(tester.takeException(), isNull);
+      expect(seekBar(tester).bottom, lessThan(560));
+    });
+
+    testWidgets('the controls keep their order in Arabic', (tester) async {
+      await pumpPlayer(
+        tester,
+        const Size(390, 844),
+        locale: const Locale('ar'),
+      );
+
+      expect(
+        tester.getCenter(find.byIcon(Icons.skip_previous_rounded)).dx,
+        lessThan(tester.getCenter(find.byIcon(Icons.skip_next_rounded)).dx),
+      );
+    });
 
     testWidgets('a phone stacks the artwork above the controls', (
       tester,

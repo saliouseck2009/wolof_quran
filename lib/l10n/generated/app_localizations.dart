@@ -244,6 +244,12 @@ abstract class AppLocalizations {
   /// **'Favorites'**
   String get favorites;
 
+  /// How many verses are bookmarked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bookmark} other{{count} bookmarks}}'**
+  String bookmarksCount(int count);
+
   /// Bookmarks text
   ///
   /// In en, this message translates to:
@@ -457,7 +463,7 @@ abstract class AppLocalizations {
   /// Search results count
   ///
   /// In en, this message translates to:
-  /// **'{occurrences} occurrence(s) in {verses} verse(s)'**
+  /// **'{occurrences, plural, =1{1 occurrence} other{{occurrences} occurrences}} in {verses, plural, =1{1 verse} other{{verses} verses}}'**
   String foundOccurrences(int occurrences, int verses);
 
   /// Message shown when audio is not downloaded
@@ -507,6 +513,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}/114 Surahs Downloaded'**
   String surahsDownloaded(int count);
+
+  /// How many surahs of the reciter are downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 114 downloaded'**
+  String downloadedSurahsCount(int count);
+
+  /// Tooltip of the button that opens the full screen player
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get fullScreen;
 
   /// Status text for downloaded content
   ///
@@ -631,7 +649,7 @@ abstract class AppLocalizations {
   /// Summary text of newly available surahs count
   ///
   /// In en, this message translates to:
-  /// **'{count} new surah(s) now available'**
+  /// **'{count, plural, =1{1 new surah now available} other{{count} new surahs now available}}'**
   String newAudioUpdatesCount(int count);
 
   /// Button text to pause surah playback
@@ -1540,12 +1558,6 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get change;
 
-  /// Label showing ayah count per surah
-  ///
-  /// In en, this message translates to:
-  /// **'{count} ayahs'**
-  String ayahCountLabel(int count);
-
   /// Confirmation after deleting downloaded surah audio
   ///
   /// In en, this message translates to:
@@ -2019,6 +2031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The quiz is only in French for now.'**
   String get quizLanguageNotice;
+
+  /// In place of a quiz page that could not open, or when an answer could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again in a moment.'**
+  String get quizProblem;
 
   /// Home tile that opens the quiz
   ///

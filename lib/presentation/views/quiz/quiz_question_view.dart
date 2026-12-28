@@ -26,6 +26,7 @@ import '../../widgets/quiz/quiz_result_panel.dart';
 import '../../widgets/quiz/quiz_sheet.dart';
 import '../../widgets/quiz/quiz_story_card.dart';
 import '../../widgets/quiz/quiz_swap.dart';
+import '../../widgets/quiz/quiz_problem.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/tafsir_verse_chip.dart';
 
@@ -443,10 +444,7 @@ class _QuizQuestionViewState extends State<QuizQuestionView>
       ],
       if (state.error != null) ...[
         const SizedBox(height: 12),
-        Text(
-          state.error!,
-          style: QuizTextStyles.poppins(size: 12, color: c.danger),
-        ),
+        const QuizProblemLine(),
       ],
     ];
     // The helps sit at the bottom when there is room and scroll with the

@@ -176,7 +176,7 @@ class _SurahListViewState extends State<_SurahListView> {
       arabicName: surahNameArabic,
       versesLabel: targetVerse != null
           ? localizations.verseLabel(targetVerse)
-          : '$versesCount ${localizations.verses}',
+          : localizations.versesCount(versesCount),
       isHighlighted: targetVerse != null,
       revelationLabel: revelationLabel,
       revelationPlace: revelationType == RevelationPlaceEnum.meccan

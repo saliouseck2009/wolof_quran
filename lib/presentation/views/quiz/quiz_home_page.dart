@@ -16,12 +16,14 @@ import '../../../domain/usecases/quiz/quiz_home_usecase.dart';
 import '../../../domain/usecases/quiz/recit_overview_usecase.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../widgets/quiz/arabic_name.dart';
+import '../../widgets/quiz/quiz_loader.dart';
 import '../../widgets/quiz/quiz_stage.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/badge_widgets.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_card.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_problem.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'daily_question_page.dart';
 import 'after_listening_pages.dart';
@@ -161,14 +163,15 @@ class _QuizHomePageState extends State<QuizHomePage> with ReloadOnReturn {
         if (data == null) {
           return Scaffold(
             backgroundColor: c.listBackground,
-            appBar: AppBar(backgroundColor: c.greenDark),
+            appBar: AppBar(
+              backgroundColor: c.greenDark,
+              foregroundColor: Colors.white,
+              iconTheme: const IconThemeData(color: Colors.white),
+            ),
             body: Center(
               child: snapshot.hasError
-                  ? Text(
-                      '${snapshot.error}',
-                      style: QuizTextStyles.poppins(size: 13, color: c.danger),
-                    )
-                  : const CircularProgressIndicator(),
+                  ? QuizProblem(error: snapshot.error, onRetry: _reload)
+                  : const QuizLoader(),
             ),
           );
         }
@@ -629,7 +632,7 @@ class _DailyCard extends StatelessWidget {
                     ),
                     Text(
                       frenchSpaces(title),
-                      maxLines: 2,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: QuizTextStyles.poppins(
                         weight: FontWeight.w700,
@@ -716,16 +719,21 @@ class _WeekLine extends StatelessWidget {
                 key: const ValueKey('home-week'),
                 behavior: HitTestBehavior.opaque,
                 onTap: onWeek,
-                child: Wrap(
-                  spacing: 5,
-                  runSpacing: 6,
-                  children: [
-                    for (var i = 0; i < 7; i++)
-                      _DayDot(
-                        status: home.practice.week[i],
-                        letter: letters[i],
-                      ),
-                  ],
+                // The seven days stay on one line, smaller if they must.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 5,
+                    children: [
+                      for (var i = 0; i < 7; i++)
+                        _DayDot(
+                          status: home.practice.week[i],
+                          letter: letters[i],
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

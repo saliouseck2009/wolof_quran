@@ -363,7 +363,7 @@ class _ChoiceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+    if (MediaQuery.textScalerOf(context).scale(10) >= 13) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,

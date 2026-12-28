@@ -135,7 +135,7 @@ class SearchResultsList extends StatelessWidget {
                               IconButton(
                                 icon: Icon(
                                   Icons.open_in_new,
-                                  color: colorScheme.onSurfaceVariant,
+                                  color: colorScheme.quietInk,
                                   size: 20,
                                 ),
                                 onPressed: () {

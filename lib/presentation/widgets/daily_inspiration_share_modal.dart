@@ -1771,7 +1771,7 @@ class _DailyInspirationShareModalState
                         value: steps == null ? null : steps.$1 / steps.$2,
                         minHeight: 7,
                         backgroundColor: colorScheme.surfaceContainerHighest,
-                        color: colorScheme.primary,
+                        color: _accentOn(colorScheme),
                       ),
                     ),
                   ],

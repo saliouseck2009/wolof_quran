@@ -309,6 +309,11 @@ class _MushafVerseActionsSheetState extends State<MushafVerseActionsSheet> {
                     ayahNumber: _currentVerseNumber,
                     surahName: surahNameEnglish,
                     size: 24,
+                    // The sheet has the colours of the Mushaf, whatever the
+                    // theme of the app.
+                    color: isDark
+                        ? theme.colorScheme.tertiary
+                        : theme.colorScheme.primary,
                   ),
                   rangePlayChild: AyahRangePlayButton(
                     surahNumber: _currentSurahNumber,

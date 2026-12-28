@@ -108,4 +108,41 @@ void main() {
       // Overflows are reported by the framework and fail the test.
     });
   }
+
+  testWidgets('medals: two per row when the names no longer hold in three', (
+    tester,
+  ) async {
+    late QuizGameHarness h;
+    await tester.runAsync(() async => h = await QuizGameHarness.create());
+    addTearDown(() => tester.runAsync(h.dispose));
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<double> tileWidth(double scale) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(scale),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          ),
+          initialRoute: MedalsPage.routeName,
+          onGenerateInitialRoutes: (name) => [
+            quizTestRoutes(RouteSettings(name: name), h.services),
+          ],
+          onGenerateRoute: (settings) => quizTestRoutes(settings, h.services),
+        ),
+      );
+      await pumpUntilFound(tester, find.text('Nuh'));
+      final adam = tester.getCenter(find.text('Adam'));
+      final nuh = tester.getCenter(find.text('Nuh'));
+      return nuh.dx - adam.dx;
+    }
+
+    expect(await tileWidth(1), lessThan(130));
+    expect(await tileWidth(1.3), greaterThan(150));
+  });
 }

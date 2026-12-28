@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../core/config/theme/readable_inks.dart';
+
 /// Above the whole app, to close it and open it again without leaving it:
 /// after a restoration, everything the screens hold in memory is outdated.
 class AppRestart extends StatefulWidget {
@@ -56,7 +58,12 @@ class _AppRestartState extends State<AppRestart> {
     }
     return ColoredBox(
       color: closed.surface,
-      child: Center(child: CircularProgressIndicator(color: closed.primary)),
+      child: Center(
+        child: CircularProgressIndicator(
+          color: closed.primaryInk,
+          backgroundColor: closed.primaryInk.withValues(alpha: 0.15),
+        ),
+      ),
     );
   }
 }

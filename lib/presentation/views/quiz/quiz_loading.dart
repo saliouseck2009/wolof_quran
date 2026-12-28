@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/quiz/quiz_colors.dart';
-import '../../widgets/quiz/quiz_text_styles.dart';
+import '../../widgets/quiz/quiz_loader.dart';
+import '../../widgets/quiz/quiz_problem.dart';
 
 /// Calls [onReturn] each time the page is back on screen. Awaiting
 /// `pushNamed` is not enough: it ends as soon as the page opened is replaced
@@ -25,7 +26,7 @@ mixin ReloadOnReturn<W extends StatefulWidget> on State<W> {
 }
 
 /// Loads [future] and builds the page with its value; a spinner while
-/// loading, the error (debug text of the prototype) when it fails.
+/// loading, [QuizProblem] when it fails.
 class QuizLoading<T> extends StatefulWidget {
   final Future<T> Function() load;
   final Widget Function(BuildContext context, T value, VoidCallback reload)
@@ -91,17 +92,11 @@ class _QuizLoadingState<T> extends State<QuizLoading<T>> with ReloadOnReturn {
         }
         return Scaffold(
           backgroundColor: c.background,
-          appBar: AppBar(backgroundColor: c.background),
+          appBar: AppBar(backgroundColor: c.background, foregroundColor: c.ink),
           body: Center(
             child: snapshot.hasError
-                ? Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      '${snapshot.error}',
-                      style: QuizTextStyles.poppins(size: 13, color: c.danger),
-                    ),
-                  )
-                : const CircularProgressIndicator(),
+                ? QuizProblem(error: snapshot.error, onRetry: _reload)
+                : const QuizLoader(),
           ),
         );
       },

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -97,6 +99,59 @@ class _ThemeTokens {
   }
 }
 
+// ── Layout ────────────────────────────────────────────────────────────────────
+
+enum _PlayerPart { header, artwork, controls, afterListening }
+
+/// The header and the controls take what they need, then the card « Après
+/// l'écoute », which scrolls when large text leaves it too little room. The
+/// artwork has the rest.
+class _PlayerLayout extends MultiChildLayoutDelegate {
+  _PlayerLayout();
+
+  /// Kept for the name of the surah when the card is tall.
+  static const double _leastArtwork = 90;
+
+  @override
+  void performLayout(Size size) {
+    final width = BoxConstraints(maxWidth: size.width);
+    final header = layoutChild(
+      _PlayerPart.header,
+      BoxConstraints.tightFor(width: size.width),
+    ).height;
+    var controls = Size.zero;
+    if (hasChild(_PlayerPart.controls)) {
+      controls = layoutChild(_PlayerPart.controls, width);
+    }
+    final free = (size.height - header - controls.height).clamp(
+      0.0,
+      double.infinity,
+    );
+    final card = layoutChild(
+      _PlayerPart.afterListening,
+      BoxConstraints.tightFor(
+        width: size.width,
+      ).copyWith(maxHeight: math.max(free - _leastArtwork, free * 0.6)),
+    ).height;
+    layoutChild(
+      _PlayerPart.artwork,
+      BoxConstraints.tight(Size(size.width, free - card)),
+    );
+    positionChild(_PlayerPart.header, Offset.zero);
+    positionChild(_PlayerPart.artwork, Offset(0, header));
+    if (hasChild(_PlayerPart.controls)) {
+      positionChild(
+        _PlayerPart.controls,
+        Offset((size.width - controls.width) / 2, header + free - card),
+      );
+    }
+    positionChild(_PlayerPart.afterListening, Offset(0, size.height - card));
+  }
+
+  @override
+  bool shouldRelayout(_PlayerLayout oldDelegate) => false;
+}
+
 // ── Main content ──────────────────────────────────────────────────────────────
 
 class _FullscreenContent extends StatelessWidget {
@@ -167,13 +222,21 @@ class _FullscreenContent extends StatelessWidget {
                         state: state,
                         margin: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                       ),
-                      _SeekBar(state: state, total: total, tokens: t),
+                      // Players read from left to right in every language, like
+                      // their arrows.
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: _SeekBar(state: state, total: total, tokens: t),
+                      ),
                       const SizedBox(height: 12),
-                      _FullscreenControls(
-                        state: state,
-                        isPlaying: isPlaying,
-                        tokens: t,
-                        colorScheme: colorScheme,
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: _FullscreenControls(
+                          state: state,
+                          isPlaying: isPlaying,
+                          tokens: t,
+                          colorScheme: colorScheme,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Row(
@@ -186,7 +249,7 @@ class _FullscreenContent extends StatelessWidget {
                             icon: Icon(
                               _playbackModeIcon(state.playbackMode),
                               color: state.playbackMode == PlaybackMode.off
-                                  ? t.disabled
+                                  ? t.content.withValues(alpha: 0.6)
                                   : t.accent,
                             ),
                             tooltip: _playbackModeTooltip(
@@ -206,11 +269,13 @@ class _FullscreenContent extends StatelessWidget {
                 final sideBySide =
                     constraints.maxWidth >= Breakpoints.medium &&
                     constraints.maxWidth > constraints.maxHeight * 1.2;
-                if (sideBySide) {
-                  return Column(
-                    children: [
-                      header,
-                      Expanded(
+                return CustomMultiChildLayout(
+                  delegate: _PlayerLayout(),
+                  children: [
+                    LayoutId(id: _PlayerPart.header, child: header),
+                    if (sideBySide)
+                      LayoutId(
+                        id: _PlayerPart.artwork,
                         child: Row(
                           children: [
                             Expanded(child: nowPlaying),
@@ -221,21 +286,25 @@ class _FullscreenContent extends StatelessWidget {
                             ),
                           ],
                         ),
+                      )
+                    else ...[
+                      LayoutId(id: _PlayerPart.artwork, child: nowPlaying),
+                      LayoutId(
+                        id: _PlayerPart.controls,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: controls,
+                        ),
                       ),
-                      AfterListeningCard(surah: state.surahNumber),
                     ],
-                  );
-                }
-                return Column(
-                  children: [
-                    header,
-                    const SizedBox(height: 8),
-                    Expanded(child: nowPlaying),
-                    controls,
-                    const SizedBox(height: 8),
-                    // Quiz « Après l'écoute »: nothing unless a passage
-                    // of this surah waits.
-                    AfterListeningCard(surah: state.surahNumber),
+                    // Quiz « Après l'écoute »: nothing unless a passage of
+                    // this surah waits.
+                    LayoutId(
+                      id: _PlayerPart.afterListening,
+                      child: SingleChildScrollView(
+                        child: AfterListeningCard(surah: state.surahNumber),
+                      ),
+                    ),
                   ],
                 );
               },
@@ -348,39 +417,47 @@ class _CenterNowPlayingCard extends StatelessWidget {
           final spacingAfterArtwork = artworkSize >= 220 ? 20.0 : 12.0;
           final spacingBeforeArabic = artworkSize >= 220 ? 6.0 : 4.0;
 
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _SurahArtwork(
-                surahNumber: state.surahNumber,
-                isPlaying: isPlaying,
-                tokens: tokens,
-                size: artworkSize.toDouble(),
+          // While the player opens, or with a long title in large text, the
+          // card shrinks rather than overflowing.
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _SurahArtwork(
+                    surahNumber: state.surahNumber,
+                    isPlaying: isPlaying,
+                    tokens: tokens,
+                    size: artworkSize.toDouble(),
+                  ),
+                  SizedBox(height: spacingAfterArtwork),
+                  Text(
+                    surahTitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: tokens.content,
+                      fontWeight: FontWeight.w800,
+                      height: 1.15,
+                    ),
+                  ),
+                  SizedBox(height: spacingBeforeArabic),
+                  Text(
+                    state.surahNumber != null
+                        ? quran.getSurahNameArabic(state.surahNumber!)
+                        : '',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: tokens.muted,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: spacingAfterArtwork),
-              Text(
-                surahTitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: tokens.content,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
-                ),
-              ),
-              SizedBox(height: spacingBeforeArabic),
-              Text(
-                state.surahNumber != null
-                    ? quran.getSurahNameArabic(state.surahNumber!)
-                    : '',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: tokens.muted,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
+            ),
           );
         },
       ),
@@ -823,6 +900,10 @@ String _formatDuration(Duration duration) {
 /// Pushes the fullscreen player with a slide-up animation.
 /// The cubits are taken from [context], so they must be available above.
 Route<void> buildFullscreenRoute(BuildContext context) {
+  // Read now: what opened the page is gone when it is built again, when the
+  // phone goes from light to dark for instance.
+  final player = context.read<SurahMiniPlayerCubit>();
+  final settings = context.read<QuranSettingsCubit>();
   return PageRouteBuilder<void>(
     fullscreenDialog: true,
     opaque: true,
@@ -830,8 +911,8 @@ Route<void> buildFullscreenRoute(BuildContext context) {
     pageBuilder: (ctx, animation, secondaryAnimation) {
       return MultiBlocProvider(
         providers: [
-          BlocProvider.value(value: context.read<SurahMiniPlayerCubit>()),
-          BlocProvider.value(value: context.read<QuranSettingsCubit>()),
+          BlocProvider.value(value: player),
+          BlocProvider.value(value: settings),
         ],
         child: const SurahFullscreenPlayer(),
       );

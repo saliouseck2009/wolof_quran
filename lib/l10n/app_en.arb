@@ -96,6 +96,11 @@
   "@favorites": {
     "description": "Favorites text"
   },
+  "bookmarksCount": "{count, plural, =1{1 bookmark} other{{count} bookmarks}}",
+  "@bookmarksCount": {
+    "description": "How many verses are bookmarked",
+    "placeholders": { "count": { "type": "int" } }
+  },
   "bookmarks": "Bookmarks",
   "@bookmarks": {
     "description": "Bookmarks text"
@@ -242,7 +247,7 @@
   "@tryDifferentSearchTerms": {
     "description": "No search results subtitle"
   },
-  "foundOccurrences": "{occurrences} occurrence(s) in {verses} verse(s)",
+  "foundOccurrences": "{occurrences, plural, =1{1 occurrence} other{{occurrences} occurrences}} in {verses, plural, =1{1 verse} other{{verses} verses}}",
   "@foundOccurrences": {
     "description": "Search results count",
     "placeholders": {
@@ -293,6 +298,20 @@
         "description": "Number of downloaded surahs"
       }
     }
+  },
+  "downloadedSurahsCount": "{count} / 114 downloaded",
+  "@downloadedSurahsCount": {
+    "description": "How many surahs of the reciter are downloaded",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "fullScreen": "Full screen",
+  "@fullScreen": {
+    "description": "Tooltip of the button that opens the full screen player"
   },
   "downloaded": "Downloaded",
   "@downloaded": {
@@ -398,7 +417,7 @@
       }
     }
   },
-  "newAudioUpdatesCount": "{count} new surah(s) now available",
+  "newAudioUpdatesCount": "{count, plural, =1{1 new surah now available} other{{count} new surahs now available}}",
   "@newAudioUpdatesCount": {
     "description": "Summary text of newly available surahs count",
     "placeholders": {
@@ -994,16 +1013,6 @@
   "@change": {
     "description": "Generic change button label"
   },
-  "ayahCountLabel": "{count} ayahs",
-  "@ayahCountLabel": {
-    "description": "Label showing ayah count per surah",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "description": "Number of ayahs"
-      }
-    }
-  },
   "surahAudioDeleted": "{surahName} audio removed",
   "@surahAudioDeleted": {
     "description": "Confirmation after deleting downloaded surah audio",
@@ -1401,6 +1410,10 @@
   "quizLanguageNotice": "The quiz is only in French for now.",
   "@quizLanguageNotice": {
     "description": "At the top of the quiz, when the app is in a language the quiz does not have yet"
+  },
+  "quizProblem": "Something went wrong. Try again in a moment.",
+  "@quizProblem": {
+    "description": "In place of a quiz page that could not open, or when an answer could not be saved"
   },
   "quizTile": "Quiz",
   "@quizTile": {

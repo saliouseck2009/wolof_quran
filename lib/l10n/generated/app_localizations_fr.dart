@@ -82,6 +82,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get favorites => 'Favoris';
 
   @override
+  String bookmarksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signets',
+      one: '1 signet',
+      zero: '0 signet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get bookmarks => 'Signets';
 
   @override
@@ -193,7 +205,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String foundOccurrences(int occurrences, int verses) {
-    return '$occurrences occurrence(s) dans $verses verset(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      occurrences,
+      locale: localeName,
+      other: '$occurrences occurrences',
+      one: '1 occurrence',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      verses,
+      locale: localeName,
+      other: '$verses versets',
+      one: '1 verset',
+    );
+    return '$_temp0 dans $_temp1';
   }
 
   @override
@@ -224,6 +248,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String surahsDownloaded(int count) {
     return '$count/114 Sourates téléchargées';
   }
+
+  @override
+  String downloadedSurahsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count / 114 téléchargées',
+      one: '1 / 114 téléchargée',
+      zero: '0 / 114 téléchargée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fullScreen => 'Plein écran';
 
   @override
   String get downloaded => 'Téléchargée';
@@ -299,7 +338,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newAudioUpdatesCount(int count) {
-    return '$count nouvelle(s) sourate(s) audio disponible(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouvelles sourates audio disponibles',
+      one: '1 nouvelle sourate audio disponible',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -821,11 +866,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get change => 'Changer';
 
   @override
-  String ayahCountLabel(int count) {
-    return '$count verset(s)';
-  }
-
-  @override
   String surahAudioDeleted(String surahName) {
     return 'Audio de $surahName supprimé';
   }
@@ -1130,6 +1170,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quizLanguageNotice => 'Le quiz est en français pour l’instant.';
+
+  @override
+  String get quizProblem =>
+      'Quelque chose n’a pas marché. Réessaie dans un instant.';
 
   @override
   String get quizTile => 'Quiz';

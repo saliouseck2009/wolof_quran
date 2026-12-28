@@ -734,9 +734,7 @@ class MedalsPage extends StatelessWidget {
                       crossAxisCount: _medalColumns(context),
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
-                      mainAxisExtent: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(150).clamp(150, 260),
+                      mainAxisExtent: _medalTileHeight(context),
                     ),
                     delegate: SliverChildBuilderDelegate(
                       (context, index) => _MedalTile(
@@ -847,9 +845,7 @@ class MedalsPage extends StatelessWidget {
             crossAxisCount: _medalColumns(context),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            mainAxisExtent: MediaQuery.textScalerOf(
-              context,
-            ).scale(150).clamp(150, 260),
+            mainAxisExtent: _medalTileHeight(context),
           ),
           itemCount: earned.length,
           itemBuilder: (context, i) => _Tile(
@@ -944,12 +940,14 @@ class _Tile extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
           ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               MedalCoin(arabic: arabic, number: number, size: 64, muted: muted),
               const SizedBox(height: 4),
               Text(
                 title,
-                maxLines: 1,
+                textAlign: TextAlign.center,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: QuizTextStyles.poppins(
                   size: 13,
@@ -1255,9 +1253,26 @@ class MedalShareImage extends StatelessWidget {
   }
 }
 
-/// Three medals per row on a phone, more on a wide window.
-int _medalColumns(BuildContext context) =>
-    QuizLayout.columns(context, tile: 150, atLeast: 3, atMost: 4);
+/// Room for the coin, then for two lines of name and two of date.
+double _medalTileHeight(BuildContext context) =>
+    94 + (76 * _nameScale(context)).clamp(76, 200);
+
+/// How much larger the names are drawn. Android enlarges small text more than
+/// big text, so this is measured at the size of the names.
+double _nameScale(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(14) / 14;
+
+/// Three medals per row on a phone, more on a wide window. Two when the text is
+/// too large for the names to hold in a third of the screen.
+int _medalColumns(BuildContext context) => QuizLayout.columns(
+  context,
+  tile: 150,
+  atLeast:
+      (MediaQuery.sizeOf(context).width - 64) / 3 < 80 * _nameScale(context)
+      ? 2
+      : 3,
+  atMost: 4,
+);
 
 class _Figure extends StatelessWidget {
   final String value;

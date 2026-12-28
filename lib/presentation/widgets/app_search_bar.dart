@@ -47,16 +47,12 @@ class AppSearchBar extends StatelessWidget {
             onSubmitted: onSubmitted,
             textInputAction: textInputAction,
             maxLines: 1,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface),
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: TextStyle(
-                color: isDark
-                    ? colorScheme.onSurfaceVariant.withValues(alpha: 0.6)
-                    : colorScheme.onSurfaceVariant,
-              ),
+              hintStyle: TextStyle(color: colorScheme.quietInk),
 
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -65,9 +61,7 @@ class AppSearchBar extends StatelessWidget {
                     IconButton(
                       icon: Icon(
                         Icons.clear,
-                        color: isDark
-                            ? colorScheme.errorInk
-                            : colorScheme.onSurfaceVariant,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                       onPressed: onClear,
                     ),

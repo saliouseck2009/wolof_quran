@@ -68,22 +68,20 @@ class SurahCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                      Wrap(
+                        spacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Flexible(
-                            child: Text(
-                              translatedName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: accentColor,
-                                  ),
-                            ),
+                          Text(
+                            translatedName,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: accentColor,
+                                ),
                           ),
-                          const SizedBox(width: 8),
                           Text(
                             arabicName,
                             maxLines: 1,
@@ -100,39 +98,36 @@ class SurahCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 4),
-                      Row(
+                      // With large text, the place goes to the next line
+                      // rather than being cut.
+                      Wrap(
+                        spacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Icon(
-                            Icons.graphic_eq_rounded,
-                            size: 12,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
-                          _InfoChip(
-                            label: versesLabel,
-                            icon: Icons.format_list_numbered_rounded,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            width: 3,
-                            height: 3,
-                            decoration: BoxDecoration(
-                              color: colorScheme.onSurfaceVariant.withValues(
-                                alpha: 0.5,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.graphic_eq_rounded,
+                                size: 12,
+                                color: colorScheme.onSurfaceVariant,
                               ),
-                              shape: BoxShape.circle,
-                            ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: _InfoChip(
+                                  label: versesLabel,
+                                  icon: Icons.format_list_numbered_rounded,
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _InfoChip(
-                              label: revelationLabel,
-                              icon: isMeccan
-                                  ? Icons.location_on
-                                  : Icons.location_city,
-                              color: colorScheme.onSurfaceVariant,
-                            ),
+                          _InfoChip(
+                            label: revelationLabel,
+                            icon: isMeccan
+                                ? Icons.location_on
+                                : Icons.location_city,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ],
                       ),

@@ -17,6 +17,8 @@ import '../../cubits/quiz/quiz_game_cubit.dart';
 import '../../widgets/quiz/quiz_emblem.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_loader.dart';
+import '../../widgets/quiz/quiz_problem.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import '../../widgets/quiz/quiz_verse_box.dart';
 import '../../widgets/quiz/quiz_wave.dart';
@@ -42,7 +44,7 @@ class DevinePage extends StatefulWidget {
 
 class _DevinePageState extends State<DevinePage> {
   late final QuizServices services = widget.services ?? QuizServices.registered;
-  late final Future<QuizTexts> textsFuture;
+  late Future<QuizTexts> textsFuture;
   QuizTexts? texts;
   QuizResources? resources;
   QuizGameCubit? game;
@@ -292,10 +294,16 @@ class _DevinePageState extends State<DevinePage> {
           }
           return Scaffold(
             backgroundColor: c.background,
+            appBar: AppBar(backgroundColor: c.background),
             body: Center(
               child: snapshot.hasError
-                  ? Text('${snapshot.error}', style: TextStyle(color: c.danger))
-                  : const CircularProgressIndicator(),
+                  ? QuizProblem(
+                      error: snapshot.error,
+                      onRetry: () => setState(
+                        () => textsFuture = services.textsRepository.texts(),
+                      ),
+                    )
+                  : const QuizLoader(),
             ),
           );
         },
@@ -305,9 +313,7 @@ class _DevinePageState extends State<DevinePage> {
       return Scaffold(
         backgroundColor: c.background,
         body: Center(
-          child: error == null
-              ? const CircularProgressIndicator()
-              : Text(error!, style: TextStyle(color: c.danger)),
+          child: error == null ? const QuizLoader() : const QuizProblemLine(),
         ),
       );
     }
@@ -395,8 +401,10 @@ class _DevinePageState extends State<DevinePage> {
                     label: copy.of(QuizTextKeys.devineModeLecture),
                     onPressed: () => unawaited(_start(false)),
                   ),
-                  if (error != null)
-                    Text(error!, style: TextStyle(color: c.danger)),
+                  if (error != null) ...[
+                    const SizedBox(height: 14),
+                    const QuizProblemLine(),
+                  ],
                 ],
               ),
             ),

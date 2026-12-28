@@ -82,6 +82,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favorites => 'المفضلة';
 
   @override
+  String bookmarksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count علامة مرجعية',
+      few: '$count علامات مرجعية',
+      two: 'علامتان مرجعيتان',
+      one: 'علامة مرجعية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get bookmarks => 'العلامات المرجعية';
 
   @override
@@ -219,6 +232,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String surahsDownloaded(int count) {
     return '$count/114 سورة محملة';
   }
+
+  @override
+  String downloadedSurahsCount(int count) {
+    return '$count / 114 محملة';
+  }
+
+  @override
+  String get fullScreen => 'ملء الشاشة';
 
   @override
   String get downloaded => 'محملة';
@@ -801,11 +822,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get change => 'تغيير';
 
   @override
-  String ayahCountLabel(int count) {
-    return '$count آية';
-  }
-
-  @override
   String surahAudioDeleted(String surahName) {
     return 'تم حذف صوت سورة $surahName';
   }
@@ -1114,6 +1130,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quizLanguageNotice => 'الاختبار بالفرنسية فقط في الوقت الحالي.';
+
+  @override
+  String get quizProblem => 'حدث خطأ ما. أعد المحاولة بعد قليل.';
 
   @override
   String get quizTile => 'اختبار';

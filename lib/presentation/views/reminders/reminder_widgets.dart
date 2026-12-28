@@ -129,14 +129,15 @@ class ReminderRoundAction extends StatelessWidget {
             const SizedBox(height: 6),
             SizedBox(
               width: size + 24,
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: const TextStyle(
-                  color: ReminderColors.text,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: ReminderColors.text,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -320,7 +321,7 @@ class ReminderListenButton extends StatelessWidget {
         return FilledButton.icon(
           onPressed: () => _toggle(context),
           icon: Icon(icon),
-          label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
           style: FilledButton.styleFrom(
             backgroundColor: ReminderColors.gold,
             foregroundColor: ReminderColors.goldInk,

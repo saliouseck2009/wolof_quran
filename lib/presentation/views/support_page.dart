@@ -193,7 +193,7 @@ class SupportPage extends StatelessWidget {
                     title: 'PI SPI',
                     subtitle: localizations.piSpiPayment,
                     iconAsset: 'assets/icon/pi_spi.png',
-                    accentColor: colorScheme.primary,
+                    accentColor: colorScheme.primaryInk,
                     qrData: config.piSpiQrData,
                     copyableId: config.piSpiText,
                     copyLabel: localizations.copyId,

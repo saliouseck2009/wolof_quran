@@ -429,7 +429,7 @@ class _SharedPageTile extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 6),
       decoration: BoxDecoration(
         border: Border.all(color: colorScheme.outlineVariant),
         borderRadius: BorderRadius.circular(14),

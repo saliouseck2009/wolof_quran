@@ -25,7 +25,7 @@ class SearchInitialStateView extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w600,
-              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+              color: colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 12),

@@ -82,6 +82,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorites => 'Favorites';
 
   @override
+  String bookmarksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookmarks',
+      one: '1 bookmark',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get bookmarks => 'Bookmarks';
 
   @override
@@ -192,7 +203,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String foundOccurrences(int occurrences, int verses) {
-    return '$occurrences occurrence(s) in $verses verse(s)';
+    String _temp0 = intl.Intl.pluralLogic(
+      occurrences,
+      locale: localeName,
+      other: '$occurrences occurrences',
+      one: '1 occurrence',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      verses,
+      locale: localeName,
+      other: '$verses verses',
+      one: '1 verse',
+    );
+    return '$_temp0 in $_temp1';
   }
 
   @override
@@ -222,6 +245,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String surahsDownloaded(int count) {
     return '$count/114 Surahs Downloaded';
   }
+
+  @override
+  String downloadedSurahsCount(int count) {
+    return '$count / 114 downloaded';
+  }
+
+  @override
+  String get fullScreen => 'Full screen';
 
   @override
   String get downloaded => 'Downloaded';
@@ -296,7 +327,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String newAudioUpdatesCount(int count) {
-    return '$count new surah(s) now available';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new surahs now available',
+      one: '1 new surah now available',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -810,11 +847,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get change => 'Change';
 
   @override
-  String ayahCountLabel(int count) {
-    return '$count ayahs';
-  }
-
-  @override
   String surahAudioDeleted(String surahName) {
     return '$surahName audio removed';
   }
@@ -1116,6 +1148,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quizLanguageNotice => 'The quiz is only in French for now.';
+
+  @override
+  String get quizProblem => 'Something went wrong. Try again in a moment.';
 
   @override
   String get quizTile => 'Quiz';

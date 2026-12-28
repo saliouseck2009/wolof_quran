@@ -7,6 +7,7 @@ import 'reminder_feed_page.dart';
 import 'reminder_invocations.dart';
 import 'reminder_services.dart';
 import 'reminder_texts.dart';
+import '../../widgets/app_loader.dart';
 
 /// FunRappelFavoris: the kept reminders and invocations, newest first.
 class ReminderFavoritesPage extends StatefulWidget {
@@ -81,7 +82,7 @@ class _ReminderFavoritesPageState extends State<ReminderFavoritesPage> {
         return Scaffold(
           appBar: AppBar(
             title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(l.reminderMine),
                 if (cards != null)
@@ -93,7 +94,7 @@ class _ReminderFavoritesPageState extends State<ReminderFavoritesPage> {
             ),
           ),
           body: cards == null
-              ? const Center(child: CircularProgressIndicator())
+              ? const Center(child: AppLoader())
               : cards.isEmpty
               ? Center(
                   child: Padding(
@@ -143,33 +144,36 @@ class _FavoriteTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           onTap: onOpen,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 6, 16),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 6, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: homeGoldInk(colors).withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          reminderThemeLabel(l, card.theme),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: homeGoldInk(colors),
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: homeGoldInk(colors).withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            reminderThemeLabel(l, card.theme),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: homeGoldInk(colors),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     Text(
                       reminderVerses(
                         card,

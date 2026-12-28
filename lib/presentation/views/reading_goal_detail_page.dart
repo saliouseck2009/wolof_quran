@@ -513,6 +513,7 @@ class _ActionsRow extends StatelessWidget {
     final canRead = progress.goal.acceptsProgress;
     final tonal = FilledButton.styleFrom(
       minimumSize: const Size.fromHeight(46),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       backgroundColor: colorScheme.onSurface.withValues(alpha: 0.06),
       foregroundColor: colorScheme.onSurface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -552,36 +553,40 @@ class _ActionsRow extends StatelessWidget {
         ),
         if (canRead) ...[
           const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  style: tonal,
-                  onPressed: () =>
-                      ReadingGoalActions.markPages(context, progress),
-                  icon: const Icon(Icons.playlist_add_check_rounded, size: 18),
-                  label: Text(
-                    localizations.markPagesShort,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    style: tonal,
+                    onPressed: () =>
+                        ReadingGoalActions.markPages(context, progress),
+                    icon: const Icon(
+                      Icons.playlist_add_check_rounded,
+                      size: 18,
+                    ),
+                    label: Text(
+                      localizations.markPagesShort,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: FilledButton.icon(
-                  style: tonal,
-                  onPressed: () =>
-                      ReadingGoalActions.markSection(context, progress),
-                  icon: const Icon(Icons.menu_book_rounded, size: 18),
-                  label: Text(
-                    localizations.markSectionShort,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.icon(
+                    style: tonal,
+                    onPressed: () =>
+                        ReadingGoalActions.markSection(context, progress),
+                    icon: const Icon(Icons.menu_book_rounded, size: 18),
+                    label: Text(
+                      localizations.markSectionShort,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ],
@@ -883,7 +888,7 @@ class _Journal extends StatelessWidget {
                   );
             return Container(
               margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
               decoration: BoxDecoration(
                 color: isDark
                     ? colorScheme.surfaceContainerLow

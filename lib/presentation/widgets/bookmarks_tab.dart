@@ -110,9 +110,9 @@ class BookmarksTab extends StatelessWidget {
                         constraints: const BoxConstraints(
                           maxWidth: ContentWidths.reading,
                         ),
-                        padding: const EdgeInsets.only(
-                          left: 16,
-                          right: 4,
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 16,
+                          end: 4,
                           top: 12,
                           bottom: 0,
                         ),
@@ -128,7 +128,9 @@ class BookmarksTab extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '${state.bookmarks.length} ${localizations.bookmarks.toLowerCase()}',
+                                  localizations.bookmarksCount(
+                                    state.bookmarks.length,
+                                  ),
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
@@ -243,9 +245,9 @@ class BookmarksTab extends StatelessWidget {
                                               IconButton(
                                                 icon: Icon(
                                                   Icons.open_in_new,
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .onSurfaceVariant,
+                                                  color: Theme.of(
+                                                    context,
+                                                  ).colorScheme.quietInk,
                                                 ),
                                                 onPressed: () {
                                                   Navigator.pushNamed(
@@ -353,9 +355,7 @@ class BookmarksTab extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w600,
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 8),
@@ -433,7 +433,7 @@ class BookmarksTab extends StatelessWidget {
         color: colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(24),
       ),
-      alignment: Alignment.centerRight,
+      alignment: AlignmentDirectional.centerEnd,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [

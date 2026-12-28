@@ -340,7 +340,7 @@ class _CreateReadingGoalPageState extends State<CreateReadingGoalPage> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+              borderSide: BorderSide(color: colorScheme.primaryInk, width: 1.5),
             ),
           ),
         ),
@@ -785,39 +785,40 @@ class _ReminderCard extends StatelessWidget {
     final isDark = colorScheme.brightness == Brightness.dark;
     final time = TimeOfDay(hour: reminder.hour, minute: reminder.minute);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-      decoration: BoxDecoration(
-        color: isDark ? colorScheme.surfaceContainerLow : colorScheme.onPrimary,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        children: [
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            value: reminder.enabled,
-            onChanged: (on) => _toggle(context, on),
-            title: Text(
-              localizations.reminderDaily,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Text(localizations.reminderSheetHint),
-          ),
-          if (reminder.enabled)
-            ListTile(
+    return Material(
+      color: isDark ? colorScheme.surfaceContainerLow : colorScheme.onPrimary,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        child: Column(
+          children: [
+            SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.schedule_rounded),
-              title: Text(localizations.reminderTime),
-              trailing: Text(
-                time.format(context),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colorScheme.primaryInk,
-                ),
+              value: reminder.enabled,
+              onChanged: (on) => _toggle(context, on),
+              title: Text(
+                localizations.reminderDaily,
+                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
-              onTap: () => _pickTime(context),
+              subtitle: Text(localizations.reminderSheetHint),
             ),
-        ],
+            if (reminder.enabled)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.schedule_rounded),
+                title: Text(localizations.reminderTime),
+                trailing: Text(
+                  time.format(context),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.primaryInk,
+                  ),
+                ),
+                onTap: () => _pickTime(context),
+              ),
+          ],
+        ),
       ),
     );
   }

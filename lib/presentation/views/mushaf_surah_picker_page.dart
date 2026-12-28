@@ -176,21 +176,16 @@ class _MushafSurahPickerViewState extends State<_MushafSurahPickerView> {
                 // Build a flat list of display items: juz headers + surahs.
                 // When searching, skip juz headers to keep results clean.
                 //
-                // A surah can span multiple juz (e.g. Al-Baqarah spans
-                // Juz 1–3). We check both the first and last verse of each
-                // surah and insert headers for every new juz encountered.
+                // A surah is under the juz it starts in, where its page is. A
+                // juz in which no surah starts, such as the second, has no
+                // header.
                 final items = <_DisplayItem>[];
                 int lastShownJuz = 0;
                 for (final surah in surahs) {
                   if (state.query.isEmpty) {
-                    final lastJuz = qcf.getJuzNumber(
-                      surah.number,
-                      surah.verseCount,
-                    );
-                    for (int j = lastShownJuz + 1; j <= lastJuz; j++) {
-                      items.add(_JuzHeader(j));
-                    }
-                    lastShownJuz = lastJuz;
+                    final juz = qcf.getJuzNumber(surah.number, 1);
+                    if (juz != lastShownJuz) items.add(_JuzHeader(juz));
+                    lastShownJuz = juz;
                   }
                   items.add(_SurahEntry(surah));
                 }
@@ -228,8 +223,9 @@ class _MushafSurahPickerViewState extends State<_MushafSurahPickerView> {
                         surahNumber: surah.number,
                         translatedName: translatedName,
                         arabicName: surah.nameArabic,
-                        versesLabel:
-                            '${surah.verseCount} ${localizations.verses}',
+                        versesLabel: localizations.versesCount(
+                          surah.verseCount,
+                        ),
                         revelationLabel: revelationLabel,
                         revelationPlace: surah.revelationType,
                         isHighlighted: isCurrentSurah,

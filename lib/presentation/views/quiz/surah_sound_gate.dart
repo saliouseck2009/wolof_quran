@@ -9,6 +9,7 @@ import '../../../domain/entities/quiz/surah_sound.dart';
 import '../../../domain/repositories/quiz/surah_sound_repository.dart';
 import '../../widgets/quiz/quiz_buttons.dart';
 import '../../widgets/quiz/quiz_layout.dart';
+import '../../widgets/quiz/quiz_loader.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
 import 'quiz_loading.dart';
 import 'quiz_services.dart';
@@ -138,8 +139,7 @@ class _GateState extends State<_Gate> {
               ),
       ),
       body: switch (sound) {
-        null ||
-        SurahSoundReady() => const Center(child: CircularProgressIndicator()),
+        null || SurahSoundReady() => const Center(child: QuizLoader()),
         SurahSoundMissing(:final outdated) => _Notice(
           icon: Icons.headphones_rounded,
           title: texts.of(

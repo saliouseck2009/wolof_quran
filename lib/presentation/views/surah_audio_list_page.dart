@@ -586,60 +586,65 @@ class _ReciterSliverHeader extends StatelessWidget {
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      // Reciter avatar
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            width: 2,
+              // The header has a fixed height: its text grows up to a point.
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.25,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        // Reciter avatar
+                        Container(
+                          width: 52,
+                          height: 52,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.2),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.4),
+                              width: 2,
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.mic_rounded,
+                            color: Colors.white,
+                            size: 26,
                           ),
                         ),
-                        child: const Icon(
-                          Icons.mic_rounded,
-                          color: Colors.white,
-                          size: 26,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              reciter.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                _Chip(
-                                  label:
-                                      '$downloadedCount / 114 ${localizations.downloaded}',
-                                  icon: Icons.download_done_rounded,
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                reciter.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
                                 ),
-                              ],
-                            ),
-                          ],
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  _Chip(
+                                    label: localizations.downloadedSurahsCount(
+                                      downloadedCount,
+                                    ),
+                                    icon: Icons.download_done_rounded,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -674,97 +679,113 @@ class _HeaderNowPlayingBar extends StatelessWidget
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-      child: Container(
-        height: preferredSize.height - 10,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.18),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(
-                  '${playerState.surahNumber ?? ''}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.25,
+        child: Container(
+          height: preferredSize.height - 10,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    '${playerState.surahNumber ?? ''}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      localizations.nowPlaying,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      surahName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // In this order in every language, like their arrows.
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                textDirection: TextDirection.ltr,
                 children: [
-                  Text(
-                    localizations.nowPlaying,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                  IconButton(
+                    onPressed: playerState.canGoPrevious
+                        ? cubit.playPreviousSurah
+                        : null,
+                    tooltip: localizations.previousSurah,
+                    icon: const Icon(Icons.skip_previous_rounded, size: 22),
+                    color: Colors.white,
+                    disabledColor: Colors.white.withValues(alpha: 0.45),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  IconButton(
+                    onPressed: cubit.togglePlayPause,
+                    tooltip: isPlaying
+                        ? localizations.pauseSurah
+                        : localizations.playSurah,
+                    icon: Icon(
+                      isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      size: 22,
+                    ),
+                    color: Colors.white,
+                    visualDensity: VisualDensity.compact,
+                    style: IconButton.styleFrom(
+                      backgroundColor: colorScheme.primary.withValues(
+                        alpha: 0.4,
+                      ),
                     ),
                   ),
-                  Text(
-                    surahName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  IconButton(
+                    onPressed: playerState.canGoNext
+                        ? cubit.playNextSurah
+                        : null,
+                    tooltip: localizations.nextSurah,
+                    icon: const Icon(Icons.skip_next_rounded, size: 22),
+                    color: Colors.white,
+                    disabledColor: Colors.white.withValues(alpha: 0.45),
+                    visualDensity: VisualDensity.compact,
                   ),
                 ],
               ),
-            ),
-            IconButton(
-              onPressed: playerState.canGoPrevious
-                  ? cubit.playPreviousSurah
-                  : null,
-              tooltip: localizations.previousSurah,
-              icon: const Icon(Icons.skip_previous_rounded, size: 22),
-              color: Colors.white,
-              disabledColor: Colors.white.withValues(alpha: 0.45),
-              visualDensity: VisualDensity.compact,
-            ),
-            IconButton(
-              onPressed: cubit.togglePlayPause,
-              tooltip: isPlaying
-                  ? localizations.pauseSurah
-                  : localizations.playSurah,
-              icon: Icon(
-                isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                size: 22,
-              ),
-              color: Colors.white,
-              visualDensity: VisualDensity.compact,
-              style: IconButton.styleFrom(
-                backgroundColor: colorScheme.primary.withValues(alpha: 0.4),
-              ),
-            ),
-            IconButton(
-              onPressed: playerState.canGoNext ? cubit.playNextSurah : null,
-              tooltip: localizations.nextSurah,
-              icon: const Icon(Icons.skip_next_rounded, size: 22),
-              color: Colors.white,
-              disabledColor: Colors.white.withValues(alpha: 0.45),
-              visualDensity: VisualDensity.compact,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -921,12 +942,16 @@ class _SurahTrackTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 8,
+                          children: [
+                            Text(
                               surahNameTranslated,
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.titleSmall
                                   ?.copyWith(
@@ -934,19 +959,18 @@ class _SurahTrackTile extends StatelessWidget {
                                     color: isNowPlaying ? accentColor : null,
                                   ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            surahNameArabic,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: isNowPlaying
-                                  ? accentColor
-                                  : colorScheme.onSurfaceVariant,
+                            Text(
+                              surahNameArabic,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: isNowPlaying
+                                    ? accentColor
+                                    : colorScheme.onSurfaceVariant,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Row(
@@ -958,7 +982,7 @@ class _SurahTrackTile extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            localizations.ayahCountLabel(versesCount),
+                            localizations.versesCount(versesCount),
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: colorScheme.onSurfaceVariant),
                           ),

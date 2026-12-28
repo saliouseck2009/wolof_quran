@@ -36,7 +36,9 @@ class RamadanColor {
   static const Color surfaceLight = Color(0xFFF7F5F1);
   static const Color onSurfaceLight = Color(0xFF1B1B2F);
   static const Color surfaceContainerLight = Color(0xFFEEEBE5);
+  static const Color surfaceContainerHighestLight = Color(0xFFE5E1D8);
   static const Color outlineLight = Color(0xFF77746D);
+  static const Color outlineVariantLight = Color(0xFFCBC6BB);
 
   // Neutrals (dark): night sky
   static const Color surfaceDark = Color(0xFF0C1027);
@@ -46,6 +48,7 @@ class RamadanColor {
   static const Color surfaceContainerHighDark = Color(0xFF1F264E);
   static const Color surfaceContainerHighestDark = Color(0xFF28305C);
   static const Color outlineDark = Color(0xFF3C4573);
+  static const Color outlineVariantDark = Color(0xFF465083);
 
   // Ornaments of the decorated surfaces (same night sky in light and dark)
   static const Color skyStart = Color(0xFF1A1E5A);

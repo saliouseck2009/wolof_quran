@@ -39,7 +39,11 @@ class AppColor {
   static const Color surfaceContainerLight = Color(
     0xFFF0F4F3,
   ); // Slightly darker background
+  // Fields, tracks and choices: they must stand out of [surfaceLight] and of
+  // the white cards.
+  static const Color surfaceContainerHighestLight = Color(0xFFE3EAE8);
   static const Color outlineLight = Color(0xFF6F7977);
+  static const Color outlineVariantLight = Color(0xFFBEC9C6);
 
   // Neutral Palette (Dark)
   static const Color surfaceDark = Color(0xFF101612); // Deep charcoal
@@ -59,6 +63,7 @@ class AppColor {
     0xFF2C3D35,
   ); // Chips/cards
   static const Color outlineDark = Color(0xFF3F4B44); // Subtle outline on dark
+  static const Color outlineVariantDark = Color(0xFF4A5751);
 
   // Legacy/Compatibility colors (mapped to new palette where possible)
   static const Color primaryGreen = primary;

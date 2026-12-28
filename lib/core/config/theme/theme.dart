@@ -1,9 +1,9 @@
 import "package:flutter/material.dart";
-import "package:flutter/services.dart";
 
 import "../../layout/breakpoints.dart";
 import "app_color.dart";
 import "ramadan_color.dart";
+import "readable_inks.dart";
 import "seasonal_theme.dart";
 
 /// Builds the app themes. Out of season it is the standard teal and gold
@@ -38,10 +38,9 @@ class MaterialTheme {
     surfaceContainerLow: AppColor.surfaceContainerLight.withValues(alpha: 0.5),
     surfaceContainer: AppColor.surfaceContainerLight,
     surfaceContainerHigh: AppColor.surfaceContainerLight,
-    surfaceContainerHighest: AppColor.surfaceContainerLight.withValues(
-      alpha: 0.8,
-    ), // Slightly distinct
+    surfaceContainerHighest: AppColor.surfaceContainerHighestLight,
     outline: AppColor.outlineLight,
+    outlineVariant: AppColor.outlineVariantLight,
   );
 
   static final ColorScheme _darkScheme = ColorScheme(
@@ -70,6 +69,7 @@ class MaterialTheme {
     surfaceContainerHigh: AppColor.surfaceContainerHighDark,
     surfaceContainerHighest: AppColor.surfaceContainerHighestDark,
     outline: AppColor.outlineDark,
+    outlineVariant: AppColor.outlineVariantDark,
   );
 
   static final ColorScheme _ramadanLightScheme = ColorScheme(
@@ -98,10 +98,9 @@ class MaterialTheme {
     ),
     surfaceContainer: RamadanColor.surfaceContainerLight,
     surfaceContainerHigh: RamadanColor.surfaceContainerLight,
-    surfaceContainerHighest: RamadanColor.surfaceContainerLight.withValues(
-      alpha: 0.8,
-    ),
+    surfaceContainerHighest: RamadanColor.surfaceContainerHighestLight,
     outline: RamadanColor.outlineLight,
+    outlineVariant: RamadanColor.outlineVariantLight,
   );
 
   static final ColorScheme _ramadanDarkScheme = ColorScheme(
@@ -130,6 +129,7 @@ class MaterialTheme {
     surfaceContainerHigh: RamadanColor.surfaceContainerHighDark,
     surfaceContainerHighest: RamadanColor.surfaceContainerHighestDark,
     outline: RamadanColor.outlineDark,
+    outlineVariant: RamadanColor.outlineVariantDark,
   );
 
   static const SeasonalDecor _ramadanDecor = SeasonalDecor(
@@ -152,7 +152,6 @@ class MaterialTheme {
   };
 
   static ThemeData _theme(ColorScheme colorScheme, [SeasonalDecor? decor]) {
-    final isDark = colorScheme.brightness == Brightness.dark;
     final baseTextTheme = ThemeData(
       brightness: colorScheme.brightness,
       useMaterial3: true,
@@ -213,14 +212,8 @@ class MaterialTheme {
           color: colorScheme.onSurface,
           fontWeight: FontWeight.w600,
         ),
-        // The seasonal app bars are much darker than the standard ones:
-        // without a forced style each bar picks the status bar icons that
-        // read on its own color.
-        systemOverlayStyle: decor != null
-            ? null
-            : isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
+        // No systemOverlayStyle: most bars are green, some are light, and each
+        // one picks the status bar icons that read on its own color.
         iconTheme: IconThemeData(color: colorScheme.onSurface),
       ),
       cardTheme: CardThemeData(
@@ -247,7 +240,7 @@ class MaterialTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.primaryInk,
           textStyle: textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -261,7 +254,7 @@ class MaterialTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.primaryInk,
           textStyle: textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -288,11 +281,11 @@ class MaterialTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+          borderSide: BorderSide(color: colorScheme.primaryInk, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: colorScheme.error, width: 1.5),
+          borderSide: BorderSide(color: colorScheme.errorInk, width: 1.5),
         ),
         labelStyle: TextStyle(color: colorScheme.onSurfaceVariant),
         hintStyle: TextStyle(
@@ -328,6 +321,7 @@ class MaterialTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colorScheme.surface,
         modalBackgroundColor: colorScheme.surface,
+        dragHandleColor: colorScheme.quietInk.withValues(alpha: 0.6),
         // On a tablet a sheet stays a centred column, not a full-width band.
         constraints: const BoxConstraints(maxWidth: ContentWidths.sheet),
         shape: const RoundedRectangleBorder(
@@ -372,7 +366,7 @@ class MaterialTheme {
           if (states.contains(WidgetState.selected)) {
             return colorScheme.onPrimary;
           }
-          return colorScheme.outline;
+          return colorScheme.quietInk;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -401,9 +395,24 @@ class MaterialTheme {
           return colorScheme.outline;
         }),
       ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: colorScheme.primaryInk.withValues(
+            alpha: 0.15,
+          ),
+          selectedForegroundColor: colorScheme.primaryInk,
+          foregroundColor: colorScheme.onSurface,
+        ),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: colorScheme.primaryInk,
+        selectionColor: colorScheme.primaryInk.withValues(alpha: 0.3),
+        selectionHandleColor: colorScheme.primaryInk,
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: colorScheme.primary,
-        circularTrackColor: colorScheme.primaryContainer,
+        color: colorScheme.primaryInk,
+        circularTrackColor: colorScheme.primaryInk.withValues(alpha: 0.15),
+        linearTrackColor: colorScheme.primaryInk.withValues(alpha: 0.15),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,

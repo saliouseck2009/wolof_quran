@@ -325,41 +325,37 @@ class _MarkPagesSheetState extends State<_MarkPagesSheet> {
           ),
         ),
         const SizedBox(height: 14),
-        Row(
+        // Wraps rather than cutting a label short.
+        Wrap(
+          alignment: WrapAlignment.spaceAround,
           children: [
-            Expanded(
-              child: _QuickJumpChip(
-                label: localizations.juzEndChip,
-                onTap: () => setPage(
-                  QuranSections.nextEndAfter(
-                    QuranSectionType.juz,
-                    _untilPage,
-                    order,
-                  ),
+            _QuickJumpChip(
+              label: localizations.juzEndChip,
+              onTap: () => setPage(
+                QuranSections.nextEndAfter(
+                  QuranSectionType.juz,
+                  _untilPage,
+                  order,
                 ),
               ),
             ),
-            Expanded(
-              child: _QuickJumpChip(
-                label: localizations.hizbEndChip,
-                onTap: () => setPage(
-                  QuranSections.nextEndAfter(
-                    QuranSectionType.hizb,
-                    _untilPage,
-                    order,
-                  ),
+            _QuickJumpChip(
+              label: localizations.hizbEndChip,
+              onTap: () => setPage(
+                QuranSections.nextEndAfter(
+                  QuranSectionType.hizb,
+                  _untilPage,
+                  order,
                 ),
               ),
             ),
-            Expanded(
-              child: _QuickJumpChip(
-                label: localizations.surahEndChip,
-                onTap: () => setPage(
-                  QuranSections.nextEndAfter(
-                    QuranSectionType.surah,
-                    _untilPage,
-                    order,
-                  ),
+            _QuickJumpChip(
+              label: localizations.surahEndChip,
+              onTap: () => setPage(
+                QuranSections.nextEndAfter(
+                  QuranSectionType.surah,
+                  _untilPage,
+                  order,
                 ),
               ),
             ),
@@ -525,7 +521,7 @@ class _QuickJumpChip extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
       ),
-      child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      child: Text(label),
     );
   }
 }

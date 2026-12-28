@@ -49,7 +49,7 @@ class SearchReferenceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           onTap: () => _open(context, null),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
             child: Row(
               children: [
                 Icon(Icons.menu_book_rounded, color: accent),

@@ -46,7 +46,7 @@ class ReadingGoalCard extends StatelessWidget {
       child: InkWell(
         onTap: () => ReadingGoalActions.openDetail(context, goal.id),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 14, 8, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 8, 16),
           child: _buildBody(
             context,
             localizations,
@@ -113,11 +113,13 @@ class ReadingGoalCard extends StatelessWidget {
                               color: colorScheme.primaryInk,
                             ),
                             const SizedBox(width: 4),
-                            Text(
-                              localizations.readingGoalFollowed,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: colorScheme.primaryInk,
-                                fontWeight: FontWeight.w600,
+                            Flexible(
+                              child: Text(
+                                localizations.readingGoalFollowed,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: colorScheme.primaryInk,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -136,7 +138,7 @@ class ReadingGoalCard extends StatelessWidget {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.only(right: 10),
+          padding: const EdgeInsetsDirectional.only(end: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

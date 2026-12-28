@@ -25,6 +25,7 @@
   "searchInQuran": "البحث في القرآن",
   "favorites": "المفضلة",
   "bookmarks": "العلامات المرجعية",
+  "bookmarksCount": "{count, plural, =1{علامة مرجعية واحدة} =2{علامتان مرجعيتان} few{{count} علامات مرجعية} other{{count} علامة مرجعية}}",
   "recitation": "استماع",
   "translation": "الترجمة",
   "translationSettings": "إعدادات الترجمة",
@@ -71,6 +72,8 @@
   "dioStatus404": "الصوت لهذا الفصل غير متوفر بعد. يرجى المحاولة مرة أخرى لاحقًا.",
   "surahsDownloaded": "{count}/114 سورة محملة",
   "downloaded": "محملة",
+  "downloadedSurahsCount": "{count} / 114 محملة",
+  "fullScreen": "ملء الشاشة",
   "notDownloaded": "غير محملة",
   "downloading": "جاري التحميل...",
   "downloadedSuccessfully": "تم تحميل {surahName} بنجاح",
@@ -246,7 +249,6 @@
   "audioDownloads": "تنزيلات الصوت",
   "noReciterSelected": "لم يتم اختيار قارئ",
   "change": "تغيير",
-  "ayahCountLabel": "{count} آية",
   "surahAudioDeleted": "تم حذف صوت سورة {surahName}",
   "downloadInProgress": "هناك تنزيل جارٍ بالفعل. يرجى الانتظار حتى ينتهي قبل بدء آخر.",
   "surahDownloadAlreadyInProgress": "تنزيل هذه السورة جارٍ بالفعل.",
@@ -341,6 +343,10 @@
   "quizLanguageNotice": "الاختبار بالفرنسية فقط في الوقت الحالي.",
   "@quizLanguageNotice": {
     "description": "At the top of the quiz, when the app is in a language the quiz does not have yet"
+  },
+  "quizProblem": "حدث خطأ ما. أعد المحاولة بعد قليل.",
+  "@quizProblem": {
+    "description": "In place of a quiz page that could not open, or when an answer could not be saved"
   },
   "quizTile": "اختبار",
   "readingGoals": "أهدافي",

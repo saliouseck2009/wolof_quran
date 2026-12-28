@@ -456,14 +456,17 @@ class _TilesGrid extends StatelessWidget {
       children: [
         for (var i = 0; i < tiles.length; i += 2) ...[
           if (i > 0) const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: _Tile(tiles[i])),
-              if (i + 1 < tiles.length) ...[
-                const SizedBox(width: 10),
-                Expanded(child: _Tile(tiles[i + 1])),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _Tile(tiles[i])),
+                if (i + 1 < tiles.length) ...[
+                  const SizedBox(width: 10),
+                  Expanded(child: _Tile(tiles[i + 1])),
+                ],
               ],
-            ],
+            ),
           ),
         ],
       ],

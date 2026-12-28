@@ -105,7 +105,8 @@ class MedalCoin extends StatelessWidget {
                   style: QuizTextStyles.poppins(
                     size: size * 0.085,
                     weight: FontWeight.w700,
-                    color: c.onFill,
+                    // The muted pill is light in the dark theme.
+                    color: muted ? c.surface : c.onFill,
                   ),
                 ),
               ),

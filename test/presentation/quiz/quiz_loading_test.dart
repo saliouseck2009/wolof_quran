@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wolof_quran/domain/entities/quiz/quiz_content_unavailable.dart';
+import 'package:wolof_quran/l10n/generated/app_localizations.dart';
+import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_loading.dart';
 
 void main() {
@@ -40,5 +43,44 @@ void main() {
 
   testWidgets('a game keeps what it loaded', (tester) async {
     expect(await loads(tester, reloadOnReturn: false), 1);
+  });
+
+  group('a page that cannot open', () {
+    Widget app(Future<int> Function() load) => MaterialApp(
+      locale: const Locale('fr'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routes: {QuizEntryPage.routeName: (_) => const Text('door of the quiz')},
+      home: QuizLoading<int>(
+        load: load,
+        builder: (context, value, _) => Text('load $value'),
+      ),
+    );
+
+    testWidgets('says it simply, and tries again', (tester) async {
+      var tries = 0;
+      await tester.pumpWidget(
+        app(() async => ++tries == 1 ? throw StateError('database') : tries),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('pas marché'), findsOneWidget);
+      expect(find.textContaining('database'), findsNothing);
+
+      await tester.tap(find.text('Réessayer'));
+      await tester.pumpAndSettle();
+      expect(find.text('load 2'), findsOneWidget);
+    });
+
+    testWidgets('goes to the download when the content is missing', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(() async => throw const QuizContentUnavailable('recits')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Réessayer'));
+      await tester.pumpAndSettle();
+      expect(find.text('door of the quiz'), findsOneWidget);
+    });
   });
 }

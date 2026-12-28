@@ -84,7 +84,12 @@ class _ReminderFeedPageState extends State<ReminderFeedPage> {
                 return Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        4,
+                        4,
+                        12,
+                        4,
+                      ),
                       child: Row(
                         children: [
                           IconButton(
@@ -436,12 +441,13 @@ class _ReminderFeedCardState extends State<ReminderFeedCard> {
                   onPressed: () =>
                       openReminderTafsir(context, card, widget.services),
                   icon: const Icon(Icons.headphones),
-                  label: Text(
-                    l.reminderTafsir,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  // Large text shrinks to the button rather than being cut.
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(l.reminderTafsir),
                   ),
                   style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     backgroundColor: ReminderColors.round,
                     foregroundColor: ReminderColors.text,
                     minimumSize: const Size(0, 52),

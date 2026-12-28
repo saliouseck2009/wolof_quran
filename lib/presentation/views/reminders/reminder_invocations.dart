@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import 'reminder_services.dart';
 import 'reminder_texts.dart';
 import 'reminder_widgets.dart';
+import '../../widgets/app_loader.dart';
 
 /// FunDuaList: the invocations of the Quran grouped by theme, with a
 /// filter per theme.
@@ -44,7 +45,7 @@ class _ReminderInvocationListState extends State<ReminderInvocationList> {
         builder: (context, snapshot) {
           final cards = snapshot.data;
           if (cards == null) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppLoader());
           }
           if (cards.isEmpty) return Center(child: Text(l.reminderEmpty));
           final byTheme = <String, List<ReminderCard>>{};
@@ -146,9 +147,9 @@ class _Filter extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      selectedColor: homeAccentColor(Theme.of(context).colorScheme),
+      selectedColor: Theme.of(context).colorScheme.primary,
       labelStyle: TextStyle(
-        color: selected ? Colors.white : null,
+        color: selected ? Theme.of(context).colorScheme.onPrimary : null,
         fontWeight: FontWeight.w600,
       ),
     ),
@@ -295,7 +296,7 @@ class _ReminderInvocationPageState extends State<ReminderInvocationPage> {
           fontWeight: FontWeight.w700,
         ),
         title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(l.reminderInvocationTitle, maxLines: 1),
             Text(

@@ -27,6 +27,7 @@ import '../../domain/entities/reading_validation.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/reading_goals_cubit.dart';
 import '../utils/mushaf_reading_tracker.dart';
+import '../widgets/app_loader.dart';
 import '../widgets/mushaf/goal_switcher_sheet.dart';
 import '../widgets/mushaf/mushaf_page_view.dart';
 import '../widgets/mushaf/mushaf_reading_actions_sheet.dart';
@@ -76,9 +77,7 @@ class _MushafView extends StatelessWidget {
       buildWhen: (previous, current) => previous.isLoading != current.isLoading,
       builder: (context, state) {
         if (state.isLoading) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
+          return const Scaffold(body: Center(child: AppLoader()));
         }
         return _MushafPageView(initialPage: state.currentPage);
       },
@@ -618,7 +617,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
                   Text(hint.tajweedMessage, style: textTheme.bodyMedium),
                   const SizedBox(height: 16),
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: FilledButton(
                       onPressed: () => Navigator.of(sheetContext).pop(),
                       child: Text(hint.actionLabel),
@@ -798,7 +797,7 @@ class _MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
           centerTitle: true,
           leadingWidth: 106,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 8),
+            padding: const EdgeInsetsDirectional.only(start: 8),
             child: Row(
               children: [
                 if (Navigator.of(context).canPop())
@@ -925,7 +924,7 @@ class _ThemePickerSheet extends StatelessWidget {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.grey[300],
+                        color: Theme.of(context).colorScheme.outlineVariant,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -933,10 +932,6 @@ class _ThemePickerSheet extends StatelessWidget {
                     SwitchListTile.adaptive(
                       contentPadding: EdgeInsets.zero,
                       value: state.isTajweedEnabled,
-                      activeTrackColor: Colors.white,
-                      inactiveTrackColor: Colors.white,
-                      activeThumbColor: state.theme.appBarForeground,
-                      inactiveThumbColor: state.theme.bottomBarSubtext,
                       onChanged: (enabled) {
                         context.read<MushafBloc>().add(
                           MushafTajweedToggled(enabled),
@@ -979,7 +974,7 @@ class _ThemePickerSheet extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: isSelected
-                                    ? Theme.of(context).colorScheme.primary
+                                    ? Theme.of(context).colorScheme.primaryInk
                                     : Colors.grey.withAlpha(60),
                                 width: isSelected ? 2.5 : 1,
                               ),

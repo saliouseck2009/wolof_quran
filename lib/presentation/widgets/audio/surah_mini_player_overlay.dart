@@ -41,10 +41,6 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
 
         final isExpanded = state.uiState == SurahMiniPlayerUiState.expanded;
         final mediaQuery = MediaQuery.of(context);
-        final expandedHeight = (mediaQuery.size.height * 0.32).clamp(
-          280.0,
-          380.0,
-        );
 
         return Align(
           alignment: Alignment.bottomCenter,
@@ -72,14 +68,12 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
                         margin: const EdgeInsets.only(bottom: 6),
                       ),
                     ),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeOutCubic,
-                      height: isExpanded ? expandedHeight : 76,
+                    Container(
                       // Full width on a phone, a centred bar on a tablet.
                       width: double.infinity,
-                      constraints: const BoxConstraints(
+                      constraints: BoxConstraints(
                         maxWidth: ContentWidths.sheet,
+                        maxHeight: mediaQuery.size.height * 0.8,
                       ),
                       decoration: BoxDecoration(
                         color: Theme.of(
@@ -100,9 +94,17 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
-                        child: isExpanded
-                            ? _ExpandedMiniPlayer(state: state)
-                            : _CollapsedMiniPlayer(state: state),
+                        child: AnimatedSize(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: isExpanded
+                              ? _ExpandedMiniPlayer(state: state)
+                              : SizedBox(
+                                  height: 76,
+                                  child: _CollapsedMiniPlayer(state: state),
+                                ),
+                        ),
                       ),
                     ),
                   ],
@@ -170,7 +172,10 @@ class _CollapsedMiniPlayer extends StatelessWidget {
                   const SizedBox(height: 2),
                   _MiniSubtitle(state: state),
                   const SizedBox(height: 6),
-                  _ProgressBar(state: state),
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: _ProgressBar(state: state),
+                  ),
                 ],
               ),
             ),
@@ -223,26 +228,27 @@ class _MiniSubtitle extends StatelessWidget {
     final style = Theme.of(context).textTheme.labelSmall?.copyWith(
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
-    return Row(
-      children: [
-        Text(
-          state.surahNumber != null
-              ? quran.getSurahNameArabic(state.surahNumber!)
-              : '',
-          maxLines: 1,
-          style: style,
-        ),
-        if (state.mode != AudioMode.arabicAndWolof ||
-            (state.reciterId ?? imamSarrId) != imamSarrId)
-          Flexible(
-            child: Text(
+    // Large text shrinks to the line rather than being cut.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            state.surahNumber != null
+                ? quran.getSurahNameArabic(state.surahNumber!)
+                : '',
+            style: style,
+          ),
+          if (state.mode != AudioMode.arabicAndWolof ||
+              (state.reciterId ?? imamSarrId) != imamSarrId)
+            Text(
               '  ·  ${audioModeLabel(AppLocalizations.of(context)!, state.reciterId, state.mode)}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: style,
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -398,7 +404,7 @@ class _ProgressBar extends StatelessWidget {
                 widthFactor: value,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: colorScheme.primary,
+                    color: colorScheme.primaryInk,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -435,12 +441,9 @@ class _ExpandedMiniPlayer extends StatelessWidget {
       fallbackName: state.surahName,
     );
 
-    // SingleChildScrollView absorbs the layout overflow that occurs while the
-    // AnimatedContainer is mid-transition (76 px → expanded height).
-    // NeverScrollableScrollPhysics keeps the content locked; the ClipRRect
-    // on the parent AnimatedContainer handles the visual clipping.
+    // As high as its content, whatever the size of the texts. It only scrolls
+    // when the screen is too short for it.
     return SingleChildScrollView(
-      physics: const NeverScrollableScrollPhysics(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -462,7 +465,7 @@ class _ExpandedMiniPlayer extends StatelessWidget {
 
           // ── Header row ─────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 8, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 0),
             child: Row(
               children: [
                 // Mini artwork
@@ -518,7 +521,7 @@ class _ExpandedMiniPlayer extends StatelessWidget {
                       rootNavigator: true,
                     ).push(buildFullscreenRoute(context));
                   },
-                  tooltip: 'Plein écran',
+                  tooltip: _tooltipIfOverlay(context, localizations.fullScreen),
                   icon: const Icon(Icons.open_in_full_rounded, size: 20),
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -533,6 +536,8 @@ class _ExpandedMiniPlayer extends StatelessWidget {
             ),
           ),
 
+          // Players read from left to right in every language, like their
+          // arrows.
           // ── Slider ────────────────────────────────────────────────────────
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
@@ -553,21 +558,24 @@ class _ExpandedMiniPlayer extends StatelessWidget {
                   alpha: 0.12,
                 ),
               ),
-              child: Slider(
-                value: state.position.inMilliseconds
-                    .clamp(
-                      0,
-                      total.inMilliseconds > 0 ? total.inMilliseconds : 0,
-                    )
-                    .toDouble(),
-                max: total.inMilliseconds <= 0
-                    ? 1
-                    : total.inMilliseconds.toDouble(),
-                onChanged: !state.isSeekReady || total.inMilliseconds <= 0
-                    ? null
-                    : (value) {
-                        cubit.seek(Duration(milliseconds: value.round()));
-                      },
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Slider(
+                  value: state.position.inMilliseconds
+                      .clamp(
+                        0,
+                        total.inMilliseconds > 0 ? total.inMilliseconds : 0,
+                      )
+                      .toDouble(),
+                  max: total.inMilliseconds <= 0
+                      ? 1
+                      : total.inMilliseconds.toDouble(),
+                  onChanged: !state.isSeekReady || total.inMilliseconds <= 0
+                      ? null
+                      : (value) {
+                          cubit.seek(Duration(milliseconds: value.round()));
+                        },
+                ),
               ),
             ),
           ),
@@ -576,6 +584,7 @@ class _ExpandedMiniPlayer extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Row(
+              textDirection: TextDirection.ltr,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
@@ -600,6 +609,7 @@ class _ExpandedMiniPlayer extends StatelessWidget {
 
           // ── Controls ──────────────────────────────────────────────────────
           Row(
+            textDirection: TextDirection.ltr,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               IconButton(
@@ -755,7 +765,7 @@ Color _playbackModeColor({
   required PlaybackMode playbackMode,
 }) {
   return playbackMode == PlaybackMode.off
-      ? colorScheme.primaryInk.withValues(alpha: 0.4)
+      ? colorScheme.onSurfaceVariant.withValues(alpha: 0.6)
       : colorScheme.primaryInk;
 }
 

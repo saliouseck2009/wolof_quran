@@ -54,18 +54,20 @@ class SegmentedSwitch<T> extends StatelessWidget {
                         : null,
                   ),
                   alignment: Alignment.center,
-                  child: Text(
-                    label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontWeight: option == value
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: option == value
-                          ? colorScheme.onPrimary
-                          : colorScheme.onSurfaceVariant,
+                  // One word may not hold in a third of the screen with
+                  // large text: it shrinks rather than being split.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: option == value
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: option == value
+                            ? colorScheme.onPrimary
+                            : colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
@@ -109,9 +111,7 @@ class QuickChoiceChip extends StatelessWidget {
           : Colors.transparent,
       shape: StadiumBorder(
         side: BorderSide(
-          color: selected
-              ? colorScheme.primaryInk
-              : colorScheme.outline.withValues(alpha: 0.35),
+          color: selected ? colorScheme.primaryInk : colorScheme.outlineVariant,
           width: selected ? 1.5 : 1,
         ),
       ),

@@ -648,7 +648,7 @@ class _EndpointTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -732,7 +732,7 @@ class _SurahProgress extends StatelessWidget {
                     width: length,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: colorScheme.primary,
+                        color: colorScheme.primaryInk,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),

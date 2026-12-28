@@ -227,7 +227,7 @@ class _VerseRow extends StatelessWidget {
       child: Material(
         color: playing
             ? homeAccentColor(colors).withValues(alpha: 0.14)
-            : colors.surfaceContainerLow,
+            : colors.surfaceContainer,
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
@@ -238,7 +238,7 @@ class _VerseRow extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 20,
-                  backgroundColor: homeAccentColor(colors),
+                  backgroundColor: colors.primary,
                   foregroundColor: Colors.white,
                   child: Icon(playing ? Icons.stop_rounded : Icons.play_arrow),
                 ),
