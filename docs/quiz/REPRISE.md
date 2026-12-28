@@ -71,6 +71,15 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (soir) · Claude Code (Opus 5.6) · Q5, « Quiz TEST » avec les six voix
+
+- **« Quiz TEST » installée à 19 h 29 sur l'iPhone 13 et le Galaxy A16**, avec les six voix. Leur catalogue n'est pas en ligne : l'app d'essai porte le sien et le relit à chaque ouverture (`build/quiz-test/scripts/`, hors Git). **Rien n'est publié ni poussé.**
+- **Al-Husary ne marche qu'en « Coran seul »** dans cette app : son wolof (`wolof-imamsarr-22k-v1`, 742 Mo) n'est pas en ligne. Une fois publié à l'adresse du catalogue, l'app installée le trouvera sans être refaite. Question posée à Saliou.
+- **« Télécharger » prend toujours le wolof** (`7799b1c`, demande de Saliou) : journal, « Le wolof avec chaque récitation ».
+- Cahier de test réécrit : `p1` à `p12` et `n1` à `n6` remplacent les tests faits avec Basfar, `w8` est nouveau. Les autres résultats sont gardés.
+- **Prochaine étape : lire ses résultats.** À regarder en premier : `android-a2`, noté « problème » le 28/12 à 6 h 32 (une musique du téléphone continue pendant la sourate). Pas reproduit : sur l'émulateur, l'app demande bien le son pour elle seule.
+- En attente de Saliou : publier le wolof d'Al-Husary ; coder ou non le secours par alquran.cloud ; la pause de 103:3.
+
 ### 28/12/2026 (après-midi) · Claude Code (Opus 5.6) · les cinq autres voix, Q6 codée
 
 - Saliou a voulu tout finir avant d'essayer : Al-Minshawi, Abdul Basit, Alafasy, As-Sudais et Ash-Shuraym marchent comme Al-Husary, avec le wolof **déjà en ligne**. Journal, « Q6 : les cinq autres voix ». **Rien n'est publié ni poussé, rien n'est installé sur les téléphones.**

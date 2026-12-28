@@ -905,6 +905,13 @@ Toutes les pages de l'app et du quiz, sur un émulateur Android, en clair et en 
 - `listening_service_test.dart` échouait parfois sur un ordinateur chargé : la dernière écriture d'un test tombait dans le dossier du suivant. Le test attend maintenant la fin des écritures (24 passages sur 24).
 - 2 625 tests passent. Pas essayé sur de vrais téléphones, ni sur un iPhone.
 
+**Le wolof avec chaque récitation (28/12, demande de Saliou)** : « Télécharger » prend l'arabe et le wolof d'une sourate, même quand le récitateur est écouté en « Coran seul ». Passer ensuite en « Coran et wolof » marche donc sans connexion.
+- La règle est dans `AudioCatalog.archivesToDownload`. Un wolof déjà là n'est pas repris ; un wolof absent du catalogue n'est pas demandé.
+- Les deux fichiers font un seul téléchargement à l'écran, dans tous les modes (`downloadsWolofOf`). Ce qu'il faut pour **écouter** dépend toujours du mode (`needsWolofOf`) : en « Coran seul », un wolof qui échoue ne montre pas d'erreur, et la sourate compte comme téléchargée.
+- L'écoute sans téléchargement ne change pas : en « Coran seul », elle ne prend que l'arabe.
+- Essayé sur un Android simulé : sourate 110 d'As-Sudais téléchargée en « Coran seul », mode avion, « Coran et wolof » : elle se lit. 2 630 tests passent.
+- Premier son : environ deux secondes avec une connexion normale, même pour une longue sourate ; jusqu'à vingt secondes juste après la fin du mode avion sur l'émulateur (à revoir sur les téléphones, test `n4`).
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
