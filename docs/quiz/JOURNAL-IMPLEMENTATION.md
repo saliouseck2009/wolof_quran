@@ -872,7 +872,30 @@ Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`. Q2, Q3, Q4 et Q6 faites, **rie
 - Durée : pour 23 versets, le lecteur de durée prenait la fin du verset d'avant pour un début de son (217 s au lieu de 36). `Mp3DurationParser` demande maintenant deux trames qui se suivent. Aucun changement sur nos 18 822 fichiers.
 - **Essayé sur un émulateur Android**, avec les vrais fichiers de Quran Foundation, le wolof en ligne et un serveur local : Al-Fatiha avec quatre voix, la sourate 91 d'Ash-Shuraym jusqu'au bout après un saut, téléchargement, voix retirée, verset retiré. Pas essayé : iPhone, vrais téléphones, une longue sourate, une vidéo.
 - `recitateurs/coller.dart` fait les pages d'écoute avec le code de l'app. Mêmes règles que pour Al-Husary : les copies du Mac s'effacent avant le 4 janvier, jamais de `verifier.py`.
+- **Al-Husary écouté par Saliou le 28/12**, dix versets : huit sans remarque, 17:32 pas encore écouté, **103:3 « pause trop longue »**. Mesuré : le silence vient de la récitation, 2,7 s en fin de fichier, alors que l'assemblage n'ajoute que 0,3 s. 17:32 finit aussi par 2,1 s ; les huit autres, 1,5 s au plus. Rien n'est changé pour l'instant : à décider avec lui.
 - Tout le Coran pèse 1,1 Go (Ash-Shuraym) à 2,7 Go (Abdul Basit) ; Al-Husary, 1,2 Go.
+
+## Tour complet de l'app avant l'essai (28/12, demande de Saliou)
+
+Toutes les pages de l'app et du quiz, sur un émulateur Android, en clair et en sombre ; puis petit écran (360 × 640), textes à 1,3, 1,6 et 2, anglais, arabe et tenue de Ramadan. Sur un iPhone 13 simulé, les pages principales : accueil, sourates, Mushaf, lecteur, réglages, entrée dans le quiz, question du jour. Pas essayé : les vrais téléphones.
+
+**Couleurs**
+- Les chargements viennent du thème (`progressIndicatorTheme`, `primaryInk`) ; dans le quiz, `QuizLoader`. Ne plus écrire de `CircularProgressIndicator` nu dans une page du quiz.
+- `outlineVariant` n'était défini nulle part : Flutter prenait la couleur des textes, d'où des bordures trop fortes. Il l'est maintenant dans les quatre thèmes.
+- Le thème ne force plus les icônes de la barre d'état : chaque en-tête choisit. Les pages sombres du quiz demandent des icônes claires.
+- Texte blanc sur turquoise clair, vert foncé sur noir : ces fonds et ces encres passent par `primary`/`onPrimary` et `primaryInk`.
+
+**Défauts corrigés**
+- Le grand lecteur plantait quand le thème changeait pendant qu'il était ouvert, débordait en s'ouvrant, et débordait avec la carte « Après l'écoute » et un grand texte. `_PlayerLayout` place l'en-tête et les boutons d'abord, l'image prend le reste.
+- En arabe, les boutons « précédent » et « suivant », la barre de lecture et les durées restent de gauche à droite, et les marges suivent le sens de lecture (`EdgeInsetsDirectional`).
+- Mots coupés : « Mecqu… », noms de sourates, médailles (deux par ligne quand le texte est grand), jours de la semaine, boutons des rappels, choix du Défi.
+- Choix d'une sourate dans le Mushaf : une sourate est rangée sous le juz où elle commence.
+- Pluriels : « 1 signets », « 286 آيات ».
+- Une page du quiz qui ne s'ouvre pas affichait le texte technique de l'erreur (« QuizContentUnavailable… »). `QuizProblem` dit une phrase simple avec « Réessayer », et renvoie au téléchargement si le contenu manque.
+
+**Laissé** : avec un très grand texte, la traduction justifiée a de grands espaces et l'aide des champs de recherche est coupée ; le quiz reste en français quand l'app est en arabe.
+
+**Connu, sans effet visible** : changer de thème juste après la toute première ouverture du quiz donne une erreur interne de Flutter (`_updateSemanticsNodeGeometry`, l'arbre du lecteur d'écran), seulement quand un service d'accessibilité est actif.
 
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
