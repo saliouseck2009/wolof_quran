@@ -71,6 +71,11 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs depuis Quran Foundation, plan à valider
+
+- EveryAyah appartient à Quran Foundation : ses fichiers ne doivent pas être recopiés ailleurs. Saliou garde six voix, lues chez eux, Al-Husary par défaut. Plan : `PROPOSITION-QURAN-FOUNDATION.md`, rien n'est codé.
+- **Ne plus publier de récitation sur GitHub** sans droit écrit. Le retrait de Basfar attend l'accord de Saliou.
+
 ### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · cahier de test sur le Galaxy, cinq défauts corrigés
 
 - Cahier de test joué sur le Galaxy A16 : 72 tests sur 107 marchent, 3 problèmes, 32 à faire (casque, appels, musique, écran verrouillé, données mobiles, lecteur d'écran, envois réels, deux téléphones). Détail dans la page privée.
