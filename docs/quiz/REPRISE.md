@@ -71,10 +71,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
-### 28/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs depuis Quran Foundation, plan à valider
+### 28/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs depuis Quran Foundation, plan validé, Q0 faite
 
-- EveryAyah appartient à Quran Foundation : ses fichiers ne doivent pas être recopiés ailleurs. Saliou garde six voix, lues chez eux, Al-Husary par défaut. Plan : `PROPOSITION-QURAN-FOUNDATION.md`, rien n'est codé.
-- **Ne plus publier de récitation sur GitHub** sans droit écrit. Le retrait de Basfar attend l'accord de Saliou.
+- EveryAyah appartient à Quran Foundation : ses fichiers ne doivent pas être recopiés ailleurs. Saliou garde six voix, lues chez eux, Al-Husary par défaut. Plan validé : `PROPOSITION-QURAN-FOUNDATION.md`, rien n'est codé. Le serveur (Cloudflare, offre gratuite) se discute dans une session à part : `PROPOSITION-SERVEUR-CLOUDFLARE.md`.
+- **Ne plus publier de récitation sur GitHub** sans droit écrit. **Q0 faite** : Basfar retiré du catalogue, de GitHub et du Mac.
+- Reste de Basfar : les fichiers déjà pris par « Quiz TEST » sur les téléphones, et la récitation du quiz, lue chez EveryAyah (Q4).
+- Prochaine étape : Q2, le wolof au format d'Al-Husary, sans le publier.
 
 ### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · cahier de test sur le Galaxy, cinq défauts corrigés
 

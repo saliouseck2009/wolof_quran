@@ -678,7 +678,9 @@ Vérifié à sa demande le 27/12 : la même note est dans l'archive des neuf voi
 
 **Basfar publié le 27/12**, sur décision de Saliou, sans attendre la réponse : aucune app sortie ne lit encore cette voix. `recitation-basfar-v1` dans `wolof_quran_content`, 114 archives comparées une à une. Les huit autres voix ne sont pas publiées.
 
-**Si EveryAyah refuse**, dans cet ordre :
+**Basfar retiré le 28/12**, sur l'accord de Saliou : EveryAyah appartient à Quran Foundation, dont les règles interdisent de recopier les fichiers. Retiré du catalogue (`algo-practice`, PR 15), puis la release et son tag supprimés, puis les copies du Mac (sources, versets préparés, archives, listes, page d'écoute). Le wolof n'a pas bougé (114 archives). La suite : `PROPOSITION-QURAN-FOUNDATION.md`.
+
+**Ce qui était prévu si EveryAyah refusait**, fait le 28/12 :
 1. enlever `basfar` de `availability.json` (dépôt `algo-practice`), l'app revient alors à Imam Sarr ;
 2. `gh release delete recitation-basfar-v1 --cleanup-tag -R saliouseck2009/wolof_quran_content` ;
 3. chercher une autre source.

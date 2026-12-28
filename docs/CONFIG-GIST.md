@@ -12,8 +12,8 @@ Un seul fichier en ligne, `support_config.json`, commande plusieurs choses dans 
 | Je veux… | J'écris | Depuis |
 |---|---|---|
 | Ouvrir le quiz | `"quiz_enabled": true` | prochaine version |
-| Proposer Basfar et les récitateurs | `"audio_separate": true` | prochaine version |
-| Choisir la voix des nouveaux utilisateurs | `"default_reciter": {"id": "basfar", "mode": "arabic_wolof"}` | prochaine version |
+| Proposer les récitateurs | `"audio_separate": true` | prochaine version |
+| Choisir la voix des nouveaux utilisateurs | `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}` | prochaine version |
 | Revenir à « Télécharger d'abord » | `"auto_download": false` | prochaine version |
 | Éteindre l'habillage du Ramadan | dans `seasonal_theme`, `"enabled": false` | 1.4.1 |
 | Fermer le soutien sur iPhone | `"ios_support_enabled": false` | 1.4.1 |
@@ -57,7 +57,7 @@ La voix de quelqu'un qui n'a encore rien choisi ni écouté. Sert seulement si `
 
 | Partie | Valeurs possibles |
 |---|---|
-| `id` | `"basfar"` : Abdullah Basfar. `"imamsarr"` : Imam Sarr, avec son wolof seulement |
+| `id` | `"husary"` : Mahmoud Khalil Al-Husary (pas encore dans le catalogue : tant qu'il n'y est pas, l'app prend Imam Sarr). `"imamsarr"` : Imam Sarr, avec son wolof seulement |
 | `mode` | `"arabic_wolof"` : l'arabe, puis le wolof. `"arabic"` : l'arabe seul. `"wolof"` : le wolof seul, pour `imamsarr` uniquement |
 
 Absent ou mal écrit : l'app prend la première voix du catalogue. D'autres `id` s'ajouteront avec les prochains récitateurs.
@@ -130,8 +130,8 @@ Les vrais commentaires (`//` ou `#`) sont interdits : l'app ne pourrait plus lir
 "auto_download": true,
 "_aide_audio_separate": "true = on peut choisir un recitateur ; false = Imam Sarr, comme avant",
 "audio_separate": false,
-"_aide_default_reciter": "id : basfar ou imamsarr ; mode : arabic_wolof, arabic, ou wolof (imamsarr seulement)",
-"default_reciter": {"id": "basfar", "mode": "arabic_wolof"},
+"_aide_default_reciter": "id : husary ou imamsarr ; mode : arabic_wolof, arabic, ou wolof (imamsarr seulement)",
+"default_reciter": {"id": "husary", "mode": "arabic_wolof"},
 "_aide_seasonal_theme": "enabled : true ou false ; dates en annee-mois-jour, par exemple 2027-02-08",
 ```
 

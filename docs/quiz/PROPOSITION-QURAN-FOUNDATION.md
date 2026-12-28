@@ -1,6 +1,6 @@
 # Les récitateurs depuis Quran Foundation
 
-**À valider par Saliou.** Rien n'est codé. Écrit le 28/12/2026.
+**Validé par Saliou le 28/12/2026.** Q0 faite le jour même, rien n'est codé.
 
 ## Décisions de Saliou (28/12)
 
