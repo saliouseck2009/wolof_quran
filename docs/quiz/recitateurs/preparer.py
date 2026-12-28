@@ -72,6 +72,9 @@ class Format(NamedTuple):
 
 OURS = Format(44100, 1, 64, 1152, (0xFA, 0x50, 3))
 FORMATS = {"wolof-imamsarr-22k": Format(22050, 2, 64, 576, (0xF2, 0x80, 1))}
+# The only verses of Al-Husary in another format (all 6,236 were looked at).
+OTHER = Format(44100, 2, 128, 1152, (0xFA, 0x90, 1))
+OTHERS = {"wolof-imamsarr-22k": {(6, 134), (6, 158), (26, 227), (52, 49)}}
 # Seconds of silence before the Wolof: we cannot add any to their files, and some
 # end with the last letter.
 LEAD = {"wolof-imamsarr-22k": 0.3}
@@ -97,6 +100,10 @@ WITHOUT_BASMALA = (1, 9)
 
 def is_wolof(folder):
     return folder == WOLOF or folder in FORMATS
+
+
+def format_of(folder, surah, ayah):
+    return OTHER if (surah, ayah) in OTHERS.get(folder, ()) else FORMATS.get(folder, OURS)
 
 
 def ffmpeg(*args):
@@ -163,11 +170,7 @@ def prepare(name, surah, ayahs, source_of, filters_of, even, folder):
     """Writes the verses of one surah, and returns what was measured."""
     target = OUT / folder / f"{surah:03d}"
     target.mkdir(parents=True, exist_ok=True)
-    form = FORMATS.get(folder, OURS)
     lead = f",adelay={round(LEAD[folder] * 1000)}:all=1" if folder in LEAD else ""
-    # Resampled here, on an even clock: left to the encoder, ffmpeg 8.0 drops up to
-    # two seconds of sound where the silences were cut.
-    end = f",asetpts=N/SR/TB,aresample={form.rate}{lead}"
     jobs = {a: (source_of(name, surah, a), filters_of((surah, a))) for a in ayahs}
     if name != WOLOF and surah not in WITHOUT_BASMALA and 1 in ayahs:
         jobs[0] = (source_of(name, *BASMALA), filters_of(BASMALA))
@@ -177,6 +180,10 @@ def prepare(name, surah, ayahs, source_of, filters_of, even, folder):
 
         def write(ayah):
             source, filters = jobs[ayah]
+            form = format_of(folder, surah, ayah)
+            # Resampled here, on an even clock: left to the encoder, ffmpeg 8.0 drops
+            # up to two seconds of sound where the silences were cut.
+            end = f",asetpts=N/SR/TB,aresample={form.rate}{lead}"
             path = target / f"{surah:03d}-{ayah:03d}.mp3"
             ffmpeg("-i", str(source), "-filter_complex",
                    f"{filters};[o]volume={gain[ayah]:.2f}dB,"
@@ -206,8 +213,9 @@ def frames(data, form=OURS):
         if data[side] or (form.samples == 1152 and data[side + 1] >> 7):
             raise ValueError(f"the frame at byte {at} borrows from another")
         size = form.samples // 8 * form.kbps * 1000 // form.rate + (head[2] >> 1 & 1)
-        # 17 bytes in both formats: MPEG 1 mono, MPEG 2 stereo.
-        if data[side + 17:side + 21] in (b"Xing", b"Info"):
+        # 17 bytes in MPEG 1 mono and MPEG 2 stereo.
+        tag = side + (32 if form.samples == 1152 and form.channels == 2 else 17)
+        if data[tag:tag + 4] in (b"Xing", b"Info"):
             raise ValueError("an info frame")
         sizes.append(size)
         at += size
@@ -273,7 +281,7 @@ def listing(voice, surah, ayahs):
     for name in names:
         data = (folder / name).read_bytes()
         result[str(int(name[4:7]))] = {"bytes": len(data), "crc": zlib.crc32(data),
-                                       "ms": round(check(folder / name, FORMATS.get(voice, OURS)) * 1000)}
+                                       "ms": round(check(folder / name, format_of(voice, surah, int(name[4:7]))) * 1000)}
     target = LISTS / voice / f"{surah:03d}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"verses": result}, separators=(",", ":")) + "\n",
@@ -287,7 +295,7 @@ def archive(voice, surah, ayahs):
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as out:
         for name in names:
-            check(folder / name, FORMATS.get(voice, OURS))
+            check(folder / name, format_of(voice, surah, int(name[4:7])))
             # Without the date, the same files always give the same archive.
             out.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)),
                          (folder / name).read_bytes())
