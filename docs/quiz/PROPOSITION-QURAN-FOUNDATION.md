@@ -50,7 +50,7 @@ Mesuré le 28/12, 2:3 : en préparant **notre** wolof au format de la voix, les 
 | Les cinq autres | 44 kHz stéréo, 128 ou 192 kbit/s, sauf trois versets d'Ash-Shuraym en 22 kHz : 78:40, 91:14 et 91:15 (les 31 180 regardés) | aucun : l'app adapte la série déjà en ligne |
 
 - L'app retire l'en-tête et les étiquettes de leurs fichiers avant de coller, sinon la durée est fausse.
-- Le wolof est donc publié en **une** série de plus, pour Al-Husary. L'actuelle sert aux cinq autres et à « Wolof seul ».
+- Le wolof est donc publié en **une** série de plus, pour Al-Husary (`wolof-imamsarr-22k-v1`, en ligne depuis le 28 décembre). L'actuelle sert aux cinq autres et à « Wolof seul ».
 - Changé en Q6 (28/12) : une série pour les cinq n'aurait pas suffi, leurs débits diffèrent. L'app réécrit donc le début de chaque trame du wolof pour le mettre en stéréo, sans toucher au son, et ajoute l'en-tête qui donne la durée.
 - Al-Husary : 6 236 versets dans leur liste, 240 essayés et présents, environ 1,2 Go pour tout le Coran. Un verset arrive en 0,6 s environ depuis le Mac.
 - Leur liste n'a pas de basmala à part : l'app joue 1:1 avant chaque sourate, sauf 1 et 9.

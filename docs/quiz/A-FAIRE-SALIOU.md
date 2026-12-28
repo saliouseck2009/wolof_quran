@@ -27,7 +27,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Message envoyé à EveryAyah** par Saliou le 27/12 : licence, copie sur GitHub, vidéos, téléchargement direct (quiz), pour les neuf voix.
 - [x] ~~Envoyer le message à Quran Foundation~~ : décidé le 28/12, il n'est pas envoyé (`PROPOSITION-SERVEUR-CLOUDFLARE.md`).
 - [x] ~~Créer le compte développeur Quran Foundation et le compte Cloudflare~~ : fait le 28/12, le serveur est en ligne.
-- [ ] **Écouter dix versets d'Al-Husary suivis du nouveau wolof, avant le 4 janvier** : `docs/quiz/recitateurs/pages/ecoute-husary.html`, sur le Mac. Ensuite, dire à Claude Code s'il peut publier ce wolof.
+- [x] **Al-Husary et le wolof** : choisi et publié le 28 décembre.
 - [ ] **Écouter dix versets de chacune des cinq autres voix, avant le 4 janvier** : `ecoute-minshawi.html`, `ecoute-abdulbasit.html`, `ecoute-alafasy.html`, `ecoute-sudais.html`, `ecoute-shuraym.html`, au même endroit.
 - [ ] **Compléter la politique de confidentialité** avant la sortie : l'app demande les récitations à Quran Foundation, et une fois par jour à notre petit serveur si elles ont changé. Aucun compte ni identifiant n'est envoyé.
 - [ ] **Essayer les six voix sur l'iPhone 13 et le Galaxy A16**, dont Al-Baqara avec Al-Husary, dans une nouvelle « Quiz TEST ».
