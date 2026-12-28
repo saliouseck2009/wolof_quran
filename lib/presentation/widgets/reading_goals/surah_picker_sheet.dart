@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/mushaf/quran_page_data.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'reading_goal_form_widgets.dart';
@@ -147,7 +148,7 @@ class _SurahPickerSheetState extends State<_SurahPickerSheet> {
                                   fontWeight: FontWeight.w700,
                                   color: selected
                                       ? colorScheme.onPrimary
-                                      : colorScheme.primary,
+                                      : colorScheme.primaryInk,
                                 ),
                               ),
                             ),
@@ -159,7 +160,7 @@ class _SurahPickerSheetState extends State<_SurahPickerSheet> {
                                   style: theme.textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.w600,
                                     color: selected
-                                        ? colorScheme.primary
+                                        ? colorScheme.primaryInk
                                         : colorScheme.onSurface,
                                   ),
                                   children: [
@@ -188,7 +189,7 @@ class _SurahPickerSheetState extends State<_SurahPickerSheet> {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                                 color: selected
-                                    ? colorScheme.primary
+                                    ? colorScheme.primaryInk
                                     : colorScheme.onSurfaceVariant,
                               ),
                             ),

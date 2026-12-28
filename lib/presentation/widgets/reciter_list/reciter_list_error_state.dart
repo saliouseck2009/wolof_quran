@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 class ReciterListErrorState extends StatelessWidget {
@@ -21,7 +22,7 @@ class ReciterListErrorState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 64, color: colorScheme.error),
+          Icon(Icons.error_outline, size: 64, color: colorScheme.errorInk),
           const SizedBox(height: 16),
           Text(
             localizations.errorLoadingReciters,

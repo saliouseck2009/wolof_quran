@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/mushaf/mushaf_theme.dart';
 import '../../data/repositories/mushaf_repository.dart';
 import '../../domain/repositories/bookmark_repository.dart';
@@ -662,7 +663,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
               Icon(
                 Icons.flag_rounded,
                 size: 36,
-                color: theme.colorScheme.primary,
+                color: theme.colorScheme.primaryInk,
               ),
               const SizedBox(height: 12),
               Text(

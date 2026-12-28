@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../domain/entities/reciter.dart';
@@ -106,7 +107,7 @@ class _ReciterAudioUpdatesPageState extends State<ReciterAudioUpdatesPage> {
                       localizations.newAudioUpdatesCount(_displaySurahs.length),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: colorScheme.primary,
+                        color: colorScheme.primaryInk,
                       ),
                     ),
                   ),
@@ -171,7 +172,7 @@ class _NewAudioSurahTile extends StatelessWidget {
               child: Text(
                 '$surahNumber',
                 style: TextStyle(
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                   fontWeight: FontWeight.w700,
                 ),
               ),

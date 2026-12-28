@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/mushaf/quran_page_data.dart';
 import '../../../core/reading/quran_sections.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
@@ -441,7 +442,7 @@ class _MarkPagesSheetState extends State<_MarkPagesSheet> {
                   fontWeight: FontWeight.w600,
                   color: inverted
                       ? colorScheme.onSurfaceVariant
-                      : colorScheme.primary,
+                      : colorScheme.primaryInk,
                 ),
               ),
             ],

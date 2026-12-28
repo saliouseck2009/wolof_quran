@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/reading/quran_sections.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
 import '../../../domain/entities/reading_validation.dart';
@@ -369,7 +370,7 @@ class _MarkSectionSheetState extends State<_MarkSectionSheet> {
               Icon(
                 Icons.auto_stories_rounded,
                 size: 18,
-                color: colorScheme.primary,
+                color: colorScheme.primaryInk,
               ),
               const SizedBox(width: 10),
               Expanded(

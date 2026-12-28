@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/audio_download_queue_service.dart';
@@ -113,7 +114,7 @@ class _NoReciterSelectedState extends StatelessWidget {
               child: Icon(
                 Icons.record_voice_over_outlined,
                 size: 42,
-                color: colorScheme.primary,
+                color: colorScheme.primaryInk,
               ),
             ),
             const SizedBox(height: 24),
@@ -860,9 +861,7 @@ class _SurahTrackTile extends StatelessWidget {
         (playerState.playerState == AudioPlayerState.playing ||
             playerState.playerState == AudioPlayerState.loading);
 
-    // In dark mode, primary (#006E62) is too dark on dark surfaces.
-    // Use tertiary (#4DB6AC) as a lighter, readable teal accent instead.
-    final accentColor = isDark ? colorScheme.primary : colorScheme.primary;
+    final accentColor = colorScheme.primaryInk;
 
     // Now-playing background:
     //  • dark  → elevated surface (surfaceContainerHigh)
@@ -1171,12 +1170,12 @@ class _NumberBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = colorScheme.brightness == Brightness.dark;
 
-    // Now playing: solid accent fill
+    // Now playing: solid primary fill
     // Downloaded (light): use primaryContainer for a clear but soft teal chip
     // Downloaded (dark): semi-transparent accent
     // Default: neutral grey tint
     final bgColor = isNowPlaying
-        ? accentColor
+        ? colorScheme.primary
         : isDownloaded
         ? (isDark ? accentColor.withValues(alpha: 0.25) : colorScheme.primary)
         : colorScheme.onSurface.withValues(alpha: 0.07);
@@ -1414,7 +1413,7 @@ class _TrackAction extends StatelessWidget {
             child: Icon(
               Icons.refresh_rounded,
               size: 20,
-              color: colorScheme.error,
+              color: colorScheme.errorInk,
             ),
           ),
         ),
@@ -1483,7 +1482,7 @@ class _TrackAction extends StatelessWidget {
         child: Icon(
           Icons.download_rounded,
           size: 20,
-          color: colorScheme.primary,
+          color: colorScheme.primaryInk,
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/services/audio_player_service.dart';
 import '../../../domain/entities/audio_mode.dart';
@@ -540,11 +541,11 @@ class _ExpandedMiniPlayer extends StatelessWidget {
                 trackHeight: 4,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 18),
-                activeTrackColor: colorScheme.primary,
+                activeTrackColor: colorScheme.primaryInk,
                 inactiveTrackColor: colorScheme.onSurface.withValues(
                   alpha: 0.18,
                 ),
-                thumbColor: colorScheme.primary,
+                thumbColor: colorScheme.primaryInk,
                 disabledActiveTrackColor: colorScheme.onSurface.withValues(
                   alpha: 0.25,
                 ),
@@ -754,8 +755,8 @@ Color _playbackModeColor({
   required PlaybackMode playbackMode,
 }) {
   return playbackMode == PlaybackMode.off
-      ? colorScheme.primary.withValues(alpha: 0.4)
-      : colorScheme.primary;
+      ? colorScheme.primaryInk.withValues(alpha: 0.4)
+      : colorScheme.primaryInk;
 }
 
 String _playbackModeTooltip(AppLocalizations localizations, PlaybackMode mode) {

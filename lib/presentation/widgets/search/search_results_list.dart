@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/content_constraint.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
@@ -109,8 +110,8 @@ class SearchResultsList extends StatelessWidget {
                                               ? Icons.bookmark
                                               : Icons.bookmark_border,
                                           color: isBookmarked
-                                              ? colorScheme.primary
-                                              : colorScheme.outline,
+                                              ? colorScheme.primaryInk
+                                              : colorScheme.quietInk,
                                           size: 20,
                                         );
                                       },

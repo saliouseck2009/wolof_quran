@@ -28,6 +28,7 @@ class AppColor {
 
   // Error Palette
   static const Color error = Color(0xFFBA1A1A);
+  static const Color errorDark = Color(0xFFFFB4AB); // Text on dark surfaces
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFFDAD6);
   static const Color onErrorContainer = Color(0xFF410002);

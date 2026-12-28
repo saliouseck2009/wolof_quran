@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/analytics/analytics.dart';
 import '../../core/config/app_links.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/config/theme/seasonal_theme.dart';
 import '../../core/services/verse_completion.dart' show audioModeOf;
 import '../../core/services/verse_video_builder.dart';
@@ -1676,7 +1677,7 @@ class _DailyInspirationShareModalState
                     color: colorScheme.primary.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, color: colorScheme.primary, size: 22),
+                  child: Icon(icon, color: colorScheme.primaryInk, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

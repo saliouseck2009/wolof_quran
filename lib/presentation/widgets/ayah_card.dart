@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wolof_quran/presentation/widgets/reciter_chapters/chapter_number_widget.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_detail_cubit.dart';
@@ -82,7 +83,11 @@ class AyahCard extends StatelessWidget {
                 const Spacer(),
                 ...actions,
                 IconButton(
-                  icon: Icon(Icons.share, color: colorScheme.primary, size: 20),
+                  icon: Icon(
+                    Icons.share,
+                    color: colorScheme.primaryInk,
+                    size: 20,
+                  ),
                   onPressed: () => _showShareModal(context),
                   tooltip:
                       AppLocalizations.of(context)?.shareAyah ?? 'Share Ayah',

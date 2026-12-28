@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/reading/local_date.dart';
 import '../../domain/entities/reading_goal.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -39,11 +40,11 @@ class ReadingGoalFormatting {
   static Color phaseColor(ColorScheme colorScheme, ReadingGoalPhase phase) {
     switch (phase) {
       case ReadingGoalPhase.active:
-        return colorScheme.primary;
+        return colorScheme.primaryInk;
       case ReadingGoalPhase.completed:
         return colorScheme.tertiary;
       case ReadingGoalPhase.expired:
-        return colorScheme.error;
+        return colorScheme.errorInk;
       case ReadingGoalPhase.planned:
         return colorScheme.secondary;
       case ReadingGoalPhase.paused:

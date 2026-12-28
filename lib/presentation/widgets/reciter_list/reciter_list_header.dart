@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 class ReciterListHeader extends StatelessWidget {
@@ -34,7 +35,11 @@ class ReciterListHeader extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Icon(Icons.record_voice_over, size: 48, color: colorScheme.primary),
+            Icon(
+              Icons.record_voice_over,
+              size: 48,
+              color: colorScheme.primaryInk,
+            ),
             const SizedBox(height: 12),
             Text(
               localizations.selectReciter,

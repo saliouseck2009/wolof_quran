@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/services/audio_download_queue_service.dart';
 import '../../../domain/entities/reciter.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -310,7 +311,7 @@ class _DownloadActions extends StatelessWidget {
             icon: Icon(
               Icons.refresh_rounded,
               size: 20,
-              color: colorScheme.error,
+              color: colorScheme.errorInk,
             ),
             style: IconButton.styleFrom(
               backgroundColor: colorScheme.errorContainer.withValues(
@@ -329,7 +330,7 @@ class _DownloadActions extends StatelessWidget {
               ? colorScheme.error.withValues(alpha: 0.18)
               : colorScheme.errorContainer;
           final iconColor = isDark
-              ? colorScheme.error
+              ? colorScheme.errorInk
               : colorScheme.onErrorContainer;
           return IconButton(
             onPressed: () => _confirmDelete(context),
@@ -427,7 +428,7 @@ class _DownloadActions extends StatelessWidget {
                 child: Icon(
                   Icons.delete_forever_rounded,
                   size: 22,
-                  color: colorScheme.error,
+                  color: colorScheme.errorInk,
                 ),
               ),
               const SizedBox(width: 12),

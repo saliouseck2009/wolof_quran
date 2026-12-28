@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:flutter/services.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/mushaf/quran_page_data.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'surah_picker_sheet.dart';
@@ -128,13 +129,13 @@ class _PagePickerFieldState extends State<PagePickerField> {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: hasError
-                  ? BorderSide(color: colorScheme.error, width: 1.5)
+                  ? BorderSide(color: colorScheme.errorInk, width: 1.5)
                   : BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(
-                color: hasError ? colorScheme.error : colorScheme.primary,
+                color: hasError ? colorScheme.errorInk : colorScheme.primaryInk,
                 width: 1.5,
               ),
             ),
@@ -156,7 +157,7 @@ class _PagePickerFieldState extends State<PagePickerField> {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
               color: hasError
-                  ? colorScheme.error
+                  ? colorScheme.errorInk
                   : colorScheme.onSurfaceVariant,
             ),
           ),

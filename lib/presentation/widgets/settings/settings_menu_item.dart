@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../utils/home_card_colors.dart';
 
 class SettingsMenuItem extends StatelessWidget {
@@ -111,7 +112,7 @@ class SettingsMenuItem extends StatelessWidget {
                               ?.copyWith(
                                 color: isDark
                                     ? colorScheme.onPrimary
-                                    : colorScheme.primary,
+                                    : colorScheme.primaryInk,
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
@@ -132,7 +133,7 @@ class SettingsMenuItem extends StatelessWidget {
                             (showArrow ? Icons.arrow_forward_ios : Icons.edit),
                         color: isDark
                             ? colorScheme.onPrimary
-                            : colorScheme.primary,
+                            : colorScheme.primaryInk,
                         // A chevron glyph fills less of its box than the
                         // pencil.
                         size: trailingIcon == null ? 16 : 20,

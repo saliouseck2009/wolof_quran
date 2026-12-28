@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/config/theme/app_color.dart';
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/services/audio_player_service.dart';
 import '../../../domain/entities/audio_mode.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -622,7 +623,7 @@ class _PlaySurahButton extends StatelessWidget {
                               : Icons.play_circle_filled,
                           color: isThisSurahPlaying
                               ? theme.colorScheme.secondary
-                              : theme.colorScheme.primary,
+                              : theme.colorScheme.primaryInk,
                           size: 20,
                         ),
                       ),
@@ -636,7 +637,7 @@ class _PlaySurahButton extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           color: isThisSurahPlaying
                               ? theme.colorScheme.secondary
-                              : theme.colorScheme.primary,
+                              : theme.colorScheme.primaryInk,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
@@ -646,7 +647,7 @@ class _PlaySurahButton extends StatelessWidget {
                             : AppColor.pureWhite,
                         foregroundColor: isThisSurahPlaying
                             ? theme.colorScheme.secondary
-                            : theme.colorScheme.primary,
+                            : theme.colorScheme.primaryInk,
                         elevation: isThisSurahPlaying ? 4 : 0,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,

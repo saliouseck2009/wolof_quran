@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/config/contact.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/app_info_service.dart';
@@ -188,7 +189,7 @@ class _HeaderCard extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.menu_book_rounded,
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                   size: 24,
                 ),
               ),
@@ -252,7 +253,7 @@ class _SectionCard extends StatelessWidget {
             title,
             style: textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
-              color: colorScheme.primary,
+              color: colorScheme.primaryInk,
             ),
           ),
           const SizedBox(height: 12),
@@ -319,7 +320,7 @@ class _SourceRow extends StatelessWidget {
             IconButton(
               onPressed: onCopy,
               tooltip: localizations.copyLabel,
-              icon: Icon(Icons.copy_rounded, color: colorScheme.primary),
+              icon: Icon(Icons.copy_rounded, color: colorScheme.primaryInk),
             ),
           ],
         ],

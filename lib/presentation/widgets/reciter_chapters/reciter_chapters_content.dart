@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/layout/adaptive_list.dart';
 import '../../../core/layout/content_constraint.dart';
 import '../../../domain/entities/reciter.dart';
@@ -54,7 +55,7 @@ class ReciterChaptersContent extends StatelessWidget {
           return SizedBox(
             height: MediaQuery.of(context).size.height * 0.6,
             child: Center(
-              child: AppLoader(color: Theme.of(context).colorScheme.primary),
+              child: AppLoader(color: Theme.of(context).colorScheme.primaryInk),
             ),
           );
         }
@@ -68,7 +69,7 @@ class ReciterChaptersContent extends StatelessWidget {
                 Icon(
                   Icons.error_outline,
                   size: 64,
-                  color: Theme.of(context).colorScheme.error,
+                  color: Theme.of(context).colorScheme.errorInk,
                 ),
                 const SizedBox(height: 16),
                 Padding(

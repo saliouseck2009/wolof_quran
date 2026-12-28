@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/navigation/create_reading_goal_arguments.dart';
 import '../../../core/navigation/mushaf_arguments.dart';
 import '../../../core/navigation/reading_goal_detail_arguments.dart';
@@ -417,7 +418,7 @@ class ReadingGoalActions {
             child: Text(
               actionLabel,
               style: TextStyle(
-                color: colorScheme.error,
+                color: colorScheme.errorInk,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart' as qcf;
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../domain/entities/bookmark.dart';
 import '../../../domain/repositories/bookmark_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -704,7 +705,7 @@ class _IconActionButton extends StatelessWidget {
             child: Icon(
               icon,
               size: 24,
-              color: iconColor ?? fallbackColorScheme.primary,
+              color: iconColor ?? fallbackColorScheme.primaryInk,
             ),
           ),
         ),

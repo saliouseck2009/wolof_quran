@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../domain/entities/bookmark.dart';
 import '../../cubits/bookmark_cubit.dart';
 import '../../cubits/surah_detail_cubit.dart';
@@ -60,8 +61,8 @@ class SurahAyahsList extends StatelessWidget {
                   return Icon(
                     isBookmarked ? Icons.bookmark : Icons.bookmark_border,
                     color: isBookmarked
-                        ? colorScheme.primary
-                        : colorScheme.outline,
+                        ? colorScheme.primaryInk
+                        : colorScheme.quietInk,
                   );
                 },
               ),

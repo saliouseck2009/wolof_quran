@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/services/backup_files.dart';
 import '../../../domain/entities/backup/progress_backup.dart';
@@ -258,7 +259,7 @@ class _ConfirmRestore extends StatelessWidget {
                 if (backup.createdAt.isBefore(lastActivity)) l.backupOlder,
                 l.backupReplaces,
               ].join(' '),
-              style: TextStyle(color: colorScheme.error),
+              style: TextStyle(color: colorScheme.errorInk),
             ),
           ],
         ],
@@ -278,7 +279,7 @@ class _ConfirmRestore extends StatelessWidget {
                 ? l.backupRestoreAction
                 : l.backupReplaceAction,
             style: TextStyle(
-              color: lastActivity == null ? null : colorScheme.error,
+              color: lastActivity == null ? null : colorScheme.errorInk,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -327,7 +328,7 @@ class _RestoreResult extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       icon: Icon(
         restored ? Icons.check_circle_rounded : Icons.error_outline_rounded,
-        color: restored ? colorScheme.primary : colorScheme.error,
+        color: restored ? colorScheme.primaryInk : colorScheme.errorInk,
         size: 36,
       ),
       title: Text(

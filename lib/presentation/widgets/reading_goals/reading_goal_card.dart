@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../domain/entities/reading_goal.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -109,13 +110,13 @@ class ReadingGoalCard extends StatelessWidget {
                             Icon(
                               Icons.auto_stories_rounded,
                               size: 14,
-                              color: colorScheme.primary,
+                              color: colorScheme.primaryInk,
                             ),
                             const SizedBox(width: 4),
                             Text(
                               localizations.readingGoalFollowed,
                               style: theme.textTheme.labelSmall?.copyWith(
-                                color: colorScheme.primary,
+                                color: colorScheme.primaryInk,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -144,7 +145,7 @@ class ReadingGoalCard extends StatelessWidget {
                 fraction: metrics.fraction,
                 color: phase == ReadingGoalPhase.completed
                     ? colorScheme.tertiary
-                    : colorScheme.primary,
+                    : colorScheme.primaryInk,
               ),
               const SizedBox(height: 8),
               Row(
@@ -200,7 +201,7 @@ class ReadingGoalCard extends StatelessWidget {
                     : Icons.today_outlined,
                 size: 16,
                 color: todayReached
-                    ? colorScheme.primary
+                    ? colorScheme.primaryInk
                     : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 6),
@@ -214,7 +215,7 @@ class ReadingGoalCard extends StatelessWidget {
                         ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: todayReached ? colorScheme.primary : null,
+                    color: todayReached ? colorScheme.primaryInk : null,
                   ),
                 ),
               ),
@@ -241,7 +242,7 @@ class ReadingGoalCard extends StatelessWidget {
           Text(
             '${localizations.readingEndsOn(ReadingGoalFormatting.date(context, goal.endDate))} · '
             '${localizations.readingPaceBehind(metrics.remainingPages)}',
-            style: mutedStyle?.copyWith(color: colorScheme.error),
+            style: mutedStyle?.copyWith(color: colorScheme.errorInk),
           ),
         ];
       case ReadingGoalPhase.completed:

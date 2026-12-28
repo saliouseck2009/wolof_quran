@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/navigation/create_reading_goal_arguments.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -80,7 +81,7 @@ class _GoalSwitcherSheet extends StatelessWidget {
                               icon: Icons.schedule_rounded,
                               size: 44,
                               color: state.activeGoalId == null
-                                  ? colorScheme.primary
+                                  ? colorScheme.primaryInk
                                   : colorScheme.onSurfaceVariant,
                             ),
                             const SizedBox(width: 12),
@@ -205,7 +206,7 @@ class _GoalCard extends StatelessWidget {
                         : '${metrics.readToday}/${metrics.todayTarget}',
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: colorScheme.primary,
+                      color: colorScheme.primaryInk,
                     ),
                   ),
                 ],
@@ -270,7 +271,7 @@ class _ChoiceCard extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: selected ? colorScheme.primary : Colors.transparent,
+            color: selected ? colorScheme.primaryInk : Colors.transparent,
             width: 1.5,
           ),
         ),
@@ -331,7 +332,11 @@ class _SelectionMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return selected
-        ? Icon(Icons.check_circle_rounded, color: colorScheme.primary, size: 24)
+        ? Icon(
+            Icons.check_circle_rounded,
+            color: colorScheme.primaryInk,
+            size: 24,
+          )
         : Icon(
             Icons.circle_outlined,
             color: colorScheme.outline.withValues(alpha: 0.5),

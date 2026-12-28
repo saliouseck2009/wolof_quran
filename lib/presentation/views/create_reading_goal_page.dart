@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quran/quran.dart' as quran;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/mushaf/quran_page_data.dart';
@@ -480,7 +481,7 @@ class _CreateReadingGoalPageState extends State<CreateReadingGoalPage> {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: colorScheme.primary),
+            Icon(icon, size: 20, color: colorScheme.primaryInk),
             const SizedBox(width: 14),
             Expanded(
               child: Text(
@@ -616,7 +617,7 @@ class _CustomDurationCard extends StatelessWidget {
                 '$days',
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                   height: 1,
                 ),
               ),
@@ -627,7 +628,7 @@ class _CustomDurationCard extends StatelessWidget {
                   localizations.daysUnit(days),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: colorScheme.primary,
+                    color: colorScheme.primaryInk,
                   ),
                 ),
               ),
@@ -811,7 +812,7 @@ class _ReminderCard extends StatelessWidget {
                 time.format(context),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                 ),
               ),
               onTap: () => _pickTime(context),

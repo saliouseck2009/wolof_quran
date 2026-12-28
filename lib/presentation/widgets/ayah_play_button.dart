@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/services/audio_player_service.dart';
 import '../../domain/entities/arriving_audio.dart';
 import '../../domain/entities/audio_mode.dart';
@@ -78,7 +79,7 @@ class AyahPlayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final resolvedColor = color ?? colorScheme.primary;
+    final resolvedColor = color ?? colorScheme.primaryInk;
 
     return BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
       builder: (context, settingsState) {
@@ -181,14 +182,14 @@ class AyahPlayButton extends StatelessWidget {
                           ? Icon(
                               iconData,
                               color: isThisAyahPlaying
-                                  ? colorScheme.primary
+                                  ? colorScheme.primaryInk
                                   : resolvedColor,
                               size: size,
                             )
                           : Icon(
                               iconData,
                               color: isThisAyahPlaying
-                                  ? colorScheme.primary
+                                  ? colorScheme.primaryInk
                                   : resolvedColor,
                               size: size,
                             ),

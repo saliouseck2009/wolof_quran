@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
+
 /// Segmented control in the style of the verse range sheet.
 class SegmentedSwitch<T> extends StatelessWidget {
   final List<(T, String)> options;
@@ -97,7 +99,9 @@ class QuickChoiceChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final foreground = selected ? colorScheme.primary : colorScheme.onSurface;
+    final foreground = selected
+        ? colorScheme.primaryInk
+        : colorScheme.onSurface;
 
     return Material(
       color: selected
@@ -106,7 +110,7 @@ class QuickChoiceChip extends StatelessWidget {
       shape: StadiumBorder(
         side: BorderSide(
           color: selected
-              ? colorScheme.primary
+              ? colorScheme.primaryInk
               : colorScheme.outline.withValues(alpha: 0.35),
           width: selected ? 1.5 : 1,
         ),
@@ -263,7 +267,7 @@ class IconBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = color ?? Theme.of(context).colorScheme.primary;
+    final tint = color ?? Theme.of(context).colorScheme.primaryInk;
     return Container(
       width: size,
       height: size,
@@ -302,7 +306,7 @@ class SheetActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final accent = tint ?? colorScheme.primary;
+    final accent = tint ?? colorScheme.primaryInk;
 
     return Material(
       color: filled ? accent.withValues(alpha: 0.08) : Colors.transparent,
@@ -452,7 +456,7 @@ class GoalSliderTheme extends StatelessWidget {
     return SliderTheme(
       data: SliderTheme.of(context).copyWith(
         trackHeight: 4,
-        activeTrackColor: colorScheme.primary,
+        activeTrackColor: colorScheme.primaryInk,
         inactiveTrackColor: colorScheme.onSurface.withValues(alpha: 0.1),
         thumbColor: colorScheme.surface,
         overlayColor: colorScheme.primary.withValues(alpha: 0.12),

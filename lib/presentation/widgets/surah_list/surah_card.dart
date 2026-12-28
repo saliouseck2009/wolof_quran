@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/helpers/revelation_place_enum.dart';
 
 class SurahCard extends StatelessWidget {
@@ -31,7 +32,7 @@ class SurahCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
     final isMeccan = revelationPlace == RevelationPlaceEnum.meccan;
-    final accentColor = colorScheme.primary;
+    final accentColor = colorScheme.primaryInk;
     final tileColor = isHighlighted
         ? (isDark
               ? accentColor.withValues(alpha: 0.18)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/audio_management_cubit.dart';
@@ -306,7 +307,7 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             color: colorScheme.error.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(Icons.error_outline_rounded, color: colorScheme.error),
+          child: Icon(Icons.error_outline_rounded, color: colorScheme.errorInk),
         );
       case _DownloadModalStep.downloading:
         return Container(
@@ -316,7 +317,7 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             color: colorScheme.primary.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(Icons.downloading_rounded, color: colorScheme.primary),
+          child: Icon(Icons.downloading_rounded, color: colorScheme.primaryInk),
         );
       case _DownloadModalStep.prompt:
         return Container(
@@ -330,7 +331,7 @@ class _AudioDownloadToPlayModalState extends State<_AudioDownloadToPlayModal> {
             widget.isAvailableRemotely
                 ? Icons.download_for_offline_outlined
                 : Icons.info_outline_rounded,
-            color: colorScheme.primary,
+            color: colorScheme.primaryInk,
           ),
         );
     }

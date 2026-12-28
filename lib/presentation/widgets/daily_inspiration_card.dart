@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
+import '../../core/config/theme/readable_inks.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/daily_inspiration_cubit.dart';
 import '../cubits/quran_settings_cubit.dart';
@@ -345,7 +346,9 @@ class _MessageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final localizations = AppLocalizations.of(context)!;
-    final accent = isError ? colorScheme.error : homeAccentColor(colorScheme);
+    final accent = isError
+        ? colorScheme.errorInk
+        : homeAccentColor(colorScheme);
 
     return _CardShell(
       onTap: () => _drawVerse(context),
@@ -361,7 +364,7 @@ class _MessageCard extends StatelessWidget {
               fontSize: 14,
               height: 1.5,
               color: isError
-                  ? colorScheme.error
+                  ? colorScheme.errorInk
                   : colorScheme.onSurface.withValues(alpha: 0.78),
             ),
           ),

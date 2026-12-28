@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart' as qcf;
 import 'package:wolof_quran/core/helpers/revelation_place_enum.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -283,7 +284,7 @@ class _JuzHeaderWidget extends StatelessWidget {
             child: Text(
               label,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: colorScheme.primary,
+                color: colorScheme.primaryInk,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
               ),

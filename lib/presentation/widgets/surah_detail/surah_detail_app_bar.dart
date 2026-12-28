@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/helpers/revelation_place_enum.dart';
 import '../../../domain/usecases/get_downloaded_surahs_usecase.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -174,7 +175,7 @@ class SurahDetailAppBar extends StatelessWidget {
               icon,
               size: 20,
               color: isSelected
-                  ? colorScheme.primary
+                  ? colorScheme.primaryInk
                   : colorScheme.onSurface.withValues(alpha: 0.65),
             ),
             const SizedBox(width: 12),
@@ -183,7 +184,7 @@ class SurahDetailAppBar extends StatelessWidget {
                 label,
                 style: TextStyle(
                   color: isSelected
-                      ? colorScheme.primary
+                      ? colorScheme.primaryInk
                       : colorScheme.onSurface,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   fontSize: 14,
@@ -196,7 +197,7 @@ class SurahDetailAppBar extends StatelessWidget {
                   ? Icon(
                       Icons.check_rounded,
                       size: 18,
-                      color: colorScheme.primary,
+                      color: colorScheme.primaryInk,
                     )
                   : null,
             ),

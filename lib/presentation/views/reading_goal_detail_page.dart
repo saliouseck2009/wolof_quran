@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/adaptive_list.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
@@ -317,7 +318,7 @@ class _OverviewCard extends StatelessWidget {
                 Text(
                   localizations.readingGoalFollowed,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: colorScheme.primary,
+                    color: colorScheme.primaryInk,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -431,7 +432,7 @@ class _TodayCard extends StatelessWidget {
                 reached ? Icons.check_circle_rounded : Icons.today_outlined,
                 size: 18,
                 color: reached
-                    ? colorScheme.primary
+                    ? colorScheme.primaryInk
                     : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 8),
@@ -444,7 +445,7 @@ class _TodayCard extends StatelessWidget {
                         ),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: reached ? colorScheme.primary : null,
+                    color: reached ? colorScheme.primaryInk : null,
                   ),
                 ),
               ),
@@ -478,9 +479,9 @@ class _TodayCard extends StatelessWidget {
                     ? '+${metrics.paceDelta}'
                     : '${metrics.paceDelta}',
                 color: metrics.paceDelta < 0
-                    ? colorScheme.error
+                    ? colorScheme.errorInk
                     : metrics.paceDelta > 0
-                    ? colorScheme.primary
+                    ? colorScheme.primaryInk
                     : null,
               ),
             ],
@@ -687,7 +688,7 @@ class _MissingPages extends StatelessWidget {
             avatar: Icon(
               Icons.auto_stories_rounded,
               size: 16,
-              color: colorScheme.error,
+              color: colorScheme.errorInk,
             ),
             label: Text(
               from == to
@@ -732,7 +733,7 @@ class _History extends StatelessWidget {
               maxPages: maxPages,
               emptyLabel: localizations.noPagesThatDay,
               pagesLabel: localizations.pagesCount,
-              color: colorScheme.primary,
+              color: colorScheme.primaryInk,
             ),
           if (daysShown == 0)
             Text(
@@ -899,8 +900,8 @@ class _Journal extends StatelessWidget {
                         : Icons.check_circle_outline_rounded,
                     size: 20,
                     color: validation.isUnmark
-                        ? colorScheme.error
-                        : colorScheme.primary,
+                        ? colorScheme.errorInk
+                        : colorScheme.primaryInk,
                   ),
                   const SizedBox(width: 12),
                   Expanded(

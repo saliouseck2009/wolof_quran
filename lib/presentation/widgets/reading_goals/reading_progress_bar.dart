@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
+
 /// Thin rounded progress bar, 6 px high, in the style of the verse range
 /// sheet. Takes the full available width whatever the parent's alignment.
 class ReadingProgressBar extends StatelessWidget {
@@ -41,7 +43,7 @@ class ReadingProgressBar extends StatelessWidget {
                 heightFactor: 1,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: color ?? colorScheme.primary,
+                    color: color ?? colorScheme.primaryInk,
                     borderRadius: radius,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/search_cubit.dart';
@@ -126,7 +127,7 @@ class _SearchViewState extends State<SearchView> {
                           icon: const Icon(Icons.search_outlined),
                           selectedIcon: Icon(
                             Icons.search,
-                            color: colorScheme.primary,
+                            color: colorScheme.primaryInk,
                           ),
                           label: Text(localizations.search),
                         ),
@@ -134,7 +135,7 @@ class _SearchViewState extends State<SearchView> {
                           icon: const Icon(Icons.bookmark_outline),
                           selectedIcon: Icon(
                             Icons.bookmark,
-                            color: colorScheme.primary,
+                            color: colorScheme.primaryInk,
                           ),
                           label: Text(localizations.bookmarks),
                         ),
@@ -174,7 +175,7 @@ class _SearchViewState extends State<SearchView> {
                       icon: const Icon(Icons.search_outlined),
                       selectedIcon: Icon(
                         Icons.search,
-                        color: colorScheme.primary,
+                        color: colorScheme.primaryInk,
                       ),
                       label: localizations.search,
                     ),
@@ -182,7 +183,7 @@ class _SearchViewState extends State<SearchView> {
                       icon: const Icon(Icons.bookmark_outline),
                       selectedIcon: Icon(
                         Icons.bookmark,
-                        color: colorScheme.primary,
+                        color: colorScheme.primaryInk,
                       ),
                       label: localizations.bookmarks,
                     ),

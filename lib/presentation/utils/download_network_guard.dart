@@ -1,6 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/snackbar.dart';
 
@@ -124,7 +125,7 @@ class DownloadNetworkGuard {
                         ),
                         child: Icon(
                           Icons.network_cell_rounded,
-                          color: colorScheme.primary,
+                          color: colorScheme.primaryInk,
                         ),
                       ),
                       const SizedBox(width: 12),

@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/contact.dart';
 import '../../core/analytics/analytics.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../data/datasources/remote_config_service.dart';
@@ -720,7 +721,7 @@ class _AppleSupportViewState extends State<_AppleSupportView> {
                             localizations.supportPaymentFailed,
                         },
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: cs.error),
+                        style: TextStyle(color: cs.errorInk),
                       ),
                     ],
                     const SizedBox(height: 24),
@@ -764,7 +765,7 @@ class _ThankYouView extends StatelessWidget {
               color: cs.primary.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.favorite_rounded, size: 48, color: cs.primary),
+            child: Icon(Icons.favorite_rounded, size: 48, color: cs.primaryInk),
           ),
         ),
         const SizedBox(height: 24),

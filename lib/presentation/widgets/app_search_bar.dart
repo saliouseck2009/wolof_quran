@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/config/theme/readable_inks.dart';
+
 class AppSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode? focusNode;
@@ -64,14 +66,14 @@ class AppSearchBar extends StatelessWidget {
                       icon: Icon(
                         Icons.clear,
                         color: isDark
-                            ? colorScheme.error
+                            ? colorScheme.errorInk
                             : colorScheme.onSurfaceVariant,
                       ),
                       onPressed: onClear,
                     ),
                   if (value.text.isNotEmpty)
                     IconButton(
-                      icon: Icon(Icons.search, color: colorScheme.primary),
+                      icon: Icon(Icons.search, color: colorScheme.primaryInk),
                       onPressed: onSearch,
                     ),
                 ],

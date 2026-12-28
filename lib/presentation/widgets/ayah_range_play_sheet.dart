@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_range.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -58,7 +59,7 @@ class AyahRangePlayButton extends StatelessWidget {
           icon: Icon(
             Icons.playlist_play_rounded,
             size: size,
-            color: reciterId == null ? null : (color ?? colorScheme.primary),
+            color: reciterId == null ? null : (color ?? colorScheme.primaryInk),
           ),
         );
       },
@@ -785,7 +786,7 @@ class _QuickChip extends StatelessWidget {
           : Colors.transparent,
       shape: StadiumBorder(
         side: BorderSide(
-          color: selected ? colorScheme.primary : colorScheme.outlineVariant,
+          color: selected ? colorScheme.primaryInk : colorScheme.outlineVariant,
           width: selected ? 1.5 : 1,
         ),
       ),
@@ -798,7 +799,7 @@ class _QuickChip extends StatelessWidget {
             label,
             style: theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
-              color: selected ? colorScheme.primary : colorScheme.onSurface,
+              color: selected ? colorScheme.primaryInk : colorScheme.onSurface,
             ),
           ),
         ),

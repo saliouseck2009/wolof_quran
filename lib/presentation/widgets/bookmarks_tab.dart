@@ -7,6 +7,7 @@ import 'package:wolof_quran/core/navigation/surah_detail_arguments.dart';
 import 'package:wolof_quran/presentation/widgets/search/search_results_list.dart';
 import 'package:wolof_quran/presentation/widgets/snackbar.dart';
 
+import '../../core/config/theme/readable_inks.dart';
 import '../../domain/entities/bookmark.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../cubits/bookmark_cubit.dart';
@@ -24,7 +25,7 @@ class BookmarksTab extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
-    final accentGreen = colorScheme.primary;
+    final accentGreen = colorScheme.primaryInk;
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -64,7 +65,7 @@ class BookmarksTab extends StatelessWidget {
                       Icon(
                         Icons.error_outline,
                         size: 80,
-                        color: Theme.of(context).colorScheme.error,
+                        color: Theme.of(context).colorScheme.errorInk,
                       ),
                       const SizedBox(height: 24),
                       Text(
@@ -72,7 +73,7 @@ class BookmarksTab extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
-                          color: Theme.of(context).colorScheme.error,
+                          color: Theme.of(context).colorScheme.errorInk,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -123,7 +124,7 @@ class BookmarksTab extends StatelessWidget {
                                 Icon(
                                   Icons.bookmark,
                                   size: 18,
-                                  color: colorScheme.primary,
+                                  color: colorScheme.primaryInk,
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
@@ -133,7 +134,7 @@ class BookmarksTab extends StatelessWidget {
                                     fontWeight: FontWeight.w600,
                                     color: isDark
                                         ? colorScheme.onPrimary
-                                        : colorScheme.primary,
+                                        : colorScheme.primaryInk,
                                   ),
                                 ),
                               ],
@@ -144,7 +145,7 @@ class BookmarksTab extends StatelessWidget {
                               child: Text(
                                 localizations.clearAllBookmarks,
                                 style: TextStyle(
-                                  color: colorScheme.error,
+                                  color: colorScheme.errorInk,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -229,7 +230,7 @@ class BookmarksTab extends StatelessWidget {
                                                   Icons.delete_outline,
                                                   color: Theme.of(
                                                     context,
-                                                  ).colorScheme.error,
+                                                  ).colorScheme.errorInk,
                                                 ),
                                                 tooltip: localizations.clear,
                                                 onPressed: () =>
@@ -409,7 +410,7 @@ class BookmarksTab extends StatelessWidget {
               child: Text(
                 localizations.clear,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.error,
+                  color: Theme.of(context).colorScheme.errorInk,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -436,12 +437,12 @@ class BookmarksTab extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Icon(Icons.delete_forever, color: colorScheme.error, size: 24),
+          Icon(Icons.delete_forever, color: colorScheme.errorInk, size: 24),
           const SizedBox(width: 8),
           Text(
             localizations.clear,
             style: TextStyle(
-              color: colorScheme.error,
+              color: colorScheme.errorInk,
               fontWeight: FontWeight.w700,
             ),
           ),

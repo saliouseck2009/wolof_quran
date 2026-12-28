@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 class SettingsHeader extends StatelessWidget {
@@ -26,7 +27,7 @@ class SettingsHeader extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.settings, size: 48, color: colorScheme.primary),
+          Icon(Icons.settings, size: 48, color: colorScheme.primaryInk),
           const SizedBox(height: 12),
           Text(
             localizations.settings,

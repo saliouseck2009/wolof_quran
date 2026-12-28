@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/contact.dart';
+import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -67,7 +68,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             // --- Intro ---
             Icon(
               Icons.verified_user_outlined,
-              color: colorScheme.primary,
+              color: colorScheme.primaryInk,
               size: 32,
             ),
             const SizedBox(height: 12),
@@ -166,12 +167,12 @@ class PrivacyPolicyPage extends StatelessWidget {
                 icon: Icon(
                   Icons.open_in_new,
                   size: 16,
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                 ),
                 label: Text(
                   localizations.privacyPolicyOnlineVersion,
                   style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.primary,
+                    color: colorScheme.primaryInk,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../core/reading/reading_plan_calculator.dart';
 import '../../../domain/entities/reading_goal_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -194,7 +195,7 @@ class _ReadingActionsSheet extends StatelessWidget {
           : localizations.markThisPageRead,
       subtitle: detail,
       filled: true,
-      tint: isRead ? Theme.of(context).colorScheme.error : null,
+      tint: isRead ? Theme.of(context).colorScheme.errorInk : null,
       onTap: () => pick(
         isRead ? MushafReadingAction.unmarkPage : MushafReadingAction.markPage,
       ),
@@ -308,7 +309,7 @@ class _StatCard extends StatelessWidget {
                 localizations.percentValue(percent),
                 style: theme.textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: colorScheme.primary,
+                  color: colorScheme.primaryInk,
                 ),
               ),
             ],

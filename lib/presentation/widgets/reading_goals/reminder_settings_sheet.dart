@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/config/theme/readable_inks.dart';
 import '../../../domain/entities/reading_goal.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
@@ -160,7 +161,7 @@ class _ReminderSettingsSheet extends StatelessWidget {
                   time.format(context),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: reminder.enabled ? colorScheme.primary : null,
+                    color: reminder.enabled ? colorScheme.primaryInk : null,
                   ),
                 ),
                 onTap: () => _pickTime(context, goal),
