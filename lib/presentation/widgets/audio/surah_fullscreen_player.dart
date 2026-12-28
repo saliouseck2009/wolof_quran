@@ -222,7 +222,7 @@ class _FullscreenContent extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const AfterListeningCard(),
+                      AfterListeningCard(surah: state.surahNumber),
                     ],
                   );
                 }
@@ -233,8 +233,9 @@ class _FullscreenContent extends StatelessWidget {
                     Expanded(child: nowPlaying),
                     controls,
                     const SizedBox(height: 8),
-                    // Quiz « Après l'écoute »: nothing unless a passage waits.
-                    const AfterListeningCard(),
+                    // Quiz « Après l'écoute »: nothing unless a passage
+                    // of this surah waits.
+                    AfterListeningCard(surah: state.surahNumber),
                   ],
                 );
               },

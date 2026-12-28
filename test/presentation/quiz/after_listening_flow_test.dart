@@ -106,7 +106,7 @@ void main() {
             children: [
               const Text('Lecteur'),
               const Spacer(),
-              AfterListeningCard(services: services, quiz: quiz),
+              AfterListeningCard(surah: 18, services: services, quiz: quiz),
             ],
           ),
         ),
@@ -169,7 +169,7 @@ void main() {
                 services: services,
                 open: (route, [arguments]) async => opened.add(route),
               ),
-              AfterListeningCard(services: services, quiz: quiz),
+              AfterListeningCard(surah: 18, services: services, quiz: quiz),
             ],
           ),
         ),
@@ -185,6 +185,32 @@ void main() {
     expect(find.textContaining('Versets 9 à 13 · '), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('home-after-listening')));
     expect(opened, [AfterListeningPage.routeName]);
+  });
+
+  testWidgets('while another surah plays, the card waits for its own', (
+    tester,
+  ) async {
+    await setUpServices(tester);
+    Future<void> playing(int surah) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AfterListeningCard(
+            surah: surah,
+            services: services,
+            quiz: quiz,
+          ),
+        ),
+      ),
+    );
+    final card = find.byKey(const ValueKey('after-listening-card'));
+    await playing(18);
+    await pumpUntilFound(tester, card);
+    await playing(19);
+    await tester.pump();
+    expect(card, findsNothing);
+    expect(services.tracker.currentPending, isNotNull);
+    await playing(18);
+    await pumpUntilFound(tester, card);
   });
 
   testWidgets('recette D3: card, questions and end fit 320 wide with a '
@@ -211,7 +237,7 @@ void main() {
                   services: services,
                   open: (route, [arguments]) async {},
                 ),
-                AfterListeningCard(services: services, quiz: quiz),
+                AfterListeningCard(surah: 18, services: services, quiz: quiz),
               ],
             ),
           ),

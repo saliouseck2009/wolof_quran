@@ -30,8 +30,16 @@ import 'revision_cue.dart';
 /// when the quiz is not set up or no passage waits. The tafsir is never
 /// paused by the card.
 class AfterListeningCard extends StatefulWidget {
-  const AfterListeningCard({super.key, this.services, this.quiz});
+  const AfterListeningCard({
+    super.key,
+    required this.surah,
+    this.services,
+    this.quiz,
+  });
 
+  /// The surah of the player: a passage of another one stays on the quiz
+  /// home tile.
+  final int? surah;
   final AfterListeningServices? services;
   final QuizServices? quiz;
 
@@ -62,6 +70,7 @@ class _AfterListeningCardState extends State<AfterListeningCard> {
       builder: (context, snapshot) {
         final passage = snapshot.data;
         if (passage == null ||
+            passage.surah != widget.surah ||
             AfterListeningCard.dismissed.contains(passage.id)) {
           return const SizedBox.shrink();
         }
