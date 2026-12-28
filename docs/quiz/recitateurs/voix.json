@@ -6,5 +6,22 @@
     "release": "wolof-imamsarr-v1",
     "catalogVersion": 1,
     "corrected": {}
+  },
+  "wolof-imamsarr-22k": {
+    "name": "Imam Sarr",
+    "arabicName": "إمام سار",
+    "content": "wolof",
+    "release": "wolof-imamsarr-22k-v1",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "husary": {
+    "name": "Mahmoud Khalil Al-Husary",
+    "arabicName": "محمود خليل الحصري",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
   }
 }

@@ -9,6 +9,7 @@ sends nothing. Run preparer.py first, `voix` then `coller`:
 
   ecouter.py basfar Basfar --versets 61:11 61:12
   ecouter.py basfar Basfar --reglage basfar-egal      compares with another folder
+  ecouter.py husary Al-Husary                         ten verses, joined to the new Wolof
 """
 import argparse
 import base64
@@ -16,7 +17,8 @@ import json
 import zlib
 from pathlib import Path
 
-from preparer import HERE, OUT, frames
+from preparer import (HERE, OUT, SERIES_OF, foundation_sound, frames,
+                      voice_source)
 
 FRENCH = HERE.parent / "textes" / "hamidullah-fr-quranai.json"
 # Neighbours of very different volumes. Verse 0 is the basmala.
@@ -25,12 +27,26 @@ PASSAGES = [(112, range(0, 5)), (36, range(20, 24))]
 VERSES = ["1:5", "2:1", "36:1", "36:12", "36:56", "36:58", "36:74", "67:1", "9:1", "2:282"]
 
 
+# Al-Husary: the pause before the Wolof is all ours (33:49, 74:46), a loud surah
+# (78), a quiet one (103), then common verses.
+FOUNDATION_VERSES = ["1:5", "2:255", "17:32", "33:49", "36:58", "67:1", "74:46",
+                     "78:40", "103:3", "112:1"]
+
+
 def read(folder, surah, ayah):
     return (OUT / folder / f"{surah:03d}" / f"{surah:03d}-{ayah:03d}.mp3").read_bytes()
 
 
 def embed(data):
     return "data:audio/mpeg;base64," + base64.b64encode(data).decode()
+
+
+def joint(reciter, surah, ayah):
+    """Seconds of recitation before the Wolof."""
+    if reciter in SERIES_OF:
+        sound = foundation_sound(voice_source(reciter, surah, ayah).read_bytes())
+        return len(sound) / 8000  # 64 kbit/s
+    return len(frames(read(reciter, surah, ayah))) * 1152 / 44100
 
 
 def cards(reciter, other, keys):
@@ -49,7 +65,7 @@ def cards(reciter, other, keys):
         out.append({
             "key": key, "kind": "verset", "name": f"Sourate {surah}, verset {ayah}",
             "text": texts[key], "sounds": [embed(read(f"{reciter}+wolof", surah, ayah))],
-            "joint": len(frames(read(reciter, surah, ayah))) * 1152 / 44100})
+            "joint": joint(reciter, surah, ayah)})
     return out
 
 
@@ -151,9 +167,10 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("reciter")
     parser.add_argument("name", help="the name to show")
-    parser.add_argument("--versets", nargs="+", default=VERSES)
+    parser.add_argument("--versets", nargs="+")
     parser.add_argument("--reglage", help="the folder of another setting")
     args = parser.parse_args()
+    args.versets = args.versets or (FOUNDATION_VERSES if args.reciter in SERIES_OF else VERSES)
     data = json.dumps(cards(args.reciter, args.reglage, args.versets), ensure_ascii=False).replace("</", "<\\/")
     # The name changes with the sound: an old answer never sticks to a new one.
     mark = f"{args.reciter}-{zlib.crc32(data.encode()):08x}"
