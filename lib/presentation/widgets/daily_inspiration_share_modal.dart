@@ -32,6 +32,8 @@ import '../utils/audio_mode_label.dart';
 import '../utils/listening.dart';
 import '../utils/verse_video_selection.dart';
 import 'audio_download_to_play_modal.dart';
+import 'share/share_format.dart';
+import 'share/verse_range_picker.dart';
 import 'snackbar.dart';
 
 void showDailyInspirationShareModal(
@@ -113,11 +115,16 @@ class _DailyInspirationShareModalState
   /// What is heard in the video, when it is not the setting of the reciter.
   AudioMode? _chosenMode;
   final Map<String, Duration> _probedDurations = {};
+  final Set<int> _toMeasure = {};
+  bool _isMeasuring = false;
 
   /// Audios of the selected verses; `null` until loaded, or when the
   /// reciter has no audio for this surah on the device.
   VerseAudioSelection? _audioSelection;
   int _selectionRequest = 0;
+
+  /// Whether the audio on the phone has been looked at.
+  bool _isAudioChecked = false;
 
   /// Written on the cards of a video whose recitation asks for it.
   String? _videoCredit;
@@ -142,12 +149,19 @@ class _DailyInspirationShareModalState
       widget.verseNumber <= _verseCount &&
       _verseCount > 1;
 
+  /// The name the app shows for the surah, in the language of the translation.
+  String get _surahName {
+    final surah = widget.surahNumber;
+    final translation = _rangeTranslation;
+    if (surah < 1 || surah > 114 || translation == null) {
+      return widget.surahName.trim();
+    }
+    return QuranSettingsCubit.getSurahNameInTranslation(surah, translation);
+  }
+
   int get _selectedVerseCount => _lastVerse - _firstVerse + 1;
 
-  int get _maxLastVerse {
-    final byLimit = _firstVerse + VerseVideoLimits.maxVerses - 1;
-    return byLimit < _verseCount ? byLimit : _verseCount;
-  }
+  bool get _isPicking => _openTool == _ShareTool.verses;
 
   @override
   void initState() {
@@ -163,30 +177,73 @@ class _DailyInspirationShareModalState
     super.dispose();
   }
 
-  void _setFirstVerse(int verse) {
+  void _setRange(int first, int last, int shown) {
+    final isSameRange = first == _firstVerse && last == _lastVerse;
     setState(() {
-      _firstVerse = verse;
-      if (_lastVerse < verse) _lastVerse = verse;
-      if (_lastVerse > _maxLastVerse) _lastVerse = _maxLastVerse;
-      _previewVerse = _previewVerse.clamp(_firstVerse, _lastVerse);
-      _audioSelection = null;
+      _firstVerse = first;
+      _lastVerse = last;
+      _previewVerse = shown;
+      if (!isSameRange) _audioSelection = null;
     });
-    _refreshAudioSelection();
+    if (!isSameRange) _refreshAudioSelection();
   }
 
-  void _setLastVerse(int verse) {
-    setState(() {
-      _lastVerse = verse;
-      _previewVerse = _previewVerse.clamp(_firstVerse, _lastVerse);
-      _audioSelection = null;
-    });
-    _refreshAudioSelection();
+  /// The length of the audio of [verse], when it is on the phone and has been
+  /// measured.
+  Duration? _durationOf(int verse) {
+    for (final audio in _surahAudios ?? const <AyahAudio>[]) {
+      if (audio.ayahNumber != verse) continue;
+      final duration = audio.duration ?? _probedDurations[audio.localPath];
+      return duration == Duration.zero ? null : duration;
+    }
+    return null;
+  }
+
+  /// Whether one of the verses is not on the phone: nothing to measure.
+  bool get _isAudioMissing {
+    if (!_isAudioChecked) return false;
+    final there = {
+      for (final audio in _surahAudios ?? const <AyahAudio>[]) audio.ayahNumber,
+    };
+    for (var verse = _firstVerse; verse <= _lastVerse; verse++) {
+      if (!there.contains(verse)) return true;
+    }
+    return false;
+  }
+
+  /// Measures the audio of the verses on screen, one after the other.
+  Future<void> _measure(int verse) async {
+    if (!_toMeasure.add(verse) || _isMeasuring) return;
+    _isMeasuring = true;
+    try {
+      while (mounted && _toMeasure.isNotEmpty) {
+        final next = _toMeasure.first;
+        for (final audio in [...?_surahAudios]) {
+          if (audio.ayahNumber != next ||
+              audio.duration != null ||
+              _probedDurations.containsKey(audio.localPath)) {
+            continue;
+          }
+          final duration = await VerseVideoBuilder.probeDuration(
+            audio.localPath,
+          );
+          if (!mounted) return;
+          setState(
+            () => _probedDurations[audio.localPath] = duration ?? Duration.zero,
+          );
+        }
+        _toMeasure.remove(next);
+      }
+    } finally {
+      _isMeasuring = false;
+    }
   }
 
   void _setVideoMode(AudioMode mode) {
     setState(() {
       _chosenMode = mode;
       _surahAudios = null;
+      _isAudioChecked = false;
       _audioSelection = null;
     });
     _refreshAudioSelection();
@@ -359,7 +416,7 @@ class _DailyInspirationShareModalState
           ),
           _buildHeader(localizations),
           Expanded(child: _buildStage(localizations)),
-          if (_selectedVerseCount > 1) _buildPreviewPager(),
+          if (_selectedVerseCount > 1 && !_isPicking) _buildPreviewPager(),
           _buildToolBar(localizations),
           _buildShareBar(localizations),
         ],
@@ -391,13 +448,16 @@ class _DailyInspirationShareModalState
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium?.copyWith(
+                    fontFamily: 'Poppins',
                     fontWeight: FontWeight.w700,
                     color: colorScheme.onSurface,
                   ),
                 ),
                 if (_canPickRange)
                   Text(
-                    localizations.shareVerseLabel(_previewVerse),
+                    _isPicking
+                        ? localizations.shareChooseVerses
+                        : localizations.shareVerseLabel(_previewVerse),
                     key: const ValueKey('share-preview-verse'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -426,40 +486,46 @@ class _DailyInspirationShareModalState
     return Stack(
       children: [
         Positioned.fill(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-            child: Center(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _openTool == null
-                    ? null
-                    : () => setState(() => _openTool = null),
-                onHorizontalDragEnd: _onPreviewSwipe,
-                child: AspectRatio(
-                  aspectRatio: 9 / 16,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(
-                            alpha: isDark ? 0.3 : 0.14,
+          child: ExcludeSemantics(
+            excluding: _isPicking,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+              child: Center(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _openTool == null
+                      ? null
+                      : () => setState(() => _openTool = null),
+                  onHorizontalDragEnd: _onPreviewSwipe,
+                  child: AspectRatio(
+                    aspectRatio: 9 / 16,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        // It would show around what covers the card.
+                        boxShadow: _isPicking
+                            ? null
+                            : [
+                                BoxShadow(
+                                  color: Colors.black.withValues(
+                                    alpha: isDark ? 0.3 : 0.14,
+                                  ),
+                                  blurRadius: 22,
+                                  offset: const Offset(0, 10),
+                                ),
+                              ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        // The card is always laid out at the same size and
+                        // scaled to fit, so the shared image is the same on
+                        // every screen.
+                        child: FittedBox(
+                          fit: BoxFit.contain,
+                          child: RepaintBoundary(
+                            key: _captureKey,
+                            child: _buildPreviewCard(),
                           ),
-                          blurRadius: 22,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      // The card is always laid out at the same size and
-                      // scaled to fit, so the shared image is the same on
-                      // every screen.
-                      child: FittedBox(
-                        fit: BoxFit.contain,
-                        child: RepaintBoundary(
-                          key: _captureKey,
-                          child: _buildPreviewCard(),
                         ),
                       ),
                     ),
@@ -481,6 +547,27 @@ class _DailyInspirationShareModalState
             ),
           ),
         ),
+        // Over the card, which stays there for the image and the video.
+        if (_isPicking)
+          Positioned.fill(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: VerseRangePicker(
+                key: const ValueKey('share-tray-verses'),
+                surahName: _surahName,
+                verseCount: _verseCount,
+                first: _firstVerse,
+                last: _lastVerse,
+                maxVerses: VerseVideoLimits.maxVerses,
+                cardBuilder: _buildSmallCard,
+                durationOf: _durationOf,
+                onVerseShown: _measure,
+                isDurationUnknown: _isAudioMissing,
+                onChanged: _setRange,
+                onDone: () => setState(() => _openTool = null),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -488,7 +575,8 @@ class _DailyInspirationShareModalState
   Widget _buildTray(AppLocalizations localizations) {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
-    final tool = _openTool;
+    // The verses take the whole stage.
+    final tool = _isPicking ? null : _openTool;
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 180),
@@ -532,7 +620,7 @@ class _DailyInspirationShareModalState
                 _ShareTool.background => _buildBackgroundColorSelector(
                   localizations,
                 ),
-                _ShareTool.verses => _buildRangeSelector(localizations),
+                _ShareTool.verses => const SizedBox.shrink(),
               },
             ),
     );
@@ -775,7 +863,7 @@ class _DailyInspirationShareModalState
     final duration = selection?.totalDuration;
     final videoLabel = duration == null
         ? localizations.shareVideoShort
-        : '${localizations.shareVideoShort} · ${_formatDuration(duration)}';
+        : '${localizations.shareVideoShort} · ${formatVideoLength(duration)}';
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
     );
@@ -849,18 +937,23 @@ class _DailyInspirationShareModalState
                         Icons.image_outlined,
                         color: colorScheme.onPrimary,
                       ),
-                      label: Text(
-                        localizations.shareImageShort,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.onPrimary,
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          _selectedVerseCount > 1
+                              ? localizations.shareImageOfVerse(_previewVerse)
+                              : localizations.shareImageShort,
+                          maxLines: 1,
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: colorScheme.onPrimary,
+                          ),
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme.primary,
                         minimumSize: const Size.fromHeight(52),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
                         shape: buttonShape,
                         elevation: 0,
                       ),
@@ -878,19 +971,24 @@ class _DailyInspirationShareModalState
                         Icons.movie_creation_outlined,
                         color: _accentOn(colorScheme),
                       ),
-                      label: Text(
-                        videoLabel,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: _accentOn(colorScheme),
-                          fontFeatures: const [ui.FontFeature.tabularFigures()],
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          videoLabel,
+                          maxLines: 1,
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: _accentOn(colorScheme),
+                            fontFeatures: const [
+                              ui.FontFeature.tabularFigures(),
+                            ],
+                          ),
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: _accentOn(colorScheme)),
                         minimumSize: const Size.fromHeight(52),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
                         shape: buttonShape,
                       ),
                     ),
@@ -940,105 +1038,13 @@ class _DailyInspirationShareModalState
     );
   }
 
-  Widget _buildRangeSelector(AppLocalizations localizations) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final duration = _audioSelection?.totalDuration;
-    final count = localizations.versesCount(_selectedVerseCount);
-    final summary = duration == null
-        ? count
-        : '$count · ${_formatDuration(duration)}';
-    final labelStyle = theme.textTheme.bodyMedium?.copyWith(
-      color: colorScheme.onSurface,
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(localizations.shareFromVerse, style: labelStyle),
-            _buildVerseDropdown(
-              key: const ValueKey('share-range-first'),
-              value: _firstVerse,
-              first: 1,
-              last: _verseCount,
-              onChanged: _setFirstVerse,
-            ),
-            Text(localizations.shareToVerse, style: labelStyle),
-            _buildVerseDropdown(
-              key: const ValueKey('share-range-last'),
-              value: _lastVerse,
-              first: _firstVerse,
-              last: _maxLastVerse,
-              onChanged: _setLastVerse,
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(
-          summary,
-          key: const ValueKey('share-range-summary'),
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontFeatures: const [ui.FontFeature.tabularFigures()],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildVerseDropdown({
-    required Key key,
-    required int value,
-    required int first,
-    required int last,
-    required ValueChanged<int> onChanged,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colorScheme.outlineVariant.withValues(alpha: 0.6),
-        ),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<int>(
-          key: key,
-          value: value,
-          menuMaxHeight: 320,
-          borderRadius: BorderRadius.circular(12),
-          items: [
-            for (var verse = first; verse <= last; verse++)
-              DropdownMenuItem(value: verse, child: Text('$verse')),
-          ],
-          onChanged: (verse) {
-            if (verse != null && verse != value) onChanged(verse);
-          },
-        ),
-      ),
-    );
-  }
-
-  static String _formatDuration(Duration duration) {
-    final minutes = duration.inMinutes;
-    final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
-    return '$minutes:$seconds';
-  }
-
   /// Surah and verse shown at the top of the card; `null` when the sheet
   /// was opened without a surah name.
-  String? get _cardReference {
-    final name = widget.surahName.trim();
+  String? _cardReference(int verse) {
+    final name = _surahName;
     if (name.isEmpty) return null;
     final isRealSurah = widget.surahNumber >= 1 && widget.surahNumber <= 114;
-    return isRealSurah ? '$name · ${widget.surahNumber}:$_previewVerse' : name;
+    return isRealSurah ? '$name · ${widget.surahNumber}:$verse' : name;
   }
 
   static final RegExp _arabicScript = RegExp(r'[؀-ۿ]');
@@ -1054,7 +1060,7 @@ class _DailyInspirationShareModalState
     final showTranslation =
         _selectedDisplayMode == AyahDisplayMode.both ||
         _selectedDisplayMode == AyahDisplayMode.translationOnly;
-    final reference = _cardReference;
+    final reference = _cardReference(_previewVerse);
     // Spacing out the letters would break a name written in Arabic script.
     final referenceIsLatin =
         reference != null && !_arabicScript.hasMatch(reference);
@@ -1127,6 +1133,75 @@ class _DailyInspirationShareModalState
                 style: TextStyle(fontSize: 9, color: onBackgroundMuted),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The card of a verse in the picker: larger texts than a reduced image
+  /// would have, cut when they are long.
+  Widget _buildSmallCard(int verse) {
+    final (arabicText, translationText) = _textsOf(verse);
+    final showArabic = _selectedDisplayMode != AyahDisplayMode.translationOnly;
+    final showTranslation = _selectedDisplayMode != AyahDisplayMode.arabicOnly;
+    final reference = _cardReference(verse) ?? '';
+    final isLatin = !_arabicScript.hasMatch(reference);
+    return MediaQuery.withNoTextScaling(
+      child: Container(
+        width: VerseRangePicker.cardSize.width,
+        height: VerseRangePicker.cardSize.height,
+        color: _selectedBackgroundColor,
+        padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+        child: Column(
+          children: [
+            Text(
+              isLatin ? reference.toUpperCase() : reference,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 6.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: isLatin ? 0.9 : 0,
+                color: _selectedForegroundMuted,
+              ),
+            ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 6,
+                children: [
+                  if (showArabic)
+                    Text(
+                      arabicText,
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
+                      maxLines: showTranslation ? 3 : 6,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Hafs',
+                        fontSize: 21,
+                        height: 1.6,
+                        color: _selectedForeground,
+                      ),
+                    ),
+                  if (showTranslation)
+                    Text(
+                      translationText,
+                      textAlign: TextAlign.center,
+                      textDirection: translationDirection(translationText),
+                      maxLines: showArabic ? 5 : 12,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 8.8,
+                        height: 1.35,
+                        fontWeight: FontWeight.w600,
+                        color: _selectedForeground,
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -1404,7 +1479,7 @@ class _DailyInspirationShareModalState
       context: context,
       reciterId: reciterId,
       surahNumber: surah,
-      surahName: widget.surahName,
+      surahName: _surahName,
       isAvailableRemotely: context
           .read<AudioAvailabilityCubit>()
           .state
@@ -1609,9 +1684,9 @@ class _DailyInspirationShareModalState
     int lastVerse,
   ) {
     final baseText = firstVerse == lastVerse
-        ? localizations.shareDefaultText(widget.surahName, firstVerse)
+        ? localizations.shareDefaultText(_surahName, firstVerse)
         : localizations.shareDefaultTextRange(
-            widget.surahName,
+            _surahName,
             firstVerse,
             lastVerse,
           );
@@ -1979,7 +2054,10 @@ class _DailyInspirationShareModalState
       selection = null;
     }
     if (!mounted || request != _selectionRequest) return;
-    setState(() => _audioSelection = selection);
+    setState(() {
+      _audioSelection = selection;
+      _isAudioChecked = true;
+    });
   }
 
   void _showMessage(String message) {
@@ -2156,7 +2234,7 @@ class _AyahTexts extends StatelessWidget {
     }
 
     final textScaler = MediaQuery.textScalerOf(context);
-    final baseDirection = Directionality.of(context);
+    final baseDirection = translationDirection(translationText);
     const dividerHeight = 14.0;
     const dividerPadding = 14.0;
     const dividerSpace = dividerHeight + dividerPadding * 2;
@@ -2365,6 +2443,7 @@ class _AyahTexts extends StatelessWidget {
               child: Text(
                 translationText,
                 textAlign: TextAlign.center,
+                textDirection: baseDirection,
                 style: translationStyle.copyWith(fontSize: translationFont),
                 softWrap: true,
               ),

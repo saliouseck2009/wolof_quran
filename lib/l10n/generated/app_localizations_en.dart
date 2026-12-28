@@ -447,12 +447,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareVersesTitle => 'Verses';
 
   @override
-  String get shareFromVerse => 'From verse';
-
-  @override
-  String get shareToVerse => 'to verse';
-
-  @override
   String shareVideoTooLong(int minutes) {
     return 'Video too long (maximum $minutes min). Pick fewer verses.';
   }
@@ -2743,4 +2737,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get surahIntroduction => 'Introduction';
+
+  @override
+  String get shareChooseVerses => 'Choose the verses';
+
+  @override
+  String get shareWholeSurah => 'Whole surah';
+
+  @override
+  String shareStatusLimit(String time) {
+    return '$time · WhatsApp status';
+  }
+
+  @override
+  String get shareTapToAdd => 'Touch another verse to add it.';
+
+  @override
+  String get shareTapToRemove =>
+      'Touch the first or the last one to remove it.';
+
+  @override
+  String shareImageOfVerse(int verse) {
+    return 'Image · verse $verse';
+  }
+
+  @override
+  String get shareLengthUnknown =>
+      'The length shows once the audio is on the phone.';
 }

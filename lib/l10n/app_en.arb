@@ -582,14 +582,6 @@
   "@shareVersesTitle": {
     "description": "Title of the verse range section of the share sheet"
   },
-  "shareFromVerse": "From verse",
-  "@shareFromVerse": {
-    "description": "Label before the first verse of the shared range"
-  },
-  "shareToVerse": "to verse",
-  "@shareToVerse": {
-    "description": "Label before the last verse of the shared range"
-  },
   "shareVideoTooLong": "Video too long (maximum {minutes} min). Pick fewer verses.",
   "@shareVideoTooLong": {
     "description": "Shown when the chosen verses make a video over the limit",
@@ -2630,5 +2622,19 @@
   "verseOfCount": "Verse {verse} of {count}",
   "@verseOfCount": {"description": "Where the player is in the surah", "placeholders": {"verse": {"type": "int"}, "count": {"type": "int"}}},
   "surahIntroduction": "Introduction",
-  "@surahIntroduction": {"description": "In place of the verse, while the introduction of a surah is heard"}
+  "@surahIntroduction": {"description": "In place of the verse, while the introduction of a surah is heard"},
+  "shareChooseVerses": "Choose the verses",
+  "@shareChooseVerses": {"description": "Under the title of the share sheet, while verses are picked"},
+  "shareWholeSurah": "Whole surah",
+  "@shareWholeSurah": {"description": "Picks every verse of the surah"},
+  "shareStatusLimit": "{time} · WhatsApp status",
+  "@shareStatusLimit": {"description": "Middle of the bar that shows the length of the video", "placeholders": {"time": {"type": "String"}}},
+  "shareTapToAdd": "Touch another verse to add it.",
+  "@shareTapToAdd": {"description": "Hint with one verse picked"},
+  "shareTapToRemove": "Touch the first or the last one to remove it.",
+  "@shareTapToRemove": {"description": "Hint with several verses picked"},
+  "shareImageOfVerse": "Image · verse {verse}",
+  "@shareImageOfVerse": {"description": "Share button: the image holds one verse of the range", "placeholders": {"verse": {"type": "int"}}},
+  "shareLengthUnknown": "The length shows once the audio is on the phone.",
+  "@shareLengthUnknown": {"description": "Instead of the limits of the video, while its length is not known"}
 }

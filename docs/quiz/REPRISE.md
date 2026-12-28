@@ -71,6 +71,14 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · choix des versets dans la page de partage
+
+- **« Versets » ouvre un ruban de cartes, d'après les maquettes de Saliou** : toucher un verset l'ajoute, toucher un bout l'enlève, les deux poignées se tirent, « Toute la sourate » prend tout (jusqu'à 20 versets). Dessous, la durée de la vidéo face au statut WhatsApp (1:30) et au maximum (3:00). Les deux menus déroulants ont disparu ; l'image et la vidéo se font comme avant.
+- Où c'est : `lib/presentation/widgets/share/verse_range_picker.dart`, relié dans `daily_inspiration_share_modal.dart`. Vu sur l'émulateur : clair, sombre, arabe, textes à 160 %, sourate de 286 versets, image et vidéo de 6 versets.
+- Choix faits sans maquette, à valider : toucher un verset déjà choisi au milieu le met sur l'image ; au-delà de 20 versets, le choix repart du verset touché ; le ruban commence un peu plus loin du bord que sur la maquette, sinon tirer la première poignée ferme la page sur Android (geste « retour ») ; le nom de la sourate suit la langue de la traduction, comme ailleurs dans l'app.
+- Corrigé en passant : dans l'app en arabe, une traduction française avait son point final du mauvais côté sur la carte partagée.
+- Pas encore dans « Quiz TEST » ; à installer avec un test de plus dans le cahier.
+
 ### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · nouveau dessin du lecteur
 
 - **Les trois états du lecteur suivent les maquettes de Saliou** (demande du 28/12) : panneau vert collé en bas, plein écran avec un anneau d'un trait par verset, pastille en bas à gauche. Le son n'a pas changé. Vu sur l'émulateur : clair, sombre, arabe, paysage, textes à 160 %, sourate de 286 versets.

@@ -844,18 +844,6 @@ abstract class AppLocalizations {
   /// **'Verses'**
   String get shareVersesTitle;
 
-  /// Label before the first verse of the shared range
-  ///
-  /// In en, this message translates to:
-  /// **'From verse'**
-  String get shareFromVerse;
-
-  /// Label before the last verse of the shared range
-  ///
-  /// In en, this message translates to:
-  /// **'to verse'**
-  String get shareToVerse;
-
   /// Shown when the chosen verses make a video over the limit
   ///
   /// In en, this message translates to:
@@ -4502,6 +4490,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Introduction'**
   String get surahIntroduction;
+
+  /// Under the title of the share sheet, while verses are picked
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the verses'**
+  String get shareChooseVerses;
+
+  /// Picks every verse of the surah
+  ///
+  /// In en, this message translates to:
+  /// **'Whole surah'**
+  String get shareWholeSurah;
+
+  /// Middle of the bar that shows the length of the video
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · WhatsApp status'**
+  String shareStatusLimit(String time);
+
+  /// Hint with one verse picked
+  ///
+  /// In en, this message translates to:
+  /// **'Touch another verse to add it.'**
+  String get shareTapToAdd;
+
+  /// Hint with several verses picked
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the first or the last one to remove it.'**
+  String get shareTapToRemove;
+
+  /// Share button: the image holds one verse of the range
+  ///
+  /// In en, this message translates to:
+  /// **'Image · verse {verse}'**
+  String shareImageOfVerse(int verse);
+
+  /// Instead of the limits of the video, while its length is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The length shows once the audio is on the phone.'**
+  String get shareLengthUnknown;
 }
 
 class _AppLocalizationsDelegate

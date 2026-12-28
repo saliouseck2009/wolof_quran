@@ -125,8 +125,6 @@
   "shareDefaultText": "الإلهام اليومي - {surahName} - الآية {verseNumber}",
   "shareDefaultTextRange": "الإلهام اليومي - {surahName} - الآيات {firstVerse}–{lastVerse}",
   "shareVersesTitle": "الآيات",
-  "shareFromVerse": "من الآية",
-  "shareToVerse": "إلى الآية",
   "shareVideoTooLong": "الفيديو طويل جدًا (الحد الأقصى {minutes} دقائق). اختر آيات أقل.",
   "shareVideoLongForStatus": "أطول من {seconds} ثانية: ستقصّ حالة واتساب الفيديو.",
   "shareAudioMissingVerses": "لا يوجد صوت محمّل للآيات: {verses}.",
@@ -757,5 +755,12 @@
   "playbackModeRepeatAllShort": "تكرار الكل",
   "playbackModeShuffleShort": "عشوائي",
   "verseOfCount": "الآية {verse} من {count}",
-  "surahIntroduction": "المقدمة"
+  "surahIntroduction": "المقدمة",
+  "shareChooseVerses": "اختيار الآيات",
+  "shareWholeSurah": "السورة كاملة",
+  "shareStatusLimit": "{time} · حالة واتساب",
+  "shareTapToAdd": "المس آية أخرى لإضافتها.",
+  "shareTapToRemove": "المس أول آية أو آخرها لإزالتها.",
+  "shareImageOfVerse": "صورة · الآية {verse}",
+  "shareLengthUnknown": "تظهر المدة عندما يكون الصوت على الهاتف."
 }

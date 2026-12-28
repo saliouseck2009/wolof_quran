@@ -461,12 +461,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareVersesTitle => 'Versets';
 
   @override
-  String get shareFromVerse => 'Du verset';
-
-  @override
-  String get shareToVerse => 'au verset';
-
-  @override
   String shareVideoTooLong(int minutes) {
     return 'Vidéo trop longue (maximum $minutes min). Choisissez moins de versets.';
   }
@@ -2773,4 +2767,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get surahIntroduction => 'Introduction';
+
+  @override
+  String get shareChooseVerses => 'Choisir les versets';
+
+  @override
+  String get shareWholeSurah => 'Toute la sourate';
+
+  @override
+  String shareStatusLimit(String time) {
+    return '$time · statut WhatsApp';
+  }
+
+  @override
+  String get shareTapToAdd => 'Touchez un autre verset pour l’ajouter.';
+
+  @override
+  String get shareTapToRemove => 'Touchez une extrémité pour l’enlever.';
+
+  @override
+  String shareImageOfVerse(int verse) {
+    return 'Image · verset $verse';
+  }
+
+  @override
+  String get shareLengthUnknown =>
+      'La durée s’affiche quand l’audio est sur le téléphone.';
 }
