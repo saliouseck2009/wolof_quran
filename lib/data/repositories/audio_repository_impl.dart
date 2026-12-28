@@ -34,7 +34,11 @@ class AudioRepositoryImpl implements AudioRepository {
     this.joinedDataSource,
     this.receivedVersion,
     this.wolofReleaser,
+    this.beforePlaying,
   });
+
+  /// See `RecitationKeeper.beforePlaying`.
+  final Future<void> Function(String reciterId, int surahNumber)? beforePlaying;
 
   Future<AudioMode> modeOf(String reciterId) async =>
       await reciters?.modeOf(reciterId) ?? AudioMode.arabicAndWolof;
@@ -98,6 +102,7 @@ class AudioRepositoryImpl implements AudioRepository {
     int surahNumber, {
     AudioMode? mode,
   }) async {
+    await beforePlaying?.call(reciterId, surahNumber);
     final own = await localDataSource.getAyahAudios(reciterId, surahNumber);
     if (own.isEmpty) return own;
     final heard = mode ?? await modeOf(reciterId);
@@ -107,7 +112,7 @@ class AudioRepositoryImpl implements AudioRepository {
 
     // Nothing, rather than the recitation alone: the person is asked first.
     final wolof = await localDataSource.getAyahAudios(
-      wolofArchiveId,
+      wolofArchiveFor(reciterId),
       surahNumber,
     );
     if (wolof.isEmpty) return const [];
@@ -130,7 +135,7 @@ class AudioRepositoryImpl implements AudioRepository {
       own,
       wolof,
       version: [
-        for (final id in [reciterId, wolofArchiveId])
+        for (final id in [reciterId, wolofArchiveFor(reciterId)])
           await receivedVersion?.call(id, surahNumber) ?? 0,
       ].join('+'),
     );

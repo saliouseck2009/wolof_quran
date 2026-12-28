@@ -86,9 +86,7 @@ AudioMode audioModeOf(String path, String reciterId) {
   if (reciterId == imamSarrId || path.contains('/$joinedFolder/')) {
     return AudioMode.arabicAndWolof;
   }
-  return reciterId == wolofArchiveId
-      ? AudioMode.wolofOnly
-      : AudioMode.arabicOnly;
+  return isWolofArchive(reciterId) ? AudioMode.wolofOnly : AudioMode.arabicOnly;
 }
 
 /// What is heard in the files of one surah: a verse whose Wolof could not be

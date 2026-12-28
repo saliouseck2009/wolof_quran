@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/analytics/analytics.dart';
 import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
@@ -13,6 +14,8 @@ import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/listening_service.dart';
 import 'package:wolof_quran/core/services/audio_download_queue_service.dart';
 import 'package:wolof_quran/core/services/backup_exclusions.dart';
+import 'package:wolof_quran/core/services/shared_videos.dart';
+import 'package:wolof_quran/domain/repositories/kept_recitations_repository.dart';
 import 'package:wolof_quran/domain/repositories/reciter_repository.dart';
 import 'package:wolof_quran/domain/repositories/download_repository.dart';
 import 'package:wolof_quran/domain/repositories/audio_repository.dart';
@@ -53,6 +56,7 @@ import 'presentation/cubits/seasonal_theme_cubit.dart';
 import 'presentation/cubits/theme_cubit.dart';
 import 'presentation/views/quiz/quiz_notification_taps.dart';
 import 'presentation/widgets/analytics/analytics_consent_prompt.dart';
+import 'presentation/widgets/listening/kept_recitations_prompt.dart';
 import 'presentation/widgets/seasonal/seasonal_theme_lifecycle.dart';
 import 'presentation/utils/listening.dart';
 import 'presentation/widgets/snackbar.dart';
@@ -76,6 +80,7 @@ void main() async {
   unawaited(initializeBackgroundAudio());
   // The downloaded audio stays out of the iCloud backup.
   unawaited(BackupExclusions.apply(rebuildableDirectories));
+  unawaited(getTemporaryDirectory().then(SharedVideos.clear));
   // Daily check of the quiz content, only for people who opened the quiz.
   unawaited(locator<QuizContentRepository>().refreshIfInstalled());
   // The quiz reminders of the next days (does nothing when off).
@@ -120,9 +125,9 @@ class MyApp extends StatelessWidget {
             audioPlayerService: locator<AudioPlayerService>(),
             downloadRepository: locator<DownloadRepository>(),
             downloadQueue: locator<AudioDownloadQueueService>(),
-            wolofBytes: (surah) async =>
+            wolofBytes: (reciterId, surah) async =>
                 (await locator<AudioCatalogDataSource>().load())
-                    .byId(wolofArchiveId)
+                    .byId(wolofArchiveFor(reciterId))
                     ?.surahs[surah]
                     ?.bytes,
           )..initialize(),
@@ -227,76 +232,82 @@ class MyApp extends StatelessWidget {
               child: ReadingGoalsLifecycle(
                 child: QuizNotificationTaps(
                   child: AnalyticsConsentPrompt(
-                    child: BlocBuilder<LanguageCubit, Locale>(
-                      builder: (context, locale) {
-                        return BlocBuilder<ThemeCubit, ThemeMode>(
-                          builder: (context, themeMode) {
-                            // The season only swaps the palette: the user's light
-                            // or dark choice still applies.
-                            final season = context
-                                .select<SeasonalThemeCubit, SeasonalTheme>(
-                                  (cubit) => cubit.state.active,
-                                );
-                            final appTheme = MaterialTheme(season: season);
-                            return MaterialApp(
-                              navigatorKey: AppRoutes.navigatorKey,
-                              onGenerateTitle: (context) {
-                                return AppLocalizations.of(context)?.appTitle ??
-                                    'Wolof Quran';
-                              },
-                              debugShowCheckedModeBanner: false,
+                    child: KeptRecitationsPrompt(
+                      playing: locator<AudioPlayerService>().currentAudio,
+                      repository: locator<KeptRecitationsRepository>(),
+                      child: BlocBuilder<LanguageCubit, Locale>(
+                        builder: (context, locale) {
+                          return BlocBuilder<ThemeCubit, ThemeMode>(
+                            builder: (context, themeMode) {
+                              // The season only swaps the palette: the user's light
+                              // or dark choice still applies.
+                              final season = context
+                                  .select<SeasonalThemeCubit, SeasonalTheme>(
+                                    (cubit) => cubit.state.active,
+                                  );
+                              final appTheme = MaterialTheme(season: season);
+                              return MaterialApp(
+                                navigatorKey: AppRoutes.navigatorKey,
+                                onGenerateTitle: (context) {
+                                  return AppLocalizations.of(
+                                        context,
+                                      )?.appTitle ??
+                                      'Wolof Quran';
+                                },
+                                debugShowCheckedModeBanner: false,
 
-                              // Localization setup
-                              locale: locale,
-                              supportedLocales:
-                                  LocalizationService.supportedLocales,
-                              localizationsDelegates: const [
-                                AppLocalizations.delegate,
-                                GlobalMaterialLocalizations.delegate,
-                                GlobalWidgetsLocalizations.delegate,
-                                GlobalCupertinoLocalizations.delegate,
-                              ],
+                                // Localization setup
+                                locale: locale,
+                                supportedLocales:
+                                    LocalizationService.supportedLocales,
+                                localizationsDelegates: const [
+                                  AppLocalizations.delegate,
+                                  GlobalMaterialLocalizations.delegate,
+                                  GlobalWidgetsLocalizations.delegate,
+                                  GlobalCupertinoLocalizations.delegate,
+                                ],
 
-                              // Theme setup
-                              theme: appTheme.light(),
-                              darkTheme: appTheme.dark(),
-                              themeMode: themeMode,
-                              builder: (context, child) {
-                                final theme = Theme.of(context);
-                                final isDark =
-                                    theme.brightness == Brightness.dark;
-                                final icons = isDark
-                                    ? Brightness.light
-                                    : Brightness.dark;
-                                return AnnotatedRegion<SystemUiOverlayStyle>(
-                                  value: SystemUiOverlayStyle(
-                                    statusBarIconBrightness: icons,
-                                    statusBarBrightness: theme.brightness,
-                                    systemNavigationBarIconBrightness: icons,
-                                  ),
-                                  child: ColoredBox(
-                                    color: theme.colorScheme.surface,
-                                    child: SafeArea(
-                                      top: false,
-                                      bottom:
-                                          defaultTargetPlatform ==
-                                          TargetPlatform.android,
-                                      left: false,
-                                      right: false,
-                                      child: child ?? const SizedBox.shrink(),
+                                // Theme setup
+                                theme: appTheme.light(),
+                                darkTheme: appTheme.dark(),
+                                themeMode: themeMode,
+                                builder: (context, child) {
+                                  final theme = Theme.of(context);
+                                  final isDark =
+                                      theme.brightness == Brightness.dark;
+                                  final icons = isDark
+                                      ? Brightness.light
+                                      : Brightness.dark;
+                                  return AnnotatedRegion<SystemUiOverlayStyle>(
+                                    value: SystemUiOverlayStyle(
+                                      statusBarIconBrightness: icons,
+                                      statusBarBrightness: theme.brightness,
+                                      systemNavigationBarIconBrightness: icons,
                                     ),
-                                  ),
-                                );
-                              },
-                              onGenerateRoute: AppRoutes.onGenerateRoutes,
-                              navigatorObservers: [
-                                modalRouteObserver,
-                                _screenViews,
-                              ],
-                            );
-                          },
-                        );
-                      },
+                                    child: ColoredBox(
+                                      color: theme.colorScheme.surface,
+                                      child: SafeArea(
+                                        top: false,
+                                        bottom:
+                                            defaultTargetPlatform ==
+                                            TargetPlatform.android,
+                                        left: false,
+                                        right: false,
+                                        child: child ?? const SizedBox.shrink(),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                onGenerateRoute: AppRoutes.onGenerateRoutes,
+                                navigatorObservers: [
+                                  modalRouteObserver,
+                                  _screenViews,
+                                ],
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),

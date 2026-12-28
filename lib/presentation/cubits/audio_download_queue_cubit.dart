@@ -45,10 +45,10 @@ class AudioDownloadQueueState extends Equatable {
       final isAsked =
           task.surahNumber == surahNumber &&
           (task.reciterId == reciterId ||
-              (withWolof && task.reciterId == wolofArchiveId));
+              (withWolof && task.reciterId == wolofArchiveFor(reciterId)));
       if (isAsked) return surahs.length + 1;
       // The Wolof of a surah comes right after its recitation.
-      if (task.reciterId == wolofArchiveId &&
+      if (isWolofArchive(task.reciterId) &&
           surahs.lastOrNull == task.surahNumber) {
         continue;
       }
@@ -61,7 +61,7 @@ class AudioDownloadQueueState extends Equatable {
       .where(
         (task) =>
             task.reciterId == reciterId ||
-            (withWolof && task.reciterId == wolofArchiveId),
+            (withWolof && task.reciterId == wolofArchiveFor(reciterId)),
       )
       .length;
 
@@ -82,7 +82,7 @@ class AudioDownloadQueueState extends Equatable {
     final done = lastCompletedTask;
     if (done == null ||
         done.reciterId != reciterId &&
-            !(withWolof && done.reciterId == wolofArchiveId)) {
+            !(withWolof && done.reciterId == wolofArchiveFor(reciterId))) {
       return null;
     }
     final isWhole = !tasks.any(
@@ -90,7 +90,7 @@ class AudioDownloadQueueState extends Equatable {
           task.key != done.key &&
           task.surahNumber == done.surahNumber &&
           (task.reciterId == reciterId ||
-              withWolof && task.reciterId == wolofArchiveId),
+              withWolof && task.reciterId == wolofArchiveFor(reciterId)),
     );
     return isWhole ? done : null;
   }
@@ -102,7 +102,7 @@ class AudioDownloadQueueState extends Equatable {
     final failed = lastFailedTask;
     return failed != null &&
             (failed.reciterId == reciterId ||
-                withWolof && failed.reciterId == wolofArchiveId)
+                withWolof && failed.reciterId == wolofArchiveFor(reciterId))
         ? failed
         : null;
   }

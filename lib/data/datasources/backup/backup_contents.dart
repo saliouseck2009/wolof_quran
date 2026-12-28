@@ -64,7 +64,7 @@ abstract final class BackupContents {
     'quiz_vibrations': bool,
     'quiz_sounds': bool,
     'quiz_helps': bool,
-    'quiz_audio_keep_listened': bool,
+    'keep_listened_recitations': bool,
     'quiz_medals_seen': List<String>,
     'quiz_challenge_timer': bool,
     'quiz_duel_names': List<String>,

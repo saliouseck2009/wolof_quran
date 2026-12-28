@@ -72,6 +72,7 @@ class ListeningRepositoryImpl implements ListeningRepository {
     int from = 0,
   }) async {
     final heard = mode ?? await _audio.modeOf(reciterId);
+    await _audio.beforePlaying?.call(reciterId, surah);
     final archives = archivesFor(reciterId, heard);
     _cache?.hold(archives, surah);
     final VerseRequest request;
@@ -112,11 +113,24 @@ class ListeningRepositoryImpl implements ListeningRepository {
     AudioMode? mode,
     Set<int>? ayahs,
   }) async {
+    await _audio.beforePlaying?.call(reciterId, surah);
+    return _versesThere(reciterId, surah, mode: mode, ayahs: ayahs);
+  }
+
+  Future<List<AyahAudio>> _versesThere(
+    String reciterId,
+    int surah, {
+    AudioMode? mode,
+    Set<int>? ayahs,
+  }) async {
     final heard = mode ?? await _audio.modeOf(reciterId);
     final own = await _files.versesThere(reciterId, surah);
     final wolof = needsWolofArchive(reciterId, heard)
         ? {
-            for (final audio in await _files.versesThere(wolofArchiveId, surah))
+            for (final audio in await _files.versesThere(
+              wolofArchiveFor(reciterId),
+              surah,
+            ))
               audio.ayahNumber: audio,
           }
         : null;
@@ -205,7 +219,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
     final surah = _request.surah;
     final folder = switch (_mode) {
       // Nothing to cut in his Wolof alone.
-      _ when _reciterId == wolofArchiveId => null,
+      _ when isWolofArchive(_reciterId) => null,
       AudioMode.wolofOnly => p.join(_temporary, wolofOnlyFolder, _reciterId),
       _ when needsWolofArchive(_reciterId, _mode) => p.join(
         _temporary,
@@ -234,8 +248,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
   @override
   bool isThere(int ayah) => _request.archives.every(
     (id) =>
-        _request.thereOf(id).contains(ayah) ||
-        ayah == 0 && id == wolofArchiveId,
+        _request.thereOf(id).contains(ayah) || ayah == 0 && isWolofArchive(id),
   );
 
   @override
@@ -352,7 +365,7 @@ class _ArrivingSurahAudio implements ArrivingAudio {
         final batch = ordered.first == _next && !_given.contains(_next)
             ? [_next]
             : ordered.take(_batch).toList();
-        final files = await _repository.versesThere(
+        final files = await _repository._versesThere(
           _reciterId,
           _request.surah,
           mode: _mode,

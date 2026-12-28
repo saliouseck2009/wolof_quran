@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:just_audio/just_audio.dart' show ProcessingState;
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 
 import 'package:get_it/get_it.dart';
 import 'package:quran/quran.dart' as quran;
@@ -87,6 +88,8 @@ import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
 import 'core/services/reading_reminder_service.dart';
+import 'data/datasources/recitation_keeper.dart';
+import 'data/datasources/recitation_service_data_source.dart';
 import 'data/datasources/remote_config_service.dart';
 
 // Quiz
@@ -165,6 +168,7 @@ import 'core/services/listening_service.dart';
 import 'data/datasources/verse_archive_data_source.dart';
 import 'data/datasources/verse_fetcher.dart';
 import 'data/repositories/listening_repository_impl.dart';
+import 'domain/repositories/kept_recitations_repository.dart';
 import 'domain/repositories/listening_repository.dart';
 import 'presentation/widgets/backup/progress_backup_sheet.dart';
 import 'domain/usecases/quiz/recit_overview_usecase.dart';
@@ -204,7 +208,16 @@ Future<void> setupDependencies() async {
 
   // Data Sources
   locator.registerLazySingleton<AudioCatalogDataSource>(
-    () => AudioCatalogDataSource(),
+    () => AudioCatalogDataSource(
+      // The preferences are registered later.
+      isRemoved: (archiveId) =>
+          locator.isRegistered<RecitationServiceDataSource>() &&
+          locator<RecitationServiceDataSource>().isRemoved(archiveId),
+      removals: Rx.defer(
+        () => locator<RecitationServiceDataSource>().removals,
+        reusable: true,
+      ),
+    ),
   );
   locator.registerLazySingleton<ReciterLocalDataSource>(
     () => ReciterLocalDataSource(
@@ -237,7 +250,7 @@ Future<void> setupDependencies() async {
       areVoicesClosed: () => !areSeparateVoicesOffered(),
       isWolofOffered: () => locator<ReciterLocalDataSource>().isSeparate(),
       fetchMissing: (archiveId, surah, {onProgress}) async {
-        if (!isAutoDownloadOn()) return false;
+        if (!isAutoDownloadOn() && !isFoundationVoice(archiveId)) return false;
         await locator<VerseFetcher>().fetchAll(
           archiveId,
           surah,
@@ -247,6 +260,8 @@ Future<void> setupDependencies() async {
       },
       onReplacing: (archiveId, surah) =>
           locator<VerseFetcher>().forget(archiveId, surah),
+      recitationState: (archiveId) =>
+          locator<RecitationServiceDataSource>().stateOf(archiveId),
     );
     // Corrected files wait for the player to leave their surah. The delay
     // keeps them away from a surah that is being started again.
@@ -312,6 +327,8 @@ Future<void> setupDependencies() async {
       joinedDataSource: locator<JoinedAudioDataSource>(),
       receivedVersion: locator<AudioLocalDataSource>().receivedVersion,
       wolofReleaser: locator<AudioLocalDataSource>().releaseWolof,
+      beforePlaying: (reciterId, surah) =>
+          locator<RecitationKeeper>().beforePlaying(reciterId, surah),
     ),
   );
   locator.registerLazySingleton<AudioRepository>(
@@ -476,6 +493,37 @@ Future<void> setupDependencies() async {
   locator
     ..registerSingleton<AudioCacheKeeper>(audioCache)
     ..registerSingleton<AudioCacheRepository>(audioCache);
+  locator.registerSingleton<RecitationServiceDataSource>(
+    RecitationServiceDataSource(
+      dio: Dio(),
+      prefs: prefs,
+      remoteUrl: () => locator<RemoteConfigService>().recitationServiceUrl,
+    ),
+  );
+  final recitationKeeper = RecitationKeeper(
+    audio: locator<AudioLocalDataSource>(),
+    joined: locator<JoinedAudioDataSource>(),
+    catalog: locator<AudioCatalogDataSource>(),
+    service: locator<RecitationServiceDataSource>(),
+    prefs: prefs,
+    isInUse: (reciterId, surah) =>
+        audioCache.isInUse(reciterId, surah) ||
+        locator<VerseFetcher>().isComing(reciterId, surah),
+    removeDownload: (archiveId, surah) =>
+        locator<DownloadRepositoryImpl>().removeSurahDownload(archiveId, surah),
+    fetchAgain: (archiveId, surah) async {
+      final fetcher = locator<VerseFetcher>();
+      fetcher.start(await fetcher.open(surah: surah, archives: [archiveId]));
+    },
+    selectedReciter: () =>
+        locator<ReciterLocalDataSource>().getSelectedReciterId(),
+  );
+  locator
+    ..registerSingleton<RecitationKeeper>(recitationKeeper)
+    ..registerSingleton<KeptRecitationsRepository>(recitationKeeper);
+  audioPlayerService.currentAudio
+      .debounceTime(const Duration(seconds: 2))
+      .listen((_) => recitationKeeper.sweepLeft());
   final remoteConfigService = RemoteConfigService(
     dio: locator<Dio>(),
     prefs: prefs,
@@ -497,6 +545,13 @@ Future<void> setupDependencies() async {
       prefs: prefs,
     ),
   );
+
+  // Nothing waits for it, and nothing old is played before it is done.
+  locator<AudioCatalogDataSource>().changes.listen(
+    (_) => recitationKeeper.sweep(),
+  );
+  AppLifecycleListener(onResume: recitationKeeper.check);
+  unawaited(recitationKeeper.check());
 
   _registerQuiz(prefs);
 }
@@ -885,7 +940,7 @@ void _registerAfterListening() {
     // Always the voice of Imam Sarr: this player explains a verse in Wolof,
     // whoever recites the Quran in the app.
     findFile: (surah, ayah, _) async {
-      for (final id in const [imamSarrId, wolofArchiveId]) {
+      for (final id in [imamSarrId, ...wolofArchiveIds]) {
         final ayahs = isAutoDownloadOn()
             ? await locator<ListeningRepository>().versesThere(
                 id,

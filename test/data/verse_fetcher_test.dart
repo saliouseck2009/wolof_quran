@@ -210,6 +210,7 @@ void main() {
         verseUrl: separate.contains(id)
             ? site.urlOf('$id-{surah}-{ayah}.mp3')
             : null,
+        verses: null,
       ),
       retryDelays: const [Duration(milliseconds: 20)],
     );

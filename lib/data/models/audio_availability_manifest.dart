@@ -44,7 +44,6 @@ class AudioAvailabilityManifest {
 
     final archives = archivesFromJson(json['reciters']);
     final voices = {for (final archive in archives) archive.id: archive};
-    final wolof = voices[wolofArchiveId]?.surahs;
 
     final reciters = <AudioReciterAvailabilityEntry>[];
     for (final entry in (json['reciters'] as List).whereType<Map>()) {
@@ -59,6 +58,7 @@ class AudioAvailabilityManifest {
       // offered once it can be heard both ways.
       final voice = voices[reciter.id];
       if (voice == null) continue;
+      final wolof = voices[wolofArchiveFor(voice.id)]?.surahs;
       reciters.add(
         AudioReciterAvailabilityEntry(
           id: reciter.id,

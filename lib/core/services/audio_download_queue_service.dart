@@ -416,11 +416,11 @@ class AudioDownloadQueueService {
   /// After the recitation comes the Wolof of the same surah, in one progress.
   Future<void> _noteSecondHalf(QueuedAudioDownloadTask done) async {
     _secondHalves.remove(done.key);
-    if (done.reciterId == wolofArchiveId || done.reciterId == imamSarrId) {
+    if (isWolofArchive(done.reciterId) || done.reciterId == imamSarrId) {
       return;
     }
     final wolof = await _queueRepository.getTask(
-      wolofArchiveId,
+      wolofArchiveFor(done.reciterId),
       done.surahNumber,
     );
     if (wolof != null && wolof.isQueued) _secondHalves.add(wolof.key);

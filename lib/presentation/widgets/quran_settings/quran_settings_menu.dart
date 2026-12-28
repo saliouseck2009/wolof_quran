@@ -6,6 +6,7 @@ import '../../cubits/audio_availability_cubit.dart';
 import '../../cubits/quran_settings_cubit.dart';
 import '../settings/settings_choice_menu_item.dart';
 import '../settings/kept_audio_settings_item.dart';
+import '../settings/kept_recitations_settings_item.dart';
 import '../settings/mobile_data_settings_item.dart';
 import '../settings/settings_menu_item.dart';
 
@@ -128,6 +129,10 @@ class QuranSettingsMenu extends StatelessWidget {
         if (KeptAudioSettingsItem.isAvailable) ...[
           const SizedBox(height: 16),
           const KeptAudioSettingsItem(),
+        ],
+        if (KeptRecitationsSettingsItem.isAvailable) ...[
+          const SizedBox(height: 16),
+          const KeptRecitationsSettingsItem(),
         ],
       ],
     );

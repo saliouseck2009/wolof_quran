@@ -67,7 +67,7 @@ class _ReminderTafsirSheetState extends State<ReminderTafsirSheet> {
   ]);
 
   static bool _isWolofAlone(TafsirVerseFile? file) =>
-      file?.path.contains('/$wolofArchiveId/') ?? false;
+      wolofArchiveIds.any((id) => file?.path.contains('/$id/') ?? false);
 
   static String _duration(Duration? value) {
     if (value == null) return '';

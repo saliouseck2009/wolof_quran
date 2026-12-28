@@ -6,6 +6,10 @@ import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_constraint.dart';
 import '../../core/services/app_info_service.dart';
+import '../../core/utils/constants/constants.dart';
+import '../../data/datasources/audio_catalog_data_source.dart';
+import '../../domain/entities/audio_catalog.dart';
+import '../../service_locator.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/seasonal/night_sky.dart';
@@ -26,6 +30,10 @@ class _AboutPageState extends State<AboutPage> {
   //     'https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main/availability.json';
 
   late final Future<String> _appVersionFuture;
+  final Future<AudioCatalog>? _catalog =
+      locator.isRegistered<AudioCatalogDataSource>()
+      ? locator<AudioCatalogDataSource>().load()
+      : null;
 
   @override
   void initState() {
@@ -106,6 +114,29 @@ class _AboutPageState extends State<AboutPage> {
                       label: localizations.tafsirAudioSourceTitle,
                       value: localizations.tafsirAudioSourceDetails,
                       onCopy: null,
+                    ),
+                    FutureBuilder<AudioCatalog>(
+                      future: _catalog,
+                      builder: (context, snapshot) {
+                        final voices = [
+                          for (final archive
+                              in snapshot.data?.archives ??
+                                  const <AudioArchive>[])
+                            if (archive.isFoundation && !archive.isWithdrawn)
+                              archive.name,
+                        ];
+                        if (voices.isEmpty) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _SourceRow(
+                            label: localizations.recitationSourceTitle,
+                            value:
+                                '${voices.join(', ')}\n'
+                                '${Constants.quranFoundationCredit}',
+                            onCopy: null,
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),

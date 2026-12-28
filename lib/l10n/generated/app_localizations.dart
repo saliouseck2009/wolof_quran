@@ -4203,12 +4203,6 @@ abstract class AppLocalizations {
   /// **'Reciters'**
   String get recitersSection;
 
-  /// No description provided for @recitersCredit.
-  ///
-  /// In en, this message translates to:
-  /// **'Recitations: EveryAyah.com'**
-  String get recitersCredit;
-
   /// No description provided for @reciterWithdrawn.
   ///
   /// In en, this message translates to:
@@ -4406,6 +4400,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listen with Imam Sarr'**
   String get listenWithImamSarr;
+
+  /// No description provided for @recitationSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Source of the recitations'**
+  String get recitationSourceTitle;
+
+  /// No description provided for @keptRecitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the surahs you listen to?'**
+  String get keptRecitationsTitle;
+
+  /// No description provided for @keptRecitationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will stay on your phone, to hear them again without a connection.'**
+  String get keptRecitationsBody;
+
+  /// No description provided for @keptRecitationsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise, a recitation you did not download yourself is deleted after seven days. You can change this in the Quran settings.'**
+  String get keptRecitationsNote;
+
+  /// No description provided for @keptRecitationsYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them'**
+  String get keptRecitationsYes;
+
+  /// No description provided for @keptRecitationsNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thanks'**
+  String get keptRecitationsNo;
+
+  /// No description provided for @keptRecitationsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the recitations you hear'**
+  String get keptRecitationsSetting;
+
+  /// No description provided for @keptRecitationsSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise they are deleted after seven days. Never more than {megabytes} MB.'**
+  String keptRecitationsSettingSubtitle(int megabytes);
 }
 
 class _AppLocalizationsDelegate

@@ -129,7 +129,7 @@ QueuedAudioDownloadTask? surahDownload(
   }
 
   final own = of(reciterId);
-  final wolof = withWolof ? of(wolofArchiveId) : null;
+  final wolof = withWolof ? of(wolofArchiveFor(reciterId)) : null;
   if (own == null || wolof == null) {
     final only = own ?? wolof;
     if (only == null) return null;

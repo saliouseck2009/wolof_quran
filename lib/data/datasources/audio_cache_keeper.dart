@@ -205,7 +205,7 @@ class AudioCacheKeeper implements AudioCacheRepository {
           if (fits()) return;
           // Surahs left one after the other are still coming: they would take
           // more room than allowed.
-          _stopComing(_isInUse);
+          _stopComing(isInUse);
           await deleteUntilItFits();
         } catch (e) {
           log('No room made: $e');
@@ -214,13 +214,14 @@ class AudioCacheKeeper implements AudioCacheRepository {
 
   /// Looked at again just before each deletion.
   bool _isNeeded(_Kept kept) =>
-      _isInUse(kept.id, kept.surah) ||
+      isInUse(kept.id, kept.surah) ||
       kept.kind == _Kind.fetched && _isComing(kept.id, kept.surah);
 
-  bool _isInUse(String id, int surah) =>
+  /// Whether files of a surah are being heard, or about to be.
+  bool isInUse(String id, int surah) =>
       _opened.contains((id, surah)) ||
       // Another reciter may be heard with this Wolof.
-      _isHeld(id == wolofArchiveId ? null : id, surah);
+      _isHeld(isWolofArchive(id) ? null : id, surah);
 
   Future<bool> _delete(_Kept kept) async {
     final _Kept(:kind, :id, :surah) = kept;

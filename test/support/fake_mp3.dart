@@ -47,3 +47,26 @@ Uint8List _frame({required int borrowed, required int used}) {
   frame[7] = (bits & 0x3F) << 2;
   return frame;
 }
+
+/// As the files of Al-Husary: MPEG 2, 22.05 kHz, joint stereo, 64 kbit/s, with
+/// the « Info » frame that gives the length of the file.
+Uint8List fakeFoundationMp3({required int frames, int seed = 1}) {
+  final random = Random(seed);
+  Uint8List frame() =>
+      Uint8List(fakeFoundationFrameSize)..setAll(0, [0xFF, 0xF3, 0x80, 0x64]);
+  final info = frame()
+    ..setAll(21, ascii.encode('Info'))
+    ..[28] = 1;
+  ByteData.sublistView(info).setUint32(29, frames);
+  final result = BytesBuilder()..add(info);
+  for (var i = 0; i < frames; i++) {
+    final sound = frame();
+    for (var j = 21; j < sound.length; j++) {
+      sound[j] = random.nextInt(255);
+    }
+    result.add(sound);
+  }
+  return result.takeBytes();
+}
+
+const int fakeFoundationFrameSize = 208;

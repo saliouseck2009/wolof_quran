@@ -2556,9 +2556,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recitersSection => 'Récitateurs';
 
   @override
-  String get recitersCredit => 'Récitations : EveryAyah.com';
-
-  @override
   String get reciterWithdrawn => 'N\'est plus proposé';
 
   @override
@@ -2684,4 +2681,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listenWithImamSarr => 'Écouter avec Imam Sarr';
+
+  @override
+  String get recitationSourceTitle => 'Source des récitations';
+
+  @override
+  String get keptRecitationsTitle => 'Garder les sourates que vous écoutez ?';
+
+  @override
+  String get keptRecitationsBody =>
+      'Elles resteront sur votre téléphone, pour les réécouter sans connexion.';
+
+  @override
+  String get keptRecitationsNote =>
+      'Sinon, une récitation que vous n\'avez pas téléchargée vous-même est effacée au bout de sept jours. Ce choix se change dans les réglages du Coran.';
+
+  @override
+  String get keptRecitationsYes => 'Garder';
+
+  @override
+  String get keptRecitationsNo => 'Non, merci';
+
+  @override
+  String get keptRecitationsSetting => 'Garder les récitations écoutées';
+
+  @override
+  String keptRecitationsSettingSubtitle(int megabytes) {
+    return 'Sinon, elles sont effacées au bout de sept jours. Jamais plus de $megabytes Mo.';
+  }
 }

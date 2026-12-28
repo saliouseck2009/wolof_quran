@@ -33,7 +33,10 @@ class HeardSurahsRepository implements DownloadRepository {
       await _archives.isSurahDownloaded(reciterId, surahNumber) &&
       await _isOwn(reciterId, surahNumber) &&
       (!await _needsWolof(reciterId) ||
-          await _archives.isSurahDownloaded(wolofArchiveId, surahNumber));
+          await _archives.isSurahDownloaded(
+            wolofArchiveFor(reciterId),
+            surahNumber,
+          ));
 
   @override
   Future<List<DownloadedSurah>> getDownloadedSurahs(String reciterId) async {
@@ -46,7 +49,9 @@ class HeardSurahsRepository implements DownloadRepository {
     }
     if (surahs.isEmpty || !await _needsWolof(reciterId)) return surahs;
     final wolof = {
-      for (final surah in await _archives.getDownloadedSurahs(wolofArchiveId))
+      for (final surah in await _archives.getDownloadedSurahs(
+        wolofArchiveFor(reciterId),
+      ))
         if (surah.isComplete) surah.surahNumber,
     };
     return [
@@ -63,7 +68,10 @@ class HeardSurahsRepository implements DownloadRepository {
     final surah = await _archives.getDownloadedSurah(reciterId, surahNumber);
     if (surah == null || !await _isOwn(reciterId, surahNumber)) return null;
     if (!await _needsWolof(reciterId)) return surah;
-    return await _archives.isSurahDownloaded(wolofArchiveId, surahNumber)
+    return await _archives.isSurahDownloaded(
+          wolofArchiveFor(reciterId),
+          surahNumber,
+        )
         ? surah
         : surah.withoutWolof();
   }

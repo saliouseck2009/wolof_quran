@@ -15,6 +15,7 @@ import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/surah_audio_status.dart';
 import '../../domain/entities/ayah_audio.dart';
 import '../datasources/audio_data_source.dart';
+import '../models/recitation_answer.dart';
 import 'audio_catalog_data_source.dart';
 import 'corrected_audio_data_source.dart';
 import 'surah_files_store.dart';
@@ -53,7 +54,11 @@ class AudioLocalDataSource implements AudioDataSource {
   Future<void>? _interruptedFinished;
 
   /// What each folder holds, and what it should.
-  late final SurahFilesStore files = SurahFilesStore(getSurahAudioPath);
+  late final SurahFilesStore files = SurahFilesStore(
+    getSurahAudioPath,
+    now: _now,
+  );
+  final DateTime Function() _now;
 
   /// Downloads only the verses that are missing. Returns false when the app
   /// may not: the whole archive is then downloaded.
@@ -76,6 +81,9 @@ class AudioLocalDataSource implements AudioDataSource {
   /// Whether his Wolof can be listened to by itself, like a reciter.
   final Future<bool> Function()? _isWolofOffered;
 
+  /// What our server says of a voice of Quran Foundation.
+  final RecitationState? Function(String reciterId)? _recitationState;
+
   /// Surahs whose Wolof was asked for by itself, not for a reciter.
   final Set<int> _wolofAskedAlone = {};
 
@@ -93,7 +101,11 @@ class AudioLocalDataSource implements AudioDataSource {
     bool Function()? isWholeRequired,
     bool Function()? areVoicesClosed,
     Future<bool> Function()? isWolofOffered,
+    RecitationState? Function(String reciterId)? recitationState,
+    DateTime Function() now = DateTime.now,
   }) : _catalog = catalog,
+       _now = now,
+       _recitationState = recitationState,
        _isInUse = isInUse,
        _fetchMissing = fetchMissing,
        _onReplacing = onReplacing,
@@ -104,7 +116,7 @@ class AudioLocalDataSource implements AudioDataSource {
   /// Whether nothing more of this voice may be downloaded.
   bool isClosed(String archiveId) =>
       archiveId != imamSarrId &&
-      archiveId != wolofArchiveId &&
+      !isWolofArchive(archiveId) &&
       (_areVoicesClosed?.call() ?? false);
 
   /// Where a surah is online, null when it is not, or not for us any more.
@@ -116,19 +128,87 @@ class AudioLocalDataSource implements AudioDataSource {
         bytes: null,
         version: null,
         verseUrl: null,
+        verses: null,
       );
     }
-    if (isClosed(archiveId)) return null;
-    final archive = (await _catalog.load()).byId(archiveId);
+    return isClosed(archiveId)
+        ? null
+        : _addressInCatalog(archiveId, surahNumber);
+  }
+
+  /// The same, even for a voice that is no longer offered: what is on the
+  /// phone still follows the corrections of its source.
+  Future<ArchiveAddress?> _addressInCatalog(
+    String archiveId,
+    int surahNumber,
+  ) async {
+    final archive = (await _catalog?.load())?.byId(archiveId);
     final surah = archive?.surahs[surahNumber];
     if (archive == null || surah == null) return null;
+    if (archive.isFoundation) {
+      final verses = foundationVerses(
+        surahNumber,
+        verseUrl: archive.verseUrl!,
+        state: _recitationState?.call(archiveId),
+      );
+      return (
+        url: verses.values.firstOrNull ?? '',
+        bytes: surah.bytes,
+        version: surah.version,
+        verseUrl: null,
+        verses: verses,
+      );
+    }
     return (
       url: archive.urlOf(surahNumber),
       bytes: surah.bytes,
       version: surah.version,
       verseUrl: archive.verseUrl,
+      verses: null,
     );
   }
+
+  /// Deletes the verses of a surah of Quran Foundation that are no longer
+  /// theirs: taken away, or at another address. Returns whether some were.
+  Future<bool> followSource(String archiveId, int surahNumber) async {
+    final changed = await _changedSource(archiveId, surahNumber);
+    if (changed == null) return false;
+    final followed = await files.begin(
+      archiveId,
+      surahNumber,
+      changed.index,
+      version: changed.version,
+    );
+    return followed.verses.length < changed.manifest.verses.length;
+  }
+
+  /// Whether [followSource] has something to do.
+  Future<bool> isSourceChanged(String archiveId, int surahNumber) async =>
+      await _changedSource(archiveId, surahNumber) != null;
+
+  Future<({SurahManifest manifest, ArchiveIndex index, int? version})?>
+  _changedSource(String archiveId, int surahNumber) async {
+    final manifest = await files.read(archiveId, surahNumber);
+    if (manifest == null) return null;
+    final address = await _addressInCatalog(archiveId, surahNumber);
+    final verses = address?.verses;
+    if (address == null || verses == null) return null;
+    final index = VerseArchiveDataSource.ofAddresses(
+      verses,
+      surahNumber,
+      surahBytes: address.bytes,
+    );
+    if (manifest.archive == index.fingerprint &&
+        manifest.version == address.version) {
+      return null;
+    }
+    return (manifest: manifest, index: index, version: address.version);
+  }
+
+  /// A surah of Quran Foundation whose files had to go: it no longer counts as
+  /// downloaded, whatever is left of it.
+  Future<void> forgetDownload(String archiveId, int surahNumber) =>
+      _updateDownloadStatus(archiveId, surahNumber, false);
 
   /// The files already there keep working until the new ones are complete:
   /// the archive is extracted next to them, then both folders are swapped. A
@@ -141,7 +221,8 @@ class AudioLocalDataSource implements AudioDataSource {
   }) async {
     await finishInterruptedReplacements();
     final replacing = await isSurahAudioDownloaded(reciterId, surahNumber);
-    if (!replacing &&
+    // The verses of Quran Foundation are replaced one by one.
+    if ((!replacing || isFoundationVoice(reciterId)) &&
         await _keepWhatCameByItself(reciterId, surahNumber, onProgress)) {
       return;
     }
@@ -318,15 +399,16 @@ class AudioLocalDataSource implements AudioDataSource {
   /// For whom the person keeps a surah. The Wolof is shared by the reciters
   /// whose recitation is downloaded.
   Future<Set<String>> keepersOf(String archiveId, int surahNumber) async {
-    if (archiveId != wolofArchiveId) return {archiveId};
+    if (!isWolofArchive(archiveId)) return {archiveId};
     final reciters = {
-      for (final id in await _otherReciters())
+      for (final id in await _recitersWith(archiveId))
         if (await isSurahAudioDownloaded(id, surahNumber)) id,
     };
     return {
       ...reciters,
-      if (reciters.isEmpty || _wolofAskedAlone.contains(surahNumber))
-        wolofArchiveId,
+      if (reciters.isEmpty ||
+          archiveId == wolofArchiveId && _wolofAskedAlone.contains(surahNumber))
+        archiveId,
     };
   }
 
@@ -349,13 +431,14 @@ class AudioLocalDataSource implements AudioDataSource {
 
   /// The Wolof already there is now kept for this reciter too.
   Future<void> _keepWolofFor(String reciterId, int surahNumber) async {
+    final wolof = wolofArchiveFor(reciterId);
     if (reciterId == imamSarrId ||
-        reciterId == wolofArchiveId ||
-        !await isSurahAudioDownloaded(wolofArchiveId, surahNumber)) {
+        isWolofArchive(reciterId) ||
+        !await isSurahAudioDownloaded(wolof, surahNumber)) {
       return;
     }
     await files.updateKeepFor(
-      wolofArchiveId,
+      wolof,
       surahNumber,
       (former) => {...former, reciterId},
     );
@@ -365,10 +448,19 @@ class AudioLocalDataSource implements AudioDataSource {
   /// it no longer counts as downloaded: it goes with the last reciter who has
   /// something of this surah, even fetched by the app itself, unless it was
   /// asked for by itself. [wolofArchiveId] gives that up.
-  Future<bool> releaseWolof(String reciterId, int surahNumber) async {
+  ///
+  /// With [keepsFiles], it stays, as something the app fetched by itself.
+  Future<bool> releaseWolof(
+    String reciterId,
+    int surahNumber, {
+    bool keepsFiles = false,
+  }) async {
+    final wolof = isWolofArchive(reciterId)
+        ? reciterId
+        : wolofArchiveFor(reciterId);
     var isDownloadedForOther = false;
-    var isUsed = false;
-    for (final id in await _otherReciters()) {
+    var isUsed = keepsFiles;
+    for (final id in await _recitersWith(wolof)) {
       if (id == reciterId) continue;
       if (await isSurahAudioDownloaded(id, surahNumber)) {
         isDownloadedForOther = true;
@@ -376,22 +468,20 @@ class AudioLocalDataSource implements AudioDataSource {
       if ((await versesThere(id, surahNumber)).isNotEmpty) isUsed = true;
     }
     if (reciterId == wolofArchiveId) _wolofAskedAlone.remove(surahNumber);
-    final isOffered = await _isWolofOffered?.call() ?? false;
-    final kept = await files.updateKeepFor(wolofArchiveId, surahNumber, (
-      former,
-    ) {
+    final isOffered =
+        wolof == wolofArchiveId && (await _isWolofOffered?.call() ?? false);
+    final kept = await files.updateKeepFor(wolof, surahNumber, (former) {
       final others = {...former}..remove(reciterId);
-      if (!isDownloadedForOther && !isOffered) others.remove(wolofArchiveId);
+      if (!isDownloadedForOther && !isOffered) others.remove(wolof);
       return others;
     });
-    if (isDownloadedForOther ||
-        (kept?.keepFor.contains(wolofArchiveId) ?? false)) {
+    if (isDownloadedForOther || (kept?.keepFor.contains(wolof) ?? false)) {
       return false;
     }
     if (isUsed) {
-      await _updateDownloadStatus(wolofArchiveId, surahNumber, false);
+      await _updateDownloadStatus(wolof, surahNumber, false);
     } else {
-      await deleteSurahAudio(wolofArchiveId, surahNumber);
+      await deleteSurahAudio(wolof, surahNumber);
     }
     return true;
   }
@@ -558,11 +648,14 @@ class AudioLocalDataSource implements AudioDataSource {
     return entry is Map ? entry['version'] as int? : null;
   }
 
-  /// The reciters other than Imam Sarr who have a folder: they may need the
-  /// Wolof.
-  Future<List<String>> _otherReciters() async => [
+  /// The reciters other than Imam Sarr who have a folder, and are heard with
+  /// this Wolof.
+  Future<List<String>> _recitersWith(String wolof) async => [
     for (final id in await archivesHere())
-      if (id != imamSarrId && id != wolofArchiveId) id,
+      if (id != imamSarrId &&
+          !isWolofArchive(id) &&
+          wolofArchiveFor(id) == wolof)
+        id,
   ];
 
   /// The archives that have a folder on the phone.

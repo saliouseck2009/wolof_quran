@@ -696,7 +696,6 @@
   "quranAndWolofDescription": "Chaque verset, puis son explication en wolof par Imam Sarr",
   "quranOnlyDescription": "La récitation, sans explication",
   "recitersSection": "Récitateurs",
-  "recitersCredit": "Récitations : EveryAyah.com",
   "reciterWithdrawn": "N'est plus proposé",
   "reciterNoLongerAvailable": "{name} n'est plus proposé. Vous écoutez de nouveau Imam Sarr.",
   "wolofMissing": "La récitation est sur votre téléphone, mais pas encore l'explication en wolof de cette sourate.",
@@ -729,5 +728,13 @@
   "gigabytesShort": "{count} Go",
   "voiceClosed": "Cette voix n'est plus proposée pour le moment. Ce qui est sur votre téléphone reste là.",
   "voiceClosedQuestion": "Écouter avec Imam Sarr cette fois ? Votre réglage ne change pas.",
-  "listenWithImamSarr": "Écouter avec Imam Sarr"
+  "listenWithImamSarr": "Écouter avec Imam Sarr",
+  "recitationSourceTitle": "Source des récitations",
+  "keptRecitationsTitle": "Garder les sourates que vous écoutez ?",
+  "keptRecitationsBody": "Elles resteront sur votre téléphone, pour les réécouter sans connexion.",
+  "keptRecitationsNote": "Sinon, une récitation que vous n'avez pas téléchargée vous-même est effacée au bout de sept jours. Ce choix se change dans les réglages du Coran.",
+  "keptRecitationsYes": "Garder",
+  "keptRecitationsNo": "Non, merci",
+  "keptRecitationsSetting": "Garder les récitations écoutées",
+  "keptRecitationsSettingSubtitle": "Sinon, elles sont effacées au bout de sept jours. Jamais plus de {megabytes} Mo."
 }

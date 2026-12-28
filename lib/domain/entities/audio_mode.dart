@@ -30,14 +30,40 @@ const imamSarrId = 'imamsarr';
 /// who never had the recordings of [imamSarrId].
 const wolofArchiveId = 'wolof-imamsarr';
 
-/// Whether this reciter needs [wolofArchiveId] to be heard in this mode.
+/// The same Wolof, prepared at the format of voices we may not prepare: two
+/// files are only put end to end when they have the same format. Made by
+/// `docs/quiz/recitateurs/preparer.py`, and never offered as a reciter.
+const _wolofSeries = {
+  'husary': '$wolofArchiveId-22k',
+  'minshawi': '$wolofArchiveId-44k',
+  'abdulbasit': '$wolofArchiveId-44k',
+  'alafasy': '$wolofArchiveId-44k',
+  'sudais': '$wolofArchiveId-44k',
+  'shuraym': '$wolofArchiveId-44k',
+};
+
+/// Every archive that may hold the Wolof alone.
+final Set<String> wolofArchiveIds = {wolofArchiveId, ..._wolofSeries.values};
+
+/// The Wolof that goes with this reciter.
+String wolofArchiveFor(String reciterId) =>
+    _wolofSeries[reciterId] ?? wolofArchiveId;
+
+/// Whether this voice comes from Quran Foundation: the phone takes each verse
+/// from their site, and their terms say how long it may stay. See
+/// `docs/quiz/PROPOSITION-QURAN-FOUNDATION.md`.
+bool isFoundationVoice(String reciterId) => _wolofSeries.containsKey(reciterId);
+
+bool isWolofArchive(String archiveId) => wolofArchiveIds.contains(archiveId);
+
+/// Whether this reciter needs [wolofArchiveFor] to be heard in this mode.
 bool needsWolofArchive(String reciterId, AudioMode mode) =>
     mode == AudioMode.arabicAndWolof &&
     reciterId != imamSarrId &&
-    reciterId != wolofArchiveId;
+    !isWolofArchive(reciterId);
 
 /// What must be on the phone to hear this reciter in this mode.
 List<String> archivesFor(String reciterId, AudioMode mode) => [
   reciterId,
-  if (needsWolofArchive(reciterId, mode)) wolofArchiveId,
+  if (needsWolofArchive(reciterId, mode)) wolofArchiveFor(reciterId),
 ];

@@ -119,6 +119,9 @@ class _DailyInspirationShareModalState
   VerseAudioSelection? _audioSelection;
   int _selectionRequest = 0;
 
+  /// Written on the cards of a video whose recitation asks for it.
+  String? _videoCredit;
+
   VerseVideoBuilder? _videoBuilder;
   bool _videoCancelled = false;
 
@@ -1112,6 +1115,15 @@ class _DailyInspirationShareModalState
                 ),
               ],
             ),
+            if (_videoCredit case final credit?) ...[
+              const SizedBox(height: 6),
+              Text(
+                credit,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontSize: 9, color: onBackgroundMuted),
+              ),
+            ],
           ],
         ),
       ),
@@ -1460,7 +1472,11 @@ class _DailyInspirationShareModalState
       return null;
     }
 
-    final cards = await _captureRangeCards(firstVerse, lastVerse);
+    final cards = await _captureRangeCards(
+      firstVerse,
+      lastVerse,
+      credit: _creditOf(selection.audios),
+    );
     try {
       if (_videoCancelled) return null;
       if (cards == null) {
@@ -1512,6 +1528,16 @@ class _DailyInspirationShareModalState
     }
   }
 
+  Future<void> _deleteFiles(List<XFile> files) async {
+    for (final file in files) {
+      try {
+        await File(file.path).delete();
+      } on FileSystemException {
+        // Left to `SharedVideos.clear`.
+      }
+    }
+  }
+
   void _cancelVideo() {
     _videoCancelled = true;
     _videoBuilder?.cancel();
@@ -1519,14 +1545,21 @@ class _DailyInspirationShareModalState
 
   /// Renders the card of each verse in turn and captures it; `null`
   /// when a capture fails or the video is cancelled meanwhile.
-  Future<List<File>?> _captureRangeCards(int firstVerse, int lastVerse) async {
+  Future<List<File>?> _captureRangeCards(
+    int firstVerse,
+    int lastVerse, {
+    String? credit,
+  }) async {
     final shownVerse = _previewVerse;
     final cards = <File>[];
     try {
       for (var verse = firstVerse; verse <= lastVerse; verse++) {
         if (!mounted || _videoCancelled) return _discard(cards);
-        if (_previewVerse != verse) {
-          setState(() => _previewVerse = verse);
+        if (_previewVerse != verse || _videoCredit != credit) {
+          setState(() {
+            _previewVerse = verse;
+            _videoCredit = credit;
+          });
           await WidgetsBinding.instance.endOfFrame;
           if (!mounted) return _discard(cards);
         }
@@ -1536,10 +1569,24 @@ class _DailyInspirationShareModalState
       }
       return cards;
     } finally {
-      if (mounted && _previewVerse != shownVerse) {
-        setState(() => _previewVerse = shownVerse);
+      if (mounted && (_previewVerse != shownVerse || _videoCredit != null)) {
+        setState(() {
+          _previewVerse = shownVerse;
+          _videoCredit = null;
+        });
       }
     }
+  }
+
+  /// The name of the reciter and the words of Quran Foundation, when it is
+  /// their recitation that is heard.
+  String? _creditOf(List<AyahAudio> audios) {
+    if (!audios.any((audio) => isFoundationVoice(audio.reciterId))) return null;
+    final reciter = context.read<QuranSettingsCubit>().state.selectedReciter;
+    return [
+      if (reciter != null && isFoundationVoice(reciter.id)) reciter.name,
+      Constants.quranFoundationCredit,
+    ].join('\n');
   }
 
   List<File>? _discard(List<File> cards) {
@@ -1581,6 +1628,7 @@ class _DailyInspirationShareModalState
     final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    List<XFile>? files;
 
     try {
       showDialog(
@@ -1594,7 +1642,7 @@ class _DailyInspirationShareModalState
         ),
       );
 
-      final files = await prepareFiles();
+      files = await prepareFiles();
 
       if (mounted) {
         Navigator.of(context, rootNavigator: true).pop();
@@ -1628,6 +1676,8 @@ class _DailyInspirationShareModalState
       }
     } finally {
       _isSharing = false;
+      // The receiving app has its own copy.
+      if (isVideoShare) await _deleteFiles(files ?? const []);
     }
   }
 

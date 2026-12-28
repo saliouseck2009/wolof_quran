@@ -14,12 +14,15 @@ import 'surah_files_store.dart';
 import 'verse_archive_data_source.dart';
 
 /// Where the archive of a surah is, or the list of its files when each verse
-/// has its own, at [verseUrl].
+/// has its own, at [verseUrl], or the [verses] themselves.
 typedef ArchiveAddress = ({
   String url,
   int? bytes,
   int? version,
   String? verseUrl,
+
+  /// The address of each verse, for the voices of Quran Foundation.
+  Map<int, String>? verses,
 });
 
 /// Fetches the verses of a surah by itself, in the order they are heard.
@@ -164,10 +167,14 @@ class VerseFetcher {
     if (manifest != null) {
       // One the app fetched by itself follows the corrections; one the person
       // downloaded is offered again on its own page.
+      // What Quran Foundation changed is replaced in both.
       final isOutdated =
           address != null &&
-          address.version != manifest.version &&
-          manifest.keepFor.isEmpty;
+          (address.verses != null
+              ? _indexOfAddresses(surah, address).fingerprint !=
+                    manifest.archive
+              : address.version != manifest.version &&
+                    manifest.keepFor.isEmpty);
       if (manifest.isComplete && !(isOutdated && !isOffline)) {
         request._holds(id, manifest.expected, manifest.verses.keys);
         return;
@@ -236,6 +243,9 @@ class VerseFetcher {
     ArchiveAddress address,
   ) async {
     final key = (id, surah);
+    if (address.verses != null) {
+      return _indexes[key] = _indexOfAddresses(surah, address);
+    }
     if (_indexes[key] case final index?) return index;
     final reading = _beingRead[key] ??= switch (address.verseUrl) {
       final verseUrl? => _archives.openList(address.url, verseUrl, surah),
@@ -247,6 +257,13 @@ class VerseFetcher {
       if (identical(_beingRead[key], reading)) _beingRead.remove(key);
     }
   }
+
+  static ArchiveIndex _indexOfAddresses(int surah, ArchiveAddress address) =>
+      VerseArchiveDataSource.ofAddresses(
+        address.verses!,
+        surah,
+        surahBytes: address.bytes,
+      );
 
   /// Someone may be about to hear this surah: reads the contents of its
   /// archives, 64 KB each, so that the first sound comes sooner. Only on

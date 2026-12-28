@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'audio_mode.dart';
+
 /// One surah of an archive, as it is online now.
 typedef ArchivedSurah = ({int bytes, int version});
 
@@ -14,6 +16,7 @@ class AudioArchive extends Equatable {
   final AudioArchiveContent content;
 
   /// The folder of its zips, `NNN.zip`, or of its lists of files, `NNN.json`.
+  /// Empty for the voices of Quran Foundation, which have neither.
   final String baseUrl;
 
   /// Where each verse is when they are files of their own, with `{surah}` and
@@ -40,6 +43,9 @@ class AudioArchive extends Equatable {
     this.allowVideoExport = false,
     this.isWithdrawn = false,
   });
+
+  /// See [isFoundationVoice].
+  bool get isFoundation => isFoundationVoice(id);
 
   /// The zip of a surah, or the list of its files.
   String urlOf(int surah) =>

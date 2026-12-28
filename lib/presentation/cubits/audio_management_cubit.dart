@@ -220,7 +220,7 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
   final AudioDownloadQueueService? downloadQueue;
 
   /// Size of the Wolof of a surah, when the catalogue tells it.
-  final Future<int?> Function(int surahNumber)? wolofBytes;
+  final Future<int?> Function(String reciterId, int surahNumber)? wolofBytes;
 
   StreamSubscription<double>? _downloadStreamSubscription;
 
@@ -255,11 +255,14 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
                   mode != null &&
                   needsWolofArchive(reciterId, mode) &&
                   !(await _audioRepository.getSurahAudioStatus(
-                    wolofArchiveId,
+                    wolofArchiveFor(reciterId),
                     surahNumber,
                   )).isDownloaded);
       if (isMissing) {
-        return (isMissing: true, bytes: await wolofBytes?.call(surahNumber));
+        return (
+          isMissing: true,
+          bytes: await wolofBytes?.call(reciterId, surahNumber),
+        );
       }
     } catch (e) {
       log('Missing Wolof not checked: $e');
@@ -298,7 +301,10 @@ class AudioManagementCubit extends Cubit<AudioManagementState> {
   Future<void> _releaseWolof(String reciterId, int surahNumber) async {
     try {
       if (!await _audioRepository.releaseWolof(reciterId, surahNumber)) return;
-      await downloadRepository.removeSurahDownload(wolofArchiveId, surahNumber);
+      await downloadRepository.removeSurahDownload(
+        wolofArchiveFor(reciterId),
+        surahNumber,
+      );
     } catch (e) {
       log('Failed to delete the Wolof of surah $surahNumber: $e');
     }

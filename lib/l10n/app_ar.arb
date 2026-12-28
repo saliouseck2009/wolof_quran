@@ -705,7 +705,6 @@
   "quranAndWolofDescription": "كل آية ثم شرحها بالولوفية بصوت الإمام سار",
   "quranOnlyDescription": "التلاوة دون شرح",
   "recitersSection": "القراء",
-  "recitersCredit": "التلاوات: EveryAyah.com",
   "reciterWithdrawn": "لم يعد متاحًا",
   "reciterNoLongerAvailable": "لم يعد {name} متاحًا. عدت إلى الاستماع إلى الإمام سار.",
   "wolofMissing": "التلاوة موجودة على هاتفك، لكن شرح هذه السورة بالولوفية لم يُحمّل بعد.",
@@ -738,5 +737,13 @@
   "gigabytesShort": "{count} غيغابايت",
   "voiceClosed": "هذا الصوت غير متاح حاليًا. ما هو موجود في هاتفك يبقى فيه.",
   "voiceClosedQuestion": "هل تريد الاستماع مع الإمام سار هذه المرة؟ لن يتغير إعدادك.",
-  "listenWithImamSarr": "الاستماع مع الإمام سار"
+  "listenWithImamSarr": "الاستماع مع الإمام سار",
+  "recitationSourceTitle": "مصدر التلاوات",
+  "keptRecitationsTitle": "هل تريد الاحتفاظ بالسور التي تستمع إليها؟",
+  "keptRecitationsBody": "ستبقى في هاتفك لتستمع إليها مرة أخرى دون اتصال.",
+  "keptRecitationsNote": "وإلا تُحذف بعد سبعة أيام كل تلاوة لم تقم بتنزيلها بنفسك. يمكنك تغيير هذا الاختيار في إعدادات القرآن.",
+  "keptRecitationsYes": "احتفظ بها",
+  "keptRecitationsNo": "لا، شكرًا",
+  "keptRecitationsSetting": "الاحتفاظ بالتلاوات المسموعة",
+  "keptRecitationsSettingSubtitle": "وإلا تُحذف بعد سبعة أيام. لا تتجاوز أبدًا {megabytes} ميغابايت."
 }

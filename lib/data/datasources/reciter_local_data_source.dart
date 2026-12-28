@@ -146,7 +146,7 @@ class ReciterLocalDataSource implements ReciterDataSource {
       ];
     }
     if (reciterId == wolofArchiveId) return const [AudioMode.wolofOnly];
-    final hasWolof = catalog.byId(wolofArchiveId) != null;
+    final hasWolof = catalog.byId(wolofArchiveFor(reciterId)) != null;
     return [
       if (hasWolof && _isOffered(reciterId, catalog)) AudioMode.arabicAndWolof,
       AudioMode.arabicOnly,

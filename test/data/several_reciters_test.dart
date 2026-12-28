@@ -244,7 +244,7 @@ void main() {
     host = _Host();
     for (final surah in const [1, 67, 108, 112, 113, 114]) {
       final name = '$surah'.padLeft(3, '0');
-      for (final id in const ['basfar', 'husary']) {
+      for (final id in const ['basfar', 'ayyub']) {
         // An introduction, except where the basmala is the first verse.
         host.online['$id/$name.zip'] = _zip(
           surah,
@@ -259,7 +259,7 @@ void main() {
       );
     }
     app = _App(root, host);
-    await receive([_voice('basfar'), _voice('husary'), _wolof]);
+    await receive([_voice('basfar'), _voice('ayyub'), _wolof]);
   });
 
   tearDown(() {
@@ -448,7 +448,7 @@ void main() {
         audioPlayerService: AudioPlayerService(),
         downloadRepository: app.downloads,
         downloadQueue: app.queue,
-        wolofBytes: (_) async => 7000000,
+        wolofBytes: (_, _) async => 7000000,
       )..initialize();
     });
 
@@ -460,18 +460,18 @@ void main() {
     test('share one Wolof, which goes with the last of them', () async {
       await cubit.downloadSurahAudio('basfar', 112);
       expect(cubit.isSurahDownloaded('basfar', 112), isTrue);
-      await cubit.downloadSurahAudio('husary', 112);
+      await cubit.downloadSurahAudio('ayyub', 112);
       expect(host.requests, [
         'basfar/112.zip',
         '$wolofArchiveId/112.zip',
-        'husary/112.zip',
+        'ayyub/112.zip',
       ]);
 
       await cubit.deleteSurahAudio('basfar', 112);
       expect(await app.downloads.isSurahDownloaded('basfar', 112), isFalse);
-      expect(await app.audio.getAyahAudios('husary', 112), hasLength(5));
+      expect(await app.audio.getAyahAudios('ayyub', 112), hasLength(5));
 
-      await cubit.deleteSurahAudio('husary', 112);
+      await cubit.deleteSurahAudio('ayyub', 112);
       expect(
         await app.files.isSurahAudioDownloaded(wolofArchiveId, 112),
         isFalse,
@@ -485,7 +485,7 @@ void main() {
       final missing = await cubit.missingWolof('basfar', 112);
       expect(missing, (isMissing: true, bytes: 7000000));
       expect(
-        (await cubit.missingWolof('husary', 112)).isMissing,
+        (await cubit.missingWolof('ayyub', 112)).isMissing,
         isFalse,
         reason: 'the recitation itself is missing',
       );
@@ -504,7 +504,7 @@ void main() {
     });
 
     test('a corrected Wolof is offered, then heard with both', () async {
-      for (final id in const ['basfar', 'husary']) {
+      for (final id in const ['basfar', 'ayyub']) {
         await app.download(id, 67);
         await app.audio.getAyahAudios(id, 67);
       }
@@ -514,7 +514,7 @@ void main() {
       host.online['$wolofArchiveId/067.zip'] = _zip(67, frames: 50, seed: 500);
       await receive([
         _voice('basfar'),
-        _voice('husary'),
+        _voice('ayyub'),
         _voice(wolofArchiveId, content: 'wolof', versions: {67: 2}),
       ]);
       final [correction] = await app.corrections.outdatedSurahs('basfar');
@@ -532,8 +532,8 @@ void main() {
       ], mobileDataAllowed: true);
       await app.settled();
       expect(host.requests, ['$wolofArchiveId/067.zip']);
-      expect(await app.corrections.outdatedSurahs('husary'), isEmpty);
-      for (final id in const ['basfar', 'husary']) {
+      expect(await app.corrections.outdatedSurahs('ayyub'), isEmpty);
+      for (final id in const ['basfar', 'ayyub']) {
         final verses = await app.audio.getAyahAudios(id, 67);
         expect(
           File(verses[3].localPath).readAsBytesSync(),
@@ -576,7 +576,7 @@ void main() {
       app = _App(root, host);
       expect(
         [for (final reciter in await app.reciters.getReciters()) reciter.id],
-        [wolofArchiveId, 'basfar', 'husary'],
+        [wolofArchiveId, 'basfar', 'ayyub'],
       );
     });
 
@@ -667,7 +667,7 @@ void main() {
       );
       expect(await withFiles.takeWithdrawnSelection(), isNull);
 
-      await receive([_voice('husary'), _wolof]);
+      await receive([_voice('ayyub'), _wolof]);
       expect(await withFiles.getSelectedReciterId(), 'imamsarr');
       expect(await withFiles.takeWithdrawnSelection(), 'Voice basfar');
       expect(await withFiles.takeWithdrawnSelection(), isNull);
@@ -675,7 +675,7 @@ void main() {
       final reciters = await withFiles.getReciters();
       expect(
         [for (final reciter in reciters) (reciter.id, reciter.isAvailable)],
-        [('imamsarr', true), ('husary', true), ('basfar', false)],
+        [('imamsarr', true), ('ayyub', true), ('basfar', false)],
       );
       expect(reciters.last.modes, [AudioMode.arabicOnly]);
       expect(await app.reciters.getReciters(), hasLength(2));
@@ -758,7 +758,7 @@ void main() {
     /// Listening or downloading: a choice.
     Future<void> hear() => app.audio.keepSelection();
 
-    setUp(() => app.offered = (id: 'husary', mode: null));
+    setUp(() => app.offered = (id: 'ayyub', mode: null));
 
     test('a new user, nothing heard yet', () async {
       app.isOpen = false;
@@ -767,14 +767,14 @@ void main() {
       expect(await app.reciters.imamId(), 'imamsarr');
 
       app.isOpen = true;
-      expect(await selected(), 'husary');
-      expect(await app.reciters.modeOf('husary'), AudioMode.arabicAndWolof);
-      expect(await listed(), [wolofArchiveId, 'basfar', 'husary']);
+      expect(await selected(), 'ayyub');
+      expect(await app.reciters.modeOf('ayyub'), AudioMode.arabicAndWolof);
+      expect(await listed(), [wolofArchiveId, 'basfar', 'ayyub']);
       expect(await app.reciters.imamId(), wolofArchiveId);
 
       await hear();
       app.offered = null;
-      expect(await selected(), 'husary');
+      expect(await selected(), 'ayyub');
     });
 
     test(
@@ -792,19 +792,19 @@ void main() {
       SharedPreferences.setMockInitialValues({
         'selected_reciter_id': 'imamsarr',
       });
-      app = _App(root, host)..offered = (id: 'husary', mode: null);
-      await receive([_voice('basfar'), _voice('husary'), _wolof]);
+      app = _App(root, host)..offered = (id: 'ayyub', mode: null);
+      await receive([_voice('basfar'), _voice('ayyub'), _wolof]);
       for (final isOpen in [false, true]) {
         app.isOpen = isOpen;
         expect(await selected(), 'imamsarr');
         expect(await app.reciters.modeOf('imamsarr'), AudioMode.arabicAndWolof);
         expect(await app.reciters.imamId(), 'imamsarr');
       }
-      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+      expect(await listed(), ['imamsarr', 'basfar', 'ayyub']);
 
       // Trying another voice does not take his recordings away.
       await app.reciters.setSelectedReciterId('basfar');
-      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+      expect(await listed(), ['imamsarr', 'basfar', 'ayyub']);
       expect(await app.reciters.imamId(), 'imamsarr');
       await app.reciters.setSelectedReciterId('imamsarr');
       expect(await selected(), 'imamsarr');
@@ -815,7 +815,7 @@ void main() {
       await hear();
       app.isOpen = true;
       expect(await selected(), 'imamsarr');
-      expect(await listed(), ['imamsarr', 'basfar', 'husary']);
+      expect(await listed(), ['imamsarr', 'basfar', 'ayyub']);
     });
 
     test('a download that failed is not a choice', () async {
@@ -823,7 +823,7 @@ void main() {
       await app.download('imamsarr', 112);
       expect(await app.waiting(), ['imamsarr/112 failed']);
       app.isOpen = true;
-      expect(await selected(), 'husary');
+      expect(await selected(), 'ayyub');
     });
 
     test('so does someone who only chose the way to hear him', () async {
@@ -835,54 +835,50 @@ void main() {
     });
 
     test('closed again, a reciter stays with what is on the phone', () async {
-      await app.download('husary', 112);
+      await app.download('ayyub', 112);
       await app.download('basfar', 113);
       app.isOpen = false;
-      expect(await selected(), 'husary');
-      expect(await listed(), [
-        'imamsarr',
-        'basfar (closed)',
-        'husary (closed)',
-      ]);
+      expect(await selected(), 'ayyub');
+      expect(await listed(), ['imamsarr', 'basfar (closed)', 'ayyub (closed)']);
       expect(await app.reciters.takeWithdrawnSelection(), isNull);
       host.requests.clear();
-      expect(await app.audio.getAyahAudios('husary', 112), hasLength(5));
+      expect(await app.audio.getAyahAudios('ayyub', 112), hasLength(5));
 
       // Nothing more of him comes, but the Wolof still does.
-      await app.download('husary', 114);
+      await app.download('ayyub', 114);
       expect(host.requests, ['$wolofArchiveId/114.zip']);
-      expect(await app.downloads.isSurahDownloaded('husary', 114), isFalse);
+      expect(await app.downloads.isSurahDownloaded('ayyub', 114), isFalse);
 
       // Opened again: nothing to do again.
       app.isOpen = true;
-      expect(await selected(), 'husary');
-      expect(await listed(), [wolofArchiveId, 'basfar', 'husary']);
-      expect(await app.audio.getAyahAudios('husary', 112), hasLength(5));
+      expect(await selected(), 'ayyub');
+      expect(await listed(), [wolofArchiveId, 'basfar', 'ayyub']);
+      expect(await app.audio.getAyahAudios('ayyub', 112), hasLength(5));
     });
 
     test('Imam Sarr heard once meanwhile changes no setting', () async {
-      await app.download('husary', 112);
+      await app.download('ayyub', 112);
       app.isOpen = false;
       await hear();
-      expect(await selected(), 'husary');
+      expect(await selected(), 'ayyub');
       expect(await app.reciters.imamId(), wolofArchiveId);
     });
 
     test('a corrected surah of a closed voice is not offered', () async {
-      await app.download('husary', 112);
-      await receive([_voice('husary', version: 2), _wolof]);
-      expect(await app.corrections.outdatedSurahs('husary'), hasLength(1));
+      await app.download('ayyub', 112);
+      await receive([_voice('ayyub', version: 2), _wolof]);
+      expect(await app.corrections.outdatedSurahs('ayyub'), hasLength(1));
       app.isOpen = false;
-      expect(await app.corrections.outdatedSurahs('husary'), isEmpty);
+      expect(await app.corrections.outdatedSurahs('ayyub'), isEmpty);
     });
 
     test('a voice taken out goes back to Imam Sarr, switch or not', () async {
-      await app.download('husary', 112);
+      await app.download('ayyub', 112);
       await receive([_voice('basfar'), _wolof]);
       for (final isOpen in [false, true]) {
         app.isOpen = isOpen;
-        await app.reciters.setSelectedReciterId('husary');
-        expect(await app.reciters.takeWithdrawnSelection(), 'Voice husary');
+        await app.reciters.setSelectedReciterId('ayyub');
+        expect(await app.reciters.takeWithdrawnSelection(), 'Voice ayyub');
         expect(await selected(), 'imamsarr');
         expect((await listed()).first, 'imamsarr');
       }

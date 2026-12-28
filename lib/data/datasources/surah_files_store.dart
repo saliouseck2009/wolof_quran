@@ -12,8 +12,16 @@ import 'package:quran/quran.dart' as quran;
 import '../../core/utils/mp3_duration_parser.dart';
 import 'verse_archive_data_source.dart';
 
-/// A verse on the phone.
-typedef StoredVerse = ({int bytes, int crc, int? milliseconds});
+/// A verse on the phone. [url] and [arrived] are known for the voices of Quran
+/// Foundation: the address a file came from says whether it is still the right
+/// one, and its date how long it may stay.
+typedef StoredVerse = ({
+  int bytes,
+  int crc,
+  int? milliseconds,
+  String? url,
+  DateTime? arrived,
+});
 
 /// What a folder of verses holds, and what it should: see
 /// `docs/quiz/PROPOSITION-ECOUTE-SANS-TELECHARGER.md`, contract 2.
@@ -47,6 +55,9 @@ class SurahManifest {
   bool get isComplete =>
       expected.isNotEmpty && expected.every(verses.containsKey);
 
+  /// Whether its files came from Quran Foundation.
+  bool get isFoundation => verses.values.any((verse) => verse.url != null);
+
   SurahManifest copyWith({
     Map<int, StoredVerse>? verses,
     Set<String>? keepFor,
@@ -66,7 +77,15 @@ class SurahManifest {
     'version': ?version,
     'verses': {
       for (final MapEntry(:key, :value) in verses.entries)
-        '$key': [value.bytes, value.crc, value.milliseconds],
+        '$key': [
+          value.bytes,
+          value.crc,
+          value.milliseconds,
+          if (value.url case final url?) ...[
+            url,
+            value.arrived?.millisecondsSinceEpoch,
+          ],
+        ],
     },
     'expected': expected.toList()..sort(),
     'keepFor': keepFor.toList()..sort(),
@@ -86,6 +105,10 @@ class SurahManifest {
               bytes: (value as List)[0] as int,
               crc: value[1] as int,
               milliseconds: value[2] as int?,
+              url: value.length > 3 ? value[3] as String : null,
+              arrived: value.length > 3 && value[4] != null
+                  ? DateTime.fromMillisecondsSinceEpoch(value[4] as int)
+                  : null,
             ),
         },
         expected: {...(json['expected'] as List).cast<int>()},
@@ -105,7 +128,10 @@ class SurahManifest {
 /// and what was downloaded since. One write at a time in each folder, and each
 /// starts from the last manifest.
 class SurahFilesStore {
-  SurahFilesStore(this._pathOf);
+  SurahFilesStore(this._pathOf, {DateTime Function() now = DateTime.now})
+    : _now = now;
+
+  final DateTime Function() _now;
 
   static const String manifestName = 'manifest.json';
 
@@ -264,7 +290,7 @@ class SurahFilesStore {
         : former.verses;
     final verses = {
       for (final MapEntry(:key, :value) in found.entries)
-        if (index.verses[key]?.crc == value.crc) key: value,
+        if (_isSame(value, index.verses[key])) key: value,
     };
     final manifest = SurahManifest(
       source: index.url,
@@ -275,7 +301,67 @@ class SurahFilesStore {
       keepFor: former?.keepFor ?? keepFor,
     );
     await _put((archiveId, surah), folder, manifest);
+    // What Quran Foundation changed or took away does not wait.
+    if (index.verses.values.any((verse) => verse.crc == null)) {
+      _deleteVerses(folder, surah, {...found.keys}..removeAll(verses.keys));
+    }
     return manifest;
+  });
+
+  static bool _isSame(StoredVerse stored, ArchivedVerse? online) =>
+      online != null &&
+      (online.crc == null
+          ? stored.url == online.url
+          : stored.crc == online.crc);
+
+  static void _deleteVerses(String folder, int surah, Set<int> ayahs) {
+    for (final ayah in ayahs) {
+      final file = File(p.join(folder, fileName(surah, ayah)));
+      if (file.existsSync()) file.deleteSync();
+    }
+  }
+
+  /// Deletes some verses of a surah, and its folder with the last one. Null
+  /// when it has no manifest.
+  ///
+  /// With [giveUp], the person's « Télécharger » no longer holds.
+  Future<SurahManifest?> deleteVerses(
+    String archiveId,
+    int surah,
+    bool Function(StoredVerse verse) isOver, {
+    bool giveUp = false,
+  }) => alone(archiveId, surah, (folder) async {
+    final manifest = await _read((archiveId, surah), folder);
+    if (manifest == null) return null;
+    final verses = {
+      for (final MapEntry(:key, :value) in manifest.verses.entries)
+        if (!isOver(value)) key: value,
+    };
+    final isUnchanged = verses.length == manifest.verses.length;
+    if (isUnchanged && !(giveUp && manifest.keepFor.isNotEmpty)) {
+      return manifest;
+    }
+    final changed = manifest.copyWith(
+      verses: verses,
+      keepFor: giveUp ? const {} : null,
+    );
+    if (verses.isEmpty && changed.keepFor.isEmpty) {
+      try {
+        await _deleteAside(folder);
+      } finally {
+        _known.remove((archiveId, surah));
+        _checked.remove((archiveId, surah));
+      }
+      return changed;
+    }
+    // The lines first: a file without its own is deleted at the next launch.
+    await _put((archiveId, surah), folder, changed);
+    _deleteVerses(
+      folder,
+      surah,
+      {...manifest.verses.keys}..removeAll(verses.keys),
+    );
+    return changed;
   });
 
   /// Writes a verse, already checked, under another name first: nobody can
@@ -296,8 +382,10 @@ class SurahFilesStore {
     await writeWhole(target, bytes);
     final stored = (
       bytes: bytes.length,
-      crc: verse.crc,
+      crc: verse.crc ?? getCrc32(bytes),
       milliseconds: Mp3DurationParser.parseDurationMs(bytes, bytes.length),
+      url: verse.crc == null ? verse.url : null,
+      arrived: verse.crc == null ? _now() : null,
     );
     await _put(
       (archiveId, surah),
@@ -416,6 +504,8 @@ class SurahFilesStore {
         bytes: bytes.length,
         crc: getCrc32(bytes),
         milliseconds: Mp3DurationParser.parseDurationMs(bytes, bytes.length),
+        url: null,
+        arrived: null,
       );
     }
     return verses;

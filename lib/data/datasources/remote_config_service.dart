@@ -31,6 +31,10 @@ class RemoteConfigService {
   /// recordings. Only `true` opens it.
   static const String separateAudioKey = 'audio_separate';
 
+  /// Key of the address of our server about the recitations of Quran
+  /// Foundation, when it is not the one written in the app.
+  static const String recitationServiceUrlKey = 'recitation_service_url';
+
   /// ── IMPORTANT ──
   /// Replace this URL with the **raw** URL of your GitHub Gist file.
   /// Format: `https://gist.githubusercontent.com/{user}/{gist_id}/raw/{filename}`
@@ -46,6 +50,7 @@ class RemoteConfigService {
   bool _quizEnabled = false;
   bool _autoDownload = true;
   bool _separateAudio = false;
+  String? _recitationServiceUrl;
   DefaultReciterConfig? _defaultReciter;
   final StreamController<void> _defaultReciterChanges =
       StreamController<void>.broadcast();
@@ -82,6 +87,9 @@ class RemoteConfigService {
   /// Whether the Quran and the Wolof are offered as separate recordings, see
   /// `AudioSeparateSwitch`.
   bool get separateAudio => _separateAudio;
+
+  /// See `RecitationServiceDataSource`. Null for the usual address.
+  String? get recitationServiceUrl => _recitationServiceUrl;
 
   /// Emits each time a fetch changes [separateAudio].
   Stream<void> get separateAudioChanges => _separateAudioChanges.stream;
@@ -161,6 +169,11 @@ class RemoteConfigService {
     }
     _quizEnabled = json[quizEnabledKey] == true;
     _autoDownload = json[autoDownloadKey] != false;
+    final serviceUrl = json[recitationServiceUrlKey];
+    _recitationServiceUrl =
+        serviceUrl is String && serviceUrl.startsWith('https://')
+        ? serviceUrl
+        : null;
     final defaultReciter = defaultReciterFromJson(json[defaultReciterKey]);
     if (defaultReciter != _defaultReciter) {
       _defaultReciter = defaultReciter;

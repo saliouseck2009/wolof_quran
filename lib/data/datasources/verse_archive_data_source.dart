@@ -9,10 +9,12 @@ import 'package:archive/archive.dart' show getCrc32;
 import 'package:dio/dio.dart';
 import 'package:quran/quran.dart' as quran;
 
+import '../../core/utils/mp3_sound.dart';
 import '../models/audio_catalog_json.dart' show verseAddress;
 
 /// One verse inside a zip: its bytes go from [offset] to [end], header
-/// included. Or a file of its own, at [url].
+/// included. Or a file of its own, at [url], whose content may not be known
+/// before it comes: then [crc] is null, and the sizes are estimates.
 class ArchivedVerse {
   const ArchivedVerse({
     required this.ayah,
@@ -30,7 +32,7 @@ class ArchivedVerse {
   final int offset;
   final int end;
   final int method;
-  final int crc;
+  final int? crc;
 
   /// What it takes to download, and to keep.
   final int packedBytes;
@@ -177,7 +179,7 @@ class VerseArchiveDataSource {
     int surah, {
     CancelToken? cancelToken,
   }) async {
-    final list = await _whole(url, _maxListBytes, cancelToken);
+    final (list, _) = await _whole(url, _maxListBytes, cancelToken);
     final json = jsonDecode(utf8.decode(list));
     final verses = json is Map ? json['verses'] : null;
     final found = <int, ArchivedVerse>{};
@@ -214,8 +216,49 @@ class VerseArchiveDataSource {
     );
   }
 
-  /// A small file, all at once.
-  Future<Uint8List> _whole(
+  /// The verses of a voice whose files are only known by their addresses:
+  /// those of Quran Foundation. Nothing is asked for. [surahBytes] is shared
+  /// between the verses by the length of their text.
+  static ArchiveIndex ofAddresses(
+    Map<int, String> addresses,
+    int surah, {
+    int? surahBytes,
+  }) {
+    final letters = {
+      for (final ayah in addresses.keys)
+        ayah: ayah == 0
+            ? quran.getVerse(1, 1).length
+            : quran.getVerse(surah, ayah).length,
+    };
+    final all = letters.values.fold(0, (sum, length) => sum + length);
+    // About what a letter takes at 64 kbit/s, when the size is unknown.
+    final total = surahBytes ?? all * 1700;
+    final verses = <int, ArchivedVerse>{};
+    var at = 0;
+    for (final MapEntry(key: ayah, value: url) in addresses.entries) {
+      final bytes = max(1, total * letters[ayah]! ~/ all);
+      verses[ayah] = ArchivedVerse(
+        ayah: ayah,
+        url: url,
+        offset: at,
+        end: at += bytes,
+        method: _stored,
+        crc: null,
+        packedBytes: bytes,
+        bytes: bytes,
+      );
+    }
+    final list = utf8.encode(addresses.entries.join());
+    return ArchiveIndex(
+      url: addresses.values.firstOrNull ?? '',
+      totalBytes: total,
+      fingerprint: 'addresses-${getCrc32(list).toRadixString(16)}',
+      verses: verses,
+    );
+  }
+
+  /// A file, all at once, and the length its site gave.
+  Future<(Uint8List, int?)> _whole(
     String url,
     int maxBytes,
     CancelToken? cancelToken,
@@ -243,7 +286,8 @@ class VerseArchiveDataSource {
         throw FormatException('More than $maxBytes bytes in $url');
       }
     }
-    return builder.takeBytes();
+    final length = response.headers.value(HttpHeaders.contentLengthHeader);
+    return (builder.takeBytes(), int.tryParse(length ?? ''));
   }
 
   /// The table of contents of an archive downloaded whole.
@@ -306,13 +350,23 @@ class VerseArchiveDataSource {
   }) async* {
     if (run.first.url != null) {
       for (final verse in run) {
+        final isKnown = verse.crc != null;
         final Uint8List bytes;
+        final int? announced;
         try {
-          bytes = await _whole(verse.url!, verse.bytes, cancelToken);
+          (bytes, announced) = await _whole(
+            verse.url!,
+            isKnown ? verse.bytes : maxVerseBytes,
+            cancelToken,
+          );
         } on FormatException {
           throw DamagedVerse(verse.ayah, 'longer than announced');
         }
-        _check(verse, bytes);
+        if (isKnown) {
+          _check(verse, bytes);
+        } else {
+          _checkUnknown(verse, bytes, announced);
+        }
         yield (verse, bytes);
       }
       return;
@@ -633,6 +687,18 @@ class VerseArchiveDataSource {
       throw DamagedVerse(verse.ayah, 'wrong checksum');
     }
     if (!isMp3(bytes)) throw DamagedVerse(verse.ayah, 'not an mp3');
+  }
+
+  /// Nothing tells what the file should be, but its site and its own frames.
+  static void _checkUnknown(ArchivedVerse verse, Uint8List bytes, int? length) {
+    if (length != null && bytes.length != length) {
+      throw DamagedVerse(verse.ayah, 'cut short');
+    }
+    try {
+      Mp3Sound.read(bytes);
+    } on FormatException catch (e) {
+      throw DamagedVerse(verse.ayah, e.message);
+    }
   }
 
   static Uint8List _inflate(ArchivedVerse verse, Uint8List packed) {

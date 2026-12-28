@@ -2491,7 +2491,6 @@
   "quranAndWolofDescription": "Each verse, then its explanation in Wolof by Imam Sarr",
   "quranOnlyDescription": "The recitation, without explanation",
   "recitersSection": "Reciters",
-  "recitersCredit": "Recitations: EveryAyah.com",
   "reciterWithdrawn": "No longer offered",
   "reciterNoLongerAvailable": "{name} is no longer offered. You are listening to Imam Sarr again.",
   "@reciterNoLongerAvailable": {
@@ -2591,5 +2590,20 @@
   },
   "voiceClosed": "This voice is not offered for now. What is on your phone stays there.",
   "voiceClosedQuestion": "Listen with Imam Sarr this time? Your setting does not change.",
-  "listenWithImamSarr": "Listen with Imam Sarr"
+  "listenWithImamSarr": "Listen with Imam Sarr",
+  "recitationSourceTitle": "Source of the recitations",
+  "keptRecitationsTitle": "Keep the surahs you listen to?",
+  "keptRecitationsBody": "They will stay on your phone, to hear them again without a connection.",
+  "keptRecitationsNote": "Otherwise, a recitation you did not download yourself is deleted after seven days. You can change this in the Quran settings.",
+  "keptRecitationsYes": "Keep them",
+  "keptRecitationsNo": "No, thanks",
+  "keptRecitationsSetting": "Keep the recitations you hear",
+  "keptRecitationsSettingSubtitle": "Otherwise they are deleted after seven days. Never more than {megabytes} MB.",
+  "@keptRecitationsSettingSubtitle": {
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  }
 }

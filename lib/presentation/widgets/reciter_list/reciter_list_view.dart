@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/content_constraint.dart';
+import '../../../core/utils/constants/constants.dart';
 import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/entities/reciter.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -88,16 +89,17 @@ class ReciterListView extends StatelessWidget {
                       ),
                     ),
                     for (final reciter in others) item(reciter),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                      child: Text(
-                        localizations.recitersCredit,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                    if (others.any((other) => isFoundationVoice(other.id)))
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                        child: Text(
+                          Constants.quranFoundationCredit,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ],
               ),

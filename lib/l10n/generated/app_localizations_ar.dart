@@ -2563,9 +2563,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recitersSection => 'القراء';
 
   @override
-  String get recitersCredit => 'التلاوات: EveryAyah.com';
-
-  @override
   String get reciterWithdrawn => 'لم يعد متاحًا';
 
   @override
@@ -2690,4 +2687,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listenWithImamSarr => 'الاستماع مع الإمام سار';
+
+  @override
+  String get recitationSourceTitle => 'مصدر التلاوات';
+
+  @override
+  String get keptRecitationsTitle =>
+      'هل تريد الاحتفاظ بالسور التي تستمع إليها؟';
+
+  @override
+  String get keptRecitationsBody =>
+      'ستبقى في هاتفك لتستمع إليها مرة أخرى دون اتصال.';
+
+  @override
+  String get keptRecitationsNote =>
+      'وإلا تُحذف بعد سبعة أيام كل تلاوة لم تقم بتنزيلها بنفسك. يمكنك تغيير هذا الاختيار في إعدادات القرآن.';
+
+  @override
+  String get keptRecitationsYes => 'احتفظ بها';
+
+  @override
+  String get keptRecitationsNo => 'لا، شكرًا';
+
+  @override
+  String get keptRecitationsSetting => 'الاحتفاظ بالتلاوات المسموعة';
+
+  @override
+  String keptRecitationsSettingSubtitle(int megabytes) {
+    return 'وإلا تُحذف بعد سبعة أيام. لا تتجاوز أبدًا $megabytes ميغابايت.';
+  }
 }
