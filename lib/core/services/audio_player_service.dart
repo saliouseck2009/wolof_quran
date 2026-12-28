@@ -1713,10 +1713,10 @@ class AudioPlayerService {
   }
 
   List<Duration?> _sequenceDurationsNullable() {
+    // Until it is done with a load, the player tells the length of the files
+    // it is leaving.
+    if (_loads > 0) return const [];
     final sequence = _audioPlayer.sequence;
-    if (sequence.isEmpty) {
-      return const [];
-    }
     final segmentIdx = _currentSegmentIdx;
     if (segmentIdx == null || segmentIdx >= _segments.length) {
       return sequence.map((source) => source.duration).toList();
@@ -1724,9 +1724,22 @@ class AudioPlayerService {
     final segment = _segments[segmentIdx];
     return [
       for (var i = segment.startIndex; i < segment.endIndex; i++)
-        i >= 0 && i < sequence.length ? sequence[i].duration : null,
+        i >= 0 && i < sequence.length
+            ? _durationIfFile(
+                sequence[i],
+                segment.filePaths[i - segment.startIndex],
+              )
+            : null,
     ];
   }
+
+  /// How long [source] lasts when it plays the file [path]. The player keeps
+  /// its former files until the next ones are given to it: their lengths are
+  /// not those of the new playlist.
+  static Duration? _durationIfFile(IndexedAudioSource source, String path) =>
+      source is UriAudioSource && source.uri == Uri.file(path)
+      ? source.duration
+      : null;
 
   List<Duration?> _effectivePlaylistDurations() {
     final sequenceDurations = _sequenceDurationsNullable();

@@ -434,6 +434,48 @@ void main() {
     expect(service.currentSurahGlobalDuration, isNotNull);
   });
 
+  test(
+    'the length of the former surah is not counted in the next one',
+    () async {
+      Duration lasts(String file) =>
+          Duration(seconds: file.contains('/002-') ? 80 : 5);
+      phone.lasts = lasts;
+      addTearDown(() => phone.lasts = (_) => const Duration(seconds: 10));
+      await play([1, 2, 3], last: 3);
+      expect(phone.heard, _path(2, 1));
+
+      // Nobody knows yet how long the verses of 108 last.
+      final ticket = await service.playArrivingSurah(
+        verses: [
+          for (final verse in _verses(108, 3))
+            AyahAudio(
+              surahNumber: verse.surahNumber,
+              ayahNumber: verse.ayahNumber,
+              reciterId: verse.reciterId,
+              localPath: verse.localPath,
+            ),
+        ],
+        ready: const [],
+        startAyah: 1,
+        onNeeded: needed.add,
+      );
+      await pumpEventQueue();
+      expect(service.currentSurahGlobalDuration, isNull);
+      for (final ayah in [1, 2, 3]) {
+        service.verseArrived(
+          ticket,
+          ayah,
+          duration: const Duration(seconds: 5),
+        );
+        await pumpEventQueue();
+      }
+      expect(phone.heard, _path(108, 1));
+      expect(service.currentSurahGlobalDuration, const Duration(seconds: 15));
+      await finish();
+      expect(service.currentSurahGlobalPosition.inSeconds, 7);
+    },
+  );
+
   test('another surah is queued only behind a whole one', () async {
     Future<bool> queue() => service.appendSurahToQueue(
       filePaths: [_path(109, 1)],

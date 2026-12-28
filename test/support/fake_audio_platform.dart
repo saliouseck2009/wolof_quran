@@ -1,8 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Answers just_audio like a phone would: every file loads at once and lasts
-/// ten seconds. Nothing is heard and the position does not move by itself.
+/// Answers just_audio like a phone would: every file loads at once. Nothing is heard and the position does not move by itself.
 class FakeAudioPlatform {
   FakeAudioPlatform() {
     _handle('com.ryanheise.just_audio.methods', (call) async {
@@ -37,6 +36,11 @@ class FakeAudioPlatform {
   /// Where a file is when the phone tells about it.
   Duration startsAt = Duration.zero;
 
+  /// How long a file lasts, ten seconds unless told otherwise.
+  Duration Function(String file) lasts = _tenSeconds;
+  static Duration _tenSeconds(String file) => const Duration(seconds: 10);
+  int get _duration => lasts(heard).inMicroseconds;
+
   /// Holds back the answer to a load or an addition.
   Future<void> Function()? slow;
   String? _id;
@@ -62,7 +66,7 @@ class FakeAudioPlatform {
           loads.add((files: [...files], index: index));
           await slow?.call();
           await goTo(index);
-          return {'duration': 10000000};
+          return {'duration': _duration};
         case 'concatenatingInsertAll':
           final added = (call.arguments as Map)['children'] as List;
           for (final child in added) {
@@ -107,10 +111,10 @@ class FakeAudioPlatform {
           'processingState': state,
           'updateTime': DateTime.now().millisecondsSinceEpoch,
           'updatePosition': state == _completed
-              ? 10000000
+              ? _duration
               : startsAt.inMicroseconds,
           'bufferedPosition': 0,
-          'duration': 10000000,
+          'duration': _duration,
           'currentIndex': index,
           'errorCode': ?errorCode,
         }),
