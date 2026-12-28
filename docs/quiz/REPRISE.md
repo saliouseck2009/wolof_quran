@@ -78,7 +78,8 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **« Télécharger » prend toujours le wolof** (`7799b1c`, demande de Saliou) : journal, « Le wolof avec chaque récitation ».
 - Cahier de test réécrit : `p1` à `p12` et `n1` à `n6` remplacent les tests faits avec Basfar, `w8` est nouveau. Les autres résultats sont gardés.
 - **Prochaine étape : lire ses résultats.** À regarder en premier : `android-a2`, noté « problème » le 28/12 à 6 h 32 (une musique du téléphone continue pendant la sourate). Pas reproduit : sur l'émulateur, l'app demande bien le son pour elle seule.
-- En attente de Saliou : publier le wolof d'Al-Husary ; coder ou non le secours par alquran.cloud ; la pause de 103:3.
+- **Faut-il une copie du wolof pour Al-Husary ?** Essayé avec 1:5 et 1:6, page `recitateurs/pages/essai-husary-wolof.html` (hors Git, à effacer avant le 4 janvier avec les autres). Wolof en ligne (44 kHz) collé tel quel : le lecteur d'Apple s'arrête après l'arabe ; Android joue tout, avec 2 à 3 s de vide à la fin. Deux fichiers joués à la suite, l'idée de Saliou : passage sans trou gênant (80 ms chez Apple), volume déjà bon, mais le lecteur compte aujourd'hui un fichier par verset. **À Saliou de choisir** : publier la copie (`wolof-imamsarr-22k-v1`), ou modifier le lecteur.
+- En attente de Saliou aussi : coder ou non le secours par alquran.cloud ; la pause de 103:3.
 
 ### 28/12/2026 (après-midi) · Claude Code (Opus 5.6) · les cinq autres voix, Q6 codée
 
