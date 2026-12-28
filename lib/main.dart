@@ -56,6 +56,7 @@ import 'presentation/cubits/seasonal_theme_cubit.dart';
 import 'presentation/cubits/theme_cubit.dart';
 import 'presentation/views/quiz/quiz_notification_taps.dart';
 import 'presentation/widgets/analytics/analytics_consent_prompt.dart';
+import 'presentation/widgets/bottom_edge.dart';
 import 'presentation/widgets/listening/kept_recitations_prompt.dart';
 import 'presentation/widgets/seasonal/seasonal_theme_lifecycle.dart';
 import 'presentation/utils/listening.dart';
@@ -282,23 +283,36 @@ class MyApp extends StatelessWidget {
                                   final icons = isDark
                                       ? Brightness.light
                                       : Brightness.dark;
-                                  return AnnotatedRegion<SystemUiOverlayStyle>(
-                                    value: SystemUiOverlayStyle(
-                                      statusBarIconBrightness: icons,
-                                      statusBarBrightness: theme.brightness,
-                                      systemNavigationBarIconBrightness: icons,
-                                    ),
-                                    child: ColoredBox(
-                                      color: theme.colorScheme.surface,
-                                      child: SafeArea(
-                                        top: false,
-                                        bottom:
-                                            defaultTargetPlatform ==
-                                            TargetPlatform.android,
-                                        left: false,
-                                        right: false,
-                                        child: child ?? const SizedBox.shrink(),
-                                      ),
+                                  return ValueListenableBuilder(
+                                    valueListenable: bottomEdgeColor,
+                                    builder: (context, edge, page) =>
+                                        AnnotatedRegion<SystemUiOverlayStyle>(
+                                          value: SystemUiOverlayStyle(
+                                            statusBarIconBrightness: icons,
+                                            statusBarBrightness:
+                                                theme.brightness,
+                                            // Only the player colours the
+                                            // edge, in a dark green.
+                                            systemNavigationBarIconBrightness:
+                                                edge == null
+                                                ? icons
+                                                : Brightness.light,
+                                          ),
+                                          child: ColoredBox(
+                                            color:
+                                                edge ??
+                                                theme.colorScheme.surface,
+                                            child: page,
+                                          ),
+                                        ),
+                                    child: SafeArea(
+                                      top: false,
+                                      bottom:
+                                          defaultTargetPlatform ==
+                                          TargetPlatform.android,
+                                      left: false,
+                                      right: false,
+                                      child: child ?? const SizedBox.shrink(),
                                     ),
                                   );
                                 },

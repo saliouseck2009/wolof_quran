@@ -2618,5 +2618,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "playbackModeOffShort": "No repeat",
+  "@playbackModeOffShort": {"description": "Button of the player: the playback stops at the end"},
+  "playbackModeRepeatOneShort": "Repeat",
+  "@playbackModeRepeatOneShort": {"description": "Button of the player: the same surah plays again"},
+  "playbackModeRepeatAllShort": "Repeat all",
+  "@playbackModeRepeatAllShort": {"description": "Button of the player: the surahs follow each other, then start again"},
+  "playbackModeShuffleShort": "Shuffle",
+  "@playbackModeShuffleShort": {"description": "Button of the player: the surahs come in any order"},
+  "verseOfCount": "Verse {verse} of {count}",
+  "@verseOfCount": {"description": "Where the player is in the surah", "placeholders": {"verse": {"type": "int"}, "count": {"type": "int"}}},
+  "surahIntroduction": "Introduction",
+  "@surahIntroduction": {"description": "In place of the verse, while the introduction of a surah is heard"}
 }

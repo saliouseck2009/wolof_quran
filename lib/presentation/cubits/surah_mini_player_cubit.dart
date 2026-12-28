@@ -33,6 +33,9 @@ class SurahMiniPlayerState extends Equatable {
   final String? reciterId;
   final int? surahNumber;
   final String? surahName;
+
+  /// The verse being heard: 0 for the introduction of a surah.
+  final int? verseNumber;
   final List<int> downloadedQueue;
   final AudioPlayerState playerState;
   final Duration position;
@@ -52,6 +55,7 @@ class SurahMiniPlayerState extends Equatable {
     this.reciterId,
     this.surahNumber,
     this.surahName,
+    this.verseNumber,
     this.downloadedQueue = const [],
     this.playerState = AudioPlayerState.idle,
     this.position = Duration.zero,
@@ -106,6 +110,7 @@ class SurahMiniPlayerState extends Equatable {
     String? reciterId,
     int? surahNumber,
     String? surahName,
+    int? verseNumber,
     List<int>? downloadedQueue,
     AudioPlayerState? playerState,
     Duration? position,
@@ -123,6 +128,7 @@ class SurahMiniPlayerState extends Equatable {
       reciterId: clearTrack ? null : (reciterId ?? this.reciterId),
       surahNumber: clearTrack ? null : (surahNumber ?? this.surahNumber),
       surahName: clearTrack ? null : (surahName ?? this.surahName),
+      verseNumber: clearTrack ? null : (verseNumber ?? this.verseNumber),
       downloadedQueue: downloadedQueue ?? this.downloadedQueue,
       playerState: playerState ?? this.playerState,
       position: position ?? this.position,
@@ -141,6 +147,7 @@ class SurahMiniPlayerState extends Equatable {
     reciterId,
     surahNumber,
     surahName,
+    verseNumber,
     downloadedQueue,
     playerState,
     position,
@@ -351,6 +358,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: audioInfo.reciterId,
         surahNumber: audioInfo.surahNumber,
         surahName: resolvedName,
+        verseNumber: audioInfo.verseNumber,
         mode: audioInfo.mode,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),
@@ -385,6 +393,7 @@ class SurahMiniPlayerCubit extends Cubit<SurahMiniPlayerState> {
         reciterId: current.reciterId,
         surahNumber: current.surahNumber,
         surahName: resolvedName,
+        verseNumber: current.verseNumber,
         mode: current.mode,
         shuffleHistoryDepth: _shuffleHistory.length,
       ),

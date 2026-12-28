@@ -742,5 +742,11 @@
   "keptRecitationsYes": "Garder",
   "keptRecitationsNo": "Non, merci",
   "keptRecitationsSetting": "Garder les récitations écoutées",
-  "keptRecitationsSettingSubtitle": "Sinon, elles sont effacées au bout de sept jours. Jamais plus de {megabytes} Mo."
+  "keptRecitationsSettingSubtitle": "Sinon, elles sont effacées au bout de sept jours. Jamais plus de {megabytes} Mo.",
+  "playbackModeOffShort": "Sans répétition",
+  "playbackModeRepeatOneShort": "Répéter",
+  "playbackModeRepeatAllShort": "Tout répéter",
+  "playbackModeShuffleShort": "Aléatoire",
+  "verseOfCount": "Verset {verse} sur {count}",
+  "surahIntroduction": "Introduction"
 }

@@ -4466,6 +4466,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Otherwise they are deleted after seven days. Never more than {megabytes} MB.'**
   String keptRecitationsSettingSubtitle(int megabytes);
+
+  /// Button of the player: the playback stops at the end
+  ///
+  /// In en, this message translates to:
+  /// **'No repeat'**
+  String get playbackModeOffShort;
+
+  /// Button of the player: the same surah plays again
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get playbackModeRepeatOneShort;
+
+  /// Button of the player: the surahs follow each other, then start again
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat all'**
+  String get playbackModeRepeatAllShort;
+
+  /// Button of the player: the surahs come in any order
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get playbackModeShuffleShort;
+
+  /// Where the player is in the surah
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {verse} of {count}'**
+  String verseOfCount(int verse, int count);
+
+  /// In place of the verse, while the introduction of a surah is heard
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get surahIntroduction;
 }
 
 class _AppLocalizationsDelegate

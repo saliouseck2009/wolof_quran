@@ -71,6 +71,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · nouveau dessin du lecteur
+
+- **Les trois états du lecteur suivent les maquettes de Saliou** (demande du 28/12) : panneau vert collé en bas, plein écran avec un anneau d'un trait par verset, pastille en bas à gauche. Le son n'a pas changé. Vu sur l'émulateur : clair, sombre, arabe, paysage, textes à 160 %, sourate de 286 versets.
+- Où c'est : `player_parts.dart` (couleurs, barre, boutons communs), `verse_ring.dart`, `surah_mini_player_overlay.dart`, `surah_fullscreen_player.dart`. L'état du lecteur a maintenant `verseNumber` (0 : introduction).
+- Choix faits sans maquette, à valider : au-delà de 60 versets, l'anneau est un seul trait qui avance ; « Introduction » remplace le numéro avant le premier verset ; la pastille n'a plus de ✕ (on ferme depuis le panneau) et passe à droite en arabe ; sur Android, la bande du bas prend le vert du panneau (`bottom_edge.dart`).
+- **Pas encore dans « Quiz TEST » sur les téléphones**, qui a l'ancien lecteur. Le cahier de test décrit encore l'ancien (`p9`, `w6`, `a6`, `c2`, dessin `lecteur`) : à reprendre en même temps que l'installation.
+
 ### 28/12/2026 (soir) · Claude Code (Opus 5.6) · Q5, « Quiz TEST » avec les six voix
 
 - **« Quiz TEST » installée à 19 h 29 sur l'iPhone 13 et le Galaxy A16**, avec les six voix. Leur catalogue n'est pas en ligne : l'app d'essai porte le sien et le relit à chaque ouverture (`build/quiz-test/scripts/`, hors Git). **Rien n'est publié ni poussé.**

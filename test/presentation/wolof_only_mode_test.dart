@@ -377,10 +377,11 @@ void main() {
     });
   });
 
-  testWidgets('the mini player says « Wolof seul » in this mode only', (
+  testWidgets('the open mini player says « Wolof seul » in this mode only', (
     tester,
   ) async {
     await tester.runAsync(playSurah);
+    player.expand();
     await tester.pumpWidget(app(const SurahMiniPlayerOverlay()));
     await tester.pump();
     expect(find.textContaining('Wolof seul'), findsNothing);
@@ -392,9 +393,12 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Wolof seul'), findsOneWidget);
 
-    player.expand();
+    player.collapse();
+    await tester.pump();
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Wolof seul'), findsOneWidget);
+    await tester.pump(); // The panel is gone once its animation has ended.
+    expect(find.textContaining('Wolof seul'), findsNothing);
     await tester.runAsync(service.stop);
   });
 

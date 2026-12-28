@@ -751,5 +751,11 @@
   "keptRecitationsYes": "احتفظ بها",
   "keptRecitationsNo": "لا، شكرًا",
   "keptRecitationsSetting": "الاحتفاظ بالتلاوات المسموعة",
-  "keptRecitationsSettingSubtitle": "وإلا تُحذف بعد سبعة أيام. لا تتجاوز أبدًا {megabytes} ميغابايت."
+  "keptRecitationsSettingSubtitle": "وإلا تُحذف بعد سبعة أيام. لا تتجاوز أبدًا {megabytes} ميغابايت.",
+  "playbackModeOffShort": "بدون تكرار",
+  "playbackModeRepeatOneShort": "تكرار",
+  "playbackModeRepeatAllShort": "تكرار الكل",
+  "playbackModeShuffleShort": "عشوائي",
+  "verseOfCount": "الآية {verse} من {count}",
+  "surahIntroduction": "المقدمة"
 }

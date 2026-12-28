@@ -2723,4 +2723,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String keptRecitationsSettingSubtitle(int megabytes) {
     return 'Otherwise they are deleted after seven days. Never more than $megabytes MB.';
   }
+
+  @override
+  String get playbackModeOffShort => 'No repeat';
+
+  @override
+  String get playbackModeRepeatOneShort => 'Repeat';
+
+  @override
+  String get playbackModeRepeatAllShort => 'Repeat all';
+
+  @override
+  String get playbackModeShuffleShort => 'Shuffle';
+
+  @override
+  String verseOfCount(int verse, int count) {
+    return 'Verse $verse of $count';
+  }
+
+  @override
+  String get surahIntroduction => 'Introduction';
 }

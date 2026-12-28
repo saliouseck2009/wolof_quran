@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,6 +42,8 @@ import 'package:wolof_quran/presentation/utils/download_network_guard.dart';
 import 'package:wolof_quran/presentation/views/surah_audio_list_page.dart';
 import 'package:wolof_quran/presentation/widgets/audio/surah_fullscreen_player.dart';
 import 'package:wolof_quran/presentation/widgets/audio/surah_mini_player_overlay.dart';
+import 'package:wolof_quran/presentation/widgets/audio/verse_ring.dart';
+import 'package:wolof_quran/presentation/widgets/bottom_edge.dart';
 import 'package:wolof_quran/presentation/widgets/home_actions_grid.dart';
 import 'package:wolof_quran/service_locator.dart';
 
@@ -707,6 +711,7 @@ class _SpySurahMiniPlayerCubit extends SurahMiniPlayerCubit {
     SurahMiniPlayerUiState? uiState,
     bool isSeekReady = true,
     PlaybackMode playbackMode = PlaybackMode.off,
+    int? verseNumber,
   }) {
     emit(
       SurahMiniPlayerState(
@@ -718,6 +723,7 @@ class _SpySurahMiniPlayerCubit extends SurahMiniPlayerCubit {
         reciterId: 'imamsarr',
         surahNumber: surahNumber,
         surahName: surahName,
+        verseNumber: verseNumber,
         downloadedQueue: const [1, 2, 3],
         playerState: AudioPlayerState.playing,
         position: const Duration(seconds: 5),
@@ -1801,6 +1807,137 @@ void main() {
     expect(miniPlayerCubit.state.playbackMode, PlaybackMode.shuffle);
   });
 
+  group('Where the player is in the surah', () {
+    Future<_SpySurahMiniPlayerCubit> pumpOverlay(
+      WidgetTester tester, {
+      Locale locale = const Locale('fr'),
+      Size size = const Size(390, 844),
+      double textScale = 1,
+      Widget child = const Scaffold(body: SurahMiniPlayerOverlay()),
+    }) async {
+      final downloadRepository = _ConfigurableDownloadRepository();
+      final audioRepository = _FakeAudioRepository();
+      _registerLocatorDependencies(
+        audioRepository: audioRepository,
+        downloadRepository: downloadRepository,
+      );
+      final player = _SpySurahMiniPlayerCubit(
+        audioPlayerService: AudioPlayerService(),
+        downloadRepository: downloadRepository,
+        audioRepository: audioRepository,
+      );
+      addTearDown(player.close);
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _buildLocalizedApp(
+          locale: locale,
+          textScale: textScale,
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<SurahMiniPlayerCubit>.value(value: player),
+              BlocProvider<QuranSettingsCubit>(
+                create: (_) => _TestQuranSettingsCubit(),
+              ),
+            ],
+            child: child,
+          ),
+        ),
+      );
+      return player;
+    }
+
+    testWidgets('the panel and the full screen say the verse', (tester) async {
+      final player = await pumpOverlay(
+        tester,
+        child: const Column(
+          children: [
+            Expanded(child: SurahMiniPlayerOverlay()),
+            Expanded(child: SurahFullscreenPlayer()),
+          ],
+        ),
+        size: const Size(390, 1700),
+      );
+      player.showForTest(surahNumber: 1, verseNumber: 5);
+      await tester.pumpAndSettle();
+      expect(find.text('Verset 5 sur 7'), findsNWidgets(2));
+      final ring = tester.widget<VerseRing>(find.byType(VerseRing));
+      expect((ring.verse, ring.count), (5, 7));
+
+      player.showForTest(surahNumber: 1, verseNumber: 0);
+      await tester.pumpAndSettle();
+      expect(find.text('Introduction'), findsNWidgets(2));
+    });
+
+    testWidgets('the pill opens the panel, on the side where one reads from', (
+      tester,
+    ) async {
+      final player = await pumpOverlay(tester);
+      player.showForTest(surahNumber: 1, verseNumber: 5, expanded: false);
+      await tester.pumpAndSettle();
+      final name = find.text('الفاتحة');
+      expect(tester.getCenter(name).dx, lessThan(195));
+      final semantics = tester.getSemantics(name);
+      expect(semantics, isSemantics(isButton: true));
+      expect(semantics.label, contains('Verset 5 sur 7'));
+      expect(find.byIcon(Icons.close_rounded), findsNothing);
+
+      await tester.tap(name);
+      await tester.pumpAndSettle();
+      expect(player.state.uiState, SurahMiniPlayerUiState.expanded);
+      expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+    });
+
+    testWidgets('the pill is on the right in Arabic', (tester) async {
+      final player = await pumpOverlay(tester, locale: const Locale('ar'));
+      player.showForTest(surahNumber: 1, verseNumber: 5, expanded: false);
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(find.text('الفاتحة')).dx, greaterThan(195));
+    });
+
+    testWidgets('the panel fits a small phone with a doubled text', (
+      tester,
+    ) async {
+      final player = await pumpOverlay(
+        tester,
+        size: const Size(320, 568),
+        textScale: 2,
+      );
+      player.showForTest(surahNumber: 2, verseNumber: 286);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the edge of the screen takes the colour of the panel only', (
+      tester,
+    ) async {
+      final player = await pumpOverlay(tester);
+      player.showForTest(surahNumber: 1, verseNumber: 5, expanded: false);
+      await tester.pumpAndSettle();
+      expect(bottomEdgeColor.value, isNull);
+
+      player.expand();
+      await tester.pumpAndSettle();
+      expect(bottomEdgeColor.value, isNotNull);
+
+      // A page above is not green.
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push(MaterialPageRoute(builder: (_) => const Scaffold())),
+      );
+      await tester.pumpAndSettle();
+      expect(bottomEdgeColor.value, isNull);
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(bottomEdgeColor.value, isNotNull);
+
+      player.collapse();
+      await tester.pumpAndSettle();
+      expect(bottomEdgeColor.value, isNull);
+    });
+  });
+
   group('Leaving the fullscreen player brings the mini player back', () {
     final themeMode = ValueNotifier(ThemeMode.light);
 
@@ -1952,8 +2089,7 @@ void main() {
       await tester.pump();
     }
 
-    Rect artwork(WidgetTester tester) =>
-        tester.getRect(find.byIcon(Icons.music_note_rounded));
+    Rect artwork(WidgetTester tester) => tester.getRect(find.byType(VerseRing));
     Rect seekBar(WidgetTester tester) => tester.getRect(find.byType(Slider));
 
     testWidgets('a small phone with a doubled text holds everything', (
