@@ -697,6 +697,9 @@ class VerseArchiveDataSource {
     try {
       Mp3Sound.read(bytes);
     } on FormatException catch (e) {
+      // It came whole, so this is how they have it: refused, its surah would
+      // never be complete. It is heard, without the Wolof after it.
+      if (length != null && Mp3Sound.isIn(bytes)) return;
       throw DamagedVerse(verse.ayah, e.message);
     }
   }

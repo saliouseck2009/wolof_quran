@@ -23,5 +23,50 @@
     "verseUrl": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/{surah}{ayah}.mp3",
     "catalogVersion": 1,
     "corrected": {}
+  },
+  "minshawi": {
+    "name": "Mohamed Siddiq Al-Minshawi",
+    "arabicName": "محمد صديق المنشاوي",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://verses.quran.foundation/Minshawi/Murattal/mp3/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "abdulbasit": {
+    "name": "Abdul Basit Abdul Samad",
+    "arabicName": "عبد الباسط عبد الصمد",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://verses.quran.foundation/AbdulBaset/Murattal/mp3/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "alafasy": {
+    "name": "Mishary Rashid Alafasy",
+    "arabicName": "مشاري راشد العفاسي",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://verses.quran.foundation/Alafasy/mp3/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "sudais": {
+    "name": "Abdul Rahman As-Sudais",
+    "arabicName": "عبد الرحمن السديس",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://verses.quran.foundation/Sudais/mp3/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
+  },
+  "shuraym": {
+    "name": "Saud Ash-Shuraym",
+    "arabicName": "سعود الشريم",
+    "content": "arabic",
+    "allowVideoExport": true,
+    "verseUrl": "https://verses.quran.foundation/Shuraym/mp3/{surah}{ayah}.mp3",
+    "catalogVersion": 1,
+    "corrected": {}
   }
 }

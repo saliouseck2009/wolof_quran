@@ -28,6 +28,10 @@ class AudioArchive extends Equatable {
   final bool allowVideoExport;
   final Map<int, ArchivedSurah> surahs;
 
+  /// How much louder the Wolof must be to go with the recitation of a surah,
+  /// in steps of 1.5 dB, for the voices we cannot prepare. See `Mp3Joint`.
+  final Map<int, int> wolofGains;
+
   /// Taken out of the catalogue: no longer offered, but its files may still be
   /// on the phone.
   final bool isWithdrawn;
@@ -40,6 +44,7 @@ class AudioArchive extends Equatable {
     required this.baseUrl,
     required this.surahs,
     this.verseUrl,
+    this.wolofGains = const {},
     this.allowVideoExport = false,
     this.isWithdrawn = false,
   });
@@ -72,6 +77,7 @@ class AudioArchive extends Equatable {
     verseUrl,
     allowVideoExport,
     surahs,
+    wolofGains,
     isWithdrawn,
   ];
 }

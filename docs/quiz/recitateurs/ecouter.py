@@ -14,11 +14,12 @@ sends nothing. Run preparer.py first, `voix` then `coller`:
 import argparse
 import base64
 import json
+import subprocess
 import zlib
 from pathlib import Path
 
 from preparer import (HERE, OUT, SERIES_OF, foundation_sound, frames,
-                      voice_source)
+                      is_foundation, voice_source)
 
 FRENCH = HERE.parent / "textes" / "hamidullah-fr-quranai.json"
 # Neighbours of very different volumes. Verse 0 is the basmala.
@@ -27,7 +28,7 @@ PASSAGES = [(112, range(0, 5)), (36, range(20, 24))]
 VERSES = ["1:5", "2:1", "36:1", "36:12", "36:56", "36:58", "36:74", "67:1", "9:1", "2:282"]
 
 
-# Al-Husary: the pause before the Wolof is all ours (33:49, 74:46), a loud surah
+# Quran Foundation: the pause before the Wolof is all ours (33:49, 74:46), a loud surah
 # (78), a quiet one (103), then common verses.
 FOUNDATION_VERSES = ["1:5", "2:255", "17:32", "33:49", "36:58", "67:1", "74:46",
                      "78:40", "103:3", "112:1"]
@@ -46,6 +47,10 @@ def joint(reciter, surah, ayah):
     if reciter in SERIES_OF:
         sound = foundation_sound(voice_source(reciter, surah, ayah).read_bytes())
         return len(sound) / 8000  # 64 kbit/s
+    if is_foundation(reciter):
+        return float(subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+             str(voice_source(reciter, surah, ayah))], capture_output=True, text=True, check=True).stdout)
     return len(frames(read(reciter, surah, ayah))) * 1152 / 44100
 
 
@@ -170,7 +175,7 @@ def main():
     parser.add_argument("--versets", nargs="+")
     parser.add_argument("--reglage", help="the folder of another setting")
     args = parser.parse_args()
-    args.versets = args.versets or (FOUNDATION_VERSES if args.reciter in SERIES_OF else VERSES)
+    args.versets = args.versets or (FOUNDATION_VERSES if is_foundation(args.reciter) else VERSES)
     data = json.dumps(cards(args.reciter, args.reglage, args.versets), ensure_ascii=False).replace("</", "<\\/")
     # The name changes with the sound: an old answer never sticks to a new one.
     mark = f"{args.reciter}-{zlib.crc32(data.encode()):08x}"

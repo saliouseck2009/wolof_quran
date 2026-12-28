@@ -327,6 +327,10 @@ Future<void> setupDependencies() async {
       wolofOnlyDataSource: locator<WolofOnlyAudioDataSource>(),
       joinedDataSource: locator<JoinedAudioDataSource>(),
       receivedVersion: locator<AudioLocalDataSource>().receivedVersion,
+      wolofGain: (reciterId, surah) async {
+        final catalog = await locator<AudioCatalogDataSource>().load();
+        return catalog.byId(reciterId)?.wolofGains[surah] ?? 0;
+      },
       wolofReleaser: locator<AudioLocalDataSource>().releaseWolof,
       beforePlaying: (reciterId, surah) =>
           locator<RecitationKeeper>().beforePlaying(reciterId, surah),

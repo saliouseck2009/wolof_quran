@@ -57,6 +57,10 @@ List<AudioArchive> archivesFromJson(Object? list) => [
       if (entry is Map) ?_archiveFromJson(entry),
 ];
 
+/// -9 dB and +1.5 dB: our Wolof is already close to the loudest it can be.
+const _minWolofGain = -6;
+const _maxWolofGain = 1;
+
 AudioArchive? _archiveFromJson(Map<dynamic, dynamic> json) {
   final AudioArchiveContent content;
   switch (json['content']) {
@@ -116,6 +120,12 @@ AudioArchive? _archiveFromJson(Map<dynamic, dynamic> json) {
     verseUrl: verseUrl,
     allowVideoExport: json['allowVideoExport'] == true,
     isWithdrawn: json['withdrawn'] == true,
+    wolofGains: {
+      for (final MapEntry(:key, :value) in surahs.entries)
+        if (int.tryParse('$key') case final surah?)
+          if (value case {'wolofGain': final int gain})
+            surah: gain.clamp(_minWolofGain, _maxWolofGain),
+    },
     surahs: {
       for (final MapEntry(:key, :value) in surahs.entries)
         if (int.tryParse('$key') case final surah?

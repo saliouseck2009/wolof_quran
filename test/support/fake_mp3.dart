@@ -70,3 +70,27 @@ Uint8List fakeFoundationMp3({required int frames, int seed = 1}) {
 }
 
 const int fakeFoundationFrameSize = 208;
+
+/// As the files of the other voices of Quran Foundation: 44.1 kHz, stereo, one
+/// frame per bit rate of [kbps], after the frame that gives the length.
+Uint8List fakeStereoMp3(List<int> kbps, {int seed = 1}) {
+  final random = Random(seed);
+  Uint8List frame(int kbps) =>
+      Uint8List(144 * kbps * 1000 ~/ 44100)
+        ..setAll(0, [0xFF, 0xFB, _bitRates.indexOf(kbps) << 4, 0x00]);
+  final info = frame(128)
+    ..setAll(36, ascii.encode('Info'))
+    ..[43] = 1;
+  ByteData.sublistView(info).setUint32(44, kbps.length);
+  final result = BytesBuilder()..add(info);
+  for (final rate in kbps) {
+    final sound = frame(rate);
+    for (var i = 36; i < sound.length; i++) {
+      sound[i] = random.nextInt(255);
+    }
+    result.add(sound);
+  }
+  return result.takeBytes();
+}
+
+const _bitRates = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192];

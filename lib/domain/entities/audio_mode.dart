@@ -30,17 +30,21 @@ const imamSarrId = 'imamsarr';
 /// who never had the recordings of [imamSarrId].
 const wolofArchiveId = 'wolof-imamsarr';
 
-/// The same Wolof, prepared at the format of voices we may not prepare: two
-/// files are only put end to end when they have the same format. Made by
-/// `docs/quiz/recitateurs/preparer.py`, and never offered as a reciter.
-const _wolofSeries = {
-  'husary': '$wolofArchiveId-22k',
-  'minshawi': '$wolofArchiveId-44k',
-  'abdulbasit': '$wolofArchiveId-44k',
-  'alafasy': '$wolofArchiveId-44k',
-  'sudais': '$wolofArchiveId-44k',
-  'shuraym': '$wolofArchiveId-44k',
+/// The voices of Quran Foundation, which we may not prepare.
+const _foundationVoices = {
+  'husary',
+  'minshawi',
+  'abdulbasit',
+  'alafasy',
+  'sudais',
+  'shuraym',
 };
+
+/// The same Wolof, prepared for a voice whose sound has half the samples of
+/// ours: two files are only put end to end when they have as many. Made by
+/// `docs/quiz/recitateurs/preparer.py`, and never offered as a reciter. The
+/// others follow [wolofArchiveId], see `Mp3Joint`.
+const _wolofSeries = {'husary': '$wolofArchiveId-22k'};
 
 /// Every archive that may hold the Wolof alone.
 final Set<String> wolofArchiveIds = {wolofArchiveId, ..._wolofSeries.values};
@@ -52,7 +56,8 @@ String wolofArchiveFor(String reciterId) =>
 /// Whether this voice comes from Quran Foundation: the phone takes each verse
 /// from their site, and their terms say how long it may stay. See
 /// `docs/quiz/PROPOSITION-QURAN-FOUNDATION.md`.
-bool isFoundationVoice(String reciterId) => _wolofSeries.containsKey(reciterId);
+bool isFoundationVoice(String reciterId) =>
+    _foundationVoices.contains(reciterId);
 
 bool isWolofArchive(String archiveId) => wolofArchiveIds.contains(archiveId);
 

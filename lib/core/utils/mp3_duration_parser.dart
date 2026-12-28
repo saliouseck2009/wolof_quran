@@ -125,17 +125,39 @@ class Mp3DurationParser {
         (bytes[offset + 3] & 0x7F);
   }
 
-  /// Find the first valid MPEG audio frame starting from [offset].
+  /// Find the first valid MPEG audio frame starting from [offset]: one that
+  /// another follows, since the end of a former sound may look like a header.
   static _FrameInfo? _findFrame(Uint8List bytes, int offset) {
     final limit = bytes.length - 4;
+    _FrameInfo? alone;
     for (var i = offset; i < limit; i++) {
       if (bytes[i] != 0xFF) continue;
       if ((bytes[i + 1] & 0xE0) != 0xE0) continue;
 
       final header = _parseFrameHeader(bytes, i);
-      if (header != null) return header;
+      if (header == null) continue;
+      final next = i + _frameSize(header, bytes[i + 2]);
+      if (next > limit) return alone ?? header;
+      if (bytes[next] == 0xFF && (bytes[next + 1] & 0xE0) == 0xE0) {
+        final following = _parseFrameHeader(bytes, next);
+        if (following?.mpegVersion == header.mpegVersion &&
+            following?.layer == header.layer &&
+            following?.sampleRate == header.sampleRate) {
+          return header;
+        }
+      }
+      alone ??= header;
     }
-    return null;
+    return alone;
+  }
+
+  static int _frameSize(_FrameInfo frame, int thirdByte) {
+    final padding = (thirdByte >> 1) & 1;
+    if (frame.layer == 3) {
+      return (12000 * frame.bitrateKbps ~/ frame.sampleRate + padding) * 4;
+    }
+    final samples = _samplesPerFrame(frame.mpegVersion, frame.layer);
+    return samples * 125 * frame.bitrateKbps ~/ frame.sampleRate + padding;
   }
 
   /// Parse a 4-byte MPEG frame header at [offset].

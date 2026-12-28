@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/services/verse_completion.dart' show joinedFolder;
+import '../../core/utils/mp3_joint.dart';
 import '../../core/utils/mp3_sound.dart';
 import '../../domain/entities/audio_mode.dart';
 import '../../domain/entities/ayah_audio.dart';
@@ -18,7 +19,8 @@ import '../../domain/entities/ayah_audio.dart';
 ///
 /// The bytes are simply put end to end: `docs/quiz/recitateurs/preparer.py`
 /// gives all the archives one format, without headers, made for that. The files
-/// of Quran Foundation, which we may not prepare, lose their headers here.
+/// of Quran Foundation, which we may not prepare, lose their headers here, and
+/// those in stereo go through [Mp3Joint].
 ///
 /// The files go to the temporary folder and are made again in a moment. Only
 /// the last surahs heard are kept: all of them would take as much room as the
@@ -26,6 +28,14 @@ import '../../domain/entities/ayah_audio.dart';
 class JoinedAudioDataSource {
   static const String _statusFileName = 'files_v1.json';
   static const int _keptSurahs = 3;
+
+  /// The only verses of a voice in stereo, Ash-Shuraym, that have half the
+  /// samples of our Wolof (all 6,236 were looked at): the app holds theirs.
+  static const Set<String> _spares = {
+    '078-040.mp3',
+    '091-014.mp3',
+    '091-015.mp3',
+  };
 
   final Future<Directory> Function() _temporary;
 
@@ -44,11 +54,12 @@ class JoinedAudioDataSource {
 
   /// The verses of [recitation], each followed by the same one of [wolof]. An
   /// introduction, which has no Wolof, stays as it is. [version] tells the
-  /// two archives apart from corrected ones.
+  /// two archives apart from corrected ones. For [wolofGain], see [Mp3Joint].
   Future<List<AyahAudio>> joined(
     List<AyahAudio> recitation,
     List<AyahAudio> wolof, {
     required String version,
+    int wolofGain = 0,
   }) async {
     if (recitation.isEmpty) return recitation;
     final AyahAudio(:reciterId, :surahNumber) = recitation.first;
@@ -71,12 +82,23 @@ class JoinedAudioDataSource {
       reciterId,
       '$surahNumber'.padLeft(3, '0'),
     );
+    final spares = <String, Uint8List>{};
+    for (final (:recitation, :wolof) in sources) {
+      final name = p.basename(recitation);
+      if (wolof == null || !_spares.contains(name)) continue;
+      if (!isFoundationVoice(reciterId)) break;
+      final asset = await rootBundle.load('assets/audio/wolof-22k-$name');
+      spares[name] = Uint8List.sublistView(asset);
+    }
     final files = await _oneAtATime(() async {
       final files = await _joinAside(
         sources,
         folder,
-        version,
+        // The files made before this voice had its own volume are made again.
+        wolofGain == 0 ? version : '$version/$wolofGain',
         hasHeaders: isFoundationVoice(reciterId),
+        wolofGain: wolofGain,
+        spares: spares,
       );
       await _makeRoom(folder);
       return files;
@@ -88,12 +110,14 @@ class JoinedAudioDataSource {
           ayahNumber: audio.ayahNumber,
           reciterId: reciterId,
           localPath: files[index].path,
-          duration: _sum(
-            audio.duration,
-            audio.ayahNumber == 0 || !files[index].hasWolof
-                ? Duration.zero
-                : wolofOf[audio.ayahNumber]!.duration,
-          ),
+          duration: _sum(audio.duration, switch (files[index].wolof) {
+            _Wolof.none => Duration.zero,
+            _Wolof.next => wolofOf[audio.ayahNumber]!.duration,
+            _Wolof.afterRest => _sum(
+              Mp3Joint.rest,
+              wolofOf[audio.ayahNumber]!.duration,
+            ),
+          }),
         ),
     ];
   }
@@ -176,7 +200,11 @@ class JoinedAudioDataSource {
     String folder,
     String version, {
     required bool hasHeaders,
-  }) => Isolate.run(() => _join(sources, folder, version, hasHeaders));
+    required int wolofGain,
+    required Map<String, Uint8List> spares,
+  }) => Isolate.run(
+    () => _join(sources, folder, version, hasHeaders, wolofGain, spares),
+  );
 
   /// Runs in an isolate. A file already made from the same two is kept: the
   /// player may be reading it.
@@ -185,6 +213,8 @@ class JoinedAudioDataSource {
     String folder,
     String version,
     bool hasHeaders,
+    int wolofGain,
+    Map<String, Uint8List> spares,
   ) {
     Directory(folder).createSync(recursive: true);
     final statusFile = File(p.join(folder, _statusFileName));
@@ -212,19 +242,21 @@ class JoinedAudioDataSource {
           target.existsSync() &&
           target.lengthSync() == former[entry.length];
       if (isUpToDate) {
-        files.add((path: target.path, hasWolof: former.last == 1));
+        files.add((path: target.path, wolof: _Wolof.values[former.last]));
         continue;
       }
       var pieces = [for (final part in parts) part.readAsBytesSync()];
-      if (hasHeaders) pieces = _soundOf(pieces, name);
+      var heard = wolof == null ? _Wolof.none : _Wolof.next;
+      if (hasHeaders) {
+        (pieces, heard) = _soundOf(pieces, name, wolofGain, spares[name]);
+      }
       _writeWhole(target, pieces);
-      final hasWolof = wolof != null && pieces.length == 2;
       status[name] = [
         ...entry,
         pieces.fold(0, (sum, piece) => sum + piece.length),
-        hasWolof ? 1 : 0,
+        heard.index,
       ];
-      files.add((path: target.path, hasWolof: hasWolof));
+      files.add((path: target.path, wolof: heard));
     }
 
     // Always written: its date is the last time the surah was heard.
@@ -234,27 +266,44 @@ class JoinedAudioDataSource {
     return files;
   }
 
-  /// What can follow the recitation: the Wolof has no header, and must have
-  /// its format. Otherwise the recitation is heard alone.
-  static List<Uint8List> _soundOf(List<Uint8List> pieces, String name) {
+  /// The recitation and what can follow it: a Wolof of its format, or one that
+  /// takes it. Otherwise it is heard alone.
+  static (List<Uint8List>, _Wolof) _soundOf(
+    List<Uint8List> pieces,
+    String name,
+    int wolofGain,
+    Uint8List? spare,
+  ) {
     final Mp3Sound recitation;
     try {
       recitation = Mp3Sound.read(pieces.first);
     } on FormatException catch (e) {
       log('$name is heard as it is: $e');
-      return [pieces.first];
+      return ([pieces.first], _Wolof.none);
     }
-    if (pieces.length == 1) return [recitation.bytes];
+    // Without its header, a sound whose bit rate changes has a wrong length.
+    final alone = (
+      [recitation.format.kbps == null ? pieces.first : recitation.bytes],
+      _Wolof.none,
+    );
+    if (pieces.length == 1) return alone;
     try {
       final wolof = Mp3Sound.read(pieces.last);
-      if (wolof.format == recitation.format) {
-        return [recitation.bytes, wolof.bytes];
+      if (wolof.format == recitation.format && wolof.format.kbps != null) {
+        return ([recitation.bytes, wolof.bytes], _Wolof.next);
+      }
+      if (Mp3Joint.canJoin(recitation, wolof)) {
+        final joined = Mp3Joint.join(recitation, wolof, gain: wolofGain);
+        return ([joined], _Wolof.afterRest);
+      }
+      if (spare != null && Mp3Sound.read(spare).format == recitation.format) {
+        return ([recitation.bytes, spare], _Wolof.afterRest);
       }
       log('$name is heard alone: ${recitation.format}, then ${wolof.format}');
     } on FormatException catch (e) {
       log('$name is heard alone: $e');
     }
-    return [recitation.bytes];
+    return alone;
   }
 
   /// Under another name first, so that nobody reads half a file.
@@ -292,4 +341,7 @@ class JoinedAudioDataSource {
 }
 
 typedef _Sources = ({String recitation, String? wolof});
-typedef _Joined = ({String path, bool hasWolof});
+typedef _Joined = ({String path, _Wolof wolof});
+
+/// Its index is written in the status of the files.
+enum _Wolof { none, next, afterRest }

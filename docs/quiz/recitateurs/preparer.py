@@ -7,8 +7,9 @@ end to end with the Wolof of the imam. Needs Python 3 and ffmpeg.
   preparer.py wolof --serie 22k 1 36  fichiers/wolof-imamsarr-22k/…, at the format and
                                       the volume of Al-Husary (husary.json)
   preparer.py coller NAME 1 36        fichiers/NAME+wolof/… as the app will do it.
-                                      For Al-Husary, from sources/husary/001001.mp3 …
-                                      to be deleted within a week: their terms
+                                      For the voices of Quran Foundation, from
+                                      sources/husary/001001.mp3 … to be deleted
+                                      within a week: their terms
 
   preparer.py archives NAME 1 36      fichiers/archives/NAME/001.zip …
   preparer.py listes NAME 1 36        fichiers/listes/NAME/001.json …: size, CRC and
@@ -27,7 +28,8 @@ all: an « Info » frame gives the length of its own file, and a player would
 believe it for the two together.
 
 The voices of Quran Foundation are never prepared, nor kept, nor published here:
-the phone takes them from their site. Only our Wolof is made to fit them.
+the phone takes them from their site. Only our Wolof is made to fit Al-Husary; the
+app itself fits it to the five others, which are in stereo (`coller.dart`).
 """
 import argparse
 import json
@@ -81,8 +83,14 @@ LEAD = {"wolof-imamsarr-22k": 0.3}
 # Whose volume, surah by surah, the Wolof takes. Beyond these, it is not followed.
 VOLUME_OF = {"wolof-imamsarr-22k": "husary.json"}
 VOLUMES = (-22.0, -14.0)
-# The Wolof that goes with a voice of Quran Foundation.
+# The Wolof that goes with a voice of Quran Foundation, when it is not the common one.
 SERIES_OF = {"husary": "wolof-imamsarr-22k"}
+# Ash-Shuraym: the app holds the Wolof of these, at the format of Al-Husary.
+SPARES = {(78, 40), (91, 14), (91, 15)}
+# The Wolof takes the volume of the others, surah by surah, in steps of 1.5 dB. It is
+# never made louder than it is: its peaks would be cut. The same sound in both ears
+# counts 3 dB more than in mono, where LOUDNESS is measured.
+GAIN_STEP, IN_STEREO = 1.5, 3.0
 
 
 LOUDNESS = -16.0  # LUFS, close to what the Wolof already has
@@ -240,6 +248,28 @@ def foundation_sound(data):
     return data[size:]
 
 
+def is_foundation(voice):
+    return "verseUrl" in json.loads((HERE / "voix.json").read_text(encoding="utf-8")).get(voice, {})
+
+
+def wolof_gain(voice, surah):
+    """`wolofGain` of the catalogue, see `Mp3Joint` of the app."""
+    level = json.loads((HERE / f"{voice}.json").read_text(encoding="utf-8"))["lufs"][str(surah)]
+    steps = (max(VOLUMES[0], level) - LOUDNESS - IN_STEREO) / GAIN_STEP
+    return min(0, math.floor(steps + 0.5))
+
+
+def join_in_app(voice, surah, ayahs, target):
+    args = []
+    for ayah in ayahs:
+        name = f"{surah:03d}-{ayah:03d}.mp3"
+        wolof = HERE.parents[2] / "assets" / "audio" / f"wolof-22k-{name}" \
+            if voice == "shuraym" and (surah, ayah) in SPARES else OUT / WOLOF / f"{surah:03d}" / name
+        args += [voice_source(voice, surah, ayah), wolof, target / name, wolof_gain(voice, surah)]
+    subprocess.run(["fvm", "dart", "run", HERE / "coller.dart", *map(str, args)],
+                   cwd=HERE.parents[2], check=True)
+
+
 def join(voice, surah, ayahs):
     """What the app does: the bytes of the recitation, then those of the Wolof."""
     target = OUT / f"{voice}+wolof" / f"{surah:03d}"
@@ -249,6 +279,9 @@ def join(voice, surah, ayahs):
             wolof = OUT / SERIES_OF[voice] / f"{surah:03d}" / f"{surah:03d}-{ayah:03d}.mp3"
             (target / wolof.name).write_bytes(
                 foundation_sound(voice_source(voice, surah, ayah).read_bytes()) + wolof.read_bytes())
+        return print(f"{voice}+wolof {surah}: joined", flush=True)
+    if is_foundation(voice):
+        join_in_app(voice, surah, ayahs, target)
         return print(f"{voice}+wolof {surah}: joined", flush=True)
     for path in sorted((OUT / voice / f"{surah:03d}").glob("*.mp3")):
         ayah = int(path.stem[4:])
@@ -328,6 +361,10 @@ def catalogue(online):
                   "surahs": {str(s): {"bytes": made[s],
                                       "version": voice["corrected"].get(str(s), 1)}
                              for s in sorted(made)}}
+        if "verseUrl" in voice and name not in SERIES_OF:
+            for s, surah in entry["surahs"].items():
+                if gain := wolof_gain(name, int(s)):
+                    surah["wolofGain"] = gain
         entries.append(entry)
         print(f"{name}: {len(made)} surahs, {sum(made.values()) / 1e6:.0f} MB")
     ours = {entry["id"] for entry in entries}

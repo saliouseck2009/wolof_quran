@@ -24,6 +24,9 @@ class AudioRepositoryImpl implements AudioRepository {
   final Future<int?> Function(String archiveId, int surahNumber)?
   receivedVersion;
 
+  /// See `AudioArchive.wolofGains`.
+  final Future<int> Function(String reciterId, int surahNumber)? wolofGain;
+
   /// See `AudioLocalDataSource.releaseWolof`.
   final Future<bool> Function(String reciterId, int surahNumber)? wolofReleaser;
 
@@ -33,6 +36,7 @@ class AudioRepositoryImpl implements AudioRepository {
     this.wolofOnlyDataSource,
     this.joinedDataSource,
     this.receivedVersion,
+    this.wolofGain,
     this.wolofReleaser,
     this.beforePlaying,
   });
@@ -134,6 +138,7 @@ class AudioRepositoryImpl implements AudioRepository {
     return joined.joined(
       own,
       wolof,
+      wolofGain: await wolofGain?.call(reciterId, surahNumber) ?? 0,
       version: [
         for (final id in [reciterId, wolofArchiveFor(reciterId)])
           await receivedVersion?.call(id, surahNumber) ?? 0,
