@@ -8,6 +8,7 @@ import 'package:wolof_quran/presentation/views/reminders/reminder_favorites_page
 import 'package:wolof_quran/presentation/views/reminders/reminder_feed_page.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_invocations.dart';
 import 'package:wolof_quran/presentation/views/reminders/reminder_share_page.dart';
+import 'package:wolof_quran/presentation/views/reminders/reminder_widgets.dart';
 import 'package:wolof_quran/presentation/widgets/reminder_home_entry.dart';
 
 import '../../support/reminders/reminder_fakes.dart';
@@ -99,6 +100,99 @@ void main() {
       await tester.pumpAndSettle();
       expect(repository.kept, isEmpty);
       expect(find.text('Garder'), findsOneWidget);
+    });
+
+    testWidgets(
+      'removed in « Mes rappels », the card says it on the way back',
+      (tester) async {
+        final repository = FakeReminderRepository(
+          reminders: const [reminder945],
+          kept: {'r-094-005'},
+        );
+        await tester.pumpWidget(
+          reminderApp(
+            ReminderFeedPage(
+              services: fakeReminderServices(repository: repository),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Gardé'), findsOneWidget);
+        await tester.tap(find.byTooltip('Mes rappels'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Retirer de Mes rappels'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+        expect(find.text('Gardé'), findsNothing);
+        expect(find.text('Garder'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a long text scrolls, then the same gesture changes card', (
+      tester,
+    ) async {
+      await narrow(tester);
+      final long = longestReminder();
+      await tester.pumpWidget(
+        reminderApp(
+          ReminderFeedPage(
+            services: fakeReminderServices(
+              repository: FakeReminderRepository(
+                reminders: [long, reminder2152],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Future<void> swipe(Finder text, double by) async {
+        await tester.fling(text, Offset(0, by), 800);
+        await tester.pumpAndSettle();
+      }
+
+      final text = find.byType(ReminderCardScroll);
+      final start = tester.getTopLeft(find.text(long.title)).dy;
+      await swipe(text, -200);
+      // Still the long one, further down.
+      expect(tester.getTopLeft(find.text(long.title)).dy, lessThan(start));
+
+      var swipes = 0;
+      while (find.text(reminder2152.title).evaluate().isEmpty) {
+        expect(++swipes, lessThan(40));
+        await swipe(text, -200);
+      }
+      expect(find.text(long.title), findsNothing);
+      await swipe(text, 200);
+      expect(find.text(long.title), findsOneWidget);
+    });
+
+    testWidgets('a short drag past the end of a long text comes back', (
+      tester,
+    ) async {
+      await narrow(tester);
+      final long = longestReminder();
+      await tester.pumpWidget(
+        reminderApp(
+          ReminderFeedPage(
+            services: fakeReminderServices(
+              repository: FakeReminderRepository(
+                reminders: [long, reminder2152],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final text = find.byType(ReminderCardScroll);
+      final before = tester.getTopLeft(find.text(long.title));
+      await tester.timedDrag(
+        text,
+        const Offset(0, 60),
+        const Duration(seconds: 1),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text(long.title)), before);
     });
 
     testWidgets('a recitation that cannot be had says so; leaving the feed '

@@ -326,7 +326,7 @@ class _ReminderFeedCardState extends State<ReminderFeedCard> {
             children: [
               Expanded(
                 child: LayoutBuilder(
-                  builder: (context, constraints) => SingleChildScrollView(
+                  builder: (context, constraints) => ReminderCardScroll(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                       24,
                       12,

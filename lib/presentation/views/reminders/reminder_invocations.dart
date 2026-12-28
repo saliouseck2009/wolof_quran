@@ -424,7 +424,7 @@ class _ReminderInvocationCardState extends State<ReminderInvocationCard> {
       children: [
         Expanded(
           child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
+            builder: (context, constraints) => ReminderCardScroll(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
               child: ConstrainedBox(
                 constraints: BoxConstraints(

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show Drag;
 import 'package:flutter/material.dart';
 
 import '../../../core/navigation/surah_detail_arguments.dart';
@@ -146,6 +147,64 @@ class ReminderRoundAction extends StatelessWidget {
   );
 }
 
+/// The text of a card in a vertical pager. A text longer than the screen
+/// scrolls first; the same gesture past its end then moves the pager, as it
+/// does on a short card.
+class ReminderCardScroll extends StatefulWidget {
+  const ReminderCardScroll({
+    super.key,
+    required this.padding,
+    required this.child,
+  });
+
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  @override
+  State<ReminderCardScroll> createState() => _ReminderCardScrollState();
+}
+
+class _ReminderCardScrollState extends State<ReminderCardScroll> {
+  /// The gesture handed over to the pager, until the finger is lifted.
+  Drag? _pagerDrag;
+
+  bool _onScroll(ScrollNotification notification) {
+    if (notification case OverscrollNotification(
+      :final overscroll,
+      dragDetails: final details?,
+    )) {
+      _pagerDrag ??= Scrollable.maybeOf(context)?.position.drag(
+        DragStartDetails(globalPosition: details.globalPosition),
+        () => _pagerDrag = null,
+      );
+      _pagerDrag?.update(
+        DragUpdateDetails(
+          globalPosition: details.globalPosition,
+          delta: Offset(0, -overscroll),
+          primaryDelta: -overscroll,
+        ),
+      );
+    } else if (notification is ScrollEndNotification) {
+      _pagerDrag?.end(notification.dragDetails ?? DragEndDetails());
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollConfiguration(
+    behavior: ScrollConfiguration.of(context).copyWith(overscroll: false),
+    child: NotificationListener<ScrollNotification>(
+      onNotification: _onScroll,
+      child: SingleChildScrollView(
+        // The bounce of an iPhone would keep the gesture for itself.
+        physics: const ClampingScrollPhysics(),
+        padding: widget.padding,
+        child: widget.child,
+      ),
+    ),
+  );
+}
+
 /// The heart: keeps or un-keeps a card, starting from its saved state.
 class ReminderKeepAction extends StatefulWidget {
   const ReminderKeepAction({
@@ -167,11 +226,16 @@ class _ReminderKeepActionState extends State<ReminderKeepAction> {
   bool? _kept;
 
   @override
-  void initState() {
-    super.initState();
-    widget.services.repository.isKept(widget.card.id).then((kept) {
-      if (mounted) setState(() => _kept = kept);
-    });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Read again on the way back from another page: « Mes rappels » may have
+    // removed the card.
+    if (ModalRoute.isCurrentOf(context) ?? true) _read();
+  }
+
+  Future<void> _read() async {
+    final kept = await widget.services.repository.isKept(widget.card.id);
+    if (mounted && kept != _kept) setState(() => _kept = kept);
   }
 
   Future<void> _toggle() async {
