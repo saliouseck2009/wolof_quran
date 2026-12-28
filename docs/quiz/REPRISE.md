@@ -76,7 +76,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - **Les trois états du lecteur suivent les maquettes de Saliou** (demande du 28/12) : panneau vert collé en bas, plein écran avec un anneau d'un trait par verset, pastille en bas à gauche. Le son n'a pas changé. Vu sur l'émulateur : clair, sombre, arabe, paysage, textes à 160 %, sourate de 286 versets.
 - Où c'est : `player_parts.dart` (couleurs, barre, boutons communs), `verse_ring.dart`, `surah_mini_player_overlay.dart`, `surah_fullscreen_player.dart`. L'état du lecteur a maintenant `verseNumber` (0 : introduction).
 - Choix faits sans maquette, à valider : au-delà de 60 versets, l'anneau est un seul trait qui avance ; « Introduction » remplace le numéro avant le premier verset ; la pastille n'a plus de ✕ (on ferme depuis le panneau) et passe à droite en arabe ; sur Android, la bande du bas prend le vert du panneau (`bottom_edge.dart`).
-- **Pas encore dans « Quiz TEST » sur les téléphones**, qui a l'ancien lecteur. Le cahier de test décrit encore l'ancien (`p9`, `w6`, `a6`, `c2`, dessin `lecteur`) : à reprendre en même temps que l'installation.
+- **« Quiz TEST » avec ce lecteur installée le 28/12 à 22 h 33** sur l'iPhone 13 et le Galaxy A16. Cahier de test : partie « Le nouveau lecteur » (`l1` à `l4`), `w9` remplace `w6`, images et mots du lecteur refaits. Prochaine étape : lire ses résultats.
 
 ### 28/12/2026 (soir) · Claude Code (Opus 5.6) · Q5, « Quiz TEST » avec les six voix
 
