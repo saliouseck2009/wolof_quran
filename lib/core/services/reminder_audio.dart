@@ -8,7 +8,7 @@ import 'audio_coordinator.dart';
 import 'quiz_recitation_player.dart';
 import 'tafsir_verse_player.dart';
 
-/// Sound of the reminders and invocations: the Basfar recitation of a
+/// Sound of the reminders and invocations: the recitation of a
 /// passage, and the Wolof tafsir of its verses.
 ///
 /// Both play on the quiz player through the [AudioCoordinator], so the

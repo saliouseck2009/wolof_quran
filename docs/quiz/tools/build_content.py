@@ -222,7 +222,7 @@ packs = {
     'memorisation': {'versets': index},
     'rappels': {'rappels': rap},
     'invocations': {'invocations': dua},
-    'audio': {'recitateurs': L('audio/recitateurs.json'), 'lots': L('audio/packs-basfar.json'), 'tailles_basfar_32': L('audio/basfar-32-tailles.json')},
+    'audio': {'lots': L('audio/lots.json'), 'tailles_husary': L('audio/husary-tailles.json')},
 }
 # --- aucun texte oublié en anglais : à côté d'un texte français affiché, il y a son anglais (`note` et
 # `note_en`, `fr` et `en`). Les écrans sont déjà contrôlés un par un dans `traduire`. Un nouveau champ est

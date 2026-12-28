@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-27T21:55:25",
+ "genere_le": "2026-12-28T11:36:00",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -12,20 +12,20 @@
  "packs": [
   {
    "id": "regles",
-   "version": "a705d08c1a71",
-   "fichier": "packs/regles-a705d08c1a71.json.gz",
-   "sha256_json": "a705d08c1a7167b5445af010fdb9c85c2b250898479599ed6264fc026a14fb5d",
-   "octets_gz": 838,
+   "version": "f7c525ba265e",
+   "fichier": "packs/regles-f7c525ba265e.json.gz",
+   "sha256_json": "f7c525ba265eca3a8ee49ab44c2cd5763de40c50d14af8f10242ace41eb3b7bb",
+   "octets_gz": 840,
    "octets_json": 1879,
    "requis_des_vague": 0
   },
   {
    "id": "textes",
-   "version": "f6a0d643c656",
-   "fichier": "packs/textes-f6a0d643c656.json.gz",
-   "sha256_json": "f6a0d643c656e1e9922176d06c5ad201b95ad1f745ff91e00fb63cb7ef24e14a",
-   "octets_gz": 26123,
-   "octets_json": 89231,
+   "version": "81fe0bc356e3",
+   "fichier": "packs/textes-81fe0bc356e3.json.gz",
+   "sha256_json": "81fe0bc356e3c2141893144d196e3f9c96de641e676c71551c433c761aefbfcf",
+   "octets_gz": 26193,
+   "octets_json": 89313,
    "requis_des_vague": 0
   },
   {
@@ -93,13 +93,13 @@
   },
   {
    "id": "audio",
-   "version": "613e046a655d",
-   "fichier": "packs/audio-613e046a655d.json.gz",
-   "sha256_json": "613e046a655d838ffa3a08aaf280b600dc71440b75aa1150d4ff78bf620f3e25",
-   "octets_gz": 46870,
-   "octets_json": 147844,
+   "version": "4bf236433609",
+   "fichier": "packs/audio-4bf236433609.json.gz",
+   "sha256_json": "4bf236433609a7082ca5ace5bc2bfcdce9ed1b5c672afeac2e0a1d15354932fd",
+   "octets_gz": 50376,
+   "octets_json": 144950,
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261227-2364952a"
+ "version_contenu": "20261228-3cbea9f7"
 }

@@ -106,7 +106,7 @@ class DevineAudioController {
       var cached = 0;
       for (final key in keys) {
         final expected = source.expectedBytes['${key.surah}:${key.ayah}'];
-        final file = await cache.find(key, expectedBytes: expected);
+        final file = await cache.find(key);
         if (file == null) continue;
         cached++;
         downloaded += expected ?? await file.length();
@@ -126,10 +126,7 @@ class DevineAudioController {
     final result = <String>[];
     for (var ayah = item.link.ayah; ayah <= item.link.ayahEnd; ayah++) {
       final key = _key(item.link.surah, ayah);
-      final file = await cache.find(
-        key,
-        expectedBytes: source.expectedBytes['${key.surah}:$ayah'],
-      );
+      final file = await cache.find(key);
       if (file == null) return null;
       result.add(file.path);
     }

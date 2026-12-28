@@ -71,10 +71,9 @@ void main() {
           dio: Dio()..httpClientAdapter = _SilentAdapter(),
         ),
         cache: cache,
-        reciterId: 'basfar',
-        bitrateKbps: 32,
-        primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
-        fallbackUrl: 'https://islamic.test/{N}.mp3',
+        reciterId: 'husary',
+        bitrateKbps: 64,
+        addressOf: (surah, ayah) async => 'https://recitation.test/$surah.mp3',
         expectedBytes: const {},
       );
       final downloads = <String>[];

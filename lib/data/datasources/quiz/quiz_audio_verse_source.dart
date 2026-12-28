@@ -1,33 +1,17 @@
 import 'dart:io';
 
-import 'package:quran/quran.dart' as quran;
-
 import 'quiz_audio_cache.dart';
 import 'quiz_audio_download_client.dart';
 
-/// Quran-wide one-based verse number used by Islamic Network.
-int globalVerseNumber(int surah, int ayah) {
-  if (surah < 1 ||
-      surah > 114 ||
-      ayah < 1 ||
-      ayah > quran.getVerseCount(surah)) {
-    throw RangeError('Invalid verse $surah:$ayah');
-  }
-  var result = ayah;
-  for (var previous = 1; previous < surah; previous++) {
-    result += quran.getVerseCount(previous);
-  }
-  return result;
-}
-
+/// The recitation of the quiz, verse by verse: from the phone, or from the
+/// address Quran Foundation gives. No other site is tried.
 class QuizAudioVerseSource {
   QuizAudioVerseSource({
     required this.client,
     required this.cache,
     required this.reciterId,
     required this.bitrateKbps,
-    required this.primaryUrl,
-    required this.fallbackUrl,
+    required this.addressOf,
     required this.expectedBytes,
   });
 
@@ -35,43 +19,29 @@ class QuizAudioVerseSource {
   final QuizAudioCache cache;
   final String reciterId;
   final int bitrateKbps;
-  final String primaryUrl;
-  final String fallbackUrl;
+
+  /// Null for a verse that was taken away.
+  final Future<String?> Function(int surah, int ayah) addressOf;
+
+  /// Only to announce a size before anything comes.
   final Map<String, int> expectedBytes;
 
   Future<File?> verse(int surah, int ayah) async {
-    final number = globalVerseNumber(surah, ayah);
     final key = QuizAudioKey(
       reciterId: reciterId,
       bitrateKbps: bitrateKbps,
       surah: surah,
       ayah: ayah,
     );
-    final expected = expectedBytes['$surah:$ayah'];
-    final cached = await cache.find(key, expectedBytes: expected);
+    final cached = await cache.find(key);
     if (cached != null) return cached;
-
-    if (expected != null) {
-      try {
-        final url = primaryUrl.replaceAll(
-          '{SSSAAA}',
-          '${surah.toString().padLeft(3, '0')}${ayah.toString().padLeft(3, '0')}',
-        );
-        final download = await client.download(Uri.parse(url));
-        return await cache.store(
-          key,
-          download,
-          source: 'everyayah',
-          expectedBytes: expected,
-        );
-      } catch (_) {
-        // The alternate CDN uses its own declared file size.
-      }
-    }
     try {
-      final url = fallbackUrl.replaceAll('{N}', '$number');
+      final url = await addressOf(surah, ayah);
+      if (url == null) return null;
       final download = await client.download(Uri.parse(url));
-      return await cache.store(key, download, source: 'islamic_network');
+      await cache.store(key, download, source: url);
+      // Its voice may have been taken away while it was on its way.
+      return await cache.find(key);
     } catch (_) {
       return null;
     }

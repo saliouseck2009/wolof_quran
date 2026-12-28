@@ -262,7 +262,7 @@ class _ReminderKeepActionState extends State<ReminderKeepAction> {
   }
 }
 
-/// « Écouter » / « Arrêter »: the Basfar recitation of the card.
+/// « Écouter » / « Arrêter »: the recitation of the card.
 class ReminderListenButton extends StatelessWidget {
   const ReminderListenButton({
     super.key,

@@ -9,8 +9,8 @@ import 'package:wolof_quran/data/datasources/quiz/quiz_schema.dart';
 import '../../../support/quiz/test_database.dart';
 
 const key = QuizAudioKey(
-  reciterId: 'basfar',
-  bitrateKbps: 32,
+  reciterId: 'husary',
+  bitrateKbps: 64,
   surah: 1,
   ayah: 1,
 );

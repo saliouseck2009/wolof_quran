@@ -141,7 +141,7 @@ class QuizAudioPrepPage extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               texts.of(QuizTextKeys.audioPrepRecitation, {
-                'recitateur': 'Basfar',
+                'recitateur': texts.of(QuizTextKeys.reglagesRecitateurDefaut),
               }),
               textAlign: TextAlign.center,
               style: QuizTextStyles.poppins(size: 13, color: c.inkSecondary),

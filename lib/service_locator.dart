@@ -88,6 +88,7 @@ import 'core/services/quiz_recitation_player.dart';
 import 'core/services/audio_download_queue_service.dart';
 import 'core/services/quran_audio_handler.dart';
 import 'core/services/reading_reminder_service.dart';
+import 'data/datasources/quiz/quiz_recitations.dart';
 import 'data/datasources/recitation_keeper.dart';
 import 'data/datasources/recitation_service_data_source.dart';
 import 'data/datasources/remote_config_service.dart';
@@ -1074,23 +1075,27 @@ Future<void> initializeQuizAudioDownloads() async {
   final content = await store.readCurrent();
   if (content == null || !content.packIds.contains('audio')) return;
   final pack = await store.readPack(content.contentVersion, 'audio');
-  final reciters = (pack['recitateurs'] as List).cast<Map<String, dynamic>>();
-  final basfar = reciters.firstWhere((item) => item['id'] == 'basfar');
-  final lengths = (pack['tailles_basfar_32'] as Map).map(
-    (key, value) => MapEntry('$key', value as int),
-  );
+  final lengths = QuizRecitations.sizesIn(pack);
   final support = await getApplicationSupportDirectory();
+  final keeper = locator<RecitationKeeper>();
+  final recitations = QuizRecitations(
+    keeper: keeper,
+    service: locator<RecitationServiceDataSource>(),
+    catalog: locator<AudioCatalogDataSource>(),
+    chosenJuz: () async =>
+        (await locator<QuizSettingsRepository>().settings()).downloadedJuz,
+  );
   final cache = QuizAudioCache(
     database: await locator<DatabaseHelper>().database,
     directory: Directory(p.join(support.path, _quizAudioFolder)),
+    isAllowed: recitations.isAllowed,
   );
   final source = QuizAudioVerseSource(
     client: QuizAudioDownloadClient(),
     cache: cache,
-    reciterId: 'basfar',
-    bitrateKbps: 32,
-    primaryUrl: basfar['modele_url_quiz'] as String,
-    fallbackUrl: basfar['modele_url_secours'] as String,
+    reciterId: QuizRecitations.reciterId,
+    bitrateKbps: QuizRecitations.bitrateKbps,
+    addressOf: recitations.addressOf,
     expectedBytes: lengths,
   );
   locator.registerSingleton<QuizAudioCache>(cache);
@@ -1109,13 +1114,24 @@ Future<void> initializeQuizAudioDownloads() async {
     juz: QuizAudioLotRefs.juzLots(pack),
     settings: locator<QuizSettingsRepository>(),
     expectedBytes: lengths,
-    reciterId: 'basfar',
-    bitrateKbps: 32,
+    reciterId: QuizRecitations.reciterId,
+    bitrateKbps: QuizRecitations.bitrateKbps,
+    isOffered: (surah, ayah) async =>
+        await recitations.addressOf(surah, ayah) != null,
+    applyKeeping: keeper.sweep,
   );
   locator.registerSingleton<QuizAudioStorageRepository>(storage);
-  final settings = await locator<QuizSettingsRepository>().settings();
-  if (!settings.keepListenedVerses) await storage.removeListenedVerses();
-  await queue.start();
+  recitations
+    ..cache = cache
+    ..fetchChosen = () async {
+      final settings = await locator<QuizSettingsRepository>().settings();
+      final rules = await locator<QuizRulesRepository>().rules();
+      await storage.fetchChosen(
+        wifiOnly: settings.wifiOnly(rules.audioWifiOnlyByDefault),
+      );
+    };
+  // What is too old does not wait for the downloads, which can be long.
+  await Future.wait([keeper.add(recitations), queue.start()]);
 }
 
 bool _wasAwake = false;

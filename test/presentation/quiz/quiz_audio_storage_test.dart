@@ -55,7 +55,7 @@ class FakeAudioStorage implements QuizAudioStorageRepository {
   }
 
   @override
-  Future<int> removeListenedVerses() async => ++removedListened;
+  Future<void> removeListenedVerses() async => removedListened++;
 
   @override
   Future<void> clear() async {
@@ -109,14 +109,14 @@ void main() {
     await pumpUntilFound(tester, find.text('Réglages du quiz'));
   }
 
-  testWidgets('FunReglages: « Récitation » with Basfar and « Gérer »', (
+  testWidgets('FunReglages: « Récitation » with Al-Husary and « Gérer »', (
     tester,
   ) async {
     await openSettings(tester);
 
     expect(find.text('RÉCITATION DANS LES JEUX'), findsOneWidget);
     expect(
-      find.text("Abdallah Basfar · d'autres récitateurs bientôt"),
+      find.text("Mahmoud Khalil Al-Husary · d'autres récitateurs bientôt"),
       findsOneWidget,
     );
     expect(find.text('Changer'), findsOneWidget, reason: 'the moment only');
@@ -153,6 +153,18 @@ void main() {
     expect(storage.wifiCalls, [false]);
 
     await tester.ensureVisible(switchOf('storage-keep'));
+    await tester.pumpAndSettle();
+    await tester.tap(switchOf('storage-keep'));
+    await settle(tester);
+    expect(h.settings.value.keepListenedVerses, isTrue);
+    expect(storage.removedListened, 0);
+    // The page reads its files again before the next tap.
+    for (var i = 0; i < 20; i++) {
+      if (tester.widget<Switch>(switchOf('storage-keep')).value) break;
+      await settle(tester);
+    }
+    await tester.ensureVisible(switchOf('storage-keep'));
+    await tester.pumpAndSettle();
     await tester.tap(switchOf('storage-keep'));
     await settle(tester);
     expect(h.settings.value.keepListenedVerses, isFalse);
@@ -237,7 +249,7 @@ void main() {
     await pumpUntilFound(tester, find.text('Juz 28 pas encore téléchargé'));
     await tester.pumpAndSettle();
     expect(
-      find.text('15,0 Mo · 200 versets · Abdallah Basfar'),
+      find.text('15,0 Mo · 200 versets · Mahmoud Khalil Al-Husary'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('juz-later')));
@@ -248,7 +260,7 @@ void main() {
     await pumpUntilFound(tester, find.text('Juz 29 téléchargé en partie'));
     await tester.pumpAndSettle();
     expect(
-      find.text('11,0 Mo · 150 versets · Abdallah Basfar'),
+      find.text('11,0 Mo · 150 versets · Mahmoud Khalil Al-Husary'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('juz-download')));

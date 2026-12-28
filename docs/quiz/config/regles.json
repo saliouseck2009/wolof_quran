@@ -27,5 +27,5 @@
   "maitrise": {"versets_par_etape": 7, "mots_par_etape": 90, "propositions": 4, "propositions_verset_long": 3, "verset_long_mots": 30, "confirmation_max": 20, "entretien_jours": [30, 90, 180], "entretien_max": 10, "sourates_par_groupe": 6},
   "badges": {"une_semaine": 7, "defi_reussi": 10, "memoire_solide": 20, "un_mois": [15, 30], "demi_collection": 57, "champion_duel": 5},
   "rappel_heures": {"fajr": "06:30", "midi": "13:00", "soir": "20:30"},
-  "audio": {"recitateur_defaut": "basfar", "recitateurs_actifs": ["basfar"], "telechargements_paralleles": 4, "premiere_partie_extraits": 10, "wifi_seulement_par_defaut": true}
+  "audio": {"recitateur_defaut": "husary", "recitateurs_actifs": ["husary"], "telechargements_paralleles": 4, "premiere_partie_extraits": 10, "wifi_seulement_par_defaut": true}
 }

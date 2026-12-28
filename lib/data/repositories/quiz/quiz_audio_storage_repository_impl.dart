@@ -9,13 +9,8 @@ import '../../datasources/quiz/quiz_audio_download_queue.dart';
 class QuizAudioLotRefs {
   final String level;
   final List<String> refs;
-  final int bytes;
 
-  const QuizAudioLotRefs({
-    required this.level,
-    required this.refs,
-    required this.bytes,
-  });
+  const QuizAudioLotRefs({required this.level, required this.refs});
 
   /// The `devine-…` entries of the pack's `lots`, in pack order.
   static List<QuizAudioLotRefs> devineLots(Map<String, dynamic> pack) =>
@@ -36,7 +31,6 @@ class QuizAudioLotRefs {
         QuizAudioLotRefs(
           level: level('${lot['id']}'),
           refs: (lot['refs'] as List).cast<String>(),
-          bytes: (lot['octets_mp3_32'] as num?)?.toInt() ?? 0,
         ),
   ];
 }
@@ -51,7 +45,15 @@ class QuizAudioStorageRepositoryImpl implements QuizAudioStorageRepository {
     required this.bitrateKbps,
     this.juz = const [],
     this.settings,
+    this.isOffered,
+    this.applyKeeping,
   });
+
+  /// Whether a verse still exists in the voice. It does, when null.
+  final Future<bool> Function(int surah, int ayah)? isOffered;
+
+  /// See `RecitationKeeper.sweep`.
+  final Future<void> Function()? applyKeeping;
 
   final QuizAudioCache cache;
   final QuizAudioDownloadQueue queue;
@@ -76,18 +78,15 @@ class QuizAudioStorageRepositoryImpl implements QuizAudioStorageRepository {
     };
     final requested = (await settings?.settings())?.downloadedJuz ?? const {};
     final wifi = await queue.hasWifi();
-    QuizAudioLot stateOf(QuizAudioLotRefs lot) {
-      final present = lot.refs.where(cached.containsKey).toList();
-      final total = lot.refs.fold<int>(
-        0,
-        (sum, ref) => sum + (expectedBytes[ref] ?? 0),
-      );
+    Future<QuizAudioLot> stateOf(QuizAudioLotRefs lot) async {
+      final refs = await _offered(lot);
+      final present = refs.where(cached.containsKey).toList();
       final waitsForWifi = pending[lot.level];
       return QuizAudioLot(
         level: lot.level,
-        verseCount: lot.refs.length,
+        verseCount: refs.length,
         cachedVerses: present.length,
-        totalBytes: total > 0 ? total : lot.bytes,
+        totalBytes: refs.fold(0, (sum, ref) => sum + (expectedBytes[ref] ?? 0)),
         cachedBytes: present.fold(0, (sum, ref) => sum + cached[ref]!),
         pending: waitsForWifi != null,
         waitingWifi: waitsForWifi == true && !wifi,
@@ -95,13 +94,38 @@ class QuizAudioStorageRepositoryImpl implements QuizAudioStorageRepository {
       );
     }
 
+    // Nothing is left of them when the voice was taken away.
+    Future<List<QuizAudioLot>> statesOf(List<QuizAudioLotRefs> lots) async => [
+      for (final lot in lots)
+        if (await stateOf(lot) case final state when state.verseCount > 0)
+          state,
+    ];
+
     return QuizAudioStorageState(
       usedBytes: await cache.usedBytes(),
-      lots: lots.map(stateOf).toList(),
-      juz: juz.map(stateOf).toList(),
+      lots: await statesOf(lots),
+      juz: await statesOf(juz),
       online: await queue.isOnline(),
       wifi: wifi,
     );
+  }
+
+  Future<List<String>> _offered(QuizAudioLotRefs lot) async => [
+    for (final ref in lot.refs)
+      if (await _isOffered(ref)) ref,
+  ];
+
+  Future<bool> _isOffered(String ref) async {
+    final [surah, ayah] = ref.split(':').map(int.parse).toList();
+    return await isOffered?.call(surah, ayah) ?? true;
+  }
+
+  /// Fetches what is missing of the juz downloaded on purpose.
+  Future<void> fetchChosen({required bool wifiOnly}) async {
+    final chosen = (await settings?.settings())?.downloadedJuz ?? const {};
+    for (final number in chosen) {
+      await downloadJuz(number, wifiOnly: wifiOnly);
+    }
   }
 
   static const String _juzPurpose = 'juz';
@@ -125,7 +149,7 @@ class QuizAudioStorageRepositoryImpl implements QuizAudioStorageRepository {
     );
     await queue.enqueueGroup(
       keys: [
-        for (final ref in lot.refs)
+        for (final ref in await _offered(lot))
           if (!cached.containsKey(ref))
             QuizAudioKey(
               reciterId: reciterId,
@@ -148,18 +172,7 @@ class QuizAudioStorageRepositoryImpl implements QuizAudioStorageRepository {
   }
 
   @override
-  Future<int> removeListenedVerses() async {
-    final kept = (await settings?.settings())?.downloadedJuz ?? const {};
-    return cache.removeExcept(
-      {
-        for (final lot in lots) ...lot.refs,
-        for (final lot in juz)
-          if (kept.any((number) => lot.level == _juzId(number))) ...lot.refs,
-      },
-      reciterId: reciterId,
-      bitrateKbps: bitrateKbps,
-    );
-  }
+  Future<void> removeListenedVerses() async => applyKeeping?.call();
 
   @override
   Future<void> clear() async {

@@ -23,13 +23,26 @@ class QuizAudioKey {
   String get fileName => '${reciterId}_${bitrateKbps}_${surah}_$ayah.mp3';
 }
 
+/// A file of the cache: where it came from, and when.
+typedef QuizAudioEntry = ({QuizAudioKey key, String source, DateTime arrived});
+
 class QuizAudioCache {
-  QuizAudioCache({required this.database, required this.directory});
+  QuizAudioCache({
+    required this.database,
+    required this.directory,
+    this.isAllowed,
+    DateTime Function() now = DateTime.now,
+  }) : _now = now;
 
   final Database database;
   final Directory directory;
 
-  Future<File?> find(QuizAudioKey key, {int? expectedBytes}) async {
+  /// Whether a file may still be heard: see `QuizRecitations`. It is deleted
+  /// otherwise.
+  final Future<bool> Function(QuizAudioEntry entry)? isAllowed;
+  final DateTime Function() _now;
+
+  Future<File?> find(QuizAudioKey key) async {
     final rows = await database.query(
       QuizSchema.audioCache,
       where: 'cache_key = ?',
@@ -38,29 +51,61 @@ class QuizAudioCache {
     );
     if (rows.isEmpty) return null;
     final file = File(p.join(directory.path, key.fileName));
-    final storedBytes = rows.single['bytes'] as int;
-    final source = rows.single['source'] as String;
-    final validLength = source == 'everyayah'
-        ? (expectedBytes ?? storedBytes)
-        : storedBytes;
-    if (!await _validFile(file, validLength)) {
+    if (!await _validFile(file, rows.single['bytes'] as int) ||
+        !await (isAllowed?.call(_entry(rows.single)) ?? Future.value(true))) {
       await _remove(key, file);
       return null;
     }
     await database.update(
       QuizSchema.audioCache,
-      {'last_used_at': DateTime.now().millisecondsSinceEpoch},
+      {'last_used_at': _now().millisecondsSinceEpoch},
       where: 'cache_key = ?',
       whereArgs: [key.value],
     );
     return file;
   }
 
+  static QuizAudioEntry _entry(Map<String, Object?> row) => (
+    key: QuizAudioKey(
+      reciterId: row['reciter_id'] as String,
+      bitrateKbps: row['bitrate_kbps'] as int,
+      surah: row['surah'] as int,
+      ayah: row['ayah'] as int,
+    ),
+    source: row['source'] as String,
+    arrived: DateTime.fromMillisecondsSinceEpoch(row['verified_at'] as int),
+  );
+
+  Future<bool> isEmpty() async =>
+      (await database.query(QuizSchema.audioCache, limit: 1)).isEmpty;
+
+  /// Deletes what [isAllowed] refuses, and returns it.
+  Future<List<QuizAudioEntry>> sweep() async {
+    final removed = <QuizAudioEntry>[];
+    for (final row in await database.query(QuizSchema.audioCache)) {
+      final entry = _entry(row);
+      if (await (isAllowed?.call(entry) ?? Future.value(true))) continue;
+      // It may have come again while the server was asked.
+      final deleted = await database.delete(
+        QuizSchema.audioCache,
+        where: 'cache_key = ? AND verified_at = ?',
+        whereArgs: [entry.key.value, row['verified_at']],
+      );
+      if (deleted == 0) continue;
+      await _remove(
+        entry.key,
+        File(p.join(directory.path, entry.key.fileName)),
+      );
+      removed.add(entry);
+    }
+    return removed;
+  }
+
+  /// [source] is the address of the file.
   Future<File> store(
     QuizAudioKey key,
     QuizAudioDownload download, {
     required String source,
-    int? expectedBytes,
   }) async {
     final declared = download.declaredLength;
     final bytes = download.bytes;
@@ -69,9 +114,8 @@ class QuizAudioCache {
         !contentType.startsWith('audio/') ||
         bytes.isEmpty ||
         !_hasMp3Header(bytes) ||
-        (expectedBytes != null && bytes.length != expectedBytes) ||
-        (source == 'islamic_network' &&
-            (declared == null || declared != bytes.length))) {
+        declared == null ||
+        declared != bytes.length) {
       throw const FormatException('Invalid audio file');
     }
     await directory.create(recursive: true);
@@ -80,7 +124,7 @@ class QuizAudioCache {
     try {
       await temp.writeAsBytes(bytes, flush: true);
       await temp.rename(file.path);
-      final now = DateTime.now().millisecondsSinceEpoch;
+      final now = _now().millisecondsSinceEpoch;
       await database.insert(QuizSchema.audioCache, {
         'cache_key': key.value,
         'reciter_id': key.reciterId,
@@ -122,33 +166,6 @@ class QuizAudioCache {
       for (final row in rows)
         '${row['surah']}:${row['ayah']}': row['bytes'] as int,
     };
-  }
-
-  /// Deletes the cached verses of [reciterId] at [bitrateKbps] that are
-  /// not in [keep] (`surah:ayah`).
-  Future<int> removeExcept(
-    Set<String> keep, {
-    required String reciterId,
-    required int bitrateKbps,
-  }) async {
-    final cached = await entries(
-      reciterId: reciterId,
-      bitrateKbps: bitrateKbps,
-    );
-    var removed = 0;
-    for (final ref in cached.keys) {
-      if (keep.contains(ref)) continue;
-      final parts = ref.split(':');
-      final key = QuizAudioKey(
-        reciterId: reciterId,
-        bitrateKbps: bitrateKbps,
-        surah: int.parse(parts[0]),
-        ayah: int.parse(parts[1]),
-      );
-      await _remove(key, File(p.join(directory.path, key.fileName)));
-      removed++;
-    }
-    return removed;
   }
 
   Future<void> clear() async {

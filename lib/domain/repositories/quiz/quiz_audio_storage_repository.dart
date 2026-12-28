@@ -8,13 +8,12 @@ abstract class QuizAudioStorageRepository {
   Future<void> setWifiOnly(bool wifiOnly);
 
   /// Queues the missing verses of a juz (FunAudioJuz). Only when the user
-  /// asks: a juz weighs about 15 MB.
+  /// asks: a juz weighs about 40 MB.
   Future<void> downloadJuz(int juz, {required bool wifiOnly});
 
-  /// « Garder les versets écoutés » off: removes the cached verses that
-  /// belong to no Devine lot and to no juz downloaded on purpose. Returns
-  /// how many were removed.
-  Future<int> removeListenedVerses();
+  /// « Garder les versets écoutés » off: removes the verses that came more
+  /// than seven days ago, except those of the juz downloaded on purpose.
+  Future<void> removeListenedVerses();
 
   /// « Vider le cache audio »: every file and the queued downloads.
   Future<void> clear();

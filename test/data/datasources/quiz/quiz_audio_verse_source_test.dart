@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quran/quran.dart' as quran;
 import 'package:wolof_quran/data/datasources/quiz/quiz_audio_cache.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_audio_download_client.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_audio_verse_source.dart';
@@ -35,21 +34,12 @@ ResponseBody _response(int status, {bool valid = true}) =>
       },
     );
 
-void main() {
-  test('global verse numbering covers all 6236 verses', () {
-    expect(globalVerseNumber(1, 1), 1);
-    expect(globalVerseNumber(2, 1), 8);
-    expect(globalVerseNumber(114, 6), 6236);
-    var expected = 0;
-    for (var surah = 1; surah <= 114; surah++) {
-      for (var ayah = 1; ayah <= quran.getVerseCount(surah); ayah++) {
-        expect(globalVerseNumber(surah, ayah), ++expected);
-      }
-    }
-    expect(expected, 6236);
-  });
+Future<String?> _addressOf(int surah, int ayah) async =>
+    'https://recitation.test/${'$surah'.padLeft(3, '0')}'
+    '${'$ayah'.padLeft(3, '0')}.mp3';
 
-  test('uses fallback after invalid primary and caches the result', () async {
+void main() {
+  test('asks once, then plays the file of the phone', () async {
     final db = await TestDatabase.open();
     final dir = await Directory.systemTemp.createTemp('quiz_audio_source');
     addTearDown(() async {
@@ -60,30 +50,47 @@ void main() {
     final dio = Dio()
       ..httpClientAdapter = _Adapter((options) {
         urls.add(options.uri.toString());
-        return _response(200, valid: urls.length != 1);
+        return _response(200);
       });
     final client = QuizAudioDownloadClient(dio: dio);
     final source = QuizAudioVerseSource(
       client: client,
       cache: QuizAudioCache(database: db.db, directory: dir),
-      reciterId: 'basfar',
-      bitrateKbps: 32,
-      primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
-      fallbackUrl: 'https://islamic.test/{N}.mp3',
-      expectedBytes: {'2:1': 4},
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      addressOf: _addressOf,
+      expectedBytes: const {},
     );
     final first = await source.verse(2, 1);
     expect(first, isNotNull);
-    expect(urls, [
-      'https://everyayah.test/002001.mp3',
-      'https://islamic.test/8.mp3',
-    ]);
     expect((await source.verse(2, 1))?.path, first?.path);
-    expect(urls, hasLength(2));
+    expect(urls, ['https://recitation.test/002001.mp3']);
     client.close();
   });
 
-  test('two failed sources leave a verse unavailable', () async {
+  test('a verse that was taken away is not asked for', () async {
+    final db = await TestDatabase.open();
+    final dir = await Directory.systemTemp.createTemp('quiz_audio_gone');
+    addTearDown(() async {
+      await db.dispose();
+      await dir.delete(recursive: true);
+    });
+    final client = QuizAudioDownloadClient(
+      dio: Dio()..httpClientAdapter = _Adapter((_) => fail('asked')),
+    );
+    final source = QuizAudioVerseSource(
+      client: client,
+      cache: QuizAudioCache(database: db.db, directory: dir),
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      addressOf: (_, _) async => null,
+      expectedBytes: const {},
+    );
+    expect(await source.verse(2, 1), isNull);
+    client.close();
+  });
+
+  test('no other site is tried when the address fails', () async {
     final db = await TestDatabase.open();
     final dir = await Directory.systemTemp.createTemp('quiz_audio_missing');
     addTearDown(() async {
@@ -100,14 +107,13 @@ void main() {
     final source = QuizAudioVerseSource(
       client: client,
       cache: QuizAudioCache(database: db.db, directory: dir),
-      reciterId: 'basfar',
-      bitrateKbps: 32,
-      primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
-      fallbackUrl: 'https://islamic.test/{N}.mp3',
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      addressOf: _addressOf,
       expectedBytes: {'1:1': 4},
     );
     expect(await source.verse(1, 1), isNull);
-    expect(calls, 2);
+    expect(calls, 1);
     client.close();
   });
 
@@ -128,21 +134,20 @@ void main() {
     final source = QuizAudioVerseSource(
       client: client,
       cache: QuizAudioCache(database: db.db, directory: dir),
-      reciterId: 'basfar',
-      bitrateKbps: 32,
-      primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
-      fallbackUrl: 'https://islamic.test/{N}.mp3',
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      addressOf: _addressOf,
       expectedBytes: {'2:1': 4, '2:2': 4},
     );
     final files = await source.excerpt(2, 1, 2);
     expect(files, hasLength(2));
     expect(files!.map((file) => file.path), [
-      contains('basfar_32_2_1.mp3'),
-      contains('basfar_32_2_2.mp3'),
+      contains('husary_64_2_1.mp3'),
+      contains('husary_64_2_2.mp3'),
     ]);
     expect(urls, [
-      'https://everyayah.test/002001.mp3',
-      'https://everyayah.test/002002.mp3',
+      'https://recitation.test/002001.mp3',
+      'https://recitation.test/002002.mp3',
     ]);
     client.close();
   });
@@ -167,39 +172,30 @@ void main() {
     }) => QuizAudioVerseSource(
       client: client,
       cache: QuizAudioCache(database: db.db, directory: dir),
-      reciterId: 'basfar',
-      bitrateKbps: 32,
-      primaryUrl: 'https://everyayah.test/{SSSAAA}.mp3',
-      fallbackUrl: 'https://islamic.test/{N}.mp3',
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      addressOf: _addressOf,
       expectedBytes: expected,
     );
 
-    test('EveryAyah down: three tries, then Islamic Network', () async {
+    test('the site is down: three tries, then nothing', () async {
       final urls = <String>[];
       final dio = Dio()
         ..httpClientAdapter = _Adapter((options) {
           urls.add(options.uri.host);
-          if (options.uri.host == 'everyayah.test') {
-            throw DioException.connectionError(
-              requestOptions: options,
-              reason: 'Connection refused',
-            );
-          }
-          return _response(200);
+          throw DioException.connectionError(
+            requestOptions: options,
+            reason: 'Connection refused',
+          );
         });
       final client = QuizAudioDownloadClient(dio: dio, delay: (_) async {});
-      expect(await sourceWith(client).verse(1, 1), isNotNull);
-      expect(urls, [
-        'everyayah.test',
-        'everyayah.test',
-        'everyayah.test',
-        'islamic.test',
-      ]);
+      expect(await sourceWith(client).verse(1, 1), isNull);
+      expect(urls, ['recitation.test', 'recitation.test', 'recitation.test']);
       client.close();
     });
 
-    test('a truncated file is refused from both sources and never '
-        'cached', () async {
+    test('a truncated file is refused and never cached'
+        '', () async {
       final urls = <String>[];
       final dio = Dio()
         ..httpClientAdapter = _Adapter((options) {
@@ -217,7 +213,7 @@ void main() {
       final client = QuizAudioDownloadClient(dio: dio);
       final source = sourceWith(client);
       expect(await source.verse(1, 1), isNull);
-      expect(urls, ['everyayah.test', 'islamic.test']);
+      expect(urls, ['recitation.test']);
       expect(await source.cache.usedBytes(), 0);
       expect(dir.listSync().whereType<File>(), isEmpty);
       client.close();

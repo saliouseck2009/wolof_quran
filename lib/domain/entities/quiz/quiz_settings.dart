@@ -68,7 +68,7 @@ class QuizSettings extends Equatable {
     this.helps = true,
     this.medalsSeen = const {},
     this.audioWifiOnly,
-    this.keepListenedVerses = true,
+    this.keepListenedVerses = false,
     this.downloadedJuz = const {},
     this.offeredJuz = const {},
     this.challengeTimer,

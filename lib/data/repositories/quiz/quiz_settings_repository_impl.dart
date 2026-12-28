@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../domain/entities/quiz/quiz_settings.dart';
 import '../../../domain/repositories/quiz/quiz_settings_repository.dart';
+import '../../datasources/recitation_keeper.dart';
 
 /// The quiz settings in the shared preferences, under `quiz_…` keys.
 class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
@@ -13,7 +14,10 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _helps = 'quiz_helps';
   static const _medalsSeen = 'quiz_medals_seen';
   static const _audioWifiOnly = 'quiz_audio_wifi_only';
-  static const _keepListened = 'quiz_audio_keep_listened';
+
+  /// The answer given for the whole app: see `KeptRecitationsRepository`. It
+  /// is not the quiz's own, which [reset] would forget.
+  static const _keepListened = RecitationKeeper.keepKey;
   static const _downloadedJuz = 'quiz_audio_downloaded_juz';
   static const _offeredJuz = 'quiz_audio_offered_juz';
   static const _challengeTimer = 'quiz_challenge_timer';
@@ -28,7 +32,6 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     _helps,
     _medalsSeen,
     _audioWifiOnly,
-    _keepListened,
     _downloadedJuz,
     _offeredJuz,
     _challengeTimer,
@@ -75,6 +78,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
 
   @override
   Future<void> save(QuizSettings settings) async {
+    const defaults = QuizSettings();
     await _prefs.setBool(_reminderEnabled, settings.reminderEnabled);
     await _prefs.setString(_reminderMoment, settings.reminderMoment.id);
     await _prefs.setBool(_reminderOffered, settings.reminderOffered);
@@ -87,7 +91,11 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     );
     final wifiOnly = settings.audioWifiOnly;
     if (wifiOnly != null) await _prefs.setBool(_audioWifiOnly, wifiOnly);
-    await _prefs.setBool(_keepListened, settings.keepListenedVerses);
+    // No answer stays no answer: the app then asks.
+    if ((_prefs.getBool(_keepListened) ?? defaults.keepListenedVerses) !=
+        settings.keepListenedVerses) {
+      await _prefs.setBool(_keepListened, settings.keepListenedVerses);
+    }
     await _saveNumbers(_downloadedJuz, settings.downloadedJuz);
     await _saveNumbers(_offeredJuz, settings.offeredJuz);
     final timer = settings.challengeTimer;

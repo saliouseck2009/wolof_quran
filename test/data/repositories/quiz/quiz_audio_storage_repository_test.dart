@@ -15,8 +15,8 @@ import '../../datasources/quiz/quiz_audio_download_queue_test.dart'
     show FakeNetwork;
 
 QuizAudioKey verse(int surah, int ayah) => QuizAudioKey(
-  reciterId: 'basfar',
-  bitrateKbps: 32,
+  reciterId: 'husary',
+  bitrateKbps: 64,
   surah: surah,
   ayah: ayah,
 );
@@ -34,8 +34,12 @@ void main() {
   late FakeNetwork network;
   late QuizAudioDownloadQueue queue;
   late QuizAudioStorageRepositoryImpl storage;
+  final gone = <String>{};
+  var swept = 0;
 
   setUp(() async {
+    gone.clear();
+    swept = 0;
     database = await TestDatabase.open();
     directory = await Directory.systemTemp.createTemp('quiz_audio_storage');
     cache = QuizAudioCache(database: database.db, directory: directory);
@@ -53,23 +57,22 @@ void main() {
           {
             'id': 'devine-facile',
             'refs': ['1:1', '1:2'],
-            'octets_mp3_32': 8,
           },
           {
             'id': 'devine-moyen',
             'refs': ['2:1', '2:2'],
-            'octets_mp3_32': 8,
           },
           {
             'id': 'juz-30',
             'refs': ['78:1'],
-            'octets_mp3_32': 4,
           },
         ],
       }),
       expectedBytes: const {'1:1': 4, '1:2': 4, '2:1': 4, '2:2': 4},
-      reciterId: 'basfar',
-      bitrateKbps: 32,
+      reciterId: 'husary',
+      bitrateKbps: 64,
+      isOffered: (surah, ayah) async => !gone.contains('$surah:$ayah'),
+      applyKeeping: () async => swept++,
     );
   });
 
@@ -80,8 +83,11 @@ void main() {
     if (await directory.exists()) await directory.delete(recursive: true);
   });
 
-  Future<void> store(int surah, int ayah) =>
-      cache.store(verse(surah, ayah), mp3, source: 'islamic_network');
+  Future<void> store(int surah, int ayah) => cache.store(
+    verse(surah, ayah),
+    mp3,
+    source: 'https://recitation.test/x.mp3',
+  );
 
   test(
     'lots: done, waiting for Wi-Fi, not started; juz lots ignored',
@@ -143,16 +149,18 @@ void main() {
     expect(rows.single['wifi_only'], 0);
   });
 
-  test('« Garder les versets écoutés » off keeps only the lots', () async {
-    await store(1, 1);
+  test('« Garder les versets écoutés » off applies the common rules', () async {
     await store(36, 1);
-    final outside = File('${directory.path}/${verse(36, 1).fileName}');
-    expect(await outside.exists(), isTrue);
+    await storage.removeListenedVerses();
+    expect(swept, 1);
+  });
 
-    expect(await storage.removeListenedVerses(), 1);
-    expect(await outside.exists(), isFalse);
-    expect(await cache.usedBytes(), 4);
-    expect(await cache.find(verse(1, 1)), isNotNull);
+  test('a verse that was taken away no longer counts', () async {
+    gone.addAll({'1:2', '2:1', '2:2'});
+    final lots = (await storage.state()).lots;
+    expect(lots.map((lot) => lot.level), ['facile']);
+    expect(lots.single.verseCount, 1);
+    expect(lots.single.totalBytes, 4);
   });
 
   test('« Vider le cache audio » removes files and queued work', () async {
@@ -198,17 +206,14 @@ void main() {
           {
             'id': 'devine-facile',
             'refs': ['78:1'],
-            'octets_mp3_32': 4,
           },
           {
             'id': 'juz-30',
             'refs': ['78:1', '78:2', '78:3', '78:4', '78:5', '78:6'],
-            'octets_mp3_32': 24,
           },
           {
             'id': 'juz-02',
             'refs': ['2:142', '2:143'],
-            'octets_mp3_32': 8,
           },
         ],
       };
@@ -219,8 +224,8 @@ void main() {
         juz: QuizAudioLotRefs.juzLots(pack),
         settings: settings,
         expectedBytes: const {},
-        reciterId: 'basfar',
-        bitrateKbps: 32,
+        reciterId: 'husary',
+        bitrateKbps: 64,
       );
     });
     tearDown(() => juzQueue.dispose());
@@ -296,16 +301,15 @@ void main() {
       expect((await lot(2)).complete, isTrue);
     });
 
-    test('« Garder » off keeps the juz downloaded on purpose', () async {
+    test('what changed in a downloaded juz is fetched again', () async {
       network.value = [ConnectivityResult.wifi];
       await juzStorage.downloadJuz(2, wifiOnly: true);
       await juzQueue.runReady();
-      await store(78, 1); // Devine
-      await store(78, 5); // only listened to
-      expect(await juzStorage.removeListenedVerses(), 1);
-      expect((await lot(2)).complete, isTrue);
-      expect(await cache.find(verse(78, 1)), isNotNull);
-      expect(await cache.find(verse(78, 5)), isNull);
+      await cache.clear();
+      asked.clear();
+      await juzStorage.fetchChosen(wifiOnly: true);
+      await juzQueue.runReady();
+      expect(asked..sort(), ['2:142', '2:143']);
     });
 
     test('« Vider » forgets the juz and its queued verses', () async {
