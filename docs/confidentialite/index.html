@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité · Privacy Policy · Coran Wolof</title>
+<meta name="description" content="Politique de confidentialité de l'application Coran Wolof : aucun compte, aucune publicité, et des statistiques envoyées seulement avec votre accord.">
+<meta name="theme-color" content="#004A41">
+<link rel="icon" type="image/png" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<script>
+/* The three languages are in the page. Without scripts they all show, one after
+   the other; with scripts, only the reader's. ?lang=fr|en|ar picks one. */
+(function () {
+  var known = ['fr', 'en', 'ar'];
+  var asked = new URLSearchParams(location.search).get('lang');
+  var spoken = (navigator.languages || [navigator.language || ''])
+    .map(function (tag) { return tag.slice(0, 2).toLowerCase(); })
+    .filter(function (tag) { return known.indexOf(tag) >= 0; })[0];
+  document.documentElement.dataset.lang = known.indexOf(asked) >= 0 ? asked : spoken || 'fr';
+})();
+</script>
+<style>
+/* A page to read: one narrow column, large text. Same colours as the download page.
+   System fonts only and no request to another site: it is the privacy page. */
+:root {
+  color-scheme: light;
+  --deep: #004A41;
+  --brand: #006E62;
+  --gold: #FFE08F;
+  --ivory: #F6F2EA;
+  --ink: #0F2A26;
+  --muted: #4C625D;
+  --line: rgba(15, 42, 38, 0.12);
+  --on-deep: #D3E4E0;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--deep); }
+body {
+  margin: 0; background: var(--ivory); color: var(--ink);
+  font: 17px/1.6 system-ui, "Noto Sans", "Segoe UI", sans-serif;
+}
+h1, h2, p, ul { margin: 0; }
+h1, h2 { line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+p, li { text-wrap: pretty; overflow-wrap: break-word; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 720px; margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.top { background: var(--deep); color: #FFFFFF; padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 68px; }
+.top img { width: 40px; height: 40px; border-radius: 11px; background: #FFFFFF; }
+.top strong { font-size: 17px; }
+.lang { display: none; margin-inline-start: auto; }
+[data-lang] .lang { display: flex; }
+.lang button {
+  appearance: none; border: 0; background: transparent; color: var(--on-deep);
+  font: 600 14px/1 system-ui, sans-serif; min-width: 44px; height: 44px; padding: 0 8px;
+  border-radius: 999px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.lang :focus-visible { outline-color: var(--gold); border-radius: 999px; }
+
+[data-lang="fr"] article:not([lang="fr"]),
+[data-lang="en"] article:not([lang="en"]),
+[data-lang="ar"] article:not([lang="ar"]) { display: none; }
+
+article { padding-block: 32px 48px; }
+html:not([data-lang]) article + article { border-top: 1px solid var(--line); }
+h1 { font-size: clamp(28px, 8vw, 40px); }
+.date { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.short { background: #FFFFFF; border-radius: 20px; padding: 20px; margin-top: 24px; }
+.who { margin-top: 24px; }
+.nowrap { white-space: nowrap; }
+h2 { font-size: 21px; margin: 36px 0 10px; scroll-margin-top: 16px; }
+.short h2 { margin: 0 0 10px; }
+p + p, ul + p, p + ul { margin-top: 12px; }
+ul { padding-inline-start: 22px; }
+li + li { margin-top: 6px; }
+li::marker { color: var(--brand); }
+
+article[lang="ar"] {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Amiri", system-ui, serif;
+  font-size: 18px; line-height: 1.8;
+}
+article[lang="ar"] h1, article[lang="ar"] h2 { letter-spacing: 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/app-icon.png" width="40" height="40" alt="">
+    <strong>Coran Wolof</strong>
+    <nav class="lang" aria-label="Langue · Language · اللغة">
+      <button type="button" data-to="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-to="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-to="ar" lang="ar" aria-label="العربية">عربي</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- When this text changes: the three languages, the date, and the page inside
+     the app (privacyPolicy* in lib/l10n), which says the same things. -->
+
+<article lang="fr">
+  <h1>Politique de confidentialité</h1>
+  <p class="date">Dernière mise à jour : 29 décembre 2026</p>
+
+  <section class="short">
+    <h2>En bref</h2>
+    <ul>
+      <li>L'application ne demande ni compte, ni nom, ni adresse e-mail.</li>
+      <li>Vos signets, vos objectifs et votre progression sont enregistrés sur votre appareil.</li>
+      <li>Des statistiques ne sont envoyées que si vous l'acceptez.</li>
+      <li>Aucune publicité, et aucune donnée vendue.</li>
+    </ul>
+  </section>
+
+  <p class="who">Cette politique concerne l'application Coran Wolof (Wolof Quran) pour Android, iPhone et iPad, éditée par Saliou Seck. Pour nous écrire : <a href="mailto:saliouseck2009@gmail.com">saliouseck2009@gmail.com</a>.</p>
+
+  <h2>Données stockées sur votre appareil</h2>
+  <ul>
+    <li>Les fichiers audio téléchargés</li>
+    <li>Les signets, les objectifs et la progression de lecture</li>
+    <li>Vos réponses et votre progression dans le quiz</li>
+    <li>Vos préférences : langue, thème, taille de police, récitateur choisi</li>
+  </ul>
+  <p>Si la sauvegarde de votre téléphone est activée (Google ou iCloud), elle les contient aussi, sauf les fichiers audio. Vous pouvez en plus créer un fichier de sauvegarde et le ranger où vous voulez.</p>
+
+  <h2>Accès Internet</h2>
+  <p>L'application utilise une connexion Internet pour :</p>
+  <ul>
+    <li>télécharger les récitations du Coran et le contenu du quiz, depuis GitHub, Quran Foundation et QuranicAudio ;</li>
+    <li>vérifier ses réglages et, une fois par jour, demander à notre petit serveur, hébergé par Cloudflare, si des récitations ont été retirées ou changées ;</li>
+    <li>envoyer les statistiques, si vous les avez acceptées.</li>
+  </ul>
+  <p>Comme pour tout site, ces services reçoivent l'adresse internet de votre téléphone. L'application ne leur envoie ni nom ni compte, et notre serveur ne garde rien sur les personnes.</p>
+
+  <h2>Statistiques et rapports de plantage</h2>
+  <p>Seulement si vous l'acceptez, l'application envoie à Google Firebase (Analytics et Crashlytics) :</p>
+  <ul>
+    <li>les pages ouvertes, les sourates lues ou écoutées, les jeux joués, les téléchargements et les partages ;</li>
+    <li>la langue, le thème, la traduction et le récitateur choisis, et des chiffres d'usage comme le nombre de pages lues ou le score d'une partie ;</li>
+    <li>le modèle du téléphone, la version du système et de l'application, et le lieu approximatif (pays et ville), déduit de l'adresse internet ;</li>
+    <li>les erreurs et les plantages.</li>
+  </ul>
+  <p>Ces données portent un identifiant propre à l'application, sans votre nom ni votre adresse e-mail. Elles montrent l'usage d'une application du Coran, ce qui peut laisser supposer votre religion : c'est pourquoi rien n'est envoyé sans votre accord.</p>
+  <p>Elles servent uniquement à améliorer l'application, jamais à la publicité. Nous ne les vendons pas et ne les donnons à personne : Google les traite pour nous, parfois hors de votre pays. Elles voyagent chiffrées (HTTPS).</p>
+  <p>Le texte de vos recherches, le nom de vos objectifs et vos signets ne sont jamais envoyés.</p>
+
+  <h2 data-id="suppression">Durée de conservation et suppression</h2>
+  <p>Google efface les statistiques détaillées 14 mois au plus après votre dernière utilisation, et commence à effacer les rapports de plantage après 90 jours. Il ne reste ensuite que des totaux.</p>
+  <p>Vous pouvez retirer votre accord à tout moment dans Paramètres, puis Statistiques d'utilisation : l'envoi s'arrête et l'identifiant est effacé du téléphone.</p>
+  <p>Pour demander la suppression de données déjà envoyées, écrivez à <a href="mailto:saliouseck2009@gmail.com?subject=Suppression%20de%20mes%20donn%C3%A9es">saliouseck2009@gmail.com</a>. Supprimer l'application efface ce qu'elle a enregistré sur votre appareil.</p>
+
+  <h2>Quand vous nous écrivez</h2>
+  <p>Si vous nous envoyez un message, par exemple avec « Signaler une erreur », nous recevons votre adresse e-mail et ce que vous avez écrit. Nous nous en servons seulement pour vous répondre et corriger l'application.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li>Internet : pour télécharger l'audio et le quiz</li>
+    <li>Lecture audio : pour jouer les récitations, y compris en arrière-plan</li>
+    <li>Notifications : pour les rappels que vous activez, programmés sur votre téléphone</li>
+  </ul>
+
+  <h2>Liens externes</h2>
+  <p>L'application peut ouvrir des liens vers d'autres services. Ils ont leurs propres politiques de confidentialité, et nous ne contrôlons pas leurs pratiques.</p>
+
+  <h2>Enfants</h2>
+  <p>L'application convient à tous les âges et ne contient pas de publicité. Pour un enfant, c'est à un parent de répondre à la demande sur les statistiques ; sans accord, rien n'est envoyé.</p>
+
+  <h2>Changements</h2>
+  <p>Si cette politique change, la nouvelle version est publiée ici, avec sa date.</p>
+</article>
+
+<article lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="date">Last updated: December 29, 2026</p>
+
+  <section class="short">
+    <h2>In short</h2>
+    <ul>
+      <li>The app asks for no account, name or email address.</li>
+      <li>Your bookmarks, goals and progress are stored on your device.</li>
+      <li>Statistics are only sent if you agree.</li>
+      <li>No advertising, and no data sold.</li>
+    </ul>
+  </section>
+
+  <p class="who">This policy covers the app Coran Wolof (Wolof Quran) for Android, iPhone and iPad, published by Saliou Seck. To write to us: <a href="mailto:saliouseck2009@gmail.com">saliouseck2009@gmail.com</a>.</p>
+
+  <h2>Data stored on your device</h2>
+  <ul>
+    <li>Downloaded audio files</li>
+    <li>Bookmarks, goals and reading progress</li>
+    <li>Your quiz answers and progress</li>
+    <li>Your preferences: language, theme, font size, selected reciter</li>
+  </ul>
+  <p>If the backup of your phone is on (Google or iCloud), it also holds them, except the audio files. You can also create a backup file and keep it wherever you want.</p>
+
+  <h2>Internet access</h2>
+  <p>The app uses an internet connection to:</p>
+  <ul>
+    <li>download Quran recitations and the quiz content, from GitHub, Quran Foundation and QuranicAudio;</li>
+    <li>check its settings and, once a day, ask our small server, hosted by Cloudflare, whether recitations were removed or changed;</li>
+    <li>send statistics, if you agreed to them.</li>
+  </ul>
+  <p>As with any website, these services receive the internet address of your phone. The app sends them no name and no account, and our server keeps nothing about people.</p>
+
+  <h2>Statistics and crash reports</h2>
+  <p>Only if you agree, the app sends to Google Firebase (Analytics and Crashlytics):</p>
+  <ul>
+    <li>pages opened, surahs read or listened to, games played, downloads and shares;</li>
+    <li>the chosen language, theme, translation and reciter, and usage figures such as the number of pages read or the score of a game;</li>
+    <li>the phone model, the system and app versions, and the approximate location (country and city), derived from the internet address;</li>
+    <li>errors and crashes.</li>
+  </ul>
+  <p>This data carries an identifier specific to the app, without your name or email address. It shows the use of a Quran app, which may suggest your religion: that is why nothing is sent without your agreement.</p>
+  <p>It is only used to improve the app, never for advertising. We do not sell it or give it to anyone: Google processes it for us, sometimes outside your country. It is encrypted in transit (HTTPS).</p>
+  <p>The text of your searches, the names of your goals and your bookmarks are never sent.</p>
+
+  <h2 data-id="suppression">Data retention and deletion</h2>
+  <p>Google deletes detailed statistics at most 14 months after you last used the app, and starts deleting crash reports after 90 days. Only totals remain after that.</p>
+  <p>You can withdraw your agreement at any time in Settings, then Usage statistics: sending stops and the identifier is erased from the phone.</p>
+  <p>To ask for the deletion of data already sent, write to <a href="mailto:saliouseck2009@gmail.com?subject=Delete%20my%20data">saliouseck2009@gmail.com</a>. Deleting the app erases what it stored on your device.</p>
+
+  <h2>When you write to us</h2>
+  <p>If you send us a message, for example with “Signaler une erreur” (report a mistake), we receive your email address and what you wrote. We only use them to answer you and to correct the app.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li>Internet: to download the audio and the quiz</li>
+    <li>Audio playback: to play recitations, including in the background</li>
+    <li>Notifications: for the reminders you turn on, scheduled on your phone</li>
+  </ul>
+
+  <h2>External links</h2>
+  <p>The app may open links to other services. They have their own privacy policies, and we do not control their practices.</p>
+
+  <h2>Children</h2>
+  <p>The app is suitable for all ages and has no advertising. For a child, a parent should answer the question about statistics; without agreement, nothing is sent.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version is published here, with its date.</p>
+</article>
+
+<article lang="ar" dir="rtl">
+  <h1>سياسة الخصوصية</h1>
+  <p class="date">آخر تحديث: 29 ديسمبر 2026</p>
+
+  <section class="short">
+    <h2>باختصار</h2>
+    <ul>
+      <li>لا يطلب التطبيق حسابًا ولا اسمًا ولا بريدًا إلكترونيًا.</li>
+      <li>تُحفظ علاماتك المرجعية وأهدافك وتقدمك على جهازك.</li>
+      <li>لا تُرسل الإحصاءات إلا إذا وافقت.</li>
+      <li>لا إعلانات، ولا تُباع أي بيانات.</li>
+    </ul>
+  </section>
+
+  <p class="who">تخص هذه السياسة تطبيق القرآن بالولوف <span class="nowrap" dir="ltr">(Coran Wolof)</span> لأجهزة Android وiPhone وiPad، وناشره Saliou Seck. لمراسلتنا: <a href="mailto:saliouseck2009@gmail.com" dir="ltr">saliouseck2009@gmail.com</a></p>
+
+  <h2>البيانات المخزنة على جهازك</h2>
+  <ul>
+    <li>ملفات الصوت المحملة</li>
+    <li>العلامات المرجعية والأهداف وتقدم القراءة</li>
+    <li>إجاباتك وتقدمك في المسابقة</li>
+    <li>تفضيلاتك: اللغة، المظهر، حجم الخط، القارئ المختار</li>
+  </ul>
+  <p>إذا كان النسخ الاحتياطي لهاتفك مفعّلًا (Google أو iCloud) فإنه يشملها أيضًا، ما عدا ملفات الصوت. ويمكنك كذلك إنشاء ملف نسخة احتياطية وحفظه حيث تشاء.</p>
+
+  <h2>الاتصال بالإنترنت</h2>
+  <p>يستخدم التطبيق الاتصال بالإنترنت من أجل:</p>
+  <ul>
+    <li>تحميل تلاوات القرآن ومحتوى المسابقة من GitHub وQuran Foundation وQuranicAudio؛</li>
+    <li>التحقق من إعداداته، ومرة في اليوم سؤال خادمنا الصغير، المستضاف لدى Cloudflare، هل سُحبت تلاوات أو تغيّرت؛</li>
+    <li>إرسال الإحصاءات، إذا وافقت عليها.</li>
+  </ul>
+  <p>كما هو الحال مع أي موقع، تتلقى هذه الخدمات عنوان الإنترنت الخاص بهاتفك. لا يرسل إليها التطبيق اسمًا ولا حسابًا، ولا يحتفظ خادمنا بأي شيء عن الأشخاص.</p>
+
+  <h2>الإحصاءات وتقارير الأعطال</h2>
+  <p>فقط إذا وافقت، يرسل التطبيق إلى <span class="nowrap" dir="ltr">Google Firebase</span> (Analytics وCrashlytics):</p>
+  <ul>
+    <li>الصفحات المفتوحة، والسور المقروءة أو المسموعة، والألعاب، والتنزيلات والمشاركات؛</li>
+    <li>اللغة والمظهر والترجمة والقارئ المختار، مع أرقام استخدام مثل عدد الصفحات المقروءة أو نتيجة لعبة؛</li>
+    <li>طراز الهاتف، وإصدار النظام والتطبيق، والموقع التقريبي (البلد والمدينة) المستنتج من عنوان الإنترنت؛</li>
+    <li>الأخطاء والأعطال.</li>
+  </ul>
+  <p>تحمل هذه البيانات معرّفًا خاصًا بالتطبيق، دون اسمك أو بريدك الإلكتروني. وهي تُظهر استخدام تطبيق للقرآن، مما قد يوحي بديانتك، ولذلك لا يُرسل شيء دون موافقتك.</p>
+  <p>تُستعمل فقط لتحسين التطبيق، ولا تُستعمل أبدًا للإعلانات. لا نبيعها ولا نعطيها لأحد: تعالجها Google لحسابنا، وأحيانًا خارج بلدك. وتُنقل مشفّرة (HTTPS).</p>
+  <p>لا يُرسل أبدًا نص عمليات بحثك ولا أسماء أهدافك ولا علاماتك المرجعية.</p>
+
+  <h2 data-id="suppression">مدة الاحتفاظ بالبيانات وحذفها</h2>
+  <p>تحذف Google الإحصاءات المفصّلة بعد 14 شهرًا على الأكثر من آخر استخدام لك، وتبدأ في حذف تقارير الأعطال بعد 90 يومًا. ولا يبقى بعد ذلك سوى مجاميع.</p>
+  <p>يمكنك سحب موافقتك في أي وقت من الإعدادات، ثم إحصاءات الاستخدام: يتوقف الإرسال ويُمحى المعرّف من الهاتف.</p>
+  <p>لطلب حذف بيانات سبق إرسالها، راسلنا على <a href="mailto:saliouseck2009@gmail.com?subject=%D8%AD%D8%B0%D9%81%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A" dir="ltr">saliouseck2009@gmail.com</a>. حذف التطبيق يمحو ما حفظه على جهازك.</p>
+
+  <h2>عندما تراسلنا</h2>
+  <p>إذا أرسلت إلينا رسالة، مثلًا للإبلاغ عن خطأ، نتلقى بريدك الإلكتروني وما كتبته. نستعملهما فقط للرد عليك وتصحيح التطبيق.</p>
+
+  <h2>الأذونات</h2>
+  <ul>
+    <li>الإنترنت: لتحميل الصوت والمسابقة</li>
+    <li>تشغيل الصوت: لقراءة التلاوات، بما في ذلك في الخلفية</li>
+    <li>الإشعارات: للتذكيرات التي تفعّلها، وهي مبرمجة على هاتفك</li>
+  </ul>
+
+  <h2>الروابط الخارجية</h2>
+  <p>قد يفتح التطبيق روابط إلى خدمات أخرى. لهذه الخدمات سياسات خصوصية خاصة بها، ونحن لا نتحكم في ممارساتها.</p>
+
+  <h2>الأطفال</h2>
+  <p>التطبيق مناسب لجميع الأعمار ولا يحتوي على إعلانات. بالنسبة للطفل، يجيب أحد الوالدين عن سؤال الإحصاءات؛ ودون موافقة لا يُرسل شيء.</p>
+
+  <h2>التغييرات</h2>
+  <p>إذا تغيّرت هذه السياسة، تُنشر النسخة الجديدة هنا مع تاريخها.</p>
+</article>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var titles = {
+    fr: 'Politique de confidentialité · Coran Wolof',
+    en: 'Privacy Policy · Coran Wolof',
+    ar: 'سياسة الخصوصية · Coran Wolof'
+  };
+  var buttons = document.querySelectorAll('.lang button');
+  function show(lang) {
+    root.dataset.lang = lang;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = titles[lang];
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.to === lang));
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      show(button.dataset.to);
+      history.replaceState(null, '', '?lang=' + button.dataset.to + location.hash);
+    });
+  });
+  show(root.dataset.lang);
+  // The stores can link straight to the deletion part: …/confidentialite/#suppression
+  if (location.hash === '#suppression') {
+    document.querySelector('article[lang="' + root.dataset.lang + '"] [data-id="suppression"]').scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>
