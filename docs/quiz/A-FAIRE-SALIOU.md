@@ -45,6 +45,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [ ] **Google Play, deux clics** (« Vue d'ensemble de la publication ») : « Publier 1 modification » (les testeurs reçoivent la version 20) ; « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données, et la déclaration « service de premier plan » avec sa vidéo, remplie le 30/12).
+- [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), et ce que tes tests feront remonter.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
