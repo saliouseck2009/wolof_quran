@@ -25,7 +25,6 @@ class VerseRangePicker extends StatefulWidget {
     required this.onVerseShown,
     required this.isDurationUnknown,
     required this.onChanged,
-    required this.onDone,
   });
 
   final String surahName;
@@ -47,7 +46,6 @@ class VerseRangePicker extends StatefulWidget {
 
   /// [verse] is the one to show: added, or left at the end that lost one.
   final void Function(int first, int last, int verse) onChanged;
-  final VoidCallback onDone;
 
   static const Size cardSize = Size(138, 246);
 
@@ -227,9 +225,21 @@ class _VerseRangePickerState extends State<VerseRangePicker> {
                             foregroundColor: colorScheme.primaryInk,
                             minimumSize: const Size(48, 44),
                           ),
-                          child: Text(
-                            localizations.shareWholeSurah,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          // Scaled down with a very large text, so that
+                          // the name of the surah keeps some room.
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth * 0.5,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                localizations.shareWholeSurah,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
                           ),
                         )
                       else
@@ -542,24 +552,6 @@ class _VerseRangePickerState extends State<VerseRangePicker> {
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          FilledButton(
-            key: const ValueKey('share-range-done'),
-            onPressed: widget.onDone,
-            style: FilledButton.styleFrom(
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
-              minimumSize: const Size(52, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-            child: Text(
-              MaterialLocalizations.of(context).okButtonLabel,
-              style: const TextStyle(fontWeight: FontWeight.w700),
-            ),
-          ),
         ],
       ),
     );
@@ -658,7 +650,7 @@ class _Handle extends StatelessWidget {
 }
 
 /// The length of the video, one piece for each verse, on the scale of what
-/// the app can build. The middle is what a WhatsApp status plays in full.
+/// the app can build.
 class _VideoLengthBar extends StatelessWidget {
   const _VideoLengthBar({required this.durations, required this.isUnknown});
 
@@ -693,7 +685,6 @@ class _VideoLengthBar extends StatelessWidget {
                 ? colorScheme.errorInk
                 : colorScheme.primaryInk,
             track: colorScheme.onSurface.withValues(alpha: 0.1),
-            tick: colorScheme.onSurfaceVariant,
             direction: Directionality.of(context),
           ),
         ),
@@ -704,17 +695,7 @@ class _VideoLengthBar extends StatelessWidget {
           Row(
             children: [
               Text(formatVideoLength(Duration.zero), style: style),
-              Expanded(
-                child: Text(
-                  localizations.shareStatusLimit(
-                    formatVideoLength(VerseVideoLimits.statusDuration),
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: style,
-                ),
-              ),
+              const Spacer(),
               Text(formatVideoLength(most), style: style),
             ],
           ),
@@ -728,7 +709,6 @@ class _LengthPainter extends CustomPainter {
     required this.pieces,
     required this.color,
     required this.track,
-    required this.tick,
     required this.direction,
   });
 
@@ -736,7 +716,6 @@ class _LengthPainter extends CustomPainter {
   final List<double> pieces;
   final Color color;
   final Color track;
-  final Color tick;
   final TextDirection direction;
 
   @override
@@ -760,12 +739,7 @@ class _LengthPainter extends CustomPainter {
       );
       start += width;
     }
-    canvas
-      ..drawRect(
-        Rect.fromLTWH(size.width / 2 - 0.75, 0, 1.5, size.height),
-        Paint()..color = tick,
-      )
-      ..restore();
+    canvas.restore();
   }
 
   @override

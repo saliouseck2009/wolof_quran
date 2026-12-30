@@ -444,16 +444,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shareVersesTitle => 'Verses';
-
-  @override
   String shareVideoTooLong(int minutes) {
     return 'Video too long (maximum $minutes min). Pick fewer verses.';
-  }
-
-  @override
-  String shareVideoLongForStatus(int seconds) {
-    return 'Longer than $seconds s: a WhatsApp status will cut the video.';
   }
 
   @override
@@ -2760,11 +2752,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareWholeSurah => 'Whole surah';
-
-  @override
-  String shareStatusLimit(String time) {
-    return '$time · WhatsApp status';
-  }
 
   @override
   String get shareTapToAdd => 'Touch another verse to add it.';

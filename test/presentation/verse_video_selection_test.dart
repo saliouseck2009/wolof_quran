@@ -86,16 +86,10 @@ void main() {
       expect(selection.totalDuration, isNull);
     });
 
-    test('at the status limit is still ok', () {
-      final selection = _resolve([_audio(1, seconds: 90)], first: 1, last: 1);
+    test('at the maximum is still ok', () {
+      final selection = _resolve([_audio(1, seconds: 180)], first: 1, last: 1);
 
       expect(selection.length, VerseVideoLength.ok);
-    });
-
-    test('over the status limit is flagged but allowed', () {
-      final selection = _resolve([_audio(1, seconds: 91)], first: 1, last: 1);
-
-      expect(selection.length, VerseVideoLength.longForStatus);
     });
 
     test('over the maximum is too long', () {

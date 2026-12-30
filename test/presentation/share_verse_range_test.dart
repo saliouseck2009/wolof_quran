@@ -65,18 +65,14 @@ void main() {
   Finder card(int verse) => find.byKey(ValueKey('share-range-verse-$verse'));
 
   Future<void> tapVerse(WidgetTester tester, int verse) async {
-    await openTool(tester, 'verses');
     await tester.ensureVisible(card(verse));
     await tester.pumpAndSettle();
     await tester.tap(card(verse));
     await tester.pumpAndSettle();
   }
 
-  /// Back to the large card.
-  Future<void> done(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey('share-range-done')));
-    await tester.pumpAndSettle();
-  }
+  /// A tool shows the large card.
+  Future<void> showCard(WidgetTester tester) => openTool(tester, 'text');
 
   String summary(WidgetTester tester) => tester
       .widget<Text>(find.byKey(const ValueKey('share-range-summary')))
@@ -86,18 +82,25 @@ void main() {
   testWidgets('opens on the single verse it was asked for', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 2);
 
-    expect(find.text('Versets'), findsOneWidget);
-    expect(find.text('Verset 2'), findsOneWidget);
-    expect(find.text(_french(1, 2)), findsOneWidget);
+    // The verses can be picked at once, without a button for it.
+    expect(find.text('Versets'), findsNothing);
+    expect(find.byKey(const ValueKey('share-tool-verses')), findsNothing);
     expect(find.byKey(const ValueKey('share-preview-next')), findsNothing);
-
-    await openTool(tester, 'verses');
     expect(find.text('Choisir les versets'), findsOneWidget);
     expect(summary(tester), 'Verset 2  1 verset');
     expect(find.text('Touchez un autre verset pour l’ajouter.'), findsOne);
 
-    await done(tester);
+    await showCard(tester);
     expect(find.text('Verset 2'), findsOneWidget);
+    expect(find.text('Choisir les versets'), findsNothing);
+    expect(find.byKey(const ValueKey('share-tray-verses')), findsNothing);
+
+    // The card touched, the verses are back.
+    await tester.tapAt(
+      tester.getTopLeft(find.byType(ClipRRect).first) + const Offset(60, 60),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Choisir les versets'), findsOneWidget);
   });
 
   testWidgets('a touched verse is added, with those in between', (
@@ -115,10 +118,8 @@ void main() {
     await tapVerse(tester, 3);
     await tapVerse(tester, 4);
     expect(summary(tester), 'Versets 1–4  4 versets');
-    expect(find.bySemanticsLabel('Versets 1–4'), findsOneWidget);
 
-    await done(tester);
-    expect(find.text('1–4'), findsOneWidget);
+    await showCard(tester);
     expect(find.text('4 / 4'), findsOneWidget);
     expect(find.text(_french(1, 4)), findsOneWidget);
     expect(find.text(_arabic(1, 4)), findsOneWidget);
@@ -150,7 +151,6 @@ void main() {
 
   testWidgets('the handles move the ends', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 1);
-    await openTool(tester, 'verses');
     final last = find.byKey(const ValueKey('share-range-last'));
     final pitch = tester.getCenter(card(2)).dx - tester.getCenter(card(1)).dx;
 
@@ -175,7 +175,6 @@ void main() {
     tester,
   ) async {
     await pumpSheet(tester, surah: 1, verse: 1);
-    await openTool(tester, 'verses');
     expect(
       tester.getCenter(find.byKey(const ValueKey('share-range-first'))).dx,
       greaterThanOrEqualTo(36),
@@ -186,7 +185,6 @@ void main() {
     tester,
   ) async {
     await pumpSheet(tester, surah: 1, verse: 1);
-    await openTool(tester, 'verses');
     final last = find.byKey(const ValueKey('share-range-last'));
     final gesture = await tester.startGesture(tester.getCenter(last));
     await gesture.moveBy(const Offset(30, 0));
@@ -205,7 +203,6 @@ void main() {
     tester,
   ) async {
     await pumpSheet(tester, surah: 1, verse: 1, locale: const Locale('ar'));
-    await openTool(tester, 'verses');
     expect(
       tester.getCenter(card(2)).dx,
       lessThan(tester.getCenter(card(1)).dx),
@@ -224,7 +221,6 @@ void main() {
     tester,
   ) async {
     await pumpSheet(tester, surah: 1, verse: 2, locale: const Locale('ar'));
-    await openTool(tester, 'verses');
     final texts = tester.widgetList<RichText>(
       find.byWidgetPredicate(
         (widget) =>
@@ -242,7 +238,6 @@ void main() {
     tester,
   ) async {
     await pumpSheet(tester, surah: 1, verse: 2);
-    await openTool(tester, 'verses');
     await tester.tap(find.text('Toute la sourate'));
     await tester.pumpAndSettle();
     expect(summary(tester), 'Versets 1–7  7 versets');
@@ -255,7 +250,7 @@ void main() {
   testWidgets('the pager stops at both ends of the range', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 2);
     await tapVerse(tester, 3);
-    await done(tester);
+    await showCard(tester);
 
     IconButton button(String key) =>
         tester.widget<IconButton>(find.byKey(ValueKey(key)));
@@ -274,7 +269,6 @@ void main() {
 
   testWidgets('a range never holds more than twenty verses', (tester) async {
     await pumpSheet(tester, surah: 2, verse: 1);
-    await openTool(tester, 'verses');
     // Above the handles, which are half-way down.
     final top = tester.getTopLeft(card(1)).dy;
     Future<void> scrollTo(int verse) async {
@@ -305,7 +299,6 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       await tester.pumpWidget(const SizedBox());
       await pumpSheet(tester, surah: 2, verse: 282, size: size);
-      await openTool(tester, 'verses');
       expect(tester.takeException(), isNull, reason: '$size $scale');
       expect(card(282), findsOneWidget, reason: '$size $scale');
     }
@@ -330,7 +323,6 @@ void main() {
       expect(sheet.contains(button.topLeft), isTrue, reason: label);
       expect(sheet.contains(button.bottomRight), isTrue, reason: label);
     }
-    expect(find.byType(Scrollable), findsNothing);
   });
 
   testWidgets('opens below the status bar of the phone', (tester) async {
@@ -392,14 +384,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('share-tool-background')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('share-tray-background')), findsNothing);
+    expect(find.text('Choisir les versets'), findsOneWidget);
   });
 
   testWidgets('the text tool picks what the card shows', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 2);
+    await openTool(tester, 'text');
     expect(find.text(_arabic(1, 2)), findsOneWidget);
     expect(find.text(_french(1, 2)), findsOneWidget);
 
-    await openTool(tester, 'text');
     await tester.tap(find.byKey(const ValueKey('share-mode-arabicOnly')));
     await tester.pumpAndSettle();
     expect(find.text(_arabic(1, 2)), findsOneWidget);
@@ -486,7 +479,7 @@ void main() {
   testWidgets('fits a tablet without overflowing', (tester) async {
     await pumpSheet(tester, surah: 1, verse: 2, size: const Size(1024, 1366));
     await tapVerse(tester, 4);
-    await done(tester);
+    await showCard(tester);
 
     expect(tester.takeException(), isNull);
     expect(find.text('3 / 3'), findsOneWidget);

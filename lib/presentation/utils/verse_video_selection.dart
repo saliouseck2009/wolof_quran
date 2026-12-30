@@ -9,17 +9,11 @@ abstract final class VerseVideoLimits {
   /// Longest video the app builds. A longer one takes too long to
   /// encode and is too heavy to send.
   static const Duration maxDuration = Duration(minutes: 3);
-
-  /// Longest video a WhatsApp status plays in full.
-  static const Duration statusDuration = Duration(seconds: 90);
 }
 
 enum VerseVideoLength {
-  /// Short enough for everything.
+  /// Short enough to be built.
   ok,
-
-  /// Can be built, but a WhatsApp status would cut it.
-  longForStatus,
 
   /// Over [VerseVideoLimits.maxDuration]: not built.
   tooLong,
@@ -59,9 +53,6 @@ class VerseAudioSelection {
     final total = totalDuration;
     if (total == null) return VerseVideoLength.ok;
     if (total > VerseVideoLimits.maxDuration) return VerseVideoLength.tooLong;
-    if (total > VerseVideoLimits.statusDuration) {
-      return VerseVideoLength.longForStatus;
-    }
     return VerseVideoLength.ok;
   }
 

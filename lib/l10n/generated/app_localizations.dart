@@ -838,23 +838,11 @@ abstract class AppLocalizations {
   /// **'Daily Inspiration - {surahName} - Verses {firstVerse}–{lastVerse}'**
   String shareDefaultTextRange(String surahName, int firstVerse, int lastVerse);
 
-  /// Title of the verse range section of the share sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Verses'**
-  String get shareVersesTitle;
-
   /// Shown when the chosen verses make a video over the limit
   ///
   /// In en, this message translates to:
   /// **'Video too long (maximum {minutes} min). Pick fewer verses.'**
   String shareVideoTooLong(int minutes);
-
-  /// Warning for a video longer than a WhatsApp status
-  ///
-  /// In en, this message translates to:
-  /// **'Longer than {seconds} s: a WhatsApp status will cut the video.'**
-  String shareVideoLongForStatus(int seconds);
 
   /// Verses of the range without a downloaded audio file
   ///
@@ -4532,12 +4520,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whole surah'**
   String get shareWholeSurah;
-
-  /// Middle of the bar that shows the length of the video
-  ///
-  /// In en, this message translates to:
-  /// **'{time} · WhatsApp status'**
-  String shareStatusLimit(String time);
 
   /// Hint with one verse picked
   ///

@@ -578,24 +578,11 @@
       }
     }
   },
-  "shareVersesTitle": "Verses",
-  "@shareVersesTitle": {
-    "description": "Title of the verse range section of the share sheet"
-  },
   "shareVideoTooLong": "Video too long (maximum {minutes} min). Pick fewer verses.",
   "@shareVideoTooLong": {
     "description": "Shown when the chosen verses make a video over the limit",
     "placeholders": {
       "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "shareVideoLongForStatus": "Longer than {seconds} s: a WhatsApp status will cut the video.",
-  "@shareVideoLongForStatus": {
-    "description": "Warning for a video longer than a WhatsApp status",
-    "placeholders": {
-      "seconds": {
         "type": "int"
       }
     }
@@ -2637,8 +2624,6 @@
   "@shareChooseVerses": {"description": "Under the title of the share sheet, while verses are picked"},
   "shareWholeSurah": "Whole surah",
   "@shareWholeSurah": {"description": "Picks every verse of the surah"},
-  "shareStatusLimit": "{time} · WhatsApp status",
-  "@shareStatusLimit": {"description": "Middle of the bar that shows the length of the video", "placeholders": {"time": {"type": "String"}}},
   "shareTapToAdd": "Touch another verse to add it.",
   "@shareTapToAdd": {"description": "Hint with one verse picked"},
   "shareTapToRemove": "Touch the first or the last one to remove it.",

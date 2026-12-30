@@ -422,16 +422,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shareVersesTitle => 'الآيات';
-
-  @override
   String shareVideoTooLong(int minutes) {
     return 'الفيديو طويل جدًا (الحد الأقصى $minutes دقائق). اختر آيات أقل.';
-  }
-
-  @override
-  String shareVideoLongForStatus(int seconds) {
-    return 'أطول من $seconds ثانية: ستقصّ حالة واتساب الفيديو.';
   }
 
   @override
@@ -2772,11 +2764,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareWholeSurah => 'السورة كاملة';
-
-  @override
-  String shareStatusLimit(String time) {
-    return '$time · حالة واتساب';
-  }
 
   @override
   String get shareTapToAdd => 'المس آية أخرى لإضافتها.';

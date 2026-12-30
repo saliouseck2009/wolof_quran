@@ -161,7 +161,8 @@ class _DailyInspirationShareModalState
 
   int get _selectedVerseCount => _lastVerse - _firstVerse + 1;
 
-  bool get _isPicking => _openTool == _ShareTool.verses;
+  /// The verses are what the sheet opens on; a tool shows the large card.
+  bool get _isPicking => _canPickRange && _openTool == null;
 
   @override
   void initState() {
@@ -564,7 +565,6 @@ class _DailyInspirationShareModalState
                 onVerseShown: _measure,
                 isDurationUnknown: _isAudioMissing,
                 onChanged: _setRange,
-                onDone: () => setState(() => _openTool = null),
               ),
             ),
           ),
@@ -575,8 +575,7 @@ class _DailyInspirationShareModalState
   Widget _buildTray(AppLocalizations localizations) {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
-    // The verses take the whole stage.
-    final tool = _isPicking ? null : _openTool;
+    final tool = _openTool;
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 180),
@@ -620,7 +619,6 @@ class _DailyInspirationShareModalState
                 _ShareTool.background => _buildBackgroundColorSelector(
                   localizations,
                 ),
-                _ShareTool.verses => const SizedBox.shrink(),
               },
             ),
     );
@@ -678,22 +676,15 @@ class _DailyInspirationShareModalState
     );
   }
 
-  /// The three tools; each opens its options over the bottom of the card.
+  /// The two tools; each opens its options over the bottom of the card.
   Widget _buildToolBar(AppLocalizations localizations) {
     final colorScheme = Theme.of(context).colorScheme;
-    // A range shows its two numbers only: with the word in front, the
-    // label does not fit a phone. Screen readers still get it in full.
-    final hasRange = _selectedVerseCount > 1;
-    final versesLabel = hasRange
-        ? '$_firstVerse–$_lastVerse'
-        : localizations.shareVersesTitle;
 
     return _buildBarContent(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       child: Row(
         children: [
           Expanded(
-            flex: 10,
             child: _buildToolButton(
               tool: _ShareTool.text,
               label: localizations.shareToolText,
@@ -703,7 +694,6 @@ class _DailyInspirationShareModalState
           ),
           const SizedBox(width: 8),
           Expanded(
-            flex: 10,
             child: _buildToolButton(
               tool: _ShareTool.background,
               label: localizations.shareToolBackground,
@@ -720,24 +710,6 @@ class _DailyInspirationShareModalState
               ),
             ),
           ),
-          if (_canPickRange) ...[
-            const SizedBox(width: 8),
-            Expanded(
-              flex: 13,
-              child: _buildToolButton(
-                tool: _ShareTool.verses,
-                label: versesLabel,
-                semanticLabel: hasRange
-                    ? localizations.shareToolVersesRange(
-                        _firstVerse,
-                        _lastVerse,
-                      )
-                    : null,
-                leading: (color) =>
-                    Icon(Icons.format_list_numbered, size: 18, color: color),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -761,7 +733,6 @@ class _DailyInspirationShareModalState
     required _ShareTool tool,
     required String label,
     required Widget Function(Color color) leading,
-    String? semanticLabel,
   }) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -774,8 +745,6 @@ class _DailyInspirationShareModalState
     return Semantics(
       button: true,
       selected: selected,
-      label: semanticLabel,
-      excludeSemantics: semanticLabel != null,
       child: Material(
         color: selected
             ? _accentOn(colorScheme).withValues(alpha: 0.14)
@@ -845,10 +814,6 @@ class _DailyInspirationShareModalState
           VerseVideoLimits.maxDuration.inMinutes,
         );
         noticeIsError = true;
-      } else if (selection.length == VerseVideoLength.longForStatus) {
-        notice = localizations.shareVideoLongForStatus(
-          VerseVideoLimits.statusDuration.inSeconds,
-        );
       } else if (sounds?.mode == AudioMode.wolofOnly &&
           selection.audios.any(
             (audio) =>
@@ -2464,7 +2429,7 @@ const Size _cardSize = Size(360, 640);
 enum _VoiceChoice { image, imamSarr }
 
 /// Tools of the share sheet; each opens its options over the card.
-enum _ShareTool { text, background, verses }
+enum _ShareTool { text, background }
 
 /// A background the card can take, with the name it is offered under.
 class _ShareBackground {
