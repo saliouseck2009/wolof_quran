@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-28-verset-du-jour.mp4",
+  "depart": ["relancer", "glisser 600 2200 600 1000", "attendre 1"],
+  "gestes": [
+    {"a": 5.7, "cible": "Écouter", "loupe": 1.35, "puis": 2.4},
+    {"a": 10.89, "cible": "Autre verset", "loupe": 2.0, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 13.69, "a": 15.69, "cible": "Partager le Verset", "loupe": 2.0}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.02, "texte": "Un verset vous attend\n[chaque jour]"},
+    {"de": 3.12, "a": 8.0, "etape": 1, "texte": "Écoutez-le,\n[en arabe et en wolof]"},
+    {"de": 8.1, "a": 12.39, "etape": 2, "texte": "Envie d'un autre ?\nTouchez [la flèche]"},
+    {"de": 12.49, "a": 15.79, "etape": 3, "texte": "Et partagez-le\n[avec un proche]"}
+  ],
+  "fin": {"de": 15.89, "duree": 3.7, "texte": "Quel verset\n[garderez-vous] aujourd'hui ?"}
+}

@@ -1,0 +1,15 @@
+{
+  "sortie": "tutoriel-33-114-sourates.mp4",
+  "depart": ["reseau", "relancer", "jeux tous", "ouvrir /quiz-collection", "attendre 1"],
+  "gestes": [
+    {"a": 5.53, "cible": "icon f00a0", "loupe": 1.06, "zone": [42, 1897, 1038, 2044], "puis": 1.8},
+    {"a": 9.73, "cible": "bonne", "loupe": 1.06, "puis": 2.4}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.3, "texte": "Quel est le numéro\n[de chaque sourate] ?"},
+    {"de": 3.4, "a": 7.23, "etape": 1, "texte": "Apprenez-les\n[six par six]"},
+    {"de": 7.33, "a": 12.03, "etape": 2, "texte": "Trouvez\n[son numéro]"},
+    {"de": 12.13, "a": 16.42, "texte": "Un autre jour, [écrivez-le]\nde mémoire"}
+  ],
+  "fin": {"de": 16.52, "duree": 3.7, "texte": "Combien en\n[connaissez-vous] ?"}
+}

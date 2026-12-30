@@ -1,0 +1,21 @@
+{
+  "sortie": "tutoriel-03-recherche.mp4",
+  "depart": ["relancer", "ouvrir /search", "attendre 1"],
+  "gestes": [
+    {"a": 2.6, "cible": "[field]", "loupe": 1.08, "rayon": 36, "puis": 1.0},
+    {"a": 4.4, "frappe": "36:58", "rythme": 0.2, "puis": 0.8},
+    {"a": 7.0, "cible": "icon e567", "loupe": 1.8, "puis": 1.6},
+    {"a": 11.2, "cible": "icon e45c", "loupe": 1.9, "puis": 2.4}
+  ],
+  "montre": [
+    {"de": 8.6, "a": 10.1, "zone": [48, 870, 1158, 1560], "rayon": 48, "loupe": 1.1}
+  ],
+  "textes": [
+    {"de": 0, "a": 2.9, "texte": "On vous cite\nle verset [36:58] ?"},
+    {"de": 3.0, "a": 6.1, "etape": 1, "texte": "Tapez [36:58]\ndans la recherche"},
+    {"de": 6.2, "a": 10.2, "etape": 2, "texte": "Le verset est là,\n[avec son sens]"},
+    {"de": 10.3, "a": 12.9, "etape": 3, "texte": "Ouvrez-le\n[dans sa sourate]"},
+    {"de": 13.0, "a": 15.8, "texte": "Trouvé en\n[quelques secondes]"}
+  ],
+  "fin": {"de": 15.9, "duree": 3.7, "texte": "Quel verset allez-vous\n[chercher] ?"}
+}

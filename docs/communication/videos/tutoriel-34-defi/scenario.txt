@@ -1,0 +1,9 @@
+depart: relancer ; jeux tous ; ouvrir /quiz-defi ; attendre 1
+> Trois vies.|[Jusqu'où irez-vous] ?
+1 Touchez|[« Lancer le défi »]
+  toucher "Lancer le défi" loupe=1.06 puis=1.6
+2 Une bonne réponse :|[vous continuez]
+  toucher "bonne" loupe=1.06 avant=2.6 puis=3.2
+3 Une erreur :|[une vie de moins]
+  toucher "fausse" loupe=1.06 avant=2.4 puis=2.6
+fin: Votre record,|[c'est combien] ?

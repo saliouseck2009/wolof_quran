@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-32-duel.mp4",
+  "depart": ["relancer", "jeux tous", "ouvrir /quiz-duel", "attendre 1"],
+  "gestes": [
+    {"a": 5.25, "cible": "C'est parti", "loupe": 1.06, "puis": 1.5},
+    {"a": 7.96, "cible": ["Je suis prêt", 2], "loupe": 1.06, "puis": 0.6},
+    {"a": 9.15, "cible": ["Je suis prêt", 1], "loupe": 1.06, "vitesse": 1, "puis": 4.2},
+    {"a": 15.16, "cible": ["bonne", 2], "loupe": 1.05, "puis": 0.8},
+    {"a": 16.36, "cible": ["bonne", 1], "loupe": 1.05, "puis": 3.2}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.64, "texte": "Un téléphone,\n[deux joueurs]"},
+    {"de": 2.74, "a": 6.66, "etape": 1, "texte": "Posez-le [à plat]\nentre vous deux"},
+    {"de": 6.75, "a": 13.26, "etape": 2, "texte": "Chacun\n[sa moitié d'écran]"},
+    {"de": 13.36, "a": 19.45, "texte": "Le plus rapide\n[prend l'avantage]"}
+  ],
+  "fin": {"de": 19.55, "duree": 3.7, "texte": "Qui défiez-vous\n[ce soir] ?"}
+}

@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-16-recitateur.mp4",
+  "depart": ["relancer", "voix oui", "ouvrir /reciter-list", "attendre 1", "toucher 1044 1226", "attendre 1", "ouvrir /quran-settings", "attendre 1", "glisser 600 2100 600 1650", "attendre 1"],
+  "gestes": [
+    {"a": 5.64, "cible": "Audio et récitateurs", "loupe": 1.06, "puis": 1.6},
+    {"a": 9.54, "cible": ["icon e504", 1], "loupe": 1.6, "touche": [1044, 2096], "x": 1070, "y": 2130, "zone": [984, 2036, 1104, 2156], "rayon": 60, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 12.95, "a": 15.54, "loupe": 1.05, "zone": [48, 1590, 1158, 2320], "rayon": 48}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.02, "texte": "Quelle [voix]\nvous touche le plus ?"},
+    {"de": 3.12, "a": 7.14, "etape": 1, "texte": "Ouvrez\n[« Audio et récitateurs »]"},
+    {"de": 7.24, "a": 11.04, "etape": 2, "texte": "Choisissez\n[votre récitateur]"},
+    {"de": 11.13, "a": 15.64, "texte": "Chaque verset, puis\n[le wolof] d'Imam Sarr"}
+  ],
+  "fin": {"de": 15.74, "duree": 3.7, "texte": "Quel récitateur\n[écoutez-vous] ?"}
+}

@@ -1,0 +1,9 @@
+depart: relancer ; jeux tous ; ouvrir /quiz-devine ; attendre 1
+> Un extrait du Coran.|[Vous le reconnaissez] ?
+1 Écoutez-le,|ou lisez-le [en silence]
+  toucher "Lire en silence" loupe=1.2 rayon=40 puis=2.0
+2 Trouvez|[sa sourate]
+  toucher "bonne" loupe=1.06 avant=3.0 puis=2.0
+> La réponse vient|avec [son sens]
+  attendre 1.8
+fin: Vous en trouvez|[combien sur dix] ?

@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-15-taille.mp4",
+  "depart": ["si Fermer", "ouvrir /quran-settings", "toucher Taille de Police des Versets", "toucher 539 1906", "toucher Fermer", "ouvrir /surahs", "toucher [field]", "ecrire 112", "attendre 1", "toucher icon f579", "attendre 2"],
+  "gestes": [
+    {"a": 2.8, "cible": "icon e683", "loupe": 2.0, "puis": 1.6},
+    {"a": 5.8, "cible": "Taille de Police des Versets", "loupe": 1.08, "puis": 1.2},
+    {"a": 8.4, "x": 539, "y": 1906, "glisse": [860, 1906], "appui": 0.9, "puis": 0.8},
+    {"a": 11.0, "cible": "Fermer", "loupe": 1.08, "puis": 1.0},
+    {"a": 12.8, "cible": "icon e092", "loupe": 1.9, "puis": 2.0}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.4, "texte": "Le texte est\n[trop petit] ?"},
+    {"de": 3.5, "a": 7.2, "etape": 1, "texte": "Ouvrez\n[les réglages]"},
+    {"de": 7.3, "a": 10.4, "etape": 2, "texte": "Faites glisser\njusqu'à [votre taille]"},
+    {"de": 10.5, "a": 13.6, "etape": 3, "texte": "Revenez\n[à votre sourate]"},
+    {"de": 13.7, "a": 16.8, "texte": "Les versets sont\n[plus grands]"}
+  ],
+  "fin": {"de": 16.9, "duree": 3.7, "texte": "À régler aussi\n[pour vos parents]"}
+}

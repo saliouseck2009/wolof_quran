@@ -1,0 +1,90 @@
+{
+  "piliers": {
+    "comprendre": {
+      "part": 40,
+      "nom": "Comprendre",
+      "contenu": "Le sens d'une sourate ou d'un verset, en wolof"
+    },
+    "pratiquer": {
+      "part": 25,
+      "nom": "Pratiquer",
+      "contenu": "Khatm, rythme de lecture, habitudes, vendredi, Ramadan"
+    },
+    "decouvrir": {
+      "part": 20,
+      "nom": "Découvrir l'app",
+      "contenu": "Une fonction montrée sur un cas réel"
+    },
+    "communaute": {
+      "part": 15,
+      "nom": "Communauté",
+      "contenu": "Bilans, réponses, histoires, remerciements, demandes d'avis"
+    }
+  },
+  "angles": [
+    "question",
+    "croyance",
+    "erreur",
+    "chiffre",
+    "histoire",
+    "avant-apres",
+    "pas-a-pas",
+    "rendez-vous",
+    "coulisses",
+    "merci"
+  ],
+  "ecarts_jours": {
+    "accroche": 180,
+    "sujet": 60,
+    "repere": 45,
+    "fonction": 10
+  },
+  "fonctions_de_base": [
+    "audio-wolof"
+  ],
+  "meme_demande_de_suite": 3,
+  "publications_par_jour_et_reseau": 1,
+  "x_caracteres": 280,
+  "mots": [
+    {
+      "motif": "tafsir",
+      "niveau": "attention",
+      "raison": "Dire « traduction en wolof » : l'audio n'explique pas le verset"
+    },
+    {
+      "motif": "\\b(la seule|la première|la meilleure) (app|application)",
+      "niveau": "bloquant",
+      "raison": "D'autres applications proposent du wolof"
+    },
+    {
+      "motif": "aucune donnée|ne collecte rien",
+      "niveau": "attention",
+      "raison": "Faux dès la version qui contient les statistiques. Dire « sans publicité, sans compte »"
+    },
+    {
+      "motif": "hors ligne",
+      "niveau": "attention",
+      "raison": "Dire « sans connexion, une fois la sourate téléchargée »"
+    },
+    {
+      "motif": "6 ?236 versets",
+      "niveau": "attention",
+      "raison": "Des fichiers audio manquaient dans la sourate 35"
+    },
+    {
+      "motif": "hadith|rapporté par|boukhari|bukhari|muslim n",
+      "niveau": "bloquant",
+      "raison": "Un hadith demande recueil, numéro, degré et relecture par une personne de science"
+    },
+    {
+      "motif": "partage(z)? si|si (tu|vous) aime(s|z) (allah|le prophète)|hassanate",
+      "niveau": "bloquant",
+      "raison": "Ni culpabilisation, ni promesse de récompense"
+    },
+    {
+      "motif": "(ramadan|korité|tabaski) (commence|aura lieu|est) le \\d",
+      "niveau": "bloquant",
+      "raison": "Une date reste une estimation, selon l'observation du croissant"
+    }
+  ]
+}

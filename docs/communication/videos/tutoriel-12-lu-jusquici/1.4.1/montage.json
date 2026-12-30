@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-12-lu-jusquici.mp4",
+  "depart": ["si Annuler", "ouvrir /mushaf", "attendre 3"],
+  "gestes": [
+    {"a": 3.0, "cible": "Lecture", "loupe": 1.9, "puis": 1.4},
+    {"a": 6.8, "cible": "J'ai lu jusqu'ici", "loupe": 1.08, "rayon": 40, "puis": 1.2},
+    {"a": 9.4, "cible": "Confirmer", "marge": 24, "loupe": 1.5, "rayon": 60, "puis": 2.2}
+  ],
+  "montre": [
+    {"de": 11.4, "a": 14.4, "zone": [330, 2366, 876, 2514], "rayon": 50, "loupe": 1.7}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.6, "texte": "Vous lisez sur un\n[mushaf en papier] ?"},
+    {"de": 3.7, "a": 5.7, "etape": 1, "texte": "Ouvrez la page où\n[s'arrête votre lecture]"},
+    {"de": 5.8, "a": 10.3, "etape": 2, "texte": "Touchez\n[« J'ai lu jusqu'ici »]"},
+    {"de": 10.4, "a": 14.6, "texte": "Votre Khatm\n[reste à jour]"}
+  ],
+  "fin": {"de": 14.7, "duree": 3.7, "texte": "Papier ou téléphone,\n[vous lisez où] ?"}
+}

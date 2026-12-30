@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-10-rappel.mp4",
+  "depart": ["relancer", "si [switch true]", "si Fermer", "ouvrir /reading-goals", "attendre 1", "toucher Khatm 1", "attendre 1"],
+  "gestes": [
+    {"a": 2.8, "cible": "Afficher le menu", "loupe": 2.0, "puis": 1.2},
+    {"a": 5.6, "cible": "Rappel", "loupe": 1.12, "rayon": 30, "puis": 1.4},
+    {"a": 8.6, "cible": "[switch false]", "zone": [14, 1781, 1066, 2007], "x": 985, "y": 1965, "loupe": 1.06, "puis": 1.2}
+  ],
+  "montre": [
+    {"de": 10.2, "a": 13.0, "cible": "Heure du rappel", "zone": [14, 2007, 1066, 2154], "loupe": 1.06}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.4, "texte": "Un Khatm s'arrête\nsouvent [sans bruit]"},
+    {"de": 3.5, "a": 6.6, "etape": 1, "texte": "Dans votre objectif,\ntouchez [« Rappel »]"},
+    {"de": 6.7, "a": 9.8, "etape": 2, "texte": "Activez-le"},
+    {"de": 9.9, "a": 13.2, "etape": 3, "texte": "Choisissez\n[votre heure]"}
+  ],
+  "fin": {"de": 13.3, "duree": 3.7, "texte": "À quelle heure\n[lisez-vous] ?"}
+}

@@ -1,0 +1,11 @@
+depart: relancer ; jeux tous ; ouvrir /quiz-duel ; attendre 1
+> Un téléphone,|[deux joueurs]
+1 Posez-le [à plat]|entre vous deux
+  toucher "C'est parti" loupe=1.06 puis=1.5
+2 Chacun|[sa moitié d'écran]
+  toucher ["Je suis prêt", 2] loupe=1.06 avant=1.2 puis=0.6
+  toucher ["Je suis prêt", 1] loupe=1.06 avant=0.6 vitesse=1 puis=4.2
+> Le plus rapide|[prend l'avantage]
+  toucher ["bonne", 2] loupe=1.05 avant=1.8 puis=0.8
+  toucher ["bonne", 1] loupe=1.05 avant=0.4 puis=3.2
+fin: Qui défiez-vous|[ce soir] ?

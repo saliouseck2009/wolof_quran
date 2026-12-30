@@ -1,0 +1,9 @@
+depart: relancer ; ouvrir /surahs ; toucher [field] ; ecrire 67 ; attendre 1 ; toucher icon f579 ; attendre 1 ; toucher (Lire la Sourate) ; attendre 22
+> Écouter seulement|[l'explication] ?
+1 Touchez|[le nom de la sourate]
+  toucher ["الملك", 2] loupe=1.5 rayon=63 puis=1.5
+2 Touchez|[« Arabe et wolof »]
+  toucher "Changer ce que vous écoutez" loupe=1.35 puis=1.6
+> Imam Sarr,|[en wolof seulement]
+  montrer "Changer ce que vous écoutez" 2.2 zone=[34,1430,1046,2200] rayon=60 loupe=1.05
+fin: À écouter|[en cuisinant, en route]

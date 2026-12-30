@@ -1,0 +1,21 @@
+{
+  "sortie": "tutoriel-07-khatm.mp4",
+  "depart": ["relancer", "ouvrir /reading-goals", "attendre 1"],
+  "gestes": [
+    {"a": 2.8, "cible": "Créer un objectif", "loupe": 1.25, "puis": 1.8},
+    {"a": 6.0, "cible": "30 jours", "rayon": 60, "loupe": 1.5, "puis": 1.0},
+    {"a": 8.6, "cible": "Suivant", "loupe": 1.08, "puis": 1.6},
+    {"a": 13.6, "cible": "Créer l'objectif", "loupe": 1.08, "puis": 2.4}
+  ],
+  "montre": [
+    {"de": 10.2, "a": 12.3, "zone": [60, 834, 1146, 960], "rayon": 40, "loupe": 1.14}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.3, "texte": "604 pages.\n[Par où commencer] ?"},
+    {"de": 3.4, "a": 7.2, "etape": 1, "texte": "Choisissez\n[votre durée]"},
+    {"de": 7.3, "a": 12.4, "etape": 2, "texte": "L'app calcule\n[vos pages par jour]"},
+    {"de": 12.5, "a": 14.4, "etape": 3, "texte": "Créez\n[votre Khatm]"},
+    {"de": 14.5, "a": 17.6, "texte": "Il ne reste qu'à\n[lire, chaque jour]"}
+  ],
+  "fin": {"de": 17.7, "duree": 3.7, "texte": "Préparez-vous un Khatm\n[cette année] ?"}
+}

@@ -1,0 +1,2660 @@
+[
+ {
+  "date": "2026-12-31",
+  "heure": "12:30",
+  "reseaux": [
+   "instagram"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Ne pas attendre de connaître l'arabe pour comprendre",
+  "angle": "croyance",
+  "accroche": "« Je comprendrai le Coran quand j'aurai appris l'arabe. »",
+  "demande": "Enregistrer le calendrier",
+  "format": "carrousel 7 pages",
+  "fonctions": [
+   "audio-wolof",
+   "ecoute-sans-connexion"
+  ],
+  "reperes": [],
+  "texte": "contenus/2026-12-lancement.md#4",
+  "id": "2026-12-31-instagram-attendre-arabe",
+  "statut": "abandonne",
+  "campagne": "defi-juz-amma",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 allégé, texte gardé, à réécrire",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-01",
+  "heure": "09:00",
+  "reseaux": [
+   "facebook",
+   "instagram",
+   "whatsapp"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Al-Kahf un vendredi : écouter dix versets à la suite",
+  "angle": "pas-a-pas",
+  "accroche": "C'est vendredi.",
+  "demande": "Écouter les 10 premiers versets",
+  "format": "story et statut",
+  "fonctions": [
+   "plusieurs-versets"
+  ],
+  "reperes": [
+   "18"
+  ],
+  "texte": "contenus/2026-12-lancement.md#5",
+  "id": "2027-01-01-story-al-kahf",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Repris dans le tutoriel 6",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-03",
+  "heure": "18:00",
+  "reseaux": [
+   "x"
+  ],
+  "pilier": "communaute",
+  "sujet": "La diaspora et les enfants qui parlent wolof",
+  "angle": "question",
+  "accroche": "You recite An-Nas in Arabic. You speak Wolof at home.",
+  "demande": "Rejoindre le défi",
+  "format": "texte et calendrier",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [],
+  "texte": "contenus/2026-12-lancement.md#7",
+  "id": "2027-01-03-x-diaspora",
+  "statut": "abandonne",
+  "campagne": "defi-juz-amma",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 allégé, texte gardé, à réécrire",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-12",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 11 : Al-Humaza (104)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 11 sur 37 : Al-Humaza",
+  "demande": "Mettre ✅ ou écrire J11",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "104"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-11",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-13",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 12 : Al-Asr (103)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 12 sur 37 : Al-Asr",
+  "demande": "Mettre ✅ ou écrire J12",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "103"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-12",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-14",
+  "reseaux": [
+   "facebook"
+  ],
+  "pilier": "communaute",
+  "sujet": "Pourquoi cette application existe : l'histoire de Saliou",
+  "angle": "coulisses",
+  "accroche": "À écrire avec Saliou",
+  "demande": "Raconter la sienne",
+  "format": "texte",
+  "fonctions": [],
+  "reperes": [],
+  "statut": "idee",
+  "note": "Impossible à écrire sans le récit de Saliou",
+  "id": "2027-01-14-facebook-pourquoi-cette-application-existe-l"
+ },
+ {
+  "date": "2027-01-14",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 13 : At-Takathur (102)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 13 sur 37 : At-Takathur",
+  "demande": "Mettre ✅ ou écrire J13",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "102"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-13",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-15",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 14 : Al-Qari'a (101)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 14 sur 37 : Al-Qari'a",
+  "demande": "Mettre ✅ ou écrire J14",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "101"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-14",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-15",
+  "heure": "20:30",
+  "reseaux": [
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Al-Fatiha dans les 17 rakas du jour",
+  "angle": "chiffre",
+  "accroche": "17 rakas par jour. Savez-vous ce qu'elle dit ?",
+  "demande": "Lien en bio",
+  "format": "vidéo 28 s",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "1"
+  ],
+  "texte": "contenus/2026-12-lancement.md#2",
+  "id": "2026-12-29-tiktok-al-fatiha",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-29",
+  "raison": "Demande un tournage de plus ; « Comprendre ma prière » dit la même chose, vidéo déjà prête (29/12/2026)",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-16",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 15 : Al-Adiyat (100)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 15 sur 37 : Al-Adiyat",
+  "demande": "Mettre ✅ ou écrire J15",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "100"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-15",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-17",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 16 : Az-Zalzala (99)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 16 sur 37 : Az-Zalzala",
+  "demande": "Mettre ✅ ou écrire J16",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "99"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-16",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-18",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 17 : Al-Bayyina (98)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 17 sur 37 : Al-Bayyina",
+  "demande": "Mettre ✅ ou écrire J17",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "98"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-17",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-19",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 18 : Al-Qadr (97)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 18 sur 37 : Al-Qadr",
+  "demande": "Mettre ✅ ou écrire J18",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "97"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-18",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-20",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 19 : Al-Alaq (96)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 19 sur 37 : Al-Alaq",
+  "demande": "Mettre ✅ ou écrire J19",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "96"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-19",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-21",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 20 : At-Tin (95)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 20 sur 37 : At-Tin",
+  "demande": "Mettre ✅ ou écrire J20",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "95"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-20",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-22",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 21 : Ash-Sharh (94)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 21 sur 37 : Ash-Sharh",
+  "demande": "Mettre ✅ ou écrire J21",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "94"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-21",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-23",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 22 : Ad-Duha (93)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 22 sur 37 : Ad-Duha",
+  "demande": "Mettre ✅ ou écrire J22",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "93"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-22",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-24",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 23 : Al-Layl (92)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 23 sur 37 : Al-Layl",
+  "demande": "Mettre ✅ ou écrire J23",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "92"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-23",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-25",
+  "reseaux": [
+   "facebook",
+   "instagram"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Régler dès maintenant son objectif de Khatm pour le Ramadan",
+  "angle": "pas-a-pas",
+  "accroche": "604 pages, 30 jours : combien par jour ?",
+  "demande": "Créer son objectif",
+  "format": "carrousel",
+  "fonctions": [
+   "khatm"
+  ],
+  "reperes": [],
+  "statut": "abandonne",
+  "id": "2027-01-25-facebook-regler-des-maintenant-son-objectif",
+  "abandonne_le": "2026-12-24",
+  "raison": "Repris dans le tutoriel 7",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-25",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 24 : Ash-Shams (91)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 24 sur 37 : Ash-Shams",
+  "demande": "Mettre ✅ ou écrire J24",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "91"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-24",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-26",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 25 : Al-Balad (90)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 25 sur 37 : Al-Balad",
+  "demande": "Mettre ✅ ou écrire J25",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "90"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-25",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-27",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 26 : Al-Fajr (89)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 26 sur 37 : Al-Fajr",
+  "demande": "Mettre ✅ ou écrire J26",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "89"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-26",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-28",
+  "reseaux": [
+   "tiktok"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Lire le Mushaf page par page, avec les couleurs du tajwid",
+  "angle": "avant-apres",
+  "accroche": "À quoi servent ces couleurs ?",
+  "demande": "Lien en bio",
+  "format": "vidéo",
+  "fonctions": [
+   "mushaf"
+  ],
+  "reperes": [],
+  "statut": "abandonne",
+  "id": "2027-01-28-tiktok-lire-le-mushaf-page-par",
+  "abandonne_le": "2026-12-24",
+  "raison": "Repris dans le tutoriel 9",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-28",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 27 : Al-Ghashiya (88)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 27 sur 37 : Al-Ghashiya",
+  "demande": "Mettre ✅ ou écrire J27",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "88"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-27",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "reserve-message-de-l-imam",
+  "date": "2027-01-29",
+  "reseaux": [
+   "facebook"
+  ],
+  "pilier": "communaute",
+  "sujet": "Le message de remerciement de l'imam, avec ses mots et son accord",
+  "angle": "merci",
+  "accroche": "À écrire avec les mots de l'imam",
+  "demande": "À écrire",
+  "format": "texte et image",
+  "fonctions": [],
+  "reperes": [],
+  "statut": "idee",
+  "note": "Attend le message lui-même, et l'accord de l'imam pour le citer"
+ },
+ {
+  "date": "2027-01-29",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 28 : Al-A'la (87)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 28 sur 37 : Al-A'la",
+  "demande": "Mettre ✅ ou écrire J28",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "87"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-28",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-30",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 29 : At-Tariq (86)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 29 sur 37 : At-Tariq",
+  "demande": "Mettre ✅ ou écrire J29",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "86"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-29",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-31",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 30 : Al-Buruj (85)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 30 sur 37 : Al-Buruj",
+  "demande": "Mettre ✅ ou écrire J30",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "85"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-30",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-01-31",
+  "heure": "20:30",
+  "reseaux": [
+   "facebook"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Réciter et comprendre : An-Nas expliquée à un enfant",
+  "angle": "question",
+  "accroche": "An-Nas, vous la connaissez sûrement par cœur.",
+  "demande": "Dire quelle sourate on récite sans être sûr du sens",
+  "format": "texte et image",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "114",
+   "14:4"
+  ],
+  "texte": "contenus/2026-12-lancement.md#1",
+  "id": "2026-12-28-facebook-reciter-comprendre",
+  "statut": "propose",
+  "jour": -4
+ },
+ {
+  "date": "2027-02-01",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 31 : Al-Inshiqaq (84)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 31 sur 37 : Al-Inshiqaq",
+  "demande": "Mettre ✅ ou écrire J31",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "84"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-31",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-02-02",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 32 : Al-Mutaffifin (83)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 32 sur 37 : Al-Mutaffifin",
+  "demande": "Mettre ✅ ou écrire J32",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "83"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-32",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "reserve-qui-vous-a-appris-al-fatiha",
+  "date": "2027-02-02",
+  "reseaux": [
+   "facebook"
+  ],
+  "pilier": "communaute",
+  "sujet": "Le souvenir de la personne qui nous a appris Al-Fatiha",
+  "angle": "histoire",
+  "accroche": "Qui vous a appris Al-Fatiha ?",
+  "demande": "Raconter en commentaire",
+  "format": "texte et image",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "1:6"
+  ],
+  "texte": "contenus/reserve.md#1",
+  "statut": "propose",
+  "heure": "20:30",
+  "jour": -2
+ },
+ {
+  "date": "2027-02-03",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 33 : Al-Infitar (82)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 33 sur 37 : Al-Infitar",
+  "demande": "Mettre ✅ ou écrire J33",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "82"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-33",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "reserve-un-verset-par-jour-facebook",
+  "date": "2027-02-03",
+  "reseaux": [
+   "facebook"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Écouter un seul verset par jour, en famille",
+  "angle": "rendez-vous",
+  "accroche": "Le même verset revient quatre fois dans la sourate Al-Qamar.",
+  "demande": "Dire par quelle sourate on commence",
+  "format": "texte et image",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "54:17"
+  ],
+  "groupe": "un-verset-par-jour",
+  "texte": "contenus/reserve.md#2",
+  "statut": "propose",
+  "heure": "20:30",
+  "jour": -1
+ },
+ {
+  "id": "reserve-un-verset-par-jour-whatsapp",
+  "date": "2027-02-03",
+  "reseaux": [
+   "whatsapp"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Écouter un seul verset par jour, en famille",
+  "angle": "rendez-vous",
+  "accroche": "Bés bu nekk, benn aaya",
+  "demande": "Réagir au message",
+  "format": "texte et image",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "54:17"
+  ],
+  "groupe": "un-verset-par-jour",
+  "texte": "contenus/reserve.md#3",
+  "statut": "propose",
+  "heure": "20:30",
+  "jour": -1
+ },
+ {
+  "date": "2027-02-04",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 34 : At-Takwir (81)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 34 sur 37 : At-Takwir",
+  "demande": "Mettre ✅ ou écrire J34",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "81"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-34",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "date": "2027-02-05",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 35 : Abasa (80)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 35 sur 37 : Abasa",
+  "demande": "Mettre ✅ ou écrire J35",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "80"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-35",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "video-lancement",
+  "date": "2027-02-05",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "communaute",
+  "sujet": "Vidéo de lancement : découvrir le projet et l'envoyer à une personne",
+  "angle": "histoire",
+  "accroche": "Pensez à une personne qui récite le Coran, sans comprendre l'arabe.",
+  "demande": "Envoyer la vidéo à cette personne",
+  "format": "vidéo 48 s",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "5:2",
+   "1:6"
+  ],
+  "groupe": "video-lancement",
+  "texte": "contenus/2027-01-video-lancement.md#1",
+  "statut": "propose",
+  "note": "Saliou face caméra au début, au milieu et à la fin. Fiche de tournage : section 6",
+  "jour": 1
+ },
+ {
+  "id": "video-lancement-hadith",
+  "date": "2027-02-05",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "communaute",
+  "sujet": "Vidéo de lancement, version avec le hadith du partage",
+  "angle": "histoire",
+  "accroche": "Pensez à une personne qui récite le Coran, sans comprendre l'arabe.",
+  "demande": "Envoyer la vidéo à cette personne",
+  "format": "vidéo 48 s",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [
+   "1:6"
+  ],
+  "groupe": "video-lancement",
+  "texte": "contenus/2027-01-video-lancement.md#2",
+  "statut": "idee",
+  "hadith": {
+   "recueil": "Sahih Muslim",
+   "numero": "1893",
+   "degre": "authentique",
+   "relu_par": ""
+  },
+  "note": "Remplace video-lancement dès que l'imam a relu la phrase"
+ },
+ {
+  "id": "video-lancement-relance",
+  "date": "2027-02-05",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "communaute",
+  "sujet": "Relance de la vidéo avant le Ramadan",
+  "angle": "question",
+  "accroche": "Avec qui allez-vous écouter le Coran cette année ?",
+  "demande": "Envoyer la vidéo à la personne avec qui on rompt le jeûne",
+  "format": "vidéo 40 s",
+  "fonctions": [
+   "audio-wolof",
+   "khatm"
+  ],
+  "reperes": [
+   "2:185"
+  ],
+  "groupe": "video-lancement",
+  "texte": "contenus/2027-01-video-lancement.md#3",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-29",
+  "raison": "Le lancement passe au 5 février, trois jours avant le Ramadan : une relance filmée ne sert plus (29/12/2026)",
+  "refuse": false
+ },
+ {
+  "date": "2027-02-06",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 36 : An-Nazi'at (79)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 36 sur 37 : An-Nazi'at",
+  "demande": "Mettre ✅ ou écrire J36",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "79"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-36",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "tutoriel-01",
+  "date": "2027-02-06",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Écouter sa première sourate en wolof",
+  "angle": "pas-a-pas",
+  "accroche": "Et si vous compreniez ce que vous écoutez ?",
+  "demande": "Dire quelle sourate on écoute en premier",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "audio-wolof",
+   "ecoute-directe"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#1",
+  "statut": "propose",
+  "jour": 2
+ },
+ {
+  "date": "2027-02-07",
+  "reseaux": [
+   "facebook",
+   "whatsapp"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Choisir dans l'app le jour où sa communauté commence le jeûne",
+  "angle": "question",
+  "accroche": "Quel jour votre communauté commence-t-elle ?",
+  "demande": "Ouvrir l'app et choisir",
+  "format": "capture d'écran",
+  "fonctions": [
+   "theme-ramadan"
+  ],
+  "reperes": [],
+  "statut": "abandonne",
+  "note": "Visible à partir de la veille seulement. Ton neutre entre communautés",
+  "id": "2027-02-07-facebook-choisir-dans-l-app-le",
+  "abandonne_le": "2026-12-24",
+  "raison": "Repris dans le tutoriel 11",
+  "refuse": false
+ },
+ {
+  "date": "2027-02-07",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok",
+   "facebook",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Défi, jour 37 : An-Naba (78)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 37 sur 37 : An-Naba",
+  "demande": "Mettre ✅ ou écrire J37",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "78"
+  ],
+  "serie": "defi-juz-amma",
+  "id": "defi-juz-amma-37",
+  "statut": "abandonne",
+  "abandonne_le": "2026-12-24",
+  "raison": "Plan du 24/12 : dix sourates au lieu de 37",
+  "refuse": false
+ },
+ {
+  "id": "tutoriel-11",
+  "date": "2027-02-07",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Choisir le jour où sa communauté commence",
+  "angle": "pas-a-pas",
+  "accroche": "Quel jour votre communauté commence-t-elle le jeûne ?",
+  "demande": "Ouvrir l'app et choisir",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "theme-ramadan"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#11",
+  "statut": "propose",
+  "jour": 3,
+  "evenement": [
+   "Ramadan 1448",
+   -1
+  ]
+ },
+ {
+  "date": "2027-02-08",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "instagram"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Ramadan : un verset par jour pendant trente jours",
+  "angle": "rendez-vous",
+  "accroche": "Jour 1 du Ramadan",
+  "demande": "Écouter le verset",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage"
+  ],
+  "reperes": [],
+  "statut": "abandonne",
+  "note": "Série à créer : les 30 versets validés sont dans lib/core/seasonal/ramadan_verses.dart",
+  "id": "2027-02-08-whatsapp-ramadan-un-verset-par-jour",
+  "abandonne_le": "2026-12-29",
+  "raison": "Remplacé par les dix matins et le verset du jour (29/12/2026)",
+  "refuse": false
+ },
+ {
+  "id": "tutoriel-07",
+  "date": "2027-02-08",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Préparer son Khatm du Ramadan",
+  "angle": "pas-a-pas",
+  "accroche": "604 pages. Par où commencer ?",
+  "demande": "Créer son objectif",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "khatm"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#7",
+  "statut": "propose",
+  "jour": 4,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-03",
+  "date": "2027-02-09",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Retrouver un verset en quelques secondes",
+  "angle": "pas-a-pas",
+  "accroche": "On vous cite le verset 36:58 ?",
+  "demande": "Essayer avec son verset préféré",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "aller-au-verset"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#3",
+  "statut": "propose",
+  "jour": 5
+ },
+ {
+  "date": "2027-02-10",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Annonce : dix sourates courtes, une par matin",
+  "angle": "rendez-vous",
+  "accroche": "Dix sourates pour ce Ramadan",
+  "demande": "Envoyer le message à une personne",
+  "format": "texte et calendrier de 10 cases",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [],
+  "texte": "contenus/2026-12-lancement.md#3",
+  "id": "annonce-dix-matins",
+  "statut": "propose",
+  "jour": 6,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-30",
+  "reperes": [],
+  "date": "2027-02-10",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "comprendre",
+  "sujet": "« Comprendre ma prière » : Al-Fatiha et les dix dernières sourates",
+  "angle": "pas-a-pas",
+  "accroche": "Al-Fatiha, chaque jour. Savez-vous ce qu'elle dit ?",
+  "demande": "Dire par quelle sourate on commence",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "comprendre-priere"
+  ],
+  "texte": "contenus/2027-02-quiz.md#6",
+  "jour": 6
+ },
+ {
+  "date": "2027-02-11",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 1 : An-Nas (114)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 1 sur 10 : An-Nas",
+  "demande": "Mettre ✅ ou écrire J1",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "114"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-01",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "statut": "propose",
+  "jour": 7,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "facebook"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "12:4"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "question-jeudi-1",
+  "date": "2027-02-11",
+  "pilier": "comprendre",
+  "sujet": "La question du jeudi soir, 1",
+  "angle": "question",
+  "accroche": "Combien d'étoiles Youssouf voit-il dans son rêve ?",
+  "demande": "Répondre avant le lendemain matin",
+  "format": "texte",
+  "serie": "question-du-jeudi",
+  "texte": "contenus/2027-02-quiz.md#4",
+  "jour": 7
+ },
+ {
+  "date": "2027-02-12",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 2 : Al-Falaq (113)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 2 sur 10 : Al-Falaq",
+  "demande": "Mettre ✅ ou écrire J2",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "113"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-02",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 8,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-06",
+  "date": "2027-02-12",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Écouter dix versets d'Al-Kahf un vendredi",
+  "angle": "pas-a-pas",
+  "accroche": "Vous voulez écouter seulement quelques versets ?",
+  "demande": "Dire par quelle sourate on commence",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "plusieurs-versets"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#6",
+  "statut": "propose",
+  "jour": 8
+ },
+ {
+  "date": "2027-02-13",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 3 : Al-Ikhlas (112)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 3 sur 10 : Al-Ikhlas",
+  "demande": "Mettre ✅ ou écrire J3",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "112"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-03",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 9,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-05",
+  "date": "2027-02-13",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Le Mushaf répond quand on laisse son doigt sur un verset",
+  "angle": "pas-a-pas",
+  "accroche": "Laissez votre doigt sur un verset du Mushaf.",
+  "demande": "Dire si on connaissait ce geste",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "mushaf"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#5",
+  "statut": "propose",
+  "jour": 9
+ },
+ {
+  "date": "2027-02-14",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 4 : Al-Masad (111)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 4 sur 10 : Al-Masad",
+  "demande": "Mettre ✅ ou écrire J4",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "111"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-04",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 10,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "29:14"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "quiz-ouverture",
+  "date": "2027-02-14",
+  "pilier": "decouvrir",
+  "sujet": "Ouverture du quiz : une question à poser à la maison",
+  "angle": "question",
+  "accroche": "Selon le Coran, combien de temps le prophète Nuh est-il resté parmi son peuple ?",
+  "demande": "Poser la question ce soir à la maison",
+  "format": "vidéo 32 s, Saliou face caméra",
+  "texte": "contenus/2027-02-quiz.md#1",
+  "jour": 10
+ },
+ {
+  "date": "2027-02-15",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 5 : An-Nasr (110)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 5 sur 10 : An-Nasr",
+  "demande": "Mettre ✅ ou écrire J5",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "110"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-05",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 11,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-08",
+  "date": "2027-02-15",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Garder un verset qui vous a touché",
+  "angle": "pas-a-pas",
+  "accroche": "Un verset vous a touché aujourd'hui ?",
+  "demande": "Dire quel serait le premier de sa liste",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "signets"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#8",
+  "statut": "propose",
+  "jour": 11
+ },
+ {
+  "date": "2027-02-16",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 6 : Al-Kafirun (109)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 6 sur 10 : Al-Kafirun",
+  "demande": "Mettre ✅ ou écrire J6",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "109"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-06",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 12,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-28",
+  "date": "2027-02-16",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Le verset du jour sur l'accueil",
+  "angle": "pas-a-pas",
+  "accroche": "Un verset vous attend chaque jour sur l'accueil.",
+  "demande": "Dire lequel on a aujourd'hui",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "verset-du-jour"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "statut": "propose",
+  "texte": "contenus/2027-01-tutoriels.md#28",
+  "jour": 12
+ },
+ {
+  "date": "2027-02-17",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 7 : Al-Kawthar (108)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 7 sur 10 : Al-Kawthar",
+  "demande": "Mettre ✅ ou écrire J7",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "108"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-07",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 13,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-02",
+  "date": "2027-02-17",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Partager un verset en vidéo",
+  "angle": "pas-a-pas",
+  "accroche": "Vous aviez vu ce petit bouton, à droite du verset ?",
+  "demande": "Faire sa vidéo le soir même",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "partage"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#2",
+  "statut": "propose",
+  "note": "Vidéo prête : videos/tutoriel-02-partage. Attend l'avis de Saliou et sa voix",
+  "jour": 13
+ },
+ {
+  "date": "2027-02-18",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 8 : Al-Ma'un (107)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 8 sur 10 : Al-Ma'un",
+  "demande": "Mettre ✅ ou écrire J8",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "107"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-08",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 14,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "facebook"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "37:140"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "question-jeudi-2",
+  "date": "2027-02-18",
+  "pilier": "comprendre",
+  "sujet": "La question du jeudi soir, 2",
+  "angle": "question",
+  "accroche": "Dans le récit de Yunus, où s'enfuit-il avant d'être avalé par le poisson ?",
+  "demande": "Répondre avant le lendemain matin",
+  "format": "texte",
+  "serie": "question-du-jeudi",
+  "texte": "contenus/2027-02-quiz.md#4",
+  "jour": 14
+ },
+ {
+  "date": "2027-02-19",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 9 : Quraysh (106)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 9 sur 10 : Quraysh",
+  "demande": "Mettre ✅ ou écrire J9",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "106"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-09",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 15,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-17",
+  "reperes": [],
+  "date": "2027-02-19",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "« Wolof seul » : l'explication d'un trait",
+  "angle": "pas-a-pas",
+  "accroche": "Écouter seulement l'explication ?",
+  "demande": "Dire quand on l'écoute",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "wolof-seul"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#17",
+  "jour": 15
+ },
+ {
+  "date": "2027-02-20",
+  "heure": "07:00",
+  "reseaux": [
+   "whatsapp",
+   "tiktok"
+  ],
+  "pilier": "comprendre",
+  "sujet": "Dix matins, jour 10 : Al-Fil (105)",
+  "angle": "rendez-vous",
+  "accroche": "Jour 10 sur 10 : Al-Fil",
+  "demande": "Mettre ✅ ou écrire J10",
+  "format": "vidéo faite dans l'app",
+  "fonctions": [
+   "partage",
+   "audio-wolof"
+  ],
+  "reperes": [
+   "105"
+  ],
+  "serie": "dix-matins",
+  "id": "defi-juz-amma-10",
+  "statut": "propose",
+  "texte": "contenus/2026-12-lancement.md#6",
+  "jour": 16,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-09",
+  "date": "2027-02-20",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Les couleurs du tajwid",
+  "angle": "pas-a-pas",
+  "accroche": "Votre Mushaf peut afficher le tajwid.",
+  "demande": "Dire si on lit avec ou sans couleurs",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "mushaf"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#9",
+  "statut": "propose",
+  "jour": 16
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "tutoriel-21",
+  "date": "2027-02-21",
+  "pilier": "comprendre",
+  "sujet": "Les 18 récits du Coran, en questions",
+  "angle": "pas-a-pas",
+  "accroche": "L'histoire de Youssouf, vous la connaissez ?",
+  "demande": "Dire par quel récit on commence",
+  "format": "vidéo prête, iPhone",
+  "texte": "contenus/2027-02-quiz.md#3",
+  "serie": "tutoriels",
+  "jour": 17
+ },
+ {
+  "date": "2027-02-22",
+  "reseaux": [
+   "whatsapp"
+  ],
+  "pilier": "communaute",
+  "sujet": "Après les dix matins : demander un avis sur le store",
+  "angle": "merci",
+  "accroche": "Dix sourates déjà, macha Allah.",
+  "demande": "Laisser un avis",
+  "format": "texte",
+  "fonctions": [],
+  "reperes": [],
+  "statut": "propose",
+  "note": "Texte prêt à la fin de contenus/2026-12-lancement.md",
+  "id": "avis-apres-dix-matins",
+  "heure": "17:30",
+  "texte": "contenus/2026-12-lancement.md#9",
+  "jour": 18
+ },
+ {
+  "id": "tutoriel-10",
+  "date": "2027-02-22",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Un rappel pour tenir son Khatm",
+  "angle": "pas-a-pas",
+  "accroche": "Un Khatm s'arrête souvent sans bruit.",
+  "demande": "Dire à quelle heure on lit le mieux",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "khatm"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#10",
+  "statut": "propose",
+  "jour": 18,
+  "saison": "Ramadan 1448"
+ },
+ {
+  "id": "tutoriel-25",
+  "date": "2027-02-23",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "« Ma lecture » : ses pages et ses jours",
+  "angle": "pas-a-pas",
+  "accroche": "Combien de pages avez-vous lues ce mois-ci ?",
+  "demande": "Dire son rythme",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "performances"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "statut": "propose",
+  "texte": "contenus/2027-01-tutoriels.md#25",
+  "jour": 19
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "2:30"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "tutoriel-20",
+  "date": "2027-02-24",
+  "pilier": "decouvrir",
+  "sujet": "Une question chaque jour sur l'accueil",
+  "angle": "pas-a-pas",
+  "accroche": "Une question par jour, sur l'accueil de Coran Wolof.",
+  "demande": "Dire ce qu'on aurait répondu",
+  "format": "vidéo prête, Android",
+  "texte": "contenus/2027-02-quiz.md#2",
+  "serie": "tutoriels",
+  "jour": 20
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "whatsapp"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "27:18"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "question-jeudi-3",
+  "date": "2027-02-25",
+  "pilier": "comprendre",
+  "sujet": "La question du jeudi soir, 3",
+  "angle": "question",
+  "accroche": "Que dit une fourmi aux autres quand arrive l'armée de Sulayman ?",
+  "demande": "Répondre avant le lendemain matin",
+  "format": "texte",
+  "serie": "question-du-jeudi",
+  "texte": "contenus/2027-02-quiz.md#4",
+  "jour": 21
+ },
+ {
+  "id": "tutoriel-26",
+  "reperes": [],
+  "date": "2027-02-26",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Envoyer l'application à un proche",
+  "angle": "pas-a-pas",
+  "accroche": "On vous demande le nom de l'application ?",
+  "demande": "L'envoyer à une personne",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "partager-app"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#26",
+  "jour": 22
+ },
+ {
+  "id": "tutoriel-04",
+  "date": "2027-02-27",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "decouvrir",
+  "sujet": "Écouter sans connexion",
+  "angle": "pas-a-pas",
+  "accroche": "Plus de réseau sur la route ?",
+  "demande": "Dire quelle sourate on emporte",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "ecoute-sans-connexion"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "texte": "contenus/2027-01-tutoriels.md#4",
+  "statut": "propose",
+  "jour": 23
+ },
+ {
+  "id": "tutoriel-22",
+  "reperes": [],
+  "date": "2027-02-28",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "La manche rapide : trois questions",
+  "angle": "pas-a-pas",
+  "accroche": "Trois questions en attendant le car ?",
+  "demande": "Donner son score sur trois",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "quiz"
+  ],
+  "texte": "contenus/2027-02-quiz.md#7",
+  "jour": 24
+ },
+ {
+  "id": "tutoriel-19",
+  "reperes": [],
+  "date": "2027-03-01",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Écouter sans Wi-Fi, sans surprise sur son forfait",
+  "angle": "pas-a-pas",
+  "accroche": "Pas de Wi-Fi, et peur pour votre forfait ?",
+  "demande": "Dire si on écoute en Wi-Fi ou non",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "donnees-mobiles"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#19",
+  "jour": 25
+ },
+ {
+  "id": "tutoriel-15",
+  "reperes": [],
+  "date": "2027-03-02",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Régler la taille du texte, pour soi et pour ses parents",
+  "angle": "pas-a-pas",
+  "accroche": "Le texte est trop petit ?",
+  "demande": "Le faire sur le téléphone de ses parents",
+  "format": "vidéo prête, Android",
+  "fonctions": [],
+  "texte": "contenus/2027-01-tutoriels.md#15",
+  "jour": 26
+ },
+ {
+  "id": "tutoriel-14",
+  "reperes": [],
+  "date": "2027-03-03",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Partager un verset en image",
+  "angle": "pas-a-pas",
+  "accroche": "Un verset vous parle ? Faites-en une image.",
+  "demande": "Dire à qui on l'envoie",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "partage"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#14",
+  "jour": 27
+ },
+ {
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "whatsapp"
+  ],
+  "statut": "propose",
+  "fonctions": [
+   "quiz"
+  ],
+  "reperes": [
+   "28:8"
+  ],
+  "note": "Attend l'ouverture du quiz dans l'app des stores",
+  "id": "question-jeudi-4",
+  "date": "2027-03-04",
+  "pilier": "comprendre",
+  "sujet": "La question du jeudi soir, 4",
+  "angle": "question",
+  "accroche": "Qui recueille le bébé Musa porté par le fleuve ?",
+  "demande": "Répondre avant le lendemain matin",
+  "format": "texte",
+  "serie": "question-du-jeudi",
+  "texte": "contenus/2027-02-quiz.md#4",
+  "jour": 28
+ },
+ {
+  "id": "tutoriel-13",
+  "date": "2027-03-05",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "Répéter une sourate pour l'apprendre",
+  "angle": "pas-a-pas",
+  "accroche": "Vous apprenez une sourate ?",
+  "demande": "Dire laquelle",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "audio-wolof"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "statut": "propose",
+  "texte": "contenus/2027-01-tutoriels.md#13",
+  "jour": 29
+ },
+ {
+  "id": "tutoriel-24",
+  "reperes": [],
+  "date": "2027-03-06",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "La révision : une question manquée revient",
+  "angle": "pas-a-pas",
+  "accroche": "Une question manquée n'est pas perdue.",
+  "demande": "Dire quelle question vous a surpris",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "quiz"
+  ],
+  "texte": "contenus/2027-02-quiz.md#9",
+  "jour": 30
+ },
+ {
+  "id": "tutoriel-27",
+  "reperes": [],
+  "date": "2027-03-07",
+  "heure": "17:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Changer de téléphone sans perdre sa progression",
+  "angle": "pas-a-pas",
+  "accroche": "Vous changez de téléphone ?",
+  "demande": "Dire si on l'a déjà fait",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "sauvegarde"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#27",
+  "jour": 31
+ },
+ {
+  "id": "tutoriel-12",
+  "date": "2027-03-08",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "pilier": "pratiquer",
+  "sujet": "« J'ai lu jusqu'ici », avec un mushaf en papier",
+  "angle": "pas-a-pas",
+  "accroche": "Vous lisez sur un mushaf en papier ?",
+  "demande": "Dire si on lit sur papier ou sur téléphone",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "khatm"
+  ],
+  "reperes": [],
+  "serie": "tutoriels",
+  "statut": "propose",
+  "texte": "contenus/2027-01-tutoriels.md#12",
+  "jour": 32
+ },
+ {
+  "id": "tutoriel-18",
+  "reperes": [],
+  "date": "2027-03-09",
+  "heure": "17:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Le lecteur qui suit d'une page à l'autre",
+  "angle": "pas-a-pas",
+  "accroche": "Votre sourate continue pendant que vous changez de page.",
+  "demande": "Dire quelle sourate vous accompagne",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "lecteur"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#18",
+  "jour": 33
+ },
+ {
+  "date": "2027-03-10",
+  "reseaux": [
+   "facebook",
+   "whatsapp"
+  ],
+  "pilier": "communaute",
+  "sujet": "Korité : merci à ceux qui ont lu et écouté",
+  "angle": "merci",
+  "accroche": "Dewenati !",
+  "demande": "Laisser un avis",
+  "format": "texte et image",
+  "fonctions": [],
+  "reperes": [],
+  "statut": "propose",
+  "id": "korite-merci",
+  "heure": "10:00",
+  "texte": "contenus/2026-12-lancement.md#10",
+  "jour": 34,
+  "evenement": [
+   "Korité",
+   0
+  ]
+ },
+ {
+  "id": "tutoriel-23",
+  "reperes": [],
+  "date": "2027-03-10",
+  "heure": "20:30",
+  "reseaux": [
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "propose",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "« Après l'écoute » : deux questions pour retenir",
+  "angle": "pas-a-pas",
+  "accroche": "Vous venez d'écouter quelques versets. Qu'en reste-t-il ?",
+  "demande": "Dire ce qu'on a écouté",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "quiz"
+  ],
+  "texte": "contenus/2027-02-quiz.md#8",
+  "jour": 34
+ },
+ {
+  "id": "quatre-facons",
+  "date": "2027-03-11",
+  "heure": "20:30",
+  "reseaux": [
+   "facebook",
+   "whatsapp"
+  ],
+  "pilier": "communaute",
+  "sujet": "Quatre façons de participer au projet",
+  "angle": "coulisses",
+  "accroche": "Coran Wolof est un projet bénévole. Il avance grâce à ceux qui s'en servent.",
+  "demande": "Répondre par un numéro",
+  "format": "texte et image",
+  "fonctions": [],
+  "reperes": [],
+  "texte": "contenus/2026-12-lancement.md#8",
+  "statut": "propose",
+  "jour": 35
+ },
+ {
+  "id": "tutoriel-31",
+  "reperes": [],
+  "date": "2027-05-19",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Apprendre une sourate, et sa médaille",
+  "angle": "pas-a-pas",
+  "accroche": "Une sourate apprise, une médaille.",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "medailles"
+  ],
+  "texte": "contenus/2027-02-quiz.md#10"
+ },
+ {
+  "id": "tutoriel-38",
+  "reperes": [],
+  "date": "2027-05-26",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Apprendre une sourate à l'oreille",
+  "angle": "pas-a-pas",
+  "accroche": "Vous préférez écouter que lire ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "a-l-oreille"
+  ],
+  "texte": "contenus/2027-02-quiz.md#11"
+ },
+ {
+  "id": "tutoriel-32",
+  "reperes": [],
+  "date": "2027-06-02",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Le Duel à deux",
+  "angle": "pas-a-pas",
+  "accroche": "Un téléphone, deux joueurs.",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "jeux-ouverts-plus-tard"
+  ],
+  "texte": "contenus/2027-02-quiz.md#12"
+ },
+ {
+  "id": "tutoriel-33",
+  "reperes": [],
+  "date": "2027-06-09",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Les 114 sourates et leurs numéros",
+  "angle": "pas-a-pas",
+  "accroche": "Ya-Sin, c'est la sourate numéro combien ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "jeux-ouverts-plus-tard"
+  ],
+  "texte": "contenus/2027-02-quiz.md#13"
+ },
+ {
+  "id": "tutoriel-34",
+  "reperes": [],
+  "date": "2027-06-16",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Le Défi : trois vies",
+  "angle": "pas-a-pas",
+  "accroche": "Trois vies. Jusqu'où irez-vous ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "jeux-ouverts-plus-tard"
+  ],
+  "texte": "contenus/2027-02-quiz.md#14"
+ },
+ {
+  "id": "tutoriel-35",
+  "reperes": [],
+  "date": "2027-06-23",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Rappels et invocations",
+  "angle": "pas-a-pas",
+  "accroche": "Un rappel du Coran, pour ce soir.",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "invocations"
+  ],
+  "texte": "contenus/2027-02-quiz.md#15"
+ },
+ {
+  "id": "tutoriel-36",
+  "reperes": [],
+  "date": "2027-06-30",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Devine la sourate",
+  "angle": "pas-a-pas",
+  "accroche": "Un extrait du Coran. Vous le reconnaissez ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "quiz"
+  ],
+  "texte": "contenus/2027-02-quiz.md#16"
+ },
+ {
+  "id": "tutoriel-37",
+  "reperes": [],
+  "date": "2027-07-07",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Mémorisation : le verset suivant",
+  "angle": "pas-a-pas",
+  "accroche": "Vous apprenez une sourate par cœur ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "memorisation"
+  ],
+  "texte": "contenus/2027-02-quiz.md#17"
+ },
+ {
+  "id": "tutoriel-16",
+  "reperes": [],
+  "date": "2027-07-14",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Choisir son récitateur",
+  "angle": "pas-a-pas",
+  "accroche": "Quelle récitation vous touche le plus ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "recitateurs"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#16"
+ }
+]

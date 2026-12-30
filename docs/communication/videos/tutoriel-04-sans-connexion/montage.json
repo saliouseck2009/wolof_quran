@@ -1,0 +1,17 @@
+{
+  "sortie": "tutoriel-04-sans-connexion.mp4",
+  "depart": ["reseau", "relancer", "ouvrir /surah-audio-list", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "attendre 1"],
+  "gestes": [
+    {"a": 5.14, "x": 984, "y": 1476, "loupe": 1.08, "zone": [42, 1351, 1038, 1519], "touche": [954, 1434], "rayon": 37, "puis": 4.5},
+    {"a": 11.94, "avion": true, "puis": 0.8},
+    {"a": 14.48, "x": 984, "y": 1476, "loupe": 1.08, "zone": [42, 1351, 1038, 1519], "touche": [600, 1434], "rayon": 37, "puis": 2.2}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.75, "texte": "Plus de réseau\n[dans le car] ?"},
+    {"de": 2.85, "a": 9.54, "etape": 1, "texte": "Téléchargez\n[avant de partir]"},
+    {"de": 9.64, "a": 12.64, "etape": 2, "texte": "En mode avion,\n[aucun réseau]"},
+    {"de": 12.74, "a": 16.58, "etape": 3, "texte": "Lancez\n[la lecture]"},
+    {"de": 16.68, "a": 20.93, "texte": "Elle s'écoute\n[sans connexion]"}
+  ],
+  "fin": {"de": 21.03, "duree": 3.7, "texte": "Quelle sourate\n[emportez-vous] ?"}
+}

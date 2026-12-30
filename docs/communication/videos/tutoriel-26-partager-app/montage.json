@@ -1,0 +1,13 @@
+{
+  "sortie": "tutoriel-26-partager-app.mp4",
+  "depart": ["relancer", "ouvrir /settings", "attendre 1", "glisser 540 1900 540 900", "attendre 1"],
+  "gestes": [
+    {"a": 5.8, "cible": "Partager l'application", "loupe": 1.06, "puis": 2.6}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.02, "texte": "On vous demande\n[le nom de l'app] ?"},
+    {"de": 3.12, "a": 8.3, "etape": 1, "texte": "Touchez [« Partager\nl'application »]"},
+    {"de": 8.4, "a": 12.85, "texte": "Le lien ouvre\n[le bon magasin]"}
+  ],
+  "fin": {"de": 12.95, "duree": 3.7, "texte": "À qui allez-vous\n[l'envoyer] ?"}
+}

@@ -1,0 +1,10 @@
+depart: reseau ; relancer ; jeux tous ; ouvrir /quiz-memorisation ; attendre 1 ; si Reprendre ; jouer 6 ; relancer ; jeux tous ; ouvrir /quiz-memorisation ; attendre 1 ; toucher Sourates ; attendre 1 ; toucher <Al-Fatiha> ; attendre 1
+> Vous apprenez|[une sourate par cœur] ?
+1 Choisissez|[votre sourate]
+  toucher "<Al-Fatiha>" loupe=1.15 puis=1.6
+  toucher "Commencer" loupe=1.06 puis=1.8
+2 Quel verset|[vient après] ?
+  toucher "bonne" loupe=1.06 avant=3.2 puis=1.6
+> La suite,|[à lire et à écouter]
+  montrer 2.4 zone=[53,880,1028,1310] rayon=50 loupe=1.06
+fin: Quelle sourate|[révisez-vous] ?

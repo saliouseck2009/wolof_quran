@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-13-repeter.mp4",
+  "depart": ["si Fermer", "ouvrir /surah-audio-list", "toucher icon f00a0", "toucher 300 2150", "si Mode de lecture : répéter la piste", "si Mode de lecture : répéter la file", "si Mode de lecture : aléatoire", "si Mode de lecture : lecture aléatoire", "toucher Fermer", "attendre 2"],
+  "gestes": [
+    {"a": 2.8, "cible": "icon f00a0", "loupe": 1.08, "puis": 1.4},
+    {"a": 6.0, "x": 560, "y": 2150, "zone": [34, 1994, 1046, 2188], "rayon": 60, "loupe": 1.08, "puis": 1.4},
+    {"a": 9.2, "cible": "Mode de lecture", "loupe": 2.4, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 10.6, "a": 13.4, "cible": "Mode de lecture : répéter la piste", "zone": [34, 1450, 1046, 2188], "rayon": 60, "loupe": 1.08}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.4, "texte": "Vous apprenez\n[une sourate] ?"},
+    {"de": 3.5, "a": 6.7, "etape": 1, "texte": "Lancez-la, puis\n[ouvrez le lecteur]"},
+    {"de": 6.8, "a": 10.0, "etape": 2, "texte": "Touchez\n[la répétition]"},
+    {"de": 10.1, "a": 13.6, "texte": "Elle recommence\n[toute seule]"}
+  ],
+  "fin": {"de": 13.7, "duree": 3.7, "texte": "Quelle sourate\n[apprenez-vous] ?"}
+}

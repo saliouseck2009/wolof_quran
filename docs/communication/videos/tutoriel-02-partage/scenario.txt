@@ -1,0 +1,15 @@
+depart: wifi oui ; relancer ; ouvrir /surahs ; toucher [field] ; ecrire 94 ; attendre 1 ; toucher icon f579 ; attendre 1 ; glisser 540 2000 540 700 ; glisser 540 2000 540 700 ; attendre 1
+> Vous aviez vu|[ce petit bouton] ?
+  toucher ["icon e593", 2] loupe=2.2 rayon=63 puis=1.6
+1 Choisissez|[vos versets]
+  toucher "Versets" loupe=1.4 rayon=58 puis=1.4
+  toucher "<Verset 6>" loupe=1.06 rayon=26 puis=1.2
+  toucher "OK" loupe=1.5 rayon=42 puis=1.2
+2 Choisissez|[votre fond]
+  toucher ["Fond", 2] loupe=1.4 rayon=58 puis=1.0
+  toucher "Vert profond" loupe=1.8 puis=1.2
+3 Touchez|[« Vidéo »]
+  toucher "Vidéo" loupe=1.3 rayon=37 puis=6.0
+> Elle est prête pour|votre [statut WhatsApp]
+resultat: resultat.mp4
+fin: Quel verset|[partagez-vous] ?

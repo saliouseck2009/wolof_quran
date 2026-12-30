@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-13-repeter.mp4",
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 114", "attendre 1", "toucher icon f579", "attendre 1", "toucher (Lire la Sourate)", "attendre 5", "toucher الناس#2", "attendre 1", "si (Mode de lecture : répéter la piste)", "si (Mode de lecture : répéter la file)", "si (Mode de lecture : aléatoire)", "si (Mode de lecture : lecture aléatoire)", "toucher icon f647", "attendre 1", "toucher (Lire la Sourate)", "attendre 3"],
+  "gestes": [
+    {"a": 5.31, "cible": ["الناس", 2], "loupe": 1.5, "rayon": 63, "puis": 1.5},
+    {"a": 9.11, "cible": "Mode de lecture", "loupe": 1.35, "puis": 1.3}
+  ],
+  "montre": [
+    {"de": 11.5, "a": 13.9, "cible": "Mode de lecture : répéter la piste", "loupe": 1.08, "zone": [34, 1430, 1046, 2200], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.69, "texte": "Vous apprenez\n[une sourate] ?"},
+    {"de": 2.79, "a": 6.71, "etape": 1, "texte": "Lancez-la, puis\n[touchez son nom]"},
+    {"de": 6.81, "a": 10.31, "etape": 2, "texte": "Touchez\n[« Sans répétition »]"},
+    {"de": 10.41, "a": 14.0, "texte": "Elle recommence\n[toute seule]"}
+  ],
+  "fin": {"de": 14.1, "duree": 3.7, "texte": "Quelle sourate\n[apprenez-vous] ?"}
+}

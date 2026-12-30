@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-08-signets.mp4",
+  "depart": ["si Fermer", "ouvrir /bookmarks", "si Effacer", "ouvrir /surahs", "toucher [field]", "ecrire 94", "attendre 1", "toucher icon f579", "attendre 2", "glisser 540 2000 540 700", "glisser 540 2000 540 700"],
+  "gestes": [
+    {"a": 2.8, "cible": ["icon e0f4", 2], "loupe": 2.1, "puis": 1.4},
+    {"a": 6.4, "ouvre": "/bookmarks", "puis": 1.4},
+    {"a": 11.0, "cible": "icon e45c", "loupe": 2.0, "puis": 2.4}
+  ],
+  "montre": [
+    {"de": 7.8, "a": 9.9, "zone": [42, 590, 1038, 1130], "rayon": 40, "loupe": 1.1}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.3, "texte": "Ce verset\nvous a [touché] ?"},
+    {"de": 3.4, "a": 6.2, "etape": 1, "texte": "Touchez le [signet],\nil est gardé"},
+    {"de": 6.3, "a": 10.0, "etape": 2, "texte": "Il vous attend\ndans [« Signets »]"},
+    {"de": 10.1, "a": 14.6, "etape": 3, "texte": "Rouvrez-le\n[dans sa sourate]"}
+  ],
+  "fin": {"de": 14.7, "duree": 3.7, "texte": "Quel verset\n[garderez-vous] ?"}
+}

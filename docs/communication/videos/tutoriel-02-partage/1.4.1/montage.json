@@ -1,0 +1,22 @@
+{
+  "sortie": "tutoriel-02-partage.mp4",
+  "gestes": [
+    {"a": 2.6, "x": 958, "y": 1090, "zone": [859, 990, 985, 1116], "loupe": 2.2, "rayon": 63, "vers": [608, 622], "puis": 1.8},
+    {"a": 6.3, "x": 1002, "y": 1968, "zone": [662, 1881, 1035, 1997], "loupe": 1.45, "rayon": 58, "puis": 1.1},
+    {"a": 7.7, "x": 748, "y": 1748, "zone": [416, 1642, 766, 1764], "loupe": 1.45, "rayon": 30, "puis": 1.1},
+    {"a": 9.1, "x": 782, "y": 2042, "zone": [609, 1944, 802, 2070], "loupe": 1.4, "rayon": 24, "puis": 1.1},
+    {"a": 11.2, "x": 612, "y": 1970, "zone": [353, 1881, 641, 1997], "loupe": 1.45, "rayon": 58, "puis": 1.1},
+    {"a": 12.6, "x": 758, "y": 1714, "zone": [658, 1614, 776, 1732], "loupe": 2.0, "rayon": 59, "puis": 1.2},
+    {"a": 14.8, "x": 1004, "y": 2160, "zone": [556, 2052, 1035, 2188], "loupe": 1.4, "rayon": 36, "puis": 2.6}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.1, "texte": "Vous aviez vu\n[ce petit bouton] ?"},
+    {"de": 3.2, "a": 5.4, "texte": "Il fait une [vidéo]\nde vos versets"},
+    {"de": 5.5, "a": 10.3, "etape": 1, "texte": "Choisissez\n[vos versets]"},
+    {"de": 10.4, "a": 13.8, "etape": 2, "texte": "Choisissez\n[votre fond]"},
+    {"de": 13.9, "a": 16.5, "etape": 3, "texte": "Touchez\n[« Vidéo »]"},
+    {"de": 16.6, "a": 23.2, "texte": "Elle est prête pour\nvotre [statut WhatsApp]"}
+  ],
+  "resultat": {"video": "resultat.mp4", "de": 16.4, "duree": 6.12},
+  "fin": {"de": 23.3, "duree": 3.7, "texte": "Envoyez-la à quelqu'un\nqui a [l'application]"}
+}

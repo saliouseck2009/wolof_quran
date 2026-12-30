@@ -1,0 +1,9 @@
+depart: relancer ; wifi non ; ouvrir /surahs ; toucher [field] ; ecrire 67 ; attendre 1 ; toucher icon f579 ; attendre 2
+> Pas de Wi-Fi|[ce soir] ?
+1 Lancez|[votre sourate]
+  toucher "(Lire la Sourate)" loupe=2.0 puis=1.5
+> L'app vous dit|[ce qu'elle va utiliser]
+  montrer 2.6 zone=[42,1500,1038,2175] rayon=60 loupe=1.05
+2 Vous choisissez :|[« Continuer »]
+  toucher "Continuer" loupe=1.35 puis=3.0
+fin: Votre forfait,|[c'est vous qui décidez]

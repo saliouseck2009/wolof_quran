@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-19-forfait.mp4",
+  "depart": ["relancer", "wifi non", "ouvrir /surahs", "toucher [field]", "ecrire 67", "attendre 1", "toucher icon f579", "attendre 2"],
+  "gestes": [
+    {"a": 4.43, "cible": "(Lire la Sourate)", "loupe": 2.0, "puis": 1.5},
+    {"a": 12.89, "cible": "Continuer", "loupe": 1.35, "puis": 3.0}
+  ],
+  "montre": [
+    {"de": 7.57, "a": 10.17, "loupe": 1.05, "zone": [42, 1500, 1038, 2175], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.42, "texte": "Pas de Wi-Fi\n[ce soir] ?"},
+    {"de": 2.52, "a": 5.83, "etape": 1, "texte": "Lancez\n[votre sourate]"},
+    {"de": 5.93, "a": 10.27, "texte": "L'app vous dit\n[ce qu'elle va utiliser]"},
+    {"de": 10.37, "a": 15.79, "etape": 2, "texte": "Vous choisissez :\n[« Continuer »]"}
+  ],
+  "fin": {"de": 15.89, "duree": 3.7, "texte": "Votre forfait,\n[c'est vous qui décidez]"}
+}

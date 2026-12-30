@@ -1,0 +1,9 @@
+depart: relancer ; glisser 600 2200 600 1000 ; attendre 1
+> Un verset vous attend|[chaque jour]
+1 Écoutez-le,|[en arabe et en wolof]
+  toucher "Écouter" loupe=1.35 puis=2.4
+2 Envie d'un autre ?|Touchez [la flèche]
+  toucher "Autre verset" loupe=2.0 puis=1.6
+3 Et partagez-le|[avec un proche]
+  montrer "Partager le Verset" 2 loupe=2.0
+fin: Quel verset|[garderez-vous] aujourd'hui ?

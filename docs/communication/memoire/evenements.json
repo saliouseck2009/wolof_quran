@@ -1,0 +1,10 @@
+[
+  {"nom": "Ramadan 1448", "date": "2027-02-08", "certitude": "estimation", "preparer_jours": 21},
+  {"nom": "Dix dernières nuits", "date": "2027-02-27", "certitude": "estimation", "preparer_jours": 10},
+  {"nom": "Korité", "date": "2027-03-10", "certitude": "estimation", "preparer_jours": 10},
+  {"nom": "Un an de l'app sur l'App Store", "date": "2027-04-15", "certitude": "sûr", "preparer_jours": 14},
+  {"nom": "Tabaski", "date": "2027-05-16", "certitude": "estimation, 16 ou 17 mai", "preparer_jours": 14},
+  {"nom": "Tamkharit (Achoura)", "date": "2027-06-15", "certitude": "estimation", "preparer_jours": 10},
+  {"nom": "Grand Magal de Touba", "date": "2027-07-23", "certitude": "estimation", "preparer_jours": 14},
+  {"nom": "Gamou (Mawlid)", "date": "2027-08-15", "certitude": "estimation", "preparer_jours": 14}
+]

@@ -1,0 +1,211 @@
+// Only in the slowed copy of the app made by app_de_tournage.sh: lets filmer.py touch the screen,
+// type and read what is shown, the same way on iPhone and Android. Positions are screen pixels.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+
+import 'core/navigation/app_routes.dart';
+import 'domain/entities/quiz/session/quiz_session.dart';
+
+const _port = 8787;
+int _pointer = 9000;
+
+/// The first verses of the day.
+final filmVerses = [(17, 9), (13, 28), (2, 186)];
+
+/// Every game of the quiz, or only those open to everyone.
+bool filmEveryGame = false;
+
+/// The question on screen.
+QuizItem? filmItem;
+
+/// The remote switch of the reciters, closed at each start.
+bool filmSeparateAudio = false;
+final filmSeparateAudioChanges = StreamController<void>.broadcast();
+
+Future<void> startFilmDriver() async {
+  timeDilation = 3.0;
+  final server = await HttpServer.bind(InternetAddress.loopbackIPv4, _port);
+  server.listen((request) async {
+    final query = request.uri.queryParameters;
+    double number(String name, [double other = 0]) =>
+        double.tryParse(query[name] ?? '') ?? other;
+    // The phone's own clock, which also dates the recorded images.
+    Object result = DateTime.now().microsecondsSinceEpoch / 1e6;
+    try {
+      switch (request.uri.path) {
+        case '/drag': // a touch when x2 and y2 are the same point
+          final from = Offset(number('x'), number('y'));
+          final to = Offset(number('x2', from.dx), number('y2', from.dy));
+          await _drag(from, to, number('ms', 390).round());
+        case '/type':
+          _type(query['text'] ?? '');
+        case '/speed':
+          timeDilation = number('x', 3);
+        case '/open': // a page by its route name; no name: the home page
+          final navigator = AppRoutes.navigatorKey.currentState!;
+          final page = query['page'] ?? '';
+          if (query['above'] == null) {
+            navigator.popUntil((route) => route.isFirst);
+          }
+          if (page.isNotEmpty) unawaited(navigator.pushNamed(page));
+        case '/voices':
+          filmSeparateAudio = query['on'] == '1';
+          filmSeparateAudioChanges.add(null);
+        case '/games':
+          filmEveryGame = query['all'] == '1';
+        case '/answer':
+          result = filmItem?.correctIndex ?? 0;
+        case '/back':
+          await AppRoutes.navigatorKey.currentState!.maybePop();
+        case '/ui':
+          result = _shown();
+      }
+    } catch (error) {
+      result = 'error: $error';
+    }
+    request.response.headers.contentType = ContentType.json;
+    request.response.write(jsonEncode(result));
+    await request.response.close();
+  });
+}
+
+double get _ratio =>
+    WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
+
+Future<void> _drag(Offset from, Offset to, int milliseconds) async {
+  final gestures = GestureBinding.instance, pointer = ++_pointer;
+  final view = WidgetsBinding.instance.platformDispatcher.views.first.viewId;
+  final clock = Stopwatch()..start();
+  Offset at(double part) => Offset.lerp(from, to, part)! / _ratio;
+  gestures.handlePointerEvent(
+    PointerDownEvent(viewId: view, pointer: pointer, position: at(0)),
+  );
+  var last = at(0);
+  while (clock.elapsedMilliseconds < milliseconds) {
+    await Future<void>.delayed(const Duration(milliseconds: 8));
+    if (from == to) continue;
+    final part = (clock.elapsedMilliseconds / milliseconds).clamp(0.0, 1.0);
+    final next = at(Curves.easeInOut.transform(part));
+    gestures.handlePointerEvent(
+      PointerMoveEvent(
+        viewId: view,
+        pointer: pointer,
+        timeStamp: clock.elapsed,
+        position: next,
+        delta: next - last,
+      ),
+    );
+    last = next;
+  }
+  gestures.handlePointerEvent(
+    PointerUpEvent(
+      viewId: view,
+      pointer: pointer,
+      timeStamp: clock.elapsed,
+      position: last,
+    ),
+  );
+}
+
+void _type(String text) {
+  void visit(Element element) {
+    if (element is StatefulElement && element.state is EditableTextState) {
+      final field = element.state as EditableTextState;
+      if (field.widget.focusNode.hasFocus) {
+        field.userUpdateTextEditingValue(
+          TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          ),
+          SelectionChangedCause.keyboard,
+        );
+      }
+    }
+    element.debugVisitOnstageChildren(visit);
+  }
+
+  WidgetsBinding.instance.rootElement?.debugVisitOnstageChildren(visit);
+}
+
+/// Texts, icons and tooltips on screen, in screen pixels: [label, left, top, right, bottom], then the same
+/// four numbers for the button that holds it, and the radius of its corners.
+List<List<Object>> _shown() {
+  final found = <List<Object>>[];
+  final screen =
+      Offset.zero &
+      WidgetsBinding.instance.platformDispatcher.views.first.physicalSize;
+  Rect? place(Element element) {
+    final box = element.renderObject;
+    if (box is! RenderBox || !box.hasSize) return null;
+    final area = MatrixUtils.transformRect(
+      box.getTransformTo(null),
+      Offset.zero & box.size,
+    );
+    return Rect.fromLTRB(
+      area.left * _ratio,
+      area.top * _ratio,
+      area.right * _ratio,
+      area.bottom * _ratio,
+    );
+  }
+
+  double corner(Element element, InkResponse ink, Rect area) {
+    final direction = Directionality.of(element);
+    final shape = ink.customBorder;
+    if (ink.borderRadius != null) {
+      return ink.borderRadius!.topLeft.x * _ratio;
+    }
+    if (shape is RoundedRectangleBorder) {
+      return shape.borderRadius.resolve(direction).topLeft.x * _ratio;
+    }
+    return shape == null ? 0 : area.shortestSide / 2;
+  }
+
+  void visit(Element element, Rect? button, double radius) {
+    final widget = element.widget;
+    if (widget is InkResponse && widget.onTap != null) {
+      button = place(element);
+      if (button != null) radius = corner(element, widget, button);
+    } else if (widget is GestureDetector &&
+        widget.onTap != null &&
+        element.findAncestorWidgetOfExactType<InkWell>() == null) {
+      button = place(element);
+      radius = 0;
+    }
+    final label = switch (widget) {
+      RichText() => widget.text.toPlainText(includePlaceholders: false),
+      Tooltip() => widget.message == null ? null : '(${widget.message})',
+      Semantics() =>
+        widget.properties.label == null ? null : '<${widget.properties.label}>',
+      Switch() => '[switch ${widget.value}]',
+      TextField() => '[field]',
+      _ => null,
+    };
+    if (label != null && label.trim().isNotEmpty) {
+      final area = place(element);
+      if (area != null && area.overlaps(screen)) {
+        final sign = label.runes.first;
+        final icon = label.runes.length == 1 && sign > 0xE000;
+        found.add([
+          icon ? 'icon ${sign.toRadixString(16)}' : label,
+          for (final box in [area, button ?? area]) ...[
+            box.left.round(),
+            box.top.round(),
+            box.right.round(),
+            box.bottom.round(),
+          ],
+          radius.round(),
+        ]);
+      }
+    }
+    element.debugVisitOnstageChildren((child) => visit(child, button, radius));
+  }
+
+  visit(WidgetsBinding.instance.rootElement!, null, 0);
+  return found;
+}

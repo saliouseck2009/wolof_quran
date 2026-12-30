@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-11-votre-date.mp4",
+  "depart": ["reseau", "jour 2027-02-08", "relancer", "attendre 3", "toucher Ajuster la date", "attendre 1", "toucher <lundi 8 février 2027>", "toucher Confirmer", "attendre 2"],
+  "gestes": [
+    {"a": 5.53, "cible": "Ajuster la date", "loupe": 1.3, "puis": 1.4},
+    {"a": 8.53, "cible": "<mardi 9 février 2027>", "loupe": 1.2, "rayon": 48, "puis": 1.2},
+    {"a": 10.53, "cible": "Confirmer", "loupe": 1.06, "puis": 1.2}
+  ],
+  "montre": [
+    {"de": 13.65, "a": 16.05, "loupe": 1.04, "zone": [53, 260, 1027, 670], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.14, "texte": "Quel jour commencez-vous\n[le jeûne] ?"},
+    {"de": 3.24, "a": 6.83, "etape": 1, "texte": "Touchez\n[« Ajuster la date »]"},
+    {"de": 6.93, "a": 11.63, "etape": 2, "texte": "Choisissez le jour\n[de votre communauté]"},
+    {"de": 11.73, "a": 16.15, "texte": "Les nuits et les jours\n[suivent votre choix]"}
+  ],
+  "fin": {"de": 16.25, "duree": 3.7, "texte": "Ramadan Moubarak\n[à vous et aux vôtres]"}
+}

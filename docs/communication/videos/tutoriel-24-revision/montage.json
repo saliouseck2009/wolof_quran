@@ -1,0 +1,16 @@
+{
+  "sortie": "tutoriel-24-revision.mp4",
+  "depart": ["reseau", "jour 2026-12-30", "relancer", "ouvrir /quiz-accueil", "attendre 2"],
+  "gestes": [
+    {"a": 5.53, "cible": "à revoir", "loupe": 1.6, "rayon": 40, "puis": 2.0},
+    {"a": 9.66, "cible": "Commencer la révision", "loupe": 1.06, "puis": 1.6},
+    {"a": 14.06, "cible": "bonne", "loupe": 1.06, "puis": 2.2}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.52, "texte": "Une question manquée ?\n[Elle revient demain]"},
+    {"de": 3.62, "a": 7.43, "etape": 1, "texte": "Touchez\n[« à revoir »]"},
+    {"de": 7.53, "a": 16.16, "etape": 2, "texte": "Reprenez-les\n[une par une]"},
+    {"de": 16.26, "a": 20.97, "texte": "Réussie ? Elle revient\n[de moins en moins]"}
+  ],
+  "fin": {"de": 21.07, "duree": 3.7, "texte": "Se tromper,\n[c'est apprendre]"}
+}

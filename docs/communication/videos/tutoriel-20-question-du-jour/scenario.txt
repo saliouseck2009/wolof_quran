@@ -1,0 +1,11 @@
+depart: jour 2027-03-17 ; relancer ; glisser 540 1900 540 1500 ; attendre 1
+> Une question,|[chaque jour]
+1 Touchez|[« Question du jour »]
+  toucher "Question du jour" loupe=1.06 puis=1.5
+> Vous sauriez répondre ?|[À vous !]
+  attendre 2.4
+2 Choisissez|[votre réponse]
+  toucher "bonne" loupe=1.06 puis=1.8
+> La réponse arrive|avec [son verset]
+  attendre 2.0
+fin: Posez-la [en famille],|ce soir

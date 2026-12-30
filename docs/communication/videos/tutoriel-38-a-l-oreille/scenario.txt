@@ -1,0 +1,10 @@
+depart: relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2 ; toucher Comprendre ma prière ; attendre 1 ; glisser 600 2200 600 700 ; glisser 600 2200 600 700 ; attendre 1 ; toucher Al-Kawthar ; attendre 1 ; toucher À l'oreille ; attendre 1 ; toucher Découvrir l'étape 1 ; attendre 2 ; si Télécharger l'audio ; attendre 2 ; relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2 ; toucher Comprendre ma prière ; attendre 1 ; glisser 600 2200 600 700 ; glisser 600 2200 600 700 ; attendre 1 ; toucher Al-Kawthar ; attendre 1 ; toucher En lisant ; attendre 1
+> Vous préférez|[écouter que lire] ?
+1 Touchez|[« À l'oreille »]
+  toucher "À l'oreille" loupe=1.15 puis=1.2
+  toucher "Découvrir l'étape 1" loupe=1.06 puis=1.6
+2 Écoutez le verset,|[puis son sens en wolof]
+  montrer 4.2 zone=[60,2080,1146,2270] rayon=60 loupe=1.06
+> Ensuite, vous le|[reconnaissez à l'oreille]
+  attendre 2
+fin: Quelle sourate|[reconnaîtrez-vous] ?

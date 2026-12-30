@@ -1,0 +1,12 @@
+depart: relancer ; attendre 1
+> Et si vous [compreniez]|ce que vous écoutez ?
+1 Ouvrez [« Sourates »]
+  toucher "Sourates" loupe=1.5 puis=1.6
+2 Choisissez|[votre sourate]
+  toucher "icon f579" loupe=1.06 puis=1.8
+3 Touchez [▶] :|rien à télécharger
+  toucher ["icon e4cb", 2] loupe=2.0 vitesse=1 puis=1.0
+> D'abord en arabe,|puis [en wolof]
+  montrer 9.6 zone=[48,1570,1158,2165] rayon=48
+fin: Par quelle sourate|[commencez-vous] ?
+sons: recitation.mp3 geste=3 apres=0.6

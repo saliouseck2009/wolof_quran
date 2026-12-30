@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-05-mushaf.mp4",
+  "depart": ["relancer", "ouvrir /mushaf", "attendre 2", "si Compris", "si Plus tard"],
+  "gestes": [
+    {"a": 3.0, "x": 300, "y": 1262, "touche": [660, 1200], "appui": 0.75, "zone": [230, 1140, 976, 1268], "rayon": 40, "loupe": 1.25, "puis": 1.5},
+    {"a": 9.0, "cible": "Verset suivant", "loupe": 1.8, "puis": 1.2},
+    {"a": 12.0, "cible": "Marquer", "loupe": 1.8, "puis": 1.2}
+  ],
+  "montre": [
+    {"de": 5.0, "a": 7.4, "zone": [54, 930, 1152, 1200], "rayon": 36, "loupe": 1.12}
+  ],
+  "textes": [
+    {"de": 0, "a": 4.1, "texte": "Laissez votre doigt\n[sur un verset]"},
+    {"de": 4.2, "a": 7.6, "etape": 1, "texte": "Son sens s'ouvre,\n[sur la même page]"},
+    {"de": 7.7, "a": 10.6, "etape": 2, "texte": "Passez au\n[verset suivant]"},
+    {"de": 10.7, "a": 14.4, "etape": 3, "texte": "Écoutez, marquez,\n[partagez]"}
+  ],
+  "fin": {"de": 14.5, "duree": 3.7, "texte": "Vous connaissiez\n[ce geste] ?"}
+}

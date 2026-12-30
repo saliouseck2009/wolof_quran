@@ -1,0 +1,9 @@
+depart: relancer ; ouvrir /surahs ; toucher [field] ; ecrire 67 ; attendre 1 ; toucher icon f579 ; attendre 1 ; toucher (Lire la Sourate) ; attendre 24 ; ouvrir ; attendre 1
+> Votre sourate continue,|[où que vous alliez]
+1 Touchez [son nom]
+  toucher "الملك" loupe=1.5 rayon=72 puis=1.6
+2 Agrandissez|[le lecteur]
+  toucher "icon f0032" loupe=2.0 puis=1.6
+> L'anneau montre|[où vous en êtes]
+  montrer 2.4 zone=[283,420,923,1360] rayon=60 loupe=1.06
+fin: Quelle sourate|vous [accompagne] ?

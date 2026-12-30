@@ -1,0 +1,10 @@
+depart: relancer ; jeux tous ; ouvrir /reminder-feed ; attendre 2 ; si Gardé
+> Un rappel du Coran,|[pour ce soir]
+1 Glissez|[vers le haut]
+  glisser 540 1800 540 300 puis=1.6
+  glisser 540 1800 540 300 puis=1.6
+2 Gardez|[ceux qui vous touchent]
+  toucher "Garder" loupe=1.6 puis=1.4
+3 Une invocation ?|[Touchez ici]
+  toucher "Invocations" loupe=1.5 puis=1.6
+fin: Lequel garderez-vous|[ce soir] ?

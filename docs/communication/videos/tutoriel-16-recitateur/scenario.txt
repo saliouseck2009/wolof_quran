@@ -1,0 +1,9 @@
+depart: relancer ; voix oui ; ouvrir /reciter-list ; attendre 1 ; toucher 1044 1226 ; attendre 1 ; ouvrir /quran-settings ; attendre 1 ; glisser 600 2100 600 1650 ; attendre 1
+> Quelle [voix]|vous touche le plus ?
+1 Ouvrez|[« Audio et récitateurs »]
+  toucher "Audio et récitateurs" loupe=1.06 puis=1.6
+2 Choisissez|[votre récitateur]
+  toucher ["icon e504", 1] touche=[1044,2096] x=1070 y=2130 zone=[984,2036,1104,2156] rayon=60 loupe=1.6 puis=1.6
+> Chaque verset, puis|[le wolof] d'Imam Sarr
+  montrer 2.6 zone=[48,1590,1158,2320] rayon=48 loupe=1.05
+fin: Quel récitateur|[écoutez-vous] ?

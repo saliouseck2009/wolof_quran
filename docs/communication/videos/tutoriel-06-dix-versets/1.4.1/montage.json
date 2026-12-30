@@ -1,0 +1,21 @@
+{
+  "sortie": "tutoriel-06-dix-versets.mp4",
+  "depart": ["si Fermer", "ouvrir /surahs", "toucher [field]", "ecrire 18", "attendre 1", "toucher icon f579", "attendre 2"],
+  "gestes": [
+    {"a": 2.8, "cible": "Lire plusieurs versets", "loupe": 2.1, "puis": 1.2},
+    {"a": 5.6, "cible": "Personnalisée", "loupe": 1.3, "rayon": 36, "puis": 1.0},
+    {"a": 8.0, "cible": "+10 versets", "loupe": 1.5, "rayon": 52, "puis": 1.0},
+    {"a": 12.2, "cible": "Lire 1", "loupe": 1.06, "puis": 2.0}
+  ],
+  "montre": [
+    {"de": 9.3, "a": 11.0, "zone": [53, 1314, 1028, 1580], "rayon": 40, "loupe": 1.08}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.3, "texte": "Écouter seulement\n[quelques versets] ?"},
+    {"de": 3.4, "a": 6.5, "etape": 1, "texte": "Choisissez\n[« Personnalisée »]"},
+    {"de": 6.6, "a": 11.1, "etape": 2, "texte": "Dites\n[combien de versets]"},
+    {"de": 11.2, "a": 13.0, "etape": 3, "texte": "Lancez\n[la lecture]"},
+    {"de": 13.1, "a": 16.6, "texte": "Elle s'arrête\n[toute seule]"}
+  ],
+  "fin": {"de": 16.7, "duree": 3.7, "texte": "Combien de versets\n[aujourd'hui] ?"}
+}

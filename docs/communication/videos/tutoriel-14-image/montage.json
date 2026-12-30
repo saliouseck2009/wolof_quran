@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-14-image.mp4",
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 93", "attendre 1", "toucher icon f579", "attendre 2", "glisser 600 2250 600 1000", "attendre 1"],
+  "gestes": [
+    {"a": 4.87, "cible": ["icon e593", 3], "loupe": 1.45, "puis": 1.6},
+    {"a": 8.44, "cible": ["Fond", 2], "loupe": 1.4, "rayon": 66, "puis": 1.0},
+    {"a": 10.34, "cible": "Vert profond", "loupe": 1.8, "puis": 1.2},
+    {"a": 13.28, "cible": "Image", "loupe": 1.3, "puis": 4.5}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.97, "texte": "Une belle image\n[pour ce verset] ?"},
+    {"de": 3.07, "a": 6.37, "etape": 1, "texte": "Touchez\n[le partage]"},
+    {"de": 6.47, "a": 11.44, "etape": 2, "texte": "Choisissez\n[votre fond]"},
+    {"de": 11.54, "a": 17.68, "etape": 3, "texte": "Touchez\n[« Image »]"},
+    {"de": 17.78, "a": 19.81, "texte": "Elle est prête\n[à envoyer]"}
+  ],
+  "fin": {"de": 19.91, "duree": 3.7, "texte": "À qui [l'envoyez-vous] ?"}
+}

@@ -1,0 +1,15 @@
+{
+  "sortie": "tutoriel-36-devine.mp4",
+  "depart": ["relancer", "jeux tous", "ouvrir /quiz-devine", "attendre 1"],
+  "gestes": [
+    {"a": 6.35, "cible": "Lire en silence", "loupe": 1.2, "rayon": 40, "puis": 2.0},
+    {"a": 11.36, "cible": "bonne", "loupe": 1.06, "puis": 2.0}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.57, "texte": "Un extrait du Coran.\n[Vous le reconnaissez] ?"},
+    {"de": 3.67, "a": 8.26, "etape": 1, "texte": "Écoutez-le,\nou lisez-le [en silence]"},
+    {"de": 8.36, "a": 13.26, "etape": 2, "texte": "Trouvez\n[sa sourate]"},
+    {"de": 13.36, "a": 17.52, "texte": "La réponse vient\navec [son sens]"}
+  ],
+  "fin": {"de": 17.62, "duree": 3.7, "texte": "Vous en trouvez\n[combien sur dix] ?"}
+}

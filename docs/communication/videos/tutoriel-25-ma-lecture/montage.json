@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-25-ma-lecture.mp4",
+  "depart": ["relancer", "ouvrir /reading-goals", "attendre 1"],
+  "gestes": [
+    {"a": 5.75, "cible": "Ma lecture", "loupe": 2, "puis": 1.6},
+    {"a": 12.61, "x": 600, "y": 2100, "glisse": [600, 900], "appui": 0.7, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 9.11, "a": 11.51, "loupe": 1.05, "zone": [48, 388, 1158, 1080], "rayon": 50}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.81, "texte": "Combien de pages\n[ce mois-ci] ?"},
+    {"de": 2.91, "a": 7.25, "etape": 1, "texte": "Dans « Objectifs »,\n[touchez ce bouton]"},
+    {"de": 7.35, "a": 14.11, "etape": 2, "texte": "Vos pages, vos jours,\n[comptés pour vous]"},
+    {"de": 14.21, "a": 18.89, "texte": "Même ce que vous lisez\n[sans objectif]"}
+  ],
+  "fin": {"de": 19.0, "duree": 3.7, "texte": "Un peu chaque jour,\n[à votre rythme]"}
+}

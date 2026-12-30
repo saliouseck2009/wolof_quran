@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-38-a-l-oreille.mp4",
+  "depart": ["relancer", "jeux tous", "ouvrir /quiz-accueil", "attendre 2", "toucher Comprendre ma prière", "attendre 1", "glisser 600 2200 600 700", "glisser 600 2200 600 700", "attendre 1", "toucher Al-Kawthar", "attendre 1", "toucher À l'oreille", "attendre 1", "toucher Découvrir l'étape 1", "attendre 2", "si Télécharger l'audio", "attendre 2", "relancer", "jeux tous", "ouvrir /quiz-accueil", "attendre 2", "toucher Comprendre ma prière", "attendre 1", "glisser 600 2200 600 700", "glisser 600 2200 600 700", "attendre 1", "toucher Al-Kawthar", "attendre 1", "toucher En lisant", "attendre 1"],
+  "gestes": [
+    {"a": 5.15, "cible": "À l'oreille", "loupe": 1.15, "puis": 1.2},
+    {"a": 7.25, "cible": "Découvrir l'étape 1", "loupe": 1.06, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 10.71, "a": 14.91, "loupe": 1.06, "zone": [60, 2080, 1146, 2270], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.97, "texte": "Vous préférez\n[écouter que lire] ?"},
+    {"de": 3.07, "a": 8.75, "etape": 1, "texte": "Touchez\n[« À l'oreille »]"},
+    {"de": 8.85, "a": 15.01, "etape": 2, "texte": "Écoutez le verset,\n[puis son sens en wolof]"},
+    {"de": 15.11, "a": 20.07, "texte": "Ensuite, vous le\n[reconnaissez à l'oreille]"}
+  ],
+  "fin": {"de": 20.18, "duree": 3.7, "texte": "Quelle sourate\n[reconnaîtrez-vous] ?"}
+}

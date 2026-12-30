@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-17-wolof-seul.mp4",
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 67", "attendre 1", "toucher icon f579", "attendre 1", "toucher (Lire la Sourate)", "attendre 22"],
+  "gestes": [
+    {"a": 5.47, "cible": ["الملك", 2], "loupe": 1.5, "rayon": 63, "puis": 1.5},
+    {"a": 9.21, "cible": "Changer ce que vous écoutez", "loupe": 1.35, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 12.02, "a": 14.22, "cible": "Changer ce que vous écoutez", "loupe": 1.05, "zone": [34, 1430, 1046, 2200], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.02, "texte": "Écouter seulement\n[l'explication] ?"},
+    {"de": 3.12, "a": 6.88, "etape": 1, "texte": "Touchez\n[le nom de la sourate]"},
+    {"de": 6.97, "a": 10.71, "etape": 2, "texte": "Touchez\n[« Arabe et wolof »]"},
+    {"de": 10.81, "a": 14.32, "texte": "Imam Sarr,\n[en wolof seulement]"}
+  ],
+  "fin": {"de": 14.42, "duree": 3.7, "texte": "À écouter\n[en cuisinant, en route]"}
+}

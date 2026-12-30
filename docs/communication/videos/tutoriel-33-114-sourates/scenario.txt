@@ -1,0 +1,9 @@
+depart: reseau ; relancer ; jeux tous ; ouvrir /quiz-collection ; attendre 1
+> Quel est le numéro|[de chaque sourate] ?
+1 Apprenez-les|[six par six]
+  toucher "icon f00a0" loupe=1.06 zone=[42,1897,1038,2044] puis=1.8
+2 Trouvez|[son numéro]
+  toucher "bonne" loupe=1.06 avant=2.4 puis=2.4
+> Un autre jour, [écrivez-le]|de mémoire
+  attendre 1.6
+fin: Combien en|[connaissez-vous] ?

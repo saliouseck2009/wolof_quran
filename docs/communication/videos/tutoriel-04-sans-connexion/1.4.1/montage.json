@@ -1,0 +1,17 @@
+{
+  "sortie": "tutoriel-04-sans-connexion.mp4",
+  "depart": ["si Fermer", "reseau", "ouvrir /surah-audio-list", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "glisser 540 2100 540 350", "attendre 1"],
+  "gestes": [
+    {"a": 2.8, "x": 985, "y": 485, "touche": [955, 446], "zone": [42, 361, 1038, 530], "rayon": 37, "loupe": 1.08, "puis": 4.5},
+    {"a": 8.6, "avion": true, "puis": 0.5},
+    {"a": 11.3, "x": 985, "y": 485, "touche": [955, 446], "zone": [42, 361, 1038, 530], "rayon": 37, "loupe": 1.08, "puis": 2.0}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.4, "texte": "Plus de réseau\n[dans le car] ?"},
+    {"de": 3.5, "a": 8.3, "etape": 1, "texte": "Téléchargez\n[avant de partir]"},
+    {"de": 8.4, "a": 10.4, "etape": 2, "texte": "En mode avion,\n[aucun réseau]"},
+    {"de": 10.5, "a": 12.2, "etape": 3, "texte": "Lancez\n[la lecture]"},
+    {"de": 12.3, "a": 15.6, "texte": "Elle s'écoute\n[sans connexion]"}
+  ],
+  "fin": {"de": 15.7, "duree": 3.7, "texte": "Quelle sourate\n[emportez-vous] ?"}
+}

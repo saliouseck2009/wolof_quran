@@ -1,0 +1,20 @@
+{
+  "sortie": "tutoriel-31-medaille.mp4",
+  "depart": ["reseau", "relancer", "jeux tous", "ouvrir /quiz-accueil", "attendre 2", "toucher Comprendre ma prière", "attendre 1", "glisser 540 2000 540 700", "glisser 540 2000 540 700", "attendre 1", "toucher Al-Kawthar", "attendre 1"],
+  "gestes": [
+    {"a": 5.92, "cible": "Confirmer mes versets", "loupe": 1.06, "puis": 1.4},
+    {"a": 8.91, "cible": "bonne", "loupe": 1.06, "puis": 1.1},
+    {"a": 10.31, "cible": "Question suivante", "loupe": 1.06, "puis": 1.2},
+    {"a": 12.71, "cible": "bonne", "loupe": 1.06, "puis": 1.1},
+    {"a": 14.11, "cible": "Question suivante", "loupe": 1.06, "puis": 1.2},
+    {"a": 16.51, "cible": "bonne", "loupe": 1.06, "puis": 1.1},
+    {"a": 17.91, "cible": "Voir mon résultat", "loupe": 1.06, "puis": 1.2}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.02, "texte": "Une sourate apprise,\n[une médaille]"},
+    {"de": 3.12, "a": 7.21, "etape": 1, "texte": "Un autre jour,\n[confirmez vos versets]"},
+    {"de": 7.31, "a": 19.01, "etape": 2, "texte": "Une bonne réponse\n[par verset]"},
+    {"de": 19.11, "a": 24.43, "texte": "La médaille\n[est à vous]"}
+  ],
+  "fin": {"de": 24.53, "duree": 3.7, "texte": "Quelle sera\n[votre première] ?"}
+}

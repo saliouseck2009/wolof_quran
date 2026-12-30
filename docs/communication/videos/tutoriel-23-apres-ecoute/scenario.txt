@@ -1,0 +1,9 @@
+depart: relancer ; ouvrir /quiz-accueil ; attendre 2
+> Vous venez d'écouter.|[Et maintenant] ?
+1 Dans le quiz,|[« Après l'écoute »]
+  toucher "Après l'écoute" loupe=1.06 puis=1.6
+2 Une question|[sur ces versets]
+  toucher "bonne" loupe=1.06 avant=3.4 puis=2.2
+> Deux questions,|[pour s'en souvenir]
+  attendre 1.6
+fin: Qu'avez-vous|[écouté aujourd'hui] ?

@@ -1,0 +1,7 @@
+depart: relancer ; ouvrir /settings ; attendre 1 ; glisser 540 1900 540 900 ; attendre 1
+> On vous demande|[le nom de l'app] ?
+1 Touchez [« Partager|l'application »]
+  toucher "Partager l'application" loupe=1.06 puis=2.6
+> Le lien ouvre|[le bon magasin]
+  attendre 2.2
+fin: À qui allez-vous|[l'envoyer] ?

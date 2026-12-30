@@ -1,0 +1,9 @@
+depart: relancer ; ouvrir /settings ; attendre 1 ; glisser 600 2000 600 1500 ; attendre 1
+> Vous changez|[de téléphone] ?
+1 Touchez [« Sauvegarde|de ma progression »]
+  toucher "Sauvegarde de ma progression" loupe=1.06 puis=1.5
+2 Sauvegardez ici,|[restaurez là-bas]
+  montrer 2.4 zone=[48,1950,1158,2380] rayon=48 loupe=1.05
+3 Gardez le fichier|[où vous voulez]
+  toucher "Sauvegarder ma progression" loupe=1.06 puis=3.4
+fin: Vos signets, vos objectifs,|[tout vous suit]

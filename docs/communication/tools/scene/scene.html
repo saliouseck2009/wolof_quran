@@ -1,0 +1,225 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Poppins; font-weight: 500; src: url(/fonts/Poppins-Medium.ttf); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 700; src: url(/fonts/Poppins-Bold.ttf); }
+  :root { --gold: #FFE08F; --ivory: #F6F2EA; --green: #004A41; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: var(--green); font-family: Poppins; }
+  #stage, #stage > * { position: absolute; }
+  #stage { inset: 0; overflow: hidden; }
+  #light { inset: 0; background: radial-gradient(760px 980px at 540px 1040px, #0C7365 0%, #035A4F 45%, #004A41 78%); }
+  #stars { inset: 0; opacity: .07; -webkit-mask-image: linear-gradient(transparent 300px, #000 620px, #000); }
+  #title { left: 40px; right: 40px; top: 76px; height: 214px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+  #title p { font-weight: 700; font-size: 70px; line-height: 1.2; color: #fff; text-align: center; white-space: pre-line; letter-spacing: -.5px; }
+  #title.step p { text-align: left; }
+  #badge { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--gold); color: var(--green);
+           font-weight: 700; font-size: 60px; line-height: 108px; text-align: center; }
+  em { font-style: normal; color: var(--gold); }
+  #space { inset: 0; perspective: 2600px; }
+  #phone { position: absolute; left: calc(540px - var(--w) / 2 - var(--edge)); top: 326px; width: calc(var(--w) + 2 * var(--edge)); height: calc(1462px + 2 * var(--edge));
+           border-radius: calc(var(--r) + var(--edge)); transform-origin: 50% 50%; background: var(--metal);
+           box-shadow: 0 60px 110px rgba(0,22,18,.55), 0 18px 34px rgba(0,22,18,.4); }
+  #phone::before { content: ""; position: absolute; inset: var(--rim); border-radius: calc(var(--r) + var(--edge) - var(--rim)); background: #050706; }
+  .android { --w: 692px; --r: 54px; --edge: 16px; --rim: 4px;
+             --metal: linear-gradient(115deg, #8d9693 0%, #39403e 9%, #1c2120 30%, #2a302e 62%, #6d7673 92%, #aab2af 100%); }
+  .iphone { --w: 672px; --r: 100px; --edge: 19px; --rim: 7px;
+            --metal: linear-gradient(100deg, #f1ebe0 0%, #b5ada0 5%, #8c857a 22%, #a39b8f 50%, #857e73 78%, #c4bcaf 95%, #f4eee3 100%); }
+  .key { position: absolute; width: 6px; background: linear-gradient(90deg, #2a302e, #87908d); display: none; }
+  .android .key.a, .iphone .key.i { display: block; }
+  .key.right { right: -5px; border-radius: 0 4px 4px 0; } .key.left { left: -5px; border-radius: 4px 0 0 4px; }
+  .iphone .key { background: linear-gradient(90deg, #8c857a, #cfc7ba); }
+  #ear { position: absolute; left: calc(50% - 45px); top: 7px; width: 90px; height: 5px; border-radius: 3px; background: #2b322f; }
+  .iphone #ear { display: none; }
+  #screen { position: absolute; left: var(--edge); top: var(--edge); width: var(--w); height: 1462px; border-radius: var(--r); overflow: hidden; background: #000; }
+  #screen > * { position: absolute; }
+  #view { left: 0; top: 0; }
+  #dim { inset: 0; background: #00140F; }
+  #film { left: 0; top: calc(731px - var(--w) * 8 / 9); width: var(--w); height: calc(var(--w) * 16 / 9); }
+  #island { left: calc(50% - 104px); top: 23px; width: 208px; height: 61px; border-radius: 31px; background: #000; display: none; }
+  .iphone #island { display: block; }
+  #black { inset: 0; background: #000; }
+  #glass { inset: 0; border-radius: var(--r); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.10); }
+  #lift { position: absolute; overflow: hidden; }
+  #lift canvas { display: block; width: 100%; height: 100%; }
+  #touch, .wave { position: absolute; border-radius: 50%; }
+  #touch { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: radial-gradient(circle, rgba(255,224,143,.55) 0 40%, rgba(255,205,92,.82) 72%, rgba(255,205,92,.92) 100%);
+           border: 4px solid #fff; box-shadow: 0 10px 26px rgba(0,20,15,.45); }
+  .wave { width: 104px; height: 104px; margin: -52px 0 0 -52px; border: 7px solid var(--gold); }
+  #end { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #end img { width: 300px; height: 300px; border-radius: 68px; box-shadow: 0 40px 80px rgba(0,22,18,.45); }
+  #end p { margin-top: 84px; font-weight: 700; font-size: 78px; line-height: 1.22; color: #fff; text-align: center; white-space: pre-line; letter-spacing: -.5px; }
+  #end small { margin-top: 64px; font-weight: 600; font-size: 46px; color: var(--ivory); }
+  #end small + small { margin-top: 10px; font-weight: 500; font-size: 38px; opacity: .85; }
+</style>
+<div id="stage">
+  <div id="light"></div>
+  <svg id="stars" width="1080" height="1920"><defs><pattern id="p" width="180" height="180" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#FFE08F" stroke-width="3"><rect x="50" y="50" width="80" height="80"/><rect x="50" y="50" width="80" height="80" transform="rotate(45 90 90)"/>
+    <path d="M90 33V0M90 147V180M33 90H0M147 90H180"/></g></pattern></defs><rect width="1080" height="1920" fill="url(#p)"/></svg>
+  <div id="title"><div id="badge"></div><p></p></div>
+  <div id="space"><div id="phone">
+    <div class="key a right" style="top:330px;height:170px"></div><div class="key a right" style="top:560px;height:104px"></div>
+    <div class="key i left" style="top:272px;height:58px"></div><div class="key i left" style="top:374px;height:106px"></div><div class="key i left" style="top:504px;height:106px"></div><div class="key i right" style="top:420px;height:170px"></div>
+    <div id="ear"></div><div id="screen"><canvas id="view"></canvas><div id="dim"></div><div id="black"></div><canvas id="film"></canvas><div id="island"></div><div id="glass"></div></div>
+    <div id="lift"><canvas></canvas></div><div class="wave"></div><div class="wave"></div><div id="touch"></div>
+  </div></div>
+  <div id="end"><img src="/icone.png"><p></p><small>Coran Wolof</small><small>Gratuit, Android et iPhone</small></div>
+</div>
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const smooth = (value) => { const p = clamp(value); return p * p * p * (p * (6 * p - 15) + 10); };
+  const out = (value) => 1 - (1 - clamp(value)) ** 3;
+  const spring = (value) => { const p = clamp(value); return p === 1 ? 1 : 1 - Math.exp(-6.5 * p) * Math.cos(7.5 * p); };
+  const between = (t, start, length) => clamp((t - start) / length);
+  const mix = (a, b, p) => a + (b - a) * p;
+  let plan, K, INSET, WIDTH;                      // recording pixels to phone pixels, edge and width of the screen
+  const live = {}, held = {};
+
+  /** Text of the plan to HTML: [gold], and the French spaces before ? ! : » */
+  function rich(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")
+      .replace(/\[/g, "<em>").replace(/\]/g, "</em>");
+  }
+
+  async function recording(index, kept) {
+    if (kept.index !== index) {
+      kept.image?.close();
+      kept.image = await createImageBitmap(await (await fetch(`/prise/${String(index + 1).padStart(5, "0")}.jpg`)).blob());
+      kept.index = index;
+    }
+    return kept.image;
+  }
+
+  /** Last recorded frame shown at scene time t: each gesture replays its own part of the recording, then holds. */
+  function recorded(t) {
+    const { gestes, images } = plan;
+    let source = 0, limit = gestes[0]?.source ?? Infinity;
+    for (const [index, gesture] of gestes.entries()) if (t >= gesture.a) {
+      // A long press: the app answers while the finger is still down, the video waits for its end.
+      const wait = gesture.appui && !gesture.glisse ? gesture.appui - 0.16 : 0;
+      source = gesture.source + Math.max(0, t - gesture.a - wait) * gesture.vitesse;
+      limit = gestes[index + 1]?.source ?? Infinity;
+    }
+    if (t < (gestes[0]?.a ?? 0)) source = limit;
+    source = Math.min(source, limit - 0.001);
+    let low = 0, high = images.length - 1;
+    while (low < high) { const middle = (low + high + 1) >> 1; if (images[middle] <= source) low = middle; else high = middle - 1; }
+    return low;
+  }
+
+  window.prepare = async (value) => {
+    plan = value;
+    $("#phone").className = plan.telephone;
+    WIDTH = plan.telephone === "iphone" ? 672 : 692;
+    INSET = plan.telephone === "iphone" ? 19 : 16;
+    K = WIDTH / plan.taille[0];
+    Object.assign($("#view"), { width: WIDTH, height: 1462 });
+    Object.assign($("#film"), { width: WIDTH, height: Math.round(WIDTH * 16 / 9) });
+    await Promise.all([500, 600, 700].map((weight) => document.fonts.load(`${weight} 40px Poppins`)));
+    await $("#end img").decode();
+  };
+
+  window.seek = async (t) => {
+    const { gestes, textes, resultat, fin } = plan;
+    // Titles
+    const current = textes.find((text) => t >= text.de && t < text.a);
+    const title = $("#title");
+    title.style.opacity = 0;
+    if (current) {
+      const first = current.de === 0, enter = first ? 1 : out(between(t, current.de, 0.42)), leave = between(t, current.a - 0.16, 0.16);
+      title.style.opacity = enter * (1 - leave);
+      title.style.transform = `translateY(${(1 - enter) * 34 - leave * 14}px)`;
+      title.classList.toggle("step", !!current.etape);
+      $("#badge").style.display = current.etape ? "block" : "none";
+      $("#badge").textContent = current.etape ?? "";
+      $("#badge").style.transform = `scale(${first ? 1 : 0.6 + 0.4 * spring(between(t, current.de, 0.7))})`;
+      $("#title p").innerHTML = rich(current.texte);
+    }
+    // Phone: turns to face us at the start, leaves downwards at the end
+    const arrive = out(between(t, 0, 1.1)), leave = smooth(between(t, fin.de - 0.1, 0.75));
+    $("#phone").style.transform = `translateY(${leave * 1750}px) rotateY(${(1 - arrive) * -15 + leave * 10}deg) rotateX(${(1 - arrive) * 5}deg) scale(${mix(0.95, 1, arrive) - leave * 0.08})`;
+    $("#phone").style.visibility = leave >= 1 ? "hidden" : "visible";
+    $("#light").style.opacity = 1;
+    // Screen
+    const frame = await recording(recorded(t), live);
+    const view = $("#view").getContext("2d");
+    view.imageSmoothingQuality = "high";
+    view.drawImage(frame, 0, 0, WIDTH, 1462);
+    // Gesture: the button lifts, the finger comes, presses, and the app answers
+    const next = gestes.findIndex((gesture) => t < gesture.a + downtime(gesture) + 0.57), gesture = gestes[next];
+    const touch = $("#touch"), waves = document.querySelectorAll(".wave"), lift = $("#lift");
+    touch.style.opacity = 0; lift.style.visibility = "hidden"; $("#dim").style.opacity = 0; waves.forEach((wave) => wave.style.opacity = 0);
+    if (gesture && gesture.x !== undefined && t > gesture.a - 1.15) {
+      const { a, x, y } = gesture, before = gestes[next - 1], end = a + downtime(gesture);
+      const chained = before?.at && a - before.a - downtime(before) < 1.7;
+      const px = INSET + x * K, py = INSET + y * K;
+      const up = smooth(between(t, a - 0.75, 0.4)) * (1 - smooth(between(t, end - 0.01, 0.2)));
+      // The button keeps its own look: the app may already be drawing the next page under it.
+      const button = t > end - 0.03 ? await recording(recorded(end - 0.03), held) : frame;
+      gesture.at = gesture.zone && up > 0 ? raise(button, gesture, up, 0.05 * press(t, a, end), 1 - between(t, end - 0.01, 0.14), [x, y]) : [px, py];
+      const from = chained ? before.at ?? [px, py] : [Math.min(px + 230, 690), Math.min(py + 330, 1560)];
+      const start = chained ? before.a + downtime(before) + 0.22 : a - 0.95, way = smooth(between(t, start, a - 0.22 - start));
+      const bend = Math.sin(way * Math.PI) * Math.min(70, Math.hypot(gesture.at[0] - from[0], gesture.at[1] - from[1]) * 0.16);
+      let fx = mix(from[0], gesture.at[0], way) + bend, fy = mix(from[1], gesture.at[1], way);
+      if (gesture.glisse) {
+        const slide = between(t, a, downtime(gesture)), eased = slide < 0.5 ? 4 * slide ** 3 : 1 - (2 - 2 * slide) ** 3 / 2;
+        fx += (gesture.glisse[0] - x) * K * eased; fy += (gesture.glisse[1] - y) * K * eased;
+        if (t > end) gesture.at = [fx, fy];
+      }
+      const after = gestes[next + 1], follows = after && after.x !== undefined && after.a - end < 1.7;
+      Object.assign(touch.style, { left: `${fx}px`, top: `${fy}px`, transform: `scale(${1 - 0.24 * press(t, a, end)})`,
+        opacity: (chained ? 1 : between(t, start, 0.25)) * (follows ? 1 : 1 - between(t, end + 0.03, 0.2)) });
+      waves.forEach((wave, index) => {
+        const p = gesture.glisse ? 0 : between(t, a + index * (gesture.appui ? 0.3 : 0.1), gesture.appui ? 0.6 : 0.4);
+        Object.assign(wave.style, { left: `${gesture.at[0]}px`, top: `${gesture.at[1]}px`, transform: `scale(${0.75 + 1.5 * out(p)})`, opacity: p > 0 && p < 1 ? 0.95 * (1 - p) : 0 });
+      });
+    }
+    // Something to read: it comes closer, without a finger
+    const shown = plan.montre?.find((item) => t >= item.de && t < item.a);
+    if (shown) raise(frame, shown, smooth(between(t, shown.de, 0.55)) * (1 - smooth(between(t, shown.a - 0.4, 0.4))), 0, 1);
+    // Finished video, full screen in the phone
+    const film = $("#film"), black = $("#black");
+    film.style.opacity = black.style.opacity = 0;
+    if (resultat && t >= resultat.de) {
+      const open = smooth(between(t, resultat.de, 0.5)), index = Math.max(0, Math.min(resultat.images - 1, Math.floor(Math.min(t - resultat.de - 0.5, resultat.duree - 0.05) * resultat.cadence)));
+      const image = await createImageBitmap(await (await fetch(`/resultat/${String(index + 1).padStart(5, "0")}.jpg`)).blob());
+      const context = film.getContext("2d");
+      context.imageSmoothingQuality = "high";
+      context.drawImage(image, 0, 0, film.width, film.height); image.close();
+      black.style.opacity = open; film.style.opacity = clamp(open * 1.6);
+      film.style.transform = `scale(${mix(0.72, 1, open)})`; film.style.borderRadius = `${mix(60, 0, open)}px`;
+    }
+    // End card
+    const end = $("#end");
+    end.style.visibility = t >= fin.de + 0.3 ? "visible" : "hidden";
+    [...end.children].forEach((child, index) => {
+      const p = between(t, fin.de + 0.35 + index * 0.13, 0.6);
+      child.style.opacity = clamp(p * 2) * (index === 3 ? 0.85 : 1);
+      child.style.transform = index ? `translateY(${(1 - out(p)) * 50}px)` : `scale(${0.7 + 0.3 * spring(p)})`;
+    });
+    $("#end p").innerHTML = rich(fin.texte);
+  };
+
+  /** Lifts a zone of the recording above the phone, and returns where its point [x, y] now is. */
+  function raise(frame, { zone: [left, top, right, bottom], loupe = 1.35, rayon = 40, vers }, up, pressed, opacity, [x, y] = [0, 0]) {
+    const lift = $("#lift"), canvas = lift.firstElementChild, size = mix(1, loupe, up) - pressed, w = right - left, h = bottom - top;
+    const home = [INSET + (left + right) / 2 * K, INSET + (top + bottom) / 2 * K];
+    const cx = mix(home[0], vers?.[0] ?? home[0], up), cy = mix(home[1], vers?.[1] ?? home[1], up);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    canvas.getContext("2d").drawImage(frame, left, top, w, h, 0, 0, w, h);
+    Object.assign(lift.style, { visibility: up > 0 ? "visible" : "hidden", width: `${w * K * size}px`, height: `${h * K * size}px`, opacity,
+      left: `${cx - w * K * size / 2}px`, top: `${cy - h * K * size / 2}px`, borderRadius: `${rayon * K * size}px`,
+      boxShadow: `0 0 0 ${4 * up}px #FFE08F, 0 ${30 * up}px ${64 * up}px rgba(0,16,12,${0.6 * up})` });
+    $("#dim").style.opacity = 0.42 * up;
+    return [cx + (x - (left + right) / 2) * K * size, cy + (y - (top + bottom) / 2) * K * size];
+  }
+
+  /** Seconds the finger stays down. */
+  function downtime(gesture) { return gesture.x !== undefined ? gesture.appui ?? 0.13 : 0; }
+
+  function press(t, a, end) { return smooth(between(t, a - 0.12, 0.12)) * (1 - smooth(between(t, end - 0.01, 0.16))); }
+</script>

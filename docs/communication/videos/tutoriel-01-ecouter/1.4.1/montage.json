@@ -1,0 +1,20 @@
+{
+  "sortie": "tutoriel-01-ecouter.mp4",
+  "depart": ["ouvrir /surahs", "attendre 1"],
+  "gestes": [
+    {"a": 2.8, "cible": "icon f579", "loupe": 1.06, "puis": 2.0},
+    {"a": 5.8, "cible": "Télécharger pour lire", "loupe": 2.0, "puis": 6.0},
+    {"a": 10.2, "cible": ["icon e4cb", 2], "loupe": 2.0, "vitesse": 1, "puis": 12.8}
+  ],
+  "montre": [
+    {"de": 11.0, "a": 21.9, "zone": [48, 1570, 1158, 2165], "rayon": 48, "loupe": 1.08}
+  ],
+  "sons": [{"fichier": "recitation.mp3", "a": 10.5}],
+  "textes": [
+    {"de": 0, "a": 3.3, "texte": "Et si vous [compreniez]\nce que vous écoutez ?"},
+    {"de": 3.4, "a": 8.4, "etape": 1, "texte": "Téléchargez\n[la sourate]"},
+    {"de": 8.5, "a": 10.8, "etape": 2, "texte": "Lancez\n[la lecture]"},
+    {"de": 10.9, "a": 21.9, "texte": "D'abord en arabe,\npuis [en wolof]"}
+  ],
+  "fin": {"de": 22.0, "duree": 3.7, "texte": "Par quelle sourate\n[commencez-vous] ?"}
+}

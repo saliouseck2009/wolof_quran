@@ -1,0 +1,11 @@
+depart: reseau ; relancer ; ouvrir /surah-audio-list ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; glisser 540 2100 540 350 ; attendre 1
+> Plus de réseau|[dans le car] ?
+1 Téléchargez|[avant de partir]
+  toucher 984 1476 zone=[42,1351,1038,1519] touche=[954,1434] rayon=37 loupe=1.08 puis=4.5
+2 En mode avion,|[aucun réseau]
+  avion oui puis=0.8
+3 Lancez|[la lecture]
+  toucher 984 1476 zone=[42,1351,1038,1519] touche=[600,1434] rayon=37 loupe=1.08 puis=2.2
+> Elle s'écoute|[sans connexion]
+  attendre 2
+fin: Quelle sourate|[emportez-vous] ?

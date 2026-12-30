@@ -1,0 +1,17 @@
+{
+  "sortie": "tutoriel-35-rappels.mp4",
+  "depart": ["relancer", "jeux tous", "ouvrir /reminder-feed", "attendre 2", "si Gardé"],
+  "gestes": [
+    {"a": 4.98, "x": 540, "y": 1800, "glisse": [540, 300], "appui": 0.7, "puis": 1.6},
+    {"a": 7.48, "x": 540, "y": 1800, "glisse": [540, 300], "appui": 0.7, "puis": 1.6},
+    {"a": 11.48, "cible": "Garder", "loupe": 1.6, "puis": 1.4},
+    {"a": 15.23, "cible": "Invocations", "loupe": 1.5, "puis": 1.6}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.97, "texte": "Un rappel du Coran,\n[pour ce soir]"},
+    {"de": 3.07, "a": 8.98, "etape": 1, "texte": "Glissez\n[vers le haut]"},
+    {"de": 9.08, "a": 12.79, "etape": 2, "texte": "Gardez\n[ceux qui vous touchent]"},
+    {"de": 12.88, "a": 16.73, "etape": 3, "texte": "Une invocation ?\n[Touchez ici]"}
+  ],
+  "fin": {"de": 16.84, "duree": 3.7, "texte": "Lequel garderez-vous\n[ce soir] ?"}
+}

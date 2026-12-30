@@ -1,0 +1,10 @@
+depart: reseau ; jour 2026-12-30 ; relancer ; ouvrir /quiz-accueil ; attendre 2
+> Une question manquée ?|[Elle revient demain]
+1 Touchez|[« à revoir »]
+  toucher "à revoir" loupe=1.6 rayon=40 puis=2.0
+2 Reprenez-les|[une par une]
+  toucher "Commencer la révision" loupe=1.06 puis=1.6
+  toucher "bonne" loupe=1.06 avant=2.8 puis=2.2
+> Réussie ? Elle revient|[de moins en moins]
+  attendre 1.8
+fin: Se tromper,|[c'est apprendre]

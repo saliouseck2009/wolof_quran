@@ -1,0 +1,20 @@
+{
+  "sortie": "tutoriel-22-manche-rapide.mp4",
+  "depart": ["relancer", "ouvrir /quiz-accueil", "attendre 2", "glisser 540 1900 540 1000", "attendre 1"],
+  "gestes": [
+    {"a": 5.53, "cible": "Manche rapide", "loupe": 1.06, "puis": 1.4},
+    {"a": 9.33, "cible": "bonne", "loupe": 1.06, "puis": 1.3},
+    {"a": 11.53, "cible": "Continuer", "loupe": 1.1, "puis": 1.0},
+    {"a": 14.33, "cible": "bonne", "loupe": 1.06, "puis": 1.3},
+    {"a": 16.53, "cible": "Continuer", "loupe": 1.1, "puis": 1.0},
+    {"a": 19.33, "cible": "bonne", "loupe": 1.06, "puis": 1.3},
+    {"a": 21.53, "cible": "Continuer", "loupe": 1.1, "puis": 1.6}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.24, "texte": "Trois questions\n[en attendant le car] ?"},
+    {"de": 3.34, "a": 6.83, "etape": 1, "texte": "Touchez\n[« Manche rapide »]"},
+    {"de": 6.93, "a": 23.03, "etape": 2, "texte": "Répondez\nà [trois questions]"},
+    {"de": 23.13, "a": 27.16, "texte": "C'est tout.\n[Moins de deux minutes]"}
+  ],
+  "fin": {"de": 27.26, "duree": 3.7, "texte": "Vous faites\n[combien sur trois] ?"}
+}

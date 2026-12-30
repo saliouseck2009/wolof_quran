@@ -1,0 +1,73 @@
+[
+ {
+  "id": "date-lancement",
+  "quoi": "La vidéo de lancement part-elle le 1er janvier sans le quiz, ou attend-elle sa sortie (calendrier proposé : vers le 1er février) ?",
+  "regle_le": "2026-12-24",
+  "reponse": "Le 1er janvier, sans attendre le quiz (Saliou, 24/12/2026), puis provisoire le même jour. Proposé le 29/12 : le 5 février"
+ },
+ {
+  "id": "style-videos",
+  "quoi": "Avis de Saliou sur les deux vidéos montées par Claude, avant de faire les autres",
+  "regle_le": "2026-12-24",
+  "reponse": "Validé le 24/12/2026 : téléphone entier, bouton qui se détache, gestes fluides. À garder pour toutes les vidéos"
+ },
+ {
+  "id": "plan",
+  "quoi": "Dates prévisionnelles (Saliou, 29/12/2026) : le programme part quand Saliou dit que tout est fini, puis « comm.py programme DATE --confirme » et « regler plan »",
+  "provisoire": true
+ },
+ {
+  "id": "hebergement-audio",
+  "quoi": "Écouter Al-Baqara allégée, puis envoyer la correction qui sort les sourates 2, 9 à 17, 28, 35 et 83 de Git LFS, avant la vidéo de lancement",
+  "regle_le": "2026-12-24",
+  "reponse": "Fusionné le 24/12 (algo-practice, demande 9) : les 114 sourates se téléchargent hors de Git LFS"
+ },
+ {
+  "id": "hadith-partage",
+  "quoi": "Relecture par l'imam du hadith Sahih Muslim 1893 et du verset 5:2 pour la vidéo de lancement (avant le tournage)"
+ },
+ {
+  "id": "accord-imam",
+  "quoi": "Accord de l'imam Assane Sarr pour sa voix et son nom sur les réseaux, et à part pour la publicité",
+  "fonctions": [
+   "audio-wolof",
+   "partage"
+  ],
+  "regle_le": "2026-12-24",
+  "reponse": "Déjà donné, dit Saliou le 24/12/2026 : l'imam l'a remercié, a été parmi les premiers à faire connaître l'app et la partage dans son groupe de dars"
+ },
+ {
+  "id": "signature",
+  "quoi": "La phrase « Dégg li ngay jàng » : la garder ? Orthographe à relire"
+ },
+ {
+  "id": "comptes",
+  "quoi": "TikTok existe : @quran.wolof, 1 766 abonnés (29/12/2026), à mettre à jour. Les autres comptes sont à créer, voir COMPTES.md"
+ },
+ {
+  "id": "histoire",
+  "quoi": "Pourquoi Saliou a créé l'app, pour écrire cette publication"
+ },
+ {
+  "id": "page-arabe",
+  "quoi": "Relecture des phrases en arabe de la page de téléchargement, et un essai depuis TikTok et Instagram"
+ },
+ {
+  "id": "visage",
+  "quoi": "Vidéo de lancement : le visage de Saliou, ou seulement sa voix et ses mains",
+  "regle_le": "2026-12-24",
+  "reponse": "Son visage (dit par Saliou le 24/12/2026)"
+ },
+ {
+  "id": "accord-imam-publicite",
+  "quoi": "Accord de l'imam Assane Sarr pour une publicité payante, à demander seulement si on en fait une"
+ },
+ {
+  "id": "version-en-ligne",
+  "quoi": "Quand la prochaine version est en ligne et le quiz ouvert : mettre fonctionnalites.json à jour, sinon les publications se bloquent trois jours avant"
+ },
+ {
+  "id": "relais-page-facebook",
+  "quoi": "Écrire à la page Facebook « Le Noble Coran en Langue Wolof » (plus de 6 600 abonnés) pour un relais du lancement : l'accord de Saliou, puis le message"
+ }
+]

@@ -1,0 +1,10 @@
+depart: relancer ; ouvrir /reading-goals ; attendre 1
+> Combien de pages|[ce mois-ci] ?
+1 Dans « Objectifs »,|[touchez ce bouton]
+  toucher "Ma lecture" loupe=2 puis=1.6
+2 Vos pages, vos jours,|[comptés pour vous]
+  montrer 2.4 zone=[48,388,1158,1080] rayon=50 loupe=1.05
+  glisser 600 2100 600 900 puis=1.6
+> Même ce que vous lisez|[sans objectif]
+  attendre 2
+fin: Un peu chaque jour,|[à votre rythme]

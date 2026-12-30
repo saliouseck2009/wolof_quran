@@ -1,0 +1,22 @@
+{
+  "sortie": "tutoriel-02-partage.mp4",
+  "depart": ["wifi oui", "relancer", "ouvrir /surahs", "toucher [field]", "ecrire 94", "attendre 1", "toucher icon f579", "attendre 1", "glisser 540 2000 540 700", "glisser 540 2000 540 700", "attendre 1"],
+  "gestes": [
+    {"a": 3.01, "cible": ["icon e593", 2], "loupe": 2.2, "rayon": 63, "puis": 1.6},
+    {"a": 6.63, "cible": "Versets", "loupe": 1.4, "rayon": 58, "puis": 1.4},
+    {"a": 8.94, "cible": "<Verset 6>", "loupe": 1.06, "rayon": 26, "puis": 1.2},
+    {"a": 11.04, "cible": "OK", "loupe": 1.5, "rayon": 42, "puis": 1.2},
+    {"a": 14.2, "cible": ["Fond", 2], "loupe": 1.4, "rayon": 58, "puis": 1.0},
+    {"a": 16.1, "cible": "Vert profond", "loupe": 1.8, "puis": 1.2},
+    {"a": 19.04, "cible": "Vidéo", "loupe": 1.3, "rayon": 37, "puis": 6.0}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 4.52, "texte": "Vous aviez vu\n[ce petit bouton] ?"},
+    {"de": 4.62, "a": 12.13, "etape": 1, "texte": "Choisissez\n[vos versets]"},
+    {"de": 12.23, "a": 17.2, "etape": 2, "texte": "Choisissez\n[votre fond]"},
+    {"de": 17.3, "a": 24.94, "etape": 3, "texte": "Touchez\n[« Vidéo »]"},
+    {"de": 25.04, "a": 42.11, "texte": "Elle est prête pour\nvotre [statut WhatsApp]"}
+  ],
+  "resultat": {"video": "resultat.mp4", "de": 25.04, "duree": 16.97},
+  "fin": {"de": 42.21, "duree": 3.7, "texte": "Quel verset\n[partagez-vous] ?"}
+}

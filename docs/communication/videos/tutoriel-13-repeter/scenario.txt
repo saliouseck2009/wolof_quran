@@ -1,0 +1,9 @@
+depart: relancer ; ouvrir /surahs ; toucher [field] ; ecrire 114 ; attendre 1 ; toucher icon f579 ; attendre 1 ; toucher (Lire la Sourate) ; attendre 5 ; toucher الناس#2 ; attendre 1 ; si (Mode de lecture : répéter la piste) ; si (Mode de lecture : répéter la file) ; si (Mode de lecture : aléatoire) ; si (Mode de lecture : lecture aléatoire) ; toucher icon f647 ; attendre 1 ; toucher (Lire la Sourate) ; attendre 3
+> Vous apprenez|[une sourate] ?
+1 Lancez-la, puis|[touchez son nom]
+  toucher ["الناس", 2] loupe=1.5 rayon=63 puis=1.5
+2 Touchez|[« Sans répétition »]
+  toucher "Mode de lecture" loupe=1.35 puis=1.3
+> Elle recommence|[toute seule]
+  montrer "Mode de lecture : répéter la piste" 2.4 zone=[34,1430,1046,2200] rayon=60
+fin: Quelle sourate|[apprenez-vous] ?

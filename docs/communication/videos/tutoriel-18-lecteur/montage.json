@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-18-lecteur.mp4",
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 67", "attendre 1", "toucher icon f579", "attendre 1", "toucher (Lire la Sourate)", "attendre 24", "ouvrir", "attendre 1"],
+  "gestes": [
+    {"a": 5.25, "cible": "الملك", "loupe": 1.5, "rayon": 72, "puis": 1.6},
+    {"a": 8.88, "cible": "icon f0032", "loupe": 2.0, "puis": 1.6}
+  ],
+  "montre": [
+    {"de": 11.79, "a": 14.19, "loupe": 1.06, "zone": [283, 420, 923, 1360], "rayon": 60}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 3.52, "texte": "Votre sourate continue,\n[où que vous alliez]"},
+    {"de": 3.62, "a": 6.76, "etape": 1, "texte": "Touchez [son nom]"},
+    {"de": 6.86, "a": 10.38, "etape": 2, "texte": "Agrandissez\n[le lecteur]"},
+    {"de": 10.47, "a": 14.29, "texte": "L'anneau montre\n[où vous en êtes]"}
+  ],
+  "fin": {"de": 14.39, "duree": 3.7, "texte": "Quelle sourate\nvous [accompagne] ?"}
+}

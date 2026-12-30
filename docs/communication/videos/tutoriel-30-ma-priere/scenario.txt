@@ -1,0 +1,13 @@
+depart: relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2
+> Al-Fatiha, chaque jour.|Savez-vous [ce qu'elle dit] ?
+1 Ouvrez [« Comprendre|ma prière »]
+  toucher "Comprendre ma prière" loupe=1.06 puis=1.5
+2 Choisissez|[une sourate]
+  toucher "Al-Fatiha" loupe=1.06 puis=1.4
+  toucher "Découvrir l'étape 1" loupe=1.06 puis=1.8
+3 Lisez-la,|[verset par verset]
+  toucher "Verset suivant" loupe=1.08 avant=2.2 puis=1.4
+  toucher "Verset suivant" loupe=1.08 avant=1.8 puis=1.4
+> Al-Fatiha, puis|[les dix dernières]
+  attendre 1.2
+fin: Par laquelle|[commencez-vous] ?

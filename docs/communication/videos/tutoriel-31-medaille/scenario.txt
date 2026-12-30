@@ -1,0 +1,14 @@
+depart: reseau ; relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2 ; toucher Comprendre ma prière ; attendre 1 ; glisser 540 2000 540 700 ; glisser 540 2000 540 700 ; attendre 1 ; toucher Al-Kawthar ; attendre 1
+> Une sourate apprise,|[une médaille]
+1 Un autre jour,|[confirmez vos versets]
+  toucher "Confirmer mes versets" loupe=1.06 puis=1.4
+2 Une bonne réponse|[par verset]
+  toucher "bonne" loupe=1.06 avant=1.6 puis=1.1
+  toucher "Question suivante" loupe=1.06 avant=0.3 puis=1.2
+  toucher "bonne" loupe=1.06 avant=1.2 puis=1.1
+  toucher "Question suivante" loupe=1.06 avant=0.3 puis=1.2
+  toucher "bonne" loupe=1.06 avant=1.2 puis=1.1
+  toucher "Voir mon résultat" loupe=1.06 avant=0.3 puis=1.2
+> La médaille|[est à vous]
+  attendre 3.4
+fin: Quelle sera|[votre première] ?

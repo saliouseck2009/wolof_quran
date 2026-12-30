@@ -1,0 +1,11 @@
+depart: relancer ; ouvrir /surahs ; toucher [field] ; ecrire 93 ; attendre 1 ; toucher icon f579 ; attendre 2 ; glisser 600 2250 600 1000 ; attendre 1
+> Une belle image|[pour ce verset] ?
+1 Touchez|[le partage]
+  toucher ["icon e593", 3] loupe=1.45 puis=1.6
+2 Choisissez|[votre fond]
+  toucher ["Fond", 2] rayon=66 loupe=1.4 puis=1.0
+  toucher "Vert profond" loupe=1.8 puis=1.2
+3 Touchez|[« Image »]
+  toucher "Image" loupe=1.3 puis=4.5
+> Elle est prête|[à envoyer]
+fin: À qui [l'envoyez-vous] ?

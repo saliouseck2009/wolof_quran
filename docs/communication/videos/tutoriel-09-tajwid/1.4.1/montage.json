@@ -1,0 +1,19 @@
+{
+  "sortie": "tutoriel-09-tajwid.mp4",
+  "depart": ["ouvrir /mushaf", "attendre 2", "si Compris", "si Plus tard"],
+  "gestes": [
+    {"a": 2.8, "cible": "Thème", "loupe": 2.0, "puis": 1.3},
+    {"a": 5.6, "cible": "[switch false]", "zone": [18, 1000, 1188, 1298], "rayon": 60, "loupe": 1.08, "puis": 1.0},
+    {"a": 8.2, "x": 600, "y": 620, "puis": 1.8}
+  ],
+  "montre": [
+    {"de": 10.0, "a": 13.4, "zone": [120, 1000, 1086, 1950], "rayon": 48, "loupe": 1.14}
+  ],
+  "textes": [
+    {"de": 0, "a": 3.4, "texte": "Votre Mushaf peut\nafficher [le tajwid]"},
+    {"de": 3.5, "a": 6.6, "etape": 1, "texte": "Activez la\n[coloration tajwid]"},
+    {"de": 6.7, "a": 9.0, "etape": 2, "texte": "Revenez\n[à votre page]"},
+    {"de": 9.1, "a": 13.4, "texte": "Chaque couleur signale\n[une règle]"}
+  ],
+  "fin": {"de": 13.5, "duree": 3.7, "texte": "Avec ou sans couleurs,\n[vous préférez] ?"}
+}

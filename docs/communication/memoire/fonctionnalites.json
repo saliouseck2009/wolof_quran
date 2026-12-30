@@ -1,0 +1,230 @@
+[
+ {
+  "id": "audio-wolof",
+  "nom": "Audio verset par verset : l'arabe, puis la traduction en wolof",
+  "depuis": "1.3.0",
+  "dire": "Les 114 sourates, par l'imam Assane Sarr. Jusqu'à la prochaine version, il faut télécharger une sourate avant de l'écouter"
+ },
+ {
+  "id": "ecoute-sans-connexion",
+  "nom": "Écoute sans connexion, une fois la sourate téléchargée",
+  "depuis": "1.3.0",
+  "dire": "Continue écran verrouillé"
+ },
+ {
+  "id": "mushaf",
+  "nom": "Mushaf page par page, avec les couleurs du tajwid",
+  "depuis": "1.3.0",
+  "dire": "604 pages"
+ },
+ {
+  "id": "recherche",
+  "nom": "Recherche par mots dans le Coran",
+  "depuis": "1.3.0",
+  "dire": ""
+ },
+ {
+  "id": "signets",
+  "nom": "Signets",
+  "depuis": "1.3.0",
+  "dire": ""
+ },
+ {
+  "id": "verset-du-jour",
+  "nom": "Verset du jour sur l'accueil",
+  "depuis": "1.4.0",
+  "dire": ""
+ },
+ {
+  "id": "khatm",
+  "nom": "Objectif de Khatm : pages par jour, suivi, rappel quotidien",
+  "depuis": "1.4.0",
+  "dire": "Un objectif couvre toujours les 604 pages : pas d'objectif « Juz Amma » dans l'app"
+ },
+ {
+  "id": "performances",
+  "nom": "Page « Mes performances »",
+  "depuis": "1.4.0",
+  "dire": "S'appelle « Ma lecture » dans la prochaine version, et compte aussi la lecture sans objectif"
+ },
+ {
+  "id": "plusieurs-versets",
+  "nom": "Écoute de plusieurs versets à la suite",
+  "depuis": "1.4.0",
+  "dire": "Icône de liste à côté du verset"
+ },
+ {
+  "id": "partage",
+  "nom": "Partage de versets en image ou en vidéo, avec l'audio wolof",
+  "depuis": "1.4.1",
+  "dire": "20 versets et 3 minutes au plus ; statut WhatsApp : 90 secondes"
+ },
+ {
+  "id": "aller-au-verset",
+  "nom": "Aller droit à un verset (2:255, Baqara 255)",
+  "depuis": "1.4.1",
+  "dire": ""
+ },
+ {
+  "id": "tablettes",
+  "nom": "Affichage adapté aux tablettes, deux pages côte à côte",
+  "depuis": "1.4.1",
+  "dire": ""
+ },
+ {
+  "id": "theme-ramadan",
+  "nom": "Habillage Ramadan : jour du mois, choix du début selon sa communauté, bouton Khatm",
+  "depuis": "1.4.1",
+  "interrupteur": "seasonal_theme",
+  "dire": "Visible à partir de la veille du Ramadan seulement"
+ },
+ {
+  "id": "quiz",
+  "nom": "Quiz : question du jour, 18 récits du Coran, manche rapide, Après l'écoute, révision",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "quiz",
+   "question du jour",
+   "devine la sourate"
+  ],
+  "dire": "Questions en français, pas en wolof. Les autres jeux s'ouvrent à distance, un par un : vérifier lesquels avant d'en parler",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "medailles",
+  "nom": "Médailles et parcours de maîtrise des sourates",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "médaille",
+   "parcours de maîtrise"
+  ],
+  "dire": ""
+ },
+ {
+  "id": "memorisation",
+  "nom": "Jeu de mémorisation",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "jeu de mémorisation"
+  ],
+  "dire": ""
+ },
+ {
+  "id": "invocations",
+  "nom": "Rappels et invocations",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "invocations dans l'app"
+  ],
+  "dire": ""
+ },
+ {
+  "id": "sauvegarde",
+  "nom": "Sauvegarde de la progression",
+  "depuis": "prochaine",
+  "mots": [
+   "sauvegarde"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "partager-app",
+  "nom": "Bouton « Partager l'application » dans les réglages",
+  "depuis": "prochaine",
+  "mots": [
+   "Partager l'application"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "comprendre-priere",
+  "nom": "« Comprendre ma prière » : le sens d'Al-Fatiha et des dix dernières sourates",
+  "depuis": "prochaine",
+  "mots": [
+   "Comprendre ma prière"
+  ],
+  "dire": "Fermé au départ, ouvert à distance. Codé, à essayer sur les téléphones",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "ecoute-directe",
+  "nom": "Écouter sans télécharger d'abord",
+  "depuis": "prochaine",
+  "interrupteur": "auto_download",
+  "mots": [
+   "sans télécharger d'abord",
+   "Rien à télécharger"
+  ],
+  "dire": "La sourate se garde toute seule pendant l'écoute",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "recitateurs",
+  "nom": "Six récitateurs au choix, puis le wolof d'Imam Sarr",
+  "depuis": "prochaine",
+  "interrupteur": "audio_separate",
+  "mots": [
+   "Al-Husary",
+   "Audio et récitateurs",
+   "choisir un récitateur"
+  ],
+  "dire": "Fermé au départ. Ne jamais dire « le wolof d'Al-Husary » : le wolof est celui d'Imam Sarr"
+ },
+ {
+  "id": "wolof-seul",
+  "nom": "« Wolof seul » : l'explication sans l'arabe",
+  "depuis": "prochaine",
+  "mots": [
+   "Wolof seul"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "lecteur",
+  "nom": "Nouveau lecteur : la pastille, le panneau, le plein écran avec l'anneau",
+  "depuis": "prochaine",
+  "mots": [
+   "l'anneau"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "donnees-mobiles",
+  "nom": "L'app dit combien de Mo elle va prendre sur les données mobiles",
+  "depuis": "prochaine",
+  "mots": [
+   "vos données mobiles"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "a-l-oreille",
+  "nom": "Apprendre une sourate « À l'oreille »",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "À l'oreille"
+  ],
+  "dire": "Fermé au départ : attend l'écoute de Saliou sur les téléphones"
+ },
+ {
+  "id": "jeux-ouverts-plus-tard",
+  "nom": "Duel à deux, Les 114 sourates, Défi",
+  "depuis": "prochaine",
+  "interrupteur": "quiz_enabled",
+  "mots": [
+   "Duel à deux",
+   "Le Défi"
+  ],
+  "dire": "Fermés au départ : attendent la relecture des sens des noms et des questions générales"
+ }
+]

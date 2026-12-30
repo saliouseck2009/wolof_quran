@@ -1,0 +1,18 @@
+{
+  "sortie": "tutoriel-27-sauvegarde.mp4",
+  "depart": ["relancer", "ouvrir /settings", "attendre 1", "glisser 600 2000 600 1500", "attendre 1"],
+  "gestes": [
+    {"a": 5.8, "cible": "Sauvegarde de ma progression", "loupe": 1.06, "puis": 1.5},
+    {"a": 13.9, "cible": "Sauvegarder ma progression", "loupe": 1.06, "puis": 3.4}
+  ],
+  "montre": [
+    {"de": 8.73, "a": 11.13, "loupe": 1.05, "zone": [48, 1950, 1158, 2380], "rayon": 48}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.69, "texte": "Vous changez\n[de téléphone] ?"},
+    {"de": 2.79, "a": 7.21, "etape": 1, "texte": "Touchez [« Sauvegarde\nde ma progression »]"},
+    {"de": 7.3, "a": 11.23, "etape": 2, "texte": "Sauvegardez ici,\n[restaurez là-bas]"},
+    {"de": 11.33, "a": 17.2, "etape": 3, "texte": "Gardez le fichier\n[où vous voulez]"}
+  ],
+  "fin": {"de": 17.3, "duree": 3.7, "texte": "Vos signets, vos objectifs,\n[tout vous suit]"}
+}

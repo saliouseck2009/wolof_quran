@@ -1,0 +1,16 @@
+{
+  "sortie": "tutoriel-34-defi.mp4",
+  "depart": ["relancer", "jeux tous", "ouvrir /quiz-defi", "attendre 1"],
+  "gestes": [
+    {"a": 5.31, "cible": "Lancer le défi", "loupe": 1.06, "puis": 1.6},
+    {"a": 9.51, "cible": "bonne", "loupe": 1.06, "puis": 3.2},
+    {"a": 15.11, "cible": "fausse", "loupe": 1.06, "puis": 2.6}
+  ],
+  "textes": [
+    {"de": 0.0, "a": 2.97, "texte": "Trois vies.\n[Jusqu'où irez-vous] ?"},
+    {"de": 3.07, "a": 6.81, "etape": 1, "texte": "Touchez\n[« Lancer le défi »]"},
+    {"de": 6.91, "a": 12.61, "etape": 2, "texte": "Une bonne réponse :\n[vous continuez]"},
+    {"de": 12.71, "a": 17.61, "etape": 3, "texte": "Une erreur :\n[une vie de moins]"}
+  ],
+  "fin": {"de": 17.71, "duree": 3.7, "texte": "Votre record,\n[c'est combien] ?"}
+}
