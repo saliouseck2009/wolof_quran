@@ -18,7 +18,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | N° | Décision | Proposition | Réponse |
 |---|---|---|---|
 | D1 | Numéro de version | `1.5.0` | `1.5.0`, brouillon déjà créé dans App Store Connect |
-| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | **20** (préparé le 30 décembre, remplace la 19) |
+| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | Android : **20**, envoyé le 30 décembre. iPhone : **21**, prêt le 30 décembre (la 20, déjà chez Apple, n'a pas le texte sur la position) |
 | D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
 | D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
@@ -40,7 +40,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo à faire, puis texte T9 |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
-**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. Texte ajouté dans le code le 30 décembre ; il faut un build 21 pour qu'Apple le voie. À ce moment-là, ajouter aussi « the location » à la liste de « PERMISSION TEXTS » dans T6, ici et dans les deux champs de notes d'App Store Connect.
+**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. Texte ajouté dans le build 21, prêt dans `build/store-1.5.0/` (`.xcarchive`, à envoyer par Xcode). T6 dit maintenant « the location » dans « PERMISSION TEXTS » : **à recoller dans les deux champs de notes d'App Store Connect** (version 1.5.0, et TestFlight, informations sur les tests), qui ont encore l'ancienne phrase.
 
 ## 2. L'application
 
@@ -88,7 +88,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 ## 4. Phase B : préparer l'essai avec 10 à 20 personnes
 
-Avant : Saliou envoie le même build aux deux consoles. Les deux fichiers du build 20 sont dans `build/store-1.5.0/` (hors de git) : le `.aab` pour Google Play, et le `.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect).
+Avant : Saliou envoie le même build aux deux consoles. Les fichiers sont dans `build/store-1.5.0/` (hors de git) : le `.aab` du build 20 pour Google Play, et le `.xcarchive` du build 21 à ouvrir dans Xcode (Distribute App → App Store Connect).
 
 ### B1. Google Play, test interne (100 personnes au plus)
 
@@ -532,7 +532,7 @@ BACKUP FILE
 Settings > "Backup of my progress" creates a file with the user's goals, bookmarks and quiz progress, and restores it. The user chooses where to keep it.
 
 PERMISSION TEXTS
-The app never uses the camera, the microphone, the photo library or the music library. These texts exist only because included libraries (audio, video export, file picker) reference those system features.
+The app never uses the location, the camera, the microphone, the photo library or the music library. These texts exist only because included libraries (audio, video export, file picker) reference those system features.
 
 SUPPORT THE PROJECT
 Settings > "Support the project" opens a web page in Safari: https://saliouseck2009.github.io/wolof_quran/soutenir/
