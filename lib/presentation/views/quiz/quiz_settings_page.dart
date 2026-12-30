@@ -124,11 +124,15 @@ class _SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final moment = texts.of(switch (settings.reminderMoment) {
-      ReminderMoment.fajr => QuizTextKeys.reglagesMomentFajr,
-      ReminderMoment.midi => QuizTextKeys.reglagesMomentMidi,
-      ReminderMoment.soir => QuizTextKeys.reglagesMomentSoir,
-    });
+    final moment = texts.of(
+      settings.reminderMinutes != null
+          ? QuizTextKeys.reglagesMomentLibre
+          : switch (settings.reminderMoment) {
+              ReminderMoment.fajr => QuizTextKeys.reglagesMomentFajr,
+              ReminderMoment.midi => QuizTextKeys.reglagesMomentMidi,
+              ReminderMoment.soir => QuizTextKeys.reglagesMomentSoir,
+            },
+    );
     return Scaffold(
       backgroundColor: c.background,
       body: SafeArea(
@@ -182,7 +186,7 @@ class _SettingsView extends StatelessWidget {
                         subtitle: texts.of(QuizTextKeys.reglagesMomentTexte, {
                           'moment': moment,
                           'heure': reminderTimeText(
-                            rules.reminderMinutesOf(settings.reminderMoment.id),
+                            rules.reminderMinutesFor(settings),
                           ),
                         }),
                         action: texts.of(QuizTextKeys.reglagesChanger),

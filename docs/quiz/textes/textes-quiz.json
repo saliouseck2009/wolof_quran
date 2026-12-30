@@ -249,6 +249,7 @@
     "moment_fajr": "Après Fajr",
     "moment_midi": "Midi",
     "moment_soir": "Le soir",
+    "moment_libre": "Une autre heure",
     "recitation_groupe": "Récitation (Devine, Mémorisation)",
     "recitateur": "Récitateur",
     "recitateur_texte": "{recitateur} par défaut",

@@ -8,6 +8,7 @@ import '../../datasources/recitation_keeper.dart';
 class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _reminderEnabled = 'quiz_reminder_enabled';
   static const _reminderMoment = 'quiz_reminder_moment';
+  static const _reminderMinutes = 'quiz_reminder_minutes';
   static const _reminderOffered = 'quiz_reminder_offered';
   static const _vibrations = 'quiz_vibrations';
   static const _sounds = 'quiz_sounds';
@@ -26,6 +27,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
   static const _keys = [
     _reminderEnabled,
     _reminderMoment,
+    _reminderMinutes,
     _reminderOffered,
     _vibrations,
     _sounds,
@@ -48,6 +50,7 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     return QuizSettings(
       reminderEnabled: _prefs.getBool(_reminderEnabled) ?? false,
       reminderMoment: ReminderMoment.fromId(_prefs.getString(_reminderMoment)),
+      reminderMinutes: _prefs.getInt(_reminderMinutes),
       reminderOffered: _prefs.getBool(_reminderOffered) ?? false,
       vibrations: _prefs.getBool(_vibrations) ?? defaults.vibrations,
       sounds: _prefs.getBool(_sounds) ?? defaults.sounds,
@@ -81,6 +84,11 @@ class QuizSettingsRepositoryImpl implements QuizSettingsRepository {
     const defaults = QuizSettings();
     await _prefs.setBool(_reminderEnabled, settings.reminderEnabled);
     await _prefs.setString(_reminderMoment, settings.reminderMoment.id);
+    if (settings.reminderMinutes case final minutes?) {
+      await _prefs.setInt(_reminderMinutes, minutes);
+    } else {
+      await _prefs.remove(_reminderMinutes);
+    }
     await _prefs.setBool(_reminderOffered, settings.reminderOffered);
     await _prefs.setBool(_vibrations, settings.vibrations);
     await _prefs.setBool(_sounds, settings.sounds);

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import 'duel_match.dart';
 import 'quiz_badge.dart';
+import 'quiz_settings.dart';
 
 /// Whether a game is switched on, and from which rollout wave.
 class QuizGameRule extends Equatable {
@@ -212,6 +213,10 @@ class QuizRules extends Equatable {
   /// Minutes after midnight of the reminder at [moment].
   int reminderMinutesOf(String moment) =>
       reminderMinutes[moment] ?? _defaultReminderMinutes[moment] ?? 6 * 60;
+
+  /// Minutes after midnight of the reminder of these settings.
+  int reminderMinutesFor(QuizSettings settings) =>
+      settings.reminderMinutes ?? reminderMinutesOf(settings.reminderMoment.id);
 
   /// App languages the reminders are shown in: `jeux.rappels.langues`,
   /// French only when the pack gives none.

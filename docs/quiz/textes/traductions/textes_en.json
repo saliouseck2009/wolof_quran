@@ -249,6 +249,7 @@
    "moment_fajr": "After Fajr",
    "moment_midi": "Midday",
    "moment_soir": "Evening",
+   "moment_libre": "Another time",
    "recitation_groupe": "Recitation (Guess the surah, Memorization)",
    "recitateur": "Reciter",
    "recitateur_texte": "{recitateur} by default",

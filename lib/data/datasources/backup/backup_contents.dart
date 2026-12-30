@@ -61,6 +61,7 @@ abstract final class BackupContents {
     'reading_auto_tracking_threshold_seconds': int,
     'quiz_reminder_enabled': bool,
     'quiz_reminder_moment': String,
+    'quiz_reminder_minutes': int,
     'quiz_reminder_offered': bool,
     'quiz_vibrations': bool,
     'quiz_sounds': bool,

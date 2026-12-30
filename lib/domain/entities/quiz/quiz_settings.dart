@@ -13,6 +13,15 @@ enum ReminderMoment {
 
   static ReminderMoment fromId(String? id) =>
       values.firstWhere((m) => m.id == id, orElse: () => fajr);
+
+  /// Whose words suit a time chosen freely: « Après la prière » early,
+  /// « Avant de dormir » late, the neutral ones in between.
+  static ReminderMoment around(int minutesOfDay) =>
+      switch (minutesOfDay ~/ 60) {
+        >= 4 && < 8 => fajr,
+        >= 8 && < 20 => midi,
+        _ => soir,
+      };
 }
 
 /// The quiz settings of the user (FunReglages) and what the quiz already
@@ -20,6 +29,10 @@ enum ReminderMoment {
 class QuizSettings extends Equatable {
   final bool reminderEnabled;
   final ReminderMoment reminderMoment;
+
+  /// The time chosen freely, in minutes after midnight; null for the time of
+  /// [reminderMoment] in the rules.
+  final int? reminderMinutes;
 
   /// FunRappel was offered after the first round: never again.
   final bool reminderOffered;
@@ -62,6 +75,7 @@ class QuizSettings extends Equatable {
   const QuizSettings({
     this.reminderEnabled = false,
     this.reminderMoment = ReminderMoment.fajr,
+    this.reminderMinutes,
     this.reminderOffered = false,
     this.vibrations = true,
     this.sounds = false,
@@ -84,6 +98,7 @@ class QuizSettings extends Equatable {
   QuizSettings copyWith({
     bool? reminderEnabled,
     ReminderMoment? reminderMoment,
+    int? Function()? reminderMinutes,
     bool? reminderOffered,
     bool? vibrations,
     bool? sounds,
@@ -98,6 +113,9 @@ class QuizSettings extends Equatable {
   }) => QuizSettings(
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMoment: reminderMoment ?? this.reminderMoment,
+    reminderMinutes: reminderMinutes == null
+        ? this.reminderMinutes
+        : reminderMinutes(),
     reminderOffered: reminderOffered ?? this.reminderOffered,
     vibrations: vibrations ?? this.vibrations,
     sounds: sounds ?? this.sounds,
@@ -115,6 +133,7 @@ class QuizSettings extends Equatable {
   List<Object?> get props => [
     reminderEnabled,
     reminderMoment,
+    reminderMinutes,
     reminderOffered,
     vibrations,
     sounds,

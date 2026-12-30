@@ -78,6 +78,9 @@ class ReminderSheet extends StatefulWidget {
 
 class _ReminderSheetState extends State<ReminderSheet> {
   late ReminderMoment _moment = widget.initial.reminderMoment;
+
+  /// The time chosen freely; null when it is the one of [_moment].
+  late int? _minutes = widget.initial.reminderMinutes;
   bool _refused = false;
   bool _busy = false;
 
@@ -87,7 +90,11 @@ class _ReminderSheetState extends State<ReminderSheet> {
     final allowed = await services.syncReminder.requestPermission();
     final current = await services.settings.settings();
     await services.settings.save(
-      current.copyWith(reminderEnabled: allowed, reminderMoment: _moment),
+      current.copyWith(
+        reminderEnabled: allowed,
+        reminderMoment: _moment,
+        reminderMinutes: () => _minutes,
+      ),
     );
     await services.syncReminder();
     if (!mounted) return;
@@ -99,6 +106,24 @@ class _ReminderSheetState extends State<ReminderSheet> {
         _busy = false;
       });
     }
+  }
+
+  Future<void> _chooseTime() async {
+    final shown = _minutes ?? widget.rules.reminderMinutesOf(_moment.id);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: shown ~/ 60, minute: shown % 60),
+      // As the times are written here: « 20 h 30 ».
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+        child: child!,
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _minutes = picked.hour * 60 + picked.minute;
+      _moment = ReminderMoment.around(_minutes!);
+    });
   }
 
   @override
@@ -135,7 +160,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
                 child: _MomentCard(
                   key: ValueKey('moment-${moment.id}'),
                   moment: moment,
-                  selected: moment == _moment,
+                  selected: _minutes == null && moment == _moment,
                   label: texts.of(switch (moment) {
                     ReminderMoment.fajr => QuizTextKeys.reglagesMomentFajr,
                     ReminderMoment.midi => QuizTextKeys.reglagesMomentMidi,
@@ -146,11 +171,26 @@ class _ReminderSheetState extends State<ReminderSheet> {
                       widget.rules.reminderMinutesOf(moment.id),
                     ),
                   }),
-                  onTap: () => setState(() => _moment = moment),
+                  onTap: () => setState(() {
+                    _moment = moment;
+                    _minutes = null;
+                  }),
                 ),
               ),
             ],
           ],
+        ),
+        const SizedBox(height: 10),
+        _FreeTimeCard(
+          key: const ValueKey('moment-libre'),
+          label: texts.of(QuizTextKeys.reglagesMomentLibre),
+          time: switch (_minutes) {
+            null => null,
+            final minutes => texts.of(QuizTextKeys.reglagesRappelVers, {
+              'heure': reminderTimeText(minutes),
+            }),
+          },
+          onTap: _chooseTime,
         ),
         const SizedBox(height: 16),
         Text(
@@ -254,6 +294,69 @@ class _MomentCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: QuizTextStyles.poppins(size: 12, color: c.inkSecondary),
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens the clock of the phone; selected once a time is chosen.
+class _FreeTimeCard extends StatelessWidget {
+  final String label;
+
+  /// Null until one is chosen.
+  final String? time;
+  final VoidCallback onTap;
+
+  const _FreeTimeCard({
+    super.key,
+    required this.label,
+    required this.time,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = QuizColors.of(context);
+    return Semantics(
+      button: true,
+      selected: time != null,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+          decoration: quizChoiceDecoration(
+            c,
+            selected: time != null,
+            radius: quizCardRadius,
+            onCard: true,
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.schedule_rounded, color: c.green, size: 24),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  style: QuizTextStyles.poppins(
+                    size: 14.5,
+                    weight: FontWeight.w800,
+                    color: c.ink,
+                  ),
+                ),
+              ),
+              if (time case final time?)
+                Text(
+                  time,
+                  style: QuizTextStyles.poppins(
+                    size: 13,
+                    color: c.inkSecondary,
+                  ),
+                ),
+              const SizedBox(width: 4),
+              Icon(Icons.chevron_right_rounded, color: c.inkSecondary),
             ],
           ),
         ),

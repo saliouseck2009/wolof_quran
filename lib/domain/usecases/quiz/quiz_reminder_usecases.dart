@@ -99,7 +99,7 @@ class SyncQuizReminderUseCase {
         false;
     return QuizReminderPlan.plan(
       now: _clock.now(),
-      minutesOfDay: rules.reminderMinutesOf(settings.reminderMoment.id),
+      minutesOfDay: rules.reminderMinutesFor(settings),
       moment: settings.reminderMoment,
       days: days,
       todayPlayed: played,

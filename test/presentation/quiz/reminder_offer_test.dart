@@ -86,6 +86,49 @@ void main() {
     expect(h.reminders.scheduled.first.at.hour, 20);
   });
 
+  testWidgets('another time: chosen on the clock, then taken back', (
+    tester,
+  ) async {
+    await openBilan(tester);
+    final free = find.byKey(const ValueKey('moment-libre'));
+    Future<void> choose() async {
+      await tester.ensureVisible(free);
+      await tester.pumpAndSettle();
+      await tester.tap(free);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '21');
+      await tester.enterText(find.byType(TextField).last, '15');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
+
+    await choose();
+    expect(find.text('vers 21 h 15'), findsOneWidget);
+    expect(find.text('Avant de dormir, ta question du jour'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const ValueKey('moment-midi')));
+    await tester.tap(find.byKey(const ValueKey('moment-midi')));
+    await tester.pumpAndSettle();
+    expect(find.text('vers 21 h 15'), findsNothing);
+
+    await choose();
+    await tester.ensureVisible(find.text('Activer le rappel'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Activer le rappel'));
+    for (var i = 0; i < 1000 && h.reminders.scheduled.isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 15)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.pumpAndSettle();
+    expect(h.settings.value.reminderMinutes, 21 * 60 + 15);
+    expect(h.reminders.scheduled.first.at.hour, 21);
+    expect(h.reminders.scheduled.first.at.minute, 15);
+  });
+
   testWidgets(
     'permission refused: the reminder stays off, the sheet says why',
     (tester) async {

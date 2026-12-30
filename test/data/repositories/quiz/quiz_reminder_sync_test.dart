@@ -36,6 +36,24 @@ void main() {
     }();
   });
 
+  test('at the time chosen freely, whatever the moment', () async {
+    h.settings.value = const QuizSettings(
+      reminderEnabled: true,
+      reminderMoment: ReminderMoment.midi,
+      reminderMinutes: 17 * 60 + 45,
+    );
+    final planned = await h.syncReminder();
+    expect(planned.first.at, DateTime(2026, 12, 14, 17, 45));
+    expect(planned.first.title, 'Une pause de 30 secondes ?');
+  });
+
+  test('a free time borrows the words that suit it', () {
+    ReminderMoment around(int hour) => ReminderMoment.around(hour * 60 + 59);
+    expect([5, 7].map(around).toSet(), {ReminderMoment.fajr});
+    expect([8, 12, 19].map(around).toSet(), {ReminderMoment.midi});
+    expect([20, 23, 0, 3].map(around).toSet(), {ReminderMoment.soir});
+  });
+
   test('the reminders of a day use that day’s question', () async {
     h.settings.value = const QuizSettings(reminderEnabled: true);
     final planned = await h.syncReminder();
