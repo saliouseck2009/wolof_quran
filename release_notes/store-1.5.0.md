@@ -37,7 +37,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | Google Play, test fermé « Beta test » | version 20 envoyée par Saliou, approuvée par Google | clic « Publier 1 modification » |
 | Google Play, déclarations | politique de confidentialité et sécurité des données enregistrées | clic « Envoyer 2 modifications pour examen » |
 | Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
-| Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo prête le 30 décembre (voir T9) ; Saliou la met sur YouTube en « Non répertorié », puis coller le lien et le texte T9 |
+| Google Play, service de premier plan | **déclaré le 30 décembre** : « Lecture de contenus multimédias », avec le lien de la vidéo (non répertoriée) ; Google n'a pas demandé le texte T9 | part avec « Envoyer 2 modifications pour examen » |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
 **Avertissement d'Apple sur le build 20 (90683), réglé dans le build 21** : il manquait `NSLocationWhenInUseUsageDescription`, à cause de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. T6 dit maintenant « the location » dans « PERMISSION TEXTS », recollé aux deux endroits d'App Store Connect.
