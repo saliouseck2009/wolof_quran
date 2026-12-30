@@ -44,7 +44,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Version 1.5.0 (20) fabriquée** le 30/12 : fichiers dans `build/store-1.5.0/` (hors de git, un `flutter clean` les efface), captures dans `store_screenshots/1.5.0/`.
 - [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
-- [ ] **Google Play, trois points** : cliquer « Publier 1 modification » (les testeurs reçoivent la version 20) ; cliquer « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données) ; mettre sur YouTube, en « non répertorié », une courte vidéo du son qui continue hors de l'app (déclaration « service de premier plan », en retard).
+- [ ] **Google Play, trois points** : cliquer « Publier 1 modification » (les testeurs reçoivent la version 20) ; cliquer « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données) ; mettre sur YouTube, en « Non répertorié », la vidéo prête `build/store-1.5.0/google-service-premier-plan.mp4` (titre et description : T9 de `release_notes/store-1.5.0.md`), puis donner le lien (déclaration « service de premier plan », en retard).
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.

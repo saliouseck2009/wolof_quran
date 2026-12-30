@@ -37,7 +37,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | Google Play, test fermé « Beta test » | version 20 envoyée par Saliou, approuvée par Google | clic « Publier 1 modification » |
 | Google Play, déclarations | politique de confidentialité et sécurité des données enregistrées | clic « Envoyer 2 modifications pour examen » |
 | Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
-| Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo à faire, puis texte T9 |
+| Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo prête le 30 décembre (voir T9) ; Saliou la met sur YouTube en « Non répertorié », puis coller le lien et le texte T9 |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
 **Avertissement d'Apple sur le build 20 (90683), réglé dans le build 21** : il manquait `NSLocationWhenInUseUsageDescription`, à cause de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. T6 dit maintenant « the location » dans « PERMISSION TEXTS », recollé aux deux endroits d'App Store Connect.
@@ -568,5 +568,10 @@ This version replaces the app you already have. Your goals and bookmarks stay.
 ## T9. Google Play, justification du service de premier plan (500 caractères au plus)
 
 ```text
-The app plays the audio translation of the Quran. A media playback foreground service keeps the audio playing when the user leaves the app or locks the screen, and shows the media notification with play, pause, previous and next controls. The service starts only when the user starts playback and stops when playback ends.
+The app plays the audio translation of the Quran. A media playback foreground service keeps the audio playing when the user leaves the app or locks the screen, and shows the media notification with play and pause, plus previous and next when the neighbouring surah is downloaded. The service starts only when the user starts playback and stops when the user closes the player.
 ```
+
+Vidéo à joindre : `build/store-1.5.0/google-service-premier-plan.mp4` (hors de git, 68 s, version 20 réelle sur un téléphone simulé, son compris). Sur YouTube, en « Non répertorié », pas « Privé » : Google ne pourrait pas la voir.
+
+- Titre : `Coran Wolof - media playback foreground service`
+- Description : `Demo for Google Play review. Audio started by the user keeps playing when the app is in the background and when the screen is locked.`
