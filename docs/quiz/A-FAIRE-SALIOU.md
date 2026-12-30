@@ -10,7 +10,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Quiz du Ramadan choisi** le 24/12 : « Comprendre ma prière » (`PROPOSITION-RAMADAN.md`, B).
 - [x] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere` ouverts dans le contenu mis en ligne le 30/12.
-- [x] **Contenu publié** : `20261230-738b3bd9` (tous les jeux ouverts), mis en ligne le 30/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
+- [x] **Contenu publié** : `20261230-2a0aad49` (tous les jeux ouverts), mis en ligne le 30/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
