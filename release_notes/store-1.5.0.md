@@ -27,20 +27,20 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 **Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
 
-### État au 30 décembre 2026, 20 h (consoles remplies, rien d'envoyé ni publié)
+### État au 30 décembre 2026, 20 h (consoles remplies ; seul l'essai TestFlight est parti en vérification)
 
 | Où | Fait | Reste |
 |---|---|---|
-| App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle | le build 20 est traité ; rattacher plutôt le 21 (voir l'avertissement ci-dessous) |
+| App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle, **build 21 rattaché** | clic « Ajouter pour vérification », le 25 janvier |
 | App Store Connect, confidentialité | rien : après les questions, Apple ne propose que « Publier », pas « Enregistrer », et la page publique changerait tout de suite | **C6, le jour de l'envoi (25 janvier), avec l'accord de Saliou** |
-| TestFlight | description T7 (français, anglais), notes T6, groupe externe vide « Essai 1.5.0 ». L'ancien groupe `external_tester` (7 testeurs) n'est pas touché | build 21, texte T8, lien public (30 testeurs). Le groupe interne `wolof_quran_test` a déjà le build 20 |
+| TestFlight | description T7 (français, anglais), notes T6 ; **build 21 en attente de la vérification d'Apple** depuis le 30 décembre, dans « Essai 1.5.0 » (lien public créé, 30 testeurs au plus) et dans `external_tester` (7 anciens testeurs, qui la recevront aussi) | attendre l'accord d'Apple, puis partager le lien (il est dans TestFlight, pas dans ce dépôt public). « Éléments à tester » contient « Toutes les nouvelles fonctionnalités » : T8 est plus précis, au choix de Saliou |
 | Google Play, test fermé « Beta test » | version 20 envoyée par Saliou, approuvée par Google | clic « Publier 1 modification » |
 | Google Play, déclarations | politique de confidentialité et sécurité des données enregistrées | clic « Envoyer 2 modifications pour examen » |
 | Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
 | Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo à faire, puis texte T9 |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
-**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. Texte ajouté dans le build 21, prêt dans `build/store-1.5.0/` (`.xcarchive`, à envoyer par Xcode). T6 dit maintenant « the location » dans « PERMISSION TEXTS » : **à recoller dans les deux champs de notes d'App Store Connect** (version 1.5.0, et TestFlight, informations sur les tests), qui ont encore l'ancienne phrase.
+**Avertissement d'Apple sur le build 20 (90683), réglé dans le build 21** : il manquait `NSLocationWhenInUseUsageDescription`, à cause de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. T6 dit maintenant « the location » dans « PERMISSION TEXTS », recollé aux deux endroits d'App Store Connect.
 
 ## 2. L'application
 
@@ -103,7 +103,7 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
 ### B2. TestFlight, groupe externe avec lien public
 
 - [x] Informations de test : description de la bêta (texte T7), e-mail `saliouseck2009@gmail.com`, URL de confidentialité D5, connexion requise : **Non**.
-- [ ] Groupe externe « Essai 1.5.0 », lien public activé, limite de 30 testeurs.
+- [x] Groupe externe « Essai 1.5.0 », lien public activé, limite de 30 testeurs.
 - [ ] Ajouter le build, « Éléments à tester » : texte T8. Notes pour la revue bêta : texte T6.
 - [ ] S'arrêter avant « Envoyer pour vérification ». Apple examine le premier build d'une version avant d'ouvrir le lien : prévoir quelques jours.
 
@@ -149,7 +149,7 @@ Les titres en arabe des captures ont été écrits par Claude : à faire relire 
 
   Ne rien cocher d'autre. La localisation approximative est le pays et la ville que Google déduit de l'adresse internet : l'app ne demande pas la position du téléphone.
 - [x] **C7. Classification d'âge** : résultat attendu **4+**, inchangé. Si Apple pose de nouvelles questions : tout est « Non » ou « Aucun » (violence, jeux d'argent réels ou simulés, concours, achats aléatoires, contenu créé par les utilisateurs, messagerie, accès libre au web, publicité, contenu médical). Le quiz est gratuit, sans mise ni prix. Ne pas choisir « Conçu pour les enfants ». Si le résultat n'est pas 4+, s'arrêter.
-- [ ] **C8. Build et revue** : choisir le build D2 traité par TestFlight. Chiffrement : aucune question attendue ; sinon, l'app n'utilise que le chiffrement standard (HTTPS). Connexion requise : **Non**. Notes pour la revue : texte T6. Coordonnées : celles déjà saisies. Achats intégrés : aucun à joindre.
+- [x] **C8. Build et revue** : choisir le build D2 traité par TestFlight. Chiffrement : aucune question attendue ; sinon, l'app n'utilise que le chiffrement standard (HTTPS). Connexion requise : **Non**. Notes pour la revue : texte T6. Coordonnées : celles déjà saisies. Achats intégrés : aucun à joindre.
 - [x] **C9. Sortie** : « Publier manuellement cette version » si D7 = oui. Publication progressive : désactivée, sauf avis contraire de Saliou.
 
 ### Google Play Console

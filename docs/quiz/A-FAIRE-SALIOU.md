@@ -45,7 +45,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [ ] **Google Play, trois points** : cliquer « Publier 1 modification » (les testeurs reçoivent la version 20) ; cliquer « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données) ; mettre sur YouTube, en « non répertorié », une courte vidéo du son qui continue hors de l'app (déclaration « service de premier plan », en retard).
-- [ ] **Envoyer la version iPhone 21**, fabriquée le 30/12 (`build/store-1.5.0/coran-wolof-1.5.0-21.xcarchive`) : dans Xcode, Distribute App → App Store Connect. Elle ajoute le texte « position » demandé par Apple (avertissement 90683) ; rien d'autre ne change. L'arabe de ce texte est à relire.
+- [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
+- [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 
