@@ -44,7 +44,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Version 1.5.0 (20) fabriquée** le 30/12 : fichiers dans `build/store-1.5.0/` (hors de git, un `flutter clean` les efface), captures dans `store_screenshots/1.5.0/`.
 - [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
-- [ ] **Google Play, deux clics** (« Vue d'ensemble de la publication ») : « Publier 1 modification » (les testeurs reçoivent la version 20) ; « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données, et la déclaration « service de premier plan » avec sa vidéo, remplie le 30/12).
+- [x] **Google Play, deux clics** faits par Saliou le 30/12 : la version 20 est chez les testeurs ; confidentialité, sécurité des données et service de premier plan sont en examen.
+- [ ] **Google Play, après l'accord de Google** : cliquer « Publier » dans « Vue d'ensemble de la publication » (rien n'est publié tout seul).
 - [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), et ce que tes tests feront remonter.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
