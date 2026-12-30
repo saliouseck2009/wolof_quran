@@ -17,15 +17,24 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 | N° | Décision | Proposition | Réponse |
 |---|---|---|---|
-| D1 | Numéro de version | `1.5.0` | |
+| D1 | Numéro de version | `1.5.0` | `1.5.0`, brouillon déjà créé dans App Store Connect |
 | D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | |
-| D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | |
-| D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | non | |
+| D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
+| D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
 | D6 | Dossier des nouvelles captures d'écran | voir la tâche C2 | |
 | D7 | Sortie au moment choisi par Saliou (publication manuelle chez Apple, publication gérée chez Google) | oui | |
 
-Tant que D1 et D2 sont vides, seule la phase A peut être faite.
+Tant que D2 est vide, seule la phase A peut être faite. **Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
+
+### État relevé le 30 décembre 2026 (consoles lues, rien de modifié)
+
+| Où | Fait | Reste |
+|---|---|---|
+| App Store Connect | A3 : brouillon 1.5.0, textes T1, T3, T4 et T6 dans les trois langues, copyright, publication manuelle | build, captures, adresse et déclaration de confidentialité, questions sur l'âge (avant le 15 janvier) |
+| TestFlight | un groupe externe `external_tester` existe | build D2, textes T7 et T8 |
+| Google Play | publication gérée activée ; public cible : 13 ans et plus ; identifiant publicitaire : Non | **déclaration « Service de premier plan » en retard (texte T9)**, sécurité des données, fiche, test interne suspendu depuis la 1.0.0 |
+| Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
 ## 2. L'application
 
@@ -196,6 +205,7 @@ Si D6 est vide, utiliser pour l'App Store les séries du projet (`store_screensh
 
 - [ ] Remplir la partie 1, et envoyer les builds aux deux consoles.
 - [ ] Mettre `"quiz_enabled": true` dans le fichier de configuration **avant l'essai et le laisser pendant la revue**. La version 1.4.1 ne lit pas cet interrupteur : rien ne change pour ses utilisateurs.
+- [ ] Au même moment, ouvrir les récitateurs (D4) : `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. **Avant, les six voix doivent être dans la liste en ligne** (`docs/quiz/A-FAIRE-SALIOU.md`).
 - [ ] Vérifier que les jeux ouverts à ce moment-là sont bien ceux des notes pour Apple (texte T6).
 - [ ] Faire relire les textes arabes de l'annexe A par une personne qui lit bien l'arabe.
 - [ ] Donner les adresses Gmail des testeurs et accepter les contrats éventuels.
@@ -214,10 +224,12 @@ Nouveau : le Quiz (questions en français)
 • Une question du jour, 18 récits du Coran à découvrir en questions, et des manches rapides.
 • Après l'écoute d'une sourate, quelques questions sur les versets entendus.
 • Une révision qui vous repropose les questions manquées au bon moment.
+• Un parcours pour apprendre le sens des sourates, avec « Comprendre ma prière » : Al-Fatiha et les dix dernières sourates.
 
 Écouter plus simplement
 • Touchez lecture et la sourate démarre : elle se télécharge pendant l'écoute, puis reste disponible sans connexion.
 • « Wolof seul » : écoutez l'explication sans la récitation en arabe.
+• Choisissez votre récitateur pour l'arabe, suivi de l'explication en wolof.
 • Lecteur audio redessiné.
 • Sans Wi-Fi, l'application indique combien de Mo vont être utilisés.
 
@@ -236,10 +248,12 @@ New: the Quiz (questions in French for now)
 • A question of the day, 18 stories from the Quran to explore through questions, and quick rounds.
 • After listening to a surah, a few questions about the verses you heard.
 • A review that brings back the questions you missed at the right time.
+• A path to learn the meaning of the surahs, with "Understanding my prayer": Al-Fatiha and the last ten surahs.
 
 Easier listening
 • Tap play and the surah starts: it downloads while you listen, then stays available offline.
 • "Wolof only": listen to the explanation without the recitation in Arabic.
+• Choose your reciter for the Arabic, followed by the explanation in Wolof.
 • Redesigned audio player.
 • Without Wi-Fi, the app tells you how many MB will be used.
 
@@ -258,10 +272,12 @@ Also in this version
 • سؤال كل يوم، و18 قصة من القرآن تكتشفها عبر الأسئلة، وجولات سريعة.
 • بعد الاستماع إلى سورة، بضعة أسئلة عن الآيات التي سمعتها.
 • مراجعة تعيد إليك الأسئلة التي أخطأت فيها في الوقت المناسب.
+• مسار لتعلّم معاني السور، مع «أفهم صلاتي»: الفاتحة والسور العشر الأخيرة.
 
 استماع أسهل
 • المس زر التشغيل فتبدأ السورة: تُنزَّل أثناء الاستماع ثم تبقى متاحة دون اتصال.
 • «الولوفية فقط»: استمع إلى الشرح دون التلاوة العربية.
+• اختر القارئ للتلاوة العربية، يليها الشرح بالولوفية.
 • مشغّل صوت بتصميم جديد.
 • دون Wi-Fi، يخبرك التطبيق بعدد الميغابايت التي ستُستهلك.
 
@@ -273,25 +289,15 @@ Also in this version
 • إصلاحات وتحسينات متنوعة.
 ```
 
-**Si D3 = oui**, ajouter après la ligne sur la révision :
-
-- Français : `• Un parcours pour apprendre le sens des sourates, avec « Comprendre ma prière » : Al-Fatiha et les dix dernières sourates.`
-- Anglais : `• A path to learn the meaning of the surahs, with "Understanding my prayer": Al-Fatiha and the last ten surahs.`
-- Arabe : `• مسار لتعلّم معاني السور، مع «أفهم صلاتي»: الفاتحة والسور العشر الأخيرة.`
-
-**Si D4 = oui**, ajouter après la ligne « Wolof seul » :
-
-- Français : `• Choisissez votre récitateur pour l'arabe, suivi de l'explication en wolof.`
-- Anglais : `• Choose your reciter for the Arabic, followed by the explanation in Wolof.`
-- Arabe : `• اختر القارئ للتلاوة العربية، يليها الشرح بالولوفية.`
-
 ## T2. Google Play, notes de version (500 caractères au plus par langue)
 
 ```xml
 <fr-FR>
 • Nouveau : le Quiz, avec une question du jour, 18 récits du Coran et une révision
+• « Comprendre ma prière » : le sens des sourates
 • Écoutez tout de suite : la sourate se télécharge pendant l'écoute
 • « Wolof seul » : l'explication sans la récitation en arabe
+• Choisissez votre récitateur
 • Lecteur audio redessiné
 • « Ma lecture » compte aussi les pages lues sans objectif
 • Sauvegarde de votre progression dans un fichier
@@ -299,8 +305,10 @@ Also in this version
 </fr-FR>
 <en-US>
 • New: the Quiz (in French for now), with a question of the day, 18 stories from the Quran and a review
+• "Understanding my prayer": the meaning of the surahs
 • Listen right away: the surah downloads while you listen
 • "Wolof only": the explanation without the recitation in Arabic
+• Choose your reciter
 • Redesigned audio player
 • "My reading" also counts pages read without a goal
 • Back up your progress to a file
@@ -308,8 +316,10 @@ Also in this version
 </en-US>
 <ar>
 • جديد: اختبار (بالفرنسية حاليًا) فيه سؤال كل يوم و18 قصة من القرآن ومراجعة
+• «أفهم صلاتي»: معاني السور
 • استمع فورًا: تُنزَّل السورة أثناء الاستماع
 • «الولوفية فقط»: الشرح دون التلاوة العربية
+• اختر القارئ
 • مشغّل صوت بتصميم جديد
 • صفحة «قراءتي» تحتسب أيضًا الصفحات المقروءة دون هدف
 • حفظ تقدّمك في ملف
@@ -355,6 +365,7 @@ APPRENDRE AVEC LE QUIZ (en français)
 • Une question du jour et des manches rapides.
 • 18 récits du Coran à découvrir en questions.
 • Une révision qui vous repropose les questions manquées.
+• Un parcours pour apprendre le sens des sourates, avec « Comprendre ma prière ».
 
 PLANIFIER VOTRE KHATM
 • Créez un objectif de lecture : choisissez une durée et un point de départ, l'application calcule le nombre de pages à lire chaque jour.
@@ -398,6 +409,7 @@ LEARN WITH THE QUIZ (in French for now)
 • A question of the day and quick rounds.
 • 18 stories from the Quran to explore through questions.
 • A review that brings back the questions you missed.
+• A path to learn the meaning of the surahs, with "Understanding my prayer".
 
 PLAN YOUR KHATM
 • Create a reading goal: pick a duration and a starting point, and the app works out how many pages to read each day.
@@ -441,6 +453,7 @@ Quran text: Tanzil project.
 • سؤال كل يوم وجولات سريعة.
 • 18 قصة من القرآن تكتشفها عبر الأسئلة.
 • مراجعة تعيد إليك الأسئلة التي أخطأت فيها.
+• مسار لتعلّم معاني السور، مع «أفهم صلاتي».
 
 خطّط لختمتك
 • أنشئ هدفًا للقراءة: اختر المدة ونقطة البداية، ويحسب التطبيق عدد الصفحات التي تقرؤها كل يوم.
@@ -468,12 +481,6 @@ Quran text: Tanzil project.
 - Anglais : `• Background playback with controls in the notification and on the lock screen.`
 - Arabe : `• التشغيل في الخلفية مع أزرار التحكم في الإشعارات وعلى شاشة القفل.`
 
-**Si D3 = oui**, ajouter à la fin de la partie sur le quiz :
-
-- Français : `• Un parcours pour apprendre le sens des sourates, avec « Comprendre ma prière ».`
-- Anglais : `• A path to learn the meaning of the surahs, with "Understanding my prayer".`
-- Arabe : `• مسار لتعلّم معاني السور، مع «أفهم صلاتي».`
-
 ## T5. Google Play, brève description en français (80 caractères au plus)
 
 ```text
@@ -481,8 +488,6 @@ Lisez le Coran et écoutez le tafsir en wolof — Mushaf, audio, recherche, part
 ```
 
 ## T6. Notes pour la revue d'Apple (4000 caractères au plus)
-
-Si D3 = non, enlever la ligne « Learn a surah » de la première liste et l'ajouter à la liste des jeux fermés. Si D4 = oui, enlever la phrase sur les récitateurs.
 
 ```text
 Version 1.5.0 adds a quiz and simpler listening to our Quran reader.
@@ -503,7 +508,6 @@ There is no betting, no prize and no contact between users.
 FEATURES CONTROLLED BY OUR SERVER
 The quiz is shown by a setting in a small configuration file on our side. It is on during your review and will stay on.
 These free quiz games are in the app but closed until their texts are proofread: "Devine la sourate" (guess the surah), "Mémorisation", "Défi 3 vies" (three-lives challenge), "Duel à deux" (two players on one phone), "Les 114 sourates" (surah numbers), learning a surah by ear, daily reminders and invocations.
-A choice between several Quran reciters is also in the app and still closed.
 A Ramadan look (colors, day of the month) appears on its own during Ramadan, expected around February 8, 2027.
 We can open any of them for you on request.
 
