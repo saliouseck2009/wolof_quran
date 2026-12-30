@@ -1,23 +1,14 @@
 PODS:
-  - ffmpeg_kit_flutter_new_min_gpl (7.1.1):
-    - ffmpeg_kit_flutter_new_min_gpl/min-gpl (= 7.1.1)
-    - Flutter
-  - ffmpeg_kit_flutter_new_min_gpl/min-gpl (7.1.1):
-    - Flutter
   - Flutter (1.0.0)
 
 DEPENDENCIES:
-  - ffmpeg_kit_flutter_new_min_gpl (from `.symlinks/plugins/ffmpeg_kit_flutter_new_min_gpl/ios`)
   - Flutter (from `Flutter`)
 
 EXTERNAL SOURCES:
-  ffmpeg_kit_flutter_new_min_gpl:
-    :path: ".symlinks/plugins/ffmpeg_kit_flutter_new_min_gpl/ios"
   Flutter:
     :path: Flutter
 
 SPEC CHECKSUMS:
-  ffmpeg_kit_flutter_new_min_gpl: 79212bc20869b4e12ec06705724c26b016e9d58e
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
 
 PODFILE CHECKSUM: 53a6aebc29ccee84c41f92f409fc20cd4ca011f1
