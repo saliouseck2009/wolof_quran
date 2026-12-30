@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-30T13:52:00",
+ "genere_le": "2026-12-30T15:30:22",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -30,11 +30,11 @@
   },
   {
    "id": "recits",
-   "version": "d4fd2ff18a16",
-   "fichier": "packs/recits-d4fd2ff18a16.json.gz",
-   "sha256_json": "d4fd2ff18a16d349668e49c95dc8c6253b67d9cf6e1234c0c9e97bafd102e218",
-   "octets_gz": 93029,
-   "octets_json": 363100,
+   "version": "9167e794f13d",
+   "fichier": "packs/recits-9167e794f13d.json.gz",
+   "sha256_json": "9167e794f13d74c77d2b427d4dc42a88017564ae507603cdb9dfe0dbec68362c",
+   "octets_gz": 93028,
+   "octets_json": 363107,
    "requis_des_vague": 1
   },
   {
@@ -84,11 +84,11 @@
   },
   {
    "id": "invocations",
-   "version": "28330c59360b",
-   "fichier": "packs/invocations-28330c59360b.json.gz",
-   "sha256_json": "28330c59360b2667fb03f3c0337e373a16a86d39f5ebb6ff097ec78189d604a7",
-   "octets_gz": 26763,
-   "octets_json": 119552,
+   "version": "6cc272c89ec7",
+   "fichier": "packs/invocations-6cc272c89ec7.json.gz",
+   "sha256_json": "6cc272c89ec7669f50526f229331f1f8882332c310f49d9bc6f46ef043fac908",
+   "octets_gz": 26814,
+   "octets_json": 119601,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261230-738b3bd9"
+ "version_contenu": "20261230-2a0aad49"
 }

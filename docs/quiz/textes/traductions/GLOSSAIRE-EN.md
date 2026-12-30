@@ -29,7 +29,7 @@ For whoever translates or reviews. The quiz is written in simple, warm English, 
 
 **Names**: Allah, never “God”. The names of the prophets keep the form of the app, not the biblical one. French form first, when it differs: Adam, Nuh, Hud, Salih, Ibrahim, Ismail, Ishaq, Yaqub, Lut, Youssouf → **Yusuf**, Ayyub, Shu‘ayb → **Shuayb**, Musa, Harun, Al-Khidr, Dawud, Sulayman, Ilyas, Yunus, Zakariya, Yahya, Maryam, ‘Isa → **Isa**, Luqman, Dhoul-Qarnayn → **Dhul-Qarnayn**, Pharaon → Pharaoh, Iblis, Gens de la caverne → **People of the Cave**, la reine de Saba → the Queen of Sheba, Gog et Magog → Gog and Magog. The names of the surahs stay exactly as written in the French text (Al-Baqarah, Al-Ma'ida, Ya-Sin…), with their straight apostrophe. In the notes of « Devine la sourate » the French writes some of them with a curved one: the English keeps the straight one (Ar-Ra'd, Al-Waqi'a).
 
-**Verses**: the English quiz shows Saheeh International. A question, an answer or an explanation that quotes a verse uses its words, without the brackets when the sentence reads better.
+**Verses**: the English quiz shows Saheeh International. **A sourced text is never changed** (rule of Saliou, 30/12/2026): what stands between quotation marks is copied letter for letter, brackets and spelling included. Otherwise, say it in other words, without quotation marks.
 
 **Style**
 - The player is « you ». Short sentences. No exclamation mark that the French text does not have.

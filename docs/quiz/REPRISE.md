@@ -38,6 +38,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ## 3. Règles qui ne se discutent pas
 
+- **Ne jamais modifier un texte sourcé** (règle de Saliou, 30/12) : ni le Coran, ni une traduction publiée (Hamidullah, Saheeh), même pour une faute évidente. Signaler, puis s'arrêter. Un extrait se copie lettre pour lettre ; `sourced_texts_test.dart` le contrôle.
 - Branche `feat/quiz`. Petits commits, messages en anglais. **Jamais de push ni de PR sans que Saliou le demande.**
 - Commiter avec `git add <fichiers>`, jamais `git add -A` ni `git commit -a` : le dépôt est public. **Restent hors commit** : les vidéos et les sons de `docs/communication/` (800 Mo), `.claude/settings.local.json` et `.claude/worktrees/`. `docs/` de la branche `main` est aussi le site public : tout ce qui y arrive est lisible en ligne.
 - `fvm flutter …` toujours. `fvm dart format` **seulement sur les fichiers que tu as touchés** : un formatage large a déjà modifié des widgets hors quiz.
