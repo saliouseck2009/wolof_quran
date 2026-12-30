@@ -17,6 +17,7 @@ import '../ayah_play_button.dart';
 import '../ayah_range_play_sheet.dart';
 import '../daily_inspiration_share_modal.dart';
 import '../snackbar.dart';
+import '../share/share_format.dart';
 
 class MushafVerseActionsSheet extends StatefulWidget {
   final BuildContext pageContext;
@@ -460,6 +461,9 @@ class _MushafVerseActionsSheetState extends State<MushafVerseActionsSheet> {
                                 ),
                                 child: SelectableText(
                                   page.text,
+                                  textDirection: translationDirection(
+                                    page.text,
+                                  ),
                                   textAlign: TextAlign.justify,
                                   style: theme.textTheme.bodyLarge?.copyWith(
                                     color: secondaryText,

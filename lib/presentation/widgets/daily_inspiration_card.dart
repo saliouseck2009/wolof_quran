@@ -12,6 +12,7 @@ import '../utils/home_card_colors.dart';
 import 'ayah_play_button.dart';
 import 'daily_inspiration_share_modal.dart';
 import 'app_loader.dart';
+import 'share/share_format.dart';
 
 /// Home card of the verse of the day, in the same white card style as the
 /// reading strip and the menu: Arabic first, then the translation, and a
@@ -176,6 +177,7 @@ class _VerseCard extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: Text(
               state.translation,
+              textDirection: translationDirection(state.translation),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

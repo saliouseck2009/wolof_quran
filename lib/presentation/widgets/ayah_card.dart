@@ -7,6 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../cubits/quran_settings_cubit.dart';
 import '../cubits/surah_detail_cubit.dart';
 import 'daily_inspiration_share_modal.dart';
+import 'share/share_format.dart';
 
 /// A card to show one Ayah (verse) of the Quran:
 ///  • Top row: a little pill with the verse number + action icons (play, bookmark…)
@@ -160,11 +161,12 @@ class AyahCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       translation,
                       textAlign: TextAlign.justify,
+                      textDirection: translationDirection(translation),
                       style: textTheme.bodyMedium?.copyWith(
                         fontSize: displayMode == AyahDisplayMode.translationOnly
                             ? 16
