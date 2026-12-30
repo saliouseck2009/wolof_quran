@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran/quran.dart' as quran;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/core/config/theme/seasonal_theme.dart';
 import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/domain/usecases/quiz/daily_question_usecases.dart';
+import 'package:wolof_quran/presentation/cubits/daily_inspiration_cubit.dart';
+import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
 import 'package:wolof_quran/presentation/views/quiz/daily_question_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/prayer_goal_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_entry_page.dart';
@@ -153,6 +157,34 @@ void main() {
       expect(verse.top, question.bottom + 10);
     },
   );
+
+  testWidgets('the verse of the day follows the saved translation', (
+    tester,
+  ) async {
+    useScreen(tester, const Size(390, 1200));
+    // The settings are read after the home is built, before the card shows.
+    await home.pump(tester, reminders: const [], savedTranslation: 1);
+
+    final context = tester.element(find.byType(DailyInspirationCard));
+    final settings = context.read<QuranSettingsCubit>();
+    final verse = context.read<DailyInspirationCubit>();
+    void expectTranslation(quran.Translation translation) {
+      final shown = verse.state as DailyInspirationLoaded;
+      expect(shown.currentTranslation, translation);
+      final text = quran.getVerseTranslation(
+        shown.surahNumber,
+        shown.verseNumber,
+        translation: translation,
+      );
+      expect(find.text(text), findsOneWidget);
+    }
+
+    expectTranslation(quran.Translation.enSaheeh);
+
+    settings.updateTranslation(quran.Translation.frHamidullah);
+    await tester.pumpAndSettle();
+    expectTranslation(quran.Translation.frHamidullah);
+  });
 
   testWidgets('Ramadan adds its banner and fills a moon', (tester) async {
     useScreen(tester, const Size(390, 1400));

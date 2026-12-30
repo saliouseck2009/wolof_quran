@@ -38,8 +38,6 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final settingsCubit = context.read<QuranSettingsCubit>();
-    final currentTranslation = settingsCubit.state.selectedTranslation;
     // Read here, not in a provider's create: the reminder follows the app
     // language, and a new language makes a new cubit.
     final locale = Localizations.localeOf(context).languageCode;
@@ -65,14 +63,27 @@ class HomePage extends StatelessWidget {
             locator<LoadDailyQuestionStatusUseCase>(),
           )..load(),
         ),
+        // Its settings are read when the card shows: the saved ones may come
+        // after the home is built.
         BlocProvider(
-          create: (context) => DailyInspirationCubit(
-            picker: context.read<SeasonalThemeCubit>().pickVerse,
-          )..generateRandomAyah(currentTranslation),
+          create: (context) =>
+              DailyInspirationCubit(
+                picker: context.read<SeasonalThemeCubit>().pickVerse,
+              )..generateRandomAyah(
+                context.read<QuranSettingsCubit>().state.selectedTranslation,
+              ),
         ),
       ],
       child: MultiBlocListener(
         listeners: [
+          // Not in the card, which is not always on screen.
+          BlocListener<QuranSettingsCubit, QuranSettingsState>(
+            listenWhen: (previous, current) =>
+                previous.selectedTranslation != current.selectedTranslation,
+            listener: (context, settings) => context
+                .read<DailyInspirationCubit>()
+                .updateTranslation(settings.selectedTranslation),
+          ),
           BlocListener<AudioManagementCubit, AudioManagementState>(
             listenWhen: (previous, current) =>
                 current is AudioManagementError &&

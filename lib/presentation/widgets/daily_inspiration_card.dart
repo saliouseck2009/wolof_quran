@@ -25,26 +25,17 @@ class DailyInspirationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<QuranSettingsCubit, QuranSettingsState>(
-      listenWhen: (previous, current) =>
-          previous.selectedTranslation != current.selectedTranslation,
-      listener: (context, settingsState) {
-        context.read<DailyInspirationCubit>().updateTranslation(
-          settingsState.selectedTranslation,
-        );
+    return BlocBuilder<DailyInspirationCubit, DailyInspirationState>(
+      builder: (context, state) {
+        if (state is DailyInspirationLoading) {
+          return const _LoadingCard();
+        } else if (state is DailyInspirationLoaded) {
+          return _VerseCard(state: state);
+        } else if (state is DailyInspirationError) {
+          return _MessageCard(message: state.message, isError: true);
+        }
+        return const _MessageCard();
       },
-      child: BlocBuilder<DailyInspirationCubit, DailyInspirationState>(
-        builder: (context, state) {
-          if (state is DailyInspirationLoading) {
-            return const _LoadingCard();
-          } else if (state is DailyInspirationLoaded) {
-            return _VerseCard(state: state);
-          } else if (state is DailyInspirationError) {
-            return _MessageCard(message: state.message, isError: true);
-          }
-          return const _MessageCard();
-        },
-      ),
     );
   }
 }

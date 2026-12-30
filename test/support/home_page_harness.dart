@@ -86,6 +86,7 @@ class HomePageHarness {
     WidgetTester tester, {
     List<ReminderCard> reminders = const [reminder945],
     int? lastPage,
+    int? savedTranslation,
     String locale = 'fr',
     double textScale = 1,
     Brightness brightness = Brightness.light,
@@ -93,6 +94,7 @@ class HomePageHarness {
   }) async {
     SharedPreferences.setMockInitialValues({
       'mushaf_last_read_page': ?lastPage,
+      'selected_quran_translation': ?savedTranslation,
     });
     await locator.reset();
     addTearDown(locator.reset);
@@ -121,7 +123,7 @@ class HomePageHarness {
       MultiBlocProvider(
         providers: [
           BlocProvider.value(value: goalsCubit),
-          BlocProvider(create: (_) => QuranSettingsCubit()),
+          BlocProvider(create: (_) => QuranSettingsCubit()..loadSettings()),
           BlocProvider<AudioManagementCubit>(create: (_) => _IdleAudio()),
           BlocProvider(
             create: (_) => SeasonalThemeCubit(
