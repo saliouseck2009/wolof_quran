@@ -68,7 +68,7 @@ La voix de quelqu'un qui n'a encore rien choisi ni écouté. Sert seulement si `
 
 | Partie | Valeurs possibles |
 |---|---|
-| `id` | `"husary"` : Mahmoud Khalil Al-Husary. `"minshawi"`, `"abdulbasit"`, `"alafasy"`, `"sudais"`, `"shuraym"` : les cinq autres récitateurs. Aucun des six n'est encore dans le catalogue : tant qu'il n'y est pas, l'app prend Imam Sarr. `"imamsarr"` : Imam Sarr, avec son wolof seulement |
+| `id` | `"husary"` : Mahmoud Khalil Al-Husary. `"minshawi"`, `"abdulbasit"`, `"alafasy"`, `"sudais"`, `"shuraym"` : les cinq autres récitateurs. Les six sont dans le catalogue depuis le 30 décembre 2026. `"imamsarr"` : Imam Sarr, avec son wolof seulement |
 | `mode` | `"arabic_wolof"` : l'arabe, puis le wolof. `"arabic"` : l'arabe seul. `"wolof"` : le wolof seul, pour `imamsarr` uniquement |
 
 Absent ou mal écrit : l'app prend la première voix du catalogue. D'autres `id` s'ajouteront avec les prochains récitateurs.

@@ -205,7 +205,7 @@ Si D6 est vide, utiliser pour l'App Store les séries du projet (`store_screensh
 
 - [ ] Remplir la partie 1, et envoyer les builds aux deux consoles.
 - [ ] Mettre `"quiz_enabled": true` dans le fichier de configuration **avant l'essai et le laisser pendant la revue**. La version 1.4.1 ne lit pas cet interrupteur : rien ne change pour ses utilisateurs.
-- [ ] Au même moment, ouvrir les récitateurs (D4) : `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. **Avant, les six voix doivent être dans la liste en ligne** (`docs/quiz/A-FAIRE-SALIOU.md`).
+- [ ] Au même moment, ouvrir les récitateurs (D4) : `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. Les six voix sont dans la liste en ligne depuis le 30 décembre.
 - [ ] Vérifier que les jeux ouverts à ce moment-là sont bien ceux des notes pour Apple (texte T6).
 - [ ] Faire relire les textes arabes de l'annexe A par une personne qui lit bien l'arabe.
 - [ ] Donner les adresses Gmail des testeurs et accepter les contrats éventuels.
