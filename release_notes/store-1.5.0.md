@@ -22,7 +22,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
 | D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
-| D6 | Dossier des nouvelles captures d'écran | voir la tâche C2 | |
+| D6 | Dossier des nouvelles captures d'écran | voir la tâche C2 | **`store_screenshots/1.5.0/`** (30 décembre) |
 | D7 | Sortie au moment choisi par Saliou (publication manuelle chez Apple, publication gérée chez Google) | oui | |
 
 **Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
@@ -82,7 +82,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 ## 4. Phase B : préparer l'essai avec 10 à 20 personnes
 
-Avant : Saliou envoie le même build aux deux consoles (`.aab` et archive iOS).
+Avant : Saliou envoie le même build aux deux consoles. Les deux fichiers du build 19 sont dans `build/store-1.5.0/` (hors de git) : le `.aab` pour Google Play, et le `.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect).
 
 ### B1. Google Play, test interne (100 personnes au plus)
 
@@ -111,7 +111,7 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
   - Google Play : l'adresse telle quelle.
   - App Store, champ par langue : ajouter `?lang=fr`, `?lang=en` ou `?lang=ar`.
   - Si la page ne s'affiche pas, ne pas aller plus loin et le signaler.
-- [ ] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6.
+- [ ] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6 : `iphone`, `ipad`, `android` (téléphone) et `tablette`, chacun avec `fr`, `en` et `ar`, déjà numérotées dans l'ordre. Sept images par série, six en arabe.
 
 | Emplacement | En ligne le 29 décembre | À faire |
 |---|---|---|
@@ -122,9 +122,9 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
 | Google Play, téléphone | 6 captures récentes, les mêmes dans les trois langues | remplacer par D6 |
 | Google Play, tablettes | 15 captures de l'ancienne interface | **remplacer, prioritaire** |
 
-Tailles : iPhone 6,9" en 1320 × 2868, iPad 13" en 2064 × 2752, téléphone Android en 1080 × 1920. Ne pas mettre une capture d'iPhone ou d'iPad sur Google Play. Ordre conseillé : accueil, lecteur audio, Mushaf, sourate, quiz, « Ma lecture ».
+Tailles : iPhone 6,9" en 1320 × 2868, iPad 13" en 2064 × 2752, téléphone Android en 1080 × 1920, tablettes Android en 1600 × 2560 (les mêmes pour 7 et 10 pouces). Ne pas mettre une capture d'iPhone ou d'iPad sur Google Play. Garder l'ordre des numéros.
 
-Si D6 est vide, utiliser pour l'App Store les séries du projet (`store_screenshots/app-store-iphone-6.9` et `store_screenshots/app-store-ipad-13`), dans les trois langues : elles sont en français et datent de la 1.4.0, mais restent plus justes que les anciennes. Laisser Google Play tel quel et le noter dans le rapport.
+Les titres en arabe des captures ont été écrits par Claude : à faire relire avec les textes de l'annexe A.
 
 ### App Store Connect
 
