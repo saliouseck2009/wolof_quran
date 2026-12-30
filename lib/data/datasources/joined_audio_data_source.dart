@@ -94,8 +94,9 @@ class JoinedAudioDataSource {
       final files = await _joinAside(
         sources,
         folder,
-        // The files made before this voice had its own volume are made again.
-        wolofGain == 0 ? version : '$version/$wolofGain',
+        isFoundationVoice(reciterId)
+            ? '$version/$wolofGain/${Mp3Joint.revision}'
+            : version,
         hasHeaders: isFoundationVoice(reciterId),
         wolofGain: wolofGain,
         spares: spares,

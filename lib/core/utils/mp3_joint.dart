@@ -13,6 +13,10 @@ import 'mp3_sound.dart';
 class Mp3Joint {
   const Mp3Joint._();
 
+  /// Changes when the same two files give another one: those already made on
+  /// the phone are then made again.
+  static const int revision = 2;
+
   /// The silence between the two: their files cannot be given any.
   static const Duration rest = Duration(microseconds: _restFrames * 26122);
   static const int _restFrames = 12;
@@ -71,13 +75,20 @@ class Mp3Joint {
         ..write(from.read(12), 12) // its length
         ..write(from.read(9), 9);
       final loudness = from.read(8);
+      to.write(
+        loudness == 0 ? 0 : (loudness + _middle + gain).clamp(1, 255),
+        8,
+      );
+      final how = from.read(30);
+      // The empty channel. A decoder adds the first one to it before it turns
+      // each into sound, with the windows given for each: without those of the
+      // first, every attack of the voice would crackle in the right ear.
+      final windows = how >> 22 & 0xF;
       to
-        ..write(
-          loudness == 0 ? 0 : (loudness + _middle + gain).clamp(1, 255),
-          8,
-        )
-        ..write(from.read(30), 30)
-        ..write(0, 59); // the empty channel
+        ..write(how, 30)
+        ..write(0, 33)
+        ..write(windows & 8 == 0 ? 0 : windows, 4)
+        ..write(0, 22);
     }
     return (BytesBuilder(copy: false)
           ..add(to.bytes)

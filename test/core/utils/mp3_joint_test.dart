@@ -73,6 +73,7 @@ void main() {
   test('a frame of the Wolof says the same, with an empty second channel', () {
     final wolof = wolofOf(loudness: 150);
     final frames = framesOf(Mp3Joint.join(recitation, wolof)).sublist(16);
+    var attacks = 0;
     for (final (index, frame) in frames.indexed) {
       final from = Uint8List.sublistView(
         wolof.bytes,
@@ -92,9 +93,16 @@ void main() {
         expect(bits(frame, to, 21), bits(from, of, 21));
         expect(bits(frame, to + 21, 8), 152, reason: 'as loud in stereo');
         expect(bits(frame, to + 29, 30), bits(from, of + 29, 30));
-        expect(bits(frame, to + 59, 59), 0);
+        // The second channel has nothing but the windows of the first: a
+        // decoder uses its own to make the sound of the right ear.
+        final windows = bits(from, of + 33, 4);
+        expect(bits(frame, to + 59, 33), 0);
+        expect(bits(frame, to + 59 + 33, 4), windows < 8 ? 0 : windows);
+        expect(bits(frame, to + 59 + 37, 22), 0);
+        if (windows >= 8) attacks++;
       }
     }
+    expect(attacks, inInclusiveRange(1, 15), reason: 'both cases were seen');
   });
 
   test('the Wolof takes the volume of the voice, and never goes too far', () {
