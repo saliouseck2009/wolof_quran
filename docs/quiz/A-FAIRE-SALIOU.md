@@ -45,7 +45,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [ ] **Google Play, trois points** : cliquer « Publier 1 modification » (les testeurs reçoivent la version 20) ; cliquer « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données) ; mettre sur YouTube, en « non répertorié », une courte vidéo du son qui continue hors de l'app (déclaration « service de premier plan », en retard).
-- [ ] **Version iPhone 21** : ajouter le texte « position » demandé par Apple (avertissement 90683, dû à l'outil de choix de fichier), avant l'envoi du 25 janvier.
+- [ ] **Version iPhone 21**, avant l'envoi du 25 janvier : le texte « position » demandé par Apple (avertissement 90683, dû à l'outil de choix de fichier) est dans le code depuis le 30/12 ; restent à fabriquer la version et à l'envoyer.
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 

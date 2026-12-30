@@ -31,16 +31,16 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 | Où | Fait | Reste |
 |---|---|---|
-| App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle | rattacher le build 20 quand Apple l'a traité |
+| App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle | le build 20 est traité ; rattacher plutôt le 21 (voir l'avertissement ci-dessous) |
 | App Store Connect, confidentialité | rien : après les questions, Apple ne propose que « Publier », pas « Enregistrer », et la page publique changerait tout de suite | **C6, le jour de l'envoi (25 janvier), avec l'accord de Saliou** |
-| TestFlight | description T7 (français, anglais), notes T6, groupe externe vide « Essai 1.5.0 ». L'ancien groupe `external_tester` (7 testeurs) n'est pas touché | build 20, texte T8, lien public (30 testeurs) |
+| TestFlight | description T7 (français, anglais), notes T6, groupe externe vide « Essai 1.5.0 ». L'ancien groupe `external_tester` (7 testeurs) n'est pas touché | build 21, texte T8, lien public (30 testeurs). Le groupe interne `wolof_quran_test` a déjà le build 20 |
 | Google Play, test fermé « Beta test » | version 20 envoyée par Saliou, approuvée par Google | clic « Publier 1 modification » |
 | Google Play, déclarations | politique de confidentialité et sécurité des données enregistrées | clic « Envoyer 2 modifications pour examen » |
 | Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
 | Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo à faire, puis texte T9 |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
 
-**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. À corriger dans un build 21, avec le mot « position » dans T6.
+**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. Texte ajouté dans le code le 30 décembre ; il faut un build 21 pour qu'Apple le voie. À ce moment-là, ajouter aussi « the location » à la liste de « PERMISSION TEXTS » dans T6, ici et dans les deux champs de notes d'App Store Connect.
 
 ## 2. L'application
 
