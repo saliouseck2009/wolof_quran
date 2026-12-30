@@ -26,6 +26,7 @@ Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant
 | Chantier | Détail |
 | --- | --- |
 | Les mots du Coran (I5) | `PROPOSITION-MOTS-DU-CORAN.md` : sources étudiées le 24/12, **au choix de Saliou**, rien n'est codé. La feuille d'essai (23 mots d'Al-Fatiha) est prête à relire |
+| Rouvrir l'app sur la dernière page | Quand Android a fermé l'app en arrière-plan. Demandé avant la 1.4.0, **reporté après la sortie par Saliou le 29/12**, rien n'est codé |
 
 ## À prévoir dès la base version 11
 

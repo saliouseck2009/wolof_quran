@@ -38,7 +38,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 3. Règles qui ne se discutent pas
 
 - Branche `feat/quiz`. Petits commits, messages en anglais. **Jamais de push ni de PR sans que Saliou le demande.**
-- Fichiers hors quiz modifiés ou non suivis (`README.md`, `ios/Podfile.lock`, `ios/Runner.xcodeproj/project.pbxproj`, `Claude outputs/`, `docs/assistant-vocal-propositions.md`, `.claude/`) : ne jamais les annuler, ne jamais les commiter. Utilise `git add <fichiers>`, jamais `git add -A` ni `git commit -a`.
+- Commiter avec `git add <fichiers>`, jamais `git add -A` ni `git commit -a` : le dépôt est public. **Restent hors commit** : les vidéos et les sons de `docs/communication/` (800 Mo), `.claude/settings.local.json` et `.claude/worktrees/`. `docs/` de la branche `main` est aussi le site public : tout ce qui y arrive est lisible en ligne.
 - `fvm flutter …` toujours. `fvm dart format` **seulement sur les fichiers que tu as touchés** : un formatage large a déjà modifié des widgets hors quiz.
 - Avant de dire qu'une tâche est finie : `fvm flutter analyze` sans nouvel avertissement, `fvm flutter test` vert. Plus aucun échec connu : celui d'`AyahPlayButton opens modal…`, cité dans les anciens comptes rendus, est corrigé depuis le 23/12.
 - Aucune nouvelle dépendance sans accord. Tout changement de schéma de base, de l'audio ou des notifications existants : proposition écrite validée avant de coder.
@@ -73,7 +73,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ### 30/12/2026 · Claude Code (Opus 5.6) · résultats de Saliou sur l'iPhone
 
-- **Commité le 30/12, à sa demande, en neuf commits, pas poussé** : tout ce qui est décrit ici depuis le 28/12 au soir. Reste hors commit, à dessein : la politique de confidentialité (page de l'app, `docs/confidentialite/`, ses textes dans les ARB), `README.md`, `ios/`, `docs/communication/` et les autres documents en cours.
+- **Commité le 30/12, à sa demande, en neuf commits, pas poussé** : tout ce qui est décrit ici depuis le 28/12 au soir. Le reste du dossier est commité le même jour, à sa demande : politique de confidentialité, réglages iOS, documents, communication (sans les vidéos).
 - **Résultats : Android 109 réussis, `a2` (pas l'app, voir plus bas), 26 à faire ; iPhone 74 réussis, 1 problème (`g4`), 61 à faire.** Les anciennes remarques de l'Android sont déjà traitées.
 - **« Écouter l'explication en wolof » (`g4`) jouait l'arabe puis le wolof.** `TafsirVersePlayer` prenait le fichier entier de l'imam Sarr. `findWolofOfVerse` (`tafsir_verse_player.dart`) demande maintenant le mode « Wolof seul », d'abord dans les archives du wolof. Corrige aussi les rappels, les bilans du quiz et « Après l'écoute ».
 - **Heure libre pour le rappel du quiz (`q1`)** : « Une autre heure » dans `reminder_sheet.dart`, gardée dans `quiz_reminder_minutes` (aussi dans la sauvegarde). Rien de changé dans la planification. Le texte de la notification suit l'heure (`ReminderMoment.around`). **Nouvelle clé `reglages.moment_libre` : contenu à publier avec l'app**, comme les autres clés déjà en attente.

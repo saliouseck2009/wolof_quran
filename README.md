@@ -1,26 +1,42 @@
-# wolof_quran
+# Coran Wolof
 
-A new Flutter project.
+Application Flutter pour lire le Coran et écouter son tafsir audio en wolof.
 
-## Getting Started
+- Android : https://play.google.com/store/apps/details?id=com.saliouseck.wolofquran
+- iOS : https://apps.apple.com/sn/app/coran-wolof/id6761394820
 
-This project is a starting point for a Flutter application.
+## Démarrer
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Le code suit une organisation en couches dans `lib/` : `core/`, `data/`, `domain/`, `presentation/`, avec l'injection de dépendances dans `service_locator.dart`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Quiz
 
+Le quiz (question du jour, récits des prophètes, Devine la sourate, révision, mémorisation, rappels et invocations…) est entièrement conçu ; son contenu n'est pas livré avec l'app mais téléchargé et mis à jour à distance. Tout est décrit dans [`docs/quiz/README.md`](docs/quiz/README.md) : modifier une question, retirer une question, changer une règle, publier.
 
+## Sources et crédits
 
+- Texte du Coran : [Tanzil](https://tanzil.net/docs/tanzil_project) ([qui utilise Tanzil](https://tanzil.net/docs/who_is_using_tanzil)) ; [quran_text.dart](https://github.com/aqeelshamz/quran/blob/main/lib/quran_text.dart)
+- Tafsir audio en wolof : Imam Assane Sarr, Sénégal, Dakar, Mosquée Saad Ibn Abī Waqqas, unité 21
+- Traduction française (quiz) : Muhammad Hamidullah
+- Récitation (quiz) : Abdallah Basfar, via [EveryAyah](https://everyayah.com) et [Islamic Network](https://alquran.cloud/cdn)
 
+## Contact
+
+saliouseck2009@gmail.com
+
+---
+
+<details><summary>Notes d'origine</summary>
 
 Quran text source : https://tanzil.net/docs/tanzil_project
 Tafsir audio : Imam Assane Sarr Sénégal, Dakar , Mosquée Saad Ibn Abī Waqqas unité 21 
 Contact : saliouseck2009@gmail.com
 https://tanzil.net/docs/who_is_using_tanzil 
 https://github.com/aqeelshamz/quran/blob/main/lib/quran_text.dart
+
+</details>
