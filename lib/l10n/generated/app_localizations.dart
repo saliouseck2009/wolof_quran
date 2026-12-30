@@ -3454,6 +3454,18 @@ abstract class AppLocalizations {
   /// **'Enter a number between 1 and {max}'**
   String goToVerseInvalid(int max);
 
+  /// Title of the dialog opened from the page number of the Mushaf
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get goToPage;
+
+  /// Label of the page number field in the go-to-page dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Page number (1 to {max})'**
+  String goToPageField(int max);
+
   /// Confirm button of the go-to-verse dialog
   ///
   /// In en, this message translates to:

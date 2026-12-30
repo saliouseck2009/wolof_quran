@@ -575,6 +575,8 @@
   "goToVerse": "Aller au verset",
   "goToVerseField": "Numéro du verset (1 à {max})",
   "goToVerseInvalid": "Saisissez un numéro entre 1 et {max}",
+  "goToPage": "Aller à la page",
+  "goToPageField": "Numéro de la page (1 à {max})",
   "goToVerseConfirm": "Aller",
   "verseLabel": "Verset {number}",
   "searchReferenceHint": "Astuce : tapez une référence comme 2:255 ou Baqara 255 pour ouvrir directement un verset.",

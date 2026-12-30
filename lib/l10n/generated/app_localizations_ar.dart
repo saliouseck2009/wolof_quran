@@ -2085,6 +2085,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get goToPage => 'الانتقال إلى صفحة';
+
+  @override
+  String goToPageField(int max) {
+    return 'رقم الصفحة (من 1 إلى $max)';
+  }
+
+  @override
   String get goToVerseConfirm => 'انتقال';
 
   @override

@@ -10,30 +10,68 @@ Future<int?> showGoToVerseDialog(
   BuildContext context, {
   required int surahNumber,
 }) {
-  return showDialog<int>(
-    context: context,
-    builder: (context) => _GoToVerseDialog(surahNumber: surahNumber),
+  final localizations = AppLocalizations.of(context)!;
+  final verseCount = quran.getVerseCount(surahNumber);
+  return _showGoToNumberDialog(
+    context,
+    title: localizations.goToVerse,
+    field: localizations.goToVerseField(verseCount),
+    invalid: localizations.goToVerseInvalid(verseCount),
+    max: verseCount,
   );
 }
 
-class _GoToVerseDialog extends StatefulWidget {
-  const _GoToVerseDialog({required this.surahNumber});
-
-  final int surahNumber;
-
-  @override
-  State<_GoToVerseDialog> createState() => _GoToVerseDialogState();
+/// Asks for a page of the Mushaf and returns it, or null when the dialog is
+/// dismissed.
+Future<int?> showGoToPageDialog(BuildContext context) {
+  final localizations = AppLocalizations.of(context)!;
+  return _showGoToNumberDialog(
+    context,
+    title: localizations.goToPage,
+    field: localizations.goToPageField(quran.totalPagesCount),
+    invalid: localizations.goToVerseInvalid(quran.totalPagesCount),
+    max: quran.totalPagesCount,
+  );
 }
 
-class _GoToVerseDialogState extends State<_GoToVerseDialog> {
+Future<int?> _showGoToNumberDialog(
+  BuildContext context, {
+  required String title,
+  required String field,
+  required String invalid,
+  required int max,
+}) => showDialog<int>(
+  context: context,
+  builder: (context) =>
+      _GoToNumberDialog(title: title, field: field, invalid: invalid, max: max),
+);
+
+class _GoToNumberDialog extends StatefulWidget {
+  const _GoToNumberDialog({
+    required this.title,
+    required this.field,
+    required this.invalid,
+    required this.max,
+  });
+
+  final String title;
+  final String field;
+
+  /// Under the field when the number is not between 1 and [max].
+  final String invalid;
+  final int max;
+
+  @override
+  State<_GoToNumberDialog> createState() => _GoToNumberDialogState();
+}
+
+class _GoToNumberDialogState extends State<_GoToNumberDialog> {
   final TextEditingController _controller = TextEditingController();
   bool _showError = false;
 
-  int get _verseCount => quran.getVerseCount(widget.surahNumber);
-
-  int? get _verse {
+  int? get _number {
     final value = int.tryParse(_controller.text.trim());
-    if (value == null || value < 1 || value > _verseCount) return null;
+    if (value == null || value < 1 || value > widget.max) return null;
     return value;
   }
 
@@ -44,19 +82,19 @@ class _GoToVerseDialogState extends State<_GoToVerseDialog> {
   }
 
   void _submit() {
-    final verse = _verse;
-    if (verse == null) {
+    final number = _number;
+    if (number == null) {
       setState(() => _showError = true);
       return;
     }
-    Navigator.of(context).pop(verse);
+    Navigator.of(context).pop(number);
   }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: Text(localizations.goToVerse),
+      title: Text(widget.title),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -67,14 +105,15 @@ class _GoToVerseDialogState extends State<_GoToVerseDialog> {
           LengthLimitingTextInputFormatter(3),
         ],
         decoration: InputDecoration(
-          labelText: localizations.goToVerseField(_verseCount),
-          errorText: _showError
-              ? localizations.goToVerseInvalid(_verseCount)
-              : null,
+          labelText: widget.field,
+          errorMaxLines: 2,
+          errorText: _showError ? widget.invalid : null,
         ),
         onChanged: (_) {
           if (_showError) setState(() => _showError = false);
         },
+        // The keyboard stays there to correct a wrong number.
+        onEditingComplete: () {},
         onSubmitted: (_) => _submit(),
       ),
       actions: [

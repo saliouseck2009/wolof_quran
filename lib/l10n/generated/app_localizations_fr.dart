@@ -2110,6 +2110,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get goToPage => 'Aller à la page';
+
+  @override
+  String goToPageField(int max) {
+    return 'Numéro de la page (1 à $max)';
+  }
+
+  @override
   String get goToVerseConfirm => 'Aller';
 
   @override

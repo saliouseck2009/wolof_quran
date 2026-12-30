@@ -141,6 +141,31 @@ void main() {
     expect(goals.sessions, isEmpty);
   });
 
+  testWidgets('the page number opens another page', (tester) async {
+    await open(tester);
+    expect(
+      tester.getSize(find.byTooltip('Aller à la page')).height,
+      greaterThan(30),
+    );
+    await tester.tap(find.text('Page 50'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    // The keyboard leaves the page as it is: each size is drawn again.
+    final size = tester.getSize(find.byType(MushafPageView));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 600);
+    addTearDown(tester.view.reset);
+    await tester.pump();
+    expect(tester.getSize(find.byType(MushafPageView)), size);
+
+    await tester.enterText(find.byType(TextField), '300');
+    await tester.tap(find.text('Aller'));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    expect(find.text('Page 300'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('the app put aside keeps what was read so far', (tester) async {
     await open(tester);
     await stay(tester, 45);

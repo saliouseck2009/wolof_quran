@@ -28,6 +28,7 @@ import '../cubits/quran_settings_cubit.dart';
 import '../cubits/reading_goals_cubit.dart';
 import '../utils/mushaf_reading_tracker.dart';
 import '../widgets/app_loader.dart';
+import '../widgets/go_to_verse_dialog.dart';
 import '../widgets/mushaf/goal_switcher_sheet.dart';
 import '../widgets/mushaf/mushaf_page_view.dart';
 import '../widgets/mushaf/mushaf_reading_actions_sheet.dart';
@@ -457,6 +458,12 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
     ReadingGoalActions.showPagesMarkedSnackbar(context, validation);
   }
 
+  Future<void> _goToPage() async {
+    final page = await showGoToPageDialog(context);
+    if (page == null || !mounted) return;
+    context.read<MushafBloc>().add(MushafNavigateToPage(page));
+  }
+
   Future<void> _openGoalSwitcher() async {
     final choice = await showGoalSwitcherSheet(context);
     if (choice == null || !mounted) {
@@ -528,6 +535,9 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
 
             return Scaffold(
               backgroundColor: theme.pageBackgroundColor,
+              // The keyboard of « Aller à la page » would change the size of
+              // the page at every frame, and each size is drawn again.
+              resizeToAvoidBottomInset: false,
               appBar: _MushafAppBar(
                 onSurahTap: _openSurahList,
                 onReadingTap: _openReadingActions,
@@ -558,6 +568,7 @@ class _MushafPageViewState extends State<_MushafPageView> with RouteAware {
                 builder: (context, _) => _MushafBottomBar(
                   visiblePages: _controller.visiblePages,
                   onGoalTap: _openGoalSwitcher,
+                  onPageTap: _goToPage,
                 ),
               ),
             );
@@ -1015,8 +1026,13 @@ class _MushafBottomBar extends StatelessWidget {
   /// The pages on screen: two on a tablet in landscape.
   final List<int> visiblePages;
   final VoidCallback onGoalTap;
+  final VoidCallback onPageTap;
 
-  const _MushafBottomBar({required this.visiblePages, required this.onGoalTap});
+  const _MushafBottomBar({
+    required this.visiblePages,
+    required this.onGoalTap,
+    required this.onPageTap,
+  });
 
   /// Space between the goal button and a page number beside it.
   static const double _spreadLabelGap = 28;
@@ -1065,6 +1081,7 @@ class _MushafBottomBar extends StatelessWidget {
                   _PageLabel(
                     theme: theme,
                     pageNumber: isRtl ? rightPage : leftPage,
+                    onTap: onPageTap,
                   ),
                   const SizedBox(width: _spreadLabelGap),
                 ],
@@ -1082,6 +1099,7 @@ class _MushafBottomBar extends StatelessWidget {
                   child: _PageLabel(
                     theme: theme,
                     pageNumber: isRtl ? leftPage : rightPage,
+                    onTap: onPageTap,
                   ),
                 ),
               ),
@@ -1101,7 +1119,11 @@ class _MushafBottomBar extends StatelessWidget {
               child: Align(
                 alignment: AlignmentDirectional.centerEnd,
                 heightFactor: 1,
-                child: _PageLabel(theme: theme, pageNumber: pageNumber),
+                child: _PageLabel(
+                  theme: theme,
+                  pageNumber: pageNumber,
+                  onTap: onPageTap,
+                ),
               ),
             ),
           ];
@@ -1113,6 +1135,7 @@ class _MushafBottomBar extends StatelessWidget {
           child: SafeArea(
             top: false,
             minimum: const EdgeInsets.only(bottom: 2),
+            maintainBottomViewPadding: true,
             child: Row(children: children),
           ),
         );
@@ -1122,12 +1145,18 @@ class _MushafBottomBar extends StatelessWidget {
 }
 
 /// Page number, with a check when the page is read in the followed goal or,
-/// in free reading, when it already counts for today.
+/// in free reading, when it already counts for today; tap to go to another
+/// page.
 class _PageLabel extends StatelessWidget {
   final MushafThemeData theme;
   final int pageNumber;
+  final VoidCallback onTap;
 
-  const _PageLabel({required this.theme, required this.pageNumber});
+  const _PageLabel({
+    required this.theme,
+    required this.pageNumber,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1141,38 +1170,53 @@ class _PageLabel extends StatelessWidget {
       (cubit) => cubit.state.pages.contains(pageNumber),
     );
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // The check pops in when the page starts to count, so an automatic
-        // validation is noticed without a snackbar.
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 450),
-          switchInCurve: Curves.elasticOut,
-          switchOutCurve: Curves.easeIn,
-          transitionBuilder: (child, animation) =>
-              ScaleTransition(scale: animation, child: child),
-          child: isRead ?? isReadToday
-              ? Padding(
-                  key: const ValueKey('validated'),
-                  padding: const EdgeInsetsDirectional.only(end: 4),
-                  child: Icon(
-                    Icons.check_circle_rounded,
-                    size: 14,
-                    color: theme.bottomBarText,
-                  ),
-                )
-              : const SizedBox.shrink(key: ValueKey('unvalidated')),
-        ),
-        Text(
-          localizations.pageNumberLabel(pageNumber),
-          style: TextStyle(
-            color: theme.bottomBarText,
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
+    return Tooltip(
+      message: localizations.goToPage,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 2, 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // The check pops in when the page starts to count, so an automatic
+              // validation is noticed without a snackbar.
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 450),
+                switchInCurve: Curves.elasticOut,
+                switchOutCurve: Curves.easeIn,
+                transitionBuilder: (child, animation) =>
+                    ScaleTransition(scale: animation, child: child),
+                child: isRead ?? isReadToday
+                    ? Padding(
+                        key: const ValueKey('validated'),
+                        padding: const EdgeInsetsDirectional.only(end: 4),
+                        child: Icon(
+                          Icons.check_circle_rounded,
+                          size: 14,
+                          color: theme.bottomBarText,
+                        ),
+                      )
+                    : const SizedBox.shrink(key: ValueKey('unvalidated')),
+              ),
+              Text(
+                localizations.pageNumberLabel(pageNumber),
+                style: TextStyle(
+                  color: theme.bottomBarText,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              Icon(
+                Icons.arrow_drop_down,
+                size: 16,
+                color: theme.bottomBarSubtext,
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

@@ -133,6 +133,39 @@ void main() {
       expect(picked, isEmpty);
     });
 
+    testWidgets('asks for a page of the Mushaf the same way', (tester) async {
+      final picked = <int?>[];
+      await tester.pumpWidget(
+        _app(
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () async =>
+                  picked.add(await showGoToPageDialog(context)),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('Aller à la page'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), '605');
+      await tester.tap(find.text('Aller'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saisissez un numéro entre 1 et 604'), findsOneWidget);
+
+      // From the keyboard, which stays there to correct the number.
+      await tester.testTextInput.receiveAction(TextInputAction.go);
+      await tester.pumpAndSettle();
+      expect(tester.testTextInput.isVisible, isTrue);
+
+      await tester.enterText(find.byType(TextField), '604');
+      await tester.tap(find.text('Aller'));
+      await tester.pumpAndSettle();
+      expect(picked, [604]);
+    });
+
     testWidgets('returns nothing when cancelled', (tester) async {
       final picked = await open(tester, 2);
       await tester.tap(find.text('Annuler'));
