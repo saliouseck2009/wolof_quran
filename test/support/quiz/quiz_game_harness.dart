@@ -348,12 +348,17 @@ class QuizGameHarness {
   static Future<QuizGameHarness> create({
     List<String> packIds = const ['regles', 'textes', 'recits'],
     Set<String> enabledGames = const {},
+    bool asPublished = false,
   }) async {
     registerFakeBackups();
     // As in main.dart: the home writes the letters of the days.
     await initializeDateFormatting();
     return QuizGameHarness._(
-      await InstalledDist.create(packIds: packIds, enabledGames: enabledGames),
+      await InstalledDist.create(
+        packIds: packIds,
+        enabledGames: enabledGames,
+        asPublished: asPublished,
+      ),
       await TestDatabase.open(),
       DateTime(2026, 12, 14, 10),
     );

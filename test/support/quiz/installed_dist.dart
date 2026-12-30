@@ -14,9 +14,13 @@ class InstalledDist {
 
   InstalledDist._(this.root, this.store);
 
+  /// The games of the first wave are open, and [enabledGames]: a test does
+  /// not depend on the games the owner opens remotely, which may need a pack
+  /// it does not install. [asPublished] keeps the published rules.
   static Future<InstalledDist> create({
     List<String> packIds = const ['regles', 'textes', 'recits'],
     Set<String> enabledGames = const {},
+    bool asPublished = false,
   }) async {
     final root = await Directory.systemTemp.createTemp('quiz_dist');
     final store = QuizContentStore(
@@ -27,14 +31,18 @@ class InstalledDist {
       store: store,
       packIds: packIds,
     ).install();
-    if (enabledGames.isNotEmpty) {
-      // As the owner switches games on remotely.
+    if (!asPublished && packIds.contains('regles')) {
       final content = (await store.readCurrent())!;
       final file = await store.packFile(content.contentVersion, 'regles');
       final rules = jsonDecode(await file.readAsString()) as Map;
       rules['vagues_actives'] = [1, 2, 3];
-      for (final game in enabledGames) {
-        ((rules['jeux'] as Map)[game] as Map)['active'] = true;
+      for (final MapEntry(key: id, value: game as Map)
+          in (rules['jeux'] as Map).entries) {
+        if (enabledGames.contains(id)) {
+          game['active'] = true;
+        } else if ((game['vague'] ?? 0) as int > 1) {
+          game['active'] = false;
+        }
       }
       await file.writeAsString(jsonEncode(rules));
     }
