@@ -31,9 +31,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Écouter dix versets de chacune des cinq autres voix, avant le 4 janvier** : `ecoute-minshawi.html`, `ecoute-abdulbasit.html`, `ecoute-alafasy.html`, `ecoute-sudais.html`, `ecoute-shuraym.html`, au même endroit.
 - [x] **Politique de confidentialité complétée** le 29/12, dans l'app et en ligne : serveurs contactés, notifications, durée de conservation, messages reçus.
 - [x] **Essayer les six voix sur l'iPhone 13 et le Galaxy A16** (`p1` à `p11` réussis sur les deux), dont Al-Baqara avec Al-Husary, dans une nouvelle « Quiz TEST ».
-- [ ] **Récitateurs ouverts dès la sortie** (décidé le 30/12). Deux gestes, dans cet ordre :
+- [x] **Récitateurs ouverts dès la sortie** (décidé le 30/12, fait le même jour). Deux gestes, dans cet ordre :
   1. ✅ **Les six voix sont dans la liste en ligne** depuis le 30/12 (`availability.json`, `algo-practice` PR 16). L'entrée `imamsarr`, que lit la 1.4.1, n'a pas changé. Pour une prochaine modification : partir de la liste en ligne (`preparer.py catalogue --en-ligne`), jamais de celle de « Quiz TEST », où `imamsarr` manque.
-  2. **Dans le Gist**, avant l'essai du 11 janvier et sans refermer pendant la revue : `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. `false` referme ; chacun garde ce qu'il a. Détails : `docs/CONFIG-GIST.md`.
+  2. ✅ **Dans le Gist** depuis le 30/12, à laisser ouvert pendant l'essai et la revue : `"audio_separate": true` et `"default_reciter": {"id": "husary", "mode": "arabic_wolof"}`. `false` referme ; chacun garde ce qu'il a. Détails : `docs/CONFIG-GIST.md`.
 - [ ] **Faire relire l'arabe des nouveaux textes** de la liste des récitateurs et de l'écoute sans télécharger : `preparingAudio`, `mobileData*`, `listening*`, `keptAudio*`, `voiceClosed*`, `listenWithImamSarr`, `keptRecitations*`, `recitationSourceTitle`, `fullScreen`, `quizProblem`, `downloadedSurahsCount`, `bookmarksCount`, et ceux du nouveau lecteur : `verseOfCount`, `surahIntroduction`, `playbackMode*Short`, et ceux du choix des versets à partager : `shareChooseVerses`, `shareWholeSurah`, `shareStatusLimit`, `shareTapToAdd`, `shareTapToRemove`, `shareImageOfVerse`, `shareLengthUnknown`, et ceux de la page d'une sourate : `surahList`, `resumedAtVerse`, `displayAndSettings`, `followVerses`, `stopFollowingVerses` (`lib/l10n/app_ar.arb`).
 - [ ] **Sauvegarde de la progression** (décision du 23/12) : codée le 24/12. À essayer : créer un fichier sur un Android et le restaurer sur un iPhone, puis l'inverse ; et, sur Android, la vraie sauvegarde Google (la nuit, en Wi-Fi), en désinstallant puis réinstallant l'app de test. Détails : `PROPOSITION-SAUVEGARDE-PROGRESSION.md`.
 - [ ] **Animations du quiz** (demande du 23/12), codées le 24/12, sauf les sons : les essayer sur tes téléphones, style et fluidité (`FICHE-ESSAI.md`).
@@ -57,7 +57,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 2. Une fois la version acceptée
 
-- [ ] **Ouvrir le quiz** : ajouter `"quiz_enabled": true` dans le Gist lu par `RemoteConfigService` (`support_config.json`). S'ouvrent alors les jeux de la vague 1 : question du jour, récits, manche rapide, Après l'écoute, révision, et Mes performances.
+- [x] **Ouvrir le quiz** (fait le 30/12, à laisser ouvert pendant la revue) : ajouter `"quiz_enabled": true` dans le Gist lu par `RemoteConfigService` (`support_config.json`). S'ouvrent alors les jeux de la vague 1 : question du jour, récits, manche rapide, Après l'écoute, révision, et Mes performances.
 - [ ] `app_version_min` : ne pas y toucher pour l'instant (décision Q9) ; le relever quand un contenu publié demandera une version récente de l'app.
 
 ## 3. Ouvrir les autres jeux, un par un
