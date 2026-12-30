@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rappels : décisions à prendre</title>
+<style>
+@font-face { font-family: Hafs; src: url(data:font/ttf;base64,%POLICE%); }
+:root { --fond:#f8f4ea; --carte:#fff; --encre:#1f2a28; --gris:#5c6866; --trait:#dfe3e0; --vert:#00695c; --vert-clair:#dcebe7; --or:#8a5a00; --rouge:#b3392b; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fond:#101614; --carte:#1d2725; --encre:#eef2f0; --gris:#a9b5b2; --trait:#33403d; --vert:#5cc9b6; --vert-clair:#1f3f39; --or:#f0c869; --rouge:#ff8d7d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.5 system-ui, sans-serif; }
+header, main, footer { max-width:640px; margin:0 auto; padding:16px; }
+h1 { font-size:24px; line-height:1.25; margin:8px 0; }
+h2 { font-size:19px; line-height:1.3; margin:6px 0; }
+p, ul { margin:8px 0; } ul { padding-left:20px; }
+.barre { position:sticky; top:0; z-index:1; background:var(--fond); border-bottom:1px solid var(--trait); }
+.barre > div { max-width:640px; margin:0 auto; padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.carte { background:var(--carte); border:1px solid var(--trait); border-radius:16px; padding:16px; margin:0 0 14px; scroll-margin-top:90px; }
+.carte.fait { border-color:var(--vert); }
+.ref { color:var(--gris); font-size:14px; }
+.ar { font:28px/1.9 Hafs, serif; direction:rtl; text-align:right; margin:8px 0; }
+.mot { font-size:40px; line-height:1.7; }
+.juste { color:var(--vert); font-weight:600; }
+.note { color:var(--gris); }
+.avis { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+button { font:inherit; min-height:46px; padding:8px 16px; border-radius:23px; border:1.5px solid var(--trait); background:transparent; color:var(--encre); }
+button[aria-pressed=true] { background:var(--vert-clair); border-color:var(--vert); color:var(--vert); font-weight:600; }
+button.plein { background:#00695c; border-color:#00695c; color:#fff; font-weight:600; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--or); outline-offset:2px; }
+textarea, input { font:inherit; width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--trait); background:var(--fond); color:var(--encre); }
+textarea { margin-top:10px; min-height:76px; }
+label { display:block; margin:12px 0 4px; font-weight:600; }
+[hidden] { display:none !important; }
+.parties { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.parties button { min-height:52px; padding:4px 2px; border-radius:12px; font-size:14px; line-height:1.25; }
+.parties small { display:block; font-size:13px; font-weight:400; }
+.barre div.parties { display:grid; gap:6px; padding:8px 10px; }
+.decision { border-top:1px solid var(--trait); margin-top:14px; padding-top:12px; }
+.decision h3 { font-size:15px; margin:0 0 4px; color:var(--gris); font-weight:600; }
+.propose { background:var(--vert-clair); border-radius:12px; padding:10px 12px; margin:8px 0; font-weight:600; }
+.pourquoi { color:var(--gris); font-size:15px; }
+a { color:var(--vert); }
+details summary { color:var(--vert); padding:8px 0; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <p class="ref">Coran Wolof, relecture</p>
+  <h1>Rappels&nbsp;: décisions à prendre</h1>
+  <p>L’app montrera chaque jour un rappel&nbsp;: un titre et un verset. Une IA a relu les rappels et propose des changements. <strong>C’est vous qui décidez.</strong></p>
+  <p>Touchez une réponse sous chaque proposition. Avec «&nbsp;Autre&nbsp;», vous écrivez ce que vous préférez, ou votre doute. Si un rappel ne doit pas être montré, écrivez-le aussi là.</p>
+  <p>Vous pouvez vous arrêter quand vous voulez. À la fin, touchez «&nbsp;Envoyer mes décisions&nbsp;».</p>
+  <label for="nom">Votre prénom (facultatif)</label>
+  <input id="nom" autocomplete="given-name">
+  <p class="note" id="garde"></p>
+</header>
+<nav class="barre" aria-label="Parties"><div class="parties" id="parties"></div></nav>
+<main>
+  <h2 id="partie" tabindex="-1"></h2>
+  <p id="aide"></p>
+  <p><button id="reste" aria-pressed="false">Voir seulement ce qui reste</button></p>
+  <div id="liste"></div>
+  <p id="fini" class="juste" hidden>Tout est décidé dans cette partie.</p>
+  <p><button id="suivante">Partie suivante</button></p>
+</main>
+<footer>
+  <button class="plein" id="envoyer">Envoyer mes décisions</button>
+  <p id="etat" role="status"></p>
+  <textarea id="copie" readonly hidden aria-label="Mes décisions"></textarea>
+</footer>
+<script>
+const parties = %DONNEES%;
+const cle = 'decisions-rappels-1';
+const $ = (id) => document.getElementById(id);
+let reponses = {};
+let garde = true;
+try {
+  reponses = JSON.parse(localStorage.getItem(cle) || '{}');
+  localStorage.setItem(cle, JSON.stringify(reponses));
+} catch (_) { garde = false; }
+$('garde').textContent = garde
+  ? 'Vos réponses restent sur ce téléphone : vous pouvez fermer la page et reprendre plus tard.'
+  : 'Ce navigateur ne garde pas vos réponses. Envoyez vos décisions avant de fermer la page.';
+
+const cleDe = (item, d) => item.id + '/' + d.champ;
+const choisi = (item, d) => reponses[cleDe(item, d)]?.choix;
+const toutes = (partie) => partie.items.flatMap((i) => i.decisions.map((d) => [i, d]));
+const reglee = (item) => item.decisions.every((d) => choisi(item, d));
+let active = 0;
+
+function balise(nom, classe, texte) {
+  const e = document.createElement(nom);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+
+function noter() {
+  if (garde) try { localStorage.setItem(cle, JSON.stringify(reponses)); } catch (_) {}
+  parties.forEach((p, n) => {
+    const t = toutes(p);
+    $('parties').children[n].querySelector('small').textContent =
+      t.filter(([i, d]) => choisi(i, d)).length + ' / ' + t.length;
+  });
+  $('fini').hidden = !parties[active].items.every(reglee);
+}
+
+function blocDecision(item, d, apres) {
+  const e = balise('div', 'decision');
+  e.append(balise('h3', '', d.nom));
+  if (d.champ === 'genre') e.append(balise('p', '', 'Actuel : ' + d.actuel));
+  if (d.propose) e.append(balise('p', 'propose', d.propose));
+  e.append(balise('p', 'pourquoi', 'Pourquoi : ' + d.raison));
+  const avis = balise('div', 'avis');
+  const mot = balise('textarea');
+  mot.placeholder = 'Ce que vous préférez, ou votre doute';
+  mot.setAttribute('aria-label', 'Remarque, ' + d.nom + ', ' + item.titre);
+  const k = cleDe(item, d);
+  mot.value = reponses[k]?.mot || '';
+  mot.oninput = () => { (reponses[k] ??= {}).mot = mot.value; noter(); };
+  const montrer = () => {
+    for (const b of avis.children) b.setAttribute('aria-pressed', b.textContent === choisi(item, d));
+    mot.hidden = !mot.value && choisi(item, d) !== 'Autre';
+  };
+  for (const c of d.choix) {
+    const b = balise('button', '', c);
+    b.onclick = () => {
+      const r = (reponses[k] ??= {});
+      r.choix = r.choix === c ? undefined : c;
+      montrer(); apres(); noter();
+      if (r.choix === 'Autre') mot.focus();
+    };
+    avis.append(b);
+  }
+  e.append(avis, mot);
+  montrer();
+  return e;
+}
+
+function carte(item, n) {
+  const e = balise('section', 'carte');
+  const apres = () => e.classList.toggle('fait', reglee(item));
+  e.append(balise('div', 'ref', [n + 1, item.genre, item.ref].join(' · ')));
+  e.append(balise('h2', '', item.titre));
+  e.append(Object.assign(balise('div', 'ar', item.ar), { lang: 'ar' }));
+  e.append(balise('p', '', item.fr));
+  e.append(...item.decisions.map((d) => blocDecision(item, d, apres)));
+  if (item.liens.length) {
+    const bloc = balise('details');
+    bloc.append(balise('summary', '', 'Lire Ibn Kathir (en ligne)'));
+    for (const l of item.liens) {
+      const a = balise('a', '', 'Verset ' + l.split('/')[3]);
+      Object.assign(a, { href: l, target: '_blank', rel: 'noopener' });
+      const p = balise('p'); p.append(a); bloc.append(p);
+    }
+    e.append(bloc);
+  }
+  apres();
+  return e;
+}
+
+function ouvrir(n, defiler) {
+  active = n;
+  [...$('parties').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  $('partie').textContent = parties[n].nom;
+  $('aide').textContent = parties[n].aide;
+  const reste = $('reste').getAttribute('aria-pressed') === 'true';
+  $('liste').replaceChildren(...parties[n].items.map(carte).filter((_, i) => !reste || !reglee(parties[n].items[i])));
+  $('suivante').hidden = n === parties.length - 1;
+  noter();
+  if (defiler) {
+    scrollTo(0, $('partie').getBoundingClientRect().top + scrollY - 90);
+    $('partie').focus({ preventScroll: true });
+  }
+}
+
+parties.forEach((p, n) => {
+  const b = balise('button', '', p.court);
+  b.append(balise('small'));
+  b.onclick = () => ouvrir(n, true);
+  $('parties').append(b);
+});
+$('suivante').onclick = () => ouvrir(active + 1, true);
+$('reste').onclick = () => {
+  $('reste').setAttribute('aria-pressed', $('reste').getAttribute('aria-pressed') !== 'true');
+  ouvrir(active, false);
+};
+$('nom').value = reponses._nom || '';
+$('nom').oninput = () => { reponses._nom = $('nom').value; noter(); };
+ouvrir(0, false);
+
+function texte() {
+  const lignes = ['Décisions sur les rappels', 'Par : ' + (reponses._nom || 'sans nom')];
+  let vides = 0;
+  for (const p of parties) {
+    const parChoix = {};
+    for (const [i, d] of toutes(p)) {
+      const c = choisi(i, d);
+      const mot = reponses[cleDe(i, d)]?.mot?.trim();
+      if (!c && !mot) { vides++; continue; }
+      (parChoix[c || 'Remarque sans réponse'] ??= []).push(cleDe(i, d) + ' (' + i.ref + ')' + (mot ? '\n  → ' + mot : ''));
+    }
+    if (!Object.keys(parChoix).length) continue;
+    lignes.push('\n' + p.nom.toUpperCase());
+    for (const [c, l] of Object.entries(parChoix)) lignes.push(c + ' (' + l.length + ') :', ...l.map((x) => '- ' + x));
+  }
+  lignes.push('\nPas encore décidé : ' + vides);
+  return lignes.join('\n');
+}
+
+$('envoyer').onclick = async () => {
+  const t = texte();
+  const zone = $('copie');
+  zone.value = t; zone.hidden = false;
+  if (navigator.share) {
+    try { await navigator.share({ text: t }); $('etat').textContent = 'Merci !'; return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(t); $('etat').textContent = 'Copié. Collez ce texte dans un message pour l’envoyer.'; }
+  catch (_) { zone.focus(); zone.select(); $('etat').textContent = 'Copiez ce texte, puis envoyez-le dans un message.'; }
+};
+</script>
+</body>
+</html>

@@ -78,6 +78,10 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Rendu par l'agent le 30/12** (`build/relecture-agent/`, rien n'est encore repris dans l'app) : 495 rappels et 2022 textes anglais lus. Rappels : 46 remarques sur le titre ou le genre, 139 sur la phrase de contexte (dont 4 cas délicats sans proposition : 4:36-37, 6:151, 22:78, 86:5-7), à faire décider par une personne qui connaît le sens du Coran. Les 68 remarques sur le français portent sur la traduction publiée : **on n'y touche pas**. Contrôle de Claude Code : l'arabe et le français des 495 rappels sont identiques à ceux de quran.com. Anglais : 167 des corrections ne concernent que la place du point près des guillemets.
 
+**Page courte pour décider** : `build/relecture/decisions-rappels.html` (197 décisions : 9 délicates, 51 sur les titres, 129 sur les phrases, 8 sur la traduction), fabriquée par `python3 docs/quiz/tools/relecture_decisions.py`. La personne envoie ses réponses en texte ; Claude Code les applique ensuite. Les pages `rappels-1` à `5` restent utiles pour relire les rappels sans remarque.
+
+**Défaut trouvé le 30/12, à corriger avant d'ouvrir les rappels et les invocations** : la police Hafs dessine un gros rond pour le signe U+06DF (lettre muette), présent dans l'arabe de leurs contenus. Le texte est juste, seul l'affichage est faux. Le Coran du package `quran` n'a pas ce défaut.
+
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 
 | Jeu | À faire avant | Dans `regles.json` |

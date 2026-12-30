@@ -13,6 +13,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[3]
 QUIZ = ROOT / 'docs' / 'quiz'
@@ -81,12 +82,37 @@ def word_items():
     } for w in load('relecture/mots-al-fatiha.json')['mots']]
 
 
+def app_verses():
+    """The Quran text of the app (package `quran`). The Hafs font is made for
+    it: with the text of the reminders it draws a big black dot for the sign
+    of a silent letter (U+06DF)."""
+    config = json.loads((ROOT / '.dart_tool/package_config.json').read_text('utf-8'))
+    root = next(p['rootUri'] for p in config['packages'] if p['name'] == 'quran')
+    text = (Path(unquote(urlparse(root).path)) / 'lib/quran_text.dart').read_text('utf-8')
+    verses = {(int(s), int(v)): c for s, v, c in re.findall(
+        r'"surah_number":\s*(\d+),\s*"verse_number":\s*(\d+),\s*"content":\s*"([^"]*)"',
+        text)}
+    assert len(verses) == 6236, len(verses)
+    return verses
+
+
+def app_arabic(ref, verses):
+    """The whole verses of `4:36-37`, each one with its number."""
+    surah, ayahs = ref.split(':')
+    first, _, last = ayahs.partition('-')
+    return ' '.join(
+        f"{verses[int(surah), n].strip()} \ufd3f"
+        f"{str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))}\ufd3e"
+        for n in range(int(first), int(last or first) + 1))
+
+
 def pages():
     yield 'noms-des-sourates', 'Sens des noms de sourates', [
         'La bonne réponse est-elle juste ?',
         'Les autres réponses sont-elles vraiment fausses ?',
     ], surah_items()
-    items = reminder_items()
+    verses = app_verses()
+    items = [{**i, 'ar': app_arabic(i['ref'], verses)} for i in reminder_items()]
     parts = [items[i:i + REMINDERS_PER_PAGE]
              for i in range(0, len(items), REMINDERS_PER_PAGE)]
     for n, part in enumerate(parts, 1):
