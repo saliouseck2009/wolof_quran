@@ -3490,6 +3490,36 @@ abstract class AppLocalizations {
   /// **'Go to a verse (1 to {max})'**
   String goToVerseHint(int max);
 
+  /// Button of a surah page: goes to the list of surahs
+  ///
+  /// In en, this message translates to:
+  /// **'List of surahs'**
+  String get surahList;
+
+  /// Message when the surahs menu opens the surah where the reading stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed at verse {number}'**
+  String resumedAtVerse(int number);
+
+  /// Button of a surah page: opens the menu with the display modes and the Quran settings
+  ///
+  /// In en, this message translates to:
+  /// **'Display and settings'**
+  String get displayAndSettings;
+
+  /// Button of a surah page while it is heard: brings each verse on screen as it is recited
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the recitation'**
+  String get followVerses;
+
+  /// Button of a surah page while it is heard: the page no longer moves by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Stop following'**
+  String get stopFollowingVerses;
+
   /// Download prompt shown when sharing a verse video without the surah audio on the device
   ///
   /// In en, this message translates to:

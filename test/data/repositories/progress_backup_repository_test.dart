@@ -103,6 +103,7 @@ void main() {
       'ayah_font_size': 31.5,
       'quiz_reminder_enabled': true,
       'quiz_medals_seen': ['surah-114', 'recit-musa'],
+      'surah_last_place': '15:27',
       // Never in the file.
       'analytics_consent': true,
       'remote_support_config': '{}',
@@ -146,6 +147,7 @@ void main() {
       'surah-114',
       'recit-musa',
     ]);
+    expect(settings.getString('surah_last_place'), '15:27');
     expect(settings.get('mushaf_last_read_page'), isNull);
     expect(settings.getBool('analytics_consent'), isFalse);
     expect(settings.get('remote_support_config'), isNull);

@@ -59,7 +59,9 @@ import 'package:wolof_quran/core/navigation/quiz_arguments.dart';
 import 'package:wolof_quran/core/navigation/quiz_page_route.dart';
 import 'package:wolof_quran/presentation/widgets/audio/global_mini_player_shell.dart';
 import 'package:wolof_quran/domain/entities/reciter.dart';
+import 'package:wolof_quran/core/navigation/covered_page_route.dart';
 import 'package:wolof_quran/core/navigation/surah_detail_arguments.dart';
+import 'package:wolof_quran/core/navigation/surah_list_arguments.dart';
 import 'package:wolof_quran/core/navigation/reciter_audio_updates_arguments.dart';
 import 'package:wolof_quran/core/navigation/mushaf_arguments.dart';
 import 'package:wolof_quran/core/navigation/create_reading_goal_arguments.dart';
@@ -91,7 +93,11 @@ class AppRoutes {
       case '/settings':
         return _materialRoute(view: SettingsPage(), settings: settings);
       case '/surahs':
-        return _materialRoute(view: SurahListPage(), settings: settings);
+        return _materialRoute(
+          view: SurahListPage(),
+          settings: settings,
+          covered: args is SurahListArguments && args.covered,
+        );
       case '/surah-detail':
         int surahNumber;
         int? initialAyahNumber;
@@ -113,8 +119,12 @@ class AppRoutes {
           view: SurahDetailPage(
             surahNumber: surahNumber,
             initialAyahNumber: initialAyahNumber,
+            fromSurahList: args is SurahDetailArguments && args.fromSurahList,
+            resumed: args is SurahDetailArguments && args.resumed,
           ),
           settings: settings,
+          // The page has its own, with a button above it.
+          withPlayer: false,
         );
       case '/quran-settings':
         return _materialRoute(view: QuranSettingsPage(), settings: settings);
@@ -427,14 +437,17 @@ class AppRoutes {
   static Route<dynamic> _materialRoute({
     required Widget view,
     required RouteSettings settings,
+    bool covered = false,
+    bool withPlayer = true,
   }) {
     if (settings.name?.startsWith('/quiz') ?? false) {
       return quizRoute(view: view, settings: settings);
     }
-    return MaterialPageRoute(
-      settings: settings,
-      builder: (_) => GlobalMiniPlayerShell(child: view),
-    );
+    Widget page(BuildContext _) =>
+        withPlayer ? GlobalMiniPlayerShell(child: view) : view;
+    return covered
+        ? CoveredPageRoute(settings: settings, builder: page)
+        : MaterialPageRoute(settings: settings, builder: page);
   }
 
   /// The pages that take the place of the game they end.

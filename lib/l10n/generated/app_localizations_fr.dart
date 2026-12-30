@@ -2135,6 +2135,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get surahList => 'Liste des sourates';
+
+  @override
+  String resumedAtVerse(int number) {
+    return 'Reprise au verset $number';
+  }
+
+  @override
+  String get displayAndSettings => 'Affichage et réglages';
+
+  @override
+  String get followVerses => 'Suivre la lecture';
+
+  @override
+  String get stopFollowingVerses => 'Arrêter le suivi';
+
+  @override
   String get shareVideoNeedsAudio =>
       'La vidéo a besoin de la récitation de cette sourate, qui n\'est pas encore téléchargée. Téléchargez-la maintenant pour créer la vidéo.';
 

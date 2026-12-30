@@ -9,6 +9,7 @@ import '../../cubits/surah_detail_cubit.dart';
 import '../ayah_card.dart';
 import '../ayah_play_button.dart';
 import '../ayah_range_play_sheet.dart';
+import 'verse_follow.dart';
 
 class SurahAyahsList extends StatelessWidget {
   final int surahNumber;
@@ -16,6 +17,7 @@ class SurahAyahsList extends StatelessWidget {
   final String translationSource;
   final AyahDisplayMode displayMode;
   final List<GlobalKey> ayahKeys;
+  final VerseFollow follow;
 
   const SurahAyahsList({
     super.key,
@@ -24,6 +26,7 @@ class SurahAyahsList extends StatelessWidget {
     required this.translationSource,
     required this.displayMode,
     required this.ayahKeys,
+    required this.follow,
   });
 
   @override
@@ -32,56 +35,61 @@ class SurahAyahsList extends StatelessWidget {
     return SliverList(
       delegate: SliverChildBuilderDelegate((context, index) {
         final ayah = ayahs[index];
-        return AyahCard(
+        return ListenableBuilder(
           key: ayahKeys[index],
-          verseNumber: ayah.verseNumber,
-          arabicText: ayah.arabicText,
-          translationSource: translationSource,
-          translation: ayah.translation,
-          displayMode: displayMode,
-          surahNumber: surahNumber,
-          surahName: quran.getSurahName(surahNumber),
-          actions: [
-            AyahPlayButton(
-              surahNumber: surahNumber,
-              ayahNumber: ayah.verseNumber,
-              surahName: quran.getSurahName(surahNumber),
-            ),
-            AyahRangePlayButton(
-              surahNumber: surahNumber,
-              ayahNumber: ayah.verseNumber,
-            ),
-            IconButton(
-              icon: BlocBuilder<BookmarkCubit, BookmarkState>(
-                builder: (context, bookmarkState) {
-                  final isBookmarked = context
-                      .read<BookmarkCubit>()
-                      .isBookmarked(surahNumber, ayah.verseNumber);
+          listenable: follow,
+          builder: (context, _) => AyahCard(
+            isHeard: follow.heard == ayah.verseNumber,
+            verseNumber: ayah.verseNumber,
+            arabicText: ayah.arabicText,
+            translationSource: translationSource,
+            translation: ayah.translation,
+            displayMode: displayMode,
+            surahNumber: surahNumber,
+            surahName: quran.getSurahName(surahNumber),
+            actions: [
+              AyahPlayButton(
+                surahNumber: surahNumber,
+                ayahNumber: ayah.verseNumber,
+                surahName: quran.getSurahName(surahNumber),
+              ),
+              AyahRangePlayButton(
+                surahNumber: surahNumber,
+                ayahNumber: ayah.verseNumber,
+                onPlaybackStarted: follow.start,
+              ),
+              IconButton(
+                icon: BlocBuilder<BookmarkCubit, BookmarkState>(
+                  builder: (context, bookmarkState) {
+                    final isBookmarked = context
+                        .read<BookmarkCubit>()
+                        .isBookmarked(surahNumber, ayah.verseNumber);
 
-                  return Icon(
-                    isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-                    color: isBookmarked
-                        ? colorScheme.primaryInk
-                        : colorScheme.quietInk,
+                    return Icon(
+                      isBookmarked ? Icons.bookmark : Icons.bookmark_border,
+                      color: isBookmarked
+                          ? colorScheme.primaryInk
+                          : colorScheme.quietInk,
+                    );
+                  },
+                ),
+                onPressed: () {
+                  final bookmarkCubit = context.read<BookmarkCubit>();
+                  final bookmark = BookmarkedAyah(
+                    surahNumber: surahNumber,
+                    verseNumber: ayah.verseNumber,
+                    surahName: quran.getSurahName(surahNumber),
+                    arabicText: ayah.arabicText,
+                    translation: ayah.translation,
+                    translationSource: translationSource,
+                    createdAt: DateTime.now(),
                   );
+
+                  bookmarkCubit.toggleBookmark(bookmark);
                 },
               ),
-              onPressed: () {
-                final bookmarkCubit = context.read<BookmarkCubit>();
-                final bookmark = BookmarkedAyah(
-                  surahNumber: surahNumber,
-                  verseNumber: ayah.verseNumber,
-                  surahName: quran.getSurahName(surahNumber),
-                  arabicText: ayah.arabicText,
-                  translation: ayah.translation,
-                  translationSource: translationSource,
-                  createdAt: DateTime.now(),
-                );
-
-                bookmarkCubit.toggleBookmark(bookmark);
-              },
-            ),
-          ],
+            ],
+          ),
         );
       }, childCount: ayahs.length),
     );

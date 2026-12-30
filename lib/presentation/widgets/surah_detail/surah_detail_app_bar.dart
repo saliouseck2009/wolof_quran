@@ -20,10 +20,18 @@ class SurahDetailAppBar extends StatelessWidget {
   final VoidCallback? onGoToVerse;
   final bool isCollapsed;
 
+  /// Goes to the list of surahs; null on a surah opened from elsewhere.
+  final VoidCallback? onShowSurahs;
+
+  /// Called when the surah is played or resumed from the bar.
+  final VoidCallback? onPlay;
+
   const SurahDetailAppBar({
     super.key,
     required this.state,
     this.onGoToVerse,
+    this.onShowSurahs,
+    this.onPlay,
     this.isCollapsed = false,
   });
 
@@ -60,6 +68,15 @@ class SurahDetailAppBar extends StatelessWidget {
           ),
         ),
         actions: [
+          if (onShowSurahs != null)
+            IconButton(
+              tooltip: localizations.surahList,
+              icon: Icon(
+                Icons.format_list_bulleted_rounded,
+                color: colorScheme.onPrimary,
+              ),
+              onPressed: onShowSurahs,
+            ),
           if (onGoToVerse != null && isCollapsed)
             IconButton(
               tooltip: localizations.goToVerse,
@@ -70,18 +87,17 @@ class SurahDetailAppBar extends StatelessWidget {
             surahNumber: state.surahNumber,
             surahName: state.surahNameTranslated,
             variant: SurahPlayButtonVariant.icon,
+            onPlay: onPlay,
           ),
-          PopupMenuButton<AyahDisplayMode>(
-            tooltip: localizations.arabicAndTranslation,
-            icon: Icon(Icons.g_translate, color: colorScheme.onPrimary),
+          PopupMenuButton<VoidCallback>(
+            tooltip: localizations.displayAndSettings,
+            icon: Icon(Icons.tune, color: colorScheme.onPrimary),
             color: colorScheme.surfaceContainer,
             elevation: 4,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
-            onSelected: (mode) {
-              context.read<SurahDetailCubit>().changeDisplayMode(mode);
-            },
+            onSelected: (choose) => choose(),
             itemBuilder: (context) => [
               _buildModeItem(
                 context: context,
@@ -104,19 +120,14 @@ class SurahDetailAppBar extends StatelessWidget {
                 label: localizations.translationOnly,
                 currentMode: state.displayMode,
               ),
+              const PopupMenuDivider(),
+              _buildMenuItem(
+                context: context,
+                icon: Icons.settings_outlined,
+                label: localizations.quranSettings,
+                onChosen: () => _openSettings(context),
+              ),
             ],
-          ),
-          IconButton(
-            icon: Icon(Icons.tune, color: colorScheme.onPrimary),
-            onPressed: () async {
-              final result = await Navigator.pushNamed(
-                context,
-                '/quran-settings',
-              );
-              if (result == true && context.mounted) {
-                context.read<SurahDetailCubit>().loadSurah(state.surahNumber);
-              }
-            },
           ),
         ],
         flexibleSpace: FlexibleSpaceBar(
@@ -133,11 +144,21 @@ class SurahDetailAppBar extends StatelessWidget {
             child: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: SurahHeaderContent(
-                  state: state,
-                  localizations: localizations,
-                  revelationType: revelationType,
-                  onGoToVerse: onGoToVerse,
+                // The header keeps its height: large texts shrink into it.
+                child: LayoutBuilder(
+                  builder: (context, constraints) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.bottomCenter,
+                    child: SizedBox(
+                      width: constraints.maxWidth,
+                      child: SurahHeaderContent(
+                        state: state,
+                        localizations: localizations,
+                        revelationType: revelationType,
+                        onGoToVerse: onGoToVerse,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -147,21 +168,44 @@ class SurahDetailAppBar extends StatelessWidget {
     );
   }
 
-  PopupMenuItem<AyahDisplayMode> _buildModeItem({
+  Future<void> _openSettings(BuildContext context) async {
+    final result = await Navigator.pushNamed(context, '/quran-settings');
+    if (result == true && context.mounted) {
+      context.read<SurahDetailCubit>().loadSurah(state.surahNumber);
+    }
+  }
+
+  PopupMenuItem<VoidCallback> _buildModeItem({
     required BuildContext context,
     required AyahDisplayMode mode,
     required IconData icon,
     required String label,
     required AyahDisplayMode currentMode,
   }) {
+    final cubit = context.read<SurahDetailCubit>();
+    return _buildMenuItem(
+      context: context,
+      icon: icon,
+      label: label,
+      isSelected: currentMode == mode,
+      onChosen: () => cubit.changeDisplayMode(mode),
+    );
+  }
+
+  PopupMenuItem<VoidCallback> _buildMenuItem({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    required VoidCallback onChosen,
+    bool isSelected = false,
+  }) {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = colorScheme.brightness == Brightness.dark;
-    final isSelected = currentMode == mode;
     final backgroundColor = isDark
         ? colorScheme.surface
         : colorScheme.primary.withValues(alpha: 0.1);
-    return PopupMenuItem<AyahDisplayMode>(
-      value: mode,
+    return PopupMenuItem<VoidCallback>(
+      value: onChosen,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Container(
         decoration: BoxDecoration(
@@ -239,10 +283,13 @@ class SurahHeaderContent extends StatelessWidget {
           textDirection: TextDirection.rtl,
         ),
         const SizedBox(height: 10),
-        SurahInfoChips(
-          versesCount: state.versesCount,
-          localizations: localizations,
-          revelationType: revelationType,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SurahInfoChips(
+            versesCount: state.versesCount,
+            localizations: localizations,
+            revelationType: revelationType,
+          ),
         ),
         if (onGoToVerse != null) ...[
           const SizedBox(height: 14),

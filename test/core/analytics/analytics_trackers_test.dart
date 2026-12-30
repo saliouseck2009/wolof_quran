@@ -7,6 +7,7 @@ import 'package:wolof_quran/core/analytics/analytics_navigator_observer.dart';
 import 'package:wolof_quran/core/analytics/audio_analytics.dart';
 import 'package:wolof_quran/core/analytics/download_analytics.dart';
 import 'package:wolof_quran/core/analytics/reading_session_analytics.dart';
+import 'package:wolof_quran/core/navigation/covered_page_route.dart';
 import 'package:wolof_quran/core/navigation/surah_detail_arguments.dart';
 import 'package:wolof_quran/core/services/audio_player_service.dart';
 import 'package:wolof_quran/core/services/verse_completion.dart';
@@ -197,5 +198,35 @@ void main() {
     expect(sent.screens, ['home', 'surah-detail', 'home']);
     expect(sent.names, [AnalyticsEvents.surahOpen]);
     expect(sent.events.single.$2, {'surah': 18});
+  });
+
+  testWidgets('a list opened under a surah is seen on the way back only', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorObservers: [AnalyticsNavigatorObserver(() => sent)],
+        home: const Scaffold(),
+      ),
+    );
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator
+      ..push(
+        CoveredPageRoute<void>(
+          settings: const RouteSettings(name: '/surahs'),
+          builder: (_) => const Scaffold(),
+        ),
+      )
+      ..push(
+        MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/surah-detail'),
+          builder: (_) => const Scaffold(),
+        ),
+      );
+    await tester.pumpAndSettle();
+    expect(sent.screens, ['home', 'surah-detail']);
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(sent.screens, ['home', 'surah-detail', 'surahs']);
   });
 }

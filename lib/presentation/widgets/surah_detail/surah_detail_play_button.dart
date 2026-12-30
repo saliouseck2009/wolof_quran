@@ -27,10 +27,14 @@ class SurahPlayButton extends StatelessWidget {
   final String surahName;
   final SurahPlayButtonVariant variant;
 
+  /// Called when the surah is played or resumed from here.
+  final VoidCallback? onPlay;
+
   const SurahPlayButton({
     super.key,
     required this.surahNumber,
     required this.surahName,
+    this.onPlay,
     this.variant = SurahPlayButtonVariant.pill,
   });
 
@@ -203,6 +207,7 @@ class SurahPlayButton extends StatelessWidget {
             }
 
             return _PlaySurahButton(
+              onPlay: onPlay,
               selectedReciter: selectedReciter.id,
               surahNumber: surahNumber,
               surahName: surahName,
@@ -506,8 +511,10 @@ class _PlaySurahButton extends StatelessWidget {
   final int surahNumber;
   final String surahName;
   final SurahPlayButtonVariant variant;
+  final VoidCallback? onPlay;
 
   const _PlaySurahButton({
+    required this.onPlay,
     required this.selectedReciter,
     required this.surahNumber,
     required this.surahName,
@@ -681,6 +688,7 @@ class _PlaySurahButton extends StatelessWidget {
     required bool isPaused,
     required AudioPlayerService audioPlayerService,
   }) async {
+    if (!isPlaying) onPlay?.call();
     if (isThisSurahPlaying) {
       if (isPlaying) {
         await audioPlayerService.pause();

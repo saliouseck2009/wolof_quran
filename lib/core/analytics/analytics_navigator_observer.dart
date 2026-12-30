@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../navigation/covered_page_route.dart';
 import '../navigation/surah_detail_arguments.dart';
 import 'analytics.dart';
 
@@ -12,7 +13,8 @@ class AnalyticsNavigatorObserver extends NavigatorObserver {
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    _show(route);
+    // Nobody sees it yet.
+    if (route is! CoveredPageRoute) _show(route);
     _openSurah(route);
   }
 

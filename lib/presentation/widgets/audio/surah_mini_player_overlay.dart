@@ -12,7 +12,13 @@ import 'surah_fullscreen_player.dart';
 /// The surah player over the pages: a panel at the bottom, or the pill it
 /// becomes once put away.
 class SurahMiniPlayerOverlay extends StatelessWidget {
-  const SurahMiniPlayerOverlay({super.key});
+  const SurahMiniPlayerOverlay({super.key, this.beside});
+
+  /// On the line of the pill, at its end; right above the open panel, which
+  /// takes the whole line.
+  final Widget? beside;
+
+  static const _pillPadding = EdgeInsets.fromLTRB(16, 0, 16, 14);
 
   @override
   Widget build(BuildContext context) {
@@ -25,43 +31,88 @@ class SurahMiniPlayerOverlay extends StatelessWidget {
         }
         final isExpanded = state.uiState == SurahMiniPlayerUiState.expanded;
 
-        return Align(
-          alignment: Alignment.bottomCenter,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: ContentWidths.sheet,
+        return Padding(
+          // On a phone held sideways, the open panel would push what goes
+          // with it over the bar of the page.
+          padding: EdgeInsets.only(
+            top: beside == null || !isExpanded
+                ? 0
+                : MediaQuery.paddingOf(context).top + kToolbarHeight,
+          ),
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (beside case final beside? when isExpanded)
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        heightFactor: 1,
+                        child: SafeArea(
+                          top: false,
+                          bottom: false,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+                            child: beside,
+                          ),
+                        ),
+                      ),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: ContentWidths.sheet,
+                      ),
+                      child: ListeningNotice(
+                        state: state,
+                        margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                      ),
+                    ),
+                    // On a short screen, the panel scrolls in what is left.
+                    Flexible(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: const Offset(0, 0.3),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        ),
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.bottomCenter,
+                          children: [...previous, ?current],
+                        ),
+                        child: isExpanded
+                            ? _PlayerPanel(
+                                key: const ValueKey('panel'),
+                                state: state,
+                              )
+                            : _PlayerPill(
+                                key: const ValueKey('pill'),
+                                state: state,
+                              ),
+                      ),
+                    ),
+                  ],
                 ),
-                child: ListeningNotice(
-                  state: state,
-                  margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                ),
-              ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                switchInCurve: Curves.easeOutCubic,
-                switchOutCurve: Curves.easeInCubic,
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween(
-                      begin: const Offset(0, 0.3),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
+                if (beside case final beside? when !isExpanded)
+                  PositionedDirectional(
+                    end: 0,
+                    bottom: 0,
+                    child: SafeArea(
+                      top: false,
+                      child: Padding(padding: _pillPadding, child: beside),
+                    ),
                   ),
-                ),
-                layoutBuilder: (current, previous) => Stack(
-                  alignment: Alignment.bottomCenter,
-                  children: [...previous, ?current],
-                ),
-                child: isExpanded
-                    ? _PlayerPanel(key: const ValueKey('panel'), state: state)
-                    : _PlayerPill(key: const ValueKey('pill'), state: state),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -94,7 +145,7 @@ class _PlayerPill extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+        padding: SurahMiniPlayerOverlay._pillPadding,
         child: Align(
           alignment: AlignmentDirectional.bottomStart,
           heightFactor: 1,

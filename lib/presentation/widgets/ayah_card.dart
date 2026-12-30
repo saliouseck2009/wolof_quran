@@ -38,6 +38,9 @@ class AyahCard extends StatelessWidget {
   final String? surahName;
   final int? surahNumber;
 
+  /// The verse is the one being listened to.
+  final bool isHeard;
+
   const AyahCard({
     super.key,
     required this.verseNumber,
@@ -49,6 +52,7 @@ class AyahCard extends StatelessWidget {
     this.fontSize,
     this.surahName,
     this.surahNumber,
+    this.isHeard = false,
   });
 
   @override
@@ -58,11 +62,29 @@ class AyahCard extends StatelessWidget {
     final textTheme = theme.textTheme;
     final isDark = colorScheme.brightness == Brightness.dark;
 
-    return Container(
+    final background = isDark
+        ? colorScheme.surfaceContainer
+        : colorScheme.onPrimary;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        color: isDark ? colorScheme.surfaceContainer : colorScheme.onPrimary,
+        color: isHeard
+            ? Color.alphaBlend(
+                colorScheme.primaryInk.withValues(alpha: 0.08),
+                background,
+              )
+            : background,
         borderRadius: BorderRadius.circular(16),
+      ),
+      // In front of the card: a border around it would push its text.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: colorScheme.primaryInk.withValues(alpha: isHeard ? 0.45 : 0),
+          width: 1.5,
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),

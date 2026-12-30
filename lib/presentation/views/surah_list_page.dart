@@ -189,6 +189,7 @@ class _SurahListViewState extends State<_SurahListView> {
           arguments: SurahDetailArguments(
             surahNumber: surahNumber,
             initialAyahNumber: targetVerse,
+            fromSurahList: true,
           ),
         );
       },

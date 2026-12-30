@@ -53,6 +53,7 @@ abstract final class BackupContents {
     'mushaf_tajweed_enabled': bool,
     'mushaf_long_press_hint_seen': bool,
     'mushaf_last_read_page': int,
+    'surah_last_place': String,
     'reading_goals_hint_seen': bool,
     'reading_active_goal_id': String,
     'reading_reminders_enabled': bool,

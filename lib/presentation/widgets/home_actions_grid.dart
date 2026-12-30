@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../utils/home_card_colors.dart';
+import '../utils/open_surahs.dart';
 import '../utils/quiz_entry_visibility.dart';
 import '../views/mushaf_page.dart';
 import '../views/quiz/quiz_entry_page.dart';
@@ -34,6 +35,7 @@ class HomeActionsGrid extends StatelessWidget {
         icon: Icons.menu_book_rounded,
         label: localizations.surahs,
         routeName: '/surahs',
+        open: openSurahs,
         background: homeAccentColor(colorScheme).withValues(alpha: 0.12),
       ),
       _Shortcut(
@@ -106,6 +108,9 @@ class _Shortcut {
   final String label;
   final String routeName;
 
+  /// Opens the entry when it is more than pushing [routeName].
+  final void Function(BuildContext context)? open;
+
   /// Colors of the tile and of the icon; those of a home card when null.
   final Color? background;
   final Color? iconColor;
@@ -114,6 +119,7 @@ class _Shortcut {
     required this.icon,
     required this.label,
     required this.routeName,
+    this.open,
     this.background,
     this.iconColor,
   });
@@ -137,7 +143,10 @@ class _ShortcutTile extends StatelessWidget {
         type: MaterialType.transparency,
         child: InkWell(
           borderRadius: _radius,
-          onTap: () => Navigator.pushNamed(context, entry.routeName),
+          onTap: () => switch (entry.open) {
+            final open? => open(context),
+            null => Navigator.pushNamed(context, entry.routeName),
+          },
           child: Column(
             children: [
               Ink(

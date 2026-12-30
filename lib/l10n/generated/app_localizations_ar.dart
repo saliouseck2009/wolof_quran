@@ -2110,6 +2110,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get surahList => 'قائمة السور';
+
+  @override
+  String resumedAtVerse(int number) {
+    return 'متابعة القراءة من الآية $number';
+  }
+
+  @override
+  String get displayAndSettings => 'العرض والإعدادات';
+
+  @override
+  String get followVerses => 'تتبّع التلاوة';
+
+  @override
+  String get stopFollowingVerses => 'إيقاف التتبّع';
+
+  @override
   String get shareVideoNeedsAudio =>
       'يحتاج الفيديو إلى تلاوة هذه السورة، وهي غير محمّلة بعد. حمّلها الآن لإنشاء الفيديو.';
 

@@ -2107,6 +2107,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get surahList => 'List of surahs';
+
+  @override
+  String resumedAtVerse(int number) {
+    return 'Resumed at verse $number';
+  }
+
+  @override
+  String get displayAndSettings => 'Display and settings';
+
+  @override
+  String get followVerses => 'Follow the recitation';
+
+  @override
+  String get stopFollowingVerses => 'Stop following';
+
+  @override
   String get shareVideoNeedsAudio =>
       'The video needs the recitation of this surah, which is not downloaded yet. Download it now to create the video.';
 
