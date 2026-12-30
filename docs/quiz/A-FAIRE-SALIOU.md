@@ -42,7 +42,10 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Essai avec 10 à 20 personnes**, du 11 au 24 janvier : tout est dans `ESSAI-PUBLIC.md` (qui inviter, étapes, message, questionnaire). Tu peux déjà chercher des volontaires, dont 4 à 6 qui parlent wolof et lisent peu le français.
 - [x] **Republier le contenu avant la sortie** (fait le 30/12, `20261230-086ab6f5`) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [x] **Version 1.5.0 (20) fabriquée** le 30/12 : fichiers dans `build/store-1.5.0/` (hors de git, un `flutter clean` les efface), captures dans `store_screenshots/1.5.0/`.
-- [ ] **Envoyer les deux fichiers** : le `.aab` dans Google Play ; le `.xcarchive` avec Xcode, après y avoir ajouté ton compte Apple (réglages, comptes), puis Distribute App → App Store Connect. Ensuite les fiches et la revue : `release_notes/store-1.5.0.md`.
+- [x] **Envoyer les deux fichiers** : fait le 30/12 (Google Play, test fermé ; App Store Connect).
+- [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
+- [ ] **Google Play, trois points** : cliquer « Publier 1 modification » (les testeurs reçoivent la version 20) ; cliquer « Envoyer 2 modifications pour examen » (confidentialité, sécurité des données) ; mettre sur YouTube, en « non répertorié », une courte vidéo du son qui continue hors de l'app (déclaration « service de premier plan », en retard).
+- [ ] **Version iPhone 21** : ajouter le texte « position » demandé par Apple (avertissement 90683, dû à l'outil de choix de fichier), avant l'envoi du 25 janvier.
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 
@@ -52,7 +55,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Événements vus dans DebugView** par Saliou le 22/12 (Android).
 - [x] **Plantages de test vus dans Crashlytics** par Saliou le 22/12 (Android et simulateur iPhone).
 - [ ] À la première archive iOS : vérifier dans Crashlytics qu'aucun symbole (dSYM) ne manque.
-- [ ] **Déclarations des stores** : « Sécurité des données » (Google) et « Confidentialité de l'app » (Apple), réponses prêtes dans `docs/analytics.md`.
+- [ ] **Déclarations des stores** : Google remplie le 30/12, à envoyer. Apple : à remplir **le jour de l'envoi**, car elle est publiée aussitôt (pas de brouillon). Réponses : `release_notes/store-1.5.0.md`, tâche C6.
 - [ ] **Politique en ligne** : nouvelle page en ligne depuis le 29/12, en trois langues, qui remplace celle de privacypolicies.com : https://saliouseck2009.github.io/wolof_quran/confidentialite/. L'app l'ouvre depuis le 29/12 (prochaine version). Reste à mettre son adresse dans les stores, et à faire relire l'arabe.
 - [ ] **Relire les textes arabes** de l'accord, du réglage, de la politique et de la sauvegarde (`backup*`, `prayerGoal*`, et ceux de la lecture libre : `freeReadingDescription`, `autoTrackingDescription`, `freePagesToday`, `stat*`, `noStatsYet`, dans `lib/l10n/app_ar.arb`, écrits par Claude), et le mot « الصلاة » sur la médaille « Ma prière ».
 - [ ] Limiter les deux clés API Firebase à l'app Android et à l'app iOS (Google Cloud > Identifiants). Conseillé, non bloquant.

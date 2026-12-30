@@ -27,14 +27,20 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 **Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
 
-### État relevé le 30 décembre 2026 (consoles lues, rien de modifié)
+### État au 30 décembre 2026, 20 h (consoles remplies, rien d'envoyé ni publié)
 
 | Où | Fait | Reste |
 |---|---|---|
-| App Store Connect | A3 : brouillon 1.5.0, textes T1, T3, T4 et T6 dans les trois langues, copyright, publication manuelle | build, captures, adresse et déclaration de confidentialité, questions sur l'âge (avant le 15 janvier) |
-| TestFlight | un groupe externe `external_tester` existe | build D2, textes T7 et T8 |
-| Google Play | publication gérée activée ; public cible : 13 ans et plus ; identifiant publicitaire : Non | **déclaration « Service de premier plan » en retard (texte T9)**, sécurité des données, fiche, test interne suspendu depuis la 1.0.0 |
+| App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle | rattacher le build 20 quand Apple l'a traité |
+| App Store Connect, confidentialité | rien : après les questions, Apple ne propose que « Publier », pas « Enregistrer », et la page publique changerait tout de suite | **C6, le jour de l'envoi (25 janvier), avec l'accord de Saliou** |
+| TestFlight | description T7 (français, anglais), notes T6, groupe externe vide « Essai 1.5.0 ». L'ancien groupe `external_tester` (7 testeurs) n'est pas touché | build 20, texte T8, lien public (30 testeurs) |
+| Google Play, test fermé « Beta test » | version 20 envoyée par Saliou, approuvée par Google | clic « Publier 1 modification » |
+| Google Play, déclarations | politique de confidentialité et sécurité des données enregistrées | clic « Envoyer 2 modifications pour examen » |
+| Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
+| Google Play, service de premier plan | rien : Google exige le **lien d'une vidéo** | **en retard** : vidéo à faire, puis texte T9 |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
+
+**Avertissement d'Apple sur le build 20 (90683, non bloquant à ce jour)** : il manque `NSLocationWhenInUseUsageDescription`. Il vient de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. Même cas que les textes caméra, photos et musique déjà ajoutés. À corriger dans un build 21, avec le mot « position » dans T6.
 
 ## 2. L'application
 
@@ -69,15 +75,15 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 ## 3. Phase A : dès maintenant, sans nouvelle version
 
-- [ ] **A1. État des lieux, sans rien modifier.** Relever pour chaque store :
+- [x] **A1. État des lieux, sans rien modifier.** Relever pour chaque store :
   - les alertes, messages de règlement, contrats à accepter et dates limites ;
   - les langues de la fiche et les captures de chaque langue ;
   - l'URL de confidentialité, l'URL d'assistance, les mots-clés (App Store) ;
   - Google : la réponse à **« Public cible et contenu »**. Si une tranche d'âge de moins de 13 ans est cochée, **le signaler en premier** : la 1.5.0 contient Firebase Analytics, et la règle « Familles » de Google limite ces outils. Ne pas changer la réponse ;
   - Google : si la « Publication gérée » est activée ;
   - les pistes de test et les groupes TestFlight qui existent déjà.
-- [ ] **A2. Android Vitals** (Play Console → Qualité). Relever le taux d'ANR et de plantage de la 1.4.1. Pour comparer : la 1.4.0 avait 1,14 % d'ANR.
-- [ ] **A3. App Store Connect : créer le brouillon** de la version D1 (si D1 est rempli) et y coller les textes T1, T3 et T4 de l'annexe. La 1.4.1 reste en ligne sans changement.
+- [x] **A2. Android Vitals** (Play Console → Qualité). Relever le taux d'ANR et de plantage de la 1.4.1. Pour comparer : la 1.4.0 avait 1,14 % d'ANR.
+- [x] **A3. App Store Connect : créer le brouillon** de la version D1 (si D1 est rempli) et y coller les textes T1, T3 et T4 de l'annexe. La 1.4.1 reste en ligne sans changement.
 - [ ] **A4. Google Play : ne rien enregistrer dans la fiche pour l'instant.** Une fois approuvée, une modification de la fiche devient visible même sans nouvelle version. La fiche se change en phase C.
 
 ## 4. Phase B : préparer l'essai avec 10 à 20 personnes
@@ -96,7 +102,7 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
 
 ### B2. TestFlight, groupe externe avec lien public
 
-- [ ] Informations de test : description de la bêta (texte T7), e-mail `saliouseck2009@gmail.com`, URL de confidentialité D5, connexion requise : **Non**.
+- [x] Informations de test : description de la bêta (texte T7), e-mail `saliouseck2009@gmail.com`, URL de confidentialité D5, connexion requise : **Non**.
 - [ ] Groupe externe « Essai 1.5.0 », lien public activé, limite de 30 testeurs.
 - [ ] Ajouter le build, « Éléments à tester » : texte T8. Notes pour la revue bêta : texte T6.
 - [ ] S'arrêter avant « Envoyer pour vérification ». Apple examine le premier build d'une version avant d'ouvrir le lien : prévoir quelques jours.
@@ -107,11 +113,11 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
 
 ### Les deux préalables
 
-- [ ] **C1. Politique de confidentialité. Bloquant.** Ouvrir https://saliouseck2009.github.io/wolof_quran/confidentialite/ et vérifier trois choses : la page s'affiche, elle porte une date de mise à jour, elle cite Firebase. Puis la saisir dans les deux consoles, à la place de l'ancienne adresse (`https://www.privacypolicies.com/live/65b14f41-1cbe-4e47-ab04-211ff84a8c42`), un modèle général de février 2026 qui ne correspond pas à l'app.
+- [x] **C1. Politique de confidentialité. Bloquant.** Ouvrir https://saliouseck2009.github.io/wolof_quran/confidentialite/ et vérifier trois choses : la page s'affiche, elle porte une date de mise à jour, elle cite Firebase. Puis la saisir dans les deux consoles, à la place de l'ancienne adresse (Google : `https://www.privacypolicies.com/live/65b14f41-1cbe-4e47-ab04-211ff84a8c42` ; Apple : `https://saliouseck2009.github.io/privacy-policy-site/`), un modèle général de février 2026 qui ne correspond pas à l'app.
   - Google Play : l'adresse telle quelle.
   - App Store, champ par langue : ajouter `?lang=fr`, `?lang=en` ou `?lang=ar`.
   - Si la page ne s'affiche pas, ne pas aller plus loin et le signaler.
-- [ ] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6 : `iphone`, `ipad`, `android` (téléphone) et `tablette`, chacun avec `fr`, `en` et `ar`, déjà numérotées dans l'ordre. Sept images par série.
+- [x] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6 : `iphone`, `ipad`, `android` (téléphone) et `tablette`, chacun avec `fr`, `en` et `ar`, déjà numérotées dans l'ordre. Sept images par série.
 
 | Emplacement | En ligne le 29 décembre | À faire |
 |---|---|---|
@@ -128,10 +134,10 @@ Les titres en arabe des captures ont été écrits par Claude : à faire relire 
 
 ### App Store Connect
 
-- [ ] **C3. Textes** de la version, en français, anglais et arabe : nouveautés (T1), texte promotionnel (T3), description (T4). La description **doit** être remplacée : l'actuelle dit « Aucune donnée personnelle n'est collectée ».
-- [ ] **C4. Mots-clés** : garder ceux qui existent et ajouter `quiz` si la limite de 100 caractères le permet.
-- [ ] **C5. Copyright** : `© 2027 Saliou Seck`.
-- [ ] **C6. Confidentialité de l'app** : passer de « Données non collectées » à la déclaration ci-dessous. Enregistrer **sans publier** : ce formulaire a son propre bouton « Publier », séparé de la version.
+- [x] **C3. Textes** de la version, en français, anglais et arabe : nouveautés (T1), texte promotionnel (T3), description (T4). La description **doit** être remplacée : l'actuelle dit « Aucune donnée personnelle n'est collectée ».
+- [x] **C4. Mots-clés** : garder ceux qui existent et ajouter `quiz` si la limite de 100 caractères le permet.
+- [x] **C5. Copyright** : `© 2027 Saliou Seck`.
+- [ ] **C6. Confidentialité de l'app** : passer de « Données non collectées » à la déclaration ci-dessous. **Ce formulaire n'a pas de brouillon** (vu le 30 décembre) : chaque type de donnée se termine par « Publier », visible aussitôt. À faire le jour de l'envoi, avec l'accord de Saliou.
 
 | Donnée à cocher | Finalité | Liée à l'identité | Suivi |
 |---|---|---|---|
@@ -142,18 +148,18 @@ Les titres en arabe des captures ont été écrits par Claude : à faire relire 
 | Diagnostics → Autres données de diagnostic | Analyses, Fonctionnalité de l'app | Non | Non |
 
   Ne rien cocher d'autre. La localisation approximative est le pays et la ville que Google déduit de l'adresse internet : l'app ne demande pas la position du téléphone.
-- [ ] **C7. Classification d'âge** : résultat attendu **4+**, inchangé. Si Apple pose de nouvelles questions : tout est « Non » ou « Aucun » (violence, jeux d'argent réels ou simulés, concours, achats aléatoires, contenu créé par les utilisateurs, messagerie, accès libre au web, publicité, contenu médical). Le quiz est gratuit, sans mise ni prix. Ne pas choisir « Conçu pour les enfants ». Si le résultat n'est pas 4+, s'arrêter.
+- [x] **C7. Classification d'âge** : résultat attendu **4+**, inchangé. Si Apple pose de nouvelles questions : tout est « Non » ou « Aucun » (violence, jeux d'argent réels ou simulés, concours, achats aléatoires, contenu créé par les utilisateurs, messagerie, accès libre au web, publicité, contenu médical). Le quiz est gratuit, sans mise ni prix. Ne pas choisir « Conçu pour les enfants ». Si le résultat n'est pas 4+, s'arrêter.
 - [ ] **C8. Build et revue** : choisir le build D2 traité par TestFlight. Chiffrement : aucune question attendue ; sinon, l'app n'utilise que le chiffrement standard (HTTPS). Connexion requise : **Non**. Notes pour la revue : texte T6. Coordonnées : celles déjà saisies. Achats intégrés : aucun à joindre.
-- [ ] **C9. Sortie** : « Publier manuellement cette version » si D7 = oui. Publication progressive : désactivée, sauf avis contraire de Saliou.
+- [x] **C9. Sortie** : « Publier manuellement cette version » si D7 = oui. Publication progressive : désactivée, sauf avis contraire de Saliou.
 
 ### Google Play Console
 
 - [ ] **C10. Release de production** : reprendre le build testé (« Promouvoir la release » depuis le test interne), nom `1.5.0 (D2)`, notes : texte T2. Déploiement proposé : 20 %. Contrôler les permissions dans le détail du bundle :
   - **attendues** : `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `VIBRATE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `com.android.vending.BILLING`, et une permission interne « install referrer » de Google ;
   - **interdites** : `com.google.android.gms.permission.AD_ID`, tout accès aux photos, à la position, au micro ou à la caméra. Si l'une apparaît, s'arrêter et le signaler.
-- [ ] **C11. Publication gérée** : si D7 = oui, l'activer **avant** d'envoyer quoi que ce soit en revue. La version, la fiche et les déclarations sortiront ensemble, au clic de Saliou.
-- [ ] **C12. Fiche principale**, trois langues : description complète (texte T4, avec le remplacement indiqué). Noms inchangés. Brève description inchangée, sauf en français où il manque une espace après le tiret (texte T5).
-- [ ] **C13. Sécurité des données** : refaire le questionnaire.
+- [x] **C11. Publication gérée** : si D7 = oui, l'activer **avant** d'envoyer quoi que ce soit en revue. La version, la fiche et les déclarations sortiront ensemble, au clic de Saliou.
+- [x] **C12. Fiche principale**, trois langues : description complète (texte T4, avec le remplacement indiqué). Noms inchangés. Brève description inchangée, sauf en français où il manque une espace après le tiret (texte T5).
+- [x] **C13. Sécurité des données** : refaire le questionnaire.
 
 | Question | Réponse |
 |---|---|
