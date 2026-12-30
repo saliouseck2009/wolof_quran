@@ -76,6 +76,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Première relecture par un agent** : `python3 docs/quiz/tools/dossier_agent.py` crée deux dossiers complets (rappels, quiz en anglais) dans `build/relecture-agent/`, avec leurs consignes. L'agent rend un fichier `A-VALIDER-….md` : une personne décide ensuite, puis Claude Code corrige.
 
+**Rendu par l'agent le 30/12** (`build/relecture-agent/`, rien n'est encore repris dans l'app) : 495 rappels et 2022 textes anglais lus. Rappels : 46 remarques sur le titre ou le genre, 139 sur la phrase de contexte (dont 4 cas délicats sans proposition : 4:36-37, 6:151, 22:78, 86:5-7), à faire décider par une personne qui connaît le sens du Coran. Les 68 remarques sur le français portent sur la traduction publiée : **on n'y touche pas**. Contrôle de Claude Code : l'arabe et le français des 495 rappels sont identiques à ceux de quran.com. Anglais : 167 des corrections ne concernent que la place du point près des guillemets.
+
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 
 | Jeu | À faire avant | Dans `regles.json` |
