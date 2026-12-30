@@ -41,9 +41,9 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [ ] **Écouter les sons dans l'app**, sur les deux téléphones (`FICHE-ESSAI.md`).
 - [ ] **Essai avec 10 à 20 personnes**, du 11 au 24 janvier : tout est dans `ESSAI-PUBLIC.md` (qui inviter, étapes, message, questionnaire). Tu peux déjà chercher des volontaires, dont 4 à 6 qui parlent wolof et lisent peu le français.
 - [x] **Republier le contenu avant la sortie** (fait le 30/12, `20261230-086ab6f5`) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
-- [x] **Version 1.5.0 (19) fabriquée** le 30/12 : fichiers dans `build/store-1.5.0/` (hors de git, un `flutter clean` les efface), captures dans `store_screenshots/1.5.0/`.
+- [x] **Version 1.5.0 (20) fabriquée** le 30/12 : fichiers dans `build/store-1.5.0/` (hors de git, un `flutter clean` les efface), captures dans `store_screenshots/1.5.0/`.
 - [ ] **Envoyer les deux fichiers** : le `.aab` dans Google Play ; le `.xcarchive` avec Xcode, après y avoir ajouté ton compte Apple (réglages, comptes), puis Distribute App → App Store Connect. Ensuite les fiches et la revue : `release_notes/store-1.5.0.md`.
-- [ ] **À corriger, vu en faisant les captures** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affiche au début de la ligne (page d'une sourate et verset du jour de l'accueil). Le texte lui-même est juste. Une fois corrigé, refaire les captures en arabe : l'accueil le montre, en petit.
+- [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 
 ### Statistiques d'utilisation (détails : `docs/analytics.md`)

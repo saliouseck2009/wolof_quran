@@ -18,7 +18,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | N° | Décision | Proposition | Réponse |
 |---|---|---|---|
 | D1 | Numéro de version | `1.5.0` | `1.5.0`, brouillon déjà créé dans App Store Connect |
-| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | **19** (préparé le 30 décembre) |
+| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | **20** (préparé le 30 décembre, remplace la 19) |
 | D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
 | D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
@@ -82,7 +82,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 ## 4. Phase B : préparer l'essai avec 10 à 20 personnes
 
-Avant : Saliou envoie le même build aux deux consoles. Les deux fichiers du build 19 sont dans `build/store-1.5.0/` (hors de git) : le `.aab` pour Google Play, et le `.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect).
+Avant : Saliou envoie le même build aux deux consoles. Les deux fichiers du build 20 sont dans `build/store-1.5.0/` (hors de git) : le `.aab` pour Google Play, et le `.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect).
 
 ### B1. Google Play, test interne (100 personnes au plus)
 
@@ -111,7 +111,7 @@ La déclaration « Sécurité des données » n'est pas exigée pour une version
   - Google Play : l'adresse telle quelle.
   - App Store, champ par langue : ajouter `?lang=fr`, `?lang=en` ou `?lang=ar`.
   - Si la page ne s'affiche pas, ne pas aller plus loin et le signaler.
-- [ ] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6 : `iphone`, `ipad`, `android` (téléphone) et `tablette`, chacun avec `fr`, `en` et `ar`, déjà numérotées dans l'ordre. Sept images par série, six en arabe.
+- [ ] **C2. Captures d'écran.** L'accueil, le lecteur et la page de statistiques changent dans la 1.5.0. Les nouvelles captures viennent du dossier D6 : `iphone`, `ipad`, `android` (téléphone) et `tablette`, chacun avec `fr`, `en` et `ar`, déjà numérotées dans l'ordre. Sept images par série.
 
 | Emplacement | En ligne le 29 décembre | À faire |
 |---|---|---|
