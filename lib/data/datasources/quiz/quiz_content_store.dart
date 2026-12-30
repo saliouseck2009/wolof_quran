@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:path/path.dart' as p;
 
@@ -147,11 +148,41 @@ class QuizContentStore {
     );
   }
 
+  /// A pack under this size is read in less time than an isolate starts.
+  static const int _smallPackBytes = 16 * 1024;
+
   /// The decoded JSON of an installed pack.
-  Future<Map<String, dynamic>> readPack(String version, String packId) async {
+  Future<Map<String, dynamic>> readPack(String version, String packId) =>
+      parsePack(version, packId, _asIs);
+
+  static Map<String, dynamic> _asIs(Map<String, dynamic> json) => json;
+
+  /// What [parse] makes of an installed pack. Away from the screens: some
+  /// packs hold two megabytes, and the page that asks shows a spinner.
+  ///
+  /// [parse] runs in an isolate: it may only hold plain data.
+  Future<T> parsePack<T>(
+    String version,
+    String packId,
+    T Function(Map<String, dynamic> json) parse,
+  ) async {
     final file = await packFile(version, packId);
-    return jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    final path = file.path;
+    return await file.length() < _smallPackBytes
+        ? _parseFile(path, parse)
+        : _parseAway(path, parse);
   }
+
+  // Its own method: the closure sent must hold nothing else.
+  static Future<T> _parseAway<T>(
+    String path,
+    T Function(Map<String, dynamic> json) parse,
+  ) => Isolate.run(() => _parseFile(path, parse));
+
+  static T _parseFile<T>(
+    String path,
+    T Function(Map<String, dynamic> json) parse,
+  ) => parse(jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>);
 
   /// Deletes the folder of [version]; does nothing when it is missing.
   Future<void> deleteVersion(String version) async {

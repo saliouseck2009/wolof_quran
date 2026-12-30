@@ -18,11 +18,14 @@ class EpreuveRepositoryImpl implements EpreuveRepository {
                 for (final verse in (json['textes_fr'] as Map).entries)
                   '${verse.key}': verse.value as String,
               };
+        // The same verse is a choice of many questions.
+        final plain = <String, String>{};
         // Two verses may read the same in one language only: the question
         // would then show two right answers.
         bool distinct(List<String> choices) =>
             {
-              for (final ref in choices) _plain(translations[ref] ?? ref),
+              for (final ref in choices)
+                plain[ref] ??= _plain(translations[ref] ?? ref),
             }.length ==
             choices.length;
         return EpreuveCatalog(
@@ -48,10 +51,24 @@ class EpreuveRepositoryImpl implements EpreuveRepository {
       }, language: language);
 
   /// Letters and digits only, for comparing two translations.
-  static String _plain(String text) => text
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
-      .trim();
+  static String _plain(String text) {
+    final plain = StringBuffer();
+    var gap = false;
+    for (final rune in text.toLowerCase().runes) {
+      if (_kept[rune] ??= _letter.hasMatch(String.fromCharCode(rune))) {
+        if (gap && plain.isNotEmpty) plain.write(' ');
+        gap = false;
+        plain.writeCharCode(rune);
+      } else {
+        gap = true;
+      }
+    }
+    return plain.toString();
+  }
+
+  /// Slow on a whole text: asked once for each character of the alphabet.
+  static final _letter = RegExp(r'[\p{L}\p{N}]', unicode: true);
+  static final _kept = <int, bool>{};
 
   final InstalledPackLoader<EpreuveCatalog> _loader;
 
