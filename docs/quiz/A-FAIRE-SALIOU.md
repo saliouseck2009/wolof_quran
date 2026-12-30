@@ -66,6 +66,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
 
+**Première relecture par un agent** : `python3 docs/quiz/tools/dossier_agent.py` crée deux dossiers complets (rappels, quiz en anglais) dans `build/relecture-agent/`, avec leurs consignes. L'agent rend un fichier `A-VALIDER-….md` : une personne décide ensuite, puis Claude Code corrige.
+
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 
 | Jeu | À faire avant | Dans `regles.json` |
