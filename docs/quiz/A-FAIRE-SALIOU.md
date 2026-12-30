@@ -9,8 +9,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 ## 1. Avant d'envoyer la version (bloquant)
 
 - [x] **Quiz du Ramadan choisi** le 24/12 : « Comprendre ma prière » (`PROPOSITION-RAMADAN.md`, B).
-- [ ] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere`, une fois essayé sur les téléphones.
-- [x] **Contenu publié** : `20261222-1de59332`, mis en ligne le 22/12 par Claude Code. À refaire seulement si le contenu change encore.
+- [x] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere` ouverts dans le contenu mis en ligne le 30/12.
+- [x] **Contenu publié** : `20261230-086ab6f5`, mis en ligne le 30/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
@@ -40,7 +40,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Sons du quiz** : la goutte d'eau, choisie par Saliou le 24/12, éteinte par défaut.
 - [ ] **Écouter les sons dans l'app**, sur les deux téléphones (`FICHE-ESSAI.md`).
 - [ ] **Essai avec 10 à 20 personnes**, du 11 au 24 janvier : tout est dans `ESSAI-PUBLIC.md` (qui inviter, étapes, message, questionnaire). Tu peux déjà chercher des volontaires, dont 4 à 6 qui parlent wolof et lisent peu le français.
-- [ ] **Republier le contenu avant la sortie** (Claude Code peut le faire, sur demande) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
+- [x] **Republier le contenu avant la sortie** (fait le 30/12, `20261230-086ab6f5`) : le parcours de maîtrise a besoin des 6 236 traductions, ajoutées le 23/12. Et Hudhud est retiré et la section de textes `hudhud` s'appelle maintenant `messages`. Sans cela, l'app affiche `messages.bienvenue` au lieu du texte.
 - [ ] **Numéro de version** (aujourd'hui `1.4.1+18`), notes de version et captures des stores, envoi en revue. Textes et tâches prêts pour un agent : `release_notes/store-1.5.0.md`.
 - [ ] **Notes pour la revue d'Apple** : dire que le quiz existe et comment l'ouvrir. Apple refuse les fonctions cachées ou non signalées, et la tuile « Quiz » est invisible tant que `quiz_enabled` est absent.
 
