@@ -1279,7 +1279,7 @@ abstract class AppLocalizations {
   /// Section body
   ///
   /// In en, this message translates to:
-  /// **'This data is stored on your device:\n\n- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences (language, theme, font size, selected reciter)\n\nIf the backup of your phone is on (Google or iCloud), it also holds them, except the audio files. You can also create a backup file and keep it wherever you want.\n\nIf you agree to statistics, the chosen language, theme, translation and reciter are attached to them, with usage figures such as the number of pages read or the score of a game.'**
+  /// **'- Downloaded audio files\n- Bookmarks, goals and reading progress\n- Your quiz answers and progress\n- Your preferences: language, theme, font size, selected reciter\n\nIf the backup of your phone is on (Google or iCloud), it also holds them, except the audio files. You can also create a backup file and keep it wherever you want.'**
   String get privacyPolicyLocalDataBody;
 
   /// Section title
@@ -1291,7 +1291,7 @@ abstract class AppLocalizations {
   /// Section body
   ///
   /// In en, this message translates to:
-  /// **'The app uses an internet connection to:\n\n- Download Quran audio recitations and the quiz content\n- Check for updates and settings of the app\n- Send statistics, if you agreed to them'**
+  /// **'The app uses an internet connection to:\n\n- download Quran recitations and the quiz content, from GitHub, Quran Foundation and QuranicAudio;\n- check its settings and, once a day, ask our small server, hosted by Cloudflare, whether recitations were removed or changed;\n- send statistics, if you agreed to them.\n\nAs with any website, these services receive the internet address of your phone. The app sends them no name and no account, and our server keeps nothing about people.'**
   String get privacyPolicyInternetBody;
 
   /// Section title
@@ -1303,7 +1303,7 @@ abstract class AppLocalizations {
   /// Section body
   ///
   /// In en, this message translates to:
-  /// **'The app requests only the permissions strictly necessary for its features:\n\n- Internet: to download audio content\n- Audio playback: to play Quran recitations, including in the background'**
+  /// **'- Internet: to download the audio and the quiz\n- Audio playback: to play recitations, including in the background\n- Notifications: for the reminders you turn on, scheduled on your phone'**
   String get privacyPolicyPermissionsBody;
 
   /// Section title
@@ -1315,7 +1315,7 @@ abstract class AppLocalizations {
   /// Section body
   ///
   /// In en, this message translates to:
-  /// **'The app may open external links to third-party services. These services have their own privacy policies, and we do not control their data practices.'**
+  /// **'The app may open links to other services. They have their own privacy policies, and we do not control their practices.'**
   String get privacyPolicyThirdPartyBody;
 
   /// Section title
@@ -1393,8 +1393,32 @@ abstract class AppLocalizations {
   /// Usage statistics: question, setting and policy
   ///
   /// In en, this message translates to:
-  /// **'Only if you agree, the app sends to Google Firebase (Analytics and Crashlytics):\n\n- Pages opened, surahs read or listened to, games played, downloads and shares\n- The phone model, the system and app versions, the language and the approximate country\n- Errors and crashes\n\nThis data carries an identifier specific to the app, without your name or email address. It shows the use of a Quran app, which may suggest your religion: that is why nothing is sent without your agreement. It is only used to improve the app, never for advertising, and may be processed outside your country.\n\nYour searches, the names of your goals and your bookmarks are never sent.\n\nYou can withdraw your agreement at any time in Settings > Usage statistics: sending stops and the identifier is erased from the phone. To ask for the deletion of data already sent, write to us.'**
+  /// **'Only if you agree, the app sends to Google Firebase (Analytics and Crashlytics):\n\n- pages opened, surahs read or listened to, games played, downloads and shares;\n- the chosen language, theme, translation and reciter, and usage figures such as the number of pages read or the score of a game;\n- the phone model, the system and app versions, and the approximate location (country and city), derived from the internet address;\n- errors and crashes.\n\nThis data carries an identifier specific to the app, without your name or email address. It shows the use of a Quran app, which may suggest your religion: that is why nothing is sent without your agreement.\n\nIt is only used to improve the app, never for advertising. We do not sell it or give it to anyone: Google processes it for us, sometimes outside your country. It is encrypted in transit (HTTPS).\n\nThe text of your searches, the names of your goals and your bookmarks are never sent.'**
   String get privacyPolicyAnalyticsBody;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Data retention and deletion'**
+  String get privacyPolicyRetentionTitle;
+
+  /// Section body
+  ///
+  /// In en, this message translates to:
+  /// **'Google deletes detailed statistics at most 14 months after you last used the app, and starts deleting crash reports after 90 days. Only totals remain after that.\n\nYou can withdraw your agreement at any time in Settings, then Usage statistics: sending stops and the identifier is erased from the phone.\n\nTo ask for the deletion of data already sent, write to {email}. Deleting the app erases what it stored on your device.'**
+  String privacyPolicyRetentionBody(String email);
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'When you write to us'**
+  String get privacyPolicyMessagesTitle;
+
+  /// Section body
+  ///
+  /// In en, this message translates to:
+  /// **'If you send us a message, for example with “Signaler une erreur” (report a mistake), we receive your email address and what you wrote. We only use them to answer you and to correct the app.'**
+  String get privacyPolicyMessagesBody;
 
   /// Section title
   ///

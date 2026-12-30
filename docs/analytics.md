@@ -7,7 +7,7 @@ Google Analytics et Crashlytics, projet Firebase `coran-wolof-app` (compte perso
 - **Rien n'est envoyé sans accord.** La question est posée à l'ouverture (`AnalyticsConsentPrompt`), la réponse se change dans Paramètres > Statistiques d'utilisation. Fermer la feuille sans répondre n'envoie rien et la question revient au lancement suivant.
 - **Jamais de texte saisi** : recherche, nom d'un objectif, nom d'un joueur. Seulement des codes et des nombres. Jamais de montant ni d'identifiant publicitaire.
 - Un événement renommé commence une nouvelle série dans les rapports : ajouter des noms, ne pas les changer.
-- Toute nouvelle donnée envoyée doit être ajoutée ici, dans la politique de confidentialité (3 langues) et dans les déclarations des stores.
+- Toute nouvelle donnée envoyée doit être ajoutée ici, dans la politique de confidentialité (3 langues, dans l'app et dans `docs/confidentialite/` : un test compare les deux) et dans les déclarations des stores.
 
 ## Événements
 
@@ -73,5 +73,5 @@ Firebase démarre avec `firebase_options.dart`, sans `GoogleService-Info.plist`.
 
 - Données d'utilisation : interaction avec le produit
 - Identifiants : identifiant de l'appareil
-- Diagnostics : données de plantage
+- Diagnostics : données de plantage, autres données de diagnostic (déclarées par Firebase lui-même)
 - Localisation approximative

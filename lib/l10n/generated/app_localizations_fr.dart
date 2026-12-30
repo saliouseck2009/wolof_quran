@@ -702,28 +702,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyLocalDataBody =>
-      'Ces données sont enregistrées sur votre appareil :\n\n- Les fichiers audio téléchargés\n- Les signets, les objectifs et la progression de lecture\n- Vos réponses et votre progression dans le quiz\n- Vos préférences (langue, thème, taille de police, récitateur choisi)\n\nSi la sauvegarde de votre téléphone est activée (Google ou iCloud), elle les contient aussi, sauf les fichiers audio. Vous pouvez en plus créer un fichier de sauvegarde et le ranger où vous voulez.\n\nSi vous acceptez les statistiques, la langue, le thème, la traduction et le récitateur choisis y sont joints, avec des chiffres d\'usage comme le nombre de pages lues ou le score d\'une partie.';
+      '- Les fichiers audio téléchargés\n- Les signets, les objectifs et la progression de lecture\n- Vos réponses et votre progression dans le quiz\n- Vos préférences : langue, thème, taille de police, récitateur choisi\n\nSi la sauvegarde de votre téléphone est activée (Google ou iCloud), elle les contient aussi, sauf les fichiers audio. Vous pouvez en plus créer un fichier de sauvegarde et le ranger où vous voulez.';
 
   @override
   String get privacyPolicyInternetTitle => 'Accès Internet';
 
   @override
   String get privacyPolicyInternetBody =>
-      'L\'application utilise une connexion Internet pour :\n\n- Télécharger les récitations audio du Coran et le contenu du quiz\n- Vérifier les mises à jour et les réglages de l\'application\n- Envoyer les statistiques, si vous les avez acceptées';
+      'L\'application utilise une connexion Internet pour :\n\n- télécharger les récitations du Coran et le contenu du quiz, depuis GitHub, Quran Foundation et QuranicAudio ;\n- vérifier ses réglages et, une fois par jour, demander à notre petit serveur, hébergé par Cloudflare, si des récitations ont été retirées ou changées ;\n- envoyer les statistiques, si vous les avez acceptées.\n\nComme pour tout site, ces services reçoivent l\'adresse internet de votre téléphone. L\'application ne leur envoie ni nom ni compte, et notre serveur ne garde rien sur les personnes.';
 
   @override
   String get privacyPolicyPermissionsTitle => 'Permissions';
 
   @override
   String get privacyPolicyPermissionsBody =>
-      'L\'application ne demande que les permissions strictement nécessaires :\n\n- Internet : pour télécharger le contenu audio\n- Lecture audio : pour jouer les récitations du Coran, y compris en arrière-plan';
+      '- Internet : pour télécharger l\'audio et le quiz\n- Lecture audio : pour jouer les récitations, y compris en arrière-plan\n- Notifications : pour les rappels que vous activez, programmés sur votre téléphone';
 
   @override
   String get privacyPolicyThirdPartyTitle => 'Liens externes';
 
   @override
   String get privacyPolicyThirdPartyBody =>
-      'L\'application peut ouvrir des liens externes vers des services tiers. Ces services ont leurs propres politiques de confidentialité, et nous ne contrôlons pas leurs pratiques de données.';
+      'L\'application peut ouvrir des liens vers d\'autres services. Ils ont leurs propres politiques de confidentialité, et nous ne contrôlons pas leurs pratiques.';
 
   @override
   String get privacyPolicyChildrenTitle => 'Adapté à tous les âges';
@@ -769,7 +769,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyAnalyticsBody =>
-      'Seulement si vous l\'acceptez, l\'application envoie à Google Firebase (Analytics et Crashlytics) :\n\n- Les pages ouvertes, les sourates lues ou écoutées, les jeux joués, les téléchargements et les partages\n- Le modèle du téléphone, la version du système et de l\'application, la langue et le pays approximatif\n- Les erreurs et les plantages\n\nCes données portent un identifiant propre à l\'application, sans votre nom ni votre adresse e-mail. Elles montrent l\'usage d\'une application du Coran, ce qui peut laisser supposer votre religion : c\'est pourquoi rien n\'est envoyé sans votre accord. Elles servent uniquement à améliorer l\'application, jamais à la publicité, et peuvent être traitées hors de votre pays.\n\nVos recherches, le nom de vos objectifs et vos signets ne sont jamais envoyés.\n\nVous pouvez retirer votre accord à tout moment dans Paramètres > Statistiques d\'utilisation : l\'envoi s\'arrête et l\'identifiant est effacé du téléphone. Pour demander la suppression de données déjà envoyées, écrivez-nous.';
+      'Seulement si vous l\'acceptez, l\'application envoie à Google Firebase (Analytics et Crashlytics) :\n\n- les pages ouvertes, les sourates lues ou écoutées, les jeux joués, les téléchargements et les partages ;\n- la langue, le thème, la traduction et le récitateur choisis, et des chiffres d\'usage comme le nombre de pages lues ou le score d\'une partie ;\n- le modèle du téléphone, la version du système et de l\'application, et le lieu approximatif (pays et ville), déduit de l\'adresse internet ;\n- les erreurs et les plantages.\n\nCes données portent un identifiant propre à l\'application, sans votre nom ni votre adresse e-mail. Elles montrent l\'usage d\'une application du Coran, ce qui peut laisser supposer votre religion : c\'est pourquoi rien n\'est envoyé sans votre accord.\n\nElles servent uniquement à améliorer l\'application, jamais à la publicité. Nous ne les vendons pas et ne les donnons à personne : Google les traite pour nous, parfois hors de votre pays. Elles voyagent chiffrées (HTTPS).\n\nLe texte de vos recherches, le nom de vos objectifs et vos signets ne sont jamais envoyés.';
+
+  @override
+  String get privacyPolicyRetentionTitle =>
+      'Durée de conservation et suppression';
+
+  @override
+  String privacyPolicyRetentionBody(String email) {
+    return 'Google efface les statistiques détaillées 14 mois au plus après votre dernière utilisation, et commence à effacer les rapports de plantage après 90 jours. Il ne reste ensuite que des totaux.\n\nVous pouvez retirer votre accord à tout moment dans Paramètres, puis Statistiques d\'utilisation : l\'envoi s\'arrête et l\'identifiant est effacé du téléphone.\n\nPour demander la suppression de données déjà envoyées, écrivez à $email. Supprimer l\'application efface ce qu\'elle a enregistré sur votre appareil.';
+  }
+
+  @override
+  String get privacyPolicyMessagesTitle => 'Quand vous nous écrivez';
+
+  @override
+  String get privacyPolicyMessagesBody =>
+      'Si vous nous envoyez un message, par exemple avec « Signaler une erreur », nous recevons votre adresse e-mail et ce que vous avez écrit. Nous nous en servons seulement pour vous répondre et corriger l\'application.';
 
   @override
   String get privacyPolicyContactTitle => 'Contact';

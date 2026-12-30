@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/app_links.dart';
 import '../../core/config/contact.dart';
 import '../../core/config/theme/readable_inks.dart';
 import '../../core/layout/breakpoints.dart';
@@ -8,12 +9,12 @@ import '../../core/layout/content_constraint.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/seasonal/night_sky.dart';
 
+/// The same text as `docs/confidentialite/index.html`, the page online: a test
+/// compares them.
 class PrivacyPolicyPage extends StatelessWidget {
   static const String routeName = '/privacy-policy';
-  static const String _lastUpdated = '24/12/2026';
+  static const String _lastUpdated = '29/12/2026';
   static const String _publisherName = 'Saliou Seck';
-  static const String _onlinePolicyUrl =
-      'https://www.privacypolicies.com/live/65b14f41-1cbe-4e47-ab04-211ff84a8c42';
 
   const PrivacyPolicyPage({super.key});
 
@@ -38,6 +39,45 @@ class PrivacyPolicyPage extends StatelessWidget {
       color: colorScheme.outlineVariant.withValues(alpha: 0.4),
       height: 40,
     );
+
+    final sections = [
+      (
+        localizations.privacyPolicyLocalDataTitle,
+        localizations.privacyPolicyLocalDataBody,
+      ),
+      (
+        localizations.privacyPolicyInternetTitle,
+        localizations.privacyPolicyInternetBody,
+      ),
+      (
+        localizations.privacyPolicyAnalyticsTitle,
+        localizations.privacyPolicyAnalyticsBody,
+      ),
+      (
+        localizations.privacyPolicyRetentionTitle,
+        localizations.privacyPolicyRetentionBody(contactEmail),
+      ),
+      (
+        localizations.privacyPolicyMessagesTitle,
+        localizations.privacyPolicyMessagesBody,
+      ),
+      (
+        localizations.privacyPolicyPermissionsTitle,
+        localizations.privacyPolicyPermissionsBody,
+      ),
+      (
+        localizations.privacyPolicyThirdPartyTitle,
+        localizations.privacyPolicyThirdPartyBody,
+      ),
+      (
+        localizations.privacyPolicyChildrenTitle,
+        localizations.privacyPolicyChildrenBody,
+      ),
+      (
+        localizations.privacyPolicyContactTitle,
+        localizations.privacyPolicyContactBody(contactEmail),
+      ),
+    ];
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -95,75 +135,19 @@ class PrivacyPolicyPage extends StatelessWidget {
               ),
             ),
 
-            divider,
-
-            // --- Local data ---
-            Text(
-              localizations.privacyPolicyLocalDataTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(localizations.privacyPolicyLocalDataBody, style: bodyStyle),
-
-            divider,
-
-            // --- Internet ---
-            Text(
-              localizations.privacyPolicyInternetTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(localizations.privacyPolicyInternetBody, style: bodyStyle),
-
-            divider,
-
-            // --- Statistics ---
-            Text(
-              localizations.privacyPolicyAnalyticsTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(localizations.privacyPolicyAnalyticsBody, style: bodyStyle),
-
-            divider,
-
-            // --- Permissions ---
-            Text(
-              localizations.privacyPolicyPermissionsTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(localizations.privacyPolicyPermissionsBody, style: bodyStyle),
-
-            divider,
-
-            // --- Children ---
-            Text(
-              localizations.privacyPolicyChildrenTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(localizations.privacyPolicyChildrenBody, style: bodyStyle),
-
-            divider,
-
-            // --- Contact ---
-            Text(
-              localizations.privacyPolicyContactTitle,
-              style: sectionTitleStyle,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              localizations.privacyPolicyContactBody(contactEmail),
-              style: bodyStyle,
-            ),
+            for (final (title, body) in sections) ...[
+              divider,
+              Text(title, style: sectionTitleStyle),
+              const SizedBox(height: 8),
+              Text(body, style: bodyStyle),
+            ],
 
             const SizedBox(height: 32),
 
             // --- Online policy link ---
             Center(
               child: TextButton.icon(
-                onPressed: () => _openOnlinePolicy(),
+                onPressed: () => _openOnlinePolicy(localizations.localeName),
                 icon: Icon(
                   Icons.open_in_new,
                   size: 16,
@@ -186,8 +170,10 @@ class PrivacyPolicyPage extends StatelessWidget {
     );
   }
 
-  Future<void> _openOnlinePolicy() async {
-    final uri = Uri.parse(_onlinePolicyUrl);
+  Future<void> _openOnlinePolicy(String language) async {
+    final uri = Uri.parse(
+      AppLinks.privacyPolicyUrl,
+    ).replace(queryParameters: {'lang': language});
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }

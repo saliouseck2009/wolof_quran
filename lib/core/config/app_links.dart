@@ -1,4 +1,4 @@
-/// Public links of the app, shared by the share flows.
+/// Public links of the app.
 class AppLinks {
   const AppLinks._();
 
@@ -11,4 +11,9 @@ class AppLinks {
   /// (`docs/telecharger`).
   static const downloadPageUrl =
       'https://saliouseck2009.github.io/wolof_quran/telecharger/';
+
+  /// The privacy policy (`docs/confidentialite`), also given to the stores. It
+  /// says the same as the page of the app.
+  static const privacyPolicyUrl =
+      'https://saliouseck2009.github.io/wolof_quran/confidentialite/';
 }
