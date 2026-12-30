@@ -1,0 +1,800 @@
+[
+ {
+  "numero": 1,
+  "nom": "Al-Fatiha",
+  "sens_fr": "L'Ouverture",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 2,
+  "nom": "Al-Baqarah",
+  "sens_fr": "La vache",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 3,
+  "nom": "Aal-i-Imran",
+  "sens_fr": "La famille d'Imran",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 4,
+  "nom": "An-Nisa",
+  "sens_fr": "Les femmes",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 5,
+  "nom": "Al-Ma'ida",
+  "sens_fr": "La table servie",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 6,
+  "nom": "Al-An'am",
+  "sens_fr": "Le bétail",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 7,
+  "nom": "Al-A'raf",
+  "sens_fr": "Les hauteurs",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 8,
+  "nom": "Al-Anfal",
+  "sens_fr": "Le butin",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 9,
+  "nom": "At-Tawba",
+  "sens_fr": "Le repentir",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 10,
+  "nom": "Yunus",
+  "sens_fr": "Jonas",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 11,
+  "nom": "Hud",
+  "sens_fr": "Hud",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 12,
+  "nom": "Yusuf",
+  "sens_fr": "Joseph",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 13,
+  "nom": "Ar-Ra'd",
+  "sens_fr": "Le tonnerre",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 14,
+  "nom": "Ibrahim",
+  "sens_fr": "Abraham",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 15,
+  "nom": "Al-Hijr",
+  "sens_fr": "Le Hijr (région rocheuse)",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 16,
+  "nom": "An-Nahl",
+  "sens_fr": "L'abeille",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 17,
+  "nom": "Al-Isra",
+  "sens_fr": "Le voyage nocturne",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 18,
+  "nom": "Al-Kahf",
+  "sens_fr": "La caverne",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 19,
+  "nom": "Maryam",
+  "sens_fr": "Marie",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 20,
+  "nom": "Ta-Ha",
+  "sens_fr": "Ta-Ha",
+  "statut": "S",
+  "niveau": 2
+ },
+ {
+  "numero": 21,
+  "nom": "Al-Anbiya",
+  "sens_fr": "Les prophètes",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 22,
+  "nom": "Al-Hajj",
+  "sens_fr": "Le pèlerinage",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 23,
+  "nom": "Al-Mu'minun",
+  "sens_fr": "Les croyants",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 24,
+  "nom": "An-Nur",
+  "sens_fr": "La lumière",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 25,
+  "nom": "Al-Furqan",
+  "sens_fr": "Le discernement",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 26,
+  "nom": "Ash-Shu'ara",
+  "sens_fr": "Les poètes",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 27,
+  "nom": "An-Naml",
+  "sens_fr": "La fourmi",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 28,
+  "nom": "Al-Qasas",
+  "sens_fr": "Le récit",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 29,
+  "nom": "Al-Ankabut",
+  "sens_fr": "L'araignée",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 30,
+  "nom": "Ar-Rum",
+  "sens_fr": "Les Romains",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 31,
+  "nom": "Luqman",
+  "sens_fr": "Luqman",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 32,
+  "nom": "As-Sajda",
+  "sens_fr": "La prosternation",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 33,
+  "nom": "Al-Ahzab",
+  "sens_fr": "Les coalisés",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 34,
+  "nom": "Saba",
+  "sens_fr": "Saba",
+  "statut": "N",
+  "niveau": 2
+ },
+ {
+  "numero": 35,
+  "nom": "Fatir",
+  "sens_fr": "Le Créateur",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 36,
+  "nom": "Ya-Sin",
+  "sens_fr": "Ya-Sin",
+  "statut": "S",
+  "niveau": 1
+ },
+ {
+  "numero": 37,
+  "nom": "As-Saffat",
+  "sens_fr": "Celles qui sont en rangs",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 38,
+  "nom": "Sad",
+  "sens_fr": "Sad",
+  "statut": "S",
+  "niveau": 2
+ },
+ {
+  "numero": 39,
+  "nom": "Az-Zumar",
+  "sens_fr": "Les groupes",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 40,
+  "nom": "Ghafir",
+  "sens_fr": "Celui qui pardonne",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 41,
+  "nom": "Fussilat",
+  "sens_fr": "Les versets détaillés",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 42,
+  "nom": "Ash-Shura",
+  "sens_fr": "La consultation",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 43,
+  "nom": "Az-Zukhruf",
+  "sens_fr": "L'ornement",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 44,
+  "nom": "Ad-Dukhan",
+  "sens_fr": "La fumée",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 45,
+  "nom": "Al-Jathiya",
+  "sens_fr": "L'agenouillée",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 46,
+  "nom": "Al-Ahqaf",
+  "sens_fr": "Les dunes",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 47,
+  "nom": "Muhammad",
+  "sens_fr": "Muhammad",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 48,
+  "nom": "Al-Fath",
+  "sens_fr": "La victoire",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 49,
+  "nom": "Al-Hujurat",
+  "sens_fr": "Les appartements",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 50,
+  "nom": "Qaf",
+  "sens_fr": "Qaf",
+  "statut": "S",
+  "niveau": 2
+ },
+ {
+  "numero": 51,
+  "nom": "Adh-Dhariyat",
+  "sens_fr": "Les vents qui dispersent",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 52,
+  "nom": "At-Tur",
+  "sens_fr": "Le mont",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 53,
+  "nom": "An-Najm",
+  "sens_fr": "L'étoile",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 54,
+  "nom": "Al-Qamar",
+  "sens_fr": "La lune",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 55,
+  "nom": "Ar-Rahman",
+  "sens_fr": "Le Tout Miséricordieux",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 56,
+  "nom": "Al-Waqi'a",
+  "sens_fr": "L'événement inévitable",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 57,
+  "nom": "Al-Hadid",
+  "sens_fr": "Le fer",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 58,
+  "nom": "Al-Mujadila",
+  "sens_fr": "Celle qui discute",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 59,
+  "nom": "Al-Hashr",
+  "sens_fr": "Le rassemblement",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 60,
+  "nom": "Al-Mumtahana",
+  "sens_fr": "L'éprouvée",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 61,
+  "nom": "As-Saff",
+  "sens_fr": "Le rang",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 62,
+  "nom": "Al-Jumu'a",
+  "sens_fr": "Le vendredi",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 63,
+  "nom": "Al-Munafiqun",
+  "sens_fr": "Les hypocrites",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 64,
+  "nom": "At-Taghabun",
+  "sens_fr": "La duperie mutuelle",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 65,
+  "nom": "At-Talaq",
+  "sens_fr": "Le divorce",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 66,
+  "nom": "At-Tahrim",
+  "sens_fr": "L'interdiction",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 67,
+  "nom": "Al-Mulk",
+  "sens_fr": "La royauté",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 68,
+  "nom": "Al-Qalam",
+  "sens_fr": "La plume",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 69,
+  "nom": "Al-Haqqa",
+  "sens_fr": "La réalité",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 70,
+  "nom": "Al-Ma'arij",
+  "sens_fr": "Les voies d'ascension",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 71,
+  "nom": "Nuh",
+  "sens_fr": "Noé",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 72,
+  "nom": "Al-Jinn",
+  "sens_fr": "Les djinns",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 73,
+  "nom": "Al-Muzzammil",
+  "sens_fr": "L'enveloppé",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 74,
+  "nom": "Al-Muddaththir",
+  "sens_fr": "Le revêtu d'un manteau",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 75,
+  "nom": "Al-Qiyama",
+  "sens_fr": "La résurrection",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 76,
+  "nom": "Al-Insan",
+  "sens_fr": "L'homme",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 77,
+  "nom": "Al-Mursalat",
+  "sens_fr": "Les envoyées",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 78,
+  "nom": "An-Naba",
+  "sens_fr": "La grande nouvelle",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 79,
+  "nom": "An-Nazi'at",
+  "sens_fr": "Celles qui arrachent",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 80,
+  "nom": "Abasa",
+  "sens_fr": "Il s'est renfrogné",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 81,
+  "nom": "At-Takwir",
+  "sens_fr": "L'obscurcissement",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 82,
+  "nom": "Al-Infitar",
+  "sens_fr": "La rupture",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 83,
+  "nom": "Al-Mutaffifin",
+  "sens_fr": "Les fraudeurs",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 84,
+  "nom": "Al-Inshiqaq",
+  "sens_fr": "La déchirure",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 85,
+  "nom": "Al-Buruj",
+  "sens_fr": "Les constellations",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 86,
+  "nom": "At-Tariq",
+  "sens_fr": "L'astre nocturne",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 87,
+  "nom": "Al-A'la",
+  "sens_fr": "Le Très-Haut",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 88,
+  "nom": "Al-Ghashiya",
+  "sens_fr": "L'enveloppante",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 89,
+  "nom": "Al-Fajr",
+  "sens_fr": "L'aube",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 90,
+  "nom": "Al-Balad",
+  "sens_fr": "La cité",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 91,
+  "nom": "Ash-Shams",
+  "sens_fr": "Le soleil",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 92,
+  "nom": "Al-Layl",
+  "sens_fr": "La nuit",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 93,
+  "nom": "Ad-Duha",
+  "sens_fr": "Le matin",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 94,
+  "nom": "Ash-Sharh",
+  "sens_fr": "L'ouverture de la poitrine",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 95,
+  "nom": "At-Tin",
+  "sens_fr": "Le figuier",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 96,
+  "nom": "Al-'Alaq",
+  "sens_fr": "L'adhérence",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 97,
+  "nom": "Al-Qadr",
+  "sens_fr": "La destinée",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 98,
+  "nom": "Al-Bayyina",
+  "sens_fr": "La preuve",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 99,
+  "nom": "Az-Zalzala",
+  "sens_fr": "La secousse",
+  "statut": "F",
+  "niveau": 2
+ },
+ {
+  "numero": 100,
+  "nom": "Al-'Adiyat",
+  "sens_fr": "Les coursiers",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 101,
+  "nom": "Al-Qari'a",
+  "sens_fr": "Le fracas",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 102,
+  "nom": "At-Takathur",
+  "sens_fr": "La rivalité",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 103,
+  "nom": "Al-'Asr",
+  "sens_fr": "Le temps",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 104,
+  "nom": "Al-Humaza",
+  "sens_fr": "Le calomniateur",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 105,
+  "nom": "Al-Fil",
+  "sens_fr": "L'éléphant",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 106,
+  "nom": "Quraysh",
+  "sens_fr": "Quraysh",
+  "statut": "N",
+  "niveau": 1
+ },
+ {
+  "numero": 107,
+  "nom": "Al-Ma'un",
+  "sens_fr": "Les petits services",
+  "statut": "D",
+  "niveau": 2
+ },
+ {
+  "numero": 108,
+  "nom": "Al-Kawthar",
+  "sens_fr": "L'abondance",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 109,
+  "nom": "Al-Kafirun",
+  "sens_fr": "Les mécréants",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 110,
+  "nom": "An-Nasr",
+  "sens_fr": "Le secours",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 111,
+  "nom": "Al-Masad",
+  "sens_fr": "Les fibres de palmier",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 112,
+  "nom": "Al-Ikhlas",
+  "sens_fr": "Le monothéisme pur",
+  "statut": "D",
+  "niveau": 1
+ },
+ {
+  "numero": 113,
+  "nom": "Al-Falaq",
+  "sens_fr": "L'aube naissante",
+  "statut": "F",
+  "niveau": 1
+ },
+ {
+  "numero": 114,
+  "nom": "An-Nas",
+  "sens_fr": "Les gens",
+  "statut": "F",
+  "niveau": 1
+ }
+]

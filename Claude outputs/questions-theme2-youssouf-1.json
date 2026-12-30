@@ -1,0 +1,1256 @@
+[
+ {
+  "id": "youssouf-Y01-v1",
+  "fait_id": "youssouf-Y01",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 1,
+  "manche_titre": "Le rêve de Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "À qui Youssouf raconte-t-il son rêve au début du récit ?"
+  },
+  "choix": [
+   {
+    "fr": "À son père",
+    "correct": true
+   },
+   {
+    "fr": "Au roi",
+    "correct": false
+   },
+   {
+    "fr": "À son frère",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Son père écoute le récit du rêve, puis lui donne un conseil."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 4,
+   "ayah_fin": 4
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/4"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y02-v1",
+  "fait_id": "youssouf-Y02",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 1,
+  "manche_titre": "Le rêve de Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Combien d’étoiles Youssouf voit-il dans son rêve ?"
+  },
+  "choix": [
+   {
+    "fr": "Onze",
+    "correct": true
+   },
+   {
+    "fr": "Douze",
+    "correct": false
+   },
+   {
+    "fr": "Sept",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le soleil et la lune apparaissent aussi. Youssouf les distingue des onze étoiles."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 4,
+   "ayah_fin": 4
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/4"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y03-v1",
+  "fait_id": "youssouf-Y03",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 1,
+  "manche_titre": "Le rêve de Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Dans le rêve de Youssouf, que font les étoiles, le soleil et la lune ?"
+  },
+  "choix": [
+   {
+    "fr": "Ils tombent autour de lui",
+    "correct": false
+   },
+   {
+    "fr": "Ils se prosternent devant lui",
+    "correct": true
+   },
+   {
+    "fr": "Ils disparaissent derrière lui",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf raconte ce geste à son père. Ce détail distingue son rêve de ceux des prisonniers et du roi."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 4,
+   "ayah_fin": 4
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/4"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y04-v1",
+  "fait_id": "youssouf-Y04",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 1,
+  "manche_titre": "Le rêve de Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Pourquoi son père conseille-t-il à Youssouf de garder ce rêve secret devant ses frères ?"
+  },
+  "choix": [
+   {
+    "fr": "Il attend que le rêve se répète",
+    "correct": false
+   },
+   {
+    "fr": "Il veut d’abord consulter le roi",
+    "correct": false
+   },
+   {
+    "fr": "Il craint qu’ils complotent contre lui",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Son père pense à la façon dont ses frères pourraient réagir en apprenant le rêve."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 5,
+   "ayah_fin": 5
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/5"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y05-v1",
+  "fait_id": "youssouf-Y05",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 1,
+  "manche_titre": "Le rêve de Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Quels ancêtres le père de Youssouf cite-t-il en évoquant les bienfaits d’Allah ?"
+  },
+  "choix": [
+   {
+    "fr": "Moussa et Haroun",
+    "correct": false
+   },
+   {
+    "fr": "Dawoud et Soulayman",
+    "correct": false
+   },
+   {
+    "fr": "Ibrahim et Ishaq",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Le père de Youssouf rappelle à son fils un bienfait déjà accordé aux générations précédentes."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 6,
+   "ayah_fin": 6
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/6"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y06-v1",
+  "fait_id": "youssouf-Y06",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 2,
+  "manche_titre": "Le puits et la caravane",
+  "niveau": 1,
+  "question": {
+   "fr": "Qu’espèrent obtenir les frères qui veulent éloigner Youssouf ?"
+  },
+  "choix": [
+   {
+    "fr": "Toute l’attention de leur père",
+    "correct": true
+   },
+   {
+    "fr": "Les réserves de leur famille",
+    "correct": false
+   },
+   {
+    "fr": "La direction d’une caravane",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Les frères disent se sentir moins aimés. C’est leur propre jugement sur leur père."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 8,
+   "ayah_fin": 10
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/8-10"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y07-v1",
+  "fait_id": "youssouf-Y07",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 2,
+  "manche_titre": "Le puits et la caravane",
+  "niveau": 1,
+  "question": {
+   "fr": "Un frère s’oppose à l’idée de tuer Youssouf. Que propose-t-il ?"
+  },
+  "choix": [
+   {
+    "fr": "Le renvoyer seul à la maison",
+    "correct": false
+   },
+   {
+    "fr": "Le laisser dans un puits",
+    "correct": true
+   },
+   {
+    "fr": "Le conduire auprès du roi",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Il imagine que des voyageurs de passage pourront le recueillir."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 10,
+   "ayah_fin": 10
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/10"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y08-v1",
+  "fait_id": "youssouf-Y08",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 2,
+  "manche_titre": "Le puits et la caravane",
+  "niveau": 1,
+  "question": {
+   "fr": "Quelle crainte de leur père les frères reprennent-ils pour expliquer la disparition de Youssouf ?"
+  },
+  "choix": [
+   {
+    "fr": "L’attaque d’un loup",
+    "correct": true
+   },
+   {
+    "fr": "Une chute dans un puits",
+    "correct": false
+   },
+   {
+    "fr": "La rencontre d’une caravane",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le père avait évoqué le loup avant leur départ. Les frères reprennent cette crainte dans leur récit."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 13,
+   "ayah_fin": 17
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/13-17"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y09-v1",
+  "fait_id": "youssouf-Y09",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 2,
+  "manche_titre": "Le puits et la caravane",
+  "niveau": 1,
+  "question": {
+   "fr": "Quel objet les frères présentent-ils à leur père en revenant sans Youssouf ?"
+  },
+  "choix": [
+   {
+    "fr": "Une tunique tachée de sang",
+    "correct": true
+   },
+   {
+    "fr": "Un sac de provisions déchiré",
+    "correct": false
+   },
+   {
+    "fr": "Un seau abandonné",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le sang sur le vêtement sert à faire croire à leur version des événements."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 18,
+   "ayah_fin": 18
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/18"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y12-v1",
+  "fait_id": "youssouf-Y12",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 3,
+  "manche_titre": "Une tunique pour témoin",
+  "niveau": 1,
+  "question": {
+   "fr": "Quels dons Allah accorde-t-Il à Youssouf lorsqu’il atteint sa maturité ?"
+  },
+  "choix": [
+   {
+    "fr": "Une armée et une flotte",
+    "correct": false
+   },
+   {
+    "fr": "Le discernement et le savoir",
+    "correct": true
+   },
+   {
+    "fr": "Des jardins et des troupeaux",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le verset associe ces dons à la récompense de ceux qui font le bien."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 22,
+   "ayah_fin": 22
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/22"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y14-v1",
+  "fait_id": "youssouf-Y14",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 3,
+  "manche_titre": "Une tunique pour témoin",
+  "niveau": 1,
+  "question": {
+   "fr": "Quel détail de la tunique vient appuyer les paroles de Youssouf ?"
+  },
+  "choix": [
+   {
+    "fr": "Elle est déchirée sur le devant",
+    "correct": false
+   },
+   {
+    "fr": "Elle est tachée de sang",
+    "correct": false
+   },
+   {
+    "fr": "Elle est déchirée dans le dos",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Un témoin propose d’examiner le sens de la déchirure. Le mari peut alors vérifier lui-même cet indice."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 26,
+   "ayah_fin": 28
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/26-28"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y51-v1",
+  "fait_id": "youssouf-Y51",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 4,
+  "manche_titre": "Deux rêves en prison",
+  "niveau": 1,
+  "question": {
+   "fr": "Après avoir vu les preuves de l’innocence de Youssouf, que décident les gens de faire de lui ?"
+  },
+  "choix": [
+   {
+    "fr": "L’emprisonner pour un temps",
+    "correct": true
+   },
+   {
+    "fr": "Le chasser d’Égypte",
+    "correct": false
+   },
+   {
+    "fr": "Le vendre de nouveau",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Même après avoir vu les preuves de son innocence, ils jugent bon de l’emprisonner pour un temps."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 35,
+   "ayah_fin": 35
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/35"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y17-v1",
+  "fait_id": "youssouf-Y17",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 4,
+  "manche_titre": "Deux rêves en prison",
+  "niveau": 1,
+  "question": {
+   "fr": "Pourquoi les deux compagnons de prison demandent-ils à Youssouf d’expliquer leurs rêves ?"
+  },
+  "choix": [
+   {
+    "fr": "Ils le croient apparenté au roi",
+    "correct": false
+   },
+   {
+    "fr": "Ils voient en lui un homme de bien",
+    "correct": true
+   },
+   {
+    "fr": "Ils savent que son père les a envoyés",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Les deux hommes disent ce qu’ils ont remarqué de sa conduite en lui demandant son aide."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 36,
+   "ayah_fin": 36
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/36"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y19-v1",
+  "fait_id": "youssouf-Y19",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 4,
+  "manche_titre": "Deux rêves en prison",
+  "niveau": 1,
+  "question": {
+   "fr": "De quels ancêtres Youssouf dit-il suivre la voie devant ses compagnons de prison ?"
+  },
+  "choix": [
+   {
+    "fr": "Dawoud, Soulayman et Ayyoub",
+    "correct": false
+   },
+   {
+    "fr": "Nouh, Moussa et Haroun",
+    "correct": false
+   },
+   {
+    "fr": "Ibrahim, Ishaq et Ya‘qoub",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "En parlant de sa famille, Youssouf explique aussi sa foi aux deux hommes."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 38,
+   "ayah_fin": 38
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/38"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y20-v1",
+  "fait_id": "youssouf-Y20",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 4,
+  "manche_titre": "Deux rêves en prison",
+  "niveau": 1,
+  "question": {
+   "fr": "Quel enseignement Youssouf transmet-il aux deux prisonniers avant d’expliquer leurs rêves ?"
+  },
+  "choix": [
+   {
+    "fr": "Répartir les récoltes",
+    "correct": false
+   },
+   {
+    "fr": "Adorer Allah seul",
+    "correct": true
+   },
+   {
+    "fr": "Entrer par des portes différentes",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "La conversation sur leurs rêves devient aussi une occasion de leur parler de l’unicité d’Allah."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 39,
+   "ayah_fin": 40
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/39-40"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y21-v1",
+  "fait_id": "youssouf-Y21",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 5,
+  "manche_titre": "Le rêve que la cour ne sait expliquer",
+  "niveau": 1,
+  "question": {
+   "fr": "Que demande Youssouf à celui de ses compagnons qui doit retrouver la liberté ?"
+  },
+  "choix": [
+   {
+    "fr": "De chercher son frère au puits",
+    "correct": false
+   },
+   {
+    "fr": "D’apporter sa tunique à son père",
+    "correct": false
+   },
+   {
+    "fr": "De parler de lui à son maître",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Sa demande relie les deux lieux du récit, la prison et la cour."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 41,
+   "ayah_fin": 42
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/41-42"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y24-v1",
+  "fait_id": "youssouf-Y24",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 5,
+  "manche_titre": "Le rêve que la cour ne sait expliquer",
+  "niveau": 1,
+  "question": {
+   "fr": "Qui se souvient de Youssouf quand la cour cherche le sens du rêve ?"
+  },
+  "choix": [
+   {
+    "fr": "Le voyageur qui avait puisé l’eau",
+    "correct": false
+   },
+   {
+    "fr": "Le témoin qui avait examiné la tunique",
+    "correct": false
+   },
+   {
+    "fr": "Son ancien compagnon de prison libéré",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "L’homme se propose d’aller chercher l’explication, puis s’adresse à Youssouf."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 44,
+   "ayah_fin": 46
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/44-46"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y25-v1",
+  "fait_id": "youssouf-Y25",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 5,
+  "manche_titre": "Le rêve que la cour ne sait expliquer",
+  "niveau": 1,
+  "question": {
+   "fr": "Quelle qualité l’ancien prisonnier reconnaît-il à Youssouf en l’interpellant ?"
+  },
+  "choix": [
+   {
+    "fr": "Il dit la vérité",
+    "correct": true
+   },
+   {
+    "fr": "Il dirige les moissons",
+    "correct": false
+   },
+   {
+    "fr": "Il connaît les routes",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "C’est en faisant appel à sa véracité que l’homme lui rapporte les images vues par le roi."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 46,
+   "ayah_fin": 46
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/46"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y26-v1",
+  "fait_id": "youssouf-Y26",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 6,
+  "manche_titre": "Comment traverser la disette ?",
+  "niveau": 1,
+  "question": {
+   "fr": "Pendant combien d’années Youssouf conseille-t-il de semer avant la disette ?"
+  },
+  "choix": [
+   {
+    "fr": "Trois ans",
+    "correct": false
+   },
+   {
+    "fr": "Sept ans",
+    "correct": true
+   },
+   {
+    "fr": "Onze ans",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le conseil commence par une période de culture continue. C’est à ce moment que les réserves doivent être constituées."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 47,
+   "ayah_fin": 47
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/47"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y28-v1",
+  "fait_id": "youssouf-Y28",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 6,
+  "manche_titre": "Comment traverser la disette ?",
+  "niveau": 1,
+  "question": {
+   "fr": "D’après Youssouf, à quoi serviront les réserves pendant les sept années difficiles ?"
+  },
+  "choix": [
+   {
+    "fr": "À payer les voyageurs de la caravane",
+    "correct": false
+   },
+   {
+    "fr": "À nourrir les gens durant la disette",
+    "correct": true
+   },
+   {
+    "fr": "À financer la construction d’un palais",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Ces années vont absorber presque tout ce qui aura été mis de côté."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 48,
+   "ayah_fin": 48
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/48"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y31-v1",
+  "fait_id": "youssouf-Y31",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 7,
+  "manche_titre": "Les frères face à Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Quelle responsabilité Youssouf demande-t-il au roi ?"
+  },
+  "choix": [
+   {
+    "fr": "Conduire les caravanes du roi",
+    "correct": false
+   },
+   {
+    "fr": "Commander les gardes de la ville",
+    "correct": false
+   },
+   {
+    "fr": "Gérer les réserves du pays",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf fait valoir sa capacité à préserver les biens confiés et sa connaissance de cette tâche."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 54,
+   "ayah_fin": 55
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/54-55"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y32-v1",
+  "fait_id": "youssouf-Y32",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 7,
+  "manche_titre": "Les frères face à Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "À la première rencontre en Égypte, qui reconnaît qui ?"
+  },
+  "choix": [
+   {
+    "fr": "Les frères reconnaissent Youssouf, lui ne les reconnaît pas",
+    "correct": false
+   },
+   {
+    "fr": "Tous se reconnaissent aussitôt",
+    "correct": false
+   },
+   {
+    "fr": "Youssouf reconnaît ses frères, eux ne le reconnaissent pas",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Le lecteur connaît l’identité de Youssouf pendant que ses frères lui parlent encore comme à un étranger."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 58,
+   "ayah_fin": 58
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/58"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y33-v1",
+  "fait_id": "youssouf-Y33",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 7,
+  "manche_titre": "Les frères face à Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Qui Youssouf demande-t-il à ses frères de ramener lors de leur prochain voyage ?"
+  },
+  "choix": [
+   {
+    "fr": "Un frère qu’ils ont du même père",
+    "correct": true
+   },
+   {
+    "fr": "Leur père en personne",
+    "correct": false
+   },
+   {
+    "fr": "Le voyageur qui avait trouvé le puits",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf lie le prochain ravitaillement à la venue de ce frère."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 59,
+   "ayah_fin": 60
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/59-60"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y35-v1",
+  "fait_id": "youssouf-Y35",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 7,
+  "manche_titre": "Les frères face à Youssouf",
+  "niveau": 1,
+  "question": {
+   "fr": "Avant de laisser partir leur frère, quel engagement leur père demande-t-il à ses fils ?"
+  },
+  "choix": [
+   {
+    "fr": "Promettre de rapporter deux fois plus de provisions",
+    "correct": false
+   },
+   {
+    "fr": "Promettre devant Allah de le ramener, sauf s’ils sont encerclés",
+    "correct": true
+   },
+   {
+    "fr": "Promettre de revenir le soir même",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Le père fait préciser leur responsabilité et prend Allah à témoin de leur engagement."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 66,
+   "ayah_fin": 66
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/66"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y37-v1",
+  "fait_id": "youssouf-Y37",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 8,
+  "manche_titre": "Des portes à la coupe du roi",
+  "niveau": 1,
+  "question": {
+   "fr": "Quand il prend son frère auprès de lui, que lui révèle Youssouf ?"
+  },
+  "choix": [
+   {
+    "fr": "Que la disette est terminée",
+    "correct": false
+   },
+   {
+    "fr": "Que leur père est en route",
+    "correct": false
+   },
+   {
+    "fr": "Qu’il est son frère",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf accompagne cette révélation de paroles destinées à le réconforter."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 69,
+   "ayah_fin": 69
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/69"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y41-v1",
+  "fait_id": "youssouf-Y41",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 9,
+  "manche_titre": "La peine et l’espérance de Ya‘qoub",
+  "niveau": 1,
+  "question": {
+   "fr": "Que proposent les frères en rappelant que leur père est très âgé ?"
+  },
+  "choix": [
+   {
+    "fr": "Que l’un d’eux reste à la place du frère retenu",
+    "correct": true
+   },
+   {
+    "fr": "Que leur frère rembourse la coupe plus tard",
+    "correct": false
+   },
+   {
+    "fr": "Que leur père vienne habiter sur place",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf répond que retenir quelqu’un d’autre serait une injustice."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 78,
+   "ayah_fin": 79
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/78-79"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y42-v1",
+  "fait_id": "youssouf-Y42",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 9,
+  "manche_titre": "La peine et l’espérance de Ya‘qoub",
+  "niveau": 1,
+  "question": {
+   "fr": "Quand le petit frère de Youssouf est retenu en Égypte, lequel des grands frères décide de rester là-bas au lieu de rentrer ?"
+  },
+  "choix": [
+   {
+    "fr": "Tous les grands frères",
+    "correct": false
+   },
+   {
+    "fr": "L'aîné des frères",
+    "correct": true
+   },
+   {
+    "fr": "Aucun : ils rentrent tous",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Il dit qu'il ne partira pas avant que son père l'y autorise ou qu'Allah juge en sa faveur."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 80,
+   "ayah_fin": 80
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/80"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y43-v1",
+  "fait_id": "youssouf-Y43",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 9,
+  "manche_titre": "La peine et l’espérance de Ya‘qoub",
+  "niveau": 1,
+  "question": {
+   "fr": "À qui Ya‘qoub dit-il confier sa peine et son chagrin ?"
+  },
+  "choix": [
+   {
+    "fr": "Au roi",
+    "correct": false
+   },
+   {
+    "fr": "À Allah",
+    "correct": true
+   },
+   {
+    "fr": "Au chef de la caravane",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Dans ses paroles à ses fils, Ya‘qoub exprime ouvertement sa souffrance et dit vers qui il se tourne."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 86,
+   "ayah_fin": 86
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/86"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y45-v1",
+  "fait_id": "youssouf-Y45",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 9,
+  "manche_titre": "La peine et l’espérance de Ya‘qoub",
+  "niveau": 1,
+  "question": {
+   "fr": "Que demandent les frères en expliquant que la famine a touché leur famille ?"
+  },
+  "choix": [
+   {
+    "fr": "Une pleine mesure de provisions et de la charité",
+    "correct": true
+   },
+   {
+    "fr": "Une place à la cour et des terres",
+    "correct": false
+   },
+   {
+    "fr": "Des chameaux pour repartir avant la nuit",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Ils expliquent que les marchandises qu’ils ont pu apporter sont de faible valeur."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 88,
+   "ayah_fin": 88
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/88"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y46-v1",
+  "fait_id": "youssouf-Y46",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 10,
+  "manche_titre": "Les retrouvailles",
+  "niveau": 1,
+  "question": {
+   "fr": "Quand ses frères le reconnaissent, quelles qualités Youssouf évoque-t-il ensemble ?"
+  },
+  "choix": [
+   {
+    "fr": "Le courage et l’éloquence",
+    "correct": false
+   },
+   {
+    "fr": "La piété et la patience",
+    "correct": true
+   },
+   {
+    "fr": "La force et la rapidité",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf rappelle à ses frères qu’Allah récompense ceux qui font le bien."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 90,
+   "ayah_fin": 90
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/90"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y47-v1",
+  "fait_id": "youssouf-Y47",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 10,
+  "manche_titre": "Les retrouvailles",
+  "niveau": 1,
+  "question": {
+   "fr": "Comment Youssouf répond-il à ses frères lorsqu’ils reconnaissent leur faute ?"
+  },
+  "choix": [
+   {
+    "fr": "Il leur demande de retourner au puits",
+    "correct": false
+   },
+   {
+    "fr": "Il leur demande de lui restituer son prix de vente",
+    "correct": false
+   },
+   {
+    "fr": "Il renonce aux reproches et demande qu’Allah leur pardonne",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Après leur aveu, Youssouf leur parle du pardon d’Allah. Il invite ensuite toute la famille à le rejoindre."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 91,
+   "ayah_fin": 93
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/91-93"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y48-v1",
+  "fait_id": "youssouf-Y48",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 10,
+  "manche_titre": "Les retrouvailles",
+  "niveau": 1,
+  "question": {
+   "fr": "Que retrouve Ya‘qoub quand le porteur de la bonne nouvelle pose la tunique sur son visage ?"
+  },
+  "choix": [
+   {
+    "fr": "La vue",
+    "correct": true
+   },
+   {
+    "fr": "L’ouïe",
+    "correct": false
+   },
+   {
+    "fr": "La parole",
+    "correct": false
+   }
+  ],
+  "explication": {
+   "fr": "Youssouf avait envoyé sa tunique à son père en annonçant ce qui arriverait."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 93,
+   "ayah_fin": 96
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/93-96"
+  ],
+  "verifie": false
+ },
+ {
+  "id": "youssouf-Y49-v1",
+  "fait_id": "youssouf-Y49",
+  "variante": 1,
+  "theme": "youssouf",
+  "manche": 10,
+  "manche_titre": "Les retrouvailles",
+  "niveau": 1,
+  "question": {
+   "fr": "Quel événement Youssouf relie-t-il lui-même au rêve de son enfance ?"
+  },
+  "choix": [
+   {
+    "fr": "La découverte de la coupe dans le sac",
+    "correct": false
+   },
+   {
+    "fr": "La libération de son compagnon de prison",
+    "correct": false
+   },
+   {
+    "fr": "La prosternation lors des retrouvailles familiales",
+    "correct": true
+   }
+  ],
+  "explication": {
+   "fr": "Le récit revient au rêve du début. C’est Youssouf qui en reconnaît l’accomplissement."
+  },
+  "lien": {
+   "surah": 12,
+   "ayah": 99,
+   "ayah_fin": 100
+  },
+  "sources": [
+   "https://quran.com/fr/joseph/99-100"
+  ],
+  "verifie": false
+ }
+]
