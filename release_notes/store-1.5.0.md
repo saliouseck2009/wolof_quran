@@ -18,14 +18,14 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | N° | Décision | Proposition | Réponse |
 |---|---|---|---|
 | D1 | Numéro de version | `1.5.0` | `1.5.0`, brouillon déjà créé dans App Store Connect |
-| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | |
+| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | **19** (préparé le 30 décembre) |
 | D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
 | D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
 | D6 | Dossier des nouvelles captures d'écran | voir la tâche C2 | |
 | D7 | Sortie au moment choisi par Saliou (publication manuelle chez Apple, publication gérée chez Google) | oui | |
 
-Tant que D2 est vide, seule la phase A peut être faite. **Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
+**Les textes de l'annexe A tiennent déjà compte de D3 et D4.**
 
 ### État relevé le 30 décembre 2026 (consoles lues, rien de modifié)
 
