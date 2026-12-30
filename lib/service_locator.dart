@@ -1063,7 +1063,7 @@ Future<void> initializeBackgroundAudio() async {
     config: AudioServiceConfig(
       androidNotificationChannelId: AudioNotificationChannel.id,
       androidNotificationChannelName: AudioNotificationChannel.nameIn(language),
-      androidNotificationIcon: 'mipmap/launcher_icon',
+      androidNotificationIcon: 'drawable/ic_notification',
       androidNotificationOngoing: true,
       preloadArtwork: true,
     ),

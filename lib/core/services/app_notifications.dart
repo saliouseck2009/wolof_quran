@@ -206,7 +206,7 @@ class FlutterNotificationPlatform implements NotificationPlatform {
         if (payload != null) onTap(payload);
       },
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/launcher_icon'),
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
