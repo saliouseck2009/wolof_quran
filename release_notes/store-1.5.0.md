@@ -502,14 +502,16 @@ Open during this review:
 - Stories from the Quran ("Récits du Coran")
 - Quick round ("Manche rapide")
 - After listening ("Après l'écoute") and Review ("Révision")
-- Learn a surah ("Apprendre une sourate"), with "Understanding my prayer"
-There is no betting, no prize and no contact between users.
+- Learn a surah ("Apprendre une sourate"), by reading or by ear in Wolof, with "Understanding my prayer"
+- Guess the surah ("Devine la sourate") and memorization ("Mémorisation")
+- Three-lives challenge ("Défi 3 vies") and a duel for two players on one phone ("Duel à deux")
+- The 114 surahs ("Les 114 sourates"): their numbers and names
+There is no betting, no prize and no contact between users over the network.
 
 FEATURES CONTROLLED BY OUR SERVER
 The quiz is shown by a setting in a small configuration file on our side. It is on during your review and will stay on.
-These free quiz games are in the app but closed until their texts are proofread: "Devine la sourate" (guess the surah), "Mémorisation", "Défi 3 vies" (three-lives challenge), "Duel à deux" (two players on one phone), "Les 114 sourates" (surah numbers), learning a surah by ear, daily reminders and invocations.
+All the quiz games are open during your review. Only the daily reminders and invocations are in the app but closed until their texts are proofread. We can open them for you on request.
 A Ramadan look (colors, day of the month) appears on its own during Ramadan, expected around February 8, 2027.
-We can open any of them for you on request.
 
 LISTENING
 Tap play on a surah: the audio downloads while it plays and is kept for offline use. "Wolof only" plays the translation without the Arabic recitation. The "audio" background mode keeps the Quran audio playing when the device is locked, with lock screen controls.

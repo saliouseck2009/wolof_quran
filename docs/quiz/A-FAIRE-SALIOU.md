@@ -2,7 +2,7 @@
 
 Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les actions **bloquantes** sont aussi signalées dans la conversation au moment où elles bloquent.
 
-**Décision du 22/12/2026 : une seule version sur les stores contient tout le quiz** (au lieu de 1.5.0, 1.6.0, 1.7.0 et 1.8.0). Les jeux s'ouvrent ensuite à distance, un par un. Numéro proposé : **1.5.0**, à confirmer. Les anciennes listes par version sont dans l'historique git de ce fichier.
+**Décision du 22/12/2026 : une seule version sur les stores contient tout le quiz** (au lieu de 1.5.0, 1.6.0, 1.7.0 et 1.8.0). Les jeux s'ouvrent ensuite à distance, un par un (**changé le 30/12 : tous les jeux sont ouverts dès la sortie**, demande de Saliou). Numéro proposé : **1.5.0**, à confirmer. Les anciennes listes par version sont dans l'historique git de ce fichier.
 
 **Décision du 24/12/2026 : la sortie a lieu avant le Ramadan**, attendu vers le 8 février 2027. Envoi aux stores proposé : le 25 janvier.
 
@@ -10,7 +10,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Quiz du Ramadan choisi** le 24/12 : « Comprendre ma prière » (`PROPOSITION-RAMADAN.md`, B).
 - [x] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere` ouverts dans le contenu mis en ligne le 30/12.
-- [x] **Contenu publié** : `20261230-086ab6f5`, mis en ligne le 30/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
+- [x] **Contenu publié** : `20261230-738b3bd9` (tous les jeux ouverts), mis en ligne le 30/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
@@ -62,6 +62,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 3. Ouvrir les autres jeux, un par un
 
+**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Restent fermés les rappels, les invocations et le quiz en anglais. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
+
 **Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
 
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
@@ -76,10 +78,10 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
 | Quiz en anglais | **Trouver une personne qui lit bien l'anglais** : elle commence par `docs/quiz/textes/traductions/A-RELIRE-EN.md`. | `langues` à la racine : `["fr", "en"]` |
 
-- [ ] Collection, Défi, Duel
-- [ ] Parcours de maîtrise
-- [ ] Maîtrise à l'oreille
-- [ ] Devine, Mémorisation
+- [x] Collection, Défi, Duel
+- [x] Parcours de maîtrise
+- [x] Maîtrise à l'oreille
+- [x] Devine, Mémorisation
 - [ ] Rappels et invocations en français
 - [ ] Rappels en anglais et en arabe
 - [ ] Quiz en anglais

@@ -31,7 +31,7 @@ Au moins 4 iPhone, et 3 téléphones Android d'entrée de gamme.
 | 6 | Mettre `"quiz_enabled": true` dans le Gist | Saliou |
 | 7 | Créer le groupe WhatsApp, envoyer le message ci-dessous | Saliou |
 
-**Jeux à ouvrir pour l'essai** : ceux de la vague 1, `maitrise`, `oreille` et `ma_priere`. Les autres (Devine, Mémorisation, Défi, Duel, Collection, rappels) attendent encore une relecture ou un accord (`A-FAIRE-SALIOU.md`, section 3) : ne pas les montrer évite d'essayer dix choses à la fois.
+**Jeux ouverts pendant l'essai** : tous, comme à la sortie (décision de Saliou, 30/12). Restent fermés les rappels, les invocations et le quiz en anglais.
 
 **Après l'essai** : remettre les jeux comme prévu pour le jour de la sortie, avant l'envoi aux stores.
 
