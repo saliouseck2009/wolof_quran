@@ -71,13 +71,62 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 30/12/2026 · Claude Code (Opus 5.6) · résultats de Saliou sur l'iPhone
+
+- **Commité le 30/12, à sa demande, en neuf commits, pas poussé** : tout ce qui est décrit ici depuis le 28/12 au soir. Reste hors commit, à dessein : la politique de confidentialité (page de l'app, `docs/confidentialite/`, ses textes dans les ARB), `README.md`, `ios/`, `docs/communication/` et les autres documents en cours.
+- **Résultats : Android 109 réussis, `a2` (pas l'app, voir plus bas), 26 à faire ; iPhone 74 réussis, 1 problème (`g4`), 61 à faire.** Les anciennes remarques de l'Android sont déjà traitées.
+- **« Écouter l'explication en wolof » (`g4`) jouait l'arabe puis le wolof.** `TafsirVersePlayer` prenait le fichier entier de l'imam Sarr. `findWolofOfVerse` (`tafsir_verse_player.dart`) demande maintenant le mode « Wolof seul », d'abord dans les archives du wolof. Corrige aussi les rappels, les bilans du quiz et « Après l'écoute ».
+- **Heure libre pour le rappel du quiz (`q1`)** : « Une autre heure » dans `reminder_sheet.dart`, gardée dans `quiz_reminder_minutes` (aussi dans la sauvegarde). Rien de changé dans la planification. Le texte de la notification suit l'heure (`ReminderMoment.around`). **Nouvelle clé `reglages.moment_libre` : contenu à publier avec l'app**, comme les autres clés déjà en attente.
+- **Aller à une page (`h2`)** : le numéro en bas du Mushaf ouvre `showGoToPageDialog`. Le Mushaf ne change plus de taille avec le clavier (`resizeToAvoidBottomInset: false`) : sinon il redessinait les pages à chaque taille, et la bonne arrivait après plusieurs secondes.
+- **« Quiz TEST » de 10 h 35 est sur l'iPhone 13 et sur le Galaxy** (installée à 10 h 51 ; l'explication de 104:1 y dure 5 s, le wolof seul, au lieu de 9). Cahier : `z5` à `z7`.
+- Suite verte (deux délais dépassés pendant la construction, réussis seuls) ; analyse sans remarque.
+- Finir une autre sourate efface toujours la place laissée dans une longue sourate : question posée quatre fois, sans réponse, donc rien ne change. Ne plus la reposer.
+- **Résultats de 11 h 41, avec cette app : `z5` à `z7` réussis sur les deux téléphones, aucune remarque nouvelle.** `g4` et `a2` restent notés « problème » dans le cahier, mais datent d'avant : `g4` est corrigé (`z5`), `a2` vient de leur lecteur MP3. Tous les essais marqués essentiels sont réussis : `s1` se coche seulement sur l'Android, `s2` seulement sur l'iPhone. Restent 26 essais sur Android et 61 sur iPhone, aucun essentiel.
+
+### 30/12/2026 (midi) · Claude Code (Opus 5.6) · le quiz se figeait à sa première ouverture
+
+- **Remarque de Saliou, sur les deux téléphones : l'écran bloque avant le rond de chargement.** Mesuré sur le Galaxy : 3,7 à 3,8 s, dont 3,6 à 3,75 s pour préparer le pack `epreuve` (une expression régulière Unicode sur chaque réponse de chaque question), sur le fil de l'écran.
+- **Corrigé** : lecture des packs dans un isolate (`QuizContentStore.parsePack`, utilisé par `InstalledPackLoader` et les rappels), et comparaison par caractère, une fois par verset. Mesuré ensuite, trois ouvertures à froid : blocage de 51 ms au plus, accueil affiché en 1,4 à 1,5 s au lieu de 5. Les questions gardées sont les mêmes (`epreuve_repository_impl_test.dart`, en français et en anglais).
+- **« Quiz TEST » de 11 h 56 est sur l'iPhone 13 et sur le Galaxy.** Cahier : `z8`. Pas encore mesuré sur l'iPhone. Suite complète verte (2708), analyse sans remarque.
+
+### 29/12/2026 (après-midi) · Claude Code (Opus 5.6) · résultats de Saliou sur l'Android
+
+- **Résultats Android : 105 essais réussis, 1 problème (`a2`), 26 à faire. iPhone : rien encore.** Avis : préférence pour « à l'oreille », la médaille en deux jours est un bon rythme, les animations sont bien dosées.
+- **Grincements du wolof aux écouteurs (`p10`) : cause trouvée et corrigée.** `Mp3Joint` met le wolof mono en stéréo sans le décoder. Il laissait le second canal entièrement vide, alors qu'un décodeur s'en sert pour les fenêtres de l'oreille droite : à chaque attaque de voix (1 à 7 % du son), l'oreille droite recevait un son faux. Al-Husary ne passe pas par `Mp3Joint`. Les fenêtres sont maintenant recopiées. Mesuré sur 16 fichiers avec ffmpeg, et sur un fichier avec le décodeur d'Android : les deux oreilles sont identiques à l'original. `Mp3Joint.revision` fait refaire les fichiers déjà sur le téléphone. **À augmenter à chaque changement de `Mp3Joint`.**
+- **Bouton du suivi (`y4`)** : petit rond sur la ligne du lecteur, en bas à droite ; vert quand la page suit, doré quand c'est arrêté ; au-dessus du panneau quand il est ouvert. Son nom n'est plus écrit (appui long, lecteur d'écran).
+- **Cartes (`g1`)** : `CardTurn` (`card_turn.dart`), comme des cartes mémoire. Avec « Réduire les animations », un simple fondu.
+- **Partage (`t1`, `t3`)** : l'écran s'ouvre sur le choix des versets ; plus de bouton « Versets » ni « OK » ; « Texte » et « Fond » montrent la grande carte. Les deux mentions de WhatsApp sont retirées, trois clés de texte aussi.
+- **Basfar (`p1`)** : normal, il n'apparaît que sur un téléphone qui a des sourates de lui. Aucune app publiée ne l'a proposé.
+- **« Quiz TEST » de 22 h 32 est sur l'iPhone 13 et sur le Galaxy.** Cahier : partie « Tes remarques du 29 décembre » (`z1` à `z4`).
+- **`a2` (une musique continue pendant la sourate) : ce n'est pas l'app.** Reproduit sur le Galaxy avec `musicplayer.musicapps.music.mp3player` 4.6.1 (`dumpsys audio` et `media.audio_flinger`) : l'app demande le son, Android prévient le lecteur MP3, qui le rend et continue de jouer. Il fait pareil par-dessus le lecteur de sons de Samsung, sans notre app. Rien à coder. À refaire avec une autre app de musique. Remarque à part, jamais observée : `audio_session` 0.2.4 (`AndroidAudioManager.kt`, `requestAudioFocus`) garde une demande refusée et répond ensuite « oui » sans redemander, par exemple pendant un appel.
+
+### 29/12/2026 · Claude Code (Opus 5.6) · reprendre sa lecture, suivre le verset écouté
+
+- **« Sourates » rouvre la sourate au verset où la lecture s'est arrêtée**, et **la page d'une sourate suit le verset écouté** (deux demandes du 29/12). Détail, règles et défauts corrigés : `JOURNAL-IMPLEMENTATION.md`, « Reprendre sa lecture et suivre le verset écouté ». La barre du haut n'a plus qu'un menu, « Affichage et réglages ».
+- Où c'est : `open_surahs.dart`, `surah_place_repository.dart`, `covered_page_route.dart`, `verse_follow.dart`, `verse_follow_button.dart`, `surah_detail_content.dart`, `surah_detail_page.dart`. Tests : `test/presentation/surah_reading_test.dart` (35 tests).
+- Relu par quatre agents, puis vérifié. Chaque correction a son test, qui échoue quand on la retire. Suite complète verte ; analyse sans remarque. Essayé sur l'émulateur Android avec le vrai son. Pas encore jugé par Saliou sur ses téléphones.
+- **« Quiz TEST » de 9 h 25 est sur l'iPhone 13 et le Galaxy A16** (reprise, suivi, et le second « Je suis prêt » corrigé). Sur le Galaxy, installée et ouverte le 29/12 à 11 h 16.
+- Cahier de test : partie « Reprendre et suivre une sourate » (`y1` à `y8`), étapes essayées sur l'émulateur avec cette app. Les noms `v1` à `v6` sont ceux de « Ton avis » : ne pas les reprendre.
+- Choix faits sans maquette, à valider : l'écran reste allumé pendant le suivi ; une sourate en cours d'écoute s'ouvre au verset entendu ; le ▶ d'un seul verset ne suit rien ; la page ne passe pas à la sourate suivante.
+- **Question en attente** : finir une autre sourate efface la place laissée dans une longue sourate (règle annoncée à Saliou : « sourate finie, le menu montre la liste »). Garder cette place, ou non ?
+
+### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · nouveau dessin de « Découvrir l'étape »
+
+- **La page qui montre les versets un par un suit la maquette de Saliou** (demande du 28/12) : une barre par verset, une carte encadrée d'or posée sur une pile, le numéro dans une étoile, puis un bouton rond, l'onde et une pastille pour le son. Même dessin « En lisant » et « À l'oreille ». Essayé sur l'émulateur Android (les deux façons, clair, sombre, paysage, textes à 160 %) ; tablette et verset 2:282 en images de test. Pas encore jugé par Saliou sur ses téléphones.
+- Où c'est : `verse_leaf.dart` (carte et barres), `verse_sound_bar.dart` (son), `VerseClipBar` dans `verse_clips.dart`, `QuizIconButton` dans `quiz_buttons.dart`, couleurs dans `QuizColors.leaf`. `ReminderAudio` a maintenant `heard`, l'avancée du son, pour l'onde.
+- Choix faits sans maquette, à valider : la pile diminue et disparaît au dernier verset ; la flèche est grisée au premier ; « Je suis prêt » reste sous les boutons quand l'étape a déjà été vue ; la phrase d'introduction n'est plus affichée (ses deux clés restent dans le pack) ; un verset long défile dans la carte, en plus petit ; les boutons s'arrêtent à 130 % de taille de texte.
+- **Corrigé en passant** : après la toute première préparation du quiz, la récitation (« Écouter ») restait indisponible jusqu'au redémarrage de l'app. `ReminderAudio` prépare maintenant sa source lui-même (`service_locator.dart`).
+- Avec la bascule `audio_separate` ouverte, un nouvel utilisateur n'a que le wolof de l'imam : le bouton rond le lit et la pastille « Traduction seule » n'est pas là.
+- **« Quiz TEST » avec cette page installée le 29/12 à 6 h 16** sur le Galaxy A16 et l'iPhone 13 (elle contient aussi le choix des versets à partager). Cahier de test à jour le 29/12 : parties « La nouvelle page des versets » (`g1` à `g5`) et « Choisir les versets à partager » (`t1` à `t5`), étapes essayées sur l'émulateur avec cette app.
+- **Corrigé après cette installation** (donc pas encore dans « Quiz TEST ») : au dernier verset d'une étape déjà vue, un second « Je suis prêt », invisible, restait actif sous le premier.
+
 ### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · choix des versets dans la page de partage
 
 - **« Versets » ouvre un ruban de cartes, d'après les maquettes de Saliou** : toucher un verset l'ajoute, toucher un bout l'enlève, les deux poignées se tirent, « Toute la sourate » prend tout (jusqu'à 20 versets). Dessous, la durée de la vidéo face au statut WhatsApp (1:30) et au maximum (3:00). Les deux menus déroulants ont disparu ; l'image et la vidéo se font comme avant.
 - Où c'est : `lib/presentation/widgets/share/verse_range_picker.dart`, relié dans `daily_inspiration_share_modal.dart`. Vu sur l'émulateur : clair, sombre, arabe, textes à 160 %, sourate de 286 versets, image et vidéo de 6 versets.
 - Choix faits sans maquette, à valider : toucher un verset déjà choisi au milieu le met sur l'image ; au-delà de 20 versets, le choix repart du verset touché ; le ruban commence un peu plus loin du bord que sur la maquette, sinon tirer la première poignée ferme la page sur Android (geste « retour ») ; le nom de la sourate suit la langue de la traduction, comme ailleurs dans l'app.
 - Corrigé en passant : dans l'app en arabe, une traduction française avait son point final du mauvais côté sur la carte partagée.
-- Pas encore dans « Quiz TEST » ; à installer avec un test de plus dans le cahier.
+- Dans « Quiz TEST » depuis le 29/12 à 6 h 16 ; tests `t1` à `t5` du cahier.
 
 ### 28/12/2026 (nuit) · Claude Code (Opus 5.6) · nouveau dessin du lecteur
 

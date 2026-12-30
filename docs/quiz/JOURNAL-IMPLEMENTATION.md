@@ -912,6 +912,47 @@ Toutes les pages de l'app et du quiz, sur un émulateur Android, en clair et en 
 - Essayé sur un Android simulé : sourate 110 d'As-Sudais téléchargée en « Coran seul », mode avion, « Coran et wolof » : elle se lit. 2 630 tests passent.
 - Premier son : environ deux secondes avec une connexion normale, même pour une longue sourate ; jusqu'à vingt secondes juste après la fin du mode avion sur l'émulateur (à revoir sur les téléphones, test `n4`).
 
+## Reprendre sa lecture et suivre le verset écouté (29/12, demandes de Saliou)
+
+Deux demandes du même jour, codées ensemble parce qu'elles touchent la même page : le détail d'une sourate. Le Mushaf ne change pas. Ni la base, ni l'audio, ni les notifications ne changent, et il n'y a pas de nouvelle dépendance.
+
+**Le menu « Sourates » reprend où la lecture s'est arrêtée**
+- `openSurahs` (`lib/presentation/utils/open_surahs.dart`) lit la place gardée. Sans place : la liste. Avec une place : la liste est posée dessous, cachée (`CoveredPageRoute`), et la sourate s'ouvre au verset, avec « Reprise au verset 27 ». La flèche de retour mène donc à la liste, puis à l'accueil. L'icône de liste de la barre y mène aussi.
+- La place est la clé `surah_last_place` des préférences (`15:27`, `SurahPlaceRepository`), reprise par la sauvegarde de la progression.
+- Seule une sourate ouverte depuis ce menu compte (`fromSurahList`) : verset du jour, signet, recherche, rappel et collection du quiz ne la remplacent jamais.
+- Il faut 10 secondes sur la page, sans autre page dessus et l'app au premier plan. Une sourate ouverte par erreur ne remplace rien.
+- Fin de la sourate à l'écran, ou dernier verset suivi jusqu'au bout du son : la place est effacée, et le menu montre la liste. **À trancher par Saliou** : la place laissée dans une autre sourate est alors perdue aussi.
+- Si la sourate gardée est en train d'être lue à voix haute, elle s'ouvre au verset entendu, sans message.
+
+**Le verset écouté**
+- `VerseFollow` écoute le lecteur : le verset entendu, si la page le suit. La carte du verset prend un fond et un bord légers. La page va au verset suivant toute seule et l'écran reste allumé pendant ce temps.
+- Un bouton au-dessus du lecteur (`VerseFollowButton`) : rond avec une cible dorée quand le suivi est actif, « Suivre la lecture » quand il est arrêté. Il s'arrête avec ce bouton, avec un défilement à la main qui quitte le verset, ou avec « Aller à un verset ». Un long verset peut être défilé à la main sans l'arrêter.
+- Le suivi repart avec ce bouton, avec ▶ en haut, ou en choisissant « à partir de ce verset ». Quand le lecteur arrive seul sur la sourate affichée (répétition), la page ne bouge pas.
+- Le ▶ d'un seul verset ne passe pas par ce lecteur : ni couleur, ni suivi. La page ne passe pas à la sourate suivante.
+
+**La barre du haut** : liste, aller à un verset (une fois l'en-tête passé), ▶, et un seul menu « Affichage et réglages » qui réunit les trois affichages et « Paramètres du Coran ».
+
+**Défauts trouvés par la relecture, corrigés avant l'essai**
+- Après une reprise, revenir de la liste à l'accueil avec le doigt bloquait l'app (iPhone, et geste de retour d'Android 16).
+- Un long verset suivi d'un verset hors écran pouvait bloquer l'app si le téléphone sautait des images à ce moment.
+- Ouvrir un menu faisait remonter la page au début du verset.
+- « Aller à un verset » pouvait tourner autour du but sans l'atteindre : 78 départs sur 385 528 simulés dans Al-Baqara, tous vers les versets 255 et 266. La recherche se resserre maintenant à chaque essai : 5 essais au plus.
+- En passant : l'en-tête de la page débordait avec un grand texte.
+
+### Remarques de Saliou après ses essais sur l'Android (29/12)
+
+- Le bouton du suivi est un rond de 40 points sur la ligne du lecteur (`beside` dans `SurahMiniPlayerOverlay`), au lieu d'une pastille avec son nom au-dessus.
+- « Découvrir l'étape » : `CardTurn` fait partir et revenir toute la carte. C'est la seule exception à la règle « un texte du Coran ne bouge pas », à sa demande.
+- Partage : les versets d'abord, sans bouton pour y aller. Plus de limite « statut WhatsApp ».
+- Wolof après une récitation en stéréo : le second canal vide a maintenant les fenêtres du premier (`Mp3Joint`, `revision` 2). Voir `REPRISE.md`.
+
+### Remarques de Saliou après ses essais sur l'iPhone (30/12)
+
+- L'explication d'un verset en wolof ne contient plus l'arabe, partout où elle est proposée.
+- Rappel du quiz : une quatrième possibilité, une heure choisie librement. Entre 4 h et 8 h, la notification a le texte de Fajr ; à partir de 20 h, celui du soir ; sinon celui de midi, qui ne parle pas d'un moment.
+- Mushaf : le numéro de page se touche, avec la même petite flèche que l'objectif.
+- Première ouverture du quiz : l'écran restait figé 3,7 s (Galaxy) avant le rond de chargement. Les packs se lisent maintenant dans un isolate (`QuizContentStore.parsePack`), et la comparaison des traductions du pack `epreuve` ne passe plus par une expression régulière sur chaque texte. **Une fonction de lecture d'un pack ne doit garder que des données simples** : elle est envoyée à l'isolate.
+
 ## Aucun être vivant dessiné (22/12, demande de Saliou)
 
 - **Hudhud est retiré de tout le quiz** : le dessin d'un être vivant peut faire polémique. `hudhud.dart` est supprimé ; `quiz_emblem.dart` le remplace (`QuizEmblem` : une icône d'objet dans un rond ; `QuizMessageCard` : une phrase sur une carte).
@@ -1166,6 +1207,7 @@ Saliou préfère la page existante à trois maquettes nouvelles : même organisa
 
 | Clé | Texte | Écran |
 | --- | --- | --- |
+| `reglages.moment_libre` | « Une autre heure » | Choix de l'heure du rappel (30/12) |
 | `devine.fin_entete` | Devine la sourate · Série terminée | Bilan de Devine (22/12) |
 | `devine.fin_record_egale` | Record égalé | Bilan de Devine (22/12) |
 | `devine.fin_serie_x` | Meilleure série x{n} | Bilan de Devine (22/12) |

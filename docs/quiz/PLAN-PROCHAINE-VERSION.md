@@ -17,6 +17,7 @@ Décidé par Saliou le 23/12/2026. **Décision du 24/12 : la sortie a lieu avant
 | 9 | Lecture libre comptée dans « Ma lecture » (I6) | **Codé** le 24/12 ; à essayer sur téléphone | `PROPOSITIONS-AMELIORATION.md` |
 | 10 | Maîtrise à l'oreille, en wolof (I4), demandée le 26/12 | **Codée**, fermée à distance ; à essayer sur téléphone | `PROPOSITION-MAITRISE-OREILLE.md` |
 | 11 | Essai avec 10 à 20 personnes (I2), corrections | **Guide écrit** ; vers le 11 janvier | `ESSAI-PUBLIC.md` |
+| 12 | Reprendre sa lecture dans « Sourates », suivre le verset écouté (demandes du 29/12) | **Codé** le 29/12 ; à essayer sur téléphone | `JOURNAL-IMPLEMENTATION.md` |
 
 **Pendant ce temps, côté Saliou** : relire les sens des noms et les rappels (pages à remplir sur téléphone : `A-FAIRE-SALIOU.md`, section 3), trouver une personne pour l'anglais et des volontaires pour l'essai.
 
