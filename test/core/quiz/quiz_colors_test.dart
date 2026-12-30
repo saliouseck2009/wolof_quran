@@ -82,6 +82,9 @@ void main() {
       for (final (i, (fill, ink)) in c.recitTiles.indexed)
         'recitTiles[$i]': (ink, [fill]),
     };
+    for (final ink in [c.ink, c.inkBody, c.inkSecondary, c.onHint]) {
+      pairs['$ink on a leaf'] = (ink, [c.leaf.paper]);
+    }
     pairs.forEach((name, pair) {
       for (final fill in pair.$2) {
         expect(

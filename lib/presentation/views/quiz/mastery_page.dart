@@ -18,10 +18,10 @@ import '../../widgets/quiz/quiz_effects.dart';
 import '../../widgets/quiz/quiz_layout.dart';
 import '../../widgets/quiz/quiz_status_bar.dart';
 import '../../widgets/quiz/quiz_stage.dart';
-import '../../widgets/quiz/quiz_swap.dart';
 import '../../widgets/quiz/quiz_text_styles.dart';
-import '../../widgets/quiz/quiz_verse_card.dart';
 import '../../widgets/quiz/verse_clips.dart';
+import '../../widgets/quiz/verse_leaf.dart';
+import '../../widgets/quiz/verse_sound_bar.dart';
 import 'collection_page.dart';
 import 'mastery_game_page.dart';
 import 'mastery_texts.dart';
@@ -853,6 +853,11 @@ class _DiscoverState extends State<_Discover> {
   late final _audio = widget.mastery.audio();
   late int _ayah = widget.verses.start;
 
+  /// Kept when the phone turns: the voice goes on, the verse stays where it
+  /// was scrolled to.
+  final _leafKey = GlobalKey();
+  final _controlsKey = GlobalKey();
+
   MasteryStep get _step => widget.verses.step;
 
   @override
@@ -898,22 +903,39 @@ class _DiscoverState extends State<_Discover> {
   @override
   Widget build(BuildContext context) {
     final c = QuizColors.of(context);
-    final _Verses(:texts, :catalog, :sounds) = widget.verses;
+    final _Verses(:texts, :catalog, :name, :number) = widget.verses;
     final surah = _step.surah;
-    final ref = '$surah:$_ayah';
-    final last = _ayah == _step.end;
-    // Shown before: no need to go through them all again.
-    final known = widget.verses.seen.length == _step.verses.length;
     final toKnow = catalog.verseToKnow(surah, _ayah);
     final note = toKnow == null
         ? QuizTextKeys.maitriseNoteLettres
         : toKnow != _ayah
         ? QuizTextKeys.maitriseNoteRefrain
         : null;
-    final ready = texts.of(
-      widget.verses.learned
-          ? QuizTextKeys.maitriseRelu
-          : QuizTextKeys.maitrisePret,
+    final current = _ayah - _step.start + 1;
+    final total = _step.end - _step.start + 1;
+    final leaf = VerseLeaf(
+      key: _leafKey,
+      surah: surah,
+      ayah: _ayah,
+      translation: catalog.translation['$surah:$_ayah']!,
+      note: note == null ? null : texts.of(note),
+      left: total - current,
+    );
+    // A very large text is for the verse: here it would take its room.
+    final controls = MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Column(
+        key: _controlsKey,
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_sound() case final sound?) ...[
+            sound,
+            const SizedBox(height: 14),
+          ],
+          ..._buttons(),
+        ],
+      ),
     );
     return Scaffold(
       backgroundColor: c.background,
@@ -921,13 +943,34 @@ class _DiscoverState extends State<_Discover> {
         backgroundColor: c.background,
         surfaceTintColor: Colors.transparent,
         foregroundColor: c.ink,
-        title: Text(
-          texts.of(QuizTextKeys.maitriseEtape, {'n': widget.verses.number}),
-          style: QuizTextStyles.poppins(
-            size: 18,
-            weight: FontWeight.w700,
-            color: c.ink,
-          ),
+        centerTitle: true,
+        leading: Navigator.of(context).canPop()
+            ? IconButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.arrow_back_rounded),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              )
+            : null,
+        title: Column(
+          children: [
+            Text(
+              texts.of(QuizTextKeys.maitriseEtape, {'n': number}),
+              style: QuizTextStyles.poppins(
+                size: 18,
+                weight: FontWeight.w700,
+                height: 1.2,
+                color: c.ink,
+              ),
+            ),
+            Text(
+              name,
+              style: QuizTextStyles.poppins(
+                size: 13,
+                height: 1.2,
+                color: c.inkSecondary,
+              ),
+            ),
+          ],
         ),
         actions: [
           Padding(
@@ -935,8 +978,8 @@ class _DiscoverState extends State<_Discover> {
             child: Center(
               child: Text(
                 texts.of(QuizTextKeys.maitriseDecouvrirCompteur, {
-                  'n': _ayah - _step.start + 1,
-                  'total': _step.end - _step.start + 1,
+                  'n': current,
+                  'total': total,
                 }),
                 style: QuizTextStyles.poppins(
                   size: 14,
@@ -948,120 +991,118 @@ class _DiscoverState extends State<_Discover> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: QuizSwap(
-              id: _ayah,
-              duration: QuizMotion.turn,
-              child: ListView(
-                // Each verse starts at its top.
-                key: ValueKey('discover-$_ayah'),
-                padding: QuizLayout.padding(
-                  context,
-                  const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                  safeSides: true,
-                ),
-                children: [
-                  Text(
-                    texts.of(
-                      sounds == null
-                          ? QuizTextKeys.maitriseDecouvrirTexte
-                          : QuizTextKeys.oreilleDecouvrirTexte,
-                    ),
-                    style: QuizTextStyles.poppins(
-                      size: 14,
-                      color: c.inkSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  QuizVerseCard(
-                    key: ValueKey('verse-$ref'),
-                    surah: surah,
-                    ayah: _ayah,
-                    reference: '${widget.verses.name} · $ref',
-                    translation: catalog.translation[ref],
-                    texts: texts,
-                    audio: _audio,
-                    sound: sounds == null
-                        ? null
-                        : VerseClipChips(
-                            key: ValueKey('clips-$ref'),
-                            reference: ref,
-                            sound: sounds[_ayah]!,
-                            texts: texts,
-                            clips: widget.mastery.clips,
-                            plays: true,
+      body: SafeArea(
+        top: false,
+        child: QuizColumn(
+          maxWidth: QuizLayout.question(context),
+          padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
+          child: Column(
+            children: [
+              VerseLeafProgress(current: current, total: total),
+              const SizedBox(height: 14),
+              Expanded(
+                child: QuizLayout.isSideways(context)
+                    ? Row(
+                        spacing: 20,
+                        children: [
+                          Expanded(flex: 3, child: leaf),
+                          Expanded(
+                            flex: 2,
+                            child: SingleChildScrollView(child: controls),
                           ),
-                  ),
-                  if (note != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        texts.of(note),
-                        style: QuizTextStyles.poppins(
-                          size: 13.5,
-                          color: c.inkSecondary,
-                        ),
+                        ],
+                      )
+                    : Column(
+                        children: [
+                          Expanded(child: leaf),
+                          const SizedBox(height: 14),
+                          controls,
+                        ],
                       ),
-                    ),
-                ],
               ),
-            ),
+            ],
           ),
-          SafeArea(
-            top: false,
-            child: QuizColumn(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  QuizPrimaryButton(
-                    key: ValueKey(last ? 'discover-ready' : 'discover-next'),
-                    label: last
-                        ? ready
-                        : texts.of(QuizTextKeys.maitriseVersetSuivant),
-                    tone: last && !widget.verses.learned
-                        ? QuizButtonTone.gold
-                        : QuizButtonTone.green,
-                    onPressed: last ? _ready : () => _go(_ayah + 1),
-                  ),
-                  // Their room is kept from the first verse: the button
-                  // above must not move under the finger.
-                  if (_step.end > _step.start)
-                    Wrap(
-                      alignment: known
-                          ? WrapAlignment.spaceBetween
-                          : WrapAlignment.center,
-                      children: [
-                        Visibility.maintain(
-                          visible: _ayah > _step.start,
-                          child: QuizTextButton(
-                            key: const ValueKey('discover-previous'),
-                            label: texts.of(
-                              QuizTextKeys.maitriseVersetPrecedent,
-                            ),
-                            onPressed: () => _go(_ayah - 1),
-                          ),
-                        ),
-                        if (known)
-                          Visibility.maintain(
-                            visible: !last,
-                            child: QuizTextButton(
-                              key: const ValueKey('discover-skip'),
-                              label: ready,
-                              color: c.green,
-                              onPressed: _ready,
-                            ),
-                          ),
-                      ],
-                    ),
-                ],
-              ),
+        ),
+      ),
+    );
+  }
+
+  /// The voices of the verse, null when nothing can play them.
+  Widget? _sound() {
+    final _Verses(:texts, :sounds) = widget.verses;
+    final ref = '${_step.surah}:$_ayah';
+    if (sounds != null) {
+      return VerseClipBar(
+        key: ValueKey('clips-$ref'),
+        reference: ref,
+        sound: sounds[_ayah]!,
+        texts: texts,
+        clips: widget.mastery.clips,
+      );
+    }
+    final audio = _audio;
+    return audio == null
+        ? null
+        : VerseRecitationBar(
+            key: ValueKey('recitation-$ref'),
+            surah: _step.surah,
+            ayah: _ayah,
+            texts: texts,
+            audio: audio,
+          );
+  }
+
+  List<Widget> _buttons() {
+    final _Verses(:texts, :learned, :seen) = widget.verses;
+    final last = _ayah == _step.end;
+    final ready = texts.of(
+      learned ? QuizTextKeys.maitriseRelu : QuizTextKeys.maitrisePret,
+    );
+    return [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          // There from the first verse: the button beside it must not move
+          // under the finger.
+          if (_step.end > _step.start)
+            QuizIconButton(
+              key: const ValueKey('discover-previous'),
+              icon: Icons.arrow_back_rounded,
+              label: texts.of(QuizTextKeys.maitriseVersetPrecedent),
+              onPressed: _ayah > _step.start ? () => _go(_ayah - 1) : null,
+            ),
+          Expanded(
+            child: QuizPrimaryButton(
+              key: ValueKey(last ? 'discover-ready' : 'discover-next'),
+              label: last
+                  ? ready
+                  : texts.of(QuizTextKeys.maitriseVersetSuivant),
+              tone: last && !learned
+                  ? QuizButtonTone.gold
+                  : QuizButtonTone.green,
+              onPressed: last ? _ready : () => _go(_ayah + 1),
             ),
           ),
         ],
       ),
-    );
+      // The relief of the buttons, painted under them.
+      const SizedBox(height: 5),
+      // Shown before: no need to go through them all again.
+      if (_step.end > _step.start && seen.length == _step.verses.length)
+        // Keeps its place at the last verse, but cannot be touched or read.
+        Visibility(
+          visible: !last,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: QuizTextButton(
+            key: const ValueKey('discover-skip'),
+            label: ready,
+            color: QuizColors.of(context).green,
+            onPressed: _ready,
+          ),
+        ),
+    ];
   }
 }

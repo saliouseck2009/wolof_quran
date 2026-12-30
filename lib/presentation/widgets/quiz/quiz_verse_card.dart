@@ -138,6 +138,24 @@ class QuizVerseCard extends StatelessWidget {
   }
 }
 
+/// Recites a verse as `recitation:<surah>:<ayah>`, and says so when it cannot
+/// be heard.
+Future<void> playVerseRecitation(
+  BuildContext context,
+  ReminderAudio audio,
+  QuizTexts texts,
+  int surah,
+  int ayah,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  if (await audio.playRecitation('$surah:$ayah', surah, ayah, ayah)) return;
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(content: Text(texts.of(QuizTextKeys.epreuveSonIndisponible))),
+    );
+}
+
 /// « Écouter » and « Écouter le tafsir » of a verse, one sound at a time.
 class QuizVerseAudio extends StatefulWidget {
   const QuizVerseAudio({
@@ -168,23 +186,15 @@ class _QuizVerseAudioState extends State<QuizVerseAudio> {
 
   String get _key => '${widget.surah}:${widget.ayah}';
 
-  Future<void> _recite(bool playing) async {
-    if (playing) return widget.audio.stop();
-    final ok = await widget.audio.playRecitation(
-      _key,
-      widget.surah,
-      widget.ayah,
-      widget.ayah,
-    );
-    if (ok || !mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(widget.texts.of(QuizTextKeys.epreuveSonIndisponible)),
-        ),
-      );
-  }
+  Future<void> _recite(bool playing) => playing
+      ? widget.audio.stop()
+      : playVerseRecitation(
+          context,
+          widget.audio,
+          widget.texts,
+          widget.surah,
+          widget.ayah,
+        );
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<String?>(

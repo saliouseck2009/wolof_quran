@@ -98,6 +98,9 @@ class FakeReminderAudio implements ReminderAudio {
   ValueListenable<String?> get playing => _playing;
 
   @override
+  final ValueNotifier<double> heard = ValueNotifier(0);
+
+  @override
   Future<bool> playRecitation(String key, int surah, int start, int end) async {
     recitations.add('$surah:$start-$end');
     if (!recitationOk) return false;

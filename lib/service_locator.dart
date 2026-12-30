@@ -972,9 +972,13 @@ void _registerAfterListening() {
   locator.registerSingleton<TafsirVersePlayer>(verses);
   locator.registerLazySingleton<ReminderAudio>(
     () => DefaultReminderAudio(
-      verses: () => locator.isRegistered<QuizAudioVerseSource>()
-          ? locator<QuizAudioVerseSource>().excerpt
-          : null,
+      verses: () => (surah, start, end) async {
+        // The content of the quiz may have come since the app opened.
+        await installedQuizAudioStorage();
+        return locator.isRegistered<QuizAudioVerseSource>()
+            ? locator<QuizAudioVerseSource>().excerpt(surah, start, end)
+            : null;
+      },
       coordinator: locator<AudioCoordinator>(),
       player: locator<QuizRecitationPlayer>(),
       tafsir: verses,

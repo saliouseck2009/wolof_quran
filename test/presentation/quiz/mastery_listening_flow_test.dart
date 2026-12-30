@@ -353,6 +353,62 @@ void main() {
     expect(h.clips.playing.value, isNull);
   });
 
+  testWidgets('the voice goes on when the phone turns', (tester) async {
+    await create(tester);
+    final step = (await tester.runAsync(
+      () async => (await h.loadMastery(112)).steps.single.step,
+    ))!;
+    await open(
+      tester,
+      MasteryDiscoverPage.routeName,
+      MasteryStepArguments(step, _listening),
+    );
+    await pumpUntilFound(tester, byKey('whole:112:1'));
+    await tester.pump(const Duration(seconds: 1));
+    tester.view.physicalSize = const Size(844, 390);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      tester.getTopLeft(byKey('discover-next')).dx,
+      greaterThan(422),
+      reason: 'the buttons are beside the verse',
+    );
+    expect(h.clips.playing.value, 'whole:112:1');
+    expect(h.clips.played, ['/whole/112-1.mp3']);
+    await written(tester);
+  });
+
+  testWidgets('seen again, the last verse has one way out only', (
+    tester,
+  ) async {
+    await create(tester);
+    final step = (await tester.runAsync(() async {
+      final step = (await h.loadMastery(112)).steps.single.step;
+      await h.masteryRepository.discover([
+        for (final ayah in step.verses)
+          KnowledgeKey.verse(112, ayah, _listening),
+      ]);
+      return step;
+    }))!;
+    await open(
+      tester,
+      MasteryDiscoverPage.routeName,
+      MasteryStepArguments(step, _listening),
+    );
+    await pumpUntilFound(tester, byKey('discover-skip'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(byKey('discover-skip').hitTestable(), findsOneWidget);
+    for (var ayah = step.start; ayah < step.end; ayah++) {
+      await tester.tap(byKey('discover-next'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(byKey('discover-ready'), findsOneWidget);
+    expect(byKey('discover-skip').hitTestable(), findsNothing);
+    expect(find.semantics.byLabel('Je suis prêt'), findsOne);
+    await written(tester);
+  });
+
   testWidgets('a file that cannot be read says so', (tester) async {
     await create(tester);
     h.clips.broken = true;

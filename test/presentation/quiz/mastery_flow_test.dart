@@ -12,6 +12,7 @@ import 'package:wolof_quran/presentation/views/quiz/mastery_game_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/mastery_page.dart';
 import 'package:wolof_quran/presentation/views/quiz/medal_pages.dart';
 import 'package:wolof_quran/presentation/views/quiz/quiz_home_page.dart';
+import 'package:wolof_quran/presentation/widgets/quiz/quiz_buttons.dart';
 import 'package:wolof_quran/presentation/widgets/quiz/medal_coin.dart';
 
 import '../../support/quiz/quiz_game_harness.dart';
@@ -171,6 +172,18 @@ void main() {
       until: find.text('1 sur 6'),
     );
     final button = tester.getRect(byKey('discover-next'));
+    QuizIconButton previous() => tester.widget(byKey('discover-previous'));
+    expect(previous().onPressed, isNull);
+    await tapAndSettle(
+      tester,
+      byKey('discover-next'),
+      until: find.text('2 sur 6'),
+    );
+    await tapAndSettle(
+      tester,
+      byKey('discover-previous'),
+      until: find.text('1 sur 6'),
+    );
     for (var ayah = 1; ayah < 6; ayah++) {
       // « Verset précédent » never pushes it from under the finger.
       expect(tester.getRect(byKey('discover-next')), button);

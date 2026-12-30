@@ -18,6 +18,9 @@ abstract class ReminderAudio {
   /// null when nothing plays.
   ValueListenable<String?> get playing;
 
+  /// How much of the file that plays was heard, from 0 to 1.
+  ValueListenable<double> get heard;
+
   /// Plays verses [start] to [end] one after the other, downloading the
   /// missing ones. False when one of them cannot be had.
   Future<bool> playRecitation(String key, int surah, int start, int end);
@@ -50,10 +53,32 @@ class DefaultReminderAudio implements ReminderAudio {
   final TafsirVersePlayer tafsir;
 
   final ValueNotifier<String?> _playing = ValueNotifier(null);
+  final ValueNotifier<double> _heard = ValueNotifier(0);
+  StreamSubscription<Duration>? _position;
   QuizAudioLease? _lease;
 
   @override
   ValueListenable<String?> get playing => _playing;
+
+  @override
+  ValueListenable<double> get heard => _heard;
+
+  void _follow() {
+    _unfollow();
+    _position = player.positionStream.listen((position) {
+      final total = player.duration?.inMilliseconds ?? 0;
+      // The former sound still gives its place while this one loads.
+      if (total > 0 && player.isPlaying) {
+        _heard.value = (position.inMilliseconds / total).clamp(0.0, 1.0);
+      }
+    });
+  }
+
+  void _unfollow() {
+    unawaited(_position?.cancel());
+    _position = null;
+    _heard.value = 0;
+  }
 
   @override
   Future<bool> playRecitation(String key, int surah, int start, int end) async {
@@ -75,6 +100,7 @@ class DefaultReminderAudio implements ReminderAudio {
     if (_playing.value != 'recitation:$key') return true;
     final lease = await coordinator.requestQuizAudio();
     _lease = lease;
+    _follow();
     unawaited(_playUntilDone(lease, files.map((f) => f.path).toList()));
     return true;
   }
@@ -94,6 +120,7 @@ class DefaultReminderAudio implements ReminderAudio {
     } finally {
       if (identical(_lease, lease)) {
         _lease = null;
+        _unfollow();
         _playing.value = null;
         await player.stop();
       }
@@ -110,13 +137,18 @@ class DefaultReminderAudio implements ReminderAudio {
     await stop();
     final key = 'tafsir:$surah:$ayah';
     _playing.value = key;
+    _follow();
     final found = await tafsir.play(surah, ayah);
-    if (_playing.value == key) _playing.value = null;
+    if (_playing.value == key) {
+      _unfollow();
+      _playing.value = null;
+    }
     return found;
   }
 
   @override
   Future<void> stop() async {
+    _unfollow();
     _playing.value = null;
     final lease = _lease;
     _lease = null;

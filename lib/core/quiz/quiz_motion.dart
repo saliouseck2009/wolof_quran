@@ -3,7 +3,8 @@ import 'package:flutter/widgets.dart';
 /// The movements of the quiz, in one place: one style for every screen.
 ///
 /// Lively on the buttons and the rewards, calm on the verses: a text of
-/// the Quran only fades, whatever moves around it. Nothing that comes back
+/// the Quran only fades, whatever moves around it, but for the verses to leaf
+/// through, which are cards: the whole card moves. Nothing that comes back
 /// at each question lasts more than half a second, and a touch skips it.
 abstract final class QuizMotion {
   /// A button goes down under the finger.
@@ -27,6 +28,9 @@ abstract final class QuizMotion {
 
   /// One question leaves, the next one comes.
   static const Duration turn = Duration(milliseconds: 360);
+
+  /// A card of the verses to leaf through goes, or comes back.
+  static const Duration card = Duration(milliseconds: 420);
 
   /// What was touched opens until it is the page, then closes.
   static const Duration page = Duration(milliseconds: 320);

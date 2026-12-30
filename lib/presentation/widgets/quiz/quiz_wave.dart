@@ -7,11 +7,19 @@ import '../../../core/quiz/quiz_colors.dart';
 /// The wave of a sound, green up to where it was heard. Always the same
 /// one: it shows the time, not the voice.
 class QuizWave extends StatelessWidget {
-  const QuizWave({super.key, required this.progress, required this.height});
+  const QuizWave({
+    super.key,
+    required this.progress,
+    required this.height,
+    this.inactive,
+  });
 
   /// From 0 to 1.
   final double progress;
   final double height;
+
+  /// The part still to hear, when [QuizColors.track] is too pale around.
+  final Color? inactive;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +29,7 @@ class QuizWave extends StatelessWidget {
       painter: _WavePainter(
         progress: progress,
         active: c.green,
-        inactive: c.track,
+        inactive: inactive ?? c.track,
       ),
     );
   }
@@ -40,7 +48,8 @@ class _WavePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const count = 36;
+    // Fewer lines in a narrow place, rather than all of them squeezed.
+    final count = (size.width / 2.8).floor().clamp(1, 36);
     final gap = size.width / count;
     final paint = Paint()..strokeCap = StrokeCap.round;
     for (var i = 0; i < count; i++) {

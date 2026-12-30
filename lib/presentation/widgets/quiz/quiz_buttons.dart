@@ -8,7 +8,7 @@ enum QuizButtonTone { green, gold, success, error, revision }
 
 /// A full-width button in relief (a solid shadow under it), as in the
 /// mockups: 56 high, radius 18, the shadow drops when pressed.
-class QuizPrimaryButton extends StatefulWidget {
+class QuizPrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final QuizButtonTone tone;
@@ -23,16 +23,9 @@ class QuizPrimaryButton extends StatefulWidget {
   });
 
   @override
-  State<QuizPrimaryButton> createState() => _QuizPrimaryButtonState();
-}
-
-class _QuizPrimaryButtonState extends State<QuizPrimaryButton> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final colors = QuizColors.of(context);
-    final (background, shadow, foreground) = switch (widget.tone) {
+    final (background, shadow, foreground) = switch (tone) {
       QuizButtonTone.green => (
         colors.greenFill,
         colors.greenDark,
@@ -55,6 +48,95 @@ class _QuizPrimaryButtonState extends State<QuizPrimaryButton> {
         colors.onFill,
       ),
     };
+    return _Relief(
+      onPressed: onPressed,
+      background: background,
+      shadow: shadow,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, color: foreground, size: 22),
+            const SizedBox(width: 10),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: QuizTextStyles.poppins(
+                size: 17,
+                weight: FontWeight.w700,
+                color: foreground,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A light button in relief with only an icon, beside a
+/// [QuizPrimaryButton].
+class QuizIconButton extends StatelessWidget {
+  final IconData icon;
+
+  /// Read by a screen reader.
+  final String label;
+  final VoidCallback? onPressed;
+
+  const QuizIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = QuizColors.of(context);
+    return SizedBox(
+      width: 60,
+      child: _Relief(
+        onPressed: onPressed,
+        background: colors.surface,
+        shadow: colors.border,
+        child: Icon(
+          icon,
+          color: colors.greenInk,
+          size: 24,
+          semanticLabel: label,
+        ),
+      ),
+    );
+  }
+}
+
+class _Relief extends StatefulWidget {
+  final VoidCallback? onPressed;
+  final Color background;
+  final Color shadow;
+  final EdgeInsets padding;
+  final Widget child;
+
+  const _Relief({
+    required this.onPressed,
+    required this.background,
+    required this.shadow,
+    this.padding = EdgeInsets.zero,
+    required this.child,
+  });
+
+  @override
+  State<_Relief> createState() => _ReliefState();
+}
+
+class _ReliefState extends State<_Relief> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
     const depth = 5.0;
     final drop = _pressed ? depth - 1 : 0.0;
@@ -73,34 +155,18 @@ class _QuizPrimaryButtonState extends State<QuizPrimaryButton> {
             padding: EdgeInsets.only(top: drop),
             child: Container(
               constraints: const BoxConstraints(minHeight: 56),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: widget.padding,
               decoration: BoxDecoration(
-                color: background,
+                color: widget.background,
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: [
-                  BoxShadow(color: shadow, offset: Offset(0, depth - drop)),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (widget.icon != null) ...[
-                    Icon(widget.icon, color: foreground, size: 22),
-                    const SizedBox(width: 10),
-                  ],
-                  Flexible(
-                    child: Text(
-                      widget.label,
-                      textAlign: TextAlign.center,
-                      style: QuizTextStyles.poppins(
-                        size: 17,
-                        weight: FontWeight.w700,
-                        color: foreground,
-                      ),
-                    ),
+                  BoxShadow(
+                    color: widget.shadow,
+                    offset: Offset(0, depth - drop),
                   ),
                 ],
               ),
+              child: widget.child,
             ),
           ),
         ),

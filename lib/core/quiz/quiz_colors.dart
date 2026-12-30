@@ -210,6 +210,9 @@ class QuizColors {
   /// Days of the calendar of Mes performances (FunPerfCal).
   final PracticeColors practice;
 
+  /// A verse shown alone, like a page to leaf through.
+  final VerseLeafColors leaf;
+
   const QuizColors({
     required this.background,
     required this.listBackground,
@@ -276,6 +279,7 @@ class QuizColors {
     required this.recitTiles,
     required this.mutedCoin,
     required this.practice,
+    required this.leaf,
   });
 
   static const QuizColors light = QuizColors(
@@ -358,6 +362,14 @@ class QuizColors {
       reading: Color(0xFF7FB8AC),
       quiz: Color(0xFFE8B83A),
       none: Color(0xFFEDE9DC),
+    ),
+    leaf: VerseLeafColors(
+      paper: Color(0xFFFDFBF4),
+      under: Color(0xFFECE4CD),
+      bottom: Color(0xFFE4DABD),
+      frame: Color(0xFFB79A4B),
+      track: Color(0xFFDDDACD),
+      wave: Color(0xFFCBD8D3),
     ),
   );
 
@@ -442,6 +454,14 @@ class QuizColors {
       quiz: Color(0xFFE8B83A),
       none: Color(0xFF303C36),
     ),
+    leaf: VerseLeafColors(
+      paper: Color(0xFF1E2A25),
+      under: Color(0xFF2F3325),
+      bottom: Color(0xFF3D3B26),
+      frame: Color(0xFFB79A4B),
+      track: Color(0xFF394842),
+      wave: Color(0xFF3F5049),
+    ),
   );
 
   /// Texts and icons on the coloured fills ([greenFill], [success],
@@ -483,5 +503,33 @@ class PracticeColors {
     required this.reading,
     required this.quiz,
     required this.none,
+  });
+}
+
+/// See [QuizColors.leaf].
+@immutable
+class VerseLeafColors {
+  final Color paper;
+
+  /// The leaf just under, then the one below.
+  final Color under;
+  final Color bottom;
+
+  /// The gold lines and stars around the verse.
+  final Color frame;
+
+  /// A verse not reached yet, on [QuizColors.background].
+  final Color track;
+
+  /// The part of a sound still to hear, on [QuizColors.background].
+  final Color wave;
+
+  const VerseLeafColors({
+    required this.paper,
+    required this.under,
+    required this.bottom,
+    required this.frame,
+    required this.track,
+    required this.wave,
   });
 }

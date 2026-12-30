@@ -11,6 +11,7 @@ import 'quiz_card.dart';
 import 'quiz_text_styles.dart';
 import 'quiz_verse_card.dart';
 import 'quiz_wave.dart';
+import 'verse_sound_bar.dart';
 
 // The voice of the imam in the mastery path by ear: a verse to discover, a
 // translation to recognize, translations to choose from.
@@ -57,6 +58,26 @@ mixin _Clips<W extends StatefulWidget> on State<W> {
   }
 }
 
+/// The two sounds of a verse, and what a touch does with them.
+mixin _VerseSounds<W extends StatefulWidget> on _Clips<W> {
+  /// `67:3`.
+  String get reference;
+  VerseSound get sound;
+  QuizTexts get texts;
+
+  String get _whole => 'whole:$reference';
+  String get _wolof => 'wolof:$reference';
+
+  @override
+  bool owns(String id) => id == _whole || id == _wolof;
+
+  void _play(String id, String path) =>
+      unawaited(playVerseClip(context, clips, texts, id: id, path: path));
+
+  void _touch(String id, String path) =>
+      clips.playing.value == id ? unawaited(clips.stop()) : _play(id, path);
+}
+
 /// « Verset et traduction » and « Traduction seule » under a verse.
 class VerseClipChips extends StatefulWidget {
   const VerseClipChips({
@@ -65,7 +86,6 @@ class VerseClipChips extends StatefulWidget {
     required this.sound,
     required this.texts,
     required this.clips,
-    this.plays = false,
   });
 
   /// `67:3`.
@@ -74,37 +94,20 @@ class VerseClipChips extends StatefulWidget {
   final QuizTexts texts;
   final QuizClipPlayer clips;
 
-  /// The verse is heard as soon as it appears.
-  final bool plays;
-
   @override
   State<VerseClipChips> createState() => _VerseClipChipsState();
 }
 
-class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
+class _VerseClipChipsState extends State<VerseClipChips>
+    with _Clips, _VerseSounds {
   @override
   QuizClipPlayer get clips => widget.clips;
-
-  String get _whole => 'whole:${widget.reference}';
-  String get _wolof => 'wolof:${widget.reference}';
-
   @override
-  bool owns(String id) => id == _whole || id == _wolof;
-
+  String get reference => widget.reference;
   @override
-  void initState() {
-    super.initState();
-    final VerseSound(:whole, :wolof) = widget.sound;
-    if (widget.plays) {
-      playFirst(
-        () => whole == null ? _play(_wolof, wolof) : _play(_whole, whole),
-      );
-    }
-  }
-
-  void _play(String id, String path) => unawaited(
-    playVerseClip(context, clips, widget.texts, id: id, path: path),
-  );
+  VerseSound get sound => widget.sound;
+  @override
+  QuizTexts get texts => widget.texts;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<String?>(
@@ -114,14 +117,14 @@ class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
           QuizSoundChip(
             key: ValueKey(id),
             icon: playing == id ? Icons.stop_rounded : icon,
-            label: widget.texts.of(label),
-            onTap: () => playing == id ? clips.stop() : _play(id, path),
+            label: texts.of(label),
+            onTap: () => _touch(id, path),
           );
       return Wrap(
         spacing: 8,
         runSpacing: 8,
         children: [
-          if (widget.sound.whole case final whole?)
+          if (sound.whole case final whole?)
             chip(
               _whole,
               whole,
@@ -130,7 +133,7 @@ class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
             ),
           chip(
             _wolof,
-            widget.sound.wolof,
+            sound.wolof,
             Icons.headphones_rounded,
             QuizTextKeys.oreilleEcouterTraduction,
           ),
@@ -138,6 +141,69 @@ class _VerseClipChipsState extends State<VerseClipChips> with _Clips {
       );
     },
   );
+}
+
+/// The same two sounds under a verse shown alone, heard as soon as it
+/// appears.
+class VerseClipBar extends StatefulWidget {
+  const VerseClipBar({
+    super.key,
+    required this.reference,
+    required this.sound,
+    required this.texts,
+    required this.clips,
+  });
+
+  /// `67:3`.
+  final String reference;
+  final VerseSound sound;
+  final QuizTexts texts;
+  final QuizClipPlayer clips;
+
+  @override
+  State<VerseClipBar> createState() => _VerseClipBarState();
+}
+
+class _VerseClipBarState extends State<VerseClipBar> with _Clips, _VerseSounds {
+  @override
+  QuizClipPlayer get clips => widget.clips;
+  @override
+  String get reference => widget.reference;
+  @override
+  VerseSound get sound => widget.sound;
+  @override
+  QuizTexts get texts => widget.texts;
+
+  @override
+  void initState() {
+    super.initState();
+    final VerseSound(:whole, :wolof) = sound;
+    playFirst(
+      () => whole == null ? _play(_wolof, wolof) : _play(_whole, whole),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final VerseSound(:whole, :wolof) = sound;
+    final translation = VerseSoundAction(
+      id: _wolof,
+      label: texts.of(QuizTextKeys.oreilleEcouterTraduction),
+      onTap: () => _touch(_wolof, wolof),
+    );
+    return VerseSoundBar(
+      playing: clips.playing,
+      heard: clips.heard,
+      main: whole == null
+          ? translation
+          : VerseSoundAction(
+              id: _whole,
+              label: texts.of(QuizTextKeys.oreilleEcouterVerset),
+              onTap: () => _touch(_whole, whole),
+            ),
+      other: whole == null ? null : translation,
+    );
+  }
 }
 
 /// The translation asked about: heard at once, then as often as wanted.
