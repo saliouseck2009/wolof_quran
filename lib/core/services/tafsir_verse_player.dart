@@ -1,12 +1,35 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:just_audio/just_audio.dart';
 
+import '../../domain/entities/audio_mode.dart';
+import '../../domain/entities/ayah_audio.dart';
 import 'audio_coordinator.dart';
 import 'quiz_recitation_player.dart';
 
 /// The downloaded Wolof tafsir file of one verse.
 typedef TafsirVerseFile = ({String path, Duration? duration});
+
+/// The Wolof of a verse, without its recitation: from an archive that holds
+/// the Wolof alone, else cut from the recording of Imam Sarr, which begins
+/// with the Arabic. Null when neither is on the phone.
+///
+/// [filesOf] gives the verses of an archive as they are heard in a mode.
+Future<TafsirVerseFile?> findWolofOfVerse(
+  int ayah, {
+  required Future<List<AyahAudio>> Function(String reciterId, AudioMode mode)
+  filesOf,
+}) async {
+  for (final id in [...wolofArchiveIds, imamSarrId]) {
+    for (final audio in await filesOf(id, AudioMode.wolofOnly)) {
+      if (audio.ayahNumber == ayah && File(audio.localPath).existsSync()) {
+        return (path: audio.localPath, duration: audio.duration);
+      }
+    }
+  }
+  return null;
+}
 
 /// Plays the Wolof tafsir of one verse from the quiz (« Réécouter le verset
 /// N en wolof », « Écouter l'explication en wolof »), on the quiz player.

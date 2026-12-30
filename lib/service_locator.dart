@@ -949,23 +949,17 @@ void _registerAfterListening() {
   final verses = TafsirVersePlayer(
     // Always the voice of Imam Sarr: this player explains a verse in Wolof,
     // whoever recites the Quran in the app.
-    findFile: (surah, ayah, _) async {
-      for (final id in [imamSarrId, ...wolofArchiveIds]) {
-        final ayahs = isAutoDownloadOn()
-            ? await locator<ListeningRepository>().versesThere(
-                id,
-                surah,
-                ayahs: {ayah},
-              )
-            : await locator<AudioRepository>().getAyahAudios(id, surah);
-        for (final audio in ayahs) {
-          if (audio.ayahNumber == ayah && File(audio.localPath).existsSync()) {
-            return (path: audio.localPath, duration: audio.duration);
-          }
-        }
-      }
-      return null;
-    },
+    findFile: (surah, ayah, _) => findWolofOfVerse(
+      ayah,
+      filesOf: (id, mode) => isAutoDownloadOn()
+          ? locator<ListeningRepository>().versesThere(
+              id,
+              surah,
+              mode: mode,
+              ayahs: {ayah},
+            )
+          : locator<AudioRepository>().getAyahAudios(id, surah, mode: mode),
+    ),
     coordinator: locator<AudioCoordinator>(),
     player: locator<QuizRecitationPlayer>(),
   );
