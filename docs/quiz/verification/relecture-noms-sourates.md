@@ -1,6 +1,6 @@
 # Relecture des sens de noms de sourates (31/12/2026)
 
-Page `noms-des-sourates.html`, réponses rendues par Saliou, sans nom de relecteur : 75 questions lues, 68 justes, 6 à corriger, 1 pas sûre. Seul le français a été relu.
+Page `noms-des-sourates.html`, réponses rendues par Saliou, sans nom de relecteur : 75 questions lues, 68 justes, 6 à corriger, 1 pas sûre. Seul le français a été relu. Publié le 31/12/2026 (`20261231-9f90e910`).
 
 | Sourate | Avant | Après |
 | --- | --- | --- |

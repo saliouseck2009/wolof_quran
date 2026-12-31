@@ -10,7 +10,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 - [x] **Quiz du Ramadan choisi** le 24/12 : « Comprendre ma prière » (`PROPOSITION-RAMADAN.md`, B).
 - [x] **Ouvrir le parcours avant le 8 février** : vague 3, `maitrise` et `ma_priere` ouverts dans le contenu mis en ligne le 30/12.
-- [x] **Contenu publié** : `20261231-100f3898` (tous les jeux ouverts, traduction française de l'app), mis en ligne le 31/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
+- [x] **Contenu publié** : `20261231-9f90e910` (tous les jeux ouverts, traduction française de l'app, noms de sourates relus), mis en ligne le 31/12 par Claude Code à la demande de Saliou. À refaire seulement si le contenu change encore.
 - [ ] **Recette sur un Android et un iPhone réels**, tous les jeux ouverts, avec l'app « Quiz TEST » et `FICHE-ESSAI.md` :
   - rappel reçu à l'heure, et toucher qui ouvre la question du jour ;
   - partage d'une médaille vers WhatsApp ;
@@ -46,7 +46,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [x] **Google Play, deux clics** faits par Saliou le 30/12 : la version 20 est chez les testeurs ; confidentialité, sécurité des données et service de premier plan sont en examen.
 - [ ] **Google Play, après l'accord de Google** : cliquer « Publier » dans « Vue d'ensemble de la publication » (rien n'est publié tout seul).
-- [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), et ce que tes tests feront remonter.
+- [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), celles de la revue du code du 31/12, et ce que tes tests feront remonter.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
