@@ -63,14 +63,14 @@ void main() {
       );
     });
 
-    test('443 things to know: 140 of the stories, 303 of the surahs, none '
+    test('440 things to know: 140 of the stories, 300 of the surahs, none '
         'twice', () {
       final stories = pool.questions.where(
         (q) => q.theme == QuestionTheme.stories,
       );
       expect(stories, hasLength(140));
-      expect(pool.questions, hasLength(443));
-      expect(pool.questions.map((q) => q.key).toSet(), hasLength(443));
+      expect(pool.questions, hasLength(440));
+      expect(pool.questions.map((q) => q.key).toSet(), hasLength(440));
       // The same question under two ids would come back twice.
       final random = Random(1);
       final asked = [

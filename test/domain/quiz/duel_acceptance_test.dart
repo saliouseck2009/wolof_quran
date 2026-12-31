@@ -161,9 +161,9 @@ void main() {
         theme: QuestionTheme.surahs,
         count: 1000,
       );
-      // 303 facts, and a verse of 97 surahs.
-      expect(surahs, hasLength(400));
-      expect(surahs.map((i) => i.knowledgeKey).toSet(), hasLength(400));
+      // 300 facts, and a verse of 97 surahs.
+      expect(surahs, hasLength(397));
+      expect(surahs.map((i) => i.knowledgeKey).toSet(), hasLength(397));
     });
 
     String family(QuizItem item) => item.game == 'sourates'

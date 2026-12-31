@@ -76,10 +76,10 @@ void main() {
     await h.answer(session, correct: false);
   }
 
-  test('63 names have a meaning to find, 51 have none', () async {
+  test('60 names have a meaning to find, 54 have none', () async {
     final collection = await load();
     expect(collection.surahs, hasLength(114));
-    expect(collection.surahs.where((s) => s.meaning != null), hasLength(63));
+    expect(collection.surahs.where((s) => s.meaning != null), hasLength(60));
     final mulk = collection.of(67);
     expect((mulk.name, mulk.meaning), ('Al-Mulk', 'La royauté'));
     expect(collection.isEmpty, isTrue);
@@ -154,7 +154,7 @@ void main() {
     expect(resumed.current, after.current);
   });
 
-  test('a few trainings find the 63 meanings, and win no surah', () async {
+  test('a few trainings find the 60 meanings, and win no surah', () async {
     for (var i = 0; i < 7; i++) {
       final session = await start(i)();
       expect({

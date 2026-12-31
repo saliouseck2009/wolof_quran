@@ -12,7 +12,7 @@ enum SurahFactKind {
   /// « Quelle est la sourate numéro 67 ? »
   name,
 
-  /// « Que signifie Al-Mulk ? », for the 63 names with a clear meaning.
+  /// « Que signifie Al-Mulk ? », for the names with a clear meaning.
   meaning;
 
   /// The knowledge of this fact for [surah]. The number and the name come

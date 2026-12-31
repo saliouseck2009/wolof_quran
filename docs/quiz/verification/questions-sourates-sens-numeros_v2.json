@@ -1538,7 +1538,7 @@
         "correct": true
       },
       {
-        "fr": "Les gens",
+        "fr": "Les hommes",
         "correct": false
       },
       {
@@ -1652,7 +1652,7 @@
         "correct": false
       },
       {
-        "fr": "Les gens",
+        "fr": "Les hommes",
         "correct": false
       }
     ],
@@ -1752,7 +1752,7 @@
     },
     "choix": [
       {
-        "fr": "La grande nouvelle",
+        "fr": "La nouvelle",
         "correct": false
       },
       {
@@ -2088,7 +2088,7 @@
         "correct": false
       },
       {
-        "fr": "La grande nouvelle",
+        "fr": "La nouvelle",
         "correct": false
       }
     ],
@@ -3184,7 +3184,7 @@
         "correct": false
       },
       {
-        "fr": "La victoire",
+        "fr": "La victoire éclatante",
         "correct": true
       },
       {
@@ -3193,7 +3193,7 @@
       }
     ],
     "explication": {
-      "fr": "Al-Fath (sourate 48) signifie « la victoire »."
+      "fr": "Al-Fath (sourate 48) signifie « la victoire éclatante »."
     },
     "lien": {
       "surah": 48,
@@ -3231,7 +3231,7 @@
     "theme": "sourates-sens",
     "niveau": 1,
     "question": {
-      "fr": "Quel titre de sourate correspond ici à « La victoire » ?"
+      "fr": "Quel titre de sourate correspond ici à « La victoire éclatante » ?"
     },
     "choix": [
       {
@@ -3248,7 +3248,7 @@
       }
     ],
     "explication": {
-      "fr": "Al-Fath (sourate 48) signifie « la victoire »."
+      "fr": "Al-Fath (sourate 48) signifie « la victoire éclatante »."
     },
     "lien": {
       "surah": 48,
@@ -3516,7 +3516,7 @@
         "correct": false
       },
       {
-        "fr": "Le tremblement de terre",
+        "fr": "La secousse",
         "correct": false
       }
     ],
@@ -4166,7 +4166,7 @@
         "correct": true
       },
       {
-        "fr": "La victoire",
+        "fr": "La victoire éclatante",
         "correct": false
       },
       {
@@ -4594,7 +4594,7 @@
     },
     "choix": [
       {
-        "fr": "La victoire",
+        "fr": "La victoire éclatante",
         "correct": false
       },
       {
@@ -4922,7 +4922,7 @@
         "correct": false
       },
       {
-        "fr": "La victoire",
+        "fr": "La victoire éclatante",
         "correct": false
       },
       {
@@ -5030,7 +5030,7 @@
         "correct": false
       },
       {
-        "fr": "La grande nouvelle",
+        "fr": "La nouvelle",
         "correct": true
       },
       {
@@ -5039,7 +5039,7 @@
       }
     ],
     "explication": {
-      "fr": "An-Naba (sourate 78) signifie « la grande nouvelle »."
+      "fr": "An-Naba (sourate 78) signifie « la nouvelle »."
     },
     "lien": {
       "surah": 78,
@@ -5077,7 +5077,7 @@
     "theme": "sourates-sens",
     "niveau": 1,
     "question": {
-      "fr": "Quelle sourate porte le nom suivant : « La grande nouvelle » ?"
+      "fr": "Quelle sourate porte le nom suivant : « La nouvelle » ?"
     },
     "choix": [
       {
@@ -5094,7 +5094,7 @@
       }
     ],
     "explication": {
-      "fr": "An-Naba (sourate 78) signifie « la grande nouvelle »."
+      "fr": "An-Naba (sourate 78) signifie « la nouvelle »."
     },
     "lien": {
       "surah": 78,
@@ -6108,7 +6108,7 @@
     },
     "choix": [
       {
-        "fr": "Le tremblement de terre",
+        "fr": "La secousse",
         "correct": true
       },
       {
@@ -6121,7 +6121,7 @@
       }
     ],
     "explication": {
-      "fr": "Az-Zalzala (sourate 99) signifie « le tremblement de terre »."
+      "fr": "Az-Zalzala (sourate 99) signifie « la secousse »."
     },
     "lien": {
       "surah": 99,
@@ -6158,7 +6158,7 @@
     "theme": "sourates-sens",
     "niveau": 2,
     "question": {
-      "fr": "Quelle sourate porte le nom suivant : « Le tremblement de terre » ?"
+      "fr": "Quelle sourate porte le nom suivant : « La secousse » ?"
     },
     "choix": [
       {
@@ -6175,7 +6175,7 @@
       }
     ],
     "explication": {
-      "fr": "Az-Zalzala (sourate 99) signifie « le tremblement de terre »."
+      "fr": "Az-Zalzala (sourate 99) signifie « la secousse »."
     },
     "lien": {
       "surah": 99,
@@ -6220,7 +6220,7 @@
         "correct": false
       },
       {
-        "fr": "Les gens",
+        "fr": "Les hommes",
         "correct": false
       },
       {
@@ -6784,12 +6784,12 @@
         "correct": false
       },
       {
-        "fr": "Les gens",
+        "fr": "Les hommes",
         "correct": true
       }
     ],
     "explication": {
-      "fr": "An-Nas (sourate 114) signifie « les gens »."
+      "fr": "An-Nas (sourate 114) signifie « les hommes »."
     },
     "lien": {
       "surah": 114,
@@ -6826,7 +6826,7 @@
     "theme": "sourates-sens",
     "niveau": 1,
     "question": {
-      "fr": "Quelle sourate porte le nom suivant : « Les gens » ?"
+      "fr": "Quelle sourate porte le nom suivant : « Les hommes » ?"
     },
     "choix": [
       {
@@ -6843,7 +6843,7 @@
       }
     ],
     "explication": {
-      "fr": "An-Nas (sourate 114) signifie « les gens »."
+      "fr": "An-Nas (sourate 114) signifie « les hommes »."
     },
     "lien": {
       "surah": 114,

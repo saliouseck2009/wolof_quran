@@ -46,7 +46,7 @@ void main() {
 
   for (final (theme, total) in [
     (QuestionTheme.stories, 132),
-    (QuestionTheme.surahs, 400),
+    (QuestionTheme.surahs, 397),
   ]) {
     testWidgets('every question of ${theme.id} fits, then its result', (
       tester,

@@ -101,7 +101,7 @@ void main() {
       'invocations',
     ]);
     expect(content.withdrawals, contains('musa-MS13-v2'));
-    expect(content.withdrawals, hasLength(5));
+    expect(content.withdrawals, hasLength(11));
     expect(await store.readCurrent(), content);
 
     final manifest = _distManifest();

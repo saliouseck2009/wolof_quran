@@ -416,7 +416,7 @@ void main() {
 
   for (final (theme, total) in [
     (QuestionTheme.stories, 132),
-    (QuestionTheme.surahs, 400),
+    (QuestionTheme.surahs, 397),
   ]) {
     testWidgets('every question of ${theme.id} fits or scrolls at 320 x 640 '
         'with text x2', (tester) async {

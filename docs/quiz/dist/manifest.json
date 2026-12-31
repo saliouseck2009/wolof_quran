@@ -1,13 +1,19 @@
 {
  "schema": 1,
- "genere_le": "2026-12-31T11:51:34",
+ "genere_le": "2026-12-31T12:51:46",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
   "adam-AD04-v2",
   "musa-MS13-v2",
   "luqman-L03-v2",
-  "luqman-L10-v2"
+  "luqman-L10-v2",
+  "sens-007-v1",
+  "sens-007-v2",
+  "sens-046-v1",
+  "sens-046-v2",
+  "sens-052-v1",
+  "sens-052-v2"
  ],
  "packs": [
   {
@@ -39,11 +45,11 @@
   },
   {
    "id": "sourates",
-   "version": "c613fc6b3b16",
-   "fichier": "packs/sourates-c613fc6b3b16.json.gz",
-   "sha256_json": "c613fc6b3b1687967f86bca9477850cb0cd597ad731922b8cd99ddeffc9880d7",
-   "octets_gz": 21268,
-   "octets_json": 219187,
+   "version": "699394c63659",
+   "fichier": "packs/sourates-699394c63659.json.gz",
+   "sha256_json": "699394c636594b0c9fbaf25722ee6bc5b9033e71672fdbbbc45c1088f9ae5cfe",
+   "octets_gz": 21263,
+   "octets_json": 219180,
    "requis_des_vague": 1
   },
   {
@@ -101,5 +107,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261231-100f3898"
+ "version_contenu": "20261231-9f90e910"
 }

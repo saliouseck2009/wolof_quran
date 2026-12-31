@@ -88,7 +88,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 
 | Jeu | À faire avant | Dans `regles.json` |
 | --- | --- | --- |
-| Collection, Défi, Duel | Relire les 63 sens de noms et les 12 questions générales : page `noms-des-sourates.html` (numéros et noms contrôlés par script) | vague 3 dans `vagues_actives`, puis `collection`, `defi`, `duel` |
+| Collection, Défi, Duel | Relu le 31/12 (63 sens de noms, 12 questions générales) : voir `verification/relecture-noms-sourates.md` | vague 3 dans `vagues_actives`, puis `collection`, `defi`, `duel` |
 | Parcours de maîtrise (remplace l'épreuve, à ne plus ouvrir) | Recette sur appareil | vague 3, `maitrise`, et `ma_priere` pour l'objectif du Ramadan |
 | Maîtrise à l'oreille, en wolof | L'avoir écoutée sur téléphone | `oreille`, avec `maitrise` ouverte |
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
