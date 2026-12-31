@@ -953,6 +953,18 @@ Deux demandes du même jour, codées ensemble parce qu'elles touchent la même p
 - Mushaf : le numéro de page se touche, avec la même petite flèche que l'objectif.
 - Première ouverture du quiz : l'écran restait figé 3,7 s (Galaxy) avant le rond de chargement. Les packs se lisent maintenant dans un isolate (`QuizContentStore.parsePack`), et la comparaison des traductions du pack `epreuve` ne passe plus par une expression régulière sur chaque texte. **Une fonction de lecture d'un pack ne doit garder que des données simples** : elle est envoyée à l'isolate.
 
+## L'arabe des rappels, dessiné comme le Coran de l'app (31/12)
+
+Le texte des rappels et des invocations (quran.com) n'écrit pas trois signes avec les mêmes caractères que le package `quran`, pour lequel la police Hafs est faite :
+
+- **lettre muette** (U+06DF) : la police dessinait un gros rond (202 rappels, 15 invocations) ;
+- **soukoun** (U+0652) : la police dessinait le petit cercle de la lettre muette, sur presque toutes les cartes ;
+- **double voyelle suivie du petit mîm** (57 mots) : les deux signes se superposaient.
+
+`hafsText` (`lib/core/helpers/hafs_text.dart`) les convertit **à l'affichage seulement** ; le texte enregistré ne change pas. **Tout nouvel écran qui montre l'arabe d'un `ReminderCard` passe par `ReminderArabic` ou `hafsText`.** `hafs_text_test.dart` compare les 564 cartes au Coran du package, signe par signe : aucune différence. Reste une différence admise : le package distingue deux formes de double voyelle (selon la lettre qui suit), le texte des rappels n'en a qu'une.
+
+Même défaut de soukoun pour la basmala en haut des sourates (`quran.basmala`) et pour l'exemple du réglage de la taille du texte (écrit à la main) : les deux montrent maintenant le verset 1:1 du package. **Ne pas afficher `quran.basmala` avec la police Hafs.**
+
 ## Cinq défauts trouvés par une revue du code (31/12)
 
 Revue faite par un autre agent, vérifiée puis corrigée à la demande de Saliou. Chaque défaut de l'app a son test, qui échoue sans la correction.

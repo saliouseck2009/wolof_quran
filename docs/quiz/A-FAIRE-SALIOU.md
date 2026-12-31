@@ -46,7 +46,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [x] **Google Play, deux clics** faits par Saliou le 30/12 : la version 20 est chez les testeurs ; confidentialité, sécurité des données et service de premier plan sont en examen.
 - [ ] **Google Play, après l'accord de Google** : cliquer « Publier » dans « Vue d'ensemble de la publication » (rien n'est publié tout seul).
-- [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), celles de la revue du code du 31/12, et ce que tes tests feront remonter.
+- [ ] **Nouvelle version avant l'essai du 11 janvier** (numéro 22 pour Android et iPhone) : elle contiendra les deux corrections du 30/12 au soir, absentes des versions 20 et 21 (icône de la notification, qui était un carré vide ; verset du jour ouvert dans la traduction choisie), celles de la revue du code du 31/12, l'arabe des rappels, la basmala en haut des sourates, et ce que tes tests feront remonter.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
 - [x] **Corrigé dans la 20** : quand l'app est en arabe, le point final des traductions en français ou en anglais s'affichait au début de la ligne. Ne pas envoyer la 19.
@@ -82,7 +82,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Traduction française du quiz et des rappels (31/12, décision de Saliou)** : c'est maintenant celle de la lecture du Coran dans l'app (package `quran`), copiée lettre pour lettre. Les 279 fautes de frappe de l'ancienne copie (Quran.ai) disparaissent avec elle. **Publié le 31/12.** L'édition de l'app a elle aussi environ 25 versets avec une faute de frappe, déjà visibles dans la lecture : liste dans `verification/comparaison-textes-package-quran.md`. Les 71 invocations avaient été relues avec l'ancien texte français : les revoir avant de les ouvrir.
 
-**Défaut trouvé le 30/12, à corriger avant d'ouvrir les rappels et les invocations** : la police Hafs dessine un gros rond pour le signe U+06DF (lettre muette), présent dans l'arabe de leurs contenus. Le texte est juste, seul l'affichage est faux. Le Coran du package `quran` n'a pas ce défaut.
+**Défaut trouvé le 30/12, corrigé dans l'app le 31/12** : la police dessinait un gros rond pour la lettre muette dans l'arabe des rappels et des invocations, et confondait deux autres signes. L'arabe s'affiche maintenant comme dans le Coran de l'app ; le texte enregistré n'a pas changé. **Ouvrir les rappels et les invocations seulement quand la version 22 est sortie** : les versions 20 et 21 ont encore le défaut.
 
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 

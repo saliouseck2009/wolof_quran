@@ -74,6 +74,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 31/12/2026 · Claude Code (Opus 5.6) · l'arabe des rappels, et « Quiz TEST » de 16 h 14
+
+- **L'arabe des rappels et des invocations s'affiche comme le Coran de l'app** : journal, « L'arabe des rappels, dessiné comme le Coran de l'app ». Affichage seulement. Pour la version 22, avant d'ouvrir ces deux contenus.
+- **Basmala en haut des sourates et exemple de la taille du texte** : même défaut de soukoun, corrigé après la « Quiz TEST » de 16 h 14, qui ne l'a donc pas.
+- **« Quiz TEST » de 16 h 14 est sur l'iPhone 13 et le Galaxy A16**, avec cela et les cinq corrections ci-dessous. Cahier : `z9` (la voix en wolof s'arrête, vérifié sur le Galaxy) et `z10` (arabe des rappels, vérifié sur l'émulateur). Elle lit maintenant la liste des récitateurs en ligne.
+- Suite verte (2736 tests, un délai dépassé réussi seul), analyse sans remarque. Commité le 31/12 à la demande de Saliou, pas poussé. Prochaine étape : les essais de Saliou, puis la version 22.
+
 ### 31/12/2026 · Claude Code (Opus 5.6) · cinq défauts d'une revue du code
 
 - Corrigés, chacun avec son contrôle : journal, « Cinq défauts trouvés par une revue du code ». Analyse sans remarque, suite verte (2732 tests). Pas essayé sur un téléphone.

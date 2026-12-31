@@ -74,7 +74,7 @@ footer ul{margin:8px 0 22px;max-width:70ch}
 <body>
 <header><div class="in">
   <h1>Cahier de test</h1>
-  <p>App « Quiz TEST » du 30 décembre, 11 h 56, sur l'iPhone et sur l'Android, avec tes nouvelles remarques corrigées. Elle est à côté de Coran Wolof et ne touche pas à ses données.</p>
+  <p>App « Quiz TEST » du 31 décembre, 16 h 14, sur l'iPhone et sur l'Android, avec les cinq corrections de la revue du code et l'arabe des rappels. Elle est à côté de Coran Wolof et ne touche pas à ses données.</p>
   <p>Les essais essentiels : <span id="short"></span>.</p>
   <p>Pour chaque test : prépare, fais les étapes, puis compare avec « Ça marche si ». Touche « Ça marche » ou « Problème ». En cas de doute, touche « Problème » et écris ce que tu as vu, même en deux mots.</p>
   <p>« Sourates » rouvre maintenant la sourate que tu lisais. Quand un test te demande d'en ouvrir une autre, touche d'abord l'icône de liste, en haut de la page.</p>
@@ -123,7 +123,9 @@ footer ul{margin:8px 0 22px;max-width:70ch}
 {
 // id, minutes, essential (1) or not (0), title, what it is for, what to prepare, steps, what must be seen, what is a problem, phone when only one
 const S=[
-['remarques',"Tes remarques des 29 et 30 décembre","Ce que tu as demandé après tes essais. À regarder en premier : celle du haut est nouvelle.",[
+['remarques',"Tes remarques des 29 et 30 décembre","Ce que tu as demandé après tes essais. À regarder en premier : les trois du haut.",[
+ ['z10',1,1,"L'arabe des rappels","Un gros rond remplaçait un petit signe, sur beaucoup de cartes.","",["Accueil, « Ton rappel du jour ».","Glisse vers le haut une dizaine de fois en regardant l'arabe.","En haut, touche « Invocations » et ouvre deux ou trois cartes."],["Aucun gros rond dans l'arabe, et aucun signe posé sur un autre.","L'écriture est la même que dans la lecture du Coran."],"un signe te paraît faux. Note la référence, par exemple 72:18."],
+ ['z9',1,1,"La voix s'arrête vraiment","La voix en wolof pouvait démarrer après la fermeture de la page.","Avoir le wolof de la sourate 65 sur le téléphone. Monte le son.",["« Quiz », « Les 114 sourates », touche la case 65, puis « Apprendre ses versets » (ou « Continuer d'apprendre »).","Touche « En lisant », puis la ligne « Étape 1 ».","Touche « Écouter l'explication en wolof », puis tout de suite la flèche de retour.","Attends cinq secondes. Recommence deux fois, de plus en plus vite."],["Aucune voix ne commence une fois la page fermée.","Si tu restes sur la page, la voix se fait bien entendre."],"une voix commence alors que la page est fermée."],
  ['z8',1,1,"Le quiz s'ouvre sans se figer","L'écran restait bloqué plusieurs secondes à la première ouverture.","Ferme complètement l'app : fais-la glisser hors des applications récentes.",["Ouvre « Quiz TEST » et attends l'accueil.","Touche « Quiz ».","Recommence une deuxième fois, en refermant l'app avant."],["La page du quiz s'ouvre tout de suite, avec un rond qui tourne.","L'accueil du quiz arrive une à trois secondes après."],"l'écran se fige, ou le rond ne tourne pas."],
  ['z5',2,1,"L'explication en wolof seulement","Le bouton jouait l'arabe et le wolof ensemble, avec la voix de l'imam Sarr. Il ne doit donner que le wolof.","Avoir le wolof de la sourate 65 sur le téléphone. Sinon, le bouton n'apparaît pas : fais d'abord « Tourner le téléphone pendant la voix ».",["« Quiz », « Les 114 sourates », touche la case 65, puis « Apprendre ses versets ».","Touche « En lisant », puis la ligne « Étape 1 ».","Touche le rond vert et écoute un peu la récitation.","Touche « Écouter l'explication en wolof »."],["La voix commence tout de suite en wolof, sans l'arabe du verset.","La récitation s'arrête : jamais deux voix ensemble."],"tu entends encore l'arabe avant le wolof. Dis quelle sourate et quel verset."],
  ['z6',2,1,"Le rappel à ton heure","Tu n'es plus limité aux trois moments.","À faire avant de répondre à la question du jour. Sinon, le rappel n'arrive que demain : c'est normal.",["Accueil, « Quiz », la roue en haut, puis « Moment ».","Touche « Une autre heure » et choisis une heure, dans dix minutes par exemple.","Touche « Enregistrer », puis ferme l'app."],["L'heure choisie s'affiche dans les réglages, à la ligne « Moment ».","Le rappel arrive à cette heure. Sur Android, il peut avoir jusqu'à une heure de retard."],"rien n'arrive, ou l'heure n'est pas gardée."],
@@ -395,7 +397,7 @@ $('board').onclick=e=>{const a=e.target.closest('a');if(a&&$(a.hash.slice(1)).hi
 
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 function text(){
-  const out=['Cahier de test, app « Quiz TEST » du 30 décembre, 11 h 56'];
+  const out=['Cahier de test, app « Quiz TEST » du 31 décembre, 16 h 14'];
   for(const p in PH){
     const l=tests.filter(t=>!t.only||t.only===p),by=k=>l.filter(t=>at(p,t.id).etat===k);
     out.push('',PH[p].toUpperCase()+' : '+by('ok').length+' ça marche, '+pl(by('ko').length,'problème')+', '+pl(by('non').length,'passé')+', '+l.filter(t=>!at(p,t.id).etat).length+' à faire');
