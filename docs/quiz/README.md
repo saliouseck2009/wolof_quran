@@ -62,13 +62,13 @@ Crée des pages dans `build/relecture/`, à ouvrir sur un téléphone ou un ordi
 | `epreuve` | `juz-amma/`, `juz-01-29/`, `sourates-longues/` (114 fichiers `epreuve_s{N}.json`), `textes/hamidullah-fr-app.json` | 11 284 questions en références, avec la traduction française des versets cités (`textes_fr`) ; l'arabe vient du package `quran` de l'app |
 | `devine` | `devine/devine-extraits.json` | 335 extraits (facile, moyen, difficile) |
 | `memorisation` | `devine/index-versets.json` | Index des 6 236 versets (juz, hizb, quart, page, versets semblables) |
-| `rappels` | `rappels/rappels_v2.json` | 493 cartes de rappels |
-| `invocations` | `rappels/duaas_v2.json` | 71 invocations du Coran |
+| `rappels` | `rappels/rappels_v2.json` | 490 cartes de rappels, avec leur texte arabe et français |
+| `invocations` | `rappels/duaas_v2.json` | 55 invocations du Coran, avec leur texte arabe et français |
 | `audio` | `audio/lots.json`, `audio/husary-tailles.json` | Lots à télécharger, taille de chaque MP3 |
 
-Le tout fait environ 0,73 Mo compressé (dont 0,42 Mo pour l'épreuve, à cause de sa traduction française) ; la première version publique (récits, sourates, règles, textes) en demande moins de 0,1 Mo. Le nom d'un pack contient son empreinte (`recits-<hash>.json.gz`) : un pack inchangé n'est pas retéléchargé. `manifest.json` donne la version du contenu, la version minimale de l'app, la liste des packs (fichier, SHA-256, taille) et les retraits.
+Le tout fait environ 0,87 Mo compressé (dont 0,45 Mo pour l'épreuve, à cause de sa traduction française) ; la première version publique (récits, sourates, règles, textes) en demande environ 0,14 Mo. Le nom d'un pack contient son empreinte (`recits-<hash>.json.gz`) : un pack inchangé n'est pas retéléchargé. `manifest.json` donne la version du contenu, la version minimale de l'app, la liste des packs (fichier, SHA-256, taille) et les retraits.
 
-L'arabe des versets n'est jamais publié : l'app le lit dans le package `quran` à partir de la référence (`sourate:verset`). Le français, le même que dans la lecture du Coran, est publié dans `textes_fr` des packs `recits` et `epreuve`. Le `sha256_json` du manifeste est l'empreinte du JSON décompressé, pas du fichier `.gz`.
+L'arabe des versets du quiz n'est pas publié : l'app le lit dans le package `quran` à partir de la référence (`sourate:verset`). Seules les cartes des packs `rappels` et `invocations` contiennent leur texte arabe, repris de Quran.ai (voir [`provenance-textes-sacres.md`](../provenance-textes-sacres.md)). Le français, le même que dans la lecture du Coran, est publié dans `textes_fr` des packs `recits` et `epreuve`, et dans les cartes elles-mêmes. Le `sha256_json` du manifeste est l'empreinte du JSON décompressé, pas du fichier `.gz`.
 
 ## Carte du dossier
 

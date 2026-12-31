@@ -133,9 +133,8 @@ joué par l'application :
 - lecteur général : les voix autres qu'Imam Sarr sont décrites par un catalogue
   reçu de Quran Foundation, avec les adresses et versions contrôlées par
   l'application ;
-- ancien crédit encore présent dans `README.md` : Abdallah Basfar / EveryAyah
-  / Islamic Network. Il est historique : `docs/quiz/README.md` précise que ce
-  choix a été abandonné le 28 décembre et que le code actuel utilise Husary.
+- ancien choix pour le quiz : Abdallah Basfar / EveryAyah / Islamic Network,
+  abandonné le 28 décembre 2026.
 
 ## Fichiers et points d'entrée vérifiés
 
@@ -153,7 +152,7 @@ joué par l'application :
 - `docs/quiz/tools/build_content.py` et `docs/quiz/tools/traduction_app.py` :
   chaîne de publication des packs et copie de la traduction ;
 - `test/data/quiz/sourced_texts_test.dart` : contrôle des textes copiés ;
-- `README.md` : crédits Tanzil, Hamidullah, Imam Sarr et ancien crédit Basfar.
+- `README.md` : crédits Tanzil, Hamidullah, Imam Sarr et Al-Husary.
 
 ## Bilan de fiabilité
 

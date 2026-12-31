@@ -22,8 +22,9 @@ Le quiz (question du jour, récits des prophètes, Devine la sourate, révision,
 
 - Texte du Coran : [Tanzil](https://tanzil.net/docs/tanzil_project) ([qui utilise Tanzil](https://tanzil.net/docs/who_is_using_tanzil)) ; [quran_text.dart](https://github.com/aqeelshamz/quran/blob/main/lib/quran_text.dart)
 - Tafsir audio en wolof : Imam Assane Sarr, Sénégal, Dakar, Mosquée Saad Ibn Abī Waqqas, unité 21
-- Traduction française (quiz) : Muhammad Hamidullah
-- Récitation (quiz) : Abdallah Basfar, via [EveryAyah](https://everyayah.com) et [Islamic Network](https://alquran.cloud/cdn)
+- Texte arabe des rappels et des invocations : [Quran.ai](https://quran.ai), édition Uthmani Hafs
+- Traduction française (lecture, quiz, rappels et invocations) : Muhammad Hamidullah, du package [quran](https://github.com/aqeelshamz/quran)
+- Récitation (quiz) : Mahmoud Khalil Al-Husary, via [Quran Foundation](https://quran.foundation)
 
 ## Contact
 
