@@ -1,6 +1,6 @@
 # Décisions sur les rappels
 
-Réponses rendues par la page `decisions-rappels.html` (`docs/quiz/tools/relecture_decisions.py`). Rien n'est publié.
+Réponses rendues par la page `decisions-rappels.html` (`docs/quiz/tools/relecture_decisions.py`). Contenu publié le 31/12/2026 (`20261231-100f3898`) ; les rappels restent fermés dans l'app.
 
 ## Reçu le 31/12/2026 : 27 décisions sur 197, il en reste 170
 
