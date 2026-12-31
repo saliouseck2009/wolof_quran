@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rappels : décisions à prendre</title>
+<title>%TITRE%</title>
 <style>
 @font-face { font-family: Hafs; src: url(data:font/ttf;base64,%POLICE%); }
 :root { --fond:#f8f4ea; --carte:#fff; --encre:#1f2a28; --gris:#5c6866; --trait:#dfe3e0; --vert:#00695c; --vert-clair:#dcebe7; --or:#8a5a00; --rouge:#b3392b; color-scheme: light dark; }
@@ -32,13 +32,14 @@ textarea, input { font:inherit; width:100%; padding:10px 12px; border-radius:12p
 textarea { margin-top:10px; min-height:76px; }
 label { display:block; margin:12px 0 4px; font-weight:600; }
 [hidden] { display:none !important; }
-.parties { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.parties { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; }
 .parties button { min-height:52px; padding:4px 2px; border-radius:12px; font-size:14px; line-height:1.25; }
 .parties small { display:block; font-size:13px; font-weight:400; }
 .barre div.parties { display:grid; gap:6px; padding:8px 10px; }
 .decision { border-top:1px solid var(--trait); margin-top:14px; padding-top:12px; }
 .decision h3 { font-size:15px; margin:0 0 4px; color:var(--gris); font-weight:600; }
 .propose { background:var(--vert-clair); border-radius:12px; padding:10px 12px; margin:8px 0; font-weight:600; }
+.propose small { display:block; font-weight:400; color:var(--gris); }
 .pourquoi { color:var(--gris); font-size:15px; }
 a { color:var(--vert); }
 details summary { color:var(--vert); padding:8px 0; cursor:pointer; }
@@ -47,9 +48,8 @@ details summary { color:var(--vert); padding:8px 0; cursor:pointer; }
 <body>
 <header>
   <p class="ref">Coran Wolof, relecture</p>
-  <h1>Rappels&nbsp;: décisions à prendre</h1>
-  <p>L’app montrera chaque jour un rappel&nbsp;: un titre et un verset. Une IA a relu les rappels et propose des changements. <strong>C’est vous qui décidez.</strong></p>
-  <p>Touchez une réponse sous chaque proposition. Avec «&nbsp;Autre&nbsp;», vous écrivez ce que vous préférez, ou votre doute. Si un rappel ne doit pas être montré, écrivez-le aussi là.</p>
+  <h1>%TITRE%</h1>
+%INTRO%
   <p>Vous pouvez vous arrêter quand vous voulez. À la fin, touchez «&nbsp;Envoyer mes décisions&nbsp;».</p>
   <label for="nom">Votre prénom (facultatif)</label>
   <input id="nom" autocomplete="given-name">
@@ -71,7 +71,8 @@ details summary { color:var(--vert); padding:8px 0; cursor:pointer; }
 </footer>
 <script>
 const parties = %DONNEES%;
-const cle = 'decisions-rappels-1';
+const cle = '%CLE%';
+const auteurs = { 14: 'Ibn Kathir (arabe)', 90: 'Al-Qurtubi (arabe)', 91: 'As-Sa’di (arabe)', 169: 'Ibn Kathir (anglais)' };
 const $ = (id) => document.getElementById(id);
 let reponses = {};
 let garde = true;
@@ -111,7 +112,13 @@ function blocDecision(item, d, apres) {
   e.append(balise('h3', '', d.nom));
   if (d.champ === 'genre') e.append(balise('p', '', 'Actuel : ' + d.actuel));
   if (d.propose) e.append(balise('p', 'propose', d.propose));
+  for (const [nom, texte] of d.propositions || []) {
+    const p = balise('p', 'propose');
+    p.append(balise('small', '', nom), texte);
+    e.append(p);
+  }
   e.append(balise('p', 'pourquoi', 'Pourquoi : ' + d.raison));
+  if (d.conseil) e.append(balise('p', 'juste', 'Mon conseil : ' + d.conseil));
   const avis = balise('div', 'avis');
   const mot = balise('textarea');
   mot.placeholder = 'Ce que vous préférez, ou votre doute';
@@ -148,9 +155,10 @@ function carte(item, n) {
   e.append(...item.decisions.map((d) => blocDecision(item, d, apres)));
   if (item.liens.length) {
     const bloc = balise('details');
-    bloc.append(balise('summary', '', 'Lire Ibn Kathir (en ligne)'));
+    bloc.append(balise('summary', '', 'Lire les commentaires (en ligne)'));
     for (const l of item.liens) {
-      const a = balise('a', '', 'Verset ' + l.split('/')[3]);
+      const [, , , verset, , livre] = l.split('/');
+      const a = balise('a', '', (auteurs[livre] || 'Ibn Kathir') + ', verset ' + verset);
       Object.assign(a, { href: l, target: '_blank', rel: 'noopener' });
       const p = balise('p'); p.append(a); bloc.append(p);
     }
@@ -191,7 +199,7 @@ $('nom').oninput = () => { reponses._nom = $('nom').value; noter(); };
 ouvrir(0, false);
 
 function texte() {
-  const lignes = ['Décisions sur les rappels', 'Par : ' + (reponses._nom || 'sans nom')];
+  const lignes = ['%ENTETE%', 'Par : ' + (reponses._nom || 'sans nom')];
   let vides = 0;
   for (const p of parties) {
     const parChoix = {};

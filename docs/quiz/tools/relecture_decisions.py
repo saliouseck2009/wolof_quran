@@ -98,20 +98,32 @@ def items():
     return parts
 
 
-def main():
-    parts = items()
-    data = [{'court': short, 'nom': name, 'aide': ask, 'items': part}
-            for (short, name, ask), part in zip(PARTS, parts) if part]
-    text = french_spaces(json.dumps(data, ensure_ascii=False,
+def write_page(out, parts, title, intro, key, heading):
+    text = french_spaces(json.dumps(parts, ensure_ascii=False,
                                     separators=(',', ':'))).replace('<', '\\u003c')
     page = Path(__file__).with_name('relecture_decisions.html').read_text('utf-8')
     font = base64.b64encode(FONT.read_bytes()).decode()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page.replace('%POLICE%', font).replace('%DONNEES%', text), 'utf-8')
-    for part in data:
-        print(len(part['items']), 'rappels,',
+    for mark, value in (('%TITRE%', title), ('%INTRO%', intro), ('%CLE%', key),
+                        ('%ENTETE%', heading), ('%POLICE%', font), ('%DONNEES%', text)):
+        assert mark in page, mark
+        page = page.replace(mark, value)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, 'utf-8')
+    for part in parts:
+        print(len(part['items']), 'cartes,',
               sum(len(i['decisions']) for i in part['items']), 'décisions :', part['nom'])
-    print(OUT)
+    print(out)
+
+
+INTRO = """  <p>L’app montrera chaque jour un rappel&nbsp;: un titre et un verset. Une IA a relu les rappels et propose des changements. <strong>C’est vous qui décidez.</strong></p>
+  <p>Touchez une réponse sous chaque proposition. Avec «&nbsp;Autre&nbsp;», vous écrivez ce que vous préférez, ou votre doute. Si un rappel ne doit pas être montré, écrivez-le aussi là.</p>"""
+
+
+def main():
+    data = [{'court': short, 'nom': name, 'aide': ask, 'items': part}
+            for (short, name, ask), part in zip(PARTS, items()) if part]
+    write_page(OUT, data, 'Rappels\u00a0: décisions à prendre', INTRO,
+               'decisions-rappels-1', 'Décisions sur les rappels')
 
 
 if __name__ == '__main__':

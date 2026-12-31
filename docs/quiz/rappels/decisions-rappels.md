@@ -25,3 +25,13 @@ Saliou a demandé d'utiliser partout la traduction de l'app. Le français de tou
 ## 31/12/2026, suite : un second agent
 
 Saliou préfère confier la vérification à un agent qui a accès à une documentation islamique. Dossier : `python3 docs/quiz/tools/dossier_decisions.py`, qui crée `build/verification-islamique.zip` (166 points sur 156 rappels, et les 71 invocations). L'agent rend `resultats-rappels.json`, `resultats-invocations.json` et `RAPPORT.md` ; Saliou donne l'accord final, puis Claude Code applique.
+
+## Réponses du second agent (31/12/2026)
+
+Réponses gardées dans `docs/quiz/verification/seconde-relecture/`. Contrôle : dossier de départ intact, 166 points sur 166 et 71 invocations sur 71, une raison et une source partout.
+
+- 139 acceptés, 38 changés, 1 gardé, 40 invocations justes : **rien n'est encore appliqué**.
+- 40 à décider par Saliou : page `build/verification-islamique/decisions.html`, faite par `docs/quiz/tools/verification_decisions.py`. Ses décisions reviennent en texte (« Décisions après la vérification »).
+- Sources rouvertes par sondage : elles disent ce que l'agent rapporte. Une erreur : pour 17:80, il n'avait lu que la version anglaise abrégée d'Ibn Kathir. La version arabe dit bien que cet avis est le plus connu, donc la phrase de l'app était juste.
+- En appliquant : garder les noms des cartes (Musa, Nuh, Ibrahim…), l'agent écrit Moïse, Noé, Abraham. L'anglais et l'arabe des titres et des phrases doivent suivre.
+- « rappels » et « invocations » restent fermés jusqu'à l'accord de Saliou.
