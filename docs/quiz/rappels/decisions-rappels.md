@@ -21,3 +21,7 @@ Les autres fautes de la partie « Traduction » (34:1-2, 34:6, 42:20, 51:20-22, 
 ## 31/12/2026, ensuite : la traduction de l'app
 
 Saliou a demandé d'utiliser partout la traduction de l'app. Le français de tous les rappels et de toutes les invocations en vient, lettre pour lettre (`tools/traduction_app.py`). La correction de 8:2-4 n'est donc plus une exception. Les 4 décisions qui restaient sur des fautes de l'ancienne copie n'ont plus d'objet : **il reste 166 décisions**.
+
+## 31/12/2026, suite : un second agent
+
+Saliou préfère confier la vérification à un agent qui a accès à une documentation islamique. Dossier : `python3 docs/quiz/tools/dossier_decisions.py`, qui crée `build/verification-islamique.zip` (166 points sur 156 rappels, et les 71 invocations). L'agent rend `resultats-rappels.json`, `resultats-invocations.json` et `RAPPORT.md` ; Saliou donne l'accord final, puis Claude Code applique.
