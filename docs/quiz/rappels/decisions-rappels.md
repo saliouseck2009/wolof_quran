@@ -44,4 +44,4 @@ Réponses gardées dans `docs/quiz/verification/seconde-relecture/`. Contrôle :
 - Avec elles, les réponses acceptées ou réécrites par le second agent : en tout 29 titres, 143 phrases et 1 genre (41:49-51 devient une mise en garde).
 - L'anglais et l'arabe des titres et des phrases ont suivi, écrits par Claude : à relire avant d'ouvrir ces langues.
 - Aucun verset ni aucune traduction n'a changé (contrôle dans le script et `sourced_texts_test.dart`).
-- Contenu reconstruit dans `dist/` (`20261231-08296fcb`), **pas encore publié**. Rappels et invocations toujours fermés.
+- Contenu reconstruit dans `dist/` (`20261231-08296fcb`), **publié le soir même** avec l'accord de Saliou, les 10 paquets vérifiés en ligne. Rappels et invocations toujours fermés.
