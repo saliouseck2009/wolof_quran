@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-31T08:57:05",
+ "genere_le": "2026-12-31T11:51:34",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -30,11 +30,11 @@
   },
   {
    "id": "recits",
-   "version": "9167e794f13d",
-   "fichier": "packs/recits-9167e794f13d.json.gz",
-   "sha256_json": "9167e794f13d74c77d2b427d4dc42a88017564ae507603cdb9dfe0dbec68362c",
-   "octets_gz": 93028,
-   "octets_json": 363107,
+   "version": "30aeedfa2957",
+   "fichier": "packs/recits-30aeedfa2957.json.gz",
+   "sha256_json": "30aeedfa2957ce15247337f4d2cddb77da71880b5420422349d7d07c1ccaf809",
+   "octets_gz": 92653,
+   "octets_json": 361522,
    "requis_des_vague": 1
   },
   {
@@ -48,11 +48,11 @@
   },
   {
    "id": "epreuve",
-   "version": "124cf527d2ea",
-   "fichier": "packs/epreuve-124cf527d2ea.json.gz",
-   "sha256_json": "124cf527d2ea34210a17b12a8f2383d41adb1a65ad0170edf3a3982e917626b7",
-   "octets_gz": 458849,
-   "octets_json": 1949757,
+   "version": "5c7c786c005f",
+   "fichier": "packs/epreuve-5c7c786c005f.json.gz",
+   "sha256_json": "5c7c786c005fa8fbbd3c0e3dcdd2f0e92bf11f6a5d1f8cd1371d0f9f3963282f",
+   "octets_gz": 451879,
+   "octets_json": 1919742,
    "requis_des_vague": 1
   },
   {
@@ -75,20 +75,20 @@
   },
   {
    "id": "rappels",
-   "version": "b2e8aee315f8",
-   "fichier": "packs/rappels-b2e8aee315f8.json.gz",
-   "sha256_json": "b2e8aee315f8d850f3a43058894316d95cee5abe64a19c23bcc14c251c22eed8",
-   "octets_gz": 119146,
-   "octets_json": 439490,
+   "version": "380faa48cfe8",
+   "fichier": "packs/rappels-380faa48cfe8.json.gz",
+   "sha256_json": "380faa48cfe889eba3db604011194be39570545cc2383326ee355ae1ee6ef049",
+   "octets_gz": 118542,
+   "octets_json": 436316,
    "requis_des_vague": 0
   },
   {
    "id": "invocations",
-   "version": "6cc272c89ec7",
-   "fichier": "packs/invocations-6cc272c89ec7.json.gz",
-   "sha256_json": "6cc272c89ec7669f50526f229331f1f8882332c310f49d9bc6f46ef043fac908",
-   "octets_gz": 26814,
-   "octets_json": 119601,
+   "version": "50de8412f92d",
+   "fichier": "packs/invocations-50de8412f92d.json.gz",
+   "sha256_json": "50de8412f92d3c8abb356240c535b35aa5a05187e43cc41b8b274e3d1c7258cc",
+   "octets_gz": 26663,
+   "octets_json": 118653,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261231-a41c3fd7"
+ "version_contenu": "20261231-100f3898"
 }

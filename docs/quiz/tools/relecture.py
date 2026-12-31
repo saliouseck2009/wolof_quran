@@ -73,7 +73,7 @@ def reminder_items():
 
 
 def word_items():
-    verses = load('textes/hamidullah-fr-quranai.json')['versets']
+    verses = load('textes/hamidullah-fr-app.json')['versets']
     return [{
         'id': w['id'], 'mot': w['mot'], 'titre': w['sens'],
         'ar': w['forme'], 'texte': verses[w['verset']],

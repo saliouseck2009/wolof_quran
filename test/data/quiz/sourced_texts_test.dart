@@ -1,23 +1,16 @@
 // The Quran and its published translations are never changed, not even for an
-// obvious typo: what the content quotes is copied letter for letter. The only
-// exceptions are the ones Saliou decided, listed in [_decided].
+// obvious typo: what the content quotes is copied letter for letter. In French
+// the source is the translation of the reader (package `quran`), so a verse
+// reads the same in the quiz, in the reminders and in the surah pages.
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran/translations/en_saheeh.dart';
+import 'package:quran/translations/fr_hamidullah.dart';
 
 const _root = 'docs/quiz';
-const _hamidullah = '$_root/textes/hamidullah-fr-quranai.json';
-
-/// Misprints of the copy received (Quran.ai, same as quran.com) that Saliou
-/// asked to correct in a card: id, words received, words of the other published
-/// edition (Tanzil, the one the app shows in the reader).
-const _decided = {
-  // 8:3, decided on 31/12/2026.
-  'r-008-002': ('dans le sentir d’Allah', 'dans le sentier d’Allah'),
-};
+const _hamidullah = '$_root/textes/hamidullah-fr-app.json';
 
 dynamic _read(String path) => jsonDecode(File(path).readAsStringSync());
 
@@ -36,13 +29,12 @@ void main() {
       verses['${card['sourate']}:$a']!,
   ].join(' ');
 
-  test('the French translation is the file received from the source', () {
+  test('the French translation is the one of the reader', () {
+    expect(french, {
+      for (final verse in frHamidullah.cast<Map>())
+        '${verse['surah_number']}:${verse['verse_number']}': verse['content'],
+    });
     expect(french, hasLength(6236));
-    expect(
-      sha256.convert(File(_hamidullah).readAsBytesSync()).toString(),
-      '1e0842fae6a04df0ef6154b67d802e5687f01af2b9783afc199e6195a7236485',
-      reason: 'A sourced text changed: put the original file back.',
-    );
   });
 
   test('the reminders and the supplications show the verses unchanged', () {
@@ -51,14 +43,9 @@ void main() {
       ('duaas_v2.json', 'fr_verset'),
     ]) {
       for (final card in (_read('$_root/rappels/$file') as List).cast<Map>()) {
-        var source = _oneSpace(passage(card, french));
-        if (_decided[card['id']] case (final received, final corrected)) {
-          expect(source, contains(received), reason: '${card['id']}');
-          source = source.replaceFirst(received, corrected);
-        }
         expect(
           _oneSpace(card[field] as String),
-          source,
+          _oneSpace(passage(card, french)),
           reason: '${card['id']}',
         );
       }
@@ -93,8 +80,10 @@ void main() {
     final translated =
         _read('$_root/variantes/traductions/recits_en.json')['questions']
             as Map;
+    // Our own sentences are typed with curly apostrophes, the package is not.
+    String straight(String text) => text.replaceAll('’', "'");
     void check(String id, Map<String, String> verses, Iterable<String> texts) {
-      final source = verses.values.join('\n');
+      final source = straight(verses.values.join('\n'));
       for (final text in texts) {
         for (final match in quotation.allMatches(text)) {
           // The full stop belongs to the sentence that quotes.
@@ -103,7 +92,7 @@ void main() {
             '',
           );
           if (quoted.split(RegExp(r'\s+')).length < 6) continue;
-          expect(source, contains(quoted), reason: id);
+          expect(source, contains(straight(quoted)), reason: id);
         }
       }
     }

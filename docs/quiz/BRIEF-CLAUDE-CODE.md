@@ -29,7 +29,7 @@ Le but de la phase 1 est un **prototype de bout en bout sur un seul récit, Musa
 | `docs/quiz/tools/build_content.py` | Construit `dist/` depuis les sources ; refuse de construire en cas d'erreur |
 | `docs/quiz/textes/textes-quiz.json` | Source des textes de l'interface (pack `textes`) |
 | `docs/quiz/config/regles.json`, `retraits.json`, `recits.json` | Règles, retraits, ordre et nom arabe des récits |
-| `docs/quiz/verification/comparaison-textes-package-quran.md` | Pourquoi l'arabe vient du package `quran` et le français des packs |
+| `docs/quiz/verification/comparaison-textes-package-quran.md` | Comparaison des deux éditions françaises ; depuis le 31/12/2026, arabe et français viennent du package `quran` |
 
 Écrans du prototype (ligne 3 et ligne 7 du canvas) : `FunRecitNew`, `FunRecit`, `FunQuestion`, `FunQVerset`, `FunBravo`, `FunOups`, `FunQuitManche`, `FunBilan`, `FunBilanFin`, `FunRev`, `FunRevQ`, `FunRevFin`, `FunRevVide`. Commence chaque écran en ouvrant son PNG puis son HTML.
 
@@ -116,7 +116,7 @@ Sections `messages`, `accueil`, `jeux`, `question`, `bilans`, `etats_vides`, `di
 ### Textes du Coran (décision P0-5, déjà prise)
 
 - **Arabe** : `quran.getVerse(surah, ayah)` du package (même texte que la source validée, seul l'encodage diffère), affiché avec la police `Hafs`.
-- **Français** : `textes_fr` du pack `recits` (édition Quran.ai de Hamidullah, celle qui a servi à vérifier les questions). **Jamais** la traduction du package `quran` : c'est une autre édition, différente sur 26 % des versets. Si une référence manque dans `textes_fr`, ne rien afficher en français et le journaliser.
+- **Français** : `textes_fr` du pack `recits` (Hamidullah). Depuis le 31/12/2026, c'est la traduction du package `quran`, la même que dans la lecture du Coran (décision de Saliou) ; avant, c'était l'édition de Quran.ai. Si une référence manque dans `textes_fr`, ne rien afficher en français et le journaliser.
 - Nom de sourate : `quran.getSurahName(n)`, comme le reste de l'app (`lib/core/helpers/verse_reference.dart`). Il renvoie « Al Qasas » (espace) là où les maquettes écrivent « Al-Qasas » : garder le package pour le prototype et noter l'écart dans le journal (une liste de noms translittérés pourra être ajoutée au contenu). Référence affichée : `Al Qasas · 28:9`, ou `28:7-9` pour une plage.
 
 ## 6. Règles métier du prototype

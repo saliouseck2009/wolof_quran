@@ -59,16 +59,16 @@ Crée des pages dans `build/relecture/`, à ouvrir sur un téléphone ou un ordi
 | `textes` | `textes/textes-quiz.json` | Textes de l'interface (messages, accueil, bilans, notifications, partage…) |
 | `recits` | `variantes/questions-personnages_v6.json`, `verification/manches_v2.json`, `config/recits.json` | Liste des 18 récits (ordre, nom arabe, manches, sourates), 280 questions (140 faits × 2 formulations, 5 formulations de révision retirées), 33 manches et la traduction française des versets affichés (`textes_fr`) |
 | `sourates` | `verification/questions-theme1-sourates_v2.json`, `verification/questions-sourates-sens-numeros_v2.json` | 432 questions de savoirs |
-| `epreuve` | `juz-amma/`, `juz-01-29/`, `sourates-longues/` (114 fichiers `epreuve_s{N}.json`), `textes/hamidullah-fr-quranai.json` | 11 284 questions en références, avec la traduction française des versets cités (`textes_fr`) ; l'arabe vient du package `quran` de l'app |
+| `epreuve` | `juz-amma/`, `juz-01-29/`, `sourates-longues/` (114 fichiers `epreuve_s{N}.json`), `textes/hamidullah-fr-app.json` | 11 284 questions en références, avec la traduction française des versets cités (`textes_fr`) ; l'arabe vient du package `quran` de l'app |
 | `devine` | `devine/devine-extraits.json` | 335 extraits (facile, moyen, difficile) |
 | `memorisation` | `devine/index-versets.json` | Index des 6 236 versets (juz, hizb, quart, page, versets semblables) |
-| `rappels` | `rappels/rappels_v2.json` | 499 cartes de rappels |
+| `rappels` | `rappels/rappels_v2.json` | 493 cartes de rappels |
 | `invocations` | `rappels/duaas_v2.json` | 71 invocations du Coran |
 | `audio` | `audio/lots.json`, `audio/husary-tailles.json` | Lots à télécharger, taille de chaque MP3 |
 
 Le tout fait environ 0,73 Mo compressé (dont 0,42 Mo pour l'épreuve, à cause de sa traduction française) ; la première version publique (récits, sourates, règles, textes) en demande moins de 0,1 Mo. Le nom d'un pack contient son empreinte (`recits-<hash>.json.gz`) : un pack inchangé n'est pas retéléchargé. `manifest.json` donne la version du contenu, la version minimale de l'app, la liste des packs (fichier, SHA-256, taille) et les retraits.
 
-L'arabe des versets n'est jamais publié : l'app le lit dans le package `quran` à partir de la référence (`sourate:verset`). Le français est publié dans `textes_fr` des packs `recits` et `epreuve`, parce que la traduction Hamidullah du package est une autre édition. Le `sha256_json` du manifeste est l'empreinte du JSON décompressé, pas du fichier `.gz`.
+L'arabe des versets n'est jamais publié : l'app le lit dans le package `quran` à partir de la référence (`sourate:verset`). Le français, le même que dans la lecture du Coran, est publié dans `textes_fr` des packs `recits` et `epreuve`. Le `sha256_json` du manifeste est l'empreinte du JSON décompressé, pas du fichier `.gz`.
 
 ## Carte du dossier
 
@@ -84,7 +84,7 @@ L'arabe des versets n'est jamais publié : l'app le lit dans le package `quran` 
 | `corrections-epreuve/` | Historique des corrections de l'épreuve |
 | `devine/` | Extraits de Devine, index des versets |
 | `rappels/` | Rappels et invocations ; `rappels.json` et `duaas.json` = anciennes versions |
-| `textes/` | Textes de l'interface ; `hamidullah-fr-quranai.json` = traduction Hamidullah de Quran.ai (6 236 versets) affichée par le quiz, car celle du package `quran` est une autre édition (voir `verification/comparaison-textes-package-quran.md`) |
+| `textes/` | Textes de l'interface ; `hamidullah-fr-app.json` = traduction Hamidullah de la lecture du Coran dans l'app (package `quran`, 6 236 versets), copiée par `tools/traduction_app.py` et affichée aussi par le quiz et les rappels depuis le 31/12/2026 |
 | `audio/` | Récitateurs, lots, tailles, rapport sur les sources audio |
 
 Les fichiers `PROMPT-*.md` sont les consignes données à l'agent (connecté à Quran.ai) pour produire chaque fichier ; les `rapport-*.md` décrivent ce qui a été produit et vérifié.

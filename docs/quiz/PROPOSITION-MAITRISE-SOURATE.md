@@ -2,7 +2,7 @@
 
 Statut : **règles M1, M2, M3 et M8 tranchées par Saliou le 23/12/2026** (section 4) ; M4 à M7 suivent la recommandation, à confirmer. Rédigée le même jour à sa demande : la médaille d'une sourate doit prouver que le joueur connaît la traduction de **tous** ses versets, pas qu'il a eu de la chance. Aucune dépendance nouvelle.
 
-Chiffres mesurés sur le contenu local (`dist/`), l'arabe du package `quran` et `textes/hamidullah-fr-quranai.json`.
+Chiffres mesurés sur le contenu local (`dist/`), l'arabe du package `quran` et l'ancienne traduction `textes/hamidullah-fr-quranai.json` (remplacée le 31/12/2026).
 
 ## 1. Ce que prouve la médaille aujourd'hui
 

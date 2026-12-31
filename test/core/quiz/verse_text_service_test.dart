@@ -32,15 +32,13 @@ void main() {
       service.translation(28, 9),
       startsWith('Et la femme de Pharaon dit'),
     );
-    // Never the package translation: another edition.
+    // The same translation as in the surah pages.
     expect(
       service.translation(28, 9),
-      isNot(
-        quran.getVerseTranslation(
-          28,
-          9,
-          translation: quran.Translation.frHamidullah,
-        ),
+      quran.getVerseTranslation(
+        28,
+        9,
+        translation: quran.Translation.frHamidullah,
       ),
     );
     expect(service.reference(28, 9), 'Al Qasas · 28:9');

@@ -189,10 +189,9 @@ ret = L('config/retraits.json').get('ids', [])
 for i in ret:
     if i not in ids: warn(f'retrait inconnu : {i}')
 
-# --- traduction française affichée par le quiz : édition Quran.ai de Hamidullah (validée),
-#     et non celle du package quran de l'app, qui est une autre édition (verification/comparaison-textes-package-quran.md).
-#     L'arabe vient du package quran (différences d'encodage seulement).
-HFR = L('textes/hamidullah-fr-quranai.json')['versets']
+# --- traduction française affichée par le quiz : celle de la lecture du Coran dans l'app (package quran,
+#     décision de Saliou du 31/12/2026), copiée par tools/traduction_app.py. L'arabe vient aussi du package.
+HFR = L('textes/hamidullah-fr-app.json')['versets']
 def textes_fr(refs, ctx):
     out = {}
     for r in sorted(refs, key=lambda x: tuple(map(int, x.split(':')))):

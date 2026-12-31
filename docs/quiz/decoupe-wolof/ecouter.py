@@ -21,7 +21,7 @@ from pathlib import Path
 from couper import AUDIO, HERE, LISTEN, ONE_EAR
 from voix import KEPT_KINDS, STATE, reference
 
-FRENCH = HERE.parent / "textes" / "hamidullah-fr-quranai.json"
+FRENCH = HERE.parent / "textes" / "hamidullah-fr-app.json"
 BEFORE, AFTER = 2.0, 2.5  # seconds around the cut in the second sound
 
 

@@ -7,9 +7,9 @@ import 'package:quran/quran.dart' as quran;
 ///
 /// - Arabic: the `quran` package (same text as the verified source, only
 ///   the encoding differs), shown with the `Hafs` font.
-/// - Translation, in the language of the quiz. In French, the `textes_fr`
-///   of the content pack (Hamidullah, Quran.ai edition), never the one of
-///   the `quran` package, which is another edition; in English, Saheeh
+/// - Translation, in the language of the quiz: the same as in the surah
+///   pages. In French (Hamidullah) it comes with the content pack, in
+///   `textes_fr`, copied from the `quran` package; in English, Saheeh
 ///   International. A missing translation is left out and logged.
 class VerseTextService {
   final String? Function(int surah, int ayah) _translation;

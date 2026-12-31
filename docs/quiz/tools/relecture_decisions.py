@@ -16,27 +16,21 @@ import base64
 import json
 from pathlib import Path
 
-from relecture import FONT, ROOT, app_arabic, app_verses, french_spaces
+from relecture import FONT, ROOT, app_arabic, app_verses, french_spaces, load
 
 FOLDER = ROOT / 'build/relecture-agent/relecture-rappels'
 OUT = ROOT / 'build/relecture/decisions-rappels.html'
 
-# The remarks on the translation that touch the meaning; the others are small
-# misprints of the published edition, left as they are.
+# The remarks on the translation that touch the meaning. Those about a misprint
+# are gone: since 31/12/2026 the reminders show the translation of the reader.
 TRANSLATION = {
-    '54:17': 'La traduction publiée écrit « médiation » là où l’on attend « méditation ».',
-    '42:20': 'La traduction publiée écrit « la présence vie » là où l’on attend « la présente vie ».',
-    '8:2-4': 'La traduction publiée écrit « dans le sentir d’Allah » là où l’on attend « dans le sentier d’Allah ».',
-    '51:20-22': 'Il manque un mot dans la traduction publiée : « Et il y dans le ciel votre subsistance ».',
-    '34:6': 'Il manque un mot dans la traduction publiée : « voient qu’on t’a fait descendre […] est la vérité ».',
-    '34:1-2': 'La traduction publiée écrit « Il sait qui pénètre en terre et qui en sort » : on peut croire qu’il s’agit seulement de personnes.',
-    '2:255': 'La traduction appelle le Kursî « Trône ». Ibn Kathir distingue le Kursî et le Trône.',
     '20:15-16': '« Je la cache à peine » peut surprendre : l’Heure est inconnue des créatures.',
-    '22:78': 'Dans la traduction, c’est Abraham qui « vous a déjà nommés Musulmans ». Ibn Kathir retient que c’est Allah.',
     '30:38-39': 'La traduction dit « à usure ». Ibn Kathir parle ici de cadeaux faits pour recevoir davantage, et non de l’usure interdite.',
-    '39:6': '« Huit couples de bestiaux » : Ibn Kathir compte deux ovins, deux caprins, deux camélidés et deux bovins, donc huit bêtes.',
     '51:47-49': 'La traduction ajoute « [constamment] ». L’explication d’Ibn Kathir consultée ne parle pas d’une extension continue.',
 }
+
+# Answered by « tel quel » or « sans phrase »: nothing in the content tells it.
+ANSWERED = {('4:36-37', 'contexte'), ('67:12', 'titre')}
 
 PARTS = [
     ('Délicats', 'Les cas délicats',
@@ -68,13 +62,19 @@ def items():
     parts = [[] for _ in PARTS]
     seen = set()
     verses = app_verses()
+    current = {r['id']: r for r in load('rappels/rappels_v2.json')}
     for n in range(1, 6):
         reminders = json.loads((FOLDER / f'rappels-{n}.json').read_text('utf-8'))
         remarks = json.loads(
             (FOLDER / f'resultats-rappels-{n}.json').read_text('utf-8'))
         for reminder in reminders:
+            now = current.get(reminder['id'])
+            if now is None:  # taken out by a decision
+                continue
             mine = [r for r in remarks if r['id'] == reminder['id']
-                    and r['champ'] in ('titre', 'genre', 'contexte')]
+                    and r['champ'] in ('titre', 'genre', 'contexte')
+                    and (reminder['ref'], r['champ']) not in ANSWERED
+                    and not (r['propose'] and r['propose'] == now.get(r['champ']))]
             decisions = [decision(r, reminder) for r in mine]
             if reminder['ref'] in TRANSLATION:
                 seen.add(reminder['ref'])
@@ -90,8 +90,8 @@ def items():
                     2 if fields else 3)
             parts[part].append({
                 'id': reminder['id'], 'ref': reminder['ref'],
-                'genre': reminder['genre'], 'titre': reminder['titre'],
-                'ar': app_arabic(reminder['ref'], verses), 'fr': reminder['fr'],
+                'genre': reminder['genre'], 'titre': now['titre'],
+                'ar': app_arabic(reminder['ref'], verses), 'fr': now['fr'],
                 'liens': next((r['source'].split() for r in mine if r['source']), []),
                 'decisions': decisions})
     assert seen == set(TRANSLATION), set(TRANSLATION) - seen
@@ -101,7 +101,7 @@ def items():
 def main():
     parts = items()
     data = [{'court': short, 'nom': name, 'aide': ask, 'items': part}
-            for (short, name, ask), part in zip(PARTS, parts)]
+            for (short, name, ask), part in zip(PARTS, parts) if part]
     text = french_spaces(json.dumps(data, ensure_ascii=False,
                                     separators=(',', ':'))).replace('<', '\\u003c')
     page = Path(__file__).with_name('relecture_decisions.html').read_text('utf-8')

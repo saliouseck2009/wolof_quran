@@ -21,7 +21,7 @@ from pathlib import Path
 from preparer import (HERE, OUT, SERIES_OF, foundation_sound, frames,
                       is_foundation, voice_source)
 
-FRENCH = HERE.parent / "textes" / "hamidullah-fr-quranai.json"
+FRENCH = HERE.parent / "textes" / "hamidullah-fr-app.json"
 # Neighbours of very different volumes. Verse 0 is the basmala.
 PASSAGES = [(112, range(0, 5)), (36, range(20, 24))]
 # Common ones, then where the Wolof starts at once (36:56, 58, 74), then the longest.

@@ -62,7 +62,7 @@ def question(q, verses):
 
 
 def reminders():
-    verses = load('textes/hamidullah-fr-quranai.json')['versets']
+    verses = load('textes/hamidullah-fr-app.json')['versets']
     rows = []
     for item in reminder_items():
         surah, span = item['ref'].split(':')

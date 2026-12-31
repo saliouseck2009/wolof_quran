@@ -16,4 +16,8 @@ Les titres et phrases en anglais et en arabe ont suivi, écrits par Claude, à r
 
 Le contenu du quiz et des rappels a été fait avec la copie de Quran.ai de la traduction de Hamidullah. La même faute est sur quran.com et quranenc.com. L'édition de Tanzil, celle que l'app montre dans la lecture du Coran, écrit « dans le sentier d'Allah ». Vérifié en ligne le 31/12/2026.
 
-Les autres fautes de la partie « Traduction » (34:1-2, 34:6, 42:20, 51:20-22, 54:17) ne sont pas non plus dans l'édition de Tanzil. 34:1-2 a été retiré à cause d'une de ces fautes : il pourrait revenir avec le bon texte. La copie de Quran.ai (`textes/hamidullah-fr-quranai.json`) n'est pas modifiée ; elle sert aussi au quiz.
+Les autres fautes de la partie « Traduction » (34:1-2, 34:6, 42:20, 51:20-22, 54:17) ne sont pas non plus dans l'édition de Tanzil. 34:1-2 a été retiré à cause d'une de ces fautes : il pourrait revenir avec le bon texte.
+
+## 31/12/2026, ensuite : la traduction de l'app
+
+Saliou a demandé d'utiliser partout la traduction de l'app. Le français de tous les rappels et de toutes les invocations en vient, lettre pour lettre (`tools/traduction_app.py`). La correction de 8:2-4 n'est donc plus une exception. Les 4 décisions qui restaient sur des fautes de l'ancienne copie n'ont plus d'objet : **il reste 166 décisions**.
