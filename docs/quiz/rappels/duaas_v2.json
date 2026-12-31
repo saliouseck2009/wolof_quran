@@ -41,7 +41,7 @@
     "fr_verset": "Et quand Abraham et Ismaël élevaient les assises de la Maison: «O notre Seigneur, accepte ceci de notre part! Car c'est Toi l'Audient, l'Omniscient. Notre Seigneur! Fais de nous Tes Soumis, et de notre descendance une communauté soumise à Toi. Et montre nous nos rites et accepte de nous le repentir. Car c'est Toi certes l'Accueillant au repentir, le Miséricordieux.",
     "ar_invocation": "رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
     "fr_invocation": "O notre Seigneur, accepte ceci de notre part! Car c'est Toi l'Audient, l'Omniscient. Notre Seigneur! Fais de nous Tes Soumis, et de notre descendance une communauté soumise à Toi. Et montre nous nos rites et accepte de nous le repentir. Car c'est Toi certes l'Accueillant au repentir, le Miséricordieux.",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, Ibrahim et Ismaïl demandent à Allah d’accepter leur œuvre pendant qu’ils construisent la Maison sacrée.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -92,7 +92,7 @@
     "fr_verset": "Et quand ils affrontèrent Goliath et ses troupes, ils dirent: «Seigneur! Déverse sur nous l'endurance, affermis nos pas et donne-nous la victoire sur ce peuple infidèle».",
     "ar_invocation": "رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
     "fr_invocation": "Seigneur! Déverse sur nous l'endurance, affermis nos pas et donne-nous la victoire sur ce peuple infidèle",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, les croyants avec Talout prononcent cette invocation lorsqu’ils affrontent Goliath et son armée.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -267,7 +267,7 @@
     "fr_verset": "Seigneur! Nous avons cru à ce que Tu as fait descendre et suivi le messager. Inscris-nous donc parmi ceux qui témoignent».",
     "ar_invocation": "رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلْتَ وَٱتَّبَعْنَا ٱلرَّسُولَ فَٱكْتُبْنَا مَعَ ٱلشَّـٰهِدِينَ",
     "fr_invocation": "Seigneur! Nous avons cru à ce que Tu as fait descendre et suivi le messager. Inscris-nous donc parmi ceux qui témoignent",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, ce sont les disciples de ‘Isa qui affirment leur foi et demandent à être parmi les témoins.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -293,7 +293,7 @@
     "fr_verset": "Et ils n'eurent que cette parole: «Seigneur, pardonne-nous nos péchés ainsi que nos excès dans nos comportements, affermis nos pas et donne-nous la victoire sur les gens mécréants».",
     "ar_invocation": "رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
     "fr_invocation": "Seigneur, pardonne-nous nos péchés ainsi que nos excès dans nos comportements, affermis nos pas et donne-nous la victoire sur les gens mécréants",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, des croyants auprès des prophètes demandent pardon et soutien lorsqu’ils affrontent leurs ennemis.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -319,31 +319,6 @@
     "fr_verset": "qui, debout, assis, couchés sur leurs côtés, invoquent Allah et méditent sur la création des cieux et de la terre (disant): «Notre Seigneur! Tu n'as pas créé cela en vain. Gloire à Toi! Garde-nous du châtiment du Feu. Seigneur! Quiconque Tu fais entrer dans le Feu, Tu le couvres vraiment d'ignominie. Et pour les injustes, il n'y a pas de secoureurs! Seigneur! Nous avons entendu l'appel de celui qui a appelé ainsi à la foi: «Croyez en votre Seigneur» et dès lors nous avons cru. Seigneur, pardonne-nous nos péchés, efface de nous nos méfaits, et place nous, à notre mort, avec les gens de bien. Seigneur! Donne-nous ce que Tu nous as promis par Tes messagers. Et ne nous couvre pas d'ignominie au Jour de la Résurrection. Car Toi, Tu ne manques pas à Ta promesse».",
     "ar_invocation": "رَبَّنَا مَا خَلَقْتَ هَـٰذَا بَـٰطِلًا سُبْحَـٰنَكَ فَقِنَا عَذَابَ ٱلنَّارِ رَبَّنَآ إِنَّكَ مَن تُدْخِلِ ٱلنَّارَ فَقَدْ أَخْزَيْتَهُۥ ۖ وَمَا لِلظَّـٰلِمِينَ مِنْ أَنصَارٍ رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِى لِلْإِيمَـٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَـٰمَةِ ۗ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ",
     "fr_invocation": "Notre Seigneur! Tu n'as pas créé cela en vain. Gloire à Toi! Garde-nous du châtiment du Feu. Seigneur! Quiconque Tu fais entrer dans le Feu, Tu le couvres vraiment d'ignominie. Et pour les injustes, il n'y a pas de secoureurs! Seigneur! Nous avons entendu l'appel de celui qui a appelé ainsi à la foi: «Croyez en votre Seigneur» et dès lors nous avons cru. Seigneur, pardonne-nous nos péchés, efface de nous nos méfaits, et place nous, à notre mort, avec les gens de bien. Seigneur! Donne-nous ce que Tu nous as promis par Tes messagers. Et ne nous couvre pas d'ignominie au Jour de la Résurrection. Car Toi, Tu ne manques pas à Ta promesse",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-004-075",
-    "sourate": 4,
-    "verset_debut": 75,
-    "verset_fin": 75,
-    "autres_references": [],
-    "qui": "les opprimés",
-    "theme": "aide_et_victoire",
-    "themes_secondaires": [
-      "protection"
-    ],
-    "titre": "Être délivrés de l’oppression",
-    "ar_verset": "وَمَا لَكُمْ لَا تُقَـٰتِلُونَ فِى سَبِيلِ ٱللَّهِ وَٱلْمُسْتَضْعَفِينَ مِنَ ٱلرِّجَالِ وَٱلنِّسَآءِ وَٱلْوِلْدَٰنِ ٱلَّذِينَ يَقُولُونَ رَبَّنَآ أَخْرِجْنَا مِنْ هَـٰذِهِ ٱلْقَرْيَةِ ٱلظَّالِمِ أَهْلُهَا وَٱجْعَل لَّنَا مِن لَّدُنكَ وَلِيًّا وَٱجْعَل لَّنَا مِن لَّدُنكَ نَصِيرًا",
-    "fr_verset": "Et qu'avez-vous à ne pas combattre dans le sentier d'Allah, et pour la cause des faibles: hommes, femmes et enfants qui disent: «Seigneur! Fais-nous sortir de cette cité dont les gens sont injustes, et assigne-nous de Ta part un allié, et assigne-nous de Ta part un secoureur».",
-    "ar_invocation": "رَبَّنَآ أَخْرِجْنَا مِنْ هَـٰذِهِ ٱلْقَرْيَةِ ٱلظَّالِمِ أَهْلُهَا وَٱجْعَل لَّنَا مِن لَّدُنكَ وَلِيًّا وَٱجْعَل لَّنَا مِن لَّدُنكَ نَصِيرًا",
-    "fr_invocation": "Seigneur! Fais-nous sortir de cette cité dont les gens sont injustes, et assigne-nous de Ta part un allié, et assigne-nous de Ta part un secoureur",
     "contexte": null,
     "statut": "ok",
     "verifie": true,
@@ -452,29 +427,6 @@
     }
   },
   {
-    "id": "d-007-089",
-    "sourate": 7,
-    "verset_debut": 89,
-    "verset_fin": 89,
-    "autres_references": [],
-    "qui": "Shu‘ayb et les croyants",
-    "theme": "aide_et_victoire",
-    "themes_secondaires": [],
-    "titre": "Trancher entre nous avec vérité",
-    "ar_verset": "قَدِ ٱفْتَرَيْنَا عَلَى ٱللَّهِ كَذِبًا إِنْ عُدْنَا فِى مِلَّتِكُم بَعْدَ إِذْ نَجَّىٰنَا ٱللَّهُ مِنْهَا ۚ وَمَا يَكُونُ لَنَآ أَن نَّعُودَ فِيهَآ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّنَا ۚ وَسِعَ رَبُّنَا كُلَّ شَىْءٍ عِلْمًا ۚ عَلَى ٱللَّهِ تَوَكَّلْنَا ۚ رَبَّنَا ٱفْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِٱلْحَقِّ وَأَنتَ خَيْرُ ٱلْفَـٰتِحِينَ",
-    "fr_verset": "Certes, nous aurions forgé un mensonge contre Allah si nous revenions à votre religion après qu'Allah nous en a sauvés. Il ne nous appartient pas d'y retourner à moins qu'Allah notre Seigneur ne le veuille. Notre Seigneur embrasse toute chose de Sa science. C'est en Allah que nous plaçons notre confiance. O notre Seigneur, tranche par la vérité, entre nous et notre peuple car Tu es le meilleur des juges.»",
-    "ar_invocation": "رَبَّنَا ٱفْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِٱلْحَقِّ وَأَنتَ خَيْرُ ٱلْفَـٰتِحِينَ",
-    "fr_invocation": "O notre Seigneur, tranche par la vérité, entre nous et notre peuple car Tu es le meilleur des juges.",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
     "id": "d-007-126",
     "sourate": 7,
     "verset_debut": 126,
@@ -490,7 +442,7 @@
     "fr_verset": "Tu ne te venges de nous que parce que nous avons cru aux preuves de notre Seigneur, lorsqu'elles nous sont venues. O notre Seigneur! Déverse sur nous l'endurance et fais nous mourir entièrement soumis.»",
     "ar_invocation": "رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ",
     "fr_invocation": "O notre Seigneur! Déverse sur nous l'endurance et fais nous mourir entièrement soumis.",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, les magiciens devenus croyants demandent de rester fidèles à Allah malgré les menaces de Pharaon.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -565,7 +517,7 @@
     "fr_verset": "Ils dirent: «En Allah nous plaçons notre confiance. O notre Seigneur, ne fais pas de nous une cible pour les persécutions des injustes. Et délivre-nous, par Ta miséricorde, des gens mécréants».",
     "ar_invocation": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ ٱلظَّـٰلِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ ٱلْقَوْمِ ٱلْكَـٰفِرِينَ",
     "fr_invocation": "O notre Seigneur, ne fais pas de nous une cible pour les persécutions des injustes. Et délivre-nous, par Ta miséricorde, des gens mécréants",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, les croyants du peuple de Musa demandent d’être protégés de leurs persécuteurs pour pouvoir pratiquer leur foi.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -601,81 +553,6 @@
     }
   },
   {
-    "id": "d-012-033",
-    "sourate": 12,
-    "verset_debut": 33,
-    "verset_fin": 33,
-    "autres_references": [],
-    "qui": "Youssouf",
-    "theme": "protection",
-    "themes_secondaires": [
-      "patience_et_epreuve"
-    ],
-    "titre": "Être protégé de la tentation",
-    "ar_verset": "قَالَ رَبِّ ٱلسِّجْنُ أَحَبُّ إِلَىَّ مِمَّا يَدْعُونَنِىٓ إِلَيْهِ ۖ وَإِلَّا تَصْرِفْ عَنِّى كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ وَأَكُن مِّنَ ٱلْجَـٰهِلِينَ",
-    "fr_verset": "Il dit: «O mon Seigneur, la prison m'est préférable à ce à quoi elles m'invitent. Et si Tu n'écartes pas de moi leur ruse, je pencherai vers elles et serai du nombre des ignorants» [des pécheurs].",
-    "ar_invocation": "رَبِّ ٱلسِّجْنُ أَحَبُّ إِلَىَّ مِمَّا يَدْعُونَنِىٓ إِلَيْهِ ۖ وَإِلَّا تَصْرِفْ عَنِّى كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ وَأَكُن مِّنَ ٱلْجَـٰهِلِينَ",
-    "fr_invocation": "O mon Seigneur, la prison m'est préférable à ce à quoi elles m'invitent. Et si Tu n'écartes pas de moi leur ruse, je pencherai vers elles et serai du nombre des ignorants",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-012-101",
-    "sourate": 12,
-    "verset_debut": 101,
-    "verset_fin": 101,
-    "autres_references": [],
-    "qui": "Youssouf",
-    "theme": "mort_et_au_dela",
-    "themes_secondaires": [
-      "guidance_et_fermete"
-    ],
-    "titre": "Mourir dans la soumission",
-    "ar_verset": "۞ رَبِّ قَدْ ءَاتَيْتَنِى مِنَ ٱلْمُلْكِ وَعَلَّمْتَنِى مِن تَأْوِيلِ ٱلْأَحَادِيثِ ۚ فَاطِرَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ أَنتَ وَلِىِّۦ فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ ۖ تَوَفَّنِى مُسْلِمًا وَأَلْحِقْنِى بِٱلصَّـٰلِحِينَ",
-    "fr_verset": "O mon Seigneur, Tu m'as donné du pouvoir et m'as enseigné l'interprétation des rêves. [C'est Toi Le] Créateur des cieux et de la terre, Tu es mon patron, ici-bas et dans l'au-delà. Fais-moi mourir en parfaite soumission et fais moi rejoindre les vertueux.",
-    "ar_invocation": "رَبِّ قَدْ ءَاتَيْتَنِى مِنَ ٱلْمُلْكِ وَعَلَّمْتَنِى مِن تَأْوِيلِ ٱلْأَحَادِيثِ ۚ فَاطِرَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ أَنتَ وَلِىِّۦ فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ ۖ تَوَفَّنِى مُسْلِمًا وَأَلْحِقْنِى بِٱلصَّـٰلِحِينَ",
-    "fr_invocation": "O mon Seigneur, Tu m'as donné du pouvoir et m'as enseigné l'interprétation des rêves. [C'est Toi Le] Créateur des cieux et de la terre, Tu es mon patron, ici-bas et dans l'au-delà. Fais-moi mourir en parfaite soumission et fais moi rejoindre les vertueux.",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-014-035",
-    "sourate": 14,
-    "verset_debut": 35,
-    "verset_fin": 36,
-    "autres_references": [],
-    "qui": "Ibrahim",
-    "theme": "protection",
-    "themes_secondaires": [
-      "famille_et_descendance"
-    ],
-    "titre": "Préserver sa famille des idoles",
-    "ar_verset": "وَإِذْ قَالَ إِبْرَٰهِيمُ رَبِّ ٱجْعَلْ هَـٰذَا ٱلْبَلَدَ ءَامِنًا وَٱجْنُبْنِى وَبَنِىَّ أَن نَّعْبُدَ ٱلْأَصْنَامَ رَبِّ إِنَّهُنَّ أَضْلَلْنَ كَثِيرًا مِّنَ ٱلنَّاسِ ۖ فَمَن تَبِعَنِى فَإِنَّهُۥ مِنِّى ۖ وَمَنْ عَصَانِى فَإِنَّكَ غَفُورٌ رَّحِيمٌ",
-    "fr_verset": "Et (rappelle-toi) quand Abraham dit: «O mon Seigneur, fais de cette cité un lieu sûr, et préserve-moi ainsi que mes enfants de l'adoration des idoles. O mon Seigneur, elles (les idoles) ont égaré beaucoup de gens. Quiconque me suit est des miens. Quant à celui qui me désobéit... c'est Toi, le Pardonneur, le Très Miséricordieux!",
-    "ar_invocation": "رَبِّ ٱجْعَلْ هَـٰذَا ٱلْبَلَدَ ءَامِنًا وَٱجْنُبْنِى وَبَنِىَّ أَن نَّعْبُدَ ٱلْأَصْنَامَ رَبِّ إِنَّهُنَّ أَضْلَلْنَ كَثِيرًا مِّنَ ٱلنَّاسِ ۖ فَمَن تَبِعَنِى فَإِنَّهُۥ مِنِّى ۖ وَمَنْ عَصَانِى فَإِنَّكَ غَفُورٌ رَّحِيمٌ",
-    "fr_invocation": "O mon Seigneur, fais de cette cité un lieu sûr, et préserve-moi ainsi que mes enfants de l'adoration des idoles. O mon Seigneur, elles (les idoles) ont égaré beaucoup de gens. Quiconque me suit est des miens. Quant à celui qui me désobéit... c'est Toi, le Pardonneur, le Très Miséricordieux!",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
     "id": "d-014-040",
     "sourate": 14,
     "verset_debut": 40,
@@ -692,7 +569,7 @@
     "fr_verset": "O mon Seigneur! Fais que j'accomplisse assidûment la Salât ainsi qu'une partie de ma descendance; exauce ma prière, ô notre Seigneur! O notre Seigneur! pardonne-moi, ainsi qu'à mes père et mère et aux croyants, le jour de la reddition des comptes».",
     "ar_invocation": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ",
     "fr_invocation": "O mon Seigneur! Fais que j'accomplisse assidûment la Salât ainsi qu'une partie de ma descendance; exauce ma prière, ô notre Seigneur! O notre Seigneur! pardonne-moi, ainsi qu'à mes père et mère et aux croyants, le jour de la reddition des comptes",
-    "contexte": null,
+    "contexte": "Selon Ibn Kathir, Ibrahim a demandé pardon pour ses parents avant de se désolidariser de son père, reconnu comme ennemi d’Allah.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -742,7 +619,7 @@
     "fr_verset": "Et dis: «O mon Seigneur, fais que j'entre par une entrée de vérité et que je sorte par une sortie de vérité; et accorde-moi de Ta part, un pouvoir bénéficiant de Ton secours».",
     "ar_invocation": "رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَـٰنًا نَّصِيرًا",
     "fr_invocation": "O mon Seigneur, fais que j'entre par une entrée de vérité et que je sorte par une sortie de vérité; et accorde-moi de Ta part, un pouvoir bénéficiant de Ton secours",
-    "contexte": "Selon Ibn Kathir, l’interprétation la plus connue rattache la sortie à La Mecque et l’entrée à Médine.",
+    "contexte": "Selon Ibn Kathir, l’avis le plus connu est : sortir de La Mecque et entrer à Médine. Selon As-Sa’di : que toute entrée et toute sortie se fassent dans l’obéissance à Allah.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -790,31 +667,6 @@
     "fr_verset": "sans ajouter: «Si Allah le veut», et invoque ton Seigneur quand tu oublies et dis: «Je souhaite que mon Seigneur me guide et me mène plus près de ce qui est correct».",
     "ar_invocation": "عَسَىٰٓ أَن يَهْدِيَنِ رَبِّى لِأَقْرَبَ مِنْ هَـٰذَا رَشَدًا",
     "fr_invocation": "Je souhaite que mon Seigneur me guide et me mène plus près de ce qui est correct",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-019-004",
-    "sourate": 19,
-    "verset_debut": 4,
-    "verset_fin": 6,
-    "autres_references": [],
-    "qui": "Zakariya",
-    "theme": "famille_et_descendance",
-    "themes_secondaires": [
-      "patience_et_epreuve"
-    ],
-    "titre": "Un héritier qui Te soit agréable",
-    "ar_verset": "قَالَ رَبِّ إِنِّى وَهَنَ ٱلْعَظْمُ مِنِّى وَٱشْتَعَلَ ٱلرَّأْسُ شَيْبًا وَلَمْ أَكُنۢ بِدُعَآئِكَ رَبِّ شَقِيًّا وَإِنِّى خِفْتُ ٱلْمَوَٰلِىَ مِن وَرَآءِى وَكَانَتِ ٱمْرَأَتِى عَاقِرًا فَهَبْ لِى مِن لَّدُنكَ وَلِيًّا يَرِثُنِى وَيَرِثُ مِنْ ءَالِ يَعْقُوبَ ۖ وَٱجْعَلْهُ رَبِّ رَضِيًّا",
-    "fr_verset": "et dit: «O mon Seigneur, mes os sont affaiblis et ma tête s'est enflammée de cheveux blancs. [Cependant], je n'ai jamais été malheureux [déçu] en te priant, ô mon Seigneur. Je crains [le comportement] de mes héritiers, après moi. Et ma propre femme est stérile. Accorde-moi, de Ta part, un descendant qui hérite de moi et hérite de la famille de Jacob. Et fais qu'il te soit agréable, ô mon Seigneur».",
-    "ar_invocation": "رَبِّ إِنِّى وَهَنَ ٱلْعَظْمُ مِنِّى وَٱشْتَعَلَ ٱلرَّأْسُ شَيْبًا وَلَمْ أَكُنۢ بِدُعَآئِكَ رَبِّ شَقِيًّا وَإِنِّى خِفْتُ ٱلْمَوَٰلِىَ مِن وَرَآءِى وَكَانَتِ ٱمْرَأَتِى عَاقِرًا فَهَبْ لِى مِن لَّدُنكَ وَلِيًّا يَرِثُنِى وَيَرِثُ مِنْ ءَالِ يَعْقُوبَ ۖ وَٱجْعَلْهُ رَبِّ رَضِيًّا",
-    "fr_invocation": "O mon Seigneur, mes os sont affaiblis et ma tête s'est enflammée de cheveux blancs. [Cependant], je n'ai jamais été malheureux [déçu] en te priant, ô mon Seigneur. Je crains [le comportement] de mes héritiers, après moi. Et ma propre femme est stérile. Accorde-moi, de Ta part, un descendant qui hérite de moi et hérite de la famille de Jacob. Et fais qu'il te soit agréable, ô mon Seigneur",
     "contexte": null,
     "statut": "ok",
     "verifie": true,
@@ -959,7 +811,7 @@
     "fr_verset": "Et Zacharie, quand il implora son Seigneur: «Ne me laisse pas seul, Seigneur, alors que Tu es le meilleur des héritiers».",
     "ar_invocation": "رَبِّ لَا تَذَرْنِى فَرْدًا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
     "fr_invocation": "Ne me laisse pas seul, Seigneur, alors que Tu es le meilleur des héritiers",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, Zakariya demande ici un enfant qui poursuive après lui l’appel à Allah.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -982,34 +834,7 @@
     "fr_verset": "Il dit: «Seigneur, juge en toute justice! Et Notre Seigneur le Tout Miséricordieux, c'est Lui dont le secours est imploré contre vos assertions».",
     "ar_invocation": "رَبِّ ٱحْكُم بِٱلْحَقِّ",
     "fr_invocation": "Seigneur, juge en toute justice!",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-023-026",
-    "sourate": 23,
-    "verset_debut": 26,
-    "verset_fin": 26,
-    "autres_references": [
-      "23:39"
-    ],
-    "qui": "Nuh et un autre messager",
-    "theme": "aide_et_victoire",
-    "themes_secondaires": [
-      "patience_et_epreuve"
-    ],
-    "titre": "Être secouru face au démenti",
-    "ar_verset": "قَالَ رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
-    "fr_verset": "Il dit: «Seigneur! Apporte-moi secours parce qu'ils me traitent de menteur».",
-    "ar_invocation": "رَبِّ ٱنصُرْنِى بِمَا كَذَّبُونِ",
-    "fr_invocation": "Seigneur! Apporte-moi secours parce qu'ils me traitent de menteur",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, le Prophète demande à Allah de juger entre lui et ceux qui rejettent son message.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -1034,7 +859,7 @@
     "fr_verset": "Et dis: «Seigneur, fais-moi débarquer d'un débarquement béni. Tu es Celui qui procure le meilleur débarquement».",
     "ar_invocation": "رَّبِّ أَنزِلْنِى مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ ٱلْمُنزِلِينَ",
     "fr_invocation": "Seigneur, fais-moi débarquer d'un débarquement béni. Tu es Celui qui procure le meilleur débarquement",
-    "contexte": null,
+    "contexte": "Cette demande est enseignée à Nuh dans le récit de l’arche. Al-Qurtubi la présente aussi comme une prière à dire en montant à bord ou en arrivant dans un lieu.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -1057,7 +882,7 @@
     "fr_verset": "Dis: «Seigneur, si jamais Tu me montres ce qui leur est promis; alors, Seigneur, ne me place pas parmi les gens injustes.",
     "ar_invocation": "رَّبِّ إِمَّا تُرِيَنِّى مَا يُوعَدُونَ رَبِّ فَلَا تَجْعَلْنِى فِى ٱلْقَوْمِ ٱلظَّـٰلِمِينَ",
     "fr_invocation": "Seigneur, si jamais Tu me montres ce qui leur est promis; alors, Seigneur, ne me place pas parmi les gens injustes.",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, le Prophète demande protection s’il assiste au châtiment annoncé à ceux qui rejettent son message.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -1176,7 +1001,7 @@
     "fr_verset": "et qui disent: «Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux».",
     "ar_invocation": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
     "fr_invocation": "Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux",
-    "contexte": null,
+    "contexte": "Selon As-Sa’di, ils demandent une famille qui obéisse à Allah et souhaitent être des exemples pour les personnes pieuses.",
     "statut": "ok",
     "verifie": true,
     "relecture": {
@@ -1211,54 +1036,6 @@
     }
   },
   {
-    "id": "d-026-117",
-    "sourate": 26,
-    "verset_debut": 117,
-    "verset_fin": 118,
-    "autres_references": [],
-    "qui": "Nuh",
-    "theme": "aide_et_victoire",
-    "themes_secondaires": [],
-    "titre": "Sauver les croyants avec moi",
-    "ar_verset": "قَالَ رَبِّ إِنَّ قَوْمِى كَذَّبُونِ فَٱفْتَحْ بَيْنِى وَبَيْنَهُمْ فَتْحًا وَنَجِّنِى وَمَن مَّعِىَ مِنَ ٱلْمُؤْمِنِينَ",
-    "fr_verset": "Il dit: «O mon Seigneur, mon peuple me traite de menteur. Tranche donc clairement entre eux et moi; et sauve-moi ainsi que ceux des croyants qui sont avec moi».",
-    "ar_invocation": "رَبِّ إِنَّ قَوْمِى كَذَّبُونِ فَٱفْتَحْ بَيْنِى وَبَيْنَهُمْ فَتْحًا وَنَجِّنِى وَمَن مَّعِىَ مِنَ ٱلْمُؤْمِنِينَ",
-    "fr_invocation": "O mon Seigneur, mon peuple me traite de menteur. Tranche donc clairement entre eux et moi; et sauve-moi ainsi que ceux des croyants qui sont avec moi",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-026-169",
-    "sourate": 26,
-    "verset_debut": 169,
-    "verset_fin": 169,
-    "autres_references": [],
-    "qui": "Lut",
-    "theme": "protection",
-    "themes_secondaires": [
-      "famille_et_descendance"
-    ],
-    "titre": "Préserver sa famille de leurs actes",
-    "ar_verset": "رَبِّ نَجِّنِى وَأَهْلِى مِمَّا يَعْمَلُونَ",
-    "fr_verset": "Seigneur, sauve-moi ainsi que ma famille de ce qu'ils font».",
-    "ar_invocation": "رَبِّ نَجِّنِى وَأَهْلِى مِمَّا يَعْمَلُونَ",
-    "fr_invocation": "Seigneur, sauve-moi ainsi que ma famille de ce qu'ils font",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
     "id": "d-027-019",
     "sourate": 27,
     "verset_debut": 19,
@@ -1275,31 +1052,6 @@
     "fr_verset": "Il sourit, amusé par ses propos et dit: «Permets-moi Seigneur, de rendre grâce pour le bienfait dont Tu m'as comblé ainsi que mes père et mère, et que je fasse une bonne œuvre que tu agrées et fais-moi entrer, par Ta miséricorde, parmi Tes serviteurs vertueux».",
     "ar_invocation": "رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَـٰلِحًا تَرْضَىٰهُ وَأَدْخِلْنِى بِرَحْمَتِكَ فِى عِبَادِكَ ٱلصَّـٰلِحِينَ",
     "fr_invocation": "Permets-moi Seigneur, de rendre grâce pour le bienfait dont Tu m'as comblé ainsi que mes père et mère, et que je fasse une bonne œuvre que tu agrées et fais-moi entrer, par Ta miséricorde, parmi Tes serviteurs vertueux",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-027-044",
-    "sourate": 27,
-    "verset_debut": 44,
-    "verset_fin": 44,
-    "autres_references": [],
-    "qui": "la reine de Saba",
-    "theme": "guidance_et_fermete",
-    "themes_secondaires": [
-      "pardon_et_misericorde"
-    ],
-    "titre": "Reconnaître son tort et se soumettre",
-    "ar_verset": "قِيلَ لَهَا ٱدْخُلِى ٱلصَّرْحَ ۖ فَلَمَّا رَأَتْهُ حَسِبَتْهُ لُجَّةً وَكَشَفَتْ عَن سَاقَيْهَا ۚ قَالَ إِنَّهُۥ صَرْحٌ مُّمَرَّدٌ مِّن قَوَارِيرَ ۗ قَالَتْ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى وَأَسْلَمْتُ مَعَ سُلَيْمَـٰنَ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
-    "fr_verset": "On lui dit: «Entre dans le palais». Puis, quand elle le vit, elle le prit pour de l'eau profonde et elle se découvrit les jambes. Alors, [Salomon] lui dit: «Ceci est un palais pavé de cristal». - Elle dit: «Seigneur, je me suis fait du tort à moi-même: Je me soumets avec Salomon à Allah, Seigneur de l'univers».",
-    "ar_invocation": "رَبِّ إِنِّى ظَلَمْتُ نَفْسِى وَأَسْلَمْتُ مَعَ سُلَيْمَـٰنَ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
-    "fr_invocation": "Seigneur, je me suis fait du tort à moi-même: Je me soumets avec Salomon à Allah, Seigneur de l'univers",
     "contexte": null,
     "statut": "ok",
     "verifie": true,
@@ -1404,29 +1156,6 @@
     }
   },
   {
-    "id": "d-038-041",
-    "sourate": 38,
-    "verset_debut": 41,
-    "verset_fin": 41,
-    "autres_references": [],
-    "qui": "Ayyub",
-    "theme": "patience_et_epreuve",
-    "themes_secondaires": [],
-    "titre": "Confier sa souffrance à Allah",
-    "ar_verset": "وَٱذْكُرْ عَبْدَنَآ أَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلشَّيْطَـٰنُ بِنُصْبٍ وَعَذَابٍ",
-    "fr_verset": "Et rappelle-toi Job, Notre serviteur, lorsqu'il appela son Seigneur: «Le Diable m'a infligé détresse et souffrance».",
-    "ar_invocation": "أَنِّى مَسَّنِىَ ٱلشَّيْطَـٰنُ بِنُصْبٍ وَعَذَابٍ",
-    "fr_invocation": "Le Diable m'a infligé détresse et souffrance",
-    "contexte": "Selon Ibn Kathir, Ayyub s’adresse à Allah au terme d’une longue épreuve, comme dans l’invocation rapportée en 21:83.",
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
     "id": "d-039-046",
     "sourate": 39,
     "verset_debut": 46,
@@ -1499,29 +1228,6 @@
     }
   },
   {
-    "id": "d-044-020",
-    "sourate": 44,
-    "verset_debut": 20,
-    "verset_fin": 20,
-    "autres_references": [],
-    "qui": "Musa",
-    "theme": "protection",
-    "themes_secondaires": [],
-    "titre": "Chercher protection contre la lapidation",
-    "ar_verset": "وَإِنِّى عُذْتُ بِرَبِّى وَرَبِّكُمْ أَن تَرْجُمُونِ",
-    "fr_verset": "Et je cherche protection auprès de mon Seigneur et votre Seigneur, pour que vous ne me lapidiez pas.",
-    "ar_invocation": "وَإِنِّى عُذْتُ بِرَبِّى وَرَبِّكُمْ أَن تَرْجُمُونِ",
-    "fr_invocation": "Et je cherche protection auprès de mon Seigneur et votre Seigneur, pour que vous ne me lapidiez pas.",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
     "id": "d-046-015",
     "sourate": 46,
     "verset_debut": 15,
@@ -1538,31 +1244,6 @@
     "fr_verset": "Et Nous avons enjoint à l'homme de la bonté envers ses père et mère: sa mère l'a péniblement porté et en a péniblement accouché; et sa gestation et sevrage durent trente mois; puis quand il atteint ses pleines forces et atteint quarante ans, il dit: «O Seigneur! Inspire-moi pour que je rende grâce au bienfait dont Tu m'as comblé ainsi qu'à mes père et mère, et pour que je fasse une bonne œuvre que Tu agrées. Et fais que ma postérité soit de moralité saine. Je me repens à Toi et je suis du nombre des Soumis».",
     "ar_invocation": "رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَـٰلِحًا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ ۖ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ",
     "fr_invocation": "O Seigneur! Inspire-moi pour que je rende grâce au bienfait dont Tu m'as comblé ainsi qu'à mes père et mère, et pour que je fasse une bonne œuvre que Tu agrées. Et fais que ma postérité soit de moralité saine. Je me repens à Toi et je suis du nombre des Soumis",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-054-010",
-    "sourate": 54,
-    "verset_debut": 10,
-    "verset_fin": 10,
-    "autres_references": [],
-    "qui": "Nuh",
-    "theme": "aide_et_victoire",
-    "themes_secondaires": [
-      "patience_et_epreuve"
-    ],
-    "titre": "Demander secours dans la défaite",
-    "ar_verset": "فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ",
-    "fr_verset": "Il invoqua donc son Seigneur: «Moi, je suis vaincu. Fais triompher (Ta cause)».",
-    "ar_invocation": "أَنِّى مَغْلُوبٌ فَٱنتَصِرْ",
-    "fr_invocation": "Moi, je suis vaincu. Fais triompher (Ta cause)",
     "contexte": null,
     "statut": "ok",
     "verifie": true,
@@ -1615,81 +1296,6 @@
     "ar_invocation": "رَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا۟ وَٱغْفِرْ لَنَا رَبَّنَآ ۖ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
     "fr_invocation": "Seigneur, c'est en Toi que nous mettons notre confiance et à Toi nous revenons [repentants]. Et vers Toi est le Devenir. Seigneur, ne fais pas de nous [un sujet] de tentation pour ceux qui ont mécru; et pardonne-nous, Seigneur, car c'est Toi le Puissant, le Sage",
     "contexte": "Selon Ibn Kathir, la demande de protection en 60:5 vise notamment à ne pas subir une épreuve que les adversaires prendraient pour une preuve qu’ils ont raison.",
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-066-008",
-    "sourate": 66,
-    "verset_debut": 8,
-    "verset_fin": 8,
-    "autres_references": [],
-    "qui": "le Prophète et les croyants",
-    "theme": "mort_et_au_dela",
-    "themes_secondaires": [
-      "pardon_et_misericorde"
-    ],
-    "titre": "Parfaire notre lumière et nous pardonner",
-    "ar_verset": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ تُوبُوٓا۟ إِلَى ٱللَّهِ تَوْبَةً نَّصُوحًا عَسَىٰ رَبُّكُمْ أَن يُكَفِّرَ عَنكُمْ سَيِّـَٔاتِكُمْ وَيُدْخِلَكُمْ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ يَوْمَ لَا يُخْزِى ٱللَّهُ ٱلنَّبِىَّ وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ ۖ نُورُهُمْ يَسْعَىٰ بَيْنَ أَيْدِيهِمْ وَبِأَيْمَـٰنِهِمْ يَقُولُونَ رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
-    "fr_verset": "O vous qui avez cru! Repentez-vous à Allah d'un repentir sincère. Il se peut que votre Seigneur vous efface vos fautes et qu'Il vous fasse entrer dans des Jardins sous lesquels coulent les ruisseaux, le jour où Allah épargnera l'ignominie au Prophète et à ceux qui croient avec lui. Leur lumière courra devant eux et à leur droite; ils diront: «Seigneur, parfais-nous notre lumière et pardonne-nous. Car Tu es Omnipotent».",
-    "ar_invocation": "رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
-    "fr_invocation": "Seigneur, parfais-nous notre lumière et pardonne-nous. Car Tu es Omnipotent",
-    "contexte": null,
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-066-011",
-    "sourate": 66,
-    "verset_debut": 11,
-    "verset_fin": 11,
-    "autres_references": [],
-    "qui": "la femme de Pharaon",
-    "theme": "mort_et_au_dela",
-    "themes_secondaires": [
-      "protection"
-    ],
-    "titre": "Une maison auprès de Toi",
-    "ar_verset": "وَضَرَبَ ٱللَّهُ مَثَلًا لِّلَّذِينَ ءَامَنُوا۟ ٱمْرَأَتَ فِرْعَوْنَ إِذْ قَالَتْ رَبِّ ٱبْنِ لِى عِندَكَ بَيْتًا فِى ٱلْجَنَّةِ وَنَجِّنِى مِن فِرْعَوْنَ وَعَمَلِهِۦ وَنَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ",
-    "fr_verset": "et Allah a cité en parabole pour ceux qui croient, la femme de Pharaon, quand elle dit «Seigneur, construis-moi auprès de Toi une maison dans le Paradis, et sauve-moi de Pharaon et de son œuvre; et sauve-moi des gens injustes».",
-    "ar_invocation": "رَبِّ ٱبْنِ لِى عِندَكَ بَيْتًا فِى ٱلْجَنَّةِ وَنَجِّنِى مِن فِرْعَوْنَ وَعَمَلِهِۦ وَنَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ",
-    "fr_invocation": "Seigneur, construis-moi auprès de Toi une maison dans le Paradis, et sauve-moi de Pharaon et de son œuvre; et sauve-moi des gens injustes",
-    "contexte": "Selon Ibn Kathir, Allah donne la femme de Pharaon en exemple aux croyants pour sa foi malgré la mécréance de son époux.",
-    "statut": "ok",
-    "verifie": true,
-    "relecture": {
-      "date": "2026-12-01",
-      "par": "Saliou",
-      "decision": "OK"
-    }
-  },
-  {
-    "id": "d-071-028",
-    "sourate": 71,
-    "verset_debut": 28,
-    "verset_fin": 28,
-    "autres_references": [],
-    "qui": "Nuh",
-    "theme": "parents",
-    "themes_secondaires": [
-      "pardon_et_misericorde"
-    ],
-    "titre": "Pardon pour les parents et croyants",
-    "ar_verset": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَلَا تَزِدِ ٱلظَّـٰلِمِينَ إِلَّا تَبَارًۢا",
-    "fr_verset": "Seigneur! Pardonne-moi, et à mes père et mère et à celui qui entre dans ma demeure croyant, ainsi qu'aux croyants et croyantes; et ne fais croître les injustes qu'en perdition».",
-    "ar_invocation": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَلَا تَزِدِ ٱلظَّـٰلِمِينَ إِلَّا تَبَارًۢا",
-    "fr_invocation": "Seigneur! Pardonne-moi, et à mes père et mère et à celui qui entre dans ma demeure croyant, ainsi qu'aux croyants et croyantes; et ne fais croître les injustes qu'en perdition",
-    "contexte": null,
     "statut": "ok",
     "verifie": true,
     "relecture": {

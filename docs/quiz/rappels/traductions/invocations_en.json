@@ -8,7 +8,8 @@
   "d-002-127": {
    "titre": "Accept our work and our repentance",
    "qui": "Ibrahim and Ismail",
-   "invocation": "Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing. Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful."
+   "invocation": "Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing. Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful.",
+   "contexte": "According to As-Sa‘di, Ibrahim and Ismail ask Allah to accept their work while they build the Sacred House."
   },
   "d-002-201": {
    "titre": "Good in both lives",
@@ -18,7 +19,8 @@
   "d-002-250": {
    "titre": "Patience and firm steps",
    "qui": "the believers with Talout",
-   "invocation": "Our Lord, pour upon us patience and plant firmly our feet and give us victory over the disbelieving people."
+   "invocation": "Our Lord, pour upon us patience and plant firmly our feet and give us victory over the disbelieving people.",
+   "contexte": "According to As-Sa‘di, the believers with Talout say this supplication when they face Goliath and his army."
   },
   "d-002-285": {
    "titre": "We seek Your forgiveness",
@@ -53,22 +55,19 @@
   "d-003-053": {
    "titre": "Be written among the witnesses",
    "qui": "the disciples of ‘Isa",
-   "invocation": "Our Lord, we have believed in what You revealed and have followed the messenger Jesus, so register us among the witnesses [to truth]."
+   "invocation": "Our Lord, we have believed in what You revealed and have followed the messenger Jesus, so register us among the witnesses [to truth].",
+   "contexte": "According to As-Sa‘di, it is the disciples of ‘Isa who affirm their faith and ask to be among the witnesses."
   },
   "d-003-147": {
    "titre": "Forgiveness and firmness in trials",
    "qui": "the believers with the prophets",
-   "invocation": "Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet and give us victory over the disbelieving people."
+   "invocation": "Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet and give us victory over the disbelieving people.",
+   "contexte": "According to As-Sa‘di, believers with the prophets ask for forgiveness and support when they face their enemies."
   },
   "d-003-191": {
    "titre": "Spared on the Last Day",
    "qui": "people of understanding",
    "invocation": "Our Lord, You did not create this aimlessly; exalted are You [above such a thing]; then protect us from the punishment of the Fire. Our Lord, indeed whoever You admit to the Fire - You have disgraced him, and for the wrongdoers there are no helpers. Our Lord, indeed we have heard a caller calling to faith, [saying], 'Believe in your Lord,' and we have believed. Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die with the righteous. Our Lord, and grant us what You promised us through Your messengers and do not disgrace us on the Day of Resurrection. Indeed, You do not fail in [Your] promise."
-  },
-  "d-004-075": {
-   "titre": "Rescued from oppression",
-   "qui": "the oppressed",
-   "invocation": "Our Lord, take us out of this city of oppressive people and appoint for us from Yourself a protector and appoint for us from Yourself a helper?"
   },
   "d-005-083": {
    "titre": "Believe and join the witnesses",
@@ -92,15 +91,11 @@
    "contexte": "According to Ibn Kathir, this is the plea of the people of Al-A‘raf when they catch sight of the people of the Fire.",
    "invocation": "Our Lord, do not place us with the wrongdoing people."
   },
-  "d-007-089": {
-   "titre": "Judge between us in truth",
-   "qui": "Shu‘ayb and the believers",
-   "invocation": "Our Lord, decide between us and our people in truth, and You are the best of those who give decision."
-  },
   "d-007-126": {
    "titre": "Endure and die in submission",
    "qui": "the magicians who became believers",
-   "invocation": "Our Lord, pour upon us patience and let us die as Muslims [in submission to You]."
+   "invocation": "Our Lord, pour upon us patience and let us die as Muslims [in submission to You].",
+   "contexte": "According to As-Sa‘di, the magicians who became believers ask to remain faithful to Allah despite Pharaoh’s threats."
   },
   "d-007-151": {
    "titre": "Forgiveness for two brothers",
@@ -115,32 +110,19 @@
   "d-010-085": {
    "titre": "Protected from persecution",
    "qui": "the believers among Musa’s people",
-   "invocation": "Our Lord, make us not [objects of] trial for the wrongdoing people And save us by Your mercy from the disbelieving people."
+   "invocation": "Our Lord, make us not [objects of] trial for the wrongdoing people And save us by Your mercy from the disbelieving people.",
+   "contexte": "According to As-Sa‘di, the believers among Musa’s people ask to be protected from their persecutors so that they can practise their faith."
   },
   "d-011-047": {
    "titre": "Not to ask without knowledge",
    "qui": "Nuh",
    "invocation": "My Lord, I seek refuge in You from asking that of which I have no knowledge. And unless You forgive me and have mercy upon me, I will be among the losers."
   },
-  "d-012-033": {
-   "titre": "Protected from temptation",
-   "qui": "Yusuf",
-   "invocation": "My Lord, prison is more to my liking than that to which they invite me. And if You do not avert from me their plan, I might incline toward them and [thus] be of the ignorant."
-  },
-  "d-012-101": {
-   "titre": "Dying in submission",
-   "qui": "Yusuf",
-   "invocation": "My Lord, You have given me [something] of sovereignty and taught me of the interpretation of dreams. Creator of the heavens and earth, You are my protector in this world and in the Hereafter. Cause me to die a Muslim and join me with the righteous."
-  },
-  "d-014-035": {
-   "titre": "Keeping one’s family from idols",
-   "qui": "Ibrahim",
-   "invocation": "My Lord, make this city [Makkah] secure and keep me and my sons away from worshipping idols. My Lord, indeed they have led astray many among the people. So whoever follows me - then he is of me; and whoever disobeys me - indeed, You are [yet] Forgiving and Merciful."
-  },
   "d-014-040": {
    "titre": "Pray for yourself and your offspring",
    "qui": "Ibrahim",
-   "invocation": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication. Our Lord, forgive me and my parents and the believers the Day the account is established."
+   "invocation": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication. Our Lord, forgive me and my parents and the believers the Day the account is established.",
+   "contexte": "According to Ibn Kathir, Ibrahim asked forgiveness for his parents before disowning his father, recognised as an enemy of Allah."
   },
   "d-017-024": {
    "titre": "Ask mercy for one’s parents",
@@ -150,7 +132,7 @@
   "d-017-080": {
    "titre": "Enter and leave in truth",
    "qui": "taught to the Prophet",
-   "contexte": "According to Ibn Kathir, the best-known interpretation links the exit to Makkah and the entrance to Madinah.",
+   "contexte": "According to Ibn Kathir, the best-known view is leaving Makkah and entering Madinah. According to As-Sa‘di, it is that every entry and every exit be in obedience to Allah.",
    "invocation": "My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority."
   },
   "d-018-010": {
@@ -162,11 +144,6 @@
    "titre": "Led to what is most right",
    "qui": "taught to the Prophet",
    "invocation": "Perhaps my Lord will guide me to what is nearer than this to right conduct."
-  },
-  "d-019-004": {
-   "titre": "An heir who pleases You",
-   "qui": "Zakariya",
-   "invocation": "My Lord, indeed my bones have weakened, and my head has filled with white, and never have I been in my supplication to You, my Lord, unhappy. And indeed, I fear the successors after me, and my wife has been barren, so give me from Yourself an heir Who will inherit me and inherit from the family of Jacob. And make him, my Lord, pleasing [to You]."
   },
   "d-019-018": {
    "titre": "Seek refuge with the Most Merciful",
@@ -197,27 +174,26 @@
   "d-021-089": {
    "titre": "Not to be left alone",
    "qui": "Zakariya",
-   "invocation": "My Lord, do not leave me alone [with no heir], while you are the best of inheritors."
+   "invocation": "My Lord, do not leave me alone [with no heir], while you are the best of inheritors.",
+   "contexte": "According to As-Sa‘di, Zakariya asks here for a child who will carry on the call to Allah after him."
   },
   "d-021-112": {
    "titre": "Ask for a just judgement",
    "qui": "reported from the Prophet",
-   "invocation": "My Lord, judge [between us] in truth."
-  },
-  "d-023-026": {
-   "titre": "Helped against denial",
-   "qui": "Nuh and another messenger",
-   "invocation": "My Lord, support me because they have denied me."
+   "invocation": "My Lord, judge [between us] in truth.",
+   "contexte": "According to As-Sa‘di, the Prophet asks Allah to judge between him and those who reject his message."
   },
   "d-023-029": {
    "titre": "Ask for a blessed landing",
    "qui": "taught to Nuh",
-   "invocation": "My Lord, let me land at a blessed landing place, and You are the best to accommodate [us]."
+   "invocation": "My Lord, let me land at a blessed landing place, and You are the best to accommodate [us].",
+   "contexte": "This request is taught to Nuh in the story of the ark. Al-Qurtubi also presents it as a prayer to say when boarding or arriving in a place."
   },
   "d-023-093": {
    "titre": "Not to be among the wrongdoers",
    "qui": "taught to the Prophet",
-   "invocation": "My Lord, if You should show me that which they are promised, My Lord, then do not place me among the wrongdoing people."
+   "invocation": "My Lord, if You should show me that which they are promised, My Lord, then do not place me among the wrongdoing people.",
+   "contexte": "According to As-Sa‘di, the Prophet asks for protection if he witnesses the punishment announced to those who reject his message."
   },
   "d-023-097": {
    "titre": "Seek refuge from the devils",
@@ -242,31 +218,17 @@
   "d-025-074": {
    "titre": "The comfort of spouses and offspring",
    "qui": "the servants of the Most Merciful",
-   "invocation": "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous."
+   "invocation": "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.",
+   "contexte": "According to As-Sa‘di, they ask for a family that obeys Allah and wish to be examples for the pious."
   },
   "d-026-083": {
    "titre": "Wisdom and the righteous",
    "qui": "Ibrahim"
   },
-  "d-026-117": {
-   "titre": "Save the believers with me",
-   "qui": "Nuh",
-   "invocation": "My Lord, indeed my people have denied me. Then judge between me and them with decisive judgement and save me and those with me of the believers."
-  },
-  "d-026-169": {
-   "titre": "Keeping one’s family from their deeds",
-   "qui": "Lut",
-   "invocation": "My Lord, save me and my family from [the consequence of] what they do."
-  },
   "d-027-019": {
    "titre": "Give thanks and do good",
    "qui": "Sulayman",
    "invocation": "My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to do righteousness of which You approve. And admit me by Your mercy into [the ranks of] Your righteous servants."
-  },
-  "d-027-044": {
-   "titre": "Admit one’s wrong and submit",
-   "qui": "the queen of Saba",
-   "invocation": "My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds."
   },
   "d-028-016": {
    "titre": "Forgive me the wrong I admit",
@@ -288,12 +250,6 @@
    "qui": "Ibrahim",
    "invocation": "My Lord, grant me [a child] from among the righteous."
   },
-  "d-038-041": {
-   "titre": "Entrusting one’s suffering to Allah",
-   "qui": "Ayyub",
-   "contexte": "According to Ibn Kathir, Ayyub turns to Allah at the end of a long trial, as in the invocation reported in 21:83.",
-   "invocation": "Indeed, Satan has touched me with hardship and torment."
-  },
   "d-039-046": {
    "titre": "Allah will judge our differences",
    "qui": "taught to the Prophet",
@@ -309,19 +265,10 @@
    "qui": "Musa",
    "invocation": "Indeed, I have sought refuge in my Lord and your Lord from every arrogant one who does not believe in the Day of Account."
   },
-  "d-044-020": {
-   "titre": "Seek protection from being stoned",
-   "qui": "Musa"
-  },
   "d-046-015": {
    "titre": "Give thanks for the blessings received",
    "qui": "a person who has reached maturity",
    "invocation": "My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to work righteousness of which You will approve and make righteous for me my offspring. Indeed, I have repented to You, and indeed, I am of the Muslims."
-  },
-  "d-054-010": {
-   "titre": "Asking help in defeat",
-   "qui": "Nuh",
-   "invocation": "Indeed, I am overpowered, so help."
   },
   "d-059-010": {
    "titre": "Forgiveness and hearts free of resentment",
@@ -333,22 +280,6 @@
    "qui": "Ibrahim and those with him",
    "contexte": "According to Ibn Kathir, the request for protection in 60:5 aims in particular at not suffering a trial that the opponents would take as proof that they are right.",
    "invocation": "Our Lord, upon You we have relied, and to You we have returned, and to You is the destination. Our Lord, make us not [objects of] torment for the disbelievers and forgive us, our Lord. Indeed, it is You who is the Exalted in Might, the Wise."
-  },
-  "d-066-008": {
-   "titre": "Perfect our light and forgive us",
-   "qui": "the Prophet and the believers",
-   "invocation": "Our Lord, perfect for us our light and forgive us. Indeed, You are over all things competent."
-  },
-  "d-066-011": {
-   "titre": "A house near You",
-   "qui": "Pharaoh’s wife",
-   "contexte": "According to Ibn Kathir, Allah gives Pharaoh’s wife as an example to the believers for her faith despite her husband’s disbelief.",
-   "invocation": "My Lord, build for me near You a house in Paradise and save me from Pharaoh and his deeds and save me from the wrongdoing people."
-  },
-  "d-071-028": {
-   "titre": "Forgiveness for parents and believers",
-   "qui": "Nuh",
-   "invocation": "My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women. And do not increase the wrongdoers except in destruction."
   },
   "d-113-001": {
    "titre": "Seek refuge with the Lord of daybreak",

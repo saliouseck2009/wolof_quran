@@ -35,3 +35,13 @@ Réponses gardées dans `docs/quiz/verification/seconde-relecture/`. Contrôle :
 - Sources rouvertes par sondage : elles disent ce que l'agent rapporte. Une erreur : pour 17:80, il n'avait lu que la version anglaise abrégée d'Ibn Kathir. La version arabe dit bien que cet avis est le plus connu, donc la phrase de l'app était juste.
 - En appliquant : garder les noms des cartes (Musa, Nuh, Ibrahim…), l'agent écrit Moïse, Noé, Abraham. L'anglais et l'arabe des titres et des phrases doivent suivre.
 - « rappels » et « invocations » restent fermés jusqu'à l'accord de Saliou.
+
+## 31/12/2026, le soir : les 40 décisions de Saliou, tout est appliqué
+
+- **3 rappels retirés** : 20:15-16, 30:38-39, 51:47-49. Il en reste 490.
+- **16 invocations retirées** : 4:75, 7:89, 12:33, 12:101, 14:35-36, 19:4-6, 23:26, 26:117-118, 26:169, 27:44, 38:41, 44:20, 54:10, 66:8, 66:11, 71:28. Il en reste 55.
+- **14 phrases qui citent les savants** ajoutées ou changées, et 7 invocations gardées avec leur phrase (17:24 sans phrase).
+- Avec elles, les réponses acceptées ou réécrites par le second agent : en tout 29 titres, 143 phrases et 1 genre (41:49-51 devient une mise en garde).
+- L'anglais et l'arabe des titres et des phrases ont suivi, écrits par Claude : à relire avant d'ouvrir ces langues.
+- Aucun verset ni aucune traduction n'a changé (contrôle dans le script et `sourced_texts_test.dart`).
+- Contenu reconstruit dans `dist/` (`20261231-08296fcb`), **pas encore publié**. Rappels et invocations toujours fermés.
