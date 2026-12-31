@@ -158,7 +158,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Saliou a voulu tout finir avant d'essayer : Al-Minshawi, Abdul Basit, Alafasy, As-Sudais et Ash-Shuraym marchent comme Al-Husary, avec le wolof **déjà en ligne**. Journal, « Q6 : les cinq autres voix ». **Rien n'est publié ni poussé, rien n'est installé sur les téléphones.**
 - `docs/quiz/recitateurs/fichiers/archives/availability.json` (sur le Mac) est le catalogue à publier, avec les six voix. Ne pas l'écrire à la main.
 - **Prochaine étape : Q5**, sur demande de Saliou : une « Quiz TEST » avec les six voix, et le cahier de test à réécrire. Le serveur d'essai ne connaît qu'Al-Husary et Alafasy.
-- Effacer du Mac les copies des six voix avant le 4 janvier (`sources/`, `fichiers/*+wolof`, `pages/ecoute-*.html`).
+- (fait le 31/12) Effacer du Mac les copies des six voix avant le 4 janvier (`sources/`, `fichiers/*+wolof`, `pages/ecoute-*.html`).
 
 ### 28/12/2026 (midi) · Claude Code (Opus 5.6) · Al-Husary, Q2 à Q4 codées
 
@@ -166,7 +166,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 - Tout effacement d'un fichier de Quran Foundation passe par `RecitationKeeper` ; pour le quiz, par `QuizRecitations`. Ne pas en écrire un autre.
 - **Prochaine étape : Q5**, sur demande de Saliou : une « Quiz TEST », et le cahier de test à réécrire pour Al-Husary.
 - Attendent l'accord de Saliou : publier la série `wolof-imamsarr-22k`, ajouter les deux entrées du catalogue, republier le contenu du quiz, ouvrir `audio_separate`.
-- Effacer du Mac les copies d'Al-Husary avant le 4 janvier.
+- (fait le 31/12) Effacer du Mac les copies d'Al-Husary avant le 4 janvier.
 
 ### 28/12/2026 (matin) · Claude Code (Opus 5.6) · récitateurs depuis Quran Foundation, plan validé, Q0 faite
 
