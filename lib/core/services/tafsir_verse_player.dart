@@ -56,6 +56,10 @@ class TafsirVersePlayer {
 
   QuizAudioLease? _lease;
 
+  /// Grows with each verse asked for and each stop: a verse still being
+  /// prepared is then dropped.
+  int _turn = 0;
+
   Future<TafsirVerseFile?> file(
     int surah,
     int ayah, {
@@ -68,12 +72,19 @@ class TafsirVersePlayer {
     }
   }
 
-  /// Plays the verse to its end. False when it is not downloaded.
+  /// Plays the verse to its end, unless it is stopped before it starts.
+  /// False when it is not downloaded.
   Future<bool> play(int surah, int ayah, {String? reciterId}) async {
+    final turn = ++_turn;
     final found = await file(surah, ayah, reciterId: reciterId);
     if (found == null) return false;
-    await stop();
+    if (turn != _turn) return true;
+    await _release();
     final lease = await coordinator.requestQuizAudio();
+    if (turn != _turn) {
+      await lease.release();
+      return true;
+    }
     _lease = lease;
     try {
       await player.playFiles([found.path]);
@@ -94,8 +105,13 @@ class TafsirVersePlayer {
     return true;
   }
 
-  /// Stops the verse (the page closes).
-  Future<void> stop() async {
+  /// Stops the verse, even one still being prepared (the page closes).
+  Future<void> stop() {
+    _turn++;
+    return _release();
+  }
+
+  Future<void> _release() async {
     final lease = _lease;
     _lease = null;
     await lease?.release();

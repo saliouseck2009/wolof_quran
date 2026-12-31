@@ -42,6 +42,11 @@ class QuizAudioCache {
   final Future<bool> Function(QuizAudioEntry entry)? isAllowed;
   final DateTime Function() _now;
 
+  /// How many times the cache was emptied. A download notes it when it
+  /// starts and gives it to [store]: see there.
+  int get clearCount => _clearCount;
+  int _clearCount = 0;
+
   Future<File?> find(QuizAudioKey key) async {
     final rows = await database.query(
       QuizSchema.audioCache,
@@ -101,12 +106,17 @@ class QuizAudioCache {
     return removed;
   }
 
-  /// [source] is the address of the file.
+  /// [source] is the address of the file. [clearCount] is the one of when
+  /// its download started: a file asked for before the cache was emptied is
+  /// refused, with a [StateError].
   Future<File> store(
     QuizAudioKey key,
     QuizAudioDownload download, {
     required String source,
+    int? clearCount,
   }) async {
+    final startedAt = clearCount ?? _clearCount;
+    if (startedAt != _clearCount) throw StateError('Cache emptied since');
     final declared = download.declaredLength;
     final bytes = download.bytes;
     final contentType = download.contentType?.toLowerCase();
@@ -137,6 +147,10 @@ class QuizAudioCache {
         'verified_at': now,
         'last_used_at': now,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
+      if (startedAt != _clearCount) {
+        await _remove(key, file);
+        throw StateError('Cache emptied since');
+      }
       return file;
     } finally {
       if (await temp.exists()) await temp.delete();
@@ -168,7 +182,9 @@ class QuizAudioCache {
     };
   }
 
+  /// Empties the cache. The verses on their way do not come back.
   Future<void> clear() async {
+    _clearCount++;
     await database.delete(QuizSchema.audioDownloadQueue);
     await database.delete(QuizSchema.audioCache);
     if (await directory.exists()) await directory.delete(recursive: true);

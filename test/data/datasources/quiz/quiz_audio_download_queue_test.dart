@@ -34,6 +34,46 @@ class FakeNetwork implements QuizNetworkStatus {
 }
 
 void main() {
+  test('a verse asked for again since the queue was emptied is not put off by '
+      'the former download', () async {
+    final db = await TestDatabase.open();
+    final network = FakeNetwork()..value = [ConnectivityResult.wifi];
+    final former = Completer<bool>();
+    final started = Completer<void>();
+    var calls = 0;
+    final queue = QuizAudioDownloadQueue(
+      database: db.db,
+      network: network,
+      downloadVerse: (_) {
+        if (++calls > 1) return Future.value(true);
+        started.complete();
+        return former.future;
+      },
+    );
+    addTearDown(() async {
+      await queue.dispose();
+      await db.dispose();
+      await network.dispose();
+    });
+    Future<void> ask() => queue.enqueue(
+      key: key,
+      groupId: 'one',
+      purpose: 'series',
+      priority: 1,
+      wifiOnly: false,
+    );
+    await ask();
+    final running = queue.runReady();
+    await started.future;
+    await db.db.delete(QuizSchema.audioDownloadQueue);
+    await ask();
+    former.complete(false);
+    await running;
+
+    expect(calls, 2);
+    expect(await db.db.query(QuizSchema.audioDownloadQueue), isEmpty);
+  });
+
   test('restarts running work after a new launch', () async {
     final db = await TestDatabase.open();
     final network = FakeNetwork();

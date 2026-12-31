@@ -254,7 +254,8 @@ class QuizAudioDownloadQueue {
             : retryAt.millisecondsSinceEpoch,
         'updated_at': _now().millisecondsSinceEpoch,
       },
-      where: 'id = ?',
+      // Not one asked for again since the queue was emptied.
+      where: "id = ? AND state = 'running'",
       whereArgs: [id],
     );
   }

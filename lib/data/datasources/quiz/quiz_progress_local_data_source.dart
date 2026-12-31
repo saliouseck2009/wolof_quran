@@ -471,7 +471,8 @@ class QuizProgressLocalDataSource {
       QuizSchema.sessions,
       where: 'kind = ? AND ref = ?',
       whereArgs: [kind.storageName, ref],
-      orderBy: 'created_at DESC',
+      // Two games of the same instant: the one saved last.
+      orderBy: 'created_at DESC, rowid DESC',
       limit: 1,
     );
     return rows.isEmpty ? null : _load(db, rows.single);

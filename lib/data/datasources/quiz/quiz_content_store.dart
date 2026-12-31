@@ -190,12 +190,12 @@ class QuizContentStore {
     if (await dir.exists()) await dir.delete(recursive: true);
   }
 
-  /// Deletes every version folder but [version] (older versions and
+  /// Deletes every version folder but [versions] (older versions and
   /// leftovers of an interrupted install).
-  Future<void> deleteVersionsExcept(String version) async {
+  Future<void> deleteVersionsExcept(Set<String> versions) async {
     final root = await _rootDir();
     await for (final entity in root.list()) {
-      if (entity is Directory && p.basename(entity.path) != version) {
+      if (entity is Directory && !versions.contains(p.basename(entity.path))) {
         await entity.delete(recursive: true);
       }
     }

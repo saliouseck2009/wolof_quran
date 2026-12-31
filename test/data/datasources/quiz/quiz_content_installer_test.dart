@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -7,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:wolof_quran/core/quiz/quiz_config.dart';
+import 'package:wolof_quran/data/datasources/quiz/installed_pack_loader.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_exception.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_installer.dart';
 import 'package:wolof_quran/data/datasources/quiz/quiz_content_source.dart';
@@ -245,7 +247,8 @@ void main() {
     );
   });
 
-  test('a newer version replaces the old one and its folder', () async {
+  test('a newer version replaces the old one; its folder goes at the next '
+      'check, once no page reads it', () async {
     await installer.install();
     source.setManifest(_distManifest()..['version_contenu'] = 'next-version');
 
@@ -254,7 +257,48 @@ void main() {
     expect(isNew, isTrue);
     expect(content.contentVersion, 'next-version');
     expect((await store.readCurrent())?.contentVersion, 'next-version');
+    final old = Directory(p.join(root.path, 'quiz', version));
+    expect(old.existsSync(), isTrue);
+
+    await installer.install();
+    expect(old.existsSync(), isFalse);
+    expect((await store.readCurrent())?.contentVersion, 'next-version');
+  });
+
+  test('an unchanged manifest (304) also removes the old folder', () async {
+    await installer.install();
+    source
+      ..setManifest(_distManifest()..['version_contenu'] = 'next-version')
+      ..manifestEtag = '"v2"';
+    await installer.installIfChanged();
+
+    await installer.installIfChanged(etag: '"v2"');
+
     expect(Directory(p.join(root.path, 'quiz', version)).existsSync(), isFalse);
+    expect((await store.readCurrent())?.contentVersion, 'next-version');
+  });
+
+  test('a page reading a pack finishes while a new version arrives', () async {
+    await installer.install();
+    final asked = Completer<void>();
+    final language = Completer<String>();
+    final loader = InstalledPackLoader(
+      store,
+      'recits',
+      (json, content, _) => content.contentVersion,
+      language: () {
+        if (!asked.isCompleted) asked.complete();
+        return language.future;
+      },
+    );
+    final reading = loader.load();
+    await asked.future;
+    source.setManifest(_distManifest()..['version_contenu'] = 'next-version');
+    await installer.install();
+    language.complete('fr');
+
+    expect(await reading, version);
+    expect(await loader.load(), 'next-version');
   });
 
   group('update of installed content (V1)', () {
@@ -314,10 +358,6 @@ void main() {
             isTrue,
           );
         }
-        expect(
-          Directory(p.join(root.path, 'quiz', version)).existsSync(),
-          isFalse,
-        );
       },
     );
 

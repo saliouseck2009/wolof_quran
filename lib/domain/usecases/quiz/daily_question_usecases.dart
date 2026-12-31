@@ -94,7 +94,8 @@ class PickDailyQuestionUseCase {
 }
 
 /// The game of the question of a day: the one already played (to read
-/// again), the one left open, or a new one with the day's pick.
+/// again), the one left open, or a new one with the day's pick. A game
+/// left open whose question was withdrawn since gives way to a new one.
 class StartDailyQuestionUseCase {
   final RecitsRepository _recits;
   final QuizRulesRepository _rules;
@@ -122,10 +123,17 @@ class StartDailyQuestionUseCase {
       QuizSessionKind.dailyQuestion,
       ref,
     );
-    if (existing != null) return existing;
+    if (existing != null && existing.answers.isNotEmpty) return existing;
+    final catalog = await _recits.catalog();
+    if (existing != null) {
+      if (catalog.question(existing.items.single.questionId) != null) {
+        return existing;
+      }
+      // Ends it: only one game of the day can be in progress.
+      await dropWithdrawnItems(existing, catalog, _progress);
+    }
 
     final pick = await _pick(today);
-    final catalog = await _recits.catalog();
     final question = catalog.question(pick.questionId);
     if (question == null) {
       throw StateError('Unknown question ${pick.questionId}');

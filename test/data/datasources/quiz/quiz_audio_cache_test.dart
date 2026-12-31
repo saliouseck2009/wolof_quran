@@ -50,6 +50,22 @@ void main() {
     expect(await file.exists(), false);
   });
 
+  test('a file asked for before the cache was emptied is refused', () async {
+    final clearCount = cache.clearCount;
+    await cache.clear();
+
+    await expectLater(
+      cache.store(key, audio(), source: url, clearCount: clearCount),
+      throwsStateError,
+    );
+    expect(await cache.isEmpty(), isTrue);
+    expect(await directory.exists(), isFalse);
+
+    // Asked for since: kept.
+    await cache.store(key, audio(), source: url, clearCount: cache.clearCount);
+    expect(await cache.find(key), isNotNull);
+  });
+
   test('rejects truncated, HTML and wrong-size downloads', () async {
     for (final bad in [
       audio(bytes: [0xff, 0xfb]),

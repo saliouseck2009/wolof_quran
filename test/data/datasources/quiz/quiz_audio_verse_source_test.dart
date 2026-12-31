@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -11,7 +12,7 @@ import '../../../support/quiz/test_database.dart';
 
 class _Adapter implements HttpClientAdapter {
   _Adapter(this.respond);
-  final ResponseBody Function(RequestOptions) respond;
+  final FutureOr<ResponseBody> Function(RequestOptions) respond;
 
   @override
   Future<ResponseBody> fetch(
@@ -89,6 +90,46 @@ void main() {
     expect(await source.verse(2, 1), isNull);
     client.close();
   });
+
+  test(
+    'a verse on its way does not come back once the cache is emptied',
+    () async {
+      final db = await TestDatabase.open();
+      final dir = await Directory.systemTemp.createTemp('quiz_audio_cleared');
+      addTearDown(() async {
+        await db.dispose();
+        if (await dir.exists()) await dir.delete(recursive: true);
+      });
+      final asked = Completer<void>();
+      final arrival = Completer<void>();
+      final client = QuizAudioDownloadClient(
+        dio: Dio()
+          ..httpClientAdapter = _Adapter((_) async {
+            if (!asked.isCompleted) asked.complete();
+            await arrival.future;
+            return _response(200);
+          }),
+      );
+      final cache = QuizAudioCache(database: db.db, directory: dir);
+      final source = QuizAudioVerseSource(
+        client: client,
+        cache: cache,
+        reciterId: 'husary',
+        bitrateKbps: 64,
+        addressOf: _addressOf,
+        expectedBytes: const {},
+      );
+      final onItsWay = source.verse(1, 1);
+      await asked.future;
+      await cache.clear();
+      arrival.complete();
+
+      expect(await onItsWay, isNull);
+      expect(await cache.usedBytes(), 0);
+      expect(await source.verse(1, 1), isNotNull);
+      client.close();
+    },
+  );
 
   test('no other site is tried when the address fails', () async {
     final db = await TestDatabase.open();

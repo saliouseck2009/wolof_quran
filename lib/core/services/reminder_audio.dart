@@ -99,6 +99,11 @@ class DefaultReminderAudio implements ReminderAudio {
     }
     if (_playing.value != 'recitation:$key') return true;
     final lease = await coordinator.requestQuizAudio();
+    // Stopped while the audio was being handed over.
+    if (_playing.value != 'recitation:$key') {
+      await lease.release();
+      return true;
+    }
     _lease = lease;
     _follow();
     unawaited(_playUntilDone(lease, files.map((f) => f.path).toList()));

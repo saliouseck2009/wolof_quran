@@ -91,6 +91,40 @@ void main() {
     expect(after.knowledgeKey, isNot(KnowledgeKey.recit('adam-AD01')));
   });
 
+  test('a game left open gives way when its question is withdrawn', () async {
+    final before = await h.startDaily();
+    final withdrawn = before.items.single.questionId;
+    await _withdraw(h, {withdrawn});
+
+    final after = await h.startDaily();
+
+    expect(after.items.single.questionId, isNot(withdrawn));
+    expect(
+      after.items.single.questionId,
+      (await h.pickDaily(h.clock.today())).questionId,
+    );
+    expect((await h.startDaily()).id, after.id);
+    final status = LoadDailyQuestionStatusUseCase(
+      _Rules(active: true),
+      h.progress,
+      h.clock,
+    );
+    expect(await status(), DailyQuestionStatus.waiting);
+    await h.answer(after, correct: true);
+    expect(await status(), DailyQuestionStatus.done);
+  });
+
+  test('a question already answered stays, even withdrawn', () async {
+    final game = await h.startDaily();
+    await h.answer(game, correct: true);
+    await _withdraw(h, {game.items.single.questionId});
+
+    final again = await h.startDaily();
+
+    expect(again.id, game.id);
+    expect(again.answers, hasLength(1));
+  });
+
   test('the app home follows the question of the day', () async {
     final rules = _Rules(active: true);
     final status = LoadDailyQuestionStatusUseCase(rules, h.progress, h.clock);

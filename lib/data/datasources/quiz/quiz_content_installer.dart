@@ -67,6 +67,7 @@ class QuizContentInstaller {
       etag: complete ? etag : null,
     );
     if (response.notModified && complete) {
+      await _cleanUp({current.contentVersion});
       return QuizInstallResult(
         content: current,
         installedNewVersion: false,
@@ -76,6 +77,7 @@ class QuizContentInstaller {
     final manifest = _parseManifest(response.bytes!);
     await _checkAppVersion(manifest);
     if (complete && current.contentVersion == manifest.contentVersion) {
+      await _cleanUp({current.contentVersion});
       return QuizInstallResult(
         content: current,
         installedNewVersion: false,
@@ -114,7 +116,9 @@ class QuizContentInstaller {
         },
       );
       await _store.writeCurrent(content);
-      await _cleanUp(version);
+      // A page may be reading the version just replaced: it stays until a
+      // later check finds nothing new.
+      await _cleanUp({version, if (current != null) current.contentVersion});
       return QuizInstallResult(
         content: content,
         installedNewVersion: true,
@@ -213,9 +217,9 @@ class QuizContentInstaller {
     return bytes;
   }
 
-  Future<void> _cleanUp(String version) async {
+  Future<void> _cleanUp(Set<String> kept) async {
     try {
-      await _store.deleteVersionsExcept(version);
+      await _store.deleteVersionsExcept(kept);
     } on FileSystemException catch (e) {
       // Old folders only waste space; the new version is installed.
       log('QuizContentInstaller: clean-up failed — $e');

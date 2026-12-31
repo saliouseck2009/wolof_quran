@@ -33,13 +33,14 @@ class QuizAudioVerseSource {
       surah: surah,
       ayah: ayah,
     );
+    final clearCount = cache.clearCount;
     final cached = await cache.find(key);
     if (cached != null) return cached;
     try {
       final url = await addressOf(surah, ayah);
       if (url == null) return null;
       final download = await client.download(Uri.parse(url));
-      await cache.store(key, download, source: url);
+      await cache.store(key, download, source: url, clearCount: clearCount);
       // Its voice may have been taken away while it was on its way.
       return await cache.find(key);
     } catch (_) {

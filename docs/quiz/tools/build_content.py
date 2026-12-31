@@ -259,6 +259,9 @@ for pid, data in packs.items():
     open(os.path.join(out, 'packs', name), 'wb').write(gz)
     man['packs'].append({'id': pid, 'version': h[:12], 'fichier': f'packs/{name}', 'sha256_json': h,
                          'octets_gz': len(gz), 'octets_json': len(raw), 'requis_des_vague': VAGUE[pid]})
+# les retraits et la version minimale ne sont dans aucun pack, et l'app ignore une version déjà installée :
+# sans eux ici, un retrait publié le même jour que la version d'avant ne serait jamais lu
+allh.update(json.dumps([man['app_version_min'], sorted(ret)]).encode('utf-8'))
 man['version_contenu'] = datetime.date.today().strftime('%Y%m%d') + '-' + allh.hexdigest()[:8]
 json.dump(man, open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('OK version', man['version_contenu'])
