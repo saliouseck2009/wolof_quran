@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart' show Drag;
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/hafs_text.dart';
 import '../../../core/navigation/surah_detail_arguments.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -43,7 +44,7 @@ class ReminderArabic extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    text,
+    hafsText(text),
     textAlign: TextAlign.center,
     textDirection: TextDirection.rtl,
     style: TextStyle(

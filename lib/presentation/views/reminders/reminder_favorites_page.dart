@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/helpers/hafs_text.dart';
 import '../../utils/home_card_colors.dart';
 import '../../../domain/entities/reminders/reminder_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -206,7 +207,7 @@ class _FavoriteTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        card.arabic,
+                        hafsText(card.arabic),
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.right,
                         maxLines: 3,

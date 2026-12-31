@@ -528,6 +528,63 @@ void main() {
     });
   });
 
+  testWidgets('no screen asks the font for the sign it draws as a big dot', (
+    tester,
+  ) async {
+    ReminderCard card(String id, ReminderKind kind) => ReminderCard(
+      id: id,
+      kind: kind,
+      surah: 4,
+      startAyah: 27,
+      endAyah: 27,
+      theme: 'esperance_et_reconfort',
+      title: 'Titre',
+      arabic: 'تَمِيلُوا\u06DF مَيْلًا',
+      translation: 'Traduction',
+    );
+    final reminder = card('r-1', ReminderKind.reminder);
+    final invocation = card('d-1', ReminderKind.invocation);
+    final services = fakeReminderServices(
+      repository: FakeReminderRepository(
+        reminders: [reminder],
+        invocations: [invocation],
+        kept: {'r-1', 'd-1'},
+      ),
+    );
+    final screens = <String, Widget>{
+      'feed': ReminderFeedPage(services: services),
+      'invocations': Scaffold(
+        body: ReminderInvocationList(
+          future: Future.value([invocation]),
+          services: services,
+        ),
+      ),
+      'invocation': ReminderInvocationPage(
+        cards: [invocation],
+        initialIndex: 0,
+        services: services,
+      ),
+      'kept': ReminderFavoritesPage(services: services),
+      'share': ReminderSharePage(card: reminder),
+    };
+    for (final MapEntry(key: name, value: screen) in screens.entries) {
+      await tester.pumpWidget(
+        reminderApp(KeyedSubtree(key: ValueKey(name), child: screen)),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('\u06DF', skipOffstage: false),
+        findsNothing,
+        reason: name,
+      );
+      expect(
+        find.text('تَمِيلُوا\u0652 مَي\u06E1لًا', skipOffstage: false),
+        findsWidgets,
+        reason: name,
+      );
+    }
+  });
+
   testWidgets('while loading, neither card flashes', (tester) async {
     final cubit = ReminderHomeCubit(
       FakeReminderRepository(reminders: const [reminder945]),

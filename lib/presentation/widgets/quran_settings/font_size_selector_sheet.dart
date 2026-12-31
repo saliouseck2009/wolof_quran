@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quran/quran.dart' as quran;
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/quran_settings_cubit.dart';
@@ -40,7 +41,8 @@ class _FontSizeSettings extends StatelessWidget {
             SettingsSheetCard(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
               child: Text(
-                'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                // Not `quran.basmala`: its sukun is not the one of the font.
+                quran.getVerse(1, 1),
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
                 style: TextStyle(

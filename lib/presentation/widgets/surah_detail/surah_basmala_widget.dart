@@ -17,7 +17,8 @@ class SurahBasmalaWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          quran.basmala,
+          // Not `quran.basmala`: its sukun is not the one of the font.
+          quran.getVerse(1, 1),
           textAlign: TextAlign.center,
           textDirection: TextDirection.rtl,
           style: TextStyle(

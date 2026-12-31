@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran/quran.dart' as quran;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wolof_quran/l10n/generated/app_localizations.dart';
 import 'package:wolof_quran/presentation/cubits/quran_settings_cubit.dart';
 import 'package:wolof_quran/presentation/widgets/quran_settings/font_size_selector_sheet.dart';
 import 'package:wolof_quran/presentation/widgets/quran_settings/reading_tracking_settings_sheet.dart';
 import 'package:wolof_quran/presentation/widgets/settings/settings_sheet.dart';
+import 'package:wolof_quran/presentation/widgets/surah_detail/surah_basmala_widget.dart';
 
 void main() {
   Future<QuranSettingsCubit> pumpOpener(
@@ -64,9 +66,21 @@ void main() {
     expect(find.byType(Slider), findsNothing);
   });
 
-  testWidgets('the reading tracking sheet has no close cross', (
-    tester,
-  ) async {
+  testWidgets('the sample and the top of a surah show verse 1:1, whose sukun '
+      'is the one of the font', (tester) async {
+    await pumpOpener(tester, showFontSizeSettingsSheet);
+    expect(quran.getVerse(1, 1), isNot(contains('\u0652')));
+    expect(find.text(quran.getVerse(1, 1)), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: CustomScrollView(slivers: [SurahBasmalaWidget()]),
+      ),
+    );
+    expect(find.text(quran.getVerse(1, 1)), findsOneWidget);
+  });
+
+  testWidgets('the reading tracking sheet has no close cross', (tester) async {
     final cubit = await pumpOpener(tester, showReadingTrackingSettingsSheet);
 
     expect(find.byType(SettingsSheetCard), findsNWidgets(2));
