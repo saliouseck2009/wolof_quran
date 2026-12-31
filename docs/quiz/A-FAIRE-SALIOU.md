@@ -28,7 +28,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] ~~Envoyer le message à Quran Foundation~~ : décidé le 28/12, il n'est pas envoyé (`PROPOSITION-SERVEUR-CLOUDFLARE.md`).
 - [x] ~~Créer le compte développeur Quran Foundation et le compte Cloudflare~~ : fait le 28/12, le serveur est en ligne.
 - [x] **Al-Husary et le wolof** : choisi et publié le 28 décembre.
-- [ ] **Écouter dix versets de chacune des cinq autres voix, avant le 4 janvier** : `ecoute-minshawi.html`, `ecoute-abdulbasit.html`, `ecoute-alafasy.html`, `ecoute-sudais.html`, `ecoute-shuraym.html`, au même endroit.
+- [x] (écoutées par Saliou le 31/12 : elles marchent bien) **Écouter dix versets de chacune des cinq autres voix, avant le 4 janvier** : `ecoute-minshawi.html`, `ecoute-abdulbasit.html`, `ecoute-alafasy.html`, `ecoute-sudais.html`, `ecoute-shuraym.html`, au même endroit.
 - [x] **Politique de confidentialité complétée** le 29/12, dans l'app et en ligne : serveurs contactés, notifications, durée de conservation, messages reçus.
 - [x] **Essayer les six voix sur l'iPhone 13 et le Galaxy A16** (`p1` à `p11` réussis sur les deux), dont Al-Baqara avec Al-Husary, dans une nouvelle « Quiz TEST ».
 - [x] **Récitateurs ouverts dès la sortie** (décidé le 30/12, fait le même jour). Deux gestes, dans cet ordre :
