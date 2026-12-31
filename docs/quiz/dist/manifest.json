@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-30T15:30:22",
+ "genere_le": "2026-12-31T08:57:05",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -75,11 +75,11 @@
   },
   {
    "id": "rappels",
-   "version": "2e37ec7b3b9b",
-   "fichier": "packs/rappels-2e37ec7b3b9b.json.gz",
-   "sha256_json": "2e37ec7b3b9bbd873bf499d7427c353af59a28bd37631353e211c2d4d0dd19d3",
-   "octets_gz": 120752,
-   "octets_json": 446290,
+   "version": "b2e8aee315f8",
+   "fichier": "packs/rappels-b2e8aee315f8.json.gz",
+   "sha256_json": "b2e8aee315f8d850f3a43058894316d95cee5abe64a19c23bcc14c251c22eed8",
+   "octets_gz": 119146,
+   "octets_json": 439490,
    "requis_des_vague": 0
   },
   {
@@ -101,5 +101,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261230-2a0aad49"
+ "version_contenu": "20261231-a41c3fd7"
 }

@@ -1,0 +1,19 @@
+# Décisions sur les rappels
+
+Réponses rendues par la page `decisions-rappels.html` (`docs/quiz/tools/relecture_decisions.py`). Rien n'est publié.
+
+## Reçu le 31/12/2026 : 27 décisions sur 197, il en reste 170
+
+- **14 titres changés** : 2:153, 3:31, 4:17-18, 4:36-37, 5:9, 5:90-91, 5:100, 6:34, 14:26, 16:70, 17:34-35, 18:30-31, 18:107-108, 18:110.
+- **2 phrases d'explication ajoutées** : 4:17-18, 18:110.
+- **6 rappels retirés** : 6:151, 22:1-2, 22:78, 34:1-2, 39:6, 86:5-7. Il reste 493 rappels.
+- **Montrés tels quels** : 2:255, 4:36-37 (sans phrase), 67:12.
+- **8:2-4, texte français corrigé** à la demande de Saliou : « dans le sentir d'Allah » → « dans le sentier d'Allah ». Seul ce mot change, et seulement dans ce rappel.
+
+Les titres et phrases en anglais et en arabe ont suivi, écrits par Claude, à relire comme les autres.
+
+## D'où vient « dans le sentir d'Allah »
+
+Le contenu du quiz et des rappels a été fait avec la copie de Quran.ai de la traduction de Hamidullah. La même faute est sur quran.com et quranenc.com. L'édition de Tanzil, celle que l'app montre dans la lecture du Coran, écrit « dans le sentier d'Allah ». Vérifié en ligne le 31/12/2026.
+
+Les autres fautes de la partie « Traduction » (34:1-2, 34:6, 42:20, 51:20-22, 54:17) ne sont pas non plus dans l'édition de Tanzil. 34:1-2 a été retiré à cause d'une de ces fautes : il pourrait revenir avec le bon texte. La copie de Quran.ai (`textes/hamidullah-fr-quranai.json`) n'est pas modifiée ; elle sert aussi au quiz.

@@ -1,5 +1,6 @@
 // The Quran and its published translations are never changed, not even for an
-// obvious typo: what the content quotes is copied letter for letter.
+// obvious typo: what the content quotes is copied letter for letter. The only
+// exceptions are the ones Saliou decided, listed in [_decided].
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +10,14 @@ import 'package:quran/translations/en_saheeh.dart';
 
 const _root = 'docs/quiz';
 const _hamidullah = '$_root/textes/hamidullah-fr-quranai.json';
+
+/// Misprints of the copy received (Quran.ai, same as quran.com) that Saliou
+/// asked to correct in a card: id, words received, words of the other published
+/// edition (Tanzil, the one the app shows in the reader).
+const _decided = {
+  // 8:3, decided on 31/12/2026.
+  'r-008-002': ('dans le sentir d’Allah', 'dans le sentier d’Allah'),
+};
 
 dynamic _read(String path) => jsonDecode(File(path).readAsStringSync());
 
@@ -42,9 +51,14 @@ void main() {
       ('duaas_v2.json', 'fr_verset'),
     ]) {
       for (final card in (_read('$_root/rappels/$file') as List).cast<Map>()) {
+        var source = _oneSpace(passage(card, french));
+        if (_decided[card['id']] case (final received, final corrected)) {
+          expect(source, contains(received), reason: '${card['id']}');
+          source = source.replaceFirst(received, corrected);
+        }
         expect(
           _oneSpace(card[field] as String),
-          _oneSpace(passage(card, french)),
+          source,
           reason: '${card['id']}',
         );
       }

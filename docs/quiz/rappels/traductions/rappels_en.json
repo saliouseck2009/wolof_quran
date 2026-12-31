@@ -11,7 +11,7 @@
    "titre": "Offspring submitting to Allah"
   },
   "r-002-153": {
-   "titre": "Seek help through prayer and patience"
+   "titre": "Seek help through patience and prayer"
   },
   "r-002-186": {
    "titre": "Allah answers the supplication"
@@ -41,7 +41,7 @@
    "titre": "Allah gives and takes away power"
   },
   "r-003-031": {
-   "titre": "Follow the Messenger out of love"
+   "titre": "Follow the Messenger out of love for Allah"
   },
   "r-003-092": {
    "titre": "Give from what you love"
@@ -65,7 +65,8 @@
    "titre": "Persevere and remain patient"
   },
   "r-004-017": {
-   "titre": "Repent after doing wrong"
+   "titre": "Repent without delay",
+   "contexte": "Ibn Kathir explains that ignorance here goes with disobedience, even when deliberate, and that repentance must come before the throes of death."
   },
   "r-004-027": {
    "titre": "Allah wants to accept your repentance"
@@ -74,7 +75,7 @@
    "titre": "Avoid the gravest sins"
   },
   "r-004-036": {
-   "titre": "Be kind to everyone"
+   "titre": "Kindness to parents and neighbours"
   },
   "r-004-086": {
    "titre": "Return a greeting with a better one"
@@ -98,7 +99,7 @@
    "titre": "Stay just despite hatred"
   },
   "r-005-009": {
-   "titre": "Forgiveness promised to those who do good"
+   "titre": "Faith, good deeds and promised forgiveness"
   },
   "r-005-074": {
    "titre": "Ask forgiveness and repent"
@@ -107,13 +108,13 @@
    "titre": "Respect the good things made lawful"
   },
   "r-005-090": {
-   "titre": "Turn away from wine and gambling"
+   "titre": "Avoid alcohol and gambling"
   },
   "r-005-098": {
    "titre": "Allah punishes and forgives"
   },
   "r-005-100": {
-   "titre": "Abundance does not make good"
+   "titre": "When the abundance of evil is tempting"
   },
   "r-006-012": {
    "titre": "Allah has decreed mercy upon Himself"
@@ -129,9 +130,6 @@
   },
   "r-006-141": {
    "titre": "Share on the day of harvest"
-  },
-  "r-006-151": {
-   "titre": "Do not kill your children"
   },
   "r-006-152": {
    "titre": "Weigh and speak with justice"
@@ -293,7 +291,7 @@
    "titre": "The good word, firmly rooted"
   },
   "r-014-026": {
-   "titre": "A word like an uprooted tree"
+   "titre": "The bad word, an uprooted tree"
   },
   "r-014-027": {
    "titre": "A word that makes firm"
@@ -338,7 +336,7 @@
    "titre": "What the sea offers us"
   },
   "r-016-070": {
-   "titre": "Growing old and losing one’s knowledge"
+   "titre": "When memory declines with age"
   },
   "r-016-072": {
    "titre": "Spouses, children and grandchildren"
@@ -395,7 +393,7 @@
    "titre": "Do not approach unlawful intimacy"
   },
   "r-017-034": {
-   "titre": "Respect the property entrusted"
+   "titre": "Respect the orphan’s property"
   },
   "r-017-036": {
    "titre": "Do not follow without knowledge"
@@ -437,7 +435,7 @@
    "titre": "Remember Allah’s will"
   },
   "r-018-030": {
-   "titre": "Good done is never lost"
+   "titre": "Faith and good deeds rewarded"
   },
   "r-018-045": {
    "titre": "A life that withers"
@@ -446,13 +444,14 @@
    "titre": "Examples despite the disputes"
   },
   "r-018-107": {
-   "titre": "Firdaws promised to the believers"
+   "titre": "Paradise, faith and good deeds"
   },
   "r-018-109": {
    "titre": "The sea, not enough as ink"
   },
   "r-018-110": {
-   "titre": "Do good without associating anything"
+   "titre": "Do good and worship Allah alone",
+   "contexte": "Allah asks the Prophet to explain that he is a man who receives a revelation."
   },
   "r-019-012": {
    "titre": "Yahya, tender and devoted"
@@ -535,9 +534,6 @@
   "r-021-101": {
    "titre": "Far from the terror of the Fire"
   },
-  "r-022-001": {
-   "titre": "The earthquake before the Hour"
-  },
   "r-022-023": {
    "titre": "Gardens with flowing streams"
   },
@@ -561,9 +557,6 @@
   },
   "r-022-077": {
    "titre": "Prostrate and do good"
-  },
-  "r-022-078": {
-   "titre": "No hardship imposed in religion"
   },
   "r-023-017": {
    "titre": "Water sent down in due measure"
@@ -835,9 +828,6 @@
   "r-033-072": {
    "titre": "The trust given to mankind"
   },
-  "r-034-001": {
-   "titre": "Praise Allah in this life and the next"
-  },
   "r-034-006": {
    "titre": "Knowledge recognises the revelation"
   },
@@ -918,9 +908,6 @@
   },
   "r-039-002": {
    "titre": "Worship Allah with pure devotion"
-  },
-  "r-039-006": {
-   "titre": "Creation within three darknesses"
   },
   "r-039-007": {
    "titre": "Allah approves of gratitude"
@@ -1417,9 +1404,6 @@
   },
   "r-085-011": {
    "titre": "The gardens of the great success"
-  },
-  "r-086-005": {
-   "titre": "What man is created from"
   },
   "r-086-009": {
    "titre": "When secrets are laid bare"
