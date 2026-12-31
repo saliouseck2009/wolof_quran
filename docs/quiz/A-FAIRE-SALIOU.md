@@ -80,6 +80,8 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Page courte pour décider** : `build/relecture/decisions-rappels.html` (197 décisions : 9 délicates, 51 sur les titres, 129 sur les phrases, 8 sur la traduction), fabriquée par `python3 docs/quiz/tools/relecture_decisions.py`. La personne envoie ses réponses en texte ; Claude Code les applique ensuite. **Reçu le 31/12 : 27 décisions, appliquées, pas publiées ; il en reste 170** (`docs/quiz/rappels/decisions-rappels.md`). Les pages `rappels-1` à `5` restent utiles pour relire les rappels sans remarque.
 
+**Fautes de frappe de la traduction française (31/12)** : `build/relecture/fautes-traduction.html`, fabriquée par `python3 docs/quiz/tools/fautes_traduction.py` à partir de `docs/quiz/verification/fautes-traduction-hamidullah.tsv`. 279 fautes dans 258 versets de la copie Quran.ai de Hamidullah, celle du quiz et des rappels : 29 changent le sens, 225 sont de l'orthographe ou des mots oubliés, 25 n'ont pas de modèle exact dans l'autre édition. Elles sont dans le contenu déjà en ligne du parcours de maîtrise. **Rien n'est corrigé : Saliou décide, avant la sortie si possible.** Une faute présente dans les deux éditions a pu échapper à la comparaison.
+
 **Défaut trouvé le 30/12, à corriger avant d'ouvrir les rappels et les invocations** : la police Hafs dessine un gros rond pour le signe U+06DF (lettre muette), présent dans l'arabe de leurs contenus. Le texte est juste, seul l'affichage est faux. Le Coran du package `quran` n'a pas ce défaut.
 
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
