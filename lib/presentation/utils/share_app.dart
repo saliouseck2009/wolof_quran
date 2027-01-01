@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/config/app_links.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -9,11 +10,15 @@ import '../../l10n/generated/app_localizations.dart';
 /// at it and does not open without a position.
 Future<void> shareApp(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
-  await Share.share(
+  final result = await Share.share(
     '${AppLocalizations.of(context)!.supportShareText}\n\n'
     '${AppLinks.downloadPageUrl}',
     sharePositionOrigin: box != null && box.hasSize
         ? box.localToGlobal(Offset.zero) & box.size
         : null,
   );
+  analytics.logEvent(AnalyticsEvents.contentShare, {
+    'content': 'app',
+    'status': result.status.name,
+  });
 }

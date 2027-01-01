@@ -7,6 +7,7 @@ class AnalyticsEvents {
   static const mushafSession = 'mushaf_session';
 
   static const audioStart = 'audio_start';
+  static const audioProgress = 'audio_progress';
   static const audioSession = 'audio_session';
   static const audioSurahComplete = 'audio_surah_complete';
 
@@ -29,6 +30,13 @@ class AnalyticsEvents {
   static const supportAction = 'support_action';
   static const reminderOpen = 'reminder_open';
 }
+
+/// The surah of an event, twice. Google Analytics does not read a number as a
+/// dimension in an app, so only the text can sort a report by surah.
+Map<String, Object?> surahParameters(int surah) => {
+  'surah': surah,
+  'surah_code': 's_${'$surah'.padLeft(3, '0')}',
+};
 
 class AnalyticsUserProperties {
   const AnalyticsUserProperties._();

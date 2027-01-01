@@ -46,9 +46,15 @@ void main() {
         time.elapse(const Duration(seconds: 10));
         tracker.onAudio(null);
 
-        expect(sent.names, ['audio_start', 'audio_session']);
+        expect(sent.names, [
+          'audio_start',
+          'audio_progress',
+          'audio_progress',
+          'audio_session',
+        ]);
         expect(sent.events.last.$2, {
           'surah': 36,
+          'surah_code': 's_036',
           'reciter': 'imamsarr',
           'mode': 'arabic_wolof',
           'kind': 'surah',
@@ -67,7 +73,12 @@ void main() {
         tracker.onState(AudioPlayerState.playing);
         time.elapse(const Duration(seconds: 15));
         tracker.onAudio(audio(113));
-        expect(sent.names, ['audio_start', 'audio_session', 'audio_start']);
+        expect(sent.names, [
+          'audio_start',
+          'audio_progress',
+          'audio_session',
+          'audio_start',
+        ]);
         expect(sent.events.last.$2['surah'], 113);
       });
     });
@@ -78,6 +89,85 @@ void main() {
       tracker.onState(AudioPlayerState.error);
       tracker.onAudio(null);
       expect(sent.events, isEmpty);
+    });
+
+    test('a listening closed by the system keeps its time', () {
+      fakeAsync((time) {
+        final tracker = AudioAnalytics(
+          isRange: () => false,
+          service: () => sent,
+        );
+        List<Object?> progress() => [
+          for (final (name, parameters) in sent.events)
+            if (name == 'audio_progress') parameters['seconds'],
+        ];
+        void verseEnds(int ayah) => tracker.onVerseCompleted(
+          VerseCompletedEvent(
+            surah: 2,
+            ayah: ayah,
+            reciterId: 'imamsarr',
+            playbackRevision: 1,
+          ),
+        );
+        tracker.onAudio(audio(2));
+        tracker.onState(AudioPlayerState.playing);
+        time.elapse(const Duration(minutes: 4));
+        verseEnds(1);
+        expect(progress(), isEmpty);
+        time.elapse(const Duration(minutes: 2));
+        verseEnds(2);
+        expect(progress(), [360]);
+
+        // A short while, then a pause: too little to be sent yet.
+        time.elapse(const Duration(seconds: 5));
+        tracker.onState(AudioPlayerState.paused);
+        expect(progress(), [360]);
+        // Waiting for the network is not a pause.
+        tracker.onState(AudioPlayerState.playing);
+        time.elapse(const Duration(seconds: 20));
+        tracker.onState(AudioPlayerState.loading);
+        expect(progress(), [360]);
+        tracker.onState(AudioPlayerState.playing);
+        time.elapse(const Duration(seconds: 15));
+        tracker.onState(AudioPlayerState.paused);
+        expect(progress(), [360, 40]);
+
+        // The parts add up to the whole, each second once.
+        tracker.onState(AudioPlayerState.playing);
+        time.elapse(const Duration(seconds: 3));
+        tracker.onAudio(null);
+        expect(progress(), [360, 40, 3]);
+        expect(sent.events.last.$1, 'audio_session');
+        expect(sent.events.last.$2['seconds'], 403);
+      });
+    });
+
+    test('a surah heard in full is told from one that was skipped', () {
+      final tracker = AudioAnalytics(isRange: () => false, service: () => sent);
+      void hear(List<int> ayahs, {int revision = 1}) {
+        for (final ayah in ayahs) {
+          tracker.onVerseCompleted(
+            VerseCompletedEvent(
+              surah: 112,
+              ayah: ayah,
+              reciterId: 'imamsarr',
+              playbackRevision: revision,
+            ),
+          );
+        }
+      }
+
+      tracker.onAudio(audio(112));
+      // The introduction does not count, a verse heard twice counts once.
+      hear([0, 1, 2, 2, 3, 4]);
+      expect(sent.events.last.$2['verses'], 4);
+      // Again, in repeat mode, then from the third verse of another playback.
+      hear([1, 2, 3, 4]);
+      expect(sent.events.last.$2['verses'], 4);
+      hear([1, 2]);
+      hear([3, 4], revision: 2);
+      expect(sent.events.last.$2['verses'], 2);
+      expect(sent.names, List.filled(3, 'audio_surah_complete'));
     });
 
     test('a surah is complete at its last verse only', () {
@@ -130,6 +220,16 @@ void main() {
       ]);
       tracker.onCompleted(task(QueuedAudioDownloadStatus.completed));
       expect(sent.names, ['audio_download_start', 'audio_download_success']);
+      expect(sent.events.first.$2, {
+        'surah': 2,
+        'surah_code': 's_002',
+        'reciter': 'imamsarr',
+      });
+      expect(sent.events.last.$2['update'], isFalse);
+      tracker.onCompleted(
+        task(QueuedAudioDownloadStatus.completed).copyWith(isUpdate: true),
+      );
+      expect(sent.events.last.$2['update'], isTrue);
     });
 
     test('a failure sends a code, never the message', () {
@@ -197,7 +297,7 @@ void main() {
 
     expect(sent.screens, ['home', 'surah-detail', 'home']);
     expect(sent.names, [AnalyticsEvents.surahOpen]);
-    expect(sent.events.single.$2, {'surah': 18});
+    expect(sent.events.single.$2, {'surah': 18, 'surah_code': 's_018'});
   });
 
   testWidgets('a list opened under a surah is seen on the way back only', (

@@ -10,6 +10,8 @@ abstract class AnalyticsService {
   /// typed (search, goal name, player name).
   void logEvent(String name, [Map<String, Object?> parameters = const {}]);
 
+  /// While disabled, only the last page is remembered: the one on screen when
+  /// the user agrees.
   void logScreen(String name);
 
   /// Remembered while disabled, and sent once the user agrees.

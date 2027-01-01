@@ -28,13 +28,14 @@ class DownloadAnalytics {
 
   void onCompleted(QueuedAudioDownloadTask task) {
     _running.remove(_key(task));
-    _log(AnalyticsEvents.downloadSuccess, task);
+    _log(AnalyticsEvents.downloadSuccess, task, {'update': task.isUpdate});
   }
 
   void onFailed(QueuedAudioDownloadTask task) {
     _running.remove(_key(task));
     _log(AnalyticsEvents.downloadFail, task, {
       'reason': downloadFailureReason(task.error),
+      'update': task.isUpdate,
     });
   }
 
@@ -46,7 +47,7 @@ class DownloadAnalytics {
     QueuedAudioDownloadTask task, [
     Map<String, Object?> more = const {},
   ]) => _service().logEvent(name, {
-    'surah': task.surahNumber,
+    ...surahParameters(task.surahNumber),
     'reciter': task.reciterId,
     ...more,
   });

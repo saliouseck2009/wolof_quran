@@ -46,6 +46,6 @@ class AnalyticsNavigatorObserver extends NavigatorObserver {
       _ => null,
     };
     if (surah == null) return;
-    _service().logEvent(AnalyticsEvents.surahOpen, {'surah': surah});
+    _service().logEvent(AnalyticsEvents.surahOpen, surahParameters(surah));
   }
 }

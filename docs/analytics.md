@@ -14,12 +14,13 @@ Google Analytics et Crashlytics, projet Firebase `coran-wolof-app` (compte perso
 | Nom | Quand | Paramètres |
 | --- | --- | --- |
 | `screen_view` | une page nommée s'affiche (pas les feuilles) | `firebase_screen` |
-| `surah_open` | une sourate est ouverte en lecture | `surah` |
+| `surah_open` | une sourate est ouverte en lecture (le temps passé n'est pas mesuré) | `surah`, `surah_code` |
 | `mushaf_session` | le Mushaf est quitté, ou l'app passe en arrière-plan (5 s minimum) | `seconds`, `pages_read`, `with_goal` |
-| `audio_start` | le tafsir commence à jouer | `surah`, `reciter`, `mode` (`arabic_wolof`, `wolof`, `arabic`), `kind` (`surah`, `range`, `verse`) |
+| `audio_start` | le tafsir commence à jouer | `surah`, `surah_code`, `reciter`, `mode` (`arabic_wolof`, `wolof`, `arabic`), `kind` (`surah`, `range`, `verse`) |
+| `audio_progress` | pendant l'écoute : à une pause (10 s minimum), toutes les 5 minutes environ, à la fin d'un verset, puis à la fin de l'écoute | les mêmes, et `seconds` **depuis le `audio_progress` précédent** |
 | `audio_session` | l'écoute se termine ou change de sourate | les mêmes, et `seconds` sans les pauses |
-| `audio_surah_complete` | le dernier verset d'une sourate est écouté | `surah`, `reciter`, `mode` |
-| `audio_download_start` / `_success` / `_fail` | file de téléchargement | `surah`, `reciter`, `reason` (échec) |
+| `audio_surah_complete` | le dernier verset d'une sourate est écouté, même si des versets ont été sautés | `surah`, `surah_code`, `reciter`, `mode`, `verses` (versets différents écoutés jusqu'au bout depuis que la sourate a été lancée) |
+| `audio_download_start` / `_success` / `_fail` | file de téléchargement | `surah`, `surah_code`, `reciter`, `update` (fin : remplace une sourate déjà sur le téléphone), `reason` (échec) |
 | `goal_create` | objectif créé | `days`, `start_page`, `reminder` |
 | `goal_complete` / `goal_abandon` / `goal_pause` | changement d'état | `pages_read`, `total_pages` |
 | `goal_reminder` | rappel activé ou coupé | `enabled` |
@@ -27,15 +28,28 @@ Google Analytics et Crashlytics, projet Firebase `coran-wolof-app` (compte perso
 | `quiz_complete` | partie finie | `game`, `correct`, `answered`, `seconds` (Duel : `game`, `answered`) |
 | `quiz_quit` | partie fermée avant la fin (pas mesuré pour le Duel) | `game`, `answered`, `questions` |
 | `quran_search` | recherche terminée | `found`, `results`, `surah_shortcut` |
-| `content_share` | feuille de partage fermée | `content` (`verse_image`, `verse_video`, `medal`, `reminder`, `invocation`), `status` |
+| `content_share` | feuille de partage fermée | `content` (`verse_image`, `verse_video`, `medal`, `reminder`, `invocation`, `app`), `status` |
 | `support_action` | moyen de soutien touché | `method` (`wave`, `pi_spi`, `web_page`, `apple`) |
 | `reminder_open` | notification touchée | `kind` (`reading`, `quiz`) |
 
-`game` : `manche`, `revision`, `rapide`, `qdj`, `devine`, `ecoute`, `collection`, `epreuve`, `memorisation`, `defi`, `duel`.
+`game` : `manche`, `revision`, `rapide`, `qdj`, `devine`, `ecoute`, `collection`, `epreuve`, `memorisation`, `defi`, `maitrise_exercice`, `maitrise_confirmation`, `maitrise_entretien`, `duel`.
 
 Propriétés d'utilisateur : `app_language`, `theme_mode`, `reciter`, `translation`.
 
-Limites : une écoute ou une lecture en cours quand le système ferme l'app n'est pas comptée ; les événements hors ligne partent au retour du réseau, mais les plus anciens (72 h environ) peuvent être perdus.
+## Bien lire les chiffres
+
+- **Temps d'écoute : additionner `audio_progress`, jamais `audio_session`, et jamais les deux.** `audio_session` n'arrive pas quand le système ferme l'app pendant une pause ; sa série est gardée pour comparer avec le passé.
+- **Sourate écoutée en entier** : `audio_surah_complete` avec `verses` égal au nombre de versets de la sourate. Une écoute reprise au milieu, ou après une fermeture de l'app, en compte moins.
+- **Trier par sourate** : utiliser `surah_code` (`s_002`). Dans une app, Google Analytics ne lit pas un nombre comme une dimension ([aide de Google](https://support.google.com/analytics/answer/14239696)).
+- **Parties finies** : comparer `quiz_complete` aux `quiz_start` qui ont `resumed = 0`. Une partie reprise envoie un `quiz_start` de plus, et `quiz_quit` veut dire « page fermée », pas « partie abandonnée ».
+- `seconds` de `quiz_complete` est le temps des réponses, pas le temps passé sur la page. Ne pas additionner les `seconds` d'événements différents.
+- `pages_read` du Mushaf : pages restées affichées au moins 5 secondes. Une page revue compte de nouveau.
+- `support_action` est un appui, pas un don. `content_share` ne prouve pas que le message est parti.
+- Le premier `screen_view` après l'accord est la page affichée à ce moment ; les pages vues avant ne sont jamais envoyées.
+
+Un paramètre n'apparaît dans les rapports de Google Analytics qu'une fois déclaré : Admin > Définitions personnalisées. Commencer par `surah_code`, `mode`, `kind`, `reciter`, `game`, `content`, `status`, `reason` en dimensions, `seconds` et `verses` en métriques.
+
+Limites : une lecture en cours quand le système ferme l'app n'est pas comptée, et une écoute perd au plus ses 5 dernières minutes environ ; les événements hors ligne partent au retour du réseau, mais les plus anciens (72 h environ) peuvent être perdus.
 
 ## Vérifier
 

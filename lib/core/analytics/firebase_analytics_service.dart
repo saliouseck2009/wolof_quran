@@ -15,6 +15,10 @@ class FirebaseAnalyticsService implements AnalyticsService {
 
   bool _enabled = false;
 
+  /// The page on screen while nothing may be sent: it is the first one
+  /// reported once the user agrees. The pages before it are forgotten.
+  String? _hiddenScreen;
+
   /// Calls run one after the other, so an event never overtakes the start
   /// of Firebase nor a withdrawn agreement.
   Future<void> _queue = Future.value();
@@ -25,7 +29,13 @@ class FirebaseAnalyticsService implements AnalyticsService {
   Future<void> setEnabled(bool enabled) {
     if (enabled == _enabled) return _queue;
     _enabled = enabled;
-    return _run(enabled ? _start : _stop);
+    if (!enabled) return _run(_stop);
+    final screen = _hiddenScreen;
+    _hiddenScreen = null;
+    final started = _run(_start);
+    if (screen == null) return started;
+    logScreen(screen);
+    return _queue;
   }
 
   Future<void> _start() async {
@@ -38,20 +48,29 @@ class FirebaseAnalyticsService implements AnalyticsService {
       adPersonalizationSignalsConsentGranted: false,
     );
     await analytics.setAnalyticsCollectionEnabled(true);
-    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
     for (final MapEntry(:key, :value) in _userProperties.entries) {
       await analytics.setUserProperty(name: key, value: value);
     }
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
   }
 
+  /// Each step is tried even when the one before failed: an error of
+  /// Crashlytics must not leave the statistics on.
   Future<void> _stop() async {
     if (Firebase.apps.isEmpty) return;
-    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
-    await FirebaseCrashlytics.instance.deleteUnsentReports();
-    final analytics = FirebaseAnalytics.instance;
-    await analytics.setAnalyticsCollectionEnabled(false);
-    // Forgets the identifier: a later agreement starts from a new one.
-    await analytics.resetAnalyticsData();
+    for (final step in [
+      () => FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(false),
+      // Forgets the identifier: a later agreement starts from a new one.
+      () => FirebaseAnalytics.instance.resetAnalyticsData(),
+      () => FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false),
+      () => FirebaseCrashlytics.instance.deleteUnsentReports(),
+    ]) {
+      try {
+        await step();
+      } catch (error) {
+        log('Analytics: not stopped — $error');
+      }
+    }
   }
 
   @override
@@ -69,7 +88,10 @@ class FirebaseAnalyticsService implements AnalyticsService {
 
   @override
   void logScreen(String name) {
-    if (!_enabled) return;
+    if (!_enabled) {
+      _hiddenScreen = name;
+      return;
+    }
     _run(() => FirebaseAnalytics.instance.logScreenView(screenName: name));
   }
 
