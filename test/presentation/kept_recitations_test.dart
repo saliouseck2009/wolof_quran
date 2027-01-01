@@ -93,6 +93,16 @@ void main() {
     expect(find.text(title), findsNothing);
   });
 
+  testWidgets('the yes stands out, the no stays as large', (tester) async {
+    await pump(tester);
+    await hear(tester, 'husary');
+    final yes = find.widgetWithText(FilledButton, 'Garder');
+    final no = find.widgetWithText(OutlinedButton, 'Non, merci');
+    expect(yes, findsOneWidget);
+    expect(no, findsOneWidget);
+    expect(tester.getSize(no), tester.getSize(yes));
+  });
+
   testWidgets('no, or no answer, keeps nothing and is not asked again', (
     tester,
   ) async {

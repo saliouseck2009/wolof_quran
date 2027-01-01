@@ -6,6 +6,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../cubits/analytics_consent_cubit.dart';
 import '../../views/privacy_policy_page.dart';
 import '../settings/settings_sheet.dart';
+import '../settings/sheet_answers.dart';
 
 /// Asks once, when the app opens, whether usage statistics may be sent.
 /// Closing the sheet without an answer sends nothing and asks again at the
@@ -67,14 +68,6 @@ class _ConsentChoices extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
-    // Both answers look the same: neither is pushed.
-    final style = OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      shape: const StadiumBorder(),
-      foregroundColor: colorScheme.onSurface,
-      side: BorderSide(color: colorScheme.outline),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-    );
     void answer(bool agreed) {
       cubit.answer(agreed: agreed);
       Navigator.of(context).pop();
@@ -110,16 +103,10 @@ class _ConsentChoices extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 8),
-        OutlinedButton(
-          style: style,
-          onPressed: () => answer(true),
-          child: Text(l.analyticsConsentAccept),
-        ),
-        const SizedBox(height: 10),
-        OutlinedButton(
-          style: style,
-          onPressed: () => answer(false),
-          child: Text(l.analyticsConsentRefuse),
+        SheetAnswers(
+          yes: l.analyticsConsentAccept,
+          no: l.analyticsConsentRefuse,
+          onAnswer: answer,
         ),
         const SizedBox(height: 4),
         TextButton(

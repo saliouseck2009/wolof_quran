@@ -67,6 +67,15 @@ void main() {
     expect(prefs.containsKey(AnalyticsConsentCubit.storageKey), isFalse);
   });
 
+  testWidgets('the yes stands out, the no stays as large', (tester) async {
+    await open(tester);
+    final yes = find.widgetWithText(FilledButton, "J'accepte");
+    final no = find.widgetWithText(OutlinedButton, 'Je refuse');
+    expect(yes, findsOneWidget);
+    expect(no, findsOneWidget);
+    expect(tester.getSize(no), tester.getSize(yes));
+  });
+
   testWidgets('agreeing starts the statistics and is remembered', (
     tester,
   ) async {

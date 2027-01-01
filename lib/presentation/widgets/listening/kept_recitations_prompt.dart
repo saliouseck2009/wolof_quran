@@ -8,6 +8,7 @@ import '../../../domain/entities/audio_mode.dart';
 import '../../../domain/repositories/kept_recitations_repository.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../settings/settings_sheet.dart';
+import '../settings/sheet_answers.dart';
 
 /// Asks once, the first time a recitation of Quran Foundation is heard,
 /// whether what is heard may stay on the phone more than a week. Closing the
@@ -93,14 +94,6 @@ Future<bool?> showKeptRecitationsSheet(BuildContext context) {
     subtitle: l.keptRecitationsBody,
     builder: (sheetContext) {
       final colorScheme = Theme.of(sheetContext).colorScheme;
-      // Both answers look the same: neither is pushed.
-      final style = OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(52),
-        shape: const StadiumBorder(),
-        foregroundColor: colorScheme.onSurface,
-        side: BorderSide(color: colorScheme.outline),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      );
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,16 +111,10 @@ Future<bool?> showKeptRecitationsSheet(BuildContext context) {
             ),
           ),
           const SizedBox(height: 16),
-          OutlinedButton(
-            style: style,
-            onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(l.keptRecitationsYes),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton(
-            style: style,
-            onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(l.keptRecitationsNo),
+          SheetAnswers(
+            yes: l.keptRecitationsYes,
+            no: l.keptRecitationsNo,
+            onAnswer: Navigator.of(sheetContext).pop,
           ),
         ],
       );
