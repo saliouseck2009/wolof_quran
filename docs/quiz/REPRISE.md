@@ -74,6 +74,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 02/01/2027 · Claude Code (Opus 5.6) · version 22 essayée, corrigée et fabriquée
+
+- **Essai complet demandé par Saliou avant les fichiers des stores** : quatre défauts trouvés et corrigés (journal, « Quatre défauts trouvés en essayant la version 22 »). Analyse sans remarque, suite verte (2750 tests).
+- **Fichiers finals** dans `build/store-1.5.0/` : `.aab` et `.xcarchive` 22, pas envoyés. Pas d'`.ipa` : Xcode n'a plus de compte Apple connecté. `flutter build ipa` s'est figé une fois sans rien écrire ; relancé après avoir supprimé `build/ios/XCBuildData`, il passe en deux minutes.
+- **Commité et poussé sur `feat/quiz` le 02/01** avec l'accord de Saliou (commit « Fix four defects found while trying version 22 ») : les corrections, leurs tests, `pubspec.yaml` et ces notes. Les fichiers modifiés de `docs/communication/` et de `.claude/skills/communication/` ne viennent pas de ce travail.
+- Prochaine étape : les envois de Saliou aux deux stores. En attente de lui : les trois bilans qui félicitent avec zéro bonne réponse.
+
 ### 31/12/2026 · Claude Code (Opus 5.6) · l'arabe des rappels, et « Quiz TEST » de 16 h 14
 
 - **L'arabe des rappels et des invocations s'affiche comme le Coran de l'app** : journal, « L'arabe des rappels, dessiné comme le Coran de l'app ». Affichage seulement. Pour la version 22, avant d'ouvrir ces deux contenus.

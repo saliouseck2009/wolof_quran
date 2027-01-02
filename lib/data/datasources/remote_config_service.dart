@@ -56,6 +56,8 @@ class RemoteConfigService {
       StreamController<void>.broadcast();
   final StreamController<void> _separateAudioChanges =
       StreamController<void>.broadcast();
+  final StreamController<void> _quizEnabledChanges =
+      StreamController<void>.broadcast();
   final StreamController<SeasonalThemeConfig> _seasonalThemeChanges =
       StreamController<SeasonalThemeConfig>.broadcast();
   DateTime? _lastFetch;
@@ -79,6 +81,9 @@ class RemoteConfigService {
   /// Whether the quiz shows on the home page; off until the remote config
   /// switches it on, once the version is accepted by the stores.
   bool get quizEnabled => _quizEnabled;
+
+  /// Emits each time a fetch changes [quizEnabled].
+  Stream<void> get quizEnabledChanges => _quizEnabledChanges.stream;
 
   /// Whether the app fetches by itself what is listened to. Closed, it asks to
   /// download a surah first.
@@ -167,7 +172,11 @@ class RemoteConfigService {
       _seasonalTheme = seasonalTheme;
       _seasonalThemeChanges.add(seasonalTheme);
     }
-    _quizEnabled = json[quizEnabledKey] == true;
+    final quizEnabled = json[quizEnabledKey] == true;
+    if (quizEnabled != _quizEnabled) {
+      _quizEnabled = quizEnabled;
+      _quizEnabledChanges.add(null);
+    }
     _autoDownload = json[autoDownloadKey] != false;
     final serviceUrl = json[recitationServiceUrlKey];
     _recitationServiceUrl =

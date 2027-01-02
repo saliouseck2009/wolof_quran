@@ -27,6 +27,12 @@ class HomeActionsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final quizEntry = this.quizEntry;
+    if (quizEntry != null) return _grid(context, quizEntry);
+    return QuizEntryVisibilityBuilder(builder: _grid);
+  }
+
+  Widget _grid(BuildContext context, bool showQuiz) {
     final localizations = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -60,7 +66,7 @@ class HomeActionsGrid extends StatelessWidget {
         label: localizations.bookmarks,
         routeName: '/bookmarks',
       ),
-      if (quizEntry ?? isQuizEntryVisible())
+      if (showQuiz)
         _Shortcut(
           icon: Icons.quiz_outlined,
           label: localizations.quizTile,

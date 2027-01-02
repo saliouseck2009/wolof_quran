@@ -668,7 +668,7 @@
    "prep_bouton_attente": "Start · almost ready",
    "prep_bouton": "Start",
    "hors_ligne_titre": "I need a connection, just once",
-   "hors_ligne_texte": "For your first visit, the quiz downloads its questions (0.1 MB). After that, it works offline.",
+   "hors_ligne_texte": "For your first visit, the quiz downloads its questions (less than 1 MB). After that, it works offline.",
    "hors_ligne_badge": "No connection for now",
    "reessayer": "Try again",
    "retour_lecture": "Back to reading",

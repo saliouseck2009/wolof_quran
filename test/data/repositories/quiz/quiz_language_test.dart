@@ -196,14 +196,14 @@ void main() {
       dist.store,
       language: english,
     ).catalog();
-    // 52:25 and 37:50: "And they will approach one another…".
-    expect(french.byId('s52-v25-B'), isNotNull);
-    expect(catalog.byId('s52-v25-B'), isNull);
+    // Its two wrong answers, 82:17 and 82:18, read the same in English.
+    expect(french.byId('s77-v14-A'), isNotNull);
+    expect(catalog.byId('s77-v14-A'), isNull);
     // 79:15 and 20:9 read the same in French: "Le récit de Moïse…".
     final alike = ['s79-v15-A', 's79-v15-B', 's20-v9-A', 's20-v9-B'];
     expect(alike.map(french.byId), everyElement(isNull));
-    expect(french.questions, hasLength(11284 - alike.length));
-    expect(french.questions.length - catalog.questions.length, 17);
+    expect(french.questions, hasLength(11284 - 35));
+    expect(french.questions.length - catalog.questions.length, 30);
     expect(catalog.translations, hasLength(6236));
   });
 

@@ -260,11 +260,18 @@ class _Today extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        if (isQuizEntryVisible()) ...[
-          const HomeDailyQuestionCard(),
-          if (SeasonalTheme.of(context) == SeasonalTheme.ramadan)
-            const HomePrayerGoalCard(),
-        ],
+        QuizEntryVisibilityBuilder(
+          builder: (context, visible) => visible
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const HomeDailyQuestionCard(),
+                    if (SeasonalTheme.of(context) == SeasonalTheme.ramadan)
+                      const HomePrayerGoalCard(),
+                  ],
+                )
+              : const SizedBox.shrink(),
+        ),
         const ReminderOrDailyCard(),
       ],
     );

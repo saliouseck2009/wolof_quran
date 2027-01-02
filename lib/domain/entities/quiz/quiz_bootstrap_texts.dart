@@ -23,7 +23,7 @@ const QuizTexts _french = QuizTexts({
     'prep_bouton': 'Commencer',
     'hors_ligne_titre': 'Il me faut une connexion, juste une fois',
     'hors_ligne_texte':
-        'Pour ta première visite, le quiz télécharge ses questions (0,1 Mo). Ensuite, il marche sans connexion.',
+        'Pour ta première visite, le quiz télécharge ses questions (moins de 1 Mo). Ensuite, il marche sans connexion.',
     'hors_ligne_badge': 'Pas de connexion pour l’instant',
     'reessayer': 'Réessayer',
     'retour_lecture': 'Retour à la lecture',
@@ -48,7 +48,7 @@ const QuizTexts _english = QuizTexts({
     'prep_bouton': 'Start',
     'hors_ligne_titre': 'I need a connection, just once',
     'hors_ligne_texte':
-        'For your first visit, the quiz downloads its questions (0.1 MB). After that, it works offline.',
+        'For your first visit, the quiz downloads its questions (less than 1 MB). After that, it works offline.',
     'hors_ligne_badge': 'No connection for now',
     'reessayer': 'Try again',
     'retour_lecture': 'Back to reading',

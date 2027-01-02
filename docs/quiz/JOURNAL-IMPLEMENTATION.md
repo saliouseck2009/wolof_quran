@@ -965,6 +965,17 @@ Le texte des rappels et des invocations (quran.com) n'écrit pas trois signes av
 
 Même défaut de soukoun pour la basmala en haut des sourates (`quran.basmala`) et pour l'exemple du réglage de la taille du texte (écrit à la main) : les deux montrent maintenant le verset 1:1 du package. **Ne pas afficher `quran.basmala` avec la police Hafs.**
 
+## Quatre défauts trouvés en essayant la version 22 (01 et 02/01/2027)
+
+Essai complet avant la fabrication des fichiers des stores (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone : installation neuve).
+
+- **Tuile « Quiz » absente au premier lancement** d'une app neuve : l'accueil ne se redessinait pas quand le réglage en ligne arrivait. `RemoteConfigService.quizEnabledChanges` prévient, `QuizEntryVisibilityBuilder` redessine la tuile et « Aujourd'hui ». Tout nouveau point d'entrée du quiz passe par ce widget.
+- **Questions à deux bonnes réponses** dans « Après l'écoute » et la révision : deux versets qui ne diffèrent que par « et » ou و (1:2 et 37:182). Ces questions sont écartées à la lecture du pack `epreuve` (`EpreuveRepositoryImpl`) : 35 en français, 65 en anglais, sur 11 284. Aucun texte sourcé n'est changé.
+- **« 0,1 Mo » annoncé** à la première visite sans connexion, pour 0,9 Mo : le texte dit maintenant « moins de 1 Mo » (`quizBootstrapTexts`, textes source français et anglais). Le pack `textes` en ligne garde l'ancien texte, qui n'y est jamais affiché.
+- **« Après l'écoute » muet après une réécoute** : une sourate entendue avant la première ouverture du quiz, puis réécoutée sans relancer l'app, ne donnait pas de carte. `AfterListeningTracker` ne saute plus un verset réentendu tant que la suite écoutée n'a pas donné de carte.
+
+Vu, pas changé (textes du contenu en ligne, à décider par Saliou) : trois bilans félicitent même avec zéro bonne réponse (« Tu connais tout le récit d'Adam », « Tu as bien suivi les versets 1 à 7 », et « 0 sur 2 ! » avec son point d'exclamation) ; « 1 manche(s) sur 1 · 1 étoile(s) sur 3 ».
+
 ## Cinq défauts trouvés par une revue du code (31/12)
 
 Revue faite par un autre agent, vérifiée puis corrigée à la demande de Saliou. Chaque défaut de l'app a son test, qui échoue sans la correction.

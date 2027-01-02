@@ -258,6 +258,20 @@ void main() {
       expect(await passages.latestPending(), isNull);
     });
 
+    test('a surah heard before the quiz was ready makes its card when it is '
+        'heard again', () async {
+      final t = tracker();
+      enabled = false;
+      await listen(t, 1, [1, 2, 3, 4, 5, 6, 7]);
+      enabled = true;
+      await listen(t, 1, [1, 2]);
+      final passage = (await passages.latestPending())!;
+      expect((passage.startAyah, passage.endAyah), (1, 7));
+      // Once the card is there, hearing it again changes nothing.
+      await listen(t, 1, [3, 4, 5]);
+      expect((await passages.latestPending())!.id, passage.id);
+    });
+
     test('« Plus tard » keeps the passage after a restart', () async {
       final t = tracker();
       await listen(t, 18, [1, 2, 3, 4, 5]);

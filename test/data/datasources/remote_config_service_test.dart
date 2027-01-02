@@ -99,6 +99,23 @@ void main() {
     expect(relaunched.seasonalTheme.themeOn(now), SeasonalTheme.ramadan);
   });
 
+  test('a fetch that opens or closes the quiz announces it once', () async {
+    gist.body = jsonEncode({'quiz_enabled': true});
+    final service = await createService();
+    final changes = <bool>[];
+    service.quizEnabledChanges.listen((_) => changes.add(service.quizEnabled));
+
+    await service.init();
+    await service.refresh();
+    await pumpEventQueue();
+    expect(changes, [true]);
+
+    gist.body = jsonEncode({'quiz_enabled': false});
+    await service.refresh();
+    await pumpEventQueue();
+    expect(changes, [true, false]);
+  });
+
   test('removing the switch remotely turns the theme off', () async {
     final service = await createService(
       cache: {'remote_support_config': jsonEncode(_ramadanOn)},

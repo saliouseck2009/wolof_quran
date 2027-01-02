@@ -36,7 +36,7 @@ void main() {
     );
   });
 
-  for (final language in ['fr', 'en']) {
+  for (final (language, count) in [('fr', 35), ('en', 65)]) {
     test('drops the questions with two equal answers, in $language', () async {
       final french = (pack['textes_fr'] as Map).cast<String, String>();
       final texts = language == 'en' ? englishVerses : french;
@@ -45,20 +45,31 @@ void main() {
         for (final MapEntry(:key, :value) in texts.entries)
           key: value.toLowerCase().replaceAll(marks, ' ').trim(),
       };
-      final expected = [
-        for (final question in (pack['questions'] as List).cast<Map>())
-          if ({for (final ref in question['c'] as List) plain[ref]}.length ==
-              (question['c'] as List).length)
-            question['id'],
-      ];
 
       final catalog = await EpreuveRepositoryImpl(
         store,
         language: () async => language,
       ).catalog();
 
-      expect([for (final question in catalog.questions) question.id], expected);
+      for (final question in catalog.questions) {
+        expect(
+          {for (final ref in question.choices) plain[ref]},
+          hasLength(question.choices.length),
+          reason: question.id,
+        );
+      }
+      expect(
+        (pack['questions'] as List).length - catalog.questions.length,
+        count,
+      );
       expect(catalog.translations, texts);
+      // « Louange à Allah… » (1:2) and « et louange à Allah… » (37:182).
+      expect(catalog.byId('s1-v2-A'), isNull);
+      expect(catalog.byId('s1-v2-B'), isNull);
+      // The same Arabic but for its « and », translated in other words.
+      expect(catalog.byId('s26-v46-A'), isNull);
+      // « cette victoire » and « cette promesse »: two answers.
+      expect(catalog.byId('s32-v28-A'), isNotNull);
     });
   }
 

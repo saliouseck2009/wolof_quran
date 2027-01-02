@@ -139,8 +139,11 @@ class AfterListeningTracker {
     if (run != null &&
         run.surah == event.surah &&
         run.reciterId == event.reciterId) {
-      if (event.ayah >= run.start && event.ayah <= run.end) return;
-      if (event.ayah == run.end + 1) {
+      if (event.ayah >= run.start && event.ayah <= run.end) {
+        // Heard again: counted once. A run that gave no card yet (the quiz
+        // was not set up, or a card had just been shown) gets another try.
+        if (_runPassageId != null) return;
+      } else if (event.ayah == run.end + 1) {
         _run = (
           surah: run.surah,
           reciterId: run.reciterId,
