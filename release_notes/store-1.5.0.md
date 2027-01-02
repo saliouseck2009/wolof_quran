@@ -18,7 +18,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | N° | Décision | Proposition | Réponse |
 |---|---|---|---|
 | D1 | Numéro de version | `1.5.0` | `1.5.0`, brouillon déjà créé dans App Store Connect |
-| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | Android : **20**, envoyé le 30 décembre. iPhone : **21**, envoyé le 30 décembre (la 20, déjà chez Apple, n'a pas le texte sur la position). **22 pour les deux**, fabriqué le 2 janvier, envoyé par Saliou le même jour. Le prochain sera le **23** |
+| D2 | Numéro de build (iOS et Android) | 19 ou plus : le 18 est déjà utilisé. Un nouveau numéro à chaque envoi | Android : **20**, envoyé le 30 décembre. iPhone : **21**, envoyé le 30 décembre (la 20, déjà chez Apple, n'a pas le texte sur la position). **22 pour les deux**, fabriqué et envoyé par Saliou le 2 janvier. **23 pour les deux**, fabriqué le 2 janvier (quiz en anglais), pas encore envoyé. Le prochain sera le **24** |
 | D3 | Le parcours « Apprendre une sourate » et « Comprendre ma prière » sont-ils ouverts le jour de la sortie ? | oui | oui (textes du brouillon App Store, 29 décembre) |
 | D4 | Le choix entre plusieurs récitateurs est-il ouvert le jour de la sortie ? | oui | **oui** (Saliou, 30 décembre) |
 | D5 | Adresse de la politique de confidentialité | https://saliouseck2009.github.io/wolof_quran/confidentialite/ | oui, en ligne depuis le 29 décembre 2026 |
@@ -34,11 +34,13 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 | App Store Connect, version 1.5.0 | textes T1, T3, T4 et notes T6 (relus : identiques à l'annexe), 7 captures iPhone et 7 iPad dans les trois langues, adresse de confidentialité par langue, questions sur l'âge (4+), copyright, publication manuelle, **build 21 rattaché** | clic « Ajouter pour vérification », le 25 janvier |
 | App Store Connect, confidentialité | rien : après les questions, Apple ne propose que « Publier », pas « Enregistrer », et la page publique changerait tout de suite | **C6, le jour de l'envoi (25 janvier), avec l'accord de Saliou** |
 | TestFlight | description T7 (français, anglais), notes T6 ; **build 21 en attente de la vérification d'Apple** depuis le 30 décembre, dans « Essai 1.5.0 » (lien public créé, 30 testeurs au plus) et dans `external_tester` (7 anciens testeurs, qui la recevront aussi) | attendre l'accord d'Apple, puis partager le lien (il est dans TestFlight, pas dans ce dépôt public). « Éléments à tester » contient « Toutes les nouvelles fonctionnalités » : T8 est plus précis, au choix de Saliou |
-| Google Play, test fermé « Beta test » | **version 20 publiée aux testeurs** le 30 décembre | la version 22 la remplacera avant le 11 janvier |
+| Google Play, test fermé « Beta test » | **version 20 publiée aux testeurs** le 30 décembre | la version 23 la remplacera avant le 11 janvier |
 | Google Play, déclarations | politique de confidentialité et sécurité des données **en cours d'examen chez Google** depuis le 30 décembre | la publication gérée est activée : après l'accord de Google, clic « Publier » dans « Vue d'ensemble de la publication » |
 | Google Play, fiche | descriptions et 63 images (téléphone, 7 et 10 pouces, trois langues) en **brouillon** : une fois approuvées et publiées, elles seraient visibles avant la version | à envoyer avec la version |
 | Google Play, service de premier plan | **déclaré le 30 décembre** : « Lecture de contenus multimédias », avec le lien de la vidéo (non répertoriée) ; Google n'a pas demandé le texte T9 | envoyé avec les déclarations, en cours d'examen |
 | Android Vitals | ANR de la 1.4.1 : 0,04 % (seuil : 0,47 %) ; toutes versions : 0,80 % | |
+
+**À recoller dans les consoles depuis le 2 janvier : le quiz est ouvert en anglais.** Les textes de l'annexe disent maintenant « en français et en anglais ». Changent : T1, T3, T4 et T6 (App Store Connect, trois langues pour T1, T3 et T4), T2 et T4 (Google Play, trois langues), T7 et T8 en anglais (TestFlight). Dans App Store Connect, rattacher aussi le build 23 à la version. T6 dit aussi que les rappels et les invocations sont ouverts.
 
 **Avertissement d'Apple sur le build 20 (90683), réglé dans le build 21** : il manquait `NSLocationWhenInUseUsageDescription`, à cause de DKCamera, embarqué par `file_picker` (fichier de sauvegarde) ; l'app ne demande jamais la position. T6 dit maintenant « the location » dans « PERMISSION TEXTS », recollé aux deux endroits d'App Store Connect.
 
@@ -88,7 +90,7 @@ Ce document est écrit pour un agent IA qui remplit **Google Play Console** et *
 
 ## 4. Phase B : préparer l'essai avec 10 à 20 personnes
 
-Avant : Saliou envoie le même build aux deux consoles. Les fichiers sont dans `build/store-1.5.0/` (hors de git) : `coran-wolof-1.5.0-22.aab` pour Google Play, et `coran-wolof-1.5.0-22.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect). Le build 22 remplace le 20 (Google Play) et le 21 (iPhone). Xcode doit d'abord être connecté au compte Apple (Settings, Accounts).
+Avant : Saliou envoie le même build aux deux consoles. Les fichiers sont dans `build/store-1.5.0/` (hors de git) : `coran-wolof-1.5.0-23.aab` pour Google Play, et `coran-wolof-1.5.0-23.xcarchive` à ouvrir dans Xcode (Distribute App → App Store Connect). Le build 23 remplace le 22. Xcode doit d'abord être connecté au compte Apple (Settings, Accounts).
 
 ### B1. Google Play, test interne (100 personnes au plus)
 
@@ -226,7 +228,7 @@ Les titres en arabe des captures ont été écrits par Claude : à faire relire 
 **Français**
 
 ```text
-Nouveau : le Quiz (questions en français)
+Nouveau : le Quiz (questions en français et en anglais)
 • Une question du jour, 18 récits du Coran à découvrir en questions, et des manches rapides.
 • Après l'écoute d'une sourate, quelques questions sur les versets entendus.
 • Une révision qui vous repropose les questions manquées au bon moment.
@@ -250,7 +252,7 @@ Aussi dans cette version
 **Anglais**
 
 ```text
-New: the Quiz (questions in French for now)
+New: the Quiz (questions in English and French)
 • A question of the day, 18 stories from the Quran to explore through questions, and quick rounds.
 • After listening to a surah, a few questions about the verses you heard.
 • A review that brings back the questions you missed at the right time.
@@ -274,7 +276,7 @@ Also in this version
 **Arabe** (à faire relire)
 
 ```text
-جديد: الاختبار (الأسئلة بالفرنسية حاليًا)
+جديد: الاختبار (الأسئلة بالفرنسية والإنجليزية)
 • سؤال كل يوم، و18 قصة من القرآن تكتشفها عبر الأسئلة، وجولات سريعة.
 • بعد الاستماع إلى سورة، بضعة أسئلة عن الآيات التي سمعتها.
 • مراجعة تعيد إليك الأسئلة التي أخطأت فيها في الوقت المناسب.
@@ -310,7 +312,7 @@ Also in this version
 • Statistiques facultatives : rien n'est envoyé sans votre accord
 </fr-FR>
 <en-US>
-• New: the Quiz (in French for now), with a question of the day, 18 stories from the Quran and a review
+• New: the Quiz (in English and French), with a question of the day, 18 stories from the Quran and a review
 • "Understanding my prayer": the meaning of the surahs
 • Listen right away: the surah downloads while you listen
 • "Wolof only": the explanation without the recitation in Arabic
@@ -321,7 +323,7 @@ Also in this version
 • Optional statistics: nothing is sent without your agreement
 </en-US>
 <ar>
-• جديد: اختبار (بالفرنسية حاليًا) فيه سؤال كل يوم و18 قصة من القرآن ومراجعة
+• جديد: اختبار (بالفرنسية والإنجليزية) فيه سؤال كل يوم و18 قصة من القرآن ومراجعة
 • «أفهم صلاتي»: معاني السور
 • استمع فورًا: تُنزَّل السورة أثناء الاستماع
 • «الولوفية فقط»: الشرح دون التلاوة العربية
@@ -340,11 +342,11 @@ Nouveau : un quiz pour mieux connaître le Coran, l'écoute sans téléchargemen
 ```
 
 ```text
-New: a quiz to know the Quran better (in French for now), listening without downloading first, and the "Wolof only" mode.
+New: a quiz to know the Quran better (in English and French), listening without downloading first, and the "Wolof only" mode.
 ```
 
 ```text
-جديد: اختبار لمعرفة القرآن بشكل أفضل (بالفرنسية حاليًا)، والاستماع دون تنزيل مسبق، ووضع «الولوفية فقط».
+جديد: اختبار لمعرفة القرآن بشكل أفضل (بالفرنسية والإنجليزية)، والاستماع دون تنزيل مسبق، ووضع «الولوفية فقط».
 ```
 
 ## T4. Description (4000 caractères au plus, les deux stores)
@@ -367,7 +369,7 @@ LIRE
 • Lecture d'un verset, d'une plage de versets ou d'une sourate entière.
 • Lecture en arrière-plan, avec les commandes sur l'écran verrouillé.
 
-APPRENDRE AVEC LE QUIZ (en français)
+APPRENDRE AVEC LE QUIZ (en français et en anglais)
 • Une question du jour et des manches rapides.
 • 18 récits du Coran à découvrir en questions.
 • Une révision qui vous repropose les questions manquées.
@@ -411,7 +413,7 @@ LISTEN
 • Play a single verse, a range of verses or a whole surah.
 • Background playback with lock screen controls.
 
-LEARN WITH THE QUIZ (in French for now)
+LEARN WITH THE QUIZ (in English and French)
 • A question of the day and quick rounds.
 • 18 stories from the Quran to explore through questions.
 • A review that brings back the questions you missed.
@@ -455,7 +457,7 @@ Quran text: Tanzil project.
 • تشغيل آية واحدة أو نطاق من الآيات أو سورة كاملة.
 • التشغيل في الخلفية مع أزرار التحكم على شاشة القفل.
 
-تعلّم مع الاختبار (بالفرنسية حاليًا)
+تعلّم مع الاختبار (بالفرنسية والإنجليزية)
 • سؤال كل يوم وجولات سريعة.
 • 18 قصة من القرآن تكتشفها عبر الأسئلة.
 • مراجعة تعيد إليك الأسئلة التي أخطأت فيها.
@@ -502,21 +504,21 @@ NO ACCOUNT
 There is no sign-up and no login. Everything is free. There are no ads and no in-app purchase in this version.
 
 THE QUIZ
-Home screen > "Quiz". The questions are in French only for now; the rest of the app is in French, English and Arabic. An internet connection is needed the first time, to download the questions.
+Home screen > "Quiz". The questions are in English and French: they follow the language of the app, and are in French when the app is in Arabic. The rest of the app is in French, English and Arabic. An internet connection is needed the first time, to download the questions.
 Open during this review:
 - Question of the day
-- Stories from the Quran ("Récits du Coran")
-- Quick round ("Manche rapide")
-- After listening ("Après l'écoute") and Review ("Révision")
-- Learn a surah ("Apprendre une sourate"), by reading or by ear in Wolof, with "Understanding my prayer"
-- Guess the surah ("Devine la sourate") and memorization ("Mémorisation")
-- Three-lives challenge ("Défi 3 vies") and a duel for two players on one phone ("Duel à deux")
-- The 114 surahs ("Les 114 sourates"): their numbers and names
+- Stories of the Quran
+- Quick round
+- After listening, and Review
+- Learn a surah, by reading or by ear in Wolof, with "Understanding my prayer"
+- Guess the surah, and Memorization
+- 3-life challenge, and Duel for two (two players on one phone)
+- The 114 surahs: their numbers and names
 There is no betting, no prize and no contact between users over the network.
 
 FEATURES CONTROLLED BY OUR SERVER
 The quiz is shown by a setting in a small configuration file on our side. It is on during your review and will stay on.
-All the quiz games are open during your review. Only the daily reminders and invocations are in the app but closed until their texts are proofread. We can open them for you on request.
+All the quiz games are open during your review, and so are the daily reminders and the invocations from the Quran: Home screen > "Your daily reminder". On a new install, this card shows the verse of the day until the quiz has been opened once and the app restarted.
 A Ramadan look (colors, day of the month) appears on its own during Ramadan, expected around February 8, 2027.
 
 LISTENING
@@ -546,7 +548,7 @@ Coran Wolof : lire le Coran et écouter son explication en wolof. Cette version 
 ```
 
 ```text
-Coran Wolof: read the Quran and listen to its explanation in Wolof. This test version adds a quiz (in French), listening without downloading first and a new audio player.
+Coran Wolof: read the Quran and listen to its explanation in Wolof. This test version adds a quiz, listening without downloading first and a new audio player.
 ```
 
 ## T8. TestFlight, éléments à tester
@@ -559,7 +561,7 @@ Cette version remplace l'application que vous avez déjà. Vos objectifs et vos 
 ```
 
 ```text
-• Open the Quiz and play ten minutes a day (questions in French).
+• Open the Quiz and play ten minutes a day.
 • Listen to a surah without downloading it first, then try "Wolof only".
 • Tell us what you like, what bores you and what you do not understand.
 This version replaces the app you already have. Your goals and bookmarks stay.

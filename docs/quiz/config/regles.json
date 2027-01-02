@@ -1,7 +1,7 @@
 {
   "_info": "Règles du quiz modifiables à distance (sans nouvelle version de l'app). Décisions du 26 au 30/11/2026.",
   "version_schema": 1,
-  "langues": ["fr"],
+  "langues": ["fr", "en"],
   "vagues_actives": [1, 2, 3],
   "jeux": {
     "question_du_jour": {"active": true, "vague": 1},

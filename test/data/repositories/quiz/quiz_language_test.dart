@@ -63,10 +63,9 @@ void main() {
       expect(await of('fr', const {'langues': 'en'}), 'fr');
     });
 
-    test('is French only in the content of the repository: English waits for '
-        'its human reader', () async {
+    test('is French and English in the content of the repository', () async {
       final rules = await QuizRulesRepositoryImpl(dist.store).rules();
-      expect(rules.languages, {'fr'});
+      expect(rules.languages, {'fr', 'en'});
     });
   });
 

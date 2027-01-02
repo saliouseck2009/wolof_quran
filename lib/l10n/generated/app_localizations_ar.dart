@@ -1130,7 +1130,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get quizLanguageNotice => 'الاختبار بالفرنسية فقط في الوقت الحالي.';
+  String get quizLanguageNotice =>
+      'الاختبار غير متاح بالعربية حاليًا، ويُعرض بالفرنسية.';
 
   @override
   String get quizProblem => 'حدث خطأ ما. أعد المحاولة بعد قليل.';

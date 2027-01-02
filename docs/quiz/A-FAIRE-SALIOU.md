@@ -46,8 +46,10 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [x] **Google Play, deux clics** faits par Saliou le 30/12 : la version 20 est chez les testeurs ; confidentialité, sécurité des données et service de premier plan sont en examen.
 - [ ] **Google Play, après l'accord de Google** : cliquer « Publier » dans « Vue d'ensemble de la publication » (rien n'est publié tout seul).
-- [x] **Envoyer la version 22**, fabriquée le 2 janvier : envoyée (dit par Saliou le 2 janvier). **La prochaine version aura le numéro 23** ; elle contiendra les deux corrections de l'anglais (le zéro au pluriel, une phrase de préparation du quiz) et ce que l'essai du 11 janvier fera remonter. Dans `build/store-1.5.0/` : `coran-wolof-1.5.0-22.aab` pour Google Play, `coran-wolof-1.5.0-22.xcarchive` pour l'iPhone. À faire avant l'essai du 11 janvier. Essayée avant d'être fabriquée (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone), pas encore sur tes téléphones.
-- [ ] **Avant l'envoi iPhone : reconnecter le compte Apple dans Xcode** (Settings, Accounts). Le 2 janvier, Xcode n'en avait plus ; il n'y a donc pas de fichier `.ipa` pour la 22, et il n'en faut pas : on ouvre le `.xcarchive`.
+- [x] **Envoyer la version 22**, fabriquée le 2 janvier : envoyée (dit par Saliou le 2 janvier). Essayée avant d'être fabriquée (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone).
+- [ ] **Envoyer la version 23**, fabriquée le 2 janvier, avant l'essai du 11 janvier. Elle ajoute à la 22 les corrections de l'anglais du quiz (« 0 duel won », une phrase de préparation) et la phrase en arabe qui disait que le quiz n'existe qu'en français. Dans `build/store-1.5.0/` : `coran-wolof-1.5.0-23.aab` pour Google Play, `coran-wolof-1.5.0-23.xcarchive` pour l'iPhone. Essayée sur un Android simulé (installation neuve, en anglais et en arabe), pas encore sur un iPhone. Si l'essai demande des corrections, la suivante sera la 24.
+- [ ] **Recoller les textes des stores** : le quiz est maintenant « en français et en anglais ». Liste exacte : `release_notes/store-1.5.0.md`, partie 1.
+- [ ] **Avant l'envoi iPhone : reconnecter le compte Apple dans Xcode** (Settings, Accounts). Le 2 janvier, Xcode n'en avait plus ; il n'y a donc pas de fichier `.ipa`, et il n'en faut pas : on ouvre le `.xcarchive`.
 - [x] **Ce que la version 22 ajoute** aux versions 20 et 21 : l'icône de la notification (c'était un carré vide), le verset du jour ouvert dans la traduction choisie, les corrections de la revue du code du 31/12, l'arabe des rappels, la basmala en haut des sourates, des statistiques plus fiables, et les quatre défauts trouvés en l'essayant (journal, « Quatre défauts trouvés en essayant la version 22 »), dont la tuile « Quiz » absente au premier lancement.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
 - [ ] **Essai iPhone** : quand Apple a accepté la 21 dans TestFlight, partager le lien du groupe « Essai 1.5.0 » (30 personnes au plus).
@@ -72,7 +74,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 3. Ouvrir les autres jeux, un par un
 
-**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Les rappels et les invocations en français sont ouverts depuis le 2 janvier. Ceux en anglais et en arabe aussi, le même jour (contenu `20270102-def46f66`). Reste fermé le quiz en anglais. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
+**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Les rappels et les invocations en français sont ouverts depuis le 2 janvier. Ceux en anglais et en arabe aussi, le même jour (contenu `20270102-def46f66`). Le quiz en anglais est ouvert depuis le même jour (contenu `20270102-3bc1246c`). Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
 
 **Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
 
@@ -96,7 +98,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
 | Rappels et invocations | Relus et décidés le 31/12 (490 rappels, 55 invocations). **Ouverts en français le 2 janvier**, avec ton accord, la 22 étant envoyée | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Relus par deux agents le 2 janvier (545 cartes par langue), 98 textes anglais et 198 arabes corrigés : `verification/relecture-rappels-en-ar.md`. **Ouverts le 2 janvier** avec ton accord. Une lecture de l'arabe par une personne qui parle arabe reste utile | `en` et `ar` dans `jeux.rappels.langues` |
-| Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Contenu publié le 2 janvier (`20270102-ba8df82d`). Reste : ton accord pour ouvrir. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
+| Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Contenu publié le 2 janvier (`20270102-ba8df82d`). **Ouvert le 2 janvier** à ta demande. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
 
 - [x] Collection, Défi, Duel
 - [x] Parcours de maîtrise
@@ -105,7 +107,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 - [x] Rappels et invocations en français (2 janvier)
 - [x] Rappels en anglais et en arabe (2 janvier)
 - [ ] Faire lire l'arabe des rappels par une personne qui parle arabe
-- [ ] Quiz en anglais
+- [x] Quiz en anglais (2 janvier)
 
 Le Duel utilise les extraits de Devine en lecture seulement, sans récitation : il n'attend pas le mail.
 
