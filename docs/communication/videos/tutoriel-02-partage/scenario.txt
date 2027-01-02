@@ -2,9 +2,7 @@ depart: wifi oui ; relancer ; ouvrir /surahs ; toucher [field] ; ecrire 94 ; att
 > Vous aviez vu|[ce petit bouton] ?
   toucher ["icon e593", 2] loupe=2.2 rayon=63 puis=1.6
 1 Choisissez|[vos versets]
-  toucher "Versets" loupe=1.4 rayon=58 puis=1.4
-  toucher "<Verset 6>" loupe=1.06 rayon=26 puis=1.2
-  toucher "OK" loupe=1.5 rayon=42 puis=1.2
+  toucher "<Verset 6>" loupe=1.06 rayon=26 puis=1.4
 2 Choisissez|[votre fond]
   toucher ["Fond", 2] loupe=1.4 rayon=58 puis=1.0
   toucher "Vert profond" loupe=1.8 puis=1.2

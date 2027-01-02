@@ -1,0 +1,10 @@
+{
+  "sortie": "quiz-3-reponse.mp4", "duree": 7,
+  "depart": ["relancer", "ouvrir /quiz-accueil", "attendre 2", "toucher Récits du Coran", "attendre 2", "toucher Nuh", "attendre 2", "toucher icon f00a0", "attendre 2"],
+  "gestes": [{"a": 1.3, "cible": "bonne", "loupe": 1.12, "puis": 1.6}],
+  "montre": [{"de": 3.6, "a": 6.8, "zone": [30, 1500, 1050, 1830], "loupe": 1.4, "rayon": 40}],
+  "textes": [
+    {"de": 0, "a": 3.3, "texte": "Mille ans moins cinquante :\n[950 ans]"},
+    {"de": 3.4, "a": 7, "texte": "Chaque réponse vient\navec [son verset]"}
+  ]
+}

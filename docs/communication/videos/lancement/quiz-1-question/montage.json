@@ -1,0 +1,12 @@
+{
+  "sortie": "quiz-1-question.mp4", "duree": 9,
+  "gestes": [],
+  "montre": [
+    {"de": 0.1, "a": 5.0, "zone": [53, 250, 1027, 872], "loupe": 1.4, "rayon": 60},
+    {"de": 5.5, "a": 8.8, "zone": [40, 905, 1040, 1475], "loupe": 1.4, "rayon": 50}
+  ],
+  "textes": [
+    {"de": 0, "a": 5.2, "texte": "Une question pour\n[toute la famille]"},
+    {"de": 5.3, "a": 9, "texte": "A, B ou C ?\n[Choisissez] avant la réponse"}
+  ]
+}

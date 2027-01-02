@@ -24,7 +24,7 @@ Tout est dans `docs/communication/` de la copie principale du dépôt. Dans une 
 | `contenus/AAAA-MM-sujet.md` | Les textes complets | Toi |
 | `a-publier/` | Un dossier par publication, prêt à publier, et la page `index.html` que Saliou ouvre | `tools/dossiers.py` : ne jamais y écrire à la main |
 | `memoire/legendes.json` | Ce qu'un réseau dit autrement : titre YouTube, sondage WhatsApp, image, lien Facebook ou non | Toi |
-| `A-FAIRE.md`, `COMPTES.md` | Ce que Saliou doit faire, et les comptes à créer | Toi |
+| `A-FAIRE.md`, `COMPTES.md` | Ce que Saliou doit faire, et les comptes ouverts (`memoire/comptes.json`) | Toi |
 | `visuels/` | Les images et les scripts qui les fabriquent | Toi, à partir de la partie 2 de la charte |
 
 L'outil est `python3 docs/communication/tools/comm.py` ; `--help` donne les commandes.

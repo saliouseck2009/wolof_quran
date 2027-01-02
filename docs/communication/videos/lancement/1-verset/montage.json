@@ -1,0 +1,67 @@
+{
+ "sortie": "1-verset.mp4",
+ "duree": 13,
+ "depart": [
+  "relancer",
+  "ouvrir /surahs",
+  "toucher icon f579",
+  "attendre 1",
+  "glisser 600 2100 600 900",
+  "attendre 1",
+  "glisser 600 2100 600 900",
+  "attendre 1",
+  "glisser 600 2100 600 1500",
+  "attendre 1",
+  "toucher icon e4cb#3",
+  "attendre 5",
+  "relancer",
+  "ouvrir /surahs",
+  "toucher icon f579",
+  "attendre 1",
+  "glisser 600 2100 600 900",
+  "attendre 1",
+  "glisser 600 2100 600 900",
+  "attendre 1",
+  "glisser 600 2100 600 1500",
+  "attendre 1"
+ ],
+ "gestes": [
+  {
+   "a": 1.1,
+   "cible": [
+    "icon e4cb",
+    3
+   ],
+   "loupe": 1.45,
+   "vitesse": 1,
+   "puis": 1.0
+  }
+ ],
+ "montre": [
+  {
+   "de": 1.7,
+   "a": 12.8,
+   "loupe": 1.45,
+   "zone": [
+    48,
+    1493,
+    1158,
+    2123
+   ],
+   "rayon": 48
+  }
+ ],
+ "sons": [
+  {
+   "fichier": "recitation.mp3",
+   "a": 1.5
+  }
+ ],
+ "textes": [
+  {
+   "de": 0,
+   "a": 13,
+   "texte": "Al-Fatiha, verset 6 :\n[en arabe, puis en wolof]"
+  }
+ ]
+}

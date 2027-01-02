@@ -1,6 +1,6 @@
 {
   "sortie": "tutoriel-01-ecouter.mp4",
-  "depart": ["relancer", "attendre 1"],
+  "depart": ["relancer", "ouvrir /surahs", "toucher icon f579", "attendre 1", "toucher icon e4cb#2", "attendre 4", "relancer", "attendre 1"],
   "gestes": [
     {"a": 5.53, "cible": "Sourates", "loupe": 1.5, "puis": 1.6},
     {"a": 9.26, "cible": "icon f579", "loupe": 1.06, "puis": 1.8},

@@ -1,0 +1,11 @@
+{
+  "sortie": "quiz-2-verset.mp4", "duree": 41.6,
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 29:14", "attendre 1", "toucher icon f579", "attendre 3", "toucher icon e4cb", "attendre 5", "relancer", "ouvrir /surahs", "toucher [field]", "ecrire 29:14", "attendre 1", "toucher icon f579", "attendre 3"],
+  "gestes": [{"a": 1.1, "cible": "icon e4cb", "loupe": 1.45, "vitesse": 1, "puis": 1.0}],
+  "montre": [{"de": 1.7, "a": 41.4, "loupe": 1.45, "zone": [42, 257, 1038, 1228], "rayon": 48}],
+  "sons": [{"fichier": "recitation.mp3", "a": 1.5}],
+  "textes": [
+    {"de": 0, "a": 19.1, "texte": "La réponse est\ndans [ce verset]"},
+    {"de": 19.2, "a": 41.6, "texte": "Écoutez-la\n[en wolof]"}
+  ]
+}

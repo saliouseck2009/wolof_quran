@@ -21,12 +21,13 @@ HOME = comm.HOME
 OUT = HOME / "a-publier"
 LINK = "https://saliouseck2009.github.io/wolof_quran/telecharger/?src="
 FIND = "cherchez « Coran Wolof » dans le Play Store ou l'App Store"
-NAMES = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube Shorts"}
+NAMES = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube Shorts",
+         "x": "X, ton compte", "linkedin": "LinkedIn, ton compte"}
 FULL_DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MORNINGS = [("An-Nas", 114, 6), ("Al-Falaq", 113, 5), ("Al-Ikhlas", 112, 4), ("Al-Masad", 111, 5), ("An-Nasr", 110, 3),
             ("Al-Kafirun", 109, 6), ("Al-Kawthar", 108, 3), ("Al-Ma'un", 107, 7), ("Quraysh", 106, 4), ("Al-Fil", 105, 5)]
 CONFIRMED = comm.load("programme.json", {}).get("confirme")
-LIMITS = {"tiktok": 2200, "instagram": 2200, "titre": 100}
+LIMITS = {"tiktok": 2200, "instagram": 2200, "titre": 100, "x": 280, "linkedin": 3000}
 
 
 def length(path):
@@ -102,6 +103,9 @@ def words(item, extra):
                 body = [item["accroche"], last, free] if network == "tiktok" else [item["accroche"], how, last, free]
                 text = "\n\n".join(filter(None, body)) + "\n\n#CoranWolof #Senegal #Wolof #Coran" + (" #Islam" if network == "instagram" else "")
             fields.append(("Légende", text))
+        elif network in ("x", "linkedin"):  # the developer's own accounts
+            fields.append(("Texte", source))
+            fields.append(("Première réponse" if network == "x" else "Premier commentaire", f"Pour l'application, sur Android et iPhone :\n{LINK}{network}"))
         else:
             fields.append(("Titre", extra.get("titre", item["accroche"].rstrip("."))))
             fields.append(("Description", f"{how or hook}\n\nCoran Wolof, application gratuite pour Android et iPhone : le lien est sur la chaîne.\n\n#CoranWolof #Wolof #Coran #Shorts"))
@@ -129,6 +133,8 @@ def cover(video, target, at=1.6):
 
 def find_video(item):
     """The video of a publication, or where it will be, or None for a text or an image."""
+    if "video" in item:
+        return HOME / item["video"]
     if item.get("serie") == "dix-matins":
         return HOME / "videos/matins" / f"{MORNINGS[int(item['id'][-2:]) - 1][1]}.mp4"
     if item["id"].startswith("tutoriel-"):
@@ -231,7 +237,10 @@ def main():
                 month = item["date"][:7]
                 links[month] = links.get(month, 0) + sum("https://" in text for _, text in fields)
         if idea:
-            state, why = "attend", "Attend l'ouverture de cette fonction dans l'app"
+            features = {feature["id"]: feature for feature in comm.load("fonctionnalites.json", [])}
+            opens = all(features[name].get("prevue_le") or features[name]["depuis"] != "prochaine" for name in item.get("fonctions", []))
+            state, why = "attend", "En réserve : ouvert avec la nouvelle version, une par semaine après le programme" if opens \
+                else "Attend l'ouverture de cette fonction dans l'app"
         else:
             state, why = state_of(item, checks[item["id"]], ready, extra)
         count[state] = count.get(state, 0) + 1

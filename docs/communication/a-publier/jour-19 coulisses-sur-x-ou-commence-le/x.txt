@@ -1,0 +1,12 @@
+Texte
+-----
+D'abord l'arabe, puis le wolof : à quel moment exact passe-t-on de l'un à l'autre ?
+
+J'ai dû le trouver pour chaque verset du Coran, pour ajouter l'écoute en wolof seul à mon app. Des programmes proposent une coupe. J'en ai écouté 1 009 moi-même.
+
+#Flutter #CoranWolof
+
+Première réponse
+----------------
+Pour l'application, sur Android et iPhone :
+https://saliouseck2009.github.io/wolof_quran/telecharger/?src=x

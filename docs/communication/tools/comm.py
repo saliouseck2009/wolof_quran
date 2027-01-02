@@ -42,7 +42,7 @@ AUDIO = "https://github.com/saliouseck2009/algo-practice/raw/refs/heads/main/ava
 STATUSES = ["idee", "propose", "valide", "publie", "abandonne"]
 LABELS = {"idee": "Idée", "propose": "À valider", "valide": "Validé",
           "publie": "Publié", "abandonne": "Abandonné"}
-NETWORKS = ["whatsapp", "facebook", "tiktok", "instagram", "x", "youtube"]
+NETWORKS = ["whatsapp", "facebook", "tiktok", "instagram", "x", "youtube", "linkedin"]
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 DAYS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
@@ -203,6 +203,7 @@ def write_project(state):
     for feature in load("fonctionnalites.json", []):
         ok, words = feature_state(feature, state)
         (live if ok else waiting).append(f"| {feature['nom']} | {words} | {feature.get('dire', '')} |")
+    accounts = ", ".join(f"[{account['reseau']}]({account['lien']})" for account in load("comptes.json", []))
     head = "| Fonction | État | À savoir |\n| --- | --- | --- |\n"
     (HOME / "FICHE-PROJET.md").write_text(f"""# Fiche projet
 
@@ -216,7 +217,9 @@ def write_project(state):
 
 Audio en wolof : {state.get("sourates_audio", "?")} sourates sur 114, imam Assane Sarr. Gratuit, sans publicité, sans compte. Interface en français, anglais et arabe.
 
-Lien à partager : `https://saliouseck2009.github.io/wolof_quran/telecharger/?src=` suivi de whatsapp, facebook, tiktok, instagram, x ou youtube.
+Lien à partager : `https://saliouseck2009.github.io/wolof_quran/telecharger/?src=` suivi de whatsapp, facebook, tiktok, instagram, x, youtube ou linkedin.
+
+Nos comptes : {accounts}. Sur X et LinkedIn, Saliou publie avec ses comptes personnels.
 
 ## En ligne : on peut en parler
 

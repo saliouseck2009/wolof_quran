@@ -45,6 +45,7 @@ Les vidéos de versets viennent de l'app. Elles portent déjà « Wolof Quran »
 - Les dates du calendrier islamique sont des estimations, « selon l'observation du croissant ».
 - Pas de parti pris entre confréries, imams ou commissions.
 - Pas de promesse de récompense, pas de culpabilisation (« si tu aimes Allah, partage »).
+- On ne présume pas de ce qu'une personne veut ou sait (« un proche qui aimerait mieux comprendre le Coran »). On dit que cela peut lui être utile dans son dîn. Inutile aussi de préciser « qui parle wolof » : notre public le parle (Saliou, 01/01/2027).
 - Pas de musique sur une récitation. On ne coupe pas un verset au milieu, on ne pose rien par-dessus.
 - La voix et le nom de l'imam Assane Sarr : accord donné pour les publications (dit par Saliou le 24/12/2026). Une publicité payante se demande à part. Ses messages privés ne se citent pas sans lui demander.
 
@@ -66,7 +67,8 @@ Les vidéos de versets viennent de l'app. Elles portent déjà « Wolof Quran »
 | Facebook | Un texte qui raconte ou demande. Première ligne forte. Lien en premier commentaire, 8 par mois au plus | Répondre | 2 au plus |
 | TikTok, Reels, Shorts | L'essentiel dans les 3 premières secondes, 20 à 40 s, texte à l'écran | Chercher « Coran Wolof » dans le store (TikTok), lien en bio (Instagram), lien de la chaîne (YouTube) | 3 à 5 |
 | Instagram | Carrousel de 6 à 8 pages, une idée par page. La légende complète l'image | Enregistrer | 5 à 7 |
-| X | 280 caractères, lien en réponse | Répondre ou rejoindre | 2 au plus |
+| X, compte de Saliou | 280 caractères, à la première personne, lien en réponse | Répondre ou partager | 2 au plus |
+| LinkedIn, compte de Saliou | Un récit de développeur, à la première personne. Dire que le projet est personnel et bénévole. Lien en premier commentaire | Partager, signaler une erreur | 3 au plus |
 
 Une même vidéo peut aller partout. Un même **texte**, jamais : on le réécrit pour le réseau.
 

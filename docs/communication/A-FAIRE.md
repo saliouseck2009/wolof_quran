@@ -4,9 +4,14 @@ Pour la communication seulement. Ce qui concerne l'app est dans [la liste du qui
 
 ## Avant le départ
 
-- [ ] **Créer les comptes** qui manquent et mettre TikTok à jour : [COMPTES.md](COMPTES.md), noms, bios et images à copier. M'envoyer les liens.
-- [ ] **Filmer les deux vidéos où tu parles** : le lancement et le quiz, en une seule fois. [La fiche de tournage](contenus/2027-01-video-lancement.md), section 6. Déposer les fichiers bruts, je fais le montage.
-- [ ] Envoyer le message à l'imam (relire deux phrases) : [le texte](contenus/2027-01-video-lancement.md), section 4. Sans sa réponse, la vidéo part avec le verset, sans le hadith.
+- [x] **Créer les comptes** : tous ouverts (01/01/2027). X et LinkedIn : tes comptes personnels.
+- [ ] Quatre réglages que toi seul peux voir, dont la validation en deux étapes : [COMPTES.md](COMPTES.md).
+- [ ] Inviter tes proches à suivre [la chaîne WhatsApp](https://whatsapp.com/channel/0029VbEWO3YIXnlwQNY2BK0X) : les dix matins y passent.
+- [x] Filmer la vidéo où tu parles (01/01/2027). Le quiz se passe de toi.
+- [x] **Regarder la vidéo de lancement** : approuvée le 01/01/2027. [La version finale](videos/lancement/video-lancement.mp4) est rangée dans le dossier du jour 1.
+- [ ] Montrer les deux débuts à quelques proches et garder celui qu'ils ont envie d'envoyer : [Al-Fatiha](videos/lancement/video-lancement.mp4) (gardé pour l'instant) ou [l'autre](videos/lancement/lancement-debut-b.mp4).
+- [ ] Regarder [la vidéo du quiz](videos/lancement/quiz-ouverture.mp4).
+- [ ] Envoyer le message à l'imam (relire une phrase) : [le texte](contenus/2027-01-video-lancement.md), section 4. Le tournage ne l'attend pas : sans sa réponse, le message WhatsApp part sans le hadith.
 - [ ] Regarder les vidéos et leurs textes, me dire ce qui te gêne.
 - [ ] Relire les phrases en wolof : le message « Bés bu nekk, benn aaya » et « Dewenati » (Korité).
 - [ ] Faire la liste de tes 20 proches pour l'essai, de tes 30 envois et d'une dizaine de relais. **Idée** : écrire à la page « Le Noble Coran en Langue Wolof » (plus de 6 600 abonnés).

@@ -19,7 +19,7 @@ Une vidéo par jour, du vendredi au mercredi. Le jeudi, une question sur Faceboo
 
 En plus, du jour 7 au jour 16, **une sourate courte chaque matin** sur WhatsApp et TikTok.
 
-Neuf vidéos restent de côté : elles sortiront quand leur jeu ou les récitateurs s'ouvriront.
+Neuf vidéos viennent après, une par semaine, le mercredi. Huit montrent des jeux et des récitateurs ouverts dès la nouvelle version : l'une d'elles peut prendre la place d'une autre à tout moment. La neuvième, les rappels, attend son ouverture.
 
 ## Le départ
 
@@ -59,7 +59,7 @@ python3 -B docs/communication/tools/comm.py programme 2027-02-05 --confirme
 | 1 | WhatsApp (chaîne et statuts) | Le partage en famille, les dix matins |
 | 2 | Facebook | La discussion, les réponses |
 | 3 | Instagram, YouTube Shorts | La même vidéo, programmée en même temps |
-| Pause | X | On garde seulement le nom |
+| 4 | X et LinkedIn, comptes personnels de Saliou | Saliou parle en son nom, deux fois par réseau (décidé le 01/01/2027) |
 
 **Leurs règles** (vérifiées le 29/12/2026)
 
@@ -76,9 +76,9 @@ python3 -B docs/communication/tools/comm.py programme 2027-02-05 --confirme
 
 ## La vidéo de lancement
 
-[Scripts, textes, fiche de tournage et diffusion](contenus/2027-01-video-lancement.md). 48 secondes : « Pensez à une personne qui récite le Coran, sans comprendre l'arabe. » La dernière phrase demande de la lui envoyer.
+[Scripts, textes, fiche de tournage et diffusion](contenus/2027-01-video-lancement.md). 63 secondes : « Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ? » Puis un verset, l'app en action, et une seule demande : l'envoyer à un proche.
 
-Deux versions : avec le verset 5:2, utilisable tout de suite ; avec le hadith Sahih Muslim 1893, dès que l'imam l'a relu. Je préfère la seconde.
+Le quiz y apparaît : elle sort donc avec la nouvelle version. Le hadith du partage (Sahih Muslim 1893) n'est plus dans la vidéo : il accompagne le message WhatsApp, dès que l'imam l'a relu.
 
 ## Mesurer, le dimanche
 
@@ -107,7 +107,6 @@ Rien avant une semaine de chiffres. Ensuite, la vidéo qui a le mieux marché sa
 - Stores : [Google Play](https://play.google.com/store/apps/details?id=com.saliouseck.wolofquran&hl=fr), [App Store](https://apps.apple.com/sn/app/coran-wolof/id6761394820)
 - Git LFS : [quota et blocage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-storage-and-bandwidth-usage) ; tailles relevées sur les fichiers en ligne le 24/12/2026
 - Hadith : [HadeethEnc, Sahih Muslim 1893](https://hadeethenc.com/fr/browse/hadith/5354)
-- Verset 5:2 : [Ibn Kathir](https://quran.com/5:1/tafsirs/169)
 - Durée des vidéos : [Bizcommunity](https://www.bizcommunity.com/article/the-30-second-rule-what-goes-viral-decided-by-algorithms-172566a), [TT Calculator](https://ttcalculator.net/learn/completion-rate-by-video-length/) (estimations, lues dans les résultats de recherche)
 - Statut WhatsApp, 90 secondes : [aide WhatsApp](https://faq.whatsapp.com/823886715479103/)
 - Audience au Sénégal : [DataReportal, Digital 2027](https://datareportal.com/reports/digital-2027-senegal)

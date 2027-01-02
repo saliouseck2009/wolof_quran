@@ -1,6 +1,6 @@
 {
   "sortie": "tutoriel-37-memorisation.mp4",
-  "depart": ["reseau", "relancer", "jeux tous", "ouvrir /quiz-memorisation", "attendre 1", "si Reprendre", "jouer 6", "relancer", "jeux tous", "ouvrir /quiz-memorisation", "attendre 1", "toucher Sourates", "attendre 1", "toucher <Al-Fatiha>", "attendre 1"],
+  "depart": ["reseau", "relancer", "jeux tous", "ouvrir /quiz-memorisation", "attendre 1", "si Reprendre", "jouer 6", "relancer", "jeux tous", "ouvrir /quiz-memorisation", "attendre 1", "toucher Sourates", "attendre 1"],
   "gestes": [
     {"a": 5.42, "cible": "<Al-Fatiha>", "loupe": 1.15, "puis": 1.6},
     {"a": 7.92, "cible": "Commencer", "loupe": 1.06, "puis": 1.8},

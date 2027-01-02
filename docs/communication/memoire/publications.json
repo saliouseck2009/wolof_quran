@@ -1036,22 +1036,24 @@
    "youtube"
   ],
   "pilier": "communaute",
-  "sujet": "Vidéo de lancement : découvrir le projet et l'envoyer à une personne",
+  "sujet": "Vidéo de lancement : découvrir le projet et l'envoyer à un proche",
   "angle": "histoire",
-  "accroche": "Pensez à une personne qui récite le Coran, sans comprendre l'arabe.",
-  "demande": "Envoyer la vidéo à cette personne",
-  "format": "vidéo 48 s",
+  "accroche": "Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?",
+  "demande": "Envoyer la vidéo à un proche",
+  "format": "vidéo 63 s",
   "fonctions": [
-   "audio-wolof"
+   "audio-wolof",
+   "quiz",
+   "khatm",
+   "partage"
   ],
   "reperes": [
-   "5:2",
    "1:6"
   ],
   "groupe": "video-lancement",
   "texte": "contenus/2027-01-video-lancement.md#1",
   "statut": "propose",
-  "note": "Saliou face caméra au début, au milieu et à la fin. Fiche de tournage : section 6",
+  "note": "Vidéo montée et approuvée par Saliou le 01/01/2027, avec le début Al-Fatiha. Textes des réseaux encore à valider. Autre début gardé : lancement-debut-b.mp4",
   "jour": 1
  },
  {
@@ -1059,24 +1061,18 @@
   "date": "2027-02-05",
   "heure": "20:30",
   "reseaux": [
-   "whatsapp",
-   "facebook",
-   "tiktok",
-   "instagram",
-   "youtube"
+   "whatsapp"
   ],
   "pilier": "communaute",
-  "sujet": "Vidéo de lancement, version avec le hadith du partage",
+  "sujet": "Message WhatsApp du lancement, avec le hadith du partage",
   "angle": "histoire",
-  "accroche": "Pensez à une personne qui récite le Coran, sans comprendre l'arabe.",
-  "demande": "Envoyer la vidéo à cette personne",
-  "format": "vidéo 48 s",
+  "accroche": "Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?",
+  "demande": "Envoyer la vidéo à un proche",
+  "format": "texte avec la vidéo",
   "fonctions": [
    "audio-wolof"
   ],
-  "reperes": [
-   "1:6"
-  ],
+  "reperes": [],
   "groupe": "video-lancement",
   "texte": "contenus/2027-01-video-lancement.md#2",
   "statut": "idee",
@@ -1086,7 +1082,7 @@
    "degre": "authentique",
    "relu_par": ""
   },
-  "note": "Remplace video-lancement dès que l'imam a relu la phrase"
+  "note": "Remplace le message WhatsApp de video-lancement dès que l'imam a relu la phrase"
  },
  {
   "id": "video-lancement-relance",
@@ -1118,6 +1114,35 @@
   "abandonne_le": "2026-12-29",
   "raison": "Le lancement passe au 5 février, trois jours avant le Ramadan : une relance filmée ne sert plus (29/12/2026)",
   "refuse": false
+ },
+ {
+  "id": "video-lancement-x",
+  "date": "2027-02-05",
+  "heure": "20:30",
+  "jour": 1,
+  "reseaux": [
+   "x"
+  ],
+  "pilier": "communaute",
+  "sujet": "Vidéo de lancement sur X, au nom de Saliou",
+  "angle": "histoire",
+  "accroche": "Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?",
+  "demande": "Partager la vidéo avec un proche",
+  "format": "vidéo 63 s",
+  "fonctions": [
+   "audio-wolof",
+   "quiz",
+   "khatm",
+   "partage"
+  ],
+  "reperes": [
+   "1:6"
+  ],
+  "groupe": "video-lancement",
+  "texte": "contenus/2027-01-comptes-perso.md#1",
+  "video": "videos/lancement/video-lancement.mp4",
+  "note": "Compte personnel de Saliou",
+  "statut": "propose"
  },
  {
   "date": "2027-02-06",
@@ -1308,6 +1333,36 @@
   "statut": "propose",
   "jour": 4,
   "saison": "Ramadan 1448"
+ },
+ {
+  "id": "video-lancement-linkedin",
+  "date": "2027-02-09",
+  "heure": "12:30",
+  "jour": 5,
+  "reseaux": [
+   "linkedin"
+  ],
+  "pilier": "communaute",
+  "sujet": "Vidéo de lancement sur LinkedIn, au nom de Saliou",
+  "angle": "coulisses",
+  "accroche": "J'ai développé une application mobile pour écouter le Coran en arabe, puis en wolof.",
+  "demande": "Partager la vidéo",
+  "format": "vidéo 63 s",
+  "fonctions": [
+   "audio-wolof",
+   "mushaf",
+   "quiz",
+   "khatm",
+   "partage"
+  ],
+  "reperes": [
+   "1:6"
+  ],
+  "groupe": "video-lancement",
+  "texte": "contenus/2027-01-comptes-perso.md#2",
+  "video": "videos/lancement/video-lancement.mp4",
+  "note": "Compte personnel de Saliou",
+  "statut": "propose"
  },
  {
   "id": "tutoriel-03",
@@ -1588,7 +1643,7 @@
   "angle": "question",
   "accroche": "Selon le Coran, combien de temps le prophète Nuh est-il resté parmi son peuple ?",
   "demande": "Poser la question ce soir à la maison",
-  "format": "vidéo 32 s, Saliou face caméra",
+  "format": "vidéo 62 s",
   "texte": "contenus/2027-02-quiz.md#1",
   "jour": 10
  },
@@ -1979,6 +2034,54 @@
   "statut": "propose",
   "jour": 18,
   "saison": "Ramadan 1448"
+ },
+ {
+  "id": "coulisses-decoupe-linkedin",
+  "date": "2027-02-23",
+  "heure": "12:30",
+  "jour": 19,
+  "reseaux": [
+   "linkedin"
+  ],
+  "pilier": "communaute",
+  "sujet": "Coulisses : séparer l'arabe du wolof dans chaque verset",
+  "angle": "coulisses",
+  "accroche": "Un enregistrement par verset : d'abord l'arabe, puis le wolof. Mais à quel moment exact passe-t-on de l'un à l'autre ?",
+  "demande": "Signaler un verset mal coupé",
+  "format": "récit et vidéo",
+  "fonctions": [
+   "wolof-seul"
+  ],
+  "reperes": [],
+  "texte": "contenus/2027-01-comptes-perso.md#4",
+  "video": "videos/tutoriel-17-wolof-seul/tutoriel-17-wolof-seul.mp4",
+  "note": "Compte personnel de Saliou. Chiffres : docs/quiz/decoupe-wolof/RESULTAT.md",
+  "statut": "propose",
+  "groupe": "coulisses-decoupe"
+ },
+ {
+  "id": "coulisses-decoupe-x",
+  "date": "2027-02-23",
+  "heure": "17:30",
+  "jour": 19,
+  "reseaux": [
+   "x"
+  ],
+  "pilier": "communaute",
+  "sujet": "Coulisses sur X : où commence le wolof",
+  "angle": "coulisses",
+  "accroche": "D'abord l'arabe, puis le wolof : à quel moment exact passe-t-on de l'un à l'autre ?",
+  "demande": "Répondre",
+  "format": "récit court et vidéo",
+  "fonctions": [
+   "wolof-seul"
+  ],
+  "reperes": [],
+  "groupe": "coulisses-decoupe",
+  "texte": "contenus/2027-01-comptes-perso.md#3",
+  "video": "videos/tutoriel-17-wolof-seul/tutoriel-17-wolof-seul.mp4",
+  "note": "Compte personnel de Saliou. Chiffres : docs/quiz/decoupe-wolof/RESULTAT.md",
+  "statut": "propose"
  },
  {
   "id": "tutoriel-25",
@@ -2435,7 +2538,7 @@
  {
   "id": "tutoriel-31",
   "reperes": [],
-  "date": "2027-05-19",
+  "date": "2027-03-17",
   "heure": "20:30",
   "reseaux": [
    "whatsapp",
@@ -2458,9 +2561,34 @@
   "texte": "contenus/2027-02-quiz.md#10"
  },
  {
+  "id": "tutoriel-16",
+  "reperes": [],
+  "date": "2027-03-24",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Choisir son récitateur",
+  "angle": "pas-a-pas",
+  "accroche": "Quelle récitation vous touche le plus ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "recitateurs"
+  ],
+  "texte": "contenus/2027-01-tutoriels.md#16"
+ },
+ {
   "id": "tutoriel-38",
   "reperes": [],
-  "date": "2027-05-26",
+  "date": "2027-03-31",
   "heure": "20:30",
   "reseaux": [
    "whatsapp",
@@ -2485,7 +2613,7 @@
  {
   "id": "tutoriel-32",
   "reperes": [],
-  "date": "2027-06-02",
+  "date": "2027-04-07",
   "heure": "20:30",
   "reseaux": [
    "whatsapp",
@@ -2508,9 +2636,34 @@
   "texte": "contenus/2027-02-quiz.md#12"
  },
  {
+  "id": "tutoriel-36",
+  "reperes": [],
+  "date": "2027-04-14",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Devine la sourate",
+  "angle": "pas-a-pas",
+  "accroche": "Un extrait du Coran. Vous le reconnaissez ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, iPhone",
+  "fonctions": [
+   "quiz"
+  ],
+  "texte": "contenus/2027-02-quiz.md#16"
+ },
+ {
   "id": "tutoriel-33",
   "reperes": [],
-  "date": "2027-06-09",
+  "date": "2027-04-21",
   "heure": "20:30",
   "reseaux": [
    "whatsapp",
@@ -2533,9 +2686,34 @@
   "texte": "contenus/2027-02-quiz.md#13"
  },
  {
+  "id": "tutoriel-37",
+  "reperes": [],
+  "date": "2027-04-28",
+  "heure": "20:30",
+  "reseaux": [
+   "whatsapp",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "statut": "idee",
+  "serie": "tutoriels",
+  "pilier": "decouvrir",
+  "sujet": "Mémorisation : le verset suivant",
+  "angle": "pas-a-pas",
+  "accroche": "Vous apprenez une sourate par cœur ?",
+  "demande": "Voir la légende",
+  "format": "vidéo prête, Android",
+  "fonctions": [
+   "memorisation"
+  ],
+  "texte": "contenus/2027-02-quiz.md#17"
+ },
+ {
   "id": "tutoriel-34",
   "reperes": [],
-  "date": "2027-06-16",
+  "date": "2027-05-05",
   "heure": "20:30",
   "reseaux": [
    "whatsapp",
@@ -2581,80 +2759,5 @@
    "invocations"
   ],
   "texte": "contenus/2027-02-quiz.md#15"
- },
- {
-  "id": "tutoriel-36",
-  "reperes": [],
-  "date": "2027-06-30",
-  "heure": "20:30",
-  "reseaux": [
-   "whatsapp",
-   "facebook",
-   "tiktok",
-   "instagram",
-   "youtube"
-  ],
-  "statut": "idee",
-  "serie": "tutoriels",
-  "pilier": "decouvrir",
-  "sujet": "Devine la sourate",
-  "angle": "pas-a-pas",
-  "accroche": "Un extrait du Coran. Vous le reconnaissez ?",
-  "demande": "Voir la légende",
-  "format": "vidéo prête, iPhone",
-  "fonctions": [
-   "quiz"
-  ],
-  "texte": "contenus/2027-02-quiz.md#16"
- },
- {
-  "id": "tutoriel-37",
-  "reperes": [],
-  "date": "2027-07-07",
-  "heure": "20:30",
-  "reseaux": [
-   "whatsapp",
-   "facebook",
-   "tiktok",
-   "instagram",
-   "youtube"
-  ],
-  "statut": "idee",
-  "serie": "tutoriels",
-  "pilier": "decouvrir",
-  "sujet": "Mémorisation : le verset suivant",
-  "angle": "pas-a-pas",
-  "accroche": "Vous apprenez une sourate par cœur ?",
-  "demande": "Voir la légende",
-  "format": "vidéo prête, Android",
-  "fonctions": [
-   "memorisation"
-  ],
-  "texte": "contenus/2027-02-quiz.md#17"
- },
- {
-  "id": "tutoriel-16",
-  "reperes": [],
-  "date": "2027-07-14",
-  "heure": "20:30",
-  "reseaux": [
-   "whatsapp",
-   "facebook",
-   "tiktok",
-   "instagram",
-   "youtube"
-  ],
-  "statut": "idee",
-  "serie": "tutoriels",
-  "pilier": "decouvrir",
-  "sujet": "Choisir son récitateur",
-  "angle": "pas-a-pas",
-  "accroche": "Quelle récitation vous touche le plus ?",
-  "demande": "Voir la légende",
-  "format": "vidéo prête, iPhone",
-  "fonctions": [
-   "recitateurs"
-  ],
-  "texte": "contenus/2027-01-tutoriels.md#16"
  }
 ]

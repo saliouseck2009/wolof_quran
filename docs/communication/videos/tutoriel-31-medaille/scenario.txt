@@ -1,4 +1,4 @@
-depart: reseau ; relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2 ; toucher Comprendre ma prière ; attendre 1 ; glisser 540 2000 540 700 ; glisser 540 2000 540 700 ; attendre 1 ; toucher Al-Kawthar ; attendre 1
+depart: reseau ; jour 2026-12-30 ; relancer ; jeux tous ; ouvrir /quiz-accueil ; attendre 2 ; toucher Comprendre ma prière ; attendre 1 ; glisser 540 2000 540 700 ; glisser 540 2000 540 700 ; attendre 1 ; toucher Al-Kawthar ; attendre 1
 > Une sourate apprise,|[une médaille]
 1 Un autre jour,|[confirmez vos versets]
   toucher "Confirmer mes versets" loupe=1.06 puis=1.4

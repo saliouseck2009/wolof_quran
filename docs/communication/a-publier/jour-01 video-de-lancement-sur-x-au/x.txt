@@ -1,0 +1,14 @@
+Texte
+-----
+Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?
+
+J'ai développé Coran Wolof bénévolement : chaque verset en arabe, puis en wolof. C'est gratuit.
+
+Si la vidéo peut être utile à un proche, partagez-la.
+
+#CoranWolof #Kebetu
+
+Première réponse
+----------------
+Pour l'application, sur Android et iPhone :
+https://saliouseck2009.github.io/wolof_quran/telecharger/?src=x

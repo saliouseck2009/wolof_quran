@@ -1,0 +1,14 @@
+{
+  "sortie": "lancement.mp4",
+  "suite": [
+    {"visage": "brut/1 v1.MOV", "nom": "Prise 1", "debut": 0.15, "duree": 5.5, "cadre": [0.2, 0.26, 0.74], "image": "eq=contrast=1.06:gamma=1.10:saturation=1.04", "textes": [[0, "[Al-Fatiha], on la récite|à chaque prière."], [2.75, "Mais l'avez-vous déjà|entendue..."], [4.05, "[expliquée en wolof] ?"]], "b": {"visage": "brut/1 bis v1.MOV", "nom": "Prise 1 bis", "debut": 0.05, "duree": 5.9, "textes": [[0, "Comprendre le Coran,|c'est [important|dans notre dîn]."], [3.35, "Écoutez ce verset,|[en arabe, puis en wolof]."]]}},
+    {"ecran": "1-verset", "duree": 13, "mention": "Voix : imam Assane Sarr"},
+    {"visage": "brut/2 v2.MOV", "nom": "Prise 2", "debut": 0.6, "duree": 8.1, "cadre": [0.2, 0.26, 0.74], "image": "eq=contrast=1.06:gamma=1.10:saturation=1.04", "textes": [[0, "Moi, c'est [Saliou]."], [1.4, "J'ai développé Coran Wolof|[bénévolement],"], [3.5, "pour rendre ces explications|[plus accessibles]."]]},
+    {"ecran": "2-ecouter", "duree": 4, "voix": "brut/voix 1 v2.MOV", "voix_debut": 0.5, "voix_duree": 3.15, "a": 0.25},
+    {"ecran": "3-quiz", "duree": 4, "voix": "brut/voix 2 v1.MOV", "voix_debut": 0.5, "voix_duree": 3.35, "a": 0.25, "mention": "Quiz en français"},
+    {"ecran": "4-pages", "duree": 4, "voix": "brut/voix 3 v1.MOV", "voix_debut": 0.33, "voix_duree": 3.2, "a": 0.25},
+    {"ecran": "5-partage", "duree": 14.8, "voix": "brut/audio pour dire qu'on peut partager un verset en vidéo v1 .MOV", "voix_debut": 0.5, "voix_duree": 5.2, "a": 0.2, "mention": "Voix : imam Assane Sarr", "mention_de": 5.8},
+    {"visage": "brut/3 v1.MOV", "nom": "Prise 3", "debut": 0.6, "duree": 7.0, "cadre": [0.2, 0.26, 0.74], "image": "eq=contrast=1.06:gamma=1.10:saturation=1.04", "textes": [[0, "Commencez par celle-ci :"], [2.25, "[envoyez-la à un proche]."], [4.1, "Elle peut lui être utile|[dans son dîn]."]]},
+    {"carte": ["Coran Wolof", "Gratuit · Sans publicité", "Android et iPhone"], "duree": 3}
+  ]
+}

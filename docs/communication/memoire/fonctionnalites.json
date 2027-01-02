@@ -88,7 +88,7 @@
    "question du jour",
    "devine la sourate"
   ],
-  "dire": "Questions en français, pas en wolof. Les autres jeux s'ouvrent à distance, un par un : vérifier lesquels avant d'en parler",
+  "dire": "Questions en français, pas en wolof. Tous les jeux s'ouvrent avec la version, sauf les rappels : vérifier lesquels avant d'en parler",
   "prevue_le": "2027-02-05"
  },
  {
@@ -100,7 +100,8 @@
    "médaille",
    "parcours de maîtrise"
   ],
-  "dire": ""
+  "dire": "Ouvert avec la prochaine version (Saliou, 30/12/2026)",
+  "prevue_le": "2027-02-05"
  },
  {
   "id": "memorisation",
@@ -110,7 +111,8 @@
   "mots": [
    "jeu de mémorisation"
   ],
-  "dire": ""
+  "dire": "Ouvert avec la prochaine version (Saliou, 30/12/2026)",
+  "prevue_le": "2027-02-05"
  },
  {
   "id": "invocations",
@@ -120,7 +122,7 @@
   "mots": [
    "invocations dans l'app"
   ],
-  "dire": ""
+  "dire": "Fermé : s'ouvrira à distance, après la version suivante de l'app"
  },
  {
   "id": "sauvegarde",
@@ -149,7 +151,7 @@
   "mots": [
    "Comprendre ma prière"
   ],
-  "dire": "Fermé au départ, ouvert à distance. Codé, à essayer sur les téléphones",
+  "dire": "Ouvert avec la prochaine version (Saliou, 30/12/2026)",
   "prevue_le": "2027-02-05"
  },
  {
@@ -174,7 +176,8 @@
    "Audio et récitateurs",
    "choisir un récitateur"
   ],
-  "dire": "Fermé au départ. Ne jamais dire « le wolof d'Al-Husary » : le wolof est celui d'Imam Sarr"
+  "dire": "Ouvert avec la prochaine version (Saliou, 30/12/2026), Al-Husary par défaut. Ne jamais dire « le wolof d'Al-Husary » : le wolof est celui d'Imam Sarr",
+  "prevue_le": "2027-02-05"
  },
  {
   "id": "wolof-seul",
@@ -214,7 +217,8 @@
   "mots": [
    "À l'oreille"
   ],
-  "dire": "Fermé au départ : attend l'écoute de Saliou sur les téléphones"
+  "dire": "Ouvert avec la prochaine version (Saliou, 30/12/2026)",
+  "prevue_le": "2027-02-05"
  },
  {
   "id": "jeux-ouverts-plus-tard",
@@ -225,6 +229,27 @@
    "Duel à deux",
    "Le Défi"
   ],
-  "dire": "Fermés au départ : attendent la relecture des sens des noms et des questions générales"
+  "dire": "Ouverts avec la prochaine version (Saliou, 30/12/2026)",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "reprise-sourate",
+  "nom": "« Sourates » rouvre la dernière sourate, au verset où l'on s'est arrêté ; la page suit le verset écouté",
+  "depuis": "prochaine",
+  "mots": [
+   "Reprise au verset"
+  ],
+  "dire": "Le verset écouté est entouré ; le bouton rond « Suivre la lecture » reprend le suivi",
+  "prevue_le": "2027-02-05"
+ },
+ {
+  "id": "aller-page",
+  "nom": "Aller à une page du Mushaf en touchant son numéro",
+  "depuis": "prochaine",
+  "mots": [
+   "Aller à la page"
+  ],
+  "dire": "",
+  "prevue_le": "2027-02-05"
  }
 ]

@@ -4,7 +4,7 @@
 
 Idée de Saliou : beaucoup d'utilisateurs ne connaissent pas les fonctions de l'app. Les dates sont dans [CALENDRIER.md](../CALENDRIER.md), les textes par réseau dans [les dossiers à publier](../a-publier/index.html).
 
-**Toutes les vidéos ont été refaites le 29/12/2026**, sur l'app telle qu'elle sera dans la prochaine version. La liste et ce que chacune attend : [l'inventaire](../VIDEOS.md). Ce qui est dit, seconde par seconde : [ta voix sur les vidéos](voix-des-videos.md).
+**Les vidéos montrent l'app du 31/12/2026**, celle de la prochaine version. La liste et ce que chacune attend : [l'inventaire](../VIDEOS.md). Ce qui est dit, seconde par seconde : [ta voix sur les vidéos](voix-des-videos.md).
 
 ## La recette, toujours la même
 
@@ -36,6 +36,7 @@ Idée de Saliou : beaucoup d'utilisateurs ne connaissent pas les fonctions de l'
 
 - **On montre** : « Sourates », Al-Fatiha ; le bouton de lecture du verset 2.
 - **Résultat** : le verset en arabe, puis en wolof.
+- **Bon à savoir** : chez quelqu'un qui a déjà lu une sourate, « Sourates » rouvre celle-là, au verset où il s'est arrêté. L'icône de liste, en haut, montre toutes les sourates.
 
 ```text
 Vous venez d'installer Coran Wolof ?
@@ -54,13 +55,13 @@ Quelle sourate allez-vous écouter en premier ?
 **Jour 13**. La fonction que tu as citée, et la plus utile pour nous : chaque verset partagé porte le nom de l'app et les liens des deux stores.
 
 - **On dit** : « Vous aviez vu ce petit bouton, à droite du verset ? »
-- **On montre** : Al-Ikhlas ; l'icône de partage du verset 1 ; « Versets », du verset 1 au verset 4 ; « Fond », un fond ; « Vidéo » ; WhatsApp.
-- **Résultat** : la vidéo dans un statut, avec la récitation.
+- **On montre** : la sourate 94 ; l'icône de partage du verset 5 ; le verset 6, touché sur la bande pour l'ajouter ; « Fond », un fond ; « Vidéo ».
+- **Résultat** : la vidéo, avec la récitation, prête à envoyer.
 
 ```text
 Ce petit bouton fait une vidéo du verset, avec l'arabe et le wolof.
 
-Touchez l'icône de partage, choisissez vos versets sur la bande, puis votre fond, et touchez « Vidéo ». Jusqu'à 20 versets et 3 minutes. Pour un statut WhatsApp, restez sous 90 secondes.
+Touchez l'icône de partage : vos versets sont là. Touchez les suivants pour les ajouter, choisissez votre fond, puis « Vidéo ». Jusqu'à 20 versets et 3 minutes. Pour un statut WhatsApp, restez sous 90 secondes.
 
 Faites la vôtre ce soir. Quel verset choisissez-vous ?
 ```
@@ -304,7 +305,7 @@ Touchez l'icône de partage, choisissez votre fond, puis « Image ». L'arabe, l
 ```text
 Le texte est trop petit ?
 
-Dans les paramètres du Coran, touchez « Paramètres de Police » et faites glisser jusqu'à votre taille.
+En haut de votre sourate, touchez l'icône de réglages, puis « Paramètres du Coran ». Touchez « Paramètres de Police » et faites glisser jusqu'à votre taille.
 
 Faites-le aussi sur le téléphone de vos parents.
 ```
@@ -315,7 +316,7 @@ Faites-le aussi sur le téléphone de vos parents.
 
 ## 16. Choisir son récitateur
 
-**Seulement après l'ouverture des récitateurs.** Ne jamais dire « le wolof d'Al-Husary » : la voix en wolof est celle d'Imam Sarr.
+**Ouvert avec la nouvelle version** (décision de Saliou, 30/12/2026). Ne jamais dire « le wolof d'Al-Husary » : la voix en wolof est celle d'Imam Sarr.
 
 ```text
 Quelle récitation vous touche le plus ?
@@ -445,4 +446,4 @@ Lequel avez-vous aujourd'hui ?
 
 ## Ensuite
 
-Toutes les vidéos sont datées jusqu'au 9 mai. Après, les utilisateurs écrivent la suite : une question posée deux fois en commentaire devient le tutoriel suivant.
+Après les cinq semaines, une vidéo par semaine, le mercredi. Ensuite, les utilisateurs écrivent la suite : une question posée deux fois en commentaire devient le tutoriel suivant.

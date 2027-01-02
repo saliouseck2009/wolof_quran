@@ -7,7 +7,7 @@
  "ios_date": "2026-12-22",
  "ios_note": 5,
  "ios_avis": 12,
- "quiz_enabled": false,
+ "quiz_enabled": true,
  "seasonal_theme": {
   "id": "ramadan",
   "enabled": true,
@@ -17,7 +17,14 @@
  "sourates_audio": 114,
  "recitateurs": [
   "imamsarr",
-  "wolof-imamsarr"
+  "wolof-imamsarr",
+  "wolof-imamsarr-22k",
+  "husary",
+  "minshawi",
+  "abdulbasit",
+  "alafasy",
+  "sudais",
+  "shuraym"
  ],
  "main_commit": "6cc1311c91e27a9cffe45fe14af910d6be5d7f70",
  "main_version": "1.4.1",
@@ -25,5 +32,5 @@
   "release_notes/store-1.4.0.md",
   "release_notes/store-1.4.1.md"
  ],
- "verifie_le": "2026-12-29"
+ "verifie_le": "2027-01-01"
 }

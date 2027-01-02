@@ -1,0 +1,18 @@
+Texte
+-----
+J'ai développé une application mobile pour écouter le Coran en arabe, puis en wolof. C'est un projet personnel et bénévole : Coran Wolof.
+
+L'idée est simple. On choisit un verset, on l'entend en arabe, puis sa traduction en wolof. Les 114 sourates sont là, avec la voix de l'imam Assane Sarr.
+
+L'application permet aussi de lire le Mushaf, de suivre sa lecture jour après jour, d'apprendre avec un quiz en français et de partager un verset en vidéo.
+
+Elle est développée avec Flutter, pour Android et iPhone. Gratuite, sans publicité et sans compte à créer.
+
+La vidéo dure une minute. Si elle peut être utile à quelqu'un autour de vous, partagez-la.
+
+#CoranWolof #Flutter #Senegal
+
+Premier commentaire
+-------------------
+Pour l'application, sur Android et iPhone :
+https://saliouseck2009.github.io/wolof_quran/telecharger/?src=linkedin

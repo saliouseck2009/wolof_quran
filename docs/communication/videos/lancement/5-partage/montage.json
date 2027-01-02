@@ -1,0 +1,13 @@
+{
+  "sortie": "5-partage.mp4", "duree": 14.8,
+  "depart": ["wifi oui", "relancer", "ouvrir /surahs", "toucher [field]", "ecrire 94", "attendre 1", "toucher icon f579", "attendre 1", "glisser 540 2000 540 700", "glisser 540 2000 540 700", "attendre 1"],
+  "gestes": [
+    {"a": 1.5, "cible": ["icon e593", 3], "loupe": 1.45, "rayon": 63, "puis": 1.4},
+    {"a": 4.3, "cible": "Vidéo", "loupe": 1.3, "rayon": 37, "puis": 3.0}
+  ],
+  "textes": [
+    {"de": 0, "a": 2.0, "texte": "Et un verset\n[vous touche] ?"},
+    {"de": 2.1, "a": 14.8, "texte": "Vous en faites [une vidéo],\npour vos proches."}
+  ],
+  "resultat": {"video": "resultat.mp4", "de": 5.7, "duree": 8.6}
+}

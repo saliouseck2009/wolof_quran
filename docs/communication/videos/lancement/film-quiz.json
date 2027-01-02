@@ -1,0 +1,9 @@
+{
+  "sortie": "quiz-ouverture.mp4",
+  "suite": [
+    {"ecran": "quiz-1-question", "duree": 9},
+    {"ecran": "quiz-2-verset", "duree": 41.6, "mention": "Voix : imam Assane Sarr"},
+    {"ecran": "quiz-3-reponse", "duree": 7},
+    {"carte": ["Posez-la ce soir,|à la maison", "Une question chaque jour", "et 18 récits du Coran", "dans Coran Wolof"], "duree": 4}
+  ]
+}

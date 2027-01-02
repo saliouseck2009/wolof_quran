@@ -1,67 +1,75 @@
 # La vidéo de lancement
 
-> Dates du plan du 29/12/2026, à valider par Saliou : [STRATEGIE.md](../STRATEGIE.md).
+> Dates prévisionnelles, comptées à partir du jour 1 : [STRATEGIE.md](../STRATEGIE.md).
 
-Idée de Saliou : faire découvrir le projet, montrer que chacun peut y participer, et que le plus simple est de partager. **Une seule demande dans toute la vidéo : l'envoyer à une personne.** Le reste (avis, signalements, testeurs, soutien) vient trois semaines plus tard, dans une publication à part.
+Scénario proposé par Saliou le 31/12/2026, resserré ensemble de 68 à 63 secondes. Il fait découvrir le projet et montre l'app en action. **Une seule demande dans toute la vidéo : l'envoyer à un proche.** Le reste (avis, signalements, testeurs, soutien) vient dans une publication à part, après le Ramadan.
 
-**Pourquoi cette idée peut circuler.** On n'envoie pas une présentation d'application, on envoie une vidéo parce qu'elle fait penser à quelqu'un. La première phrase fait donc apparaître une personne dans la tête du spectateur, et la dernière demande de la lui envoyer.
+**Pourquoi cette idée peut circuler.** On n'envoie pas une présentation d'application, on envoie une vidéo parce qu'elle peut être utile à quelqu'un. La première phrase part de ce que chacun fait déjà, réciter Al-Fatiha, et le verset qui suit y répond. La dernière dit pourquoi l'envoyer : elle peut servir au proche dans son dîn.
+
+**Ce qu'on ne dit pas** (Saliou, 01/01/2027) : ni « quelqu'un que vous aimez », ni « qui parle wolof », puisque tout le public le parle, ni « qui aimerait mieux comprendre le Coran », puisque personne ne le sait à sa place.
 
 Personne ne peut promettre qu'une vidéo sera virale. On peut en revanche tester l'accroche avant, et organiser les premiers partages (section 5).
 
 | | |
 | --- | --- |
-| Durée | 48 secondes. Elle tient en entier dans un statut WhatsApp (90 s au plus) |
+| Durée | 63 secondes. Elle tient en entier dans un statut WhatsApp (90 s au plus) |
 | Format | Vertical, 1080 × 1920, sous-titres français incrustés |
-| Langue | Parlée en wolof, avec les mots de Saliou |
-| Image | Saliou face caméra au début, au milieu et à la fin (son choix, 24/12/2026). Entre les deux : l'app, un mushaf, des mains |
-| Son | Aucune musique |
+| Langue | Surtout en wolof, avec les mots de Saliou. Le français pour les noms qui viennent en français. On ne répète pas une phrase dans les deux langues |
+| Image | Saliou face caméra au début, au milieu et à la fin. Entre les trois : l'app, avec de vrais gestes |
+| Son | Aucune musique. Personne ne parle pendant un verset |
+| Condition | **La nouvelle version est dans les stores**, avec le quiz ouvert |
 
 ---
 
 ## 1. La vidéo du jour 1
 
-**Réseaux** : WhatsApp, Facebook, TikTok, Instagram, YouTube Shorts. **Le vendredi du jour 1.** Elle part même si la nouvelle version a du retard : tout ce qu'elle dit est déjà vrai.
+**Réseaux** : WhatsApp, Facebook, TikTok, Instagram, YouTube Shorts. **Le vendredi du jour 1.**
+
+[La version finale, approuvée par Saliou le 01/01/2027](../videos/lancement/video-lancement.mp4), et [la même avec l'autre début](../videos/lancement/lancement-debut-b.mp4), pour l'essai auprès des proches.
 
 | Temps | Image | Voix, le sens en français | Proposition en wolof, **à relire** |
 | --- | --- | --- | --- |
-| 0 à 5 s | **Saliou, face caméra**, cadré à la poitrine | Pensez à une personne qui récite le Coran, sans comprendre l'arabe. | Xalaatal nit kuy jàng Alquraan, te déggul araab. |
-| 5 à 9 s | Même plan, un sourire | Votre mère. Un oncle. Vous, peut-être. | Sa yaay. Sa nijaay. Xëyna yow ci sa bopp. |
-| 9 à 21 s | L'app, Al-Fatiha, verset 6 en lecture. En petit : « Voix : imam Assane Sarr ». Pas de visage pendant le verset | On se tait : le verset en arabe, puis en wolof, en entier (11 s) | |
-| 21 à 31 s | **Saliou, 3 secondes**, puis la liste des sourates défile doucement | Je m'appelle Saliou. Je développe Coran Wolof bénévolement, pour la communauté. Les 114 sourates, en arabe puis en wolof. C'est gratuit, sans publicité. | Saliou laa tudd. Maa defar Coran Wolof, ngir jullit ñi. 114 saar yépp : araab, ba noppi wolof. Kenn du fay. |
-| 31 à 38 s | Le verset écrit, avec sa référence | Allah nous dit : « Entraidez-vous dans l'accomplissement des bonnes œuvres et de la piété ». | À dire avec la traduction de l'imam |
-| 38 à 45 s | **Saliou, face caméra**, puis 2 secondes : une main envoie la vidéo dans WhatsApp | Vous pouvez y participer, tout de suite. Envoyez cette vidéo à la personne à qui vous avez pensé. | Yow itam mën nga ci bokk. Yónneel wideo bii nit ki nga xalaat. |
-| 45 à 48 s | Fond vert, logo | Coran Wolof. Gratuit, Android et iPhone. | |
+| 0 à 5 s | **Saliou, face caméra**, cadrage proche, ton naturel | Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ? | Faatiha, ci julli gu nekk lañu koy jàng. Waaye, ndax mas ngeen koo dégg... ñu leeral ko ci wolof ? |
+| 5 à 18 s | L'app : Al-Fatiha, un doigt appuie sur lecture au verset 6. Le verset est écrit en grand. En petit : « Voix : imam Assane Sarr » | On se tait : le verset en arabe, puis en wolof, en entier (11 s) | |
+| 18 à 27 s | **Saliou, face caméra** | Moi, c'est Saliou. J'ai développé Coran Wolof bénévolement, pour rendre ces explications plus accessibles. | Man, Saliou laa tudd. Maa defar Coran Wolof, ngir ñépp mën a déglu leeral yii. |
+| 27 à 31 s | L'app : le lecteur s'ouvre en grand, avec son anneau | Vous pouvez écouter les 114 sourates, | Mën nga ci déglu 114 saar yi, |
+| 31 à 35 s | L'app : une question, un doigt choisit, « Bravo ! ». Écrit en petit : « Quiz en français » | apprendre avec le quiz, | jàng ak quiz bi, |
+| 35 à 39 s | L'app : un Khatm et ses pages à lire aujourd'hui | et suivre votre lecture, jour après jour. | te topp sa njàng, bés bu nekk. |
+| 39 à 53 s | L'app : le bouton partager d'un verset, « Vidéo », puis **la vidéo obtenue, en grand, avec son audio**. Les attentes sont coupées | Et un verset vous touche ? Vous en faites une vidéo, pour vos proches. | Bu la aaya laalee, defal ko wideo, yónnee ko say mbokk ak say xarit. |
+| 53 à 60 s | **Saliou, face caméra** | Commencez par celle-ci : envoyez-la à un proche. Elle peut lui être utile dans son dîn. | Tàmbalil ci bii : yónnee ko sa mbokk walla sa xarit. Mën na ko jariñ ci diineem. |
+| 60 à 63 s | Fond vert, logo : « Coran Wolof. Gratuit · Sans publicité. Android et iPhone » | | |
 
-**Texte écrit à l'écran pour le verset**
+**Le verset écrit à l'écran, de 5 à 18 s** : le texte arabe de l'app, et sa traduction, « Guide-nous dans le droit chemin » (Al-Fatiha, 1:6, traduction Muhammad Hamidullah).
+
+**Description YouTube**
 
 ```text
-« [...] Entraidez-vous dans l'accomplissement des bonnes œuvres et de la piété [...] »
-(Al-Ma'ida, 5:2, traduction Muhammad Hamidullah)
+Un verset d'Al-Fatiha en arabe, puis en wolof, avec la voix de l'imam Assane Sarr. Et ce qu'on peut faire avec Coran Wolof : écouter, apprendre avec le quiz, suivre sa lecture, partager un verset en vidéo.
 ```
 
 **Message WhatsApp**
 
 ```text
-Pensez à une personne qui récite le Coran, sans comprendre l'arabe.
+Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?
 
-Cette vidéo est pour elle. 48 secondes.
+Dans cette vidéo, un verset en arabe, puis en wolof. Une minute.
 
-Dans Coran Wolof, chaque verset s'écoute en arabe, puis en wolof. Les 114 sourates, gratuitement, sur Android et iPhone :
+Dans Coran Wolof, chaque verset s'écoute en arabe, puis en wolof. Les 114 sourates, gratuitement et sans publicité, sur Android et iPhone :
 https://saliouseck2009.github.io/wolof_quran/telecharger/?src=whatsapp
 
-Envoyez-la-lui, et dites-lui pourquoi vous avez pensé à elle.
+Envoyez cette vidéo à un proche : elle peut lui être utile dans son dîn.
 ```
 
 **Facebook**
 
 ```text
-À qui avez-vous pensé ?
+Al-Fatiha, on la récite à chaque prière.
 
-Une mère, un oncle, une voisine... Nous connaissons tous quelqu'un qui récite le Coran, sans comprendre l'arabe.
+Mais l'avez-vous déjà entendue, expliquée en wolof ? En voici un verset, en arabe, puis en wolof.
 
-C'est pour ces personnes que Coran Wolof existe. Chaque verset s'écoute en arabe, puis en wolof. Les 114 sourates. C'est gratuit, sans publicité et sans compte.
+C'est pour cela que Coran Wolof existe. Chaque verset s'écoute en arabe, puis en wolof. Les 114 sourates. On peut aussi apprendre avec un quiz en français, suivre sa lecture et partager un verset en vidéo. C'est gratuit, sans publicité et sans compte.
 
-C'est un projet bénévole, et chacun peut y participer. Le plus simple : partagez cette vidéo avec la personne à qui vous avez pensé.
+C'est un projet bénévole. Le plus simple pour y participer : envoyez cette vidéo à un proche. Elle peut lui être utile dans son dîn.
 
 #CoranWolof #Senegal
 ```
@@ -71,7 +79,7 @@ Premier commentaire : `https://saliouseck2009.github.io/wolof_quran/telecharger/
 **TikTok, Instagram, YouTube Shorts**
 
 ```text
-Envoyez-la à la personne à qui vous avez pensé.
+Envoyez-la à un proche : elle peut lui être utile dans son dîn.
 
 Coran Wolof : les 114 sourates, en arabe puis en wolof. Application gratuite, lien en bio.
 
@@ -80,28 +88,35 @@ Coran Wolof : les 114 sourates, en arabe puis en wolof. Application gratuite, li
 
 **Titre YouTube** : Le Coran en wolof, verset par verset (application gratuite)
 
-**Image de couverture** : une image de la vidéo où Saliou regarde la caméra, avec une phrase en Poppins sur un bandeau `#004A41` : « À qui pensez-vous ? » Aucun être vivant dessiné.
+**Image de couverture** : une image de la vidéo où Saliou regarde la caméra, avec une phrase en Poppins sur un bandeau `#004A41` : « Un verset d'Al-Fatiha, en wolof ». Aucun être vivant dessiné.
+
+**Si la nouvelle version tarde** : on enlève les 4 secondes du quiz, sa mention dans les textes, et je filme les écrans de la version des stores. Le reste existe déjà en 1.4.1. C'est pour cela que chaque morceau de phrase se dit séparément.
 
 **À vérifier**
 
-- Le verset 5:2 parle d'abord des rites et des lieux sacrés ; on en cite une phrase, d'où les « [...] ». Le lien avec le partage de l'app est le nôtre. Ibn Kathir, en expliquant ce verset, cite le hadith sur celui qui appelle à une bonne voie : le rapprochement a donc un appui, à faire confirmer par l'imam.
+- Le verset partagé (94:6) est montré et entendu en entier, de 45 à 53 s. Saliou a fini de parler avant.
+- Pas de « à l'approche du Ramadan » : la vidéo doit encore servir en mars.
 - L'accord de l'imam pour sa voix : donné, selon Saliou, le 24/12/2026.
-- La phrase « Pensez à une personne... » ne doit jamais sonner comme un reproche. À dire avec affection.
 
 ---
 
-## 2. La même vidéo, avec le hadith du partage
+## 2. Le hadith du partage, dans le message
 
-C'est l'idée exacte de Saliou : quand un proche lit grâce à vous, vous en bénéficiez aussi. **Elle a une source authentique.** Cette version remplace la précédente dès que l'imam a relu la phrase.
-
-De 31 à 38 s, le verset laisse la place à ceci :
+C'est l'idée de départ de Saliou : quand un proche lit grâce à vous, vous en bénéficiez aussi. **Elle a une source authentique.** Le hadith n'est plus dans la vidéo : il peut accompagner le message WhatsApp, dès que l'imam a relu la phrase. Il se place juste avant la dernière ligne.
 
 ```text
+Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ?
+
+Dans cette vidéo, un verset en arabe, puis en wolof. Une minute.
+
+Dans Coran Wolof, chaque verset s'écoute en arabe, puis en wolof. Les 114 sourates, gratuitement et sans publicité, sur Android et iPhone :
+https://saliouseck2009.github.io/wolof_quran/telecharger/?src=whatsapp
+
 « Quiconque indique un bien a la même récompense que celui qui l'accomplit. »
 (hadith, Sahih Muslim, n° 1893)
-```
 
-**Voix** : Le Prophète, paix et salut sur lui, a dit : [la phrase, telle quelle]. Puis on enchaîne sur « Envoyez cette vidéo... ».
+Envoyez cette vidéo à un proche : elle peut lui être utile dans son dîn.
+```
 
 | Référence | |
 | --- | --- |
@@ -123,13 +138,13 @@ Elle avait un sens quand la vidéo partait le 1er janvier. Le lancement tombe ma
 
 ## 4. Le message à l'imam
 
-Il a déjà donné son accord, remercié Saliou et partagé l'app dans son groupe de dars. Il reste deux demandes, dans un seul message, **à envoyer avant de filmer** :
+Il a déjà donné son accord, remercié Saliou et partagé l'app dans son groupe de dars. Il reste deux demandes, dans un seul message, **à envoyer avant le lancement**. Le tournage ne l'attend pas :
 
 > As-salamu alaykum wa rahmatullah, imam.
 >
 > Merci d'avoir partagé l'application dans votre groupe de dars. Avant le Ramadan, je prépare une courte vidéo pour la faire connaître à d'autres familles. J'ai deux demandes :
 >
-> 1. Pouvez-vous relire ces deux phrases, que je voudrais citer pour inviter les gens à partager ? « Entraidez-vous dans l'accomplissement des bonnes œuvres et de la piété » (Al-Ma'ida, 5:2) et « Quiconque indique un bien a la même récompense que celui qui l'accomplit » (Sahih Muslim, 1893).
+> 1. Pouvez-vous relire cette phrase, que je voudrais citer dans le message qui accompagne la vidéo ? « Quiconque indique un bien a la même récompense que celui qui l'accomplit » (Sahih Muslim, 1893).
 > 2. La vidéo sera bientôt prête. Accepteriez-vous d'être le premier à la partager dans votre groupe ?
 >
 > Qu'Allah vous récompense.
@@ -137,7 +152,7 @@ Il a déjà donné son accord, remercié Saliou et partagé l'app dans son group
 **Pourquoi lui en premier** : les gens de son groupe connaissent sa voix, et beaucoup connaissent déjà l'app. On ne leur demande pas de l'installer, on leur demande de l'envoyer à quelqu'un qui ne l'a pas. Si une phrase aide, il peut changer celle-ci comme il veut :
 
 ```text
-Vous connaissez déjà l'application. Pensez à une personne de votre famille qui récite le Coran sans comprendre l'arabe, et envoyez-lui cette vidéo.
+Vous connaissez déjà l'application. Envoyez cette vidéo à un proche qui ne l'a pas encore : elle peut lui être utile dans son dîn.
 ```
 
 La publicité payante est une autre question, à lui poser seulement si on en fait une.
@@ -149,7 +164,7 @@ La publicité payante est une autre question, à lui poser seulement si on en fa
 | Quand | Quoi |
 | --- | --- |
 | Trois semaines avant, ou plus tôt | Filmer, avec la fiche de la section 6. Deux débuts différents, tout le reste identique |
-| La semaine suivante | Claude monte les deux vidéos (lancement et quiz), Saliou relit |
+| La semaine suivante | Les deux vidéos sont montées, Saliou relit |
 | Une semaine avant | **Essai** : début A à 10 proches, début B à 10 autres. Une question : « À qui l'enverrais-tu ? » On garde celui qui a vraiment été envoyé |
 | La veille | L'envoyer à l'imam et aux relais, avec le jour et l'heure |
 | **Jour 1** | Publier partout. **L'imam Assane Sarr la partage dans son groupe de dars** |
@@ -159,47 +174,42 @@ La publicité payante est une autre question, à lui poser seulement si on en fa
 
 **Les deux débuts à comparer**
 
-- A : « Pensez à une personne qui récite le Coran, sans comprendre l'arabe. »
-- B : « Vous récitez Al-Fatiha tous les jours. L'avez-vous déjà entendue en wolof ? »
+- A : « Al-Fatiha, on la récite à chaque prière. Mais l'avez-vous déjà entendue... expliquée en wolof ? »
+- B : « Comprendre le Coran, c'est important dans notre dîn. Écoutez ce verset, en arabe, puis en wolof. »
+
+A part de la prière, B dit l'importance tout de suite. La fin va avec l'une comme avec l'autre. En wolof pour B, **à relire** : « Dégg li Alquraan wax, lu am solo la ci sunu diine. Dégluleen aaya bii, ci araab, ba noppi ci wolof. »
 
 **Message aux relais**
 
-> As-salamu alaykum. Je développe bénévolement Coran Wolof, une application gratuite pour écouter le Coran en arabe puis en wolof. Voici une vidéo de 48 secondes. Si elle vous semble utile à votre groupe, pourriez-vous la partager ? Et si quelque chose vous gêne, dites-le-moi d'abord, je corrigerai.
+> As-salamu alaykum. Je développe bénévolement Coran Wolof, une application gratuite pour écouter le Coran en arabe puis en wolof. Voici une vidéo d'une minute. Si elle vous semble utile à votre groupe, pourriez-vous la partager ? Et si quelque chose vous gêne, dites-le-moi d'abord, je corrigerai.
 
 ---
 
 ## 6. La fiche de tournage
 
-Une heure et demie suffit pour les deux vidéos : le lancement et le quiz. Le téléphone que tu as déjà convient.
+**C'est filmé.** Cette fiche ne sert plus que pour une prise à refaire. Le téléphone que tu as déjà convient.
 
 **Installer**
 
 - Téléphone à la verticale, posé à hauteur des yeux, caméra arrière si possible.
 - **Face à une fenêtre**, en journée. Jamais dos à la fenêtre.
 - Mur uni derrière toi. Vêtement uni. Rien de personnel dans le champ : courrier, adresse, photos de famille.
+- Téléphone en mode avion : un appel coupe la prise.
 - Pièce calme, ventilateur éteint. Un micro d'écouteurs vaut mieux que celui du téléphone à deux mètres.
-- Le mushaf sur son support, jamais posé par terre.
 
 **Parler**
 
-- À une seule personne, celle à qui tu penses, pas à une foule.
+- À une seule personne, comme à un proche, pas à une foule.
 - Phrase par phrase, sans lire. On coupe entre les phrases au montage.
 - Commence directement par la phrase. Si tu veux dire le salam, dis-le et enchaîne sans pause.
 - Trois prises de chaque plan. La troisième est souvent la bonne.
 
-**Les plans à filmer**
+**Ce que Saliou a filmé le 01/01/2027**, deux prises de chaque : 1, 1 bis, 2, 3, et les voix 1 à 3. Les prises choisies ont le même cadrage : `1 v1`, `1 bis v1`, `2 v2`, `3 v1`, `voix 1 v2`, `voix 2 v1`, `voix 3 v1`. Pour en changer : une ligne dans `videos/lancement/film.json`.
 
-| N° | Plan | Sert à |
-| --- | --- | --- |
-| 1 | Toi : « Pensez à une personne qui récite le Coran... », puis « Votre mère. Un oncle. Vous, peut-être. » | Début A |
-| 2 | Toi : « Vous récitez Al-Fatiha tous les jours. L'avez-vous déjà entendue en wolof ? » | Début B |
-| 3 | Toi : « Je m'appelle Saliou... » | Milieu |
-| 4 | Toi : « Vous pouvez y participer... Envoyez cette vidéo... » | Fin |
-| 5 | Ta voix seule : le verset 5:2, puis le hadith | Les deux versions. Celle du hadith attend la relecture de l'imam |
-| 6 | Tes mains : le mushaf, puis l'envoi dans WhatsApp | Images de coupe |
-| 7 | Rien à filmer : Claude ajoute les images de l'app | Le cœur des deux vidéos |
-| 8 | Toi : « Selon le Coran, combien de temps le prophète Nuh est-il resté parmi son peuple ? », puis « Ce soir, posez cette question à la maison. » | [La vidéo du quiz](2027-02-quiz.md) (section 1), publiée le 14 février |
+La voix du passage sur le partage vient d'une prise qu'il avait déjà, version 1 : seul le son est utilisé.
 
-**Ensuite** : dépose les fichiers bruts dans `docs/communication/videos/lancement/brut/`, sans les recouper. Claude fait le montage.
+**Plus rien à filmer pour le quiz** : la vidéo se passe de lui.
+
+Les fichiers bruts sont dans `videos/lancement/brut/`, sur son Mac seulement : Git ne les prend pas.
 
 **Avant de publier** : regarde la vidéo finie le lendemain, sans le son puis avec. Une fois transférée sur WhatsApp, elle ne se rattrape plus.

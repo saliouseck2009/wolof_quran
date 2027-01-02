@@ -21,18 +21,18 @@ Page faite par `tools/textes.py` à partir des vidéos : ne pas la modifier à l
 
 ## 2. Vous aviez vu ce petit bouton ?
 
-[tutoriel-02-partage.mp4](../videos/tutoriel-02-partage/tutoriel-02-partage.mp4), 46 secondes.
+[tutoriel-02-partage.mp4](../videos/tutoriel-02-partage/tutoriel-02-partage.mp4), 42 secondes.
 
 **On entend un verset dans cette vidéo** : laisse-le passer en entier.
 
 | Temps | À l'écran |
 | --- | --- |
 | 0 à 4,5 s | Vous aviez vu ce petit bouton ? |
-| 4,6 à 12,1 s | Choisissez vos versets |
-| 12,2 à 17,2 s | Choisissez votre fond |
-| 17,3 à 24,9 s | Touchez « Vidéo » |
-| 25 à 42,1 s | Elle est prête pour votre statut WhatsApp |
-| 42,2 à 45,9 s | Quel verset partagez-vous ? |
+| 4,6 à 7,9 s | Choisissez vos versets |
+| 8 à 13 s | Choisissez votre fond |
+| 13,1 à 20,7 s | Touchez « Vidéo » |
+| 20,8 à 37,9 s | Elle est prête pour votre statut WhatsApp |
+| 38 à 41,7 s | Quel verset partagez-vous ? |
 
 ## 3. On vous cite le verset 36:58 ?
 
@@ -186,16 +186,16 @@ Page faite par `tools/textes.py` à partir des vidéos : ne pas la modifier à l
 
 ## 15. Le texte est trop petit ?
 
-[tutoriel-15-taille.mp4](../videos/tutoriel-15-taille/tutoriel-15-taille.mp4), 21 secondes.
+[tutoriel-15-taille.mp4](../videos/tutoriel-15-taille/tutoriel-15-taille.mp4), 22 secondes.
 
 | Temps | À l'écran |
 | --- | --- |
 | 0 à 3,4 s | Le texte est trop petit ? |
-| 3,5 à 7,2 s | Ouvrez les réglages |
-| 7,3 à 10,4 s | Faites glisser jusqu'à votre taille |
-| 10,5 à 13,6 s | Revenez à votre sourate |
-| 13,7 à 16,8 s | Les versets sont plus grands |
-| 16,9 à 20,6 s | À régler aussi pour vos parents |
+| 3,5 à 9,1 s | Ouvrez les réglages |
+| 9,2 à 12,3 s | Faites glisser jusqu'à votre taille |
+| 12,4 à 15,5 s | Revenez à votre sourate |
+| 15,6 à 18,7 s | Les versets sont plus grands |
+| 18,8 à 22,5 s | À régler aussi pour vos parents |
 
 ## 16. Quelle voix vous touche le plus ?
 
@@ -393,15 +393,15 @@ Page faite par `tools/textes.py` à partir des vidéos : ne pas la modifier à l
 
 ## 33. Quel est le numéro de chaque sourate ?
 
-[tutoriel-33-114-sourates.mp4](../videos/tutoriel-33-114-sourates/tutoriel-33-114-sourates.mp4), 20 secondes.
+[tutoriel-33-114-sourates.mp4](../videos/tutoriel-33-114-sourates/tutoriel-33-114-sourates.mp4), 23 secondes.
 
 | Temps | À l'écran |
 | --- | --- |
 | 0 à 3,3 s | Quel est le numéro de chaque sourate ? |
-| 3,4 à 7,2 s | Apprenez-les six par six |
-| 7,3 à 12 s | Trouvez son numéro |
-| 12,1 à 16,4 s | Un autre jour, écrivez-le de mémoire |
-| 16,5 à 20,2 s | Combien en connaissez-vous ? |
+| 3,4 à 10 s | Apprenez-les six par six |
+| 10,1 à 14,8 s | Trouvez son numéro |
+| 14,9 à 19,2 s | Un autre jour, écrivez-le de mémoire |
+| 19,3 à 23 s | Combien en connaissez-vous ? |
 
 ## 34. Trois vies. Jusqu'où irez-vous ?
 

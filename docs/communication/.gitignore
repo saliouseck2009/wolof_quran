@@ -1,3 +1,7 @@
 # Kept on the Mac only: 800 MB.
 *.mp4
 *.mp3
+videos/lancement/brut/*
+!videos/lancement/brut/.gitkeep
+# Saliou's face: public only once the video is published.
+a-publier/*video-de-lancement*/couverture.jpg

@@ -39,7 +39,9 @@ if (plan.resultat) {
   const times = extract(plan.resultat.video, "resultat");
   Object.assign(plan.resultat, { images: times.length, cadence: (times.length - 1) / times.at(-1) });
 }
-const total = plan.fin.de + plan.fin.duree;
+// A passage of a longer film (see film.py) has no closing card, only its length.
+plan.fin ??= { de: 1e9, texte: "" };
+const total = plan.duree ?? plan.fin.de + plan.fin.duree;
 
 const server = createServer((request, response) => {
   const path = decodeURIComponent(request.url.split("?")[0]);
@@ -104,7 +106,7 @@ try {
     const output = join(folder, plan.sortie);
     // Sounds: the video made by the app, and recitations played by the app (a simulated phone records no sound)
     const sounds = [...(plan.sons ?? []).map(({ fichier, a, duree }) => ({ file: fichier, at: a, length: duree })),
-      ...(plan.resultat ? [{ file: plan.resultat.video, at: plan.resultat.de + 0.5, length: plan.resultat.duree }] : [])];
+      ...(plan.resultat && !plan.resultat.muet ? [{ file: plan.resultat.video, at: plan.resultat.de + 0.5, length: plan.resultat.duree }] : [])];
     const inputs = sounds.flatMap(({ file }) => ["-i", join(folder, file)]);
     const placed = sounds.map(({ at, length }, index) => `[${index + 2}:a]${length ? `atrim=0:${length},` : ""}asetpts=PTS-STARTPTS,`
       + `aformat=sample_rates=44100:channel_layouts=stereo,adelay=${Math.round(at * 1000)}:all=1[s${index}];`);

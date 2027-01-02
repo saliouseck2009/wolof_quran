@@ -1,0 +1,7 @@
+{
+  "sortie": "4-pages.mp4", "duree": 4,
+  "depart": ["relancer", "ouvrir /reading-goals", "attendre 1"],
+  "gestes": [{"a": 1.1, "cible": "Khatm 1", "loupe": 1.06, "puis": 1.4}],
+  "montre": [{"de": 2.0, "a": 4.6, "zone": [42, 759, 1038, 1137], "loupe": 1.32, "rayon": 48}],
+  "textes": [{"de": 0, "a": 4.2, "texte": "et suivre votre lecture,\n[jour après jour]."}]
+}

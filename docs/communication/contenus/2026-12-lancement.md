@@ -102,7 +102,8 @@ Al-Fatiha, verset par verset, en arabe puis en wolof. Écoutez-la une fois en en
 
 À partir de demain matin et pendant dix jours, écoutons ensemble les dix sourates que presque tout le monde récite, d'An-Nas à Al-Fil.
 
-Chaque matin, une sourate : l'arabe, puis le wolof. Une minute environ.
+Chaque matin, une sourate : l'arabe, puis le wolof. Une minute environ. Pour les recevoir, suivez la chaîne Coran Wolof :
+https://whatsapp.com/channel/0029VbEWO3YIXnlwQNY2BK0X
 
 L'application est gratuite, sur Android et iPhone :
 https://saliouseck2009.github.io/wolof_quran/telecharger/?src=whatsapp

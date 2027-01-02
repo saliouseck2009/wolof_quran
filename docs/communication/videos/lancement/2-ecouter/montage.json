@@ -1,0 +1,7 @@
+{
+  "sortie": "2-ecouter.mp4", "duree": 4,
+  "depart": ["relancer", "ouvrir /surahs", "toucher [field]", "ecrire 67", "attendre 1", "toucher icon f579", "attendre 1", "toucher (Lire la Sourate)", "attendre 20", "ouvrir", "attendre 1", "toucher الملك", "attendre 2"],
+  "gestes": [{"a": 1.1, "cible": "icon f0032", "loupe": 2.0, "puis": 1.6}],
+  "montre": [{"de": 2.2, "a": 4.6, "loupe": 1.12, "zone": [150, 420, 930, 1370], "rayon": 60}],
+  "textes": [{"de": 0, "a": 4.2, "texte": "Vous pouvez écouter\n[les 114 sourates],"}]
+}

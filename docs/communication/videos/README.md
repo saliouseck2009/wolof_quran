@@ -72,6 +72,22 @@ Les secondes sont celles de la vidéo finie, les positions sont en pixels de l'�
 
 Changer un texte, un rythme ou un cadrage ne demande pas de refilmer.
 
+## La vidéo de lancement
+
+`lancement/film.json` donne la suite : Saliou, les cinq passages de l'app, le carton de fin. Les passages se montent comme les autres vidéos (un `montage.json` avec `duree` et sans `fin`), puis :
+
+```bash
+python3 -B docs/communication/tools/film.py docs/communication/videos/lancement/film.json
+```
+
+- **Une prise manque** : un carton garde sa place. Les fichiers attendus sont écrits dans `film.json` (`brut/1.mov`, `brut/voix-1.m4a`…).
+- **Le quiz** se monte pareil, avec `film-quiz.json` : aucune prise de Saliou.
+- **Ce que l'outil fait seul** : les couleurs HDR de l'iPhone (converties une fois dans `brut/pret/`), le bruit de fond, et le niveau des voix, ramené à celui des récitations.
+- **Une prise arrive** : régler `debut` (où elle commence dans le fichier), `duree` et les instants des sous-titres. Pour un passage plus long, changer `duree` dans son `montage.json` et dans `film.json`.
+- **Le deuxième début** : ajouter `b` à la fin de la commande.
+- `lancement.mp4` est l'aperçu. La vidéo finie, relue, s'appelle `lancement/video-lancement.mp4` : c'est elle que prend la page des publications.
+- Les passages ont été filmés le 31/12/2026 : les comparer avec l'app avant le lancement.
+
 ## Les dix matins
 
 `matins/114.mp4` à `105.mp4` ne sont pas montées ici : ce sont des sourates entières, partagées en vidéo par l'app elle-même (bouton « Partager », fond « Vert profond »). Pour en refaire une, partager la sourate depuis l'app.
@@ -85,6 +101,9 @@ Des téléphones à part, **jamais ceux de Saliou**, arrêtés à la fin.
 - Statistiques refusées. La barre d'état affiche 20:30, batterie pleine.
 - **Le quiz** : son contenu est mis dans la copie de l'app, rien n'est publié.
 - **« Ma lecture »** : `scene/lectures.py` écrit un mois de lecture d'exemple. **« Après l'écoute »** : `scene/ecoute.sh` fait d'Al-Kawthar la dernière sourate écoutée. App fermée dans les deux cas.
+- **Un téléphone neuf prépare d'abord le quiz** : toucher « Quiz » sur l'accueil, attendre, puis « Commencer ». Sans cela, `ouvrir /quiz-accueil` affiche « Quelque chose n'a pas marché ».
+- **Relire les questions tirées au hasard** (manche rapide, Défi, Duel) : si le sujet est sensible sur les réseaux, refaire la prise.
+- **La médaille (31) et la révision (24)** se préparent un jour à l'avance : `jour 2026-12-29`, apprendre Al-Kawthar en entier et rater une manche rapide, puis filmer « le lendemain ».
 - **Remettre la date** à la fin : `adb -s emulator-5590 shell settings put global auto_time 1`.
 - L'app se souvient des réglages d'une prise à l'autre (mode de lecture, sourate téléchargée, objectif créé) : les remettre dans `depart`, ou réinstaller l'app.
 

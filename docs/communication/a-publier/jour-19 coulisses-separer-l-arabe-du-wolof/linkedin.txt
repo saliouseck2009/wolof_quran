@@ -1,0 +1,18 @@
+Texte
+-----
+Un enregistrement par verset : d'abord l'arabe, puis le wolof. Mais à quel moment exact passe-t-on de l'un à l'autre ?
+
+J'ai dû répondre à cette question pour chaque verset du Coran, plus de 6 200 fois. C'était la condition pour ajouter un réglage à Coran Wolof : écouter seulement la traduction en wolof.
+
+Des programmes ont fait le premier travail : chercher les pauses, mesurer les voix, comparer les résultats. Mais avec le Coran, chaque détail compte. J'ai donc écouté 1 009 versets moi-même, dont ceux où les mesures n'étaient pas d'accord.
+
+Ce que j'en retiens : l'outil propose, l'oreille décide.
+
+Il peut rester un verset mal coupé. Si vous en entendez un, dites-le-moi, je le corrige.
+
+#CoranWolof #Flutter #Audio
+
+Premier commentaire
+-------------------
+Pour l'application, sur Android et iPhone :
+https://saliouseck2009.github.io/wolof_quran/telecharger/?src=linkedin

@@ -1,0 +1,6 @@
+{
+  "sortie": "3-quiz.mp4", "duree": 4,
+  "depart": ["relancer", "ouvrir /quiz-accueil", "attendre 2", "glisser 540 1900 540 1000", "attendre 1", "toucher Manche rapide", "attendre 2"],
+  "gestes": [{"a": 1.7, "cible": "bonne", "loupe": 1.12, "puis": 1.6}],
+  "textes": [{"de": 0, "a": 4.2, "texte": "apprendre\n[avec le quiz],"}]
+}
