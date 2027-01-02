@@ -1,5 +1,5 @@
 {
- "_info": "English translations of rappels_v2.json, written by Claude on 19/12/2026, to be reviewed.",
+ "_info": "English translations of rappels_v2.json, written by Claude on 19/12/2026, corrected on 02/01/2027 after an agent's review.",
  "rappels": {
   "r-001-005": {
    "titre": "Guide us to the straight path"
@@ -19,7 +19,7 @@
    "contexte": "Ibn Kathir explains that the answer may be granted in this life, kept for the Hereafter, or take the form of a harm turned away."
   },
   "r-002-188": {
-   "titre": "Do not corrupt the judges"
+   "titre": "Do not bribe those in authority"
   },
   "r-002-201": {
    "titre": "Ask for good in both lives"
@@ -35,7 +35,7 @@
   },
   "r-002-286": {
    "titre": "Allah burdens no soul beyond its capacity",
-   "contexte": "According to As-Sa‘di, the verse recalls that the duties asked of us remain within our reach, then reports what the believers ask of Allah."
+   "contexte": "According to As-Sa‘di, the verse reminds us that the duties asked of us remain within our reach, then reports what the believers ask of Allah."
   },
   "r-003-008": {
    "titre": "Ask for steadfast hearts"
@@ -68,7 +68,7 @@
   },
   "r-003-200": {
    "titre": "Persevere and remain patient",
-   "contexte": "Ibn Kathir reports here constancy in worship and keeping guard against the enemy. As-Sa‘di speaks of guarding the places under threat."
+   "contexte": "Ibn Kathir reports that this means constancy in worship and keeping guard against the enemy. As-Sa‘di speaks of guarding the places under threat."
   },
   "r-004-017": {
    "titre": "Repent without delay",
@@ -158,7 +158,7 @@
    "contexte": "Adam and his wife speak to Allah after tasting from the tree."
   },
   "r-007-026": {
-   "titre": "The garment of piety"
+   "titre": "The clothing of righteousness"
   },
   "r-007-031": {
    "titre": "Eat and drink without excess"
@@ -183,7 +183,7 @@
    "titre": "Seek refuge from temptation"
   },
   "r-007-205": {
-   "titre": "Supplicate in a low voice"
+   "titre": "Remember your Lord quietly"
   },
   "r-008-002": {
    "titre": "When the heart hears the reminder"
@@ -256,10 +256,10 @@
    "titre": "Wanting only this present life"
   },
   "r-011-023": {
-   "titre": "Believe and humble oneself before Allah"
+   "titre": "Believe and humble yourself before Allah"
   },
   "r-011-049": {
-   "titre": "The happy end of the pious",
+   "titre": "The best outcome is for the righteous",
    "contexte": "At the end of the story of Nuh, Allah tells the Prophet to be patient."
   },
   "r-011-090": {
@@ -276,7 +276,7 @@
    "titre": "Worship Allah and trust in Him"
   },
   "r-012-101": {
-   "titre": "Entrust one’s end to Allah",
+   "titre": "Entrust your end to Allah",
    "contexte": "Yusuf calls upon Allah, and Ibn Kathir reports in particular his request to die in submission to Him when his time comes."
   },
   "r-012-108": {
@@ -298,7 +298,7 @@
    "titre": "Answer the call of the Lord"
   },
   "r-013-026": {
-   "titre": "Gifts vary, the hereafter remains"
+   "titre": "Gifts vary, the Hereafter remains"
   },
   "r-013-027": {
    "titre": "Remembering Allah brings hearts peace"
@@ -314,7 +314,7 @@
    "titre": "The bad word, an uprooted tree"
   },
   "r-014-027": {
-   "titre": "A word that makes firm",
+   "titre": "The firm word that strengthens believers",
    "contexte": "Ibn Kathir reports that this word is the testimony of faith, by which Allah makes the believer firm when questioned in the grave."
   },
   "r-014-031": {
@@ -325,7 +325,7 @@
   },
   "r-014-038": {
    "titre": "Nothing is hidden from Allah",
-   "contexte": "Ibrahim thanks Allah for giving him Ismail and Isaac in his old age."
+   "contexte": "Ibrahim thanks Allah for giving him Ismail and Ishaq in his old age."
   },
   "r-014-040": {
    "titre": "Pray for yourself and your offspring",
@@ -347,7 +347,7 @@
    "titre": "Enter in peace and safety"
   },
   "r-015-049": {
-   "titre": "The Forgiving also warns"
+   "titre": "The Forgiving One also warns"
   },
   "r-015-085": {
    "titre": "Forgive with a gracious forgiveness",
@@ -379,7 +379,7 @@
    "titre": "Eat what is lawful and thank Allah"
   },
   "r-016-119": {
-   "titre": "Repent and mend one’s ways",
+   "titre": "Repent and mend your ways",
    "contexte": "Ibn Kathir reports that every disobedience here comes from ignorance, then explains that repentance goes with giving up sins and returning to obedience."
   },
   "r-016-125": {
@@ -395,14 +395,14 @@
    "titre": "Each carries their own burden"
   },
   "r-017-019": {
-   "titre": "Efforts directed towards the hereafter",
+   "titre": "Efforts directed towards the Hereafter",
    "contexte": "The passage compares those who seek the present life with those who strive for the Hereafter."
   },
   "r-017-023": {
    "titre": "Honouring one’s parents"
   },
   "r-017-025": {
-   "titre": "Allah knows what is deep in the souls",
+   "titre": "Allah knows what is deep in your souls",
    "contexte": "This reminder comes after the call to speak gently to one’s elderly parents."
   },
   "r-017-026": {
@@ -418,7 +418,7 @@
    "titre": "The provision of children"
   },
   "r-017-032": {
-   "titre": "Do not approach unlawful intimacy"
+   "titre": "Do not approach fornication"
   },
   "r-017-034": {
    "titre": "Respect the orphan’s property"
@@ -442,10 +442,10 @@
   },
   "r-017-078": {
    "titre": "The recitation at dawn",
-   "contexte": "Ibn Kathir explains the recitation of dawn as the morning prayer, then reports that the station of praise promised here to the Prophet concerns his intercession."
+   "contexte": "Ibn Kathir explains the recitation of dawn as the morning prayer, then reports that the praised station promised here to the Prophet concerns his intercession."
   },
   "r-017-080": {
-   "titre": "Ask for an entrance of truth",
+   "titre": "Ask for a sound entrance and exit",
    "contexte": "According to Ibn Kathir, the best-known view is leaving Makkah and entering Madinah. According to As-Sa‘di, it is that every entry and every exit be in obedience to Allah."
   },
   "r-017-081": {
@@ -476,13 +476,13 @@
    "titre": "A life that withers"
   },
   "r-018-054": {
-   "titre": "Examples despite the disputes"
+   "titre": "Every kind of example, yet people dispute"
   },
   "r-018-107": {
    "titre": "Paradise, faith and good deeds"
   },
   "r-018-109": {
-   "titre": "The sea, not enough as ink"
+   "titre": "The sea would not suffice as ink"
   },
   "r-018-110": {
    "titre": "Do good and worship Allah alone",
@@ -525,7 +525,7 @@
   },
   "r-020-098": {
    "titre": "His knowledge encompasses all things",
-   "contexte": "In the story of the calf, Musa recalls that only Allah deserves to be worshipped."
+   "contexte": "In the story of the calf, Musa reminds his people that only Allah deserves to be worshipped."
   },
   "r-020-111": {
    "titre": "Faces are humbled before Allah",
@@ -568,7 +568,7 @@
    "titre": "Zakariya’s request"
   },
   "r-021-092": {
-   "titre": "One community, one Lord",
+   "titre": "One religion, one Lord",
    "contexte": "Ibn Kathir explains that the prophets call to the worship of Allah alone, while having received different laws."
   },
   "r-021-101": {
@@ -584,7 +584,7 @@
   },
   "r-022-046": {
    "titre": "Understanding with the heart",
-   "contexte": "The previous verse evokes the ruins of cities that had done wrong."
+   "contexte": "The previous verse mentions the ruins of cities that had done wrong."
   },
   "r-022-063": {
    "titre": "Rain turns the earth green"
@@ -609,7 +609,7 @@
    "contexte": "The previous verse speaks of the water that Allah sends down from the sky."
   },
   "r-023-021": {
-   "titre": "Reflect on the gifts of livestock"
+   "titre": "Reflect on the benefits of livestock"
   },
   "r-023-062": {
    "titre": "To each according to their capacity"
@@ -625,7 +625,7 @@
    "contexte": "The Prophet is asked to respond in the best way to the wrong done to him."
   },
   "r-023-097": {
-   "titre": "Ask protection from evil"
+   "titre": "Ask for protection from evil"
   },
   "r-023-115": {
    "titre": "Created for a purpose",
@@ -638,7 +638,7 @@
    "titre": "Respect other people’s homes"
   },
   "r-024-030": {
-   "titre": "Lowering the gaze and modesty",
+   "titre": "Modesty and lowering the gaze",
    "contexte": "The verse addresses believing men, then the next verse speaks of the gaze and chastity of believing women."
   },
   "r-024-035": {
@@ -658,17 +658,17 @@
    "titre": "Every creature made from water"
   },
   "r-024-056": {
-   "titre": "Prayer, charity and obeying the Messenger"
+   "titre": "Prayer, zakah and obedience to the Messenger"
   },
   "r-025-015": {
    "titre": "Paradise as an eternal home",
    "contexte": "The previous verses describe the Fire, to which Paradise is compared here."
   },
   "r-025-045": {
-   "titre": "Allah extends then withdraws the shade"
+   "titre": "Allah extends then withdraws the shadow"
   },
   "r-025-047": {
-   "titre": "The night as a garment"
+   "titre": "The night as clothing"
   },
   "r-025-048": {
    "titre": "Pure water to revive"
@@ -683,13 +683,13 @@
    "titre": "Rely on the Ever-Living"
   },
   "r-025-061": {
-   "titre": "Constellations in the sky"
+   "titre": "Great stars in the sky"
   },
   "r-026-213": {
    "titre": "Invoke no other deity"
   },
   "r-027-006": {
-   "titre": "The Quran comes from the Wise",
+   "titre": "The Quran comes from the One who is Wise",
    "contexte": "Allah reminds the Prophet that it is He who conveys the Quran to him."
   },
   "r-027-059": {
@@ -730,7 +730,7 @@
   },
   "r-029-002": {
    "titre": "Faith put to the test",
-   "contexte": "Ibn Kathir recalls that Allah already knows all things, and explains the trial as telling apart those who are truthful and those who lie about their faith."
+   "contexte": "Ibn Kathir reminds us that Allah already knows all things, and explains the trial as telling apart those who are truthful and those who lie about their faith."
   },
   "r-029-006": {
    "titre": "Striving benefits the one who strives"
@@ -746,10 +746,10 @@
    "contexte": "Ibrahim speaks to his people, who worship idols."
   },
   "r-029-041": {
-   "titre": "The fragile house of the spider"
+   "titre": "The fragile home of the spider"
   },
   "r-029-045": {
-   "titre": "Prayer keeps away from wrongdoing"
+   "titre": "Prayer keeps us away from wrongdoing"
   },
   "r-029-057": {
    "titre": "Dying, then returning to Allah"
@@ -779,7 +779,7 @@
    "titre": "Joy in blessing, despair in misfortune"
   },
   "r-030-043": {
-   "titre": "The Day that cannot be pushed back"
+   "titre": "The Day that none can repel"
   },
   "r-030-046": {
    "titre": "The winds drive the ships"
@@ -792,7 +792,7 @@
    "titre": "The promise of eternal gardens"
   },
   "r-031-011": {
-   "titre": "What have the other deities created",
+   "titre": "What have those other than Him created?",
    "contexte": "The previous verse invites us to look at the skies, the mountains, the animals and the plants."
   },
   "r-031-012": {
@@ -827,7 +827,7 @@
    "contexte": "Here the Prophet questions those who give partners to Allah about the Creator."
   },
   "r-031-026": {
-   "titre": "All in the heavens belongs to Him"
+   "titre": "Everything in the heavens belongs to Him"
   },
   "r-031-027": {
    "titre": "All the trees as pens"
@@ -836,11 +836,11 @@
    "titre": "Raising all people is easy"
   },
   "r-031-029": {
-   "titre": "The night merges into the day"
+   "titre": "The night enters the day"
   },
   "r-031-030": {
    "titre": "Allah is the Truth",
-   "contexte": "The previous verse evokes the night, the day, the sun and the moon, all subject to Allah."
+   "contexte": "The previous verse mentions the night, the day, the sun and the moon, all subject to Allah."
   },
   "r-031-033": {
    "titre": "Father and child at the Judgement"
@@ -875,7 +875,7 @@
   },
   "r-033-043": {
    "titre": "From darkness into light",
-   "contexte": "Ibn Kathir reports, for Allah, praise of the servant among the angels and mercy, while the angels call upon Allah and ask forgiveness for the believers."
+   "contexte": "Ibn Kathir reports that Allah’s blessing means His praise of the servant before the angels, and His mercy, while the angels call upon Allah and ask forgiveness for the believers."
   },
   "r-033-047": {
    "titre": "A great bounty announced"
@@ -895,10 +895,10 @@
    "contexte": "According to Ibn Kathir, they will see this truth with their own eyes on the Last Day. According to As-Sa‘di, people of knowledge are already certain of it."
   },
   "r-034-027": {
-   "titre": "Allah has no true partner"
+   "titre": "Allah has no partner"
   },
   "r-034-039": {
-   "titre": "Giving for good",
+   "titre": "Giving in a good cause",
    "contexte": "According to Ibn Kathir, spending that Allah has commanded or allowed is made up for in this life and rewarded in the Hereafter."
   },
   "r-034-050": {
@@ -952,7 +952,7 @@
   },
   "r-036-057": {
    "titre": "Fruits and a greeting",
-   "contexte": "The passage describes the welcome kept for the people of Paradise."
+   "contexte": "The passage describes the welcome reserved for the people of Paradise."
   },
   "r-036-068": {
    "titre": "The weakness of a long life"
@@ -988,7 +988,7 @@
    "titre": "The patient rewarded without measure"
   },
   "r-039-017": {
-   "titre": "Listen and follow the best"
+   "titre": "Listen, then follow the best of what you hear"
   },
   "r-039-020": {
    "titre": "Chambers above chambers"
@@ -1006,10 +1006,10 @@
    "titre": "The angels ask for forgiveness"
   },
   "r-040-019": {
-   "titre": "The secret betrayal of the eyes"
+   "titre": "Allah knows what the eyes and hearts hide"
   },
   "r-040-020": {
-   "titre": "Allah judges with full fairness"
+   "titre": "Allah judges with complete justice"
   },
   "r-040-055": {
    "titre": "Patience, forgiveness and praise",
@@ -1023,7 +1023,7 @@
    "titre": "The Hour is beyond doubt"
   },
   "r-040-060": {
-   "titre": "Call and receive an answer"
+   "titre": "Call upon Allah and He will respond"
   },
   "r-040-061": {
    "titre": "The night for rest"
@@ -1045,7 +1045,7 @@
    "contexte": "Ibn Kathir reports what the angels announce to the believer at death, in the grave and at the resurrection."
   },
   "r-041-033": {
-   "titre": "Join good deeds to one’s call"
+   "titre": "Call to Allah and do good"
   },
   "r-041-034": {
    "titre": "Respond with what is better"
@@ -1155,7 +1155,7 @@
    "contexte": "The question is about those whose turning away is described in the previous verses."
   },
   "r-047-033": {
-   "titre": "Do not make your deeds void",
+   "titre": "Do not invalidate your deeds",
    "contexte": "According to Ibn Kathir, it is abandoning the faith that cancels deeds. As-Sa‘di also mentions boasting, showing off and interrupting a deed."
   },
   "r-047-036": {
@@ -1179,8 +1179,8 @@
    "titre": "Peoples made to know one another"
   },
   "r-049-015": {
-   "titre": "Believe and never doubt after",
-   "contexte": "In reply to the Bedouins who declare their faith, Ibn Kathir explains that the verse describes the believers whose faith is complete."
+   "titre": "Believe and never doubt afterwards",
+   "contexte": "Ibn Kathir explains that the verse, in reply to the Bedouins who declare their faith, describes the believers whose faith is complete."
   },
   "r-049-018": {
    "titre": "Allah sees all our deeds"
@@ -1197,7 +1197,7 @@
   },
   "r-050-037": {
    "titre": "A heart that listens",
-   "contexte": "The previous verse evokes the fate of generations that were once powerful."
+   "contexte": "The previous verse mentions the fate of generations that were once powerful."
   },
   "r-051-020": {
    "titre": "Signs within yourselves"
@@ -1225,13 +1225,13 @@
    "titre": "Prostrate and worship Allah"
   },
   "r-054-017": {
-   "titre": "The Quran made easy to reflect on"
+   "titre": "The Quran made easy for remembrance"
   },
   "r-054-049": {
-   "titre": "Everything created in measure"
+   "titre": "Everything created by Allah’s decree"
   },
   "r-054-054": {
-   "titre": "A seat of truth"
+   "titre": "A seat of honour"
   },
   "r-055-007": {
    "titre": "Keep the balance just"
@@ -1265,18 +1265,18 @@
    "titre": "The First and the Last"
   },
   "r-057-005": {
-   "titre": "All returns to Allah"
+   "titre": "Everything returns to Allah"
   },
   "r-057-007": {
    "titre": "Spend from what Allah entrusts to you"
   },
   "r-057-009": {
-   "titre": "Verses to bring out of darkness",
+   "titre": "Verses to bring you out of darkness",
    "contexte": "The servant mentioned is the Prophet Muhammad, to whom Allah reveals the verses that lead to faith and guidance."
   },
   "r-057-011": {
    "titre": "Give with a sincere intention",
-   "contexte": "According to Ibn Kathir, the sincere loan means what one gives with a sincere intention in the way of Allah."
+   "contexte": "According to Ibn Kathir, the goodly loan means what one gives with a sincere intention in the way of Allah."
   },
   "r-057-016": {
    "titre": "A heart humbled by the reminder",
@@ -1321,13 +1321,13 @@
   },
   "r-062-004": {
    "titre": "Bounty given to whom He wills",
-   "contexte": "The previous verses evoke the Messenger sent to recite the verses and teach the Book."
+   "contexte": "The previous verses mention the Messenger sent to recite the verses and teach the Book."
   },
   "r-062-009": {
    "titre": "Going to the Friday prayer"
   },
   "r-063-009": {
-   "titre": "Let wealth not distract you"
+   "titre": "Do not let wealth distract you"
   },
   "r-064-001": {
    "titre": "All creation glorifies Allah"
@@ -1339,7 +1339,7 @@
    "titre": "Allah knows what you conceal"
   },
   "r-064-009": {
-   "titre": "The Day of the great gathering"
+   "titre": "The Day of Assembly"
   },
   "r-064-010": {
    "titre": "The fate of those who deny"
@@ -1358,11 +1358,11 @@
    "titre": "Give and resist greed"
   },
   "r-064-017": {
-   "titre": "Allah multiplies the sincere loan",
+   "titre": "Allah multiplies the goodly loan",
    "contexte": "According to Ibn Kathir, the image of the loan refers to charitable giving, which Allah rewards."
   },
   "r-066-006": {
-   "titre": "Protect your family from the Fire",
+   "titre": "Protect yourselves and your families from the Fire",
    "contexte": "Ibn Kathir reports that protecting one’s family comes through teaching them their duties towards Allah, obedience and keeping away from sins."
   },
   "r-066-008": {
@@ -1381,7 +1381,7 @@
    "titre": "What hearts conceal"
   },
   "r-067-015": {
-   "titre": "Travel the earth and eat"
+   "titre": "Travel the earth and eat of His provision"
   },
   "r-067-019": {
    "titre": "The outspread wings of birds"
@@ -1396,7 +1396,7 @@
    "titre": "If your water vanished"
   },
   "r-068-034": {
-   "titre": "Gardens for the pious"
+   "titre": "Gardens for the righteous"
   },
   "r-068-051": {
    "titre": "The Quran, a reminder for all",
@@ -1406,7 +1406,7 @@
    "titre": "Glorify the name of your Lord"
   },
   "r-070-019": {
-   "titre": "Downcast in misfortune",
+   "titre": "Impatient in misfortune",
    "contexte": "The description continues with an exception that begins with those who pray."
   },
   "r-071-013": {
@@ -1422,8 +1422,8 @@
    "contexte": "Nuh reminds his people of their creation, their death and their resurrection."
   },
   "r-071-019": {
-   "titre": "The earth as a carpet",
-   "contexte": "Nuh continues his call to his people by evoking the paths of the earth."
+   "titre": "The earth spread out for you",
+   "contexte": "Nuh continues his call to his people by mentioning the paths of the earth."
   },
   "r-072-018": {
    "titre": "Call upon Allah alone"
@@ -1460,8 +1460,8 @@
    "titre": "Before being worth mentioning"
   },
   "r-076-005": {
-   "titre": "A cup mixed with camphor",
-   "contexte": "These verses describe a drink kept for the righteous in Paradise."
+   "titre": "A cup mixed with Kafur",
+   "contexte": "These verses describe a drink reserved for the righteous in Paradise."
   },
   "r-076-022": {
    "titre": "Your efforts will be appreciated",
@@ -1469,7 +1469,7 @@
   },
   "r-076-027": {
    "titre": "Forgetting the weight of the Judgement",
-   "contexte": "According to As-Sa‘di, “these people” means those who reject the Prophet’s message and prefer the present life."
+   "contexte": "According to As-Sa‘di, “these” means those who reject the Prophet’s message and prefer the present life."
   },
   "r-076-029": {
    "titre": "Take the path to the Lord",
@@ -1490,20 +1490,20 @@
   },
   "r-081-026": {
    "titre": "A message for the whole world",
-   "contexte": "The previous verse names the Quran, called “this” here."
+   "contexte": "The passage describes the Quran as a reminder to the worlds."
   },
   "r-082-006": {
    "titre": "What turns us from the Lord"
   },
   "r-083-001": {
-   "titre": "Do not cheat the measure"
+   "titre": "Do not give short measure"
   },
   "r-084-006": {
-   "titre": "Walking towards one’s Lord",
+   "titre": "Striving towards your Lord",
    "contexte": "According to Ibn Kathir, people will meet their Lord and the recompense of their deeds, good or bad."
   },
   "r-084-007": {
-   "titre": "The book received in the right hand",
+   "titre": "The record received in the right hand",
    "contexte": "At the Judgement, the person receives the record of their deeds in the right hand."
   },
   "r-084-024": {
@@ -1515,7 +1515,7 @@
   },
   "r-086-009": {
    "titre": "When secrets are laid bare",
-   "contexte": "This is about the human being on the day when Allah will raise them."
+   "contexte": "This is about mankind on the Day when Allah will raise them."
   },
   "r-088-025": {
    "titre": "Returning and giving account"
@@ -1568,7 +1568,7 @@
   },
   "r-098-005": {
    "titre": "Worship Allah sincerely",
-   "contexte": "The previous verses evoke the people who were given the Book."
+   "contexte": "The previous verses mention the people who were given the Book."
   },
   "r-098-007": {
    "titre": "The best of creatures"
@@ -1581,20 +1581,20 @@
    "titre": "Too attached to wealth"
   },
   "r-100-009": {
-   "titre": "What breasts conceal"
+   "titre": "What the breasts conceal"
   },
   "r-102-001": {
    "titre": "The race for wealth distracts",
-   "contexte": "Ibn Kathir understands “visiting the graves” here as death and burial."
+   "contexte": "Ibn Kathir understands “visit the graveyards” here as death and burial."
   },
   "r-103-001": {
    "titre": "Urge one another to truth and patience"
   },
   "r-104-001": {
-   "titre": "Wealth does not make immortal"
+   "titre": "Wealth makes no one immortal"
   },
   "r-106-003": {
-   "titre": "Fed and reassured by Allah",
+   "titre": "Fed and kept safe by Allah",
    "contexte": "The surah addresses the Quraysh and reminds them of the food and safety they received."
   },
   "r-107-001": {

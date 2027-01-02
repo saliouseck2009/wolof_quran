@@ -12,7 +12,7 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 ## 2. Où on en est (22/12/2026)
 
-- Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20270102-e4d9574e` (02/01), **tous les jeux ouverts dès la sortie** (décision de Saliou), **rappels et invocations ouverts en français le 02/01** ; seul l'anglais (et les rappels en anglais et en arabe) reste fermé. Les mentions « coupé » ou « fermé » des jeux plus bas sont antérieures.
+- Phases 0, 1 et 2 terminées et recettées sur simulateur iOS (version 1.5.0 côté quiz). Contenu en ligne : `20270102-def46f66` (02/01), **tous les jeux ouverts dès la sortie** (décision de Saliou), **rappels et invocations ouverts en français, en anglais et en arabe le 02/01** ; seul le quiz en anglais reste fermé. Les mentions « coupé » ou « fermé » des jeux plus bas sont antérieures.
 - Phase 3 (1.6.0) **entièrement codée** : A0 à A6, D1 à D3, R3 et E1. `fvm flutter analyze` vert ; 1030 tests réussis, seul échec connu `AyahPlayButton`. Contenu local `20261218-1f468c6d`, pas encore publié.
 - Points d'arrêt C et **D** recettés sur simulateur le 18/12 (journal : « Point d'arrêt D et fin de la phase 3 », avec la réestimation des phases 4 à 6). L'écoute humaine (basmala, blancs, casque) et Android restent à Saliou.
 - Phase 4 (rappels et invocations, évolution à part) : `BRIEF-PHASE-4.md` rédigé le 18/12. Réponses de Saliou dans le journal (section « Phase 4 ») : Q2, Q4, Q5, Q9 validées ; Q1 (pas de maquette, partir de la carte actuelle) et Q3 (prévoir l'anglais et l'arabe, tâche R9) changées ; Q3 bis, Q6, Q7, Q8, Q10 sans réponse : appliquer la recommandation du brief et la noter dans « Décisions à valider ».
@@ -73,6 +73,13 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 ## 6. Passation
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
+
+### 02/01/2027 (soir) · Claude Code (Opus 5.6) · rappels ouverts en anglais et en arabe
+
+- **Saliou veut ouvrir les rappels en anglais et en arabe.** Deux agents ont lu les 545 cartes, un par langue ; 98 textes anglais et 198 arabes corrigés (`verification/relecture-rappels-en-ar.md`). Règle pour l'arabe : un titre proche d'un verset reprend ses mots exacts, et un résumé de tafsir s'annonce « في تفسير … ما معناه ».
+- Relecture complémentaire ajoutée au même fichier, puis décidée à la demande de Saliou : 6 changements gardés sur 10. Deux textes français de l'app changent aussi (34:27 titre, 81:26 explication).
+- `jeux.rappels.langues` = `fr`, `en`, `ar` ; contenu reconstruit en `20270102-def46f66` (`regles`, `rappels`, `invocations`), **publié et vérifié le 02/01** avec l'accord de Saliou. Essayé sur émulateur Android avec ce contenu exact, en anglais et en arabe ; pas sur iPhone.
+- Pour refermer une langue : l'enlever de `jeux.rappels.langues`, reconstruire, publier. Reste : une personne arabophone n'a pas encore lu l'arabe.
 
 ### 02/01/2027 (suite) · Claude Code (Opus 5.6) · anglais relu une seconde fois et corrigé
 

@@ -4169,7 +4169,7 @@
     "type": "rappel",
     "theme": "foi_et_tawhid",
     "themes_secondaires": [],
-    "titre": "Allah n’a aucun associé véritable",
+    "titre": "Allah n’a aucun associé",
     "ar": "قُلْ أَرُونِىَ ٱلَّذِينَ أَلْحَقْتُم بِهِۦ شُرَكَآءَ ۖ كَلَّا ۚ بَلْ هُوَ ٱللَّهُ ٱلْعَزِيزُ ٱلْحَكِيمُ ﴿٢٧﴾",
     "fr": "Dis: «Montrez-moi ceux que vous Lui avez donnés comme associés. Eh bien, non! C'est plutôt Lui, Allah, le Puissant, le Sage».",
     "contexte": null,
@@ -6951,7 +6951,7 @@
     "titre": "Un message pour tout l’univers",
     "ar": "فَأَيْنَ تَذْهَبُونَ ﴿٢٦﴾ إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ ﴿٢٧﴾ لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ ﴿٢٨﴾",
     "fr": "Où allez-vous donc? Ceci n'est qu'un rappel pour l'univers, pour celui d'entre vous qui veut suivre le chemin droit.",
-    "contexte": "Le verset précédent nomme le Coran, désigné ici par « ceci ».",
+    "contexte": "Ces versets parlent du Coran, désigné ici par « ceci ».",
     "nb_mots_arabes": 12,
     "verifie": false
   },

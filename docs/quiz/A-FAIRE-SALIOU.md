@@ -72,7 +72,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 3. Ouvrir les autres jeux, un par un
 
-**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Les rappels et les invocations en français sont ouverts depuis le 2 janvier. Restent fermés le quiz en anglais, et les rappels en anglais et en arabe. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
+**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Les rappels et les invocations en français sont ouverts depuis le 2 janvier. Ceux en anglais et en arabe aussi, le même jour (contenu `20270102-def46f66`). Reste fermé le quiz en anglais. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
 
 **Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
 
@@ -95,7 +95,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Maîtrise à l'oreille, en wolof | L'avoir écoutée sur téléphone | `oreille`, avec `maitrise` ouverte |
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
 | Rappels et invocations | Relus et décidés le 31/12 (490 rappels, 55 invocations). **Ouverts en français le 2 janvier**, avec ton accord, la 22 étant envoyée | `rappels`, `invocations` (sans vague) |
-| Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
+| Rappels en anglais et en arabe | Relus par deux agents le 2 janvier (545 cartes par langue), 98 textes anglais et 198 arabes corrigés : `verification/relecture-rappels-en-ar.md`. **Ouverts le 2 janvier** avec ton accord. Une lecture de l'arabe par une personne qui parle arabe reste utile | `en` et `ar` dans `jeux.rappels.langues` |
 | Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Contenu publié le 2 janvier (`20270102-ba8df82d`). Reste : ton accord pour ouvrir. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
 
 - [x] Collection, Défi, Duel
@@ -103,7 +103,8 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 - [x] Maîtrise à l'oreille
 - [x] Devine, Mémorisation
 - [x] Rappels et invocations en français (2 janvier)
-- [ ] Rappels en anglais et en arabe
+- [x] Rappels en anglais et en arabe (2 janvier)
+- [ ] Faire lire l'arabe des rappels par une personne qui parle arabe
 - [ ] Quiz en anglais
 
 Le Duel utilise les extraits de Devine en lecture seulement, sans récitation : il n'attend pas le mail.
