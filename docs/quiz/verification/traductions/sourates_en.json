@@ -476,7 +476,7 @@
     "Al-Ikhlas",
     "Al-Fil"
    ],
-   "explication": "Al-Kawthar has three verses and ten words in Arabic. In number of verses, Al-'Asr and An-Nasr also have three."
+   "explication": "Al-Kawthar has three verses and ten words in Arabic. Al-'Asr and An-Nasr also have three verses."
   },
   "sourates-courte-v2": {
    "question": "Of these three surahs, which one has the fewest verses?",
@@ -485,7 +485,7 @@
     "Al-Ikhlas",
     "Al-Kawthar"
    ],
-   "explication": "Al-Kawthar has three verses and ten words in Arabic. In number of verses, Al-'Asr and An-Nasr also have three."
+   "explication": "Al-Kawthar has three verses and ten words in Arabic. Al-'Asr and An-Nasr also have three verses."
   },
   "sourates-basmala-v1": {
    "question": "Which is the only surah that does not begin with the Basmala?",
@@ -494,7 +494,7 @@
     "Al-Fatiha",
     "At-Tawba"
    ],
-   "explication": "At-Tawba, the 9th surah, also called Bara’ah, does not begin with the Basmala."
+   "explication": "At-Tawba, the 9th surah, also called Bara'ah, does not begin with the Basmala."
   },
   "sourates-basmala-v2": {
    "question": "Which surah does not open with “Bismillah”?",
@@ -503,7 +503,7 @@
     "Al-Fatiha",
     "At-Tawba"
    ],
-   "explication": "At-Tawba, the 9th surah, also called Bara’ah, does not begin with the Basmala."
+   "explication": "At-Tawba, the 9th surah, also called Bara'ah, does not begin with the Basmala."
   },
   "sourates-verset-long-v1": {
    "question": "Which verse of the Quran has the most words in Arabic?",
@@ -542,7 +542,7 @@
    "explication": "An-Nur means “the light”. An-Naml means the ant and An-Nahl the bee."
   },
   "sourates-nuh-v1": {
-   "question": "Which surah is devoted to the prophet Nuh (Noah)?",
+   "question": "Which surah is devoted to the prophet who built the ship before the flood?",
    "choix": [
     "Ibrahim",
     "Hud",
@@ -560,7 +560,7 @@
    "explication": "Surah 71 is named after the prophet Nuh (Noah)."
   },
   "sourates-yusuf-v1": {
-   "question": "Which surah is named after the prophet Yusuf (Joseph)?",
+   "question": "Which surah tells the story of the prophet whose brothers threw him into a well?",
    "choix": [
     "Yusuf",
     "Maryam",
@@ -605,7 +605,7 @@
    "explication": "Quraysh is the 106th surah."
   },
   "sourates-quraysh-v2": {
-   "question": "Which surah opens by mentioning the Quraysh?",
+   "question": "Which surah opens by recalling a tribe’s security?",
    "choix": [
     "Al-Fil",
     "Quraysh",
@@ -994,7 +994,7 @@
   "sens-024-v1": {
    "question": "What does An-Nur mean?",
    "choix": [
-    "The great news",
+    "The news",
     "The light",
     "The groups"
    ],
@@ -1050,7 +1050,7 @@
    "choix": [
     "The ant",
     "Iron",
-    "The great news"
+    "The news"
    ],
    "explication": "An-Naml (surah 27) means “the ant”."
   },
@@ -1229,19 +1229,19 @@
    "question": "What meaning does this quiz give to the title Al-Fath?",
    "choix": [
     "The narration",
-    "The victory",
+    "The clear victory",
     "The row"
    ],
-   "explication": "Al-Fath (surah 48) means “the victory”."
+   "explication": "Al-Fath (surah 48) means “the clear victory”."
   },
   "sens-048-v2": {
-   "question": "Which surah title stands here for “the victory”?",
+   "question": "Which surah title means “the clear victory” here?",
    "choix": [
     "As-Saff",
     "Al-Qasas",
     "Al-Fath"
    ],
-   "explication": "Al-Fath (surah 48) means “the victory”."
+   "explication": "Al-Fath (surah 48) means “the clear victory”."
   },
   "sens-049-v1": {
    "question": "What does Al-Hujurat mean?",
@@ -1391,7 +1391,7 @@
    "question": "What does Al-Munafiqun mean?",
    "choix": [
     "The hypocrites",
-    "The victory",
+    "The clear victory",
     "The ant"
    ],
    "explication": "Al-Munafiqun (surah 63) means “the hypocrites”."
@@ -1462,7 +1462,7 @@
   "sens-068-v1": {
    "question": "What does Al-Qalam mean?",
    "choix": [
-    "The victory",
+    "The clear victory",
     "The constellations",
     "The pen"
    ],
@@ -1517,7 +1517,7 @@
    "question": "What does Al-Insan mean?",
    "choix": [
     "The prostration",
-    "The victory",
+    "The clear victory",
     "Man"
    ],
    "explication": "Al-Insan (surah 76) means “man”."
@@ -1535,19 +1535,19 @@
    "question": "What does An-Naba mean?",
    "choix": [
     "The night",
-    "The great news",
+    "The news",
     "The cave"
    ],
-   "explication": "An-Naba (surah 78) means “the great news”."
+   "explication": "An-Naba (surah 78) means “the news”."
   },
   "sens-078-v2": {
-   "question": "Which surah’s name means “the great news”?",
+   "question": "Which surah’s name means “the news”?",
    "choix": [
     "Al-Layl",
     "An-Naba",
     "Al-Kahf"
    ],
-   "explication": "An-Naba (surah 78) means “the great news”."
+   "explication": "An-Naba (surah 78) means “the news”."
   },
   "sens-083-v1": {
    "question": "What does Al-Mutaffifin mean?",
@@ -1757,7 +1757,7 @@
    "explication": "In this quiz, the title Al-Kawthar is translated as “abundance”. Ibn Kathir also reports that this name refers to a river in Paradise."
   },
   "sens-108-v2": {
-   "question": "Which surah title stands here for “abundance”?",
+   "question": "Which surah title means “abundance” here?",
    "choix": [
     "Al-Kawthar",
     "At-Tawba",
@@ -1793,7 +1793,7 @@
    "explication": "An-Nasr (surah 110) means “the help”."
   },
   "sens-110-v2": {
-   "question": "Which surah title stands here for “the help”?",
+   "question": "Which surah title means “the help” here?",
    "choix": [
     "Al-Falaq",
     "Al-Ahzab",
@@ -1811,7 +1811,7 @@
    "explication": "Al-Falaq (surah 113) means “the daybreak”."
   },
   "sens-113-v2": {
-   "question": "Which surah title stands here for “the daybreak”?",
+   "question": "Which surah title means “the daybreak” here?",
    "choix": [
     "Al-Falaq",
     "Al-Mulk",

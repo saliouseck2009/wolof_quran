@@ -3018,7 +3018,7 @@
     "theme": "sourates",
     "niveau": 2,
     "question": {
-      "fr": "Quelle sourate est consacrée au prophète Nuh (Noé) ?"
+      "fr": "Quelle sourate est consacrée au prophète qui a construit l’arche avant le déluge ?"
     },
     "choix": [
       {
@@ -3063,6 +3063,15 @@
         "explication_sources"
       ],
       "notes": "Le titre de la sourate 71 et son premier verset identifient Nuh."
+    },
+    "revue_finale": {
+      "date": "2027-01-02",
+      "motif": "la question donnait la réponse",
+      "avant": {
+        "question": {
+          "fr": "Quelle sourate est consacrée au prophète Nuh (Noé) ?"
+        }
+      }
     }
   },
   {
@@ -3126,7 +3135,7 @@
     "theme": "sourates",
     "niveau": 2,
     "question": {
-      "fr": "Quelle sourate porte le nom du prophète Yusuf (Joseph) ?"
+      "fr": "Quelle sourate raconte l’histoire du prophète que ses frères ont jeté dans un puits ?"
     },
     "choix": [
       {
@@ -3172,6 +3181,15 @@
         "explication_sources"
       ],
       "notes": "L’index confirme le titre Yusuf et le numéro 12."
+    },
+    "revue_finale": {
+      "date": "2027-01-02",
+      "motif": "la question donnait la réponse",
+      "avant": {
+        "question": {
+          "fr": "Quelle sourate porte le nom du prophète Yusuf (Joseph) ?"
+        }
+      }
     }
   },
   {
@@ -3388,7 +3406,7 @@
     "theme": "sourates",
     "niveau": 2,
     "question": {
-      "fr": "Quelle sourate s’ouvre en évoquant les Quraysh ?"
+      "fr": "Quelle sourate s’ouvre en évoquant le pacte d’une tribu ?"
     },
     "choix": [
       {
@@ -3435,6 +3453,15 @@
         "explication_sources"
       ],
       "notes": "La question porte sur le nom présent dans le verset, sans faire appel à un fait historique extérieur au passage."
+    },
+    "revue_finale": {
+      "date": "2027-01-02",
+      "motif": "la question donnait la réponse",
+      "avant": {
+        "question": {
+          "fr": "Quelle sourate s’ouvre en évoquant les Quraysh ?"
+        }
+      }
     }
   },
   {

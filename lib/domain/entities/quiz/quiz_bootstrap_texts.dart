@@ -43,7 +43,7 @@ const QuizTexts _english = QuizTexts({
     'prep_taille': '{fait} / {total} MB',
     'prep_hors_ligne': 'After that, the quiz works offline.',
     'prep_mises_a_jour':
-        'The questions update by themselves when we correct or add some.',
+        'Questions update automatically when we add or correct them.',
     'prep_bouton_attente': 'Start · almost ready',
     'prep_bouton': 'Start',
     'hors_ligne_titre': 'I need a connection, just once',

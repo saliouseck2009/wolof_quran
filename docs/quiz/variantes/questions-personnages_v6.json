@@ -1586,7 +1586,7 @@
   "manche_titre": "Les frères face à Youssouf",
   "niveau": 1,
   "question": {
-   "fr": "Quand le petit frère de Youssouf arrive en Égypte, que lui révèle Youssouf en le prenant à part ?"
+   "fr": "En Égypte, Youssouf prend à part l’un des nouveaux arrivants. Que lui révèle-t-il ?"
   },
   "choix": [
    {
@@ -1640,6 +1640,15 @@
    "date": "2026-12-01",
    "par": "Saliou",
    "decision": "OK"
+  },
+  "revue_finale": {
+   "date": "2027-01-02",
+   "motif": "la question donnait la réponse",
+   "avant": {
+    "question": {
+     "fr": "Quand le petit frère de Youssouf arrive en Égypte, que lui révèle Youssouf en le prenant à part ?"
+    }
+   }
   }
  },
  {
@@ -5387,7 +5396,7 @@
     "correct": false
    },
    {
-    "fr": "Un homme de son peuple",
+    "fr": "Un homme hors de sa famille",
     "correct": false
    },
    {
@@ -5437,16 +5446,16 @@
    "decision": "OK"
   },
   "revue_finale": {
-   "date": "2026-12-14",
-   "motif": "« qui » : mauvaises réponses désormais des personnes",
+   "date": "2027-01-02",
+   "motif": "le mauvais choix convenait aussi à Haroun",
    "avant": {
     "choix": [
      {
-      "fr": "Une armée pour le protéger",
+      "fr": "Sa sœur",
       "correct": false
      },
      {
-      "fr": "De l’or pour convaincre Pharaon",
+      "fr": "Un homme de son peuple",
       "correct": false
      },
      {
@@ -5454,6 +5463,26 @@
       "correct": true
      }
     ]
+   },
+   "precedente": {
+    "date": "2026-12-14",
+    "motif": "« qui » : mauvaises réponses désormais des personnes",
+    "avant": {
+     "choix": [
+      {
+       "fr": "Une armée pour le protéger",
+       "correct": false
+      },
+      {
+       "fr": "De l’or pour convaincre Pharaon",
+       "correct": false
+      },
+      {
+       "fr": "Son frère Haroun",
+       "correct": true
+      }
+     ]
+    }
    }
   }
  },

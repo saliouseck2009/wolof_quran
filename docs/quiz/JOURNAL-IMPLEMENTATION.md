@@ -965,6 +965,17 @@ Le texte des rappels et des invocations (quran.com) n'écrit pas trois signes av
 
 Même défaut de soukoun pour la basmala en haut des sourates (`quran.basmala`) et pour l'exemple du réglage de la taille du texte (écrit à la main) : les deux montrent maintenant le verset 1:1 du package. **Ne pas afficher `quran.basmala` avec la police Hafs.**
 
+## Seconde relecture de l'anglais (02/01/2027)
+
+Un second agent a relu tout le quiz en anglais et jugé les 364 remarques du premier (30/12), jamais appliquées jusque-là. Résultats dans `build/relecture-anglais-2/` (hors Git). Chaque correction a été comparée aux textes du projet, puis appliquée avec l'accord de Saliou.
+
+- **145 textes anglais changés** : 129 des 130 corrections de l'agent (trois un peu reformulées, pour que les questions « Which surah title means … here? » se ressemblent), et 16 des 17 textes à décider. Gardés : « Al-Ankabut », écrit comme ailleurs dans le quiz, et la note de 52:29.
+- **8 textes français changés**, tous écrits pour le quiz : quatre questions qui donnaient leur réponse (`youssouf-Y37-v1`, `sourates-nuh-v1`, `sourates-yusuf-v1`, `sourates-quraysh-v2`), un mauvais choix qui convenait aussi à Haroun (`musa-MS06-v1`), trois notes de Devine (25:48, 46:13, 76:1). L'état d'avant des cinq questions est dans leur `revue_finale`.
+- **Règle suivie** : chaque langue suit la traduction affichée à côté d'elle. Hamidullah et Saheeh diffèrent parfois (12:42, 12:92, 19:19, 52:29, 81:2) : le texte anglais suit Saheeh, le français ne bouge pas. Aucun texte sourcé n'est changé.
+- **Contenu reconstruit** : `20270102-ba8df82d` (packs `textes`, `recits`, `sourates`, `devine`), **pas publié**. L'anglais reste fermé.
+- **Essayé en anglais** sur un petit écran (360 × 640, émulateur Android) : accueil du quiz, manche rapide, pause, défi jusqu'au bout, performances, les 114 sourates, mémorisation, « Understanding my prayer ». Aucun texte coupé.
+- **Défaut trouvé et corrigé dans l'app** : « 0 duel won », « 0 story medal ». Zéro prend le singulier en français, mais le pluriel en anglais. Tout texte qui change avec un nombre passe par `QuizTexts.isSingular`. Une phrase anglaise écrite dans le code (`quizBootstrapTexts`) suit aussi la correction. **Ces deux changements ne sont pas dans les fichiers 22 du 2 janvier au matin.**
+
 ## Quatre défauts trouvés en essayant la version 22 (01 et 02/01/2027)
 
 Essai complet avant la fabrication des fichiers des stores (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone : installation neuve).

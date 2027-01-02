@@ -57,14 +57,14 @@ class PerformancePage extends StatelessWidget {
   }
 }
 
-/// [one] under two: « 0 badge », « 1 badge », « 2 badges ».
+/// « 0 badge », « 1 badge », « 2 badges »; « 0 badges » in English.
 String countedText(
   QuizTexts texts,
   int n, {
   required QuizTextKey one,
   required QuizTextKey many,
 }) {
-  final key = n < 2 ? one : many;
+  final key = texts.isSingular(n) ? one : many;
   return texts.of(key, key.variables.contains('n') ? {'n': n} : const {});
 }
 
@@ -261,7 +261,7 @@ class _Header extends StatelessWidget {
         children: [
           _Ring(
             value: practice.currentStreak,
-            label: practice.currentStreak < 2
+            label: texts.isSingular(practice.currentStreak)
                 ? texts.of(QuizTextKeys.performancesJoursAffileeUn)
                 : texts.of(QuizTextKeys.performancesJoursAffilee),
             progress: done / 7,

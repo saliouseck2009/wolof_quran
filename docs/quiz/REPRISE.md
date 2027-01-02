@@ -74,6 +74,12 @@ Ce fichier sert à passer la main d'un agent à l'autre (Claude Code ou un autre
 
 À mettre à jour à chaque fois qu'un agent rend la main : date, agent, dernier commit, ce qui est fait, ce qui est en cours (fichiers touchés non commités, s'il y en a), prochaine étape, questions en attente de Saliou. La plus récente en haut.
 
+### 02/01/2027 (suite) · Claude Code (Opus 5.6) · anglais relu une seconde fois et corrigé
+
+- **Corrections de la seconde relecture appliquées** avec l'accord de Saliou : 145 textes anglais et 8 français (journal, « Seconde relecture de l'anglais »). Contenu reconstruit en `20270102-ba8df82d`, commité et poussé le 02/01, **pas publié**. L'anglais reste fermé.
+- **Corrigé dans l'app, pas dans les fichiers 22 déjà fabriqués** : le zéro au pluriel en anglais (`QuizTexts.isSingular`) et une phrase de `quizBootstrapTexts`. Refaire les fichiers avant l'envoi, ou attendre la version suivante pour ouvrir l'anglais.
+- Prochaine étape, sur accord de Saliou : refaire les fichiers 22, publier le contenu, puis ouvrir l'anglais. L'ouverture des rappels et des invocations en français lui a aussi été proposée, sans réponse pour l'instant.
+
 ### 02/01/2027 · Claude Code (Opus 5.6) · version 22 essayée, corrigée et fabriquée
 
 - **Essai complet demandé par Saliou avant les fichiers des stores** : quatre défauts trouvés et corrigés (journal, « Quatre défauts trouvés en essayant la version 22 »). Analyse sans remarque, suite verte (2750 tests).

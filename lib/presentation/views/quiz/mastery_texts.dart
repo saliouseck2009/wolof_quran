@@ -5,7 +5,7 @@ import '../../../domain/usecases/quiz/mastery_usecases.dart';
 // Texts of the mastery path that change with a count or with where the
 // player is.
 
-/// [one] up to one, [many] above.
+/// [one] or [many], as [QuizTexts.isSingular] says.
 String countedText(
   QuizTexts texts,
   int n, {
@@ -13,7 +13,7 @@ String countedText(
   required QuizTextKey many,
   Map<String, Object> also = const {},
 }) {
-  final key = n <= 1 ? one : many;
+  final key = texts.isSingular(n) ? one : many;
   return texts.of(key, {if (key.variables.contains('n')) 'n': n, ...also});
 }
 

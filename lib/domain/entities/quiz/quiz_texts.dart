@@ -16,6 +16,10 @@ class QuizTexts {
 
   const QuizTexts(this._sections, {this.language = 'fr'});
 
+  /// Whether [n] goes with a singular: « 0 duel gagné » in French, but
+  /// « 0 duels won » in English.
+  bool isSingular(int n) => language == 'en' ? n == 1 : n < 2;
+
   static const QuizTexts empty = QuizTexts({});
 
   bool has(String section, String key) =>

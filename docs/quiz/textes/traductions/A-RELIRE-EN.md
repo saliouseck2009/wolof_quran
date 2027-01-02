@@ -1,5 +1,7 @@
 # English quiz: what the reader should look at first
 
+**State on 02/01/2027**: read twice by agents (30/12/2026 and 02/01/2027), corrections applied with the agreement of Saliou (`JOURNAL-IMPLEMENTATION.md`, « Seconde relecture de l'anglais »). The second reader advised to keep every choice below, except `youssouf-Y21`, changed since. Still closed: Saliou decides when it opens. No person has read it in full.
+
 Written on 24/12/2026 with the translations. **English stays closed until a person has read them** (decision L3 of `PROPOSITION-TRADUCTIONS.md`). To open it afterwards: `"langues": ["fr", "en"]` in `config/regles.json`, then rebuild and publish the content.
 
 Files: `textes/traductions/textes_en.json` (screens), `variantes/traductions/recits_en.json` (stories), `verification/traductions/sourates_en.json` (surahs), `devine/traductions/devine_en.json` (notes of « Devine la sourate »), `rappels/traductions/*_en.json` (reminders). Names and terms: `GLOSSAIRE-EN.md`.

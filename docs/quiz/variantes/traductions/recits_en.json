@@ -50,7 +50,7 @@
    "accroche": "Yusuf’s family is reunited after a long separation."
   },
   "m-luqman-1": {
-   "titre": "Wisdom and the first advice",
+   "titre": "Wisdom and the first words of advice",
    "accroche": "Luqman speaks to his son with words that guide him."
   },
   "m-luqman-2": {
@@ -83,7 +83,7 @@
   },
   "m-nuh-2": {
    "titre": "The ship and the great flood",
-   "accroche": "The water rises, and the ship carries those who take their place in it."
+   "accroche": "The water rises, and the ship carries those who come aboard."
   },
   "m-yunus-1": {
    "titre": "Yunus and the fish",
@@ -219,13 +219,13 @@
    "explication": "He imagines that some travelers passing by will be able to pick him up."
   },
   "youssouf-Y08-v1": {
-   "question": "To explain Yusuf’s disappearance, which of their father’s fears do the brothers repeat?",
+   "question": "Which of their father’s fears do Yusuf’s brothers use to explain his disappearance?",
    "choix": [
     "An attack by a wolf",
     "A fall into a well",
     "An encounter with a caravan"
    ],
-   "explication": "Yaqub fears that a wolf will eat Yusuf. His sons repeat this fear when they tell of his disappearance."
+   "explication": "Yaqub fears that a wolf might eat Yusuf. His sons use that fear when they explain why Yusuf is missing."
   },
   "youssouf-Y09-v1": {
    "question": "What object do Yusuf’s brothers show their father when they come back without him?",
@@ -291,7 +291,7 @@
    "explication": "The conversation about their dreams also becomes an opportunity to speak to them of the oneness of Allah."
   },
   "youssouf-Y21-v1": {
-   "question": "What does Yusuf ask of the prison companion he thinks will go free?",
+   "question": "What does Yusuf ask the prisoner who will go free?",
    "choix": [
     "To look for his brother at the well",
     "To take his shirt to his father",
@@ -372,7 +372,7 @@
    "explication": "Yaqub requires a promise by Allah before letting him leave. He allows for the case where his sons are surrounded."
   },
   "youssouf-Y37-v1": {
-   "question": "When Yusuf’s younger brother arrives in Egypt, what does Yusuf reveal to him when he takes him aside?",
+   "question": "In Egypt, Yusuf takes one of the new arrivals aside. What does he reveal to him?",
    "choix": [
     "That the famine is over",
     "That their father is on his way",
@@ -432,7 +432,7 @@
     "He asks them to pay him the price he was sold for",
     "He spares them any blame"
    ],
-   "explication": "Yusuf tells them that there will be no blame upon them that day. He also asks Allah to forgive them."
+   "explication": "Yusuf tells them that there will be no blame upon them that day, and he speaks of Allah’s forgiveness."
   },
   "youssouf-Y48-v1": {
    "question": "When the bearer of good tidings casts Yusuf’s shirt over the face of his father Yaqub, what does Yaqub regain?",
@@ -498,7 +498,7 @@
    "explication": "Allah enjoins kindness to parents. Verse 31:14 recalls the mother’s hardship and mentions a period of two years for weaning, that is, the end of breastfeeding."
   },
   "luqman-L06-v1": {
-   "question": "In the story of Luqman, to whom does Allah ask man to be grateful, after Him?",
+   "question": "In the story of Luqman, whom does Allah ask people to be grateful to after Him?",
    "choix": [
     "To his teachers",
     "To his neighbors",
@@ -576,7 +576,7 @@
     "An exile",
     "A pure boy"
    ],
-   "explication": "The one sent to her says that he is the messenger of her Lord, come to give her a pure boy."
+   "explication": "The messenger says that her Lord has sent him to give her news of a pure boy."
   },
   "maryam-M03-v1": {
    "question": "Maryam is astonished to be told she will have a son. How does the messenger answer?",
@@ -879,7 +879,7 @@
    "question": "Before going to Pharaoh, whom does Musa ask Allah to give him as a support?",
    "choix": [
     "His sister",
-    "A man from his people",
+    "A man outside his family",
     "His brother Harun"
    ],
    "explication": "Musa asks for someone from his family to support him. He names his brother Harun to share his task."
@@ -894,7 +894,7 @@
    "explication": "Allah tells Musa and Harun to speak to Pharaoh with gentle speech, so that perhaps he may be reminded or fear Allah."
   },
   "musa-MS08-v1": {
-   "question": "Facing Pharaoh’s magicians, what does Musa’s staff do once it is thrown down?",
+   "question": "When Musa faces Pharaoh’s magicians and throws down his staff, what does it do?",
    "choix": [
     "It turns into a tree",
     "It swallows up what the magicians have crafted",
@@ -993,7 +993,7 @@
    "explication": "They may eat of everything they want, but must not approach this tree, lest they be among the wrongdoers."
   },
   "adam-AD06-v1": {
-   "question": "After their fault, what do Adam and his wife ask of Allah?",
+   "question": "After doing wrong, what do Adam and his wife ask Allah for?",
    "choix": [
     "To give them a kingdom",
     "To forgive them and have mercy upon them",
@@ -1024,9 +1024,9 @@
    "choix": [
     "Not to speak to anyone on the way",
     "To carry all his provisions",
-    "Not to ask him before he mentions it"
+    "Not to ask about anything until the servant mentions it"
    ],
-   "explication": "The learned servant tells him to wait until he himself mentions what happens before asking him a question."
+   "explication": "The learned servant asks Musa not to question him about what happens until he brings it up himself."
   },
   "musa-et-al-khidr-KH04-v1": {
    "question": "Why does the learned servant tear open the ship of some poor people?",
@@ -1308,7 +1308,7 @@
    "explication": "The she-camel of Allah is a sign for them. Salih asks them to leave her to eat within Allah’s land and not to touch her with harm."
   },
   "salih-SH04-v1": {
-   "question": "What rule does the prophet Salih give for the water, between his people and the she-camel?",
+   "question": "How does Salih tell his people to share the water with the she-camel?",
    "choix": [
     "The she-camel and the people drink on different days",
     "She drinks only at night",
@@ -1335,7 +1335,7 @@
    "explication": "Shuayb is sent to his people of Madyan, to call them to worship Allah alone."
   },
   "shuayb-SB02-v1": {
-   "question": "For what wrong in trade does the prophet Shuayb particularly reproach his people?",
+   "question": "What dishonest trading practice does Shuayb criticize among his people?",
    "choix": [
     "Selling too far from home",
     "Decreasing weights and measures",
@@ -1407,7 +1407,7 @@
    "explication": "The Quran affirms that they did not kill him, nor did they crucify him, but that it was made to appear so to them. Allah raised him to Himself."
   },
   "isa-IS04-v1": {
-   "question": "Which messenger does Isa announce after him?",
+   "question": "Which messenger does Isa say will come after him?",
    "choix": [
     "Musa",
     "Ahmad",
@@ -1485,7 +1485,7 @@
     "They say that a wild dog attacked him",
     "They say that he got lost following the flock"
    ],
-   "explication": "The father fears that a wolf will eat Yusuf. The brothers repeat this fear to explain his disappearance."
+   "explication": "Their father fears that a wolf might eat Yusuf. The brothers use that fear to explain his disappearance."
   },
   "youssouf-Y09-v2": {
    "question": "To support their story, Yusuf’s brothers use false blood. What did they put it on?",
@@ -1551,7 +1551,7 @@
    "explication": "Yusuf is speaking to his two prison companions. He reminds them that Allah alone deserves worship."
   },
   "youssouf-Y21-v2": {
-   "question": "Yusuf thinks that one of his prison companions will go free. What does he ask him to do once he is out?",
+   "question": "What does Yusuf ask one of his fellow prisoners to do once that man is free?",
    "choix": [
     "To mention his case before his master",
     "To ask the king to come and see him",
@@ -1614,7 +1614,7 @@
    "explication": "The reader knows who Yusuf is while his brothers are still speaking to him as if to a stranger."
   },
   "youssouf-Y33-v2": {
-   "question": "Yusuf sets a condition for his brothers’ next supplies: someone must come with them. Who?",
+   "question": "Yusuf says his brothers must bring someone with them to get more supplies. Who is it?",
    "choix": [
     "Yusuf’s younger brother",
     "One of the king’s servants",
@@ -1692,7 +1692,7 @@
     "That they must first make a new promise",
     "That their father will decide"
    ],
-   "explication": "Yusuf tells them that there will be no blame upon them that day. He also asks Allah to forgive them."
+   "explication": "Yusuf tells them that there will be no blame upon them that day, and he speaks of Allah’s forgiveness."
   },
   "youssouf-Y48-v2": {
    "question": "What object is cast over Yaqub’s face at the moment he regains his sight?",
@@ -1758,7 +1758,7 @@
    "explication": "Verse 31:14 recalls the mother’s hardship during pregnancy and mentions a period of two years for weaning."
   },
   "luqman-L06-v2": {
-   "question": "In Surah Luqman, what does Allah ask of man, toward Him and toward his parents?",
+   "question": "In Surah Luqman, what attitude does Allah ask people to show toward Him and their parents?",
    "choix": [
     "To be grateful",
     "To make a donation",
@@ -1836,7 +1836,7 @@
     "A home hidden from view",
     "A message meant for her whole family"
    ],
-   "explication": "The one sent to her says that he is the messenger of her Lord, come to give her a pure boy."
+   "explication": "The messenger says that her Lord has sent him to give her news of a pure boy."
   },
   "maryam-M03-v2": {
    "question": "Maryam does not understand how she could have a child. What does the messenger answer her?",
@@ -1940,7 +1940,7 @@
   "ibrahim-I06-v2": {
    "question": "According to Ibrahim, what is the flaw of the statues his people worship?",
    "choix": [
-    "They can neither benefit nor harm",
+    "They can neither help nor harm anyone",
     "They help only those who made them",
     "They harm only those who move them"
    ],
@@ -2352,7 +2352,7 @@
    "explication": "They send one of them to get something to eat in the city. They ask him to act with discretion."
   },
   "gens-de-la-caverne-KF06-v2": {
-   "question": "People put forward several figures for the number of the youths of the cave. Who is most knowing of their number?",
+   "question": "People give different numbers for the young people in the cave. Who knows their number best?",
    "choix": [
     "Allah",
     "The people of the city",
@@ -2460,7 +2460,7 @@
    "explication": "Allah removes the adversity that afflicted Ayyub and gives him back his family, and a like number with them."
   },
   "ayyub-AY04-v2": {
-   "question": "Of whom does Allah say that He found him truly patient?",
+   "question": "Whom does Allah say He found truly patient?",
    "choix": [
     "Ayyub",
     "Nuh",
@@ -2532,7 +2532,7 @@
    "explication": "The ‘Ad boast of their strength. The verse reminds them that Allah, who created them, is greater than them in strength."
   },
   "hud-HD03-v2": {
-   "question": "Which people is destroyed by a violent wind that blows for seven nights and eight days?",
+   "question": "Which community is destroyed by a violent wind that blows for seven nights and eight days?",
    "choix": [
     "The ‘Ad",
     "The people of Madyan",
@@ -2595,7 +2595,7 @@
    "explication": "Shuayb is sent to his people of Madyan, to call them to worship Allah alone."
   },
   "shuayb-SB02-v2": {
-   "question": "In the story of Shuayb, on what point does the prophet tell the merchants to be just?",
+   "question": "In Shuayb’s story, what does he tell merchants to be fair about?",
    "choix": [
     "On weights and measures",
     "On the order in which customers are served",

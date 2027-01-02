@@ -230,7 +230,7 @@ class _EndView extends StatelessWidget {
           ),
         ),
         Text(
-          '${texts.of(game.score < 2 ? QuizTextKeys.defiFinScoreUn : QuizTextKeys.defiFinScore)}$previous',
+          '${texts.of(texts.isSingular(game.score) ? QuizTextKeys.defiFinScoreUn : QuizTextKeys.defiFinScore)}$previous',
           textAlign: TextAlign.center,
           style: QuizTextStyles.poppins(size: 15, color: c.brownInk),
         ),

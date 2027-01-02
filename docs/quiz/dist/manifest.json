@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "genere_le": "2026-12-31T16:49:34",
+ "genere_le": "2027-01-02T09:38:20",
  "app_version_min": "1.0.0",
  "retraits": [
   "nuh-N09-v2",
@@ -27,29 +27,29 @@
   },
   {
    "id": "textes",
-   "version": "945cfb3f11bb",
-   "fichier": "packs/textes-945cfb3f11bb.json.gz",
-   "sha256_json": "945cfb3f11bbdcb26f32e67ce78d5de83f019683a99008624185a9a5c32662c5",
-   "octets_gz": 26215,
-   "octets_json": 89376,
+   "version": "05f5693719af",
+   "fichier": "packs/textes-05f5693719af.json.gz",
+   "sha256_json": "05f5693719afdef6447c2826bf621dbc9637432c46e3a5d7e84d655067d0178a",
+   "octets_gz": 26286,
+   "octets_json": 89479,
    "requis_des_vague": 0
   },
   {
    "id": "recits",
-   "version": "30aeedfa2957",
-   "fichier": "packs/recits-30aeedfa2957.json.gz",
-   "sha256_json": "30aeedfa2957ce15247337f4d2cddb77da71880b5420422349d7d07c1ccaf809",
-   "octets_gz": 92653,
-   "octets_json": 361522,
+   "version": "e6dd707a7719",
+   "fichier": "packs/recits-e6dd707a7719.json.gz",
+   "sha256_json": "e6dd707a7719e2afdd61940e0bea085743541b64037ebae0f4cf3bbff1d05bc9",
+   "octets_gz": 92666,
+   "octets_json": 361374,
    "requis_des_vague": 1
   },
   {
    "id": "sourates",
-   "version": "699394c63659",
-   "fichier": "packs/sourates-699394c63659.json.gz",
-   "sha256_json": "699394c636594b0c9fbaf25722ee6bc5b9033e71672fdbbbc45c1088f9ae5cfe",
-   "octets_gz": 21263,
-   "octets_json": 219180,
+   "version": "85a9a399dc4d",
+   "fichier": "packs/sourates-85a9a399dc4d.json.gz",
+   "sha256_json": "85a9a399dc4d39cda43f796d2a420bd69cfd294e98d3a0f29237dbbfdc8ce21b",
+   "octets_gz": 21370,
+   "octets_json": 219269,
    "requis_des_vague": 1
   },
   {
@@ -63,11 +63,11 @@
   },
   {
    "id": "devine",
-   "version": "3aca78329826",
-   "fichier": "packs/devine-3aca78329826.json.gz",
-   "sha256_json": "3aca783298261a34612641080e24c0d19b6cb3ef6c850893cbf03c4a0112bd78",
-   "octets_gz": 20233,
-   "octets_json": 79526,
+   "version": "c651b4375f7d",
+   "fichier": "packs/devine-c651b4375f7d.json.gz",
+   "sha256_json": "c651b4375f7d627c46fbc97ea65cc2b13edafd42786d807d59e3476e79245586",
+   "octets_gz": 20306,
+   "octets_json": 79622,
    "requis_des_vague": 2
   },
   {
@@ -107,5 +107,5 @@
    "requis_des_vague": 2
   }
  ],
- "version_contenu": "20261231-08296fcb"
+ "version_contenu": "20270102-ba8df82d"
 }

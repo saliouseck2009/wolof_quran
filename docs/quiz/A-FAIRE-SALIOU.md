@@ -96,7 +96,7 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
 | Rappels et invocations | Relus et décidés le 31/12 (490 rappels, 55 invocations). Contenu publié. Reste : sortir la version 22 (signes arabes corrigés), puis l'accord de Saliou pour ouvrir | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
-| Quiz en anglais | **Trouver une personne qui lit bien l'anglais** : elle commence par `docs/quiz/textes/traductions/A-RELIRE-EN.md`. | `langues` à la racine : `["fr", "en"]` |
+| Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Reste : publier le contenu `20270102-ba8df82d`, puis ton accord pour ouvrir. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
 
 - [x] Collection, Défi, Duel
 - [x] Parcours de maîtrise

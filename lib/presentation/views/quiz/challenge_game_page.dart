@@ -463,7 +463,7 @@ class _ScoreCard extends StatelessWidget {
                 QuizHop(
                   value: game.score,
                   child: Text(
-                    game.score < 2
+                    texts.isSingular(game.score)
                         ? texts.of(QuizTextKeys.defiBonnesUne, {
                             'n': game.score,
                           })
