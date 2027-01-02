@@ -1,0 +1,2235 @@
+{
+  "statut": "brouillon_a_relire_non_integre",
+  "date_collecte": "2027-01-02",
+  "source_exclusive": "quran.ai — outils canoniques fetch_tafsir et fetch_quran_metadata",
+  "langue_des_fiches": "fr",
+  "mode_redaction": "Résumés et reformulations de l’assistant à partir des commentaires arabes ou anglais récupérés ; aucune citation française d’édition publiée.",
+  "champs_vides": [
+    {
+      "fiche": "01-al-fatiha.md",
+      "champ": "circonstance_revelation_sourate",
+      "valeur": "",
+      "motif": "Pas de formulation suffisamment vérifiée retenue dans cette collecte."
+    },
+    {
+      "fiche": "18-al-kahf.md",
+      "champ": "circonstance_revelation_sourate",
+      "valeur": "",
+      "motif": "Contexte rapporté conservé uniquement pour 18:23, sans extension à toute la sourate."
+    },
+    {
+      "fiche": "12-yusuf.md",
+      "champ": "circonstance_revelation_sourate",
+      "valeur": "",
+      "motif": "Contexte rapporté conservé uniquement pour l’ouverture, sans extension à toute la sourate."
+    },
+    {
+      "fiche": "12-yusuf.md",
+      "champ": "explication_nom",
+      "valeur": "",
+      "motif": "Pas d’explication explicite de l’appellation retenue dans les passages consultés."
+    }
+  ],
+  "metadata": [
+    {
+      "tool": "fetch_quran_metadata",
+      "arguments": {
+        "surah": 1
+      },
+      "surah": {
+        "number": 1,
+        "name_arabic": "الفاتحة",
+        "name_simple": "Al-Fatihah",
+        "revelation_place": "makkah",
+        "revelation_order": 5,
+        "verses_count": 7,
+        "bismillah_pre": false
+      }
+    },
+    {
+      "tool": "fetch_quran_metadata",
+      "arguments": {
+        "surah": 18
+      },
+      "surah": {
+        "number": 18,
+        "name_arabic": "الكهف",
+        "name_simple": "Al-Kahf",
+        "revelation_place": "makkah",
+        "revelation_order": 69,
+        "verses_count": 110,
+        "bismillah_pre": true
+      }
+    },
+    {
+      "tool": "fetch_quran_metadata",
+      "arguments": {
+        "surah": 12
+      },
+      "surah": {
+        "number": 12,
+        "name_arabic": "يوسف",
+        "name_simple": "Yusuf",
+        "revelation_place": "makkah",
+        "revelation_order": 53,
+        "verses_count": 111,
+        "bismillah_pre": true
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "ar-saadi",
+      "titre": "تيسير الكريم الرحمن في تفسير كلام المنان",
+      "auteur": "عبد الرحمن بن ناصر السعدي",
+      "langue": "ar"
+    },
+    {
+      "id": "en-ibn-kathir",
+      "titre": "Tafsir Ibn Kathir (Abridged)",
+      "auteur": "Isma'il ibn Kathir",
+      "langue": "en"
+    },
+    {
+      "id": "ar-muyassar",
+      "titre": "التفسير الميسر",
+      "auteur": "مجمع الملك فهد لطباعة المصحف الشريف",
+      "langue": "ar"
+    },
+    {
+      "id": "ar-ibn-kathir",
+      "titre": "تفسير ابن كثير",
+      "auteur": "إسماعيل بن كثير",
+      "langue": "ar"
+    },
+    {
+      "id": "ar-baghawi",
+      "titre": "معالم التنزيل",
+      "auteur": "الحسين بن مسعود البغوي",
+      "langue": "ar"
+    },
+    {
+      "id": "ar-wahidi-asbab",
+      "titre": "أسباب نزول القرآن",
+      "auteur": "أبو الحسن علي بن أحمد الواحدي",
+      "langue": "ar"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ar-saadi/1:2",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:2",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:2"
+      ],
+      "range": "1:2",
+      "citation_url": "https://quran.com/1:2/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-saadi/1:3",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:3",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:3"
+      ],
+      "range": "1:3",
+      "citation_url": "https://quran.com/1:3/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-saadi/1:4",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:4",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:4"
+      ],
+      "range": "1:4",
+      "citation_url": "https://quran.com/1:4/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-saadi/1:5",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:5",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:5"
+      ],
+      "range": "1:5",
+      "citation_url": "https://quran.com/1:5/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-saadi/1:6",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:6",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:6"
+      ],
+      "range": "1:6",
+      "citation_url": "https://quran.com/1:6/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-saadi/1:7",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:7",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:7"
+      ],
+      "range": "1:7",
+      "citation_url": "https://quran.com/1:7/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "en-ibn-kathir/1:1",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:1",
+        "editions": "en-ibn-kathir"
+      },
+      "ayahs": [
+        "1:1"
+      ],
+      "range": "1:1",
+      "citation_url": "https://quran.com/1:1/tafsirs/169",
+      "passage_source": "Introduction : « The Meaning of Al-Fatihah and its Various Names »."
+    },
+    {
+      "id": "ar-saadi/1:1",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "1:1",
+        "editions": "ar-saadi"
+      },
+      "ayahs": [
+        "1:1"
+      ],
+      "range": "1:1",
+      "citation_url": "https://quran.com/1:1/tafsirs/91",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:1",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:1",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:1"
+      ],
+      "range": "18:1",
+      "citation_url": "https://quran.com/18:1/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:10",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:10",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:10"
+      ],
+      "range": "18:10",
+      "citation_url": "https://quran.com/18:10/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:21",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:21",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:21"
+      ],
+      "range": "18:21",
+      "citation_url": "https://quran.com/18:21/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:32",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:32",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:32"
+      ],
+      "range": "18:32",
+      "citation_url": "https://quran.com/18:32/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:45",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:45",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:45"
+      ],
+      "range": "18:45",
+      "citation_url": "https://quran.com/18:45/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:60",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:60",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:60"
+      ],
+      "range": "18:60",
+      "citation_url": "https://quran.com/18:60/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:65",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:65",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:65"
+      ],
+      "range": "18:65",
+      "citation_url": "https://quran.com/18:65/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:83",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:83",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:83"
+      ],
+      "range": "18:83",
+      "citation_url": "https://quran.com/18:83/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:110",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:110",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:110"
+      ],
+      "range": "18:110",
+      "citation_url": "https://quran.com/18:110/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-ibn-kathir/18:9",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:9",
+        "editions": "ar-ibn-kathir"
+      },
+      "ayahs": [
+        "18:9"
+      ],
+      "range": "18:9",
+      "citation_url": "https://quran.com/18:9/tafsirs/14",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-baghawi/18:23",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:23",
+        "editions": "ar-baghawi"
+      },
+      "ayahs": [
+        "18:23"
+      ],
+      "range": "18:23",
+      "citation_url": "https://quran.com/18:23/tafsirs/94",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-ibn-kathir/18:23",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:23",
+        "editions": "ar-ibn-kathir"
+      },
+      "ayahs": [
+        "18:23"
+      ],
+      "range": "18:23",
+      "citation_url": "https://quran.com/18:23/tafsirs/14",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:2-3",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:2-3",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:2",
+        "18:3"
+      ],
+      "range": "18:2-3",
+      "citation_url": "https://quran.com/18:2/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:7",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:7",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:7"
+      ],
+      "range": "18:7",
+      "citation_url": "https://quran.com/18:7/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:8",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:8",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:8"
+      ],
+      "range": "18:8",
+      "citation_url": "https://quran.com/18:8/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:11",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:11",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:11"
+      ],
+      "range": "18:11",
+      "citation_url": "https://quran.com/18:11/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:19",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:19",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:19"
+      ],
+      "range": "18:19",
+      "citation_url": "https://quran.com/18:19/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:22",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:22",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:22"
+      ],
+      "range": "18:22",
+      "citation_url": "https://quran.com/18:22/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:23",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:23",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:23"
+      ],
+      "range": "18:23",
+      "citation_url": "https://quran.com/18:23/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:24",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:24",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:24"
+      ],
+      "range": "18:24",
+      "citation_url": "https://quran.com/18:24/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:27",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:27",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:27"
+      ],
+      "range": "18:27",
+      "citation_url": "https://quran.com/18:27/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:28",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:28",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:28"
+      ],
+      "range": "18:28",
+      "citation_url": "https://quran.com/18:28/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:29",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:29",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:29"
+      ],
+      "range": "18:29",
+      "citation_url": "https://quran.com/18:29/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:30",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:30",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:30"
+      ],
+      "range": "18:30",
+      "citation_url": "https://quran.com/18:30/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:31",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:31",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:31"
+      ],
+      "range": "18:31",
+      "citation_url": "https://quran.com/18:31/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:34",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:34",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:34"
+      ],
+      "range": "18:34",
+      "citation_url": "https://quran.com/18:34/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:35-36",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:35-36",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:35",
+        "18:36"
+      ],
+      "range": "18:35-36",
+      "citation_url": "https://quran.com/18:35/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:37",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:37",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:37"
+      ],
+      "range": "18:37",
+      "citation_url": "https://quran.com/18:37/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:39-41",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:39-41",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:39",
+        "18:40",
+        "18:41"
+      ],
+      "range": "18:39-41",
+      "citation_url": "https://quran.com/18:39/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:42",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:42",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:42"
+      ],
+      "range": "18:42",
+      "citation_url": "https://quran.com/18:42/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:43",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:43",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:43"
+      ],
+      "range": "18:43",
+      "citation_url": "https://quran.com/18:43/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:46",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:46",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:46"
+      ],
+      "range": "18:46",
+      "citation_url": "https://quran.com/18:46/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:47",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:47",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:47"
+      ],
+      "range": "18:47",
+      "citation_url": "https://quran.com/18:47/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:49",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:49",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:49"
+      ],
+      "range": "18:49",
+      "citation_url": "https://quran.com/18:49/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:50",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:50",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:50"
+      ],
+      "range": "18:50",
+      "citation_url": "https://quran.com/18:50/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:56",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:56",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:56"
+      ],
+      "range": "18:56",
+      "citation_url": "https://quran.com/18:56/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:57",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:57",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:57"
+      ],
+      "range": "18:57",
+      "citation_url": "https://quran.com/18:57/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:66",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:66",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:66"
+      ],
+      "range": "18:66",
+      "citation_url": "https://quran.com/18:66/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:71",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:71",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:71"
+      ],
+      "range": "18:71",
+      "citation_url": "https://quran.com/18:71/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:74",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:74",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:74"
+      ],
+      "range": "18:74",
+      "citation_url": "https://quran.com/18:74/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:77",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:77",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:77"
+      ],
+      "range": "18:77",
+      "citation_url": "https://quran.com/18:77/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:78",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:78",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:78"
+      ],
+      "range": "18:78",
+      "citation_url": "https://quran.com/18:78/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:79",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:79",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:79"
+      ],
+      "range": "18:79",
+      "citation_url": "https://quran.com/18:79/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:80",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:80",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:80"
+      ],
+      "range": "18:80",
+      "citation_url": "https://quran.com/18:80/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:81",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:81",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:81"
+      ],
+      "range": "18:81",
+      "citation_url": "https://quran.com/18:81/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:82",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:82",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:82"
+      ],
+      "range": "18:82",
+      "citation_url": "https://quran.com/18:82/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:84",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:84",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:84"
+      ],
+      "range": "18:84",
+      "citation_url": "https://quran.com/18:84/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:94",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:94",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:94"
+      ],
+      "range": "18:94",
+      "citation_url": "https://quran.com/18:94/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:95",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:95",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:95"
+      ],
+      "range": "18:95",
+      "citation_url": "https://quran.com/18:95/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:96",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:96",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:96"
+      ],
+      "range": "18:96",
+      "citation_url": "https://quran.com/18:96/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:97",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:97",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:97"
+      ],
+      "range": "18:97",
+      "citation_url": "https://quran.com/18:97/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:98",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:98",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:98"
+      ],
+      "range": "18:98",
+      "citation_url": "https://quran.com/18:98/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:99",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:99",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:99"
+      ],
+      "range": "18:99",
+      "citation_url": "https://quran.com/18:99/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:100",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:100",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:100"
+      ],
+      "range": "18:100",
+      "citation_url": "https://quran.com/18:100/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:105",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:105",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:105"
+      ],
+      "range": "18:105",
+      "citation_url": "https://quran.com/18:105/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:107",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:107",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:107"
+      ],
+      "range": "18:107",
+      "citation_url": "https://quran.com/18:107/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:108",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:108",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:108"
+      ],
+      "range": "18:108",
+      "citation_url": "https://quran.com/18:108/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:109",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:109",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:109"
+      ],
+      "range": "18:109",
+      "citation_url": "https://quran.com/18:109/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/18:68",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "18:68",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "18:68"
+      ],
+      "range": "18:68",
+      "citation_url": "https://quran.com/18:68/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:4",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:4",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:4"
+      ],
+      "range": "12:4",
+      "citation_url": "https://quran.com/12:4/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:15",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:15",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:15"
+      ],
+      "range": "12:15",
+      "citation_url": "https://quran.com/12:15/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:21",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:21",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:21"
+      ],
+      "range": "12:21",
+      "citation_url": "https://quran.com/12:21/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:23",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:23",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:23"
+      ],
+      "range": "12:23",
+      "citation_url": "https://quran.com/12:23/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:35",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:35",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:35"
+      ],
+      "range": "12:35",
+      "citation_url": "https://quran.com/12:35/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:54",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:54",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:54"
+      ],
+      "range": "12:54",
+      "citation_url": "https://quran.com/12:54/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:55",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:55",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:55"
+      ],
+      "range": "12:55",
+      "citation_url": "https://quran.com/12:55/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:90",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:90",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:90"
+      ],
+      "range": "12:90",
+      "citation_url": "https://quran.com/12:90/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:92",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:92",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:92"
+      ],
+      "range": "12:92",
+      "citation_url": "https://quran.com/12:92/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:99",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:99",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:99"
+      ],
+      "range": "12:99",
+      "citation_url": "https://quran.com/12:99/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:111",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:111",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:111"
+      ],
+      "range": "12:111",
+      "citation_url": "https://quran.com/12:111/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:67",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:67",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:67"
+      ],
+      "range": "12:67",
+      "citation_url": "https://quran.com/12:67/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-wahidi-asbab/12:3",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:3",
+        "editions": "ar-wahidi-asbab"
+      },
+      "ayahs": [
+        "12:3"
+      ],
+      "range": "12:3",
+      "citation_url": "https://tafsir.app/wahidi-asbab/12/3",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-ibn-kathir/12:3",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:3",
+        "editions": "ar-ibn-kathir"
+      },
+      "ayahs": [
+        "12:3"
+      ],
+      "range": "12:3",
+      "citation_url": "https://quran.com/12:3/tafsirs/14",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:1",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:1",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:1"
+      ],
+      "range": "12:1",
+      "citation_url": "https://quran.com/12:1/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:2",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:2",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:2"
+      ],
+      "range": "12:2",
+      "citation_url": "https://quran.com/12:2/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:3",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:3",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:3"
+      ],
+      "range": "12:3",
+      "citation_url": "https://quran.com/12:3/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:5",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:5",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:5"
+      ],
+      "range": "12:5",
+      "citation_url": "https://quran.com/12:5/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:9",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:9",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:9"
+      ],
+      "range": "12:9",
+      "citation_url": "https://quran.com/12:9/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:17",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:17",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:17"
+      ],
+      "range": "12:17",
+      "citation_url": "https://quran.com/12:17/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:18",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:18",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:18"
+      ],
+      "range": "12:18",
+      "citation_url": "https://quran.com/12:18/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:19",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:19",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:19"
+      ],
+      "range": "12:19",
+      "citation_url": "https://quran.com/12:19/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:32",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:32",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:32"
+      ],
+      "range": "12:32",
+      "citation_url": "https://quran.com/12:32/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:33",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:33",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:33"
+      ],
+      "range": "12:33",
+      "citation_url": "https://quran.com/12:33/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:34",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:34",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:34"
+      ],
+      "range": "12:34",
+      "citation_url": "https://quran.com/12:34/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:36",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:36",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:36"
+      ],
+      "range": "12:36",
+      "citation_url": "https://quran.com/12:36/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:37",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:37",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:37"
+      ],
+      "range": "12:37",
+      "citation_url": "https://quran.com/12:37/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:38",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:38",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:38"
+      ],
+      "range": "12:38",
+      "citation_url": "https://quran.com/12:38/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:39",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:39",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:39"
+      ],
+      "range": "12:39",
+      "citation_url": "https://quran.com/12:39/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:40",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:40",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:40"
+      ],
+      "range": "12:40",
+      "citation_url": "https://quran.com/12:40/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:41",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:41",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:41"
+      ],
+      "range": "12:41",
+      "citation_url": "https://quran.com/12:41/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:42",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:42",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:42"
+      ],
+      "range": "12:42",
+      "citation_url": "https://quran.com/12:42/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:43",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:43",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:43"
+      ],
+      "range": "12:43",
+      "citation_url": "https://quran.com/12:43/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:47",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:47",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:47"
+      ],
+      "range": "12:47",
+      "citation_url": "https://quran.com/12:47/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:48",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:48",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:48"
+      ],
+      "range": "12:48",
+      "citation_url": "https://quran.com/12:48/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:49",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:49",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:49"
+      ],
+      "range": "12:49",
+      "citation_url": "https://quran.com/12:49/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:50",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:50",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:50"
+      ],
+      "range": "12:50",
+      "citation_url": "https://quran.com/12:50/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:51",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:51",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:51"
+      ],
+      "range": "12:51",
+      "citation_url": "https://quran.com/12:51/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:56",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:56",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:56"
+      ],
+      "range": "12:56",
+      "citation_url": "https://quran.com/12:56/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:58",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:58",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:58"
+      ],
+      "range": "12:58",
+      "citation_url": "https://quran.com/12:58/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:59",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:59",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:59"
+      ],
+      "range": "12:59",
+      "citation_url": "https://quran.com/12:59/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:63",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:63",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:63"
+      ],
+      "range": "12:63",
+      "citation_url": "https://quran.com/12:63/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:64",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:64",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:64"
+      ],
+      "range": "12:64",
+      "citation_url": "https://quran.com/12:64/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:66",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:66",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:66"
+      ],
+      "range": "12:66",
+      "citation_url": "https://quran.com/12:66/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:69",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:69",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:69"
+      ],
+      "range": "12:69",
+      "citation_url": "https://quran.com/12:69/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:70",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:70",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:70"
+      ],
+      "range": "12:70",
+      "citation_url": "https://quran.com/12:70/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:76",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:76",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:76"
+      ],
+      "range": "12:76",
+      "citation_url": "https://quran.com/12:76/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:81",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:81",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:81"
+      ],
+      "range": "12:81",
+      "citation_url": "https://quran.com/12:81/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:83",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:83",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:83"
+      ],
+      "range": "12:83",
+      "citation_url": "https://quran.com/12:83/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:86",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:86",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:86"
+      ],
+      "range": "12:86",
+      "citation_url": "https://quran.com/12:86/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:87",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:87",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:87"
+      ],
+      "range": "12:87",
+      "citation_url": "https://quran.com/12:87/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:88",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:88",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:88"
+      ],
+      "range": "12:88",
+      "citation_url": "https://quran.com/12:88/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:89",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:89",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:89"
+      ],
+      "range": "12:89",
+      "citation_url": "https://quran.com/12:89/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:91",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:91",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:91"
+      ],
+      "range": "12:91",
+      "citation_url": "https://quran.com/12:91/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:93",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:93",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:93"
+      ],
+      "range": "12:93",
+      "citation_url": "https://quran.com/12:93/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:96",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:96",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:96"
+      ],
+      "range": "12:96",
+      "citation_url": "https://quran.com/12:96/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:97",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:97",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:97"
+      ],
+      "range": "12:97",
+      "citation_url": "https://quran.com/12:97/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:98",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:98",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:98"
+      ],
+      "range": "12:98",
+      "citation_url": "https://quran.com/12:98/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:100",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:100",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:100"
+      ],
+      "range": "12:100",
+      "citation_url": "https://quran.com/12:100/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:101",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:101",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:101"
+      ],
+      "range": "12:101",
+      "citation_url": "https://quran.com/12:101/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:102",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:102",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:102"
+      ],
+      "range": "12:102",
+      "citation_url": "https://quran.com/12:102/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:104",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:104",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:104"
+      ],
+      "range": "12:104",
+      "citation_url": "https://quran.com/12:104/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:108",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:108",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:108"
+      ],
+      "range": "12:108",
+      "citation_url": "https://quran.com/12:108/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    },
+    {
+      "id": "ar-muyassar/12:110",
+      "tool": "fetch_tafsir",
+      "arguments": {
+        "ayahs": "12:110",
+        "editions": "ar-muyassar"
+      },
+      "ayahs": [
+        "12:110"
+      ],
+      "range": "12:110",
+      "citation_url": "https://quran.com/12:110/tafsirs/16",
+      "passage_source": "Commentaire canonique du passage indiqué."
+    }
+  ],
+  "correspondances": {
+    "01.en_bref": [
+      "ar-saadi/1:2",
+      "ar-saadi/1:3",
+      "ar-saadi/1:4",
+      "ar-saadi/1:5",
+      "ar-saadi/1:6",
+      "ar-saadi/1:7"
+    ],
+    "01.nom": [
+      "en-ibn-kathir/1:1"
+    ],
+    "01.parcours.1": [
+      "ar-saadi/1:1",
+      "ar-saadi/1:2",
+      "ar-saadi/1:3",
+      "ar-saadi/1:4"
+    ],
+    "01.parcours.2": [
+      "ar-saadi/1:5"
+    ],
+    "01.parcours.3": [
+      "ar-saadi/1:6",
+      "ar-saadi/1:7"
+    ],
+    "01.themes.1": [
+      "ar-saadi/1:2"
+    ],
+    "01.themes.2": [
+      "ar-saadi/1:5"
+    ],
+    "01.themes.3": [
+      "ar-saadi/1:6"
+    ],
+    "18.en_bref": [
+      "ar-muyassar/18:1",
+      "ar-muyassar/18:10",
+      "ar-muyassar/18:21",
+      "ar-muyassar/18:32",
+      "ar-muyassar/18:45",
+      "ar-muyassar/18:60",
+      "ar-muyassar/18:65",
+      "ar-muyassar/18:83",
+      "ar-muyassar/18:110"
+    ],
+    "18.nom": [
+      "ar-ibn-kathir/18:9"
+    ],
+    "18.contexte_local.1": [
+      "ar-baghawi/18:23"
+    ],
+    "18.contexte_local.2": [
+      "ar-ibn-kathir/18:23"
+    ],
+    "18.parcours.1": [
+      "ar-muyassar/18:1",
+      "ar-muyassar/18:2-3",
+      "ar-muyassar/18:7",
+      "ar-muyassar/18:8"
+    ],
+    "18.parcours.2": [
+      "ar-muyassar/18:10",
+      "ar-muyassar/18:11",
+      "ar-muyassar/18:19",
+      "ar-muyassar/18:21",
+      "ar-muyassar/18:22",
+      "ar-muyassar/18:23",
+      "ar-muyassar/18:24"
+    ],
+    "18.parcours.3": [
+      "ar-muyassar/18:27",
+      "ar-muyassar/18:28",
+      "ar-muyassar/18:29",
+      "ar-muyassar/18:30",
+      "ar-muyassar/18:31"
+    ],
+    "18.parcours.4": [
+      "ar-muyassar/18:32",
+      "ar-muyassar/18:34",
+      "ar-muyassar/18:35-36",
+      "ar-muyassar/18:37",
+      "ar-muyassar/18:39-41",
+      "ar-muyassar/18:42",
+      "ar-muyassar/18:43"
+    ],
+    "18.parcours.5": [
+      "ar-muyassar/18:45",
+      "ar-muyassar/18:46",
+      "ar-muyassar/18:47",
+      "ar-muyassar/18:49",
+      "ar-muyassar/18:50",
+      "ar-muyassar/18:56",
+      "ar-muyassar/18:57"
+    ],
+    "18.parcours.6": [
+      "ar-muyassar/18:60",
+      "ar-muyassar/18:65",
+      "ar-muyassar/18:66",
+      "ar-muyassar/18:71",
+      "ar-muyassar/18:74",
+      "ar-muyassar/18:77",
+      "ar-muyassar/18:78",
+      "ar-muyassar/18:79",
+      "ar-muyassar/18:80",
+      "ar-muyassar/18:81",
+      "ar-muyassar/18:82"
+    ],
+    "18.parcours.7": [
+      "ar-muyassar/18:83",
+      "ar-muyassar/18:84",
+      "ar-muyassar/18:94",
+      "ar-muyassar/18:95",
+      "ar-muyassar/18:96",
+      "ar-muyassar/18:97",
+      "ar-muyassar/18:98"
+    ],
+    "18.parcours.8": [
+      "ar-muyassar/18:99",
+      "ar-muyassar/18:100",
+      "ar-muyassar/18:105",
+      "ar-muyassar/18:107",
+      "ar-muyassar/18:108",
+      "ar-muyassar/18:109",
+      "ar-muyassar/18:110"
+    ],
+    "18.themes.1": [
+      "ar-muyassar/18:10",
+      "ar-muyassar/18:21"
+    ],
+    "18.themes.2": [
+      "ar-muyassar/18:42",
+      "ar-muyassar/18:43",
+      "ar-muyassar/18:45",
+      "ar-muyassar/18:46"
+    ],
+    "18.themes.3": [
+      "ar-muyassar/18:68",
+      "ar-muyassar/18:78",
+      "ar-muyassar/18:82"
+    ],
+    "18.themes.4": [
+      "ar-muyassar/18:84",
+      "ar-muyassar/18:95",
+      "ar-muyassar/18:98"
+    ],
+    "12.en_bref": [
+      "ar-muyassar/12:4",
+      "ar-muyassar/12:15",
+      "ar-muyassar/12:21",
+      "ar-muyassar/12:23",
+      "ar-muyassar/12:35",
+      "ar-muyassar/12:54",
+      "ar-muyassar/12:55",
+      "ar-muyassar/12:90",
+      "ar-muyassar/12:92",
+      "ar-muyassar/12:99",
+      "ar-muyassar/12:111",
+      "ar-muyassar/12:67"
+    ],
+    "12.contexte_local.1": [
+      "ar-wahidi-asbab/12:3"
+    ],
+    "12.contexte_local.2": [
+      "ar-ibn-kathir/12:3"
+    ],
+    "12.parcours.1": [
+      "ar-muyassar/12:1",
+      "ar-muyassar/12:2",
+      "ar-muyassar/12:3"
+    ],
+    "12.parcours.2": [
+      "ar-muyassar/12:4",
+      "ar-muyassar/12:5",
+      "ar-muyassar/12:9",
+      "ar-muyassar/12:15",
+      "ar-muyassar/12:17",
+      "ar-muyassar/12:18"
+    ],
+    "12.parcours.3": [
+      "ar-muyassar/12:19",
+      "ar-muyassar/12:21",
+      "ar-muyassar/12:23",
+      "ar-muyassar/12:32",
+      "ar-muyassar/12:33",
+      "ar-muyassar/12:34",
+      "ar-muyassar/12:35"
+    ],
+    "12.parcours.4": [
+      "ar-muyassar/12:36",
+      "ar-muyassar/12:37",
+      "ar-muyassar/12:38",
+      "ar-muyassar/12:39",
+      "ar-muyassar/12:40",
+      "ar-muyassar/12:41",
+      "ar-muyassar/12:42"
+    ],
+    "12.parcours.5": [
+      "ar-muyassar/12:43",
+      "ar-muyassar/12:47",
+      "ar-muyassar/12:48",
+      "ar-muyassar/12:49",
+      "ar-muyassar/12:50",
+      "ar-muyassar/12:51",
+      "ar-muyassar/12:54",
+      "ar-muyassar/12:55",
+      "ar-muyassar/12:56"
+    ],
+    "12.parcours.6": [
+      "ar-muyassar/12:58",
+      "ar-muyassar/12:59",
+      "ar-muyassar/12:63",
+      "ar-muyassar/12:64",
+      "ar-muyassar/12:66",
+      "ar-muyassar/12:67"
+    ],
+    "12.parcours.7": [
+      "ar-muyassar/12:69",
+      "ar-muyassar/12:70",
+      "ar-muyassar/12:76",
+      "ar-muyassar/12:81",
+      "ar-muyassar/12:83",
+      "ar-muyassar/12:86",
+      "ar-muyassar/12:87"
+    ],
+    "12.parcours.8": [
+      "ar-muyassar/12:88",
+      "ar-muyassar/12:89",
+      "ar-muyassar/12:90",
+      "ar-muyassar/12:91",
+      "ar-muyassar/12:92",
+      "ar-muyassar/12:93",
+      "ar-muyassar/12:96",
+      "ar-muyassar/12:97",
+      "ar-muyassar/12:98"
+    ],
+    "12.parcours.9": [
+      "ar-muyassar/12:99",
+      "ar-muyassar/12:100",
+      "ar-muyassar/12:101"
+    ],
+    "12.parcours.10": [
+      "ar-muyassar/12:102",
+      "ar-muyassar/12:104",
+      "ar-muyassar/12:108",
+      "ar-muyassar/12:110",
+      "ar-muyassar/12:111"
+    ],
+    "12.themes.1": [
+      "ar-muyassar/12:38",
+      "ar-muyassar/12:39",
+      "ar-muyassar/12:40"
+    ],
+    "12.themes.2": [
+      "ar-muyassar/12:90"
+    ],
+    "12.themes.3": [
+      "ar-muyassar/12:86",
+      "ar-muyassar/12:87"
+    ],
+    "12.themes.4": [
+      "ar-muyassar/12:91",
+      "ar-muyassar/12:92"
+    ]
+  },
+  "precautions_editoriales": [
+    "Les plages du parcours sont un découpage éditorial ; chaque bloc renvoie aux entrées de tafsir qui étayent son résumé.",
+    "Les récits de contexte sont attribués à leurs auteurs ; leur authenticité n’a pas fait l’objet d’une expertise des chaînes de transmission.",
+    "Deux auteurs qui citent un récit peuvent reprendre une même transmission ; leur présence n’est pas présentée comme une authentification indépendante.",
+    "Aucune absence dans cette collecte n’est présentée comme une absence dans toute la littérature.",
+    "Les résultats de recherche seuls ne sont pas utilisés comme preuves : les commentaires cités ont été récupérés avec fetch_tafsir."
+  ],
+  "controles": {
+    "sources_resolues": true,
+    "blocs_rediges": 41,
+    "entrees_tafsir_citees": 131
+  }
+}
+
