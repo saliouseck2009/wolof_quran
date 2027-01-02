@@ -46,7 +46,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 - [x] **Fiches des stores remplies** le 30/12 (textes, images, confidentialité, âge) ; rien d'envoyé ni publié. État exact : `release_notes/store-1.5.0.md`, partie 1.
 - [x] **Google Play, deux clics** faits par Saliou le 30/12 : la version 20 est chez les testeurs ; confidentialité, sécurité des données et service de premier plan sont en examen.
 - [ ] **Google Play, après l'accord de Google** : cliquer « Publier » dans « Vue d'ensemble de la publication » (rien n'est publié tout seul).
-- [ ] **Envoyer la version 22**, fabriquée le 2 janvier, pas encore envoyée. Dans `build/store-1.5.0/` : `coran-wolof-1.5.0-22.aab` pour Google Play, `coran-wolof-1.5.0-22.xcarchive` pour l'iPhone. À faire avant l'essai du 11 janvier. Essayée avant d'être fabriquée (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone), pas encore sur tes téléphones.
+- [x] **Envoyer la version 22**, fabriquée le 2 janvier : envoyée (dit par Saliou le 2 janvier). **La prochaine version aura le numéro 23** ; elle contiendra les deux corrections de l'anglais (le zéro au pluriel, une phrase de préparation du quiz) et ce que l'essai du 11 janvier fera remonter. Dans `build/store-1.5.0/` : `coran-wolof-1.5.0-22.aab` pour Google Play, `coran-wolof-1.5.0-22.xcarchive` pour l'iPhone. À faire avant l'essai du 11 janvier. Essayée avant d'être fabriquée (Android : installation neuve et mise à jour depuis la 1.4.1 ; simulateur iPhone), pas encore sur tes téléphones.
 - [ ] **Avant l'envoi iPhone : reconnecter le compte Apple dans Xcode** (Settings, Accounts). Le 2 janvier, Xcode n'en avait plus ; il n'y a donc pas de fichier `.ipa` pour la 22, et il n'en faut pas : on ouvre le `.xcarchive`.
 - [x] **Ce que la version 22 ajoute** aux versions 20 et 21 : l'icône de la notification (c'était un carré vide), le verset du jour ouvert dans la traduction choisie, les corrections de la revue du code du 31/12, l'arabe des rappels, la basmala en haut des sourates, des statistiques plus fiables, et les quatre défauts trouvés en l'essayant (journal, « Quatre défauts trouvés en essayant la version 22 »), dont la tuile « Quiz » absente au premier lancement.
 - [x] **Version iPhone 21 envoyée** le 30/12, sans avertissement d'Apple, rattachée à la fiche 1.5.0. L'arabe du texte « position » est à relire.
@@ -72,7 +72,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 ## 3. Ouvrir les autres jeux, un par un
 
-**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Restent fermés les rappels, les invocations et le quiz en anglais. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
+**Le 30/12, Saliou a décidé d'ouvrir tous les jeux dès la sortie : c'est fait dans le contenu en ligne.** Les rappels et les invocations en français sont ouverts depuis le 2 janvier. Restent fermés le quiz en anglais, et les rappels en anglais et en arabe. Les relectures du tableau restent utiles, avant la sortie si possible. Pour Devine et Mémorisation, l'accord n'est plus à attendre : la récitation vient d'Al-Husary, chez Quran Foundation (`PROPOSITION-QURAN-FOUNDATION.md`).
 
 **Pages de relecture** : `python3 docs/quiz/tools/relecture.py` les crée dans `build/relecture/`. Elles se remplissent sur un téléphone, et la personne t'envoie ses remarques en texte ; donne-les à Claude Code.
 
@@ -84,7 +84,7 @@ Tenu par Claude Code pendant l'implémentation. Une ligne cochée = fait. Les ac
 
 **Traduction française du quiz et des rappels (31/12, décision de Saliou)** : c'est maintenant celle de la lecture du Coran dans l'app (package `quran`), copiée lettre pour lettre. Les 279 fautes de frappe de l'ancienne copie (Quran.ai) disparaissent avec elle. **Publié le 31/12.** L'édition de l'app a elle aussi environ 25 versets avec une faute de frappe, déjà visibles dans la lecture : liste dans `verification/comparaison-textes-package-quran.md`. Les 71 invocations avaient été relues avec l'ancien texte français : les revoir avant de les ouvrir.
 
-**Défaut trouvé le 30/12, corrigé dans l'app le 31/12** : la police dessinait un gros rond pour la lettre muette dans l'arabe des rappels et des invocations, et confondait deux autres signes. L'arabe s'affiche maintenant comme dans le Coran de l'app ; le texte enregistré n'a pas changé. **Ouvrir les rappels et les invocations seulement quand la version 22 est sortie** : les versions 20 et 21 ont encore le défaut.
+**Défaut trouvé le 30/12, corrigé dans l'app le 31/12** : la police dessinait un gros rond pour la lettre muette dans l'arabe des rappels et des invocations, et confondait deux autres signes. L'arabe s'affiche maintenant comme dans le Coran de l'app ; le texte enregistré n'a pas changé. Ouverts le 2 janvier, après l'envoi de la 22 : les versions 20 et 21 ont encore le défaut, jusqu'à leur mise à jour.
 
 Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (Claude Code peut le faire). Pas de nouvelle version de l'app. L'ordre est une proposition.
 
@@ -94,15 +94,15 @@ Chaque ouverture : modifier `regles.json`, reconstruire et publier le contenu (C
 | Parcours de maîtrise (remplace l'épreuve, à ne plus ouvrir) | Recette sur appareil | vague 3, `maitrise`, et `ma_priere` pour l'objectif du Ramadan |
 | Maîtrise à l'oreille, en wolof | L'avoir écoutée sur téléphone | `oreille`, avec `maitrise` ouverte |
 | Devine, Mémorisation | Mail sur les conditions d'Islamic Network (L3, déjà rédigé) et accord d'EveryAyah pour le téléchargement direct ; écoute sur appareil | vagues 2 (`devine`) et 3 (`memorisation`) |
-| Rappels et invocations | Relus et décidés le 31/12 (490 rappels, 55 invocations). Contenu publié. Reste : sortir la version 22 (signes arabes corrigés), puis l'accord de Saliou pour ouvrir | `rappels`, `invocations` (sans vague) |
+| Rappels et invocations | Relus et décidés le 31/12 (490 rappels, 55 invocations). **Ouverts en français le 2 janvier**, avec ton accord, la 22 étant envoyée | `rappels`, `invocations` (sans vague) |
 | Rappels en anglais et en arabe | Faire relire `docs/quiz/rappels/traductions/` (499 titres, 71 invocations par langue ; graphies Youssouf / Yusuf, Talout, Ismaïl ; titres arabes r-022-046, r-031-018, d-005-083) | `en` et `ar` dans `jeux.rappels.langues` |
-| Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Reste : publier le contenu `20270102-ba8df82d`, puis ton accord pour ouvrir. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
+| Quiz en anglais | Relu par deux agents, corrigé le 2 janvier avec ton accord. Contenu publié le 2 janvier (`20270102-ba8df82d`). Reste : ton accord pour ouvrir. Un coup d'œil d'une personne qui lit bien l'anglais reste utile. | `langues` à la racine : `["fr", "en"]` |
 
 - [x] Collection, Défi, Duel
 - [x] Parcours de maîtrise
 - [x] Maîtrise à l'oreille
 - [x] Devine, Mémorisation
-- [ ] Rappels et invocations en français
+- [x] Rappels et invocations en français (2 janvier)
 - [ ] Rappels en anglais et en arabe
 - [ ] Quiz en anglais
 

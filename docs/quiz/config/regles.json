@@ -18,8 +18,8 @@
     "memorisation": {"active": true, "vague": 3, "questions": [10, 20, 40]},
     "defi": {"active": true, "vague": 3, "vies": 3, "chrono_s": 15, "chrono_par_defaut": false},
     "duel": {"active": true, "vague": 3, "questions": [5, 10], "chrono_s": 20, "points_juste": 10, "bonus_rapidite": 5, "revision": false},
-    "rappels": {"active": false, "langues": ["fr"]},
-    "invocations": {"active": false}
+    "rappels": {"active": true, "langues": ["fr"]},
+    "invocations": {"active": true}
   },
   "revision": {"paliers_jours": [1, 3, 7, 21], "indice_meme_palier": true, "erreur_retour_palier": 1},
   "etoiles": {"3": "tout trouvé seul", "2": "au moins un coup de pouce, aucune erreur", "1": "au moins une erreur"},
